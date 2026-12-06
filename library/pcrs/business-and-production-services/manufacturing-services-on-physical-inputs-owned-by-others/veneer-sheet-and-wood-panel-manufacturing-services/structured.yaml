@@ -1,10 +1,975 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88312"
-  title: "Veneer sheet and wood panel manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.veneer-sheet-and-wood-panel-manufacturing-services"
+  classification_refs: "CPC 3.0 88312, narrower subset for the toll route in section 1 (unsd-cpc3-veneer-services-2025)"
+  covered_products: "Fee-based rotary peeling, clipping, sorting and stacking of customer-owned conditioned softwood blocks into accepted green veneer"
+  excluded_products: "Own-account wood goods, incoming block preparation and conditioning, standalone stock planing, hardwood or non-rotary routes, dried veneer, treated or bonded material, plywood and other panels"
+  representative_product: "Rotary peeling service yielding accepted unbonded green softwood veneer of a declared species, grade and dimensional specification"
+  production_route: "Conditioned block receipt, rotary peeling, clipping, contract sorting and stacking, documented first acceptance and handoff"
+  market_state: "Completed toll service at the first accepted green-veneer handoff before drying"
+functional_unit:
+  what: "Completed toll service producing accepted green rotary-peeled softwood veneer from customer-owned conditioned blocks"
+  how_much: "The service associated with 1 cubic metre of net accepted green sheets measured at the first handoff"
+  how_well: "Meet the order's species, sheet grade, net length, width and thickness tolerances, permitted defects and green moisture acceptance. Retain the actual measurements and acceptance evidence."
+  how_long_or_cycle: "One closed order or traceable sublot from accepted conditioned-block intake to documented green sheet handoff, with attributable rework and stocks reconciled"
+  reference_flow_link: "completed_green_veneer_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_custody_fee
+      applies_to: "contract and customer material"
+      rule: "Verify that the customer owns the physical blocks and released sheets. Trace fees and title, lot intake and the receiving party's custody signoff. Where stock is bought by the customer or conditioned on the same premises, account for its supply and conditioning outside the peeling gate."
+      source_ids:
+        - unsd-cpc3-veneer-services-2025
+        - corrim-western-plywood-2025
+    - rule_id: boundary_green_end
+      applies_to: "green end and integrated sites"
+      rule: "Include attributable receiving, staging, on-site electric moves, rotary peeling, clipping, green sorting and stacking, inspection, same-job rework, cleanup and residual segregation through the first accepted green handoff. Segregate conditioning, dryers, bonding and panel manufacturing on integrated sites."
+      source_ids:
+        - corrim-western-plywood-2025
+        - usda-fpl-plymap-1990
+    - rule_id: boundary_source_transfer
+      applies_to: "process evidence and quantitative inputs"
+      rule: "Use the western plywood survey's operation map and PLYMAP's green-end distinction as process evidence. Obtain electricity, output volume, yield, moisture and residual amounts from the site cohort. Integrated mill totals and simulation assumptions have different boundaries and bases."
+      source_ids:
+        - corrim-western-plywood-2025
+        - usda-fpl-plymap-1990
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned debarked softwood blocks, cut to peeling length and already conditioned, accepted into custody against the job specification"
+  starting_condition_role: "Physical customer input available to the toll service after upstream block preparation and conditioning"
+  product_classification_scope: "Fee-based rotary peeling of the customer's conditioned blocks into accepted clipped, sorted and stacked green sheets"
+  recursive_input_rule: "Same-order reclipping, regrouping, internal routing and held stacks remain in work in process until first acceptance or disposition. Reconcile returned or reissued material by original lot."
+  upstream_dataset_requirement: "Connect applicable operator inputs and waste treatment once. The customer separately links conditioned stock supply and logistics using matching product specification, moisture state and the single toll service result."
+  disclosure: "Report ownership and fee, contracted specification, intake and handoff points, isolated line loads, cohort and acceptance, measurement coverage, rework, residual destinations and responsibility, and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll rotary peeling service for accepted green softwood veneer"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+  reference_unit: "m3"
+  required_qualifiers:
+    - "fee and input/output title"
+    - "site and line with handoff point"
+    - "order and dates with linked block and accepted sheet lots"
+    - "botanical softwood species or documented species group"
+    - "received conditioned state"
+    - "required grade and permissible defects"
+    - "accepted net dimensions (length × width × thickness) and tolerances"
+    - "actual green moisture (method and basis with sampling time and acceptance limits)"
+    - "receiving party and documentary release"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_net_green_volume
+    applies_to: "accepted sheet lot and service reference"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Sum measured net sheet length × width × thickness in metres for uniquely accepted rectangular sheets. For sheets clipped to variable widths, use measured net area × measured thickness. Group repeated sheets only where accepted count and representative actual dimensions are documented with sampling and uncertainty. Exclude pallet space, stack gaps, torn or clipped portions outside the acceptance dimensions, rejects and unreleased stock. Use green measurements at handoff."
+  - id: measure_green_moisture
+    applies_to: "intake, accepted sheets and residual wood"
+    required_property_ref:
+      name: "Moisture and mass"
+      uuid: ""
+    required_unit: "kg and dry-basis mass fraction"
+    rule: "Describe lot sampling, time, instrument, calibration and moisture basis. Determine representative dry-basis moisture u = (wet mass − oven-dry mass) / oven-dry mass and use dry wood mass = net wet wood mass / (1 + u) for wood reconciliation. Convert a wet-basis fraction w by u = w / (1 − w). Record any meter correlation to an appropriate reference method for the species, temperature and green moisture range. Dry wood mass checks material balance. It supplies no conversion to reference volume (usda-wood-moisture-2021)."
+  - id: retain_actual_electricity
+    applies_to: "line and attributable support electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Preserve net metered kWh for covered intervals and apply 1 kWh = 3.6 MJ when needed for the selected electricity dataset. Reconcile nested meters and shared loads before normalizing. Tie the supply region and voltage to the plant (corrim-western-plywood-2025)."
+process_map:
+  - id: conditioned_block_receipt
+    name: "Conditioned block receipt and custody"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Intake, lot and stock tracking, unused stock return"
+    quantitative_reference: "1 m3 reference flow"
+  - id: green_veneer_peeling
+    name: "Green veneer peeling, clipping and sorting"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Rotary line and support electricity, same-order rework"
+    quantitative_reference: "1 m3 reference flow"
+  - id: green_veneer_release
+    name: "First green handoff and residual disposition"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Accepted service, material custody and residual classification"
+    quantitative_reference: "1 m3 reference flow"
+process_inventory:
+  - id: conditioned_block_receipt
+    label: "Conditioned block receipt and custody"
+    inputs:
+      product:
+        - row_id: conditioned_block_in
+          role: "Customer-owned conditioned softwood peeling block"
+          name: "Customer-owned conditioned softwood peeling block"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the tared green mass, block lot, received condition and moisture sample of the debarked, bucked blocks accepted under the job. Keep the customer purchase and title in the custody ledger."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - corrim-western-plywood-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_block_return
+          role: "Unused conditioned softwood peeling block returned"
+          name: "Unused conditioned softwood peeling block returned"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record separately each actual return of unused conforming blocks, linked to the intake lot and the customer's receipt. Carry internal unopened stock at the cutoff."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-veneer-services-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: green_veneer_peeling
+    label: "Green veneer peeling, clipping and sorting"
+    inputs:
+      product:
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Retain measured electricity attributable to the green end, including receiving and electric handling, setup, runs, attributable idle time, corrections, inspection, stacking and cleanup up to handoff. Assign shared loads using the measured interval evidence in section 7."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - corrim-western-plywood-2025
+            ranges: []
+        - row_id: green_peeling_hydraulic_oil
+          role: "Hydraulic oil for covered green-end equipment"
+          name: "Green-end hydraulic oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual newly issued oil for an installed hydraulic circuit serving eligible peeling or clipping. Verify the actual fluid formulation and grade, retained charge and net use. Keep other site equipment, such as conditioning, dryers and panel production, out of this exchange."
+          amount:
+            expression: "Divide the attributable net mass by positive first-accepted net green veneer volume of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_green_end_maintenance
+              source_ids:
+                - raute-r7-hybrid-veneer-machinery
+                - corrim-western-plywood-2025
+            ranges: []
+        - row_id: replacement_rotary_peeling_knife
+          role: "Replacement rotary peeling knife blade"
+          name: "Replacement rotary peeling knife blade"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an identified replaceable knife actually issued and used in the eligible rotary lathe. Verify the blade article, grade, part mass and actual service life. Track a resharpened blade as the same part on return."
+          amount:
+            expression: "Divide the attributable net mass by positive first-accepted net green veneer volume of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_green_end_maintenance
+              source_ids:
+                - raute-r7-hybrid-veneer-machinery
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: green_peeling_used_hydraulic_oil
+          role: "Used green-end hydraulic oil sent to treatment"
+          name: "Used green-end hydraulic oil sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for drained or demonstrably collected used oil separately dispatched to a documented treatment or recovery receiver. Keep retained and reused charge, unused returns and separately managed mixtures distinct."
+          amount:
+            expression: "Divide the attributable net mass by positive first-accepted net green veneer volume of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_green_end_maintenance
+              source_ids:
+                - raute-r7-hybrid-veneer-machinery
+                - epa-used-industrial-hydraulic-oil
+            ranges: []
+        - row_id: discarded_rotary_peeling_knife
+          role: "Retired rotary peeling knife sent as waste"
+          name: "Discarded rotary peeling knife blade"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actual separate terminal waste or recovery dispatch of decommissioned peeling blades. Verify net part mass and receiving route. A sharpening or reusable return has its own non-terminal record."
+          amount:
+            expression: "Divide the attributable net mass by positive first-accepted net green veneer volume of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_green_end_maintenance
+              source_ids:
+                - raute-r7-hybrid-veneer-machinery
+            ranges: []
+      elementary:
+        []
+  - id: green_veneer_release
+    label: "First green handoff and residual disposition"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_green_veneer_service
+          role: "Toll rotary peeling service for accepted green softwood veneer"
+          name: "Toll rotary peeling service for accepted green softwood veneer"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the unique accepted net green sheet volume from the covered order as the service measure. Each cubic metre of accepted net green sheets in the declared stratum provides one reference quantity."
+          amount:
+            expression: "1 m3"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-veneer-services-2025
+            ranges: []
+        - row_id: accepted_green_veneer_transfer
+          role: "Accepted unbonded green softwood veneer sheet"
+          name: "Accepted unbonded green softwood veneer sheet"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record the accepted sheet lot and its net green volume at customer custody release. Match the service denominator's cohort. Record measured wet mass and moisture separately for wood reconciliation."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - corrim-western-plywood-2025
+            ranges: []
+        - row_id: usable_peeler_core_out
+          role: "Usable green softwood peeler core"
+          name: "Usable green softwood peeler core"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record cores released for a documented productive use, with receiving party, specification, net mass and title. A core held on site pending a decision remains in stock."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - corrim-western-plywood-2025
+            ranges: []
+        - row_id: usable_green_clippings_out
+          role: "Usable green softwood veneer clippings"
+          name: "Usable green softwood veneer clippings"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record segregated clippings with documented productive use, net mass, receiving party and title. Distinguish an actual qualifying transfer from internal recovery or discarded clippings."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - corrim-western-plywood-2025
+            ranges: []
+      waste:
+        - row_id: discarded_peeler_core_out
+          role: "Discarded green softwood peeler core"
+          name: "Discarded green softwood peeler core"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record cores leaving as waste by tared net mass, documented destination and treatment responsibility. Separate these cores from documented usable transfers."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - corrim-western-plywood-2025
+            ranges: []
+        - row_id: discarded_green_clippings_out
+          role: "Discarded green softwood veneer clippings"
+          name: "Discarded green softwood veneer clippings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record waste clippings by actual dispatch and net weight, excluding retained material and any intact rejects recorded separately."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-fpl-plymap-1990
+            ranges: []
+        - row_id: discarded_green_sheet_out
+          role: "Discarded nonconforming green softwood veneer sheet"
+          name: "Discarded nonconforming green softwood veneer sheet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record an intact nonconforming sheet dispatched as waste once, with net mass and fate. Link re-clipped sheets and their retained sections to the original lot. Record nonconforming sheets returned as customer property separately."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-fpl-plymap-1990
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_measured_line_load
+    applies_to: "common line and support electricity"
+    rule: "Submeter or subdivide first. Partition the residual metered load using time in measured equipment power states and actual cohort occupancy for every competing load on that interval. Include documented setup, idle and cleanup shares. Reconcile disjoint branch measurements plus all residual shares with the parent meter. An unsupported material share leaves the inventory incomplete."
+    source_ids:
+      - corrim-western-plywood-2025
+      - usda-fpl-plymap-1990
+  - rule_id: allocate_single_service
+    applies_to: "fee-based service and accepted veneer custody"
+    rule: "Attribute covered work including failed runs and rework to the fulfilled service cohort. Record the returned physical material as customer custody. Attach the service to the matching customer goods model once and include upstream stock supply separately once."
+    source_ids:
+      - unsd-cpc3-veneer-services-2025
+  - rule_id: classify_green_residuals
+    applies_to: "cores, clippings and rejected sheets"
+    rule: "Retained stock and recoverable material circulated within the same order stay in the site ledger. Track actual usable transfers and wastes separately with title, specification or status, destination and responsibility. For a genuine additional productive output, first subdivide attributable activities then apply the study's documented allocation method and sensitivity to any shared burden. A sale, storage, possible fuel use or waste transfer alone supplies no avoided-burden credit. Link actual treatment once at the responsibility boundary."
+    source_ids:
+      - corrim-western-plywood-2025
+      - usda-fpl-plymap-1990
+dataset_production:
+  collection_protocols:
+    - protocol_id: record_block_custody
+      process_id: "conditioned_block_receipt"
+      flow_role: "Block intake, issue, return and stock"
+      record_type: "Signed receipt, lot tickets and inventory"
+      raw_fields: "Order, lot, owner, species, conditioned state, tared wet mass, moisture specimen, opening and closing stock, transfers"
+      collection_method: "Match receipts and stock by lot. Use a calibrated scale and record gross and tare. Sample constituent lots for moisture by declared method."
+      unit: "kg, dry-basis moisture fraction"
+      frequency: "Each lot and stock cutoff"
+      temporal_coverage: "Matched cohort intake and stocks"
+      site_scope: "Handoff and in-scope storage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Receipt, scale checks, calibration and moisture record"
+    - protocol_id: record_green_end_electricity
+      process_id: "green_veneer_peeling"
+      flow_role: "Covered line and support electricity"
+      record_type: "Interval meters and machine activity"
+      raw_fields: "Parent and child IDs, meter multipliers, time and kWh, power state and occupied time by order, supply geography and voltage"
+      collection_method: "Capture synchronized readings and trace the meter tree. Measure equipment power by state to allocate shared load. Record cleaning, standby and rework periods."
+      unit: "kWh, kW, h"
+      frequency: "Each operating or allocation interval"
+      temporal_coverage: "Same cohort, with cutoffs reconciled to releases"
+      site_scope: "Receiving, line, stacking, handing over and ancillary electric loads"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration, interval totals, share justification and supplier evidence"
+    - protocol_id: record_green_acceptance
+      process_id: "green_veneer_release"
+      flow_role: "Accepted volume, grade, moisture and custody"
+      record_type: "Inspector record and signed handoff"
+      raw_fields: "Order and lot, unique sheet or nonoverlapping stack ID, accepted count, individual or sampled net dimensions and area, grade, defects, moisture basis and readings, mass and tare, timestamp and receiver"
+      collection_method: "Measure net dimensions in the green state with calibrated instruments. Use a documented sampling design for grouped sheets and retain variation. Sample actual moisture and match unique acceptance to the material handoff."
+      unit: "m, m2, m3, kg, dry-basis moisture fraction"
+      frequency: "Each release and associated sample"
+      temporal_coverage: "First handoffs from the covered cohort"
+      site_scope: "Green inspection and transfer point before dryer"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Signed inspection and handoff, gauge and moisture checks, traceability to source lot"
+    - protocol_id: record_rework_wood_fates
+      process_id: "green_veneer_release"
+      flow_role: "Wood reconciliation, rework and residuals"
+      record_type: "Batch traveller, scale ticket, stock record and receiving evidence"
+      raw_fields: "Original lot and stage, rework operations and resulting grade, opening and closing work in process, exit type, tared mass, moisture basis, title, destination and treatment responsibility"
+      collection_method: "Match every rework to the original lot and tally stocks at consistent cutoffs. Weigh and sample separated residuals and record actual fate. Tie material held after the period to stock or later transfer."
+      unit: "kg and dry-basis moisture fraction"
+      frequency: "Each rework or movement and stock cutoff"
+      temporal_coverage: "Same production and release cohort"
+      site_scope: "Green line, residual storage and transfer points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Rework history, scale and moisture evidence, recipient docket and reconciliation"
+    - protocol_id: record_green_end_maintenance
+      process_id: "green_veneer_peeling"
+      flow_role: "Hydraulic fluid and blade service life and terminal fate"
+      record_type: "Oil and part specifications, issue and service logs, weighing and receipts"
+      raw_fields: "eligible device and circuit, order and service intervals, oil grade and lot, temperature and density, opening and closing stores and charge, additions, drain, reuse, collected loss, blade ID and net mass, installations, sharpening and retirement, documented receiver and fate"
+      collection_method: "Link actual issue, operation, reuse and dispatch to specific equipment and orders. Reconcile oil quantities and blade masses and lifetime."
+      unit: "kg with original fluid volume, temperature and density and blade activity units"
+      frequency: "Each issue, maintenance, change, transfer and stock cutoff"
+      temporal_coverage: "Matched eligible cohort, tool and oil carryover"
+      site_scope: "Actual green peeling or clipping equipment and waste interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Oil and equipment data, service-life and charge records, measurements and reception evidence"
+  calculation_rules:
+    - id: normalize_green_release
+      applies_to: "Reference denominator and all foreground exchanges"
+      rule: "Sum the net green accepted volume V from uniquely accepted handoffs within the declared stratum. Require V greater than zero. Divide the attributable total of each exchange for the matching cohort by V. Include setup, attributable idle, failed work and corrections with cohort stock reconciliation. Keep clipped pieces outside the accepted specification, rejected sheets and pending stacks out of V."
+      inputs:
+        - "Cohort lot joins"
+        - "accepted net dimensions or area and thickness"
+        - quantity
+        - release
+        - stock
+        - "rework and attributed exchange totals"
+      output: "Gate inventory per 1 m3 reference flow"
+      source_ids:
+        - corrim-western-plywood-2025
+        - usda-fpl-plymap-1990
+    - id: close_dry_wood_balance
+      applies_to: "Wood intake, outputs and stock"
+      rule: "Convert representative tared net wet masses to dry wood mass by moisture stratum. Compare opening wood stock and work in process plus receipts with closing stocks plus accepted material, unused returns, usable transfers, rejects and other actual losses and exits. Carry retained material once. Cancel internal transfers and disclose signed differences, tolerances and uncertainty."
+      inputs:
+        - "Measured wet mass"
+        - "paired moisture"
+        - "opening and closing stocks"
+        - "disposition and release records"
+      output: "Signed dry wood reconciliation by cohort"
+      source_ids:
+        - corrim-western-plywood-2025
+        - usda-wood-moisture-2021
+    - id: close_line_electricity
+      applies_to: "Direct and shared electricity"
+      rule: "Sum disjoint attributable branch kWh and the evidenced shares of each residual parent load for the cohort. Reconcile to parent totals including the excluded operations and other orders, then use the same V for the covered service."
+      inputs:
+        - "Synchronized meters"
+        - "operating-state power"
+        - occupancy
+        - "accepted volume"
+      output: "Cohort electricity and kWh per 1 m3 reference flow"
+      source_ids:
+        - corrim-western-plywood-2025
+        - usda-fpl-plymap-1990
+    - id: reconcile_green_hydraulic_oil
+      applies_to: "green_peeling_hydraulic_oil; green_peeling_used_hydraulic_oil"
+      rule: "Close fresh stocks and circuit opening and closing charge, actual net additions, drains, reuse, returns and documented loss fates separately. Convert volume using the actual fluid density at the recorded temperature. Use an evidenced physical driver for shared use and carry retained charge and associated burdens across periods. Include used oil as waste only on a separately evidenced actual transfer and track mixed waste on its actual route. Keep unexplained differences distinct from independently verified environmental releases. Normalize through normalize_green_release by positive matched V."
+      inputs:
+        - record_green_end_maintenance
+        - record_green_acceptance
+      output: "Attributable oil supply and verified waste transfer in kg"
+      source_ids:
+        - raute-r7-hybrid-veneer-machinery
+        - epa-used-industrial-hydraulic-oil
+    - id: attribute_rotary_knife_life
+      applies_to: "replacement_rotary_peeling_knife; discarded_rotary_peeling_knife"
+      rule: "Reconcile actual blades by part ID against inventory, installation, sharpening, reuse and final dispatch. Assign measured part mass to jobs using evidenced actual peeling activity over the blade's observed service life, carrying in-service parts and shares across reporting cutoffs. Sharpening return creates neither a new part nor waste. Record only actual net terminal transfers with verified receiver. Avoid overlap with capital equipment or sharpening services. Normalize through normalize_green_release with positive matched V."
+      inputs:
+        - record_green_end_maintenance
+        - record_green_acceptance
+      output: "Attributable blade supply and actual separate retired mass in kg"
+      source_ids:
+        - raute-r7-hybrid-veneer-machinery
+        - corrim-western-plywood-2025
+  data_quality_requirements:
+    - id: quality_compatible_lots
+      applies_to: "Cohort and reference output"
+      requirement: "Require common eligibility, compatible species, grade, specification and moisture band, paired release and measurement records, and consistent cutoffs. Reconcile opening and closing wood and work in process with any release lag."
+      evidence: "Lot crosswalk, contract, custody and documented acceptance"
+    - id: quality_measured_amounts
+      applies_to: "Volume, moisture, electricity and residues"
+      requirement: "Document calibration, uncertainty, sampling representativeness and temporal coverage. Report actual data gaps, record any proven absence and mark significant unresolved gaps as incomplete."
+      evidence: "Meter reconciliation, representative samples, controls, recipient records and uncertainty assessment"
+validation_rules:
+  - rule_id: validate_scope_and_cutoffs
+    applies_to: "Contract, site and model boundary"
+    rule: "Verify the service fee and retained title, conditioning before intake, the accepted green handoff before drying, and isolation from stock planing, dryers and panel operations. Match the order and site meter cutoffs to the modeled cohort."
+    source_ids:
+      - unsd-cpc3-veneer-services-2025
+      - corrim-western-plywood-2025
+  - rule_id: validate_unique_net_volume
+    applies_to: "Service denominator and signed release"
+    rule: "Recompute positive accepted net green volume in cubic metres from dimensions, count and acceptance. Check specification, grade and actual green moisture and remove duplicates, pending stock and rejects. An accepted sheet after reclipping contributes its final net volume once. Ensure every exchange uses the same denominator."
+    source_ids:
+      - usda-fpl-plymap-1990
+      - usda-wood-moisture-2021
+  - rule_id: validate_wood_reconciliation
+    applies_to: "Wood, rework and residuals"
+    rule: "Check dry-basis stock closure and dry mass calculation by lot and moisture stratum. Require a documented fate, status and responsibility for each transfer, with separate tracking for cores, clippings and rejected sheets. Require evidence and justified tolerances for any material difference."
+    source_ids:
+      - corrim-western-plywood-2025
+      - usda-wood-moisture-2021
+  - rule_id: validate_measured_electricity
+    applies_to: "Site meters and shared load"
+    rule: "Check measured interval kWh, meter nesting and state-based shares. Reconcile loads once and confirm the energy conversion where used. Missing material loads, overlapping meters or unsupported shared-load attribution make coverage incomplete."
+    source_ids:
+      - corrim-western-plywood-2025
+      - usda-fpl-plymap-1990
+  - rule_id: validate_identity_and_model_links
+    applies_to: "Reference and all used exchanges"
+    rule: "Verify the service and each actual exchange's identity, property, unit and provider before linking. Check that wood procurement, service, custody handoff and residual treatment represent distinct roles and are counted once. Report unresolved identities and important evidence gaps in completeness; withhold a qualified downstream dataset where a required check is unresolved."
+    source_ids:
+      - unsd-cpc3-veneer-services-2025
+      - corrim-western-plywood-2025
+published_dataset_profile:
+  dataset_role: "secondary_dataset for a qualified green veneer peeling service"
+  downstream_use: "Link once to the verified customer material system for the matching net volume of green veneer accepted before drying"
+  allowed_use: "Attributed toll service at a comparable site, feed state, declared species, grade, green dimensions and moisture basis supported by records"
+  excluded_use: "Conditioned stock supply, own-account veneer production, dried veneer or panel datasets, default residue credits and unverified proxy quantities"
+  required_metadata: "Contract and ownership roles, feed and sheet qualifiers, geography and dates, cutoffs and handoff, meter and stock scope, normalization, residual fate and allocation"
+  required_quality_disclosure: "Traceability and calibration, volume and moisture sampling, material and meter closure, shares, residual responsibility, coverage and uncertainty. Route-specific electricity and yield ranges are unavailable without matching primary data."
+  update_trigger: "Changes to feed or conditioning scope, species, grade, dimensions or moisture band, gate, line or utility boundary, acceptance, co-output use or allocation, and improved site or native identity evidence"
+data_sources:
+  - id: "unsd-cpc3-veneer-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473 and 477](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 customer ownership and fee criteria, veneer service subclass and separation from stock manufacturing"
+  - id: "unsd-isic4-veneer-panels"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4, Class 1621](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1621)"
+    used_for: "Manufacture of veneer sheets as a distinct activity within veneer and panel manufacturing"
+  - id: "raute-r7-hybrid-veneer-machinery"
+    type: "handbook"
+    reference: "[Raute, Veneer Peeling Line R7-Hybrid brochure, p. 2](https://www.raute.com/en/lines-and-machines/lines/veneer-peeling/veneer-peeling-line-r7-hybrid/?pdf=brochure#page=2)"
+    used_for: "Manufacturer documents hydraulic and electrical design and replaceable knives. Verify actual equipment, materials and disposition."
+  - id: "epa-used-industrial-hydraulic-oil"
+    type: "official_guidance"
+    reference: "[US EPA, what is used oil, reference table](https://www.epa.gov/hw/reference-table-question-what-used-oil)"
+    used_for: "Managed used industrial hydraulic fluid example. Actual classification and receiving route require site evidence."
+  - id: "corrim-western-plywood-2025"
+    type: "literature"
+    reference: "[Puettmann, CORRIM, Life Cycle Assessment of Softwood Plywood Production – Western Region, 2025, §§5.4.1–5.4.4 and Tables 9–10](https://corrim.org/wp-content/uploads/2025/05/LCA-Report-Western-Plywood-Report-Final.pdf)"
+    used_for: "Separation of block conditioning, green peeling and clipping, drying and panel operations, and identification of wood and electricity flows"
+  - id: "usda-fpl-plymap-1990"
+    type: "literature"
+    reference: "[Spelter, USDA Forest Products Laboratory, PLYMAP, FPL-GTR-65, Introduction and pp. 9–12](https://research.fs.usda.gov/download/treesearch/9658.pdf)"
+    used_for: "Green-end process distinction, clipping and stacking records and separation from drying"
+  - id: "usda-wood-moisture-2021"
+    type: "handbook"
+    reference: "[Bergman, USDA Forest Products Laboratory, Wood Handbook, FPL-GTR-282, Chapter 13](https://research.fs.usda.gov/treesearch/62261)"
+    used_for: "Moisture basis, sampling, oven-dry determination and instrument limitations"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:35732ffa7a55b6e024551c9e1bcc6b3e5999d842b366e144daede1030a6af363"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6675"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6675
+          line: 57
+          column: 1
+        end:
+          offset: 9245
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned debarked softwood blocks, cut to peeling length and already conditioned, accepted into custody against the job specification |\n| starting_condition_role | Physical customer input available to the toll service after upstream block preparation and conditioning |\n| product_classification_scope | Fee-based rotary peeling of the customer's conditioned blocks into accepted clipped, sorted and stacked green sheets |\n| recursive_input_rule | Same-order reclipping, regrouping, internal routing and held stacks remain in work in process until first acceptance or disposition. Reconcile returned or reissued material by original lot. |\n| upstream_dataset_requirement | Connect applicable operator inputs and waste treatment once. The customer separately links conditioned stock supply and logistics using matching product specification, moisture state and the single toll service result. |\n| disclosure | Report ownership and fee, contracted specification, intake and handoff points, isolated line loads, cohort and acceptance, measurement coverage, rework, residual destinations and responsibility, and uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_custody_fee` | contract and customer material | Verify that the customer owns the physical blocks and released sheets. Trace fees and title, lot intake and the receiving party's custody signoff. Where stock is bought by the customer or conditioned on the same premises, account for its supply and conditioning outside the peeling gate. | `unsd-cpc3-veneer-services-2025`; `corrim-western-plywood-2025` |\n| `boundary_green_end` | green end and integrated sites | Include attributable receiving, staging, on-site electric moves, rotary peeling, clipping, green sorting and stacking, inspection, same-job rework, cleanup and residual segregation through the first accepted green handoff. Segregate conditioning, dryers, bonding and panel manufacturing on integrated sites. | `corrim-western-plywood-2025`; `usda-fpl-plymap-1990` |\n| `boundary_source_transfer` | process evidence and quantitative inputs | Use the western plywood survey's operation map and PLYMAP's green-end distinction as process evidence. Obtain electricity, output volume, yield, moisture and residual amounts from the site cohort. Integrated mill totals and simulation assumptions have different boundaries and bases. | `corrim-western-plywood-2025`; `usda-fpl-plymap-1990` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 47
+          text: "# Toll rotary peeling of green softwood veneer"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6675
+              line: 57
+              column: 1
+            end:
+              offset: 6696
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21541"
+      family: "allocation"
+      span:
+        start:
+          offset: 21541
+          line: 316
+          column: 1
+        end:
+          offset: 23217
+          line: 324
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_measured_line_load` | common line and support electricity | Submeter or subdivide first. Partition the residual metered load using time in measured equipment power states and actual cohort occupancy for every competing load on that interval. Include documented setup, idle and cleanup shares. Reconcile disjoint branch measurements plus all residual shares with the parent meter. An unsupported material share leaves the inventory incomplete. | `corrim-western-plywood-2025`; `usda-fpl-plymap-1990` |\n| `allocate_single_service` | fee-based service and accepted veneer custody | Attribute covered work including failed runs and rework to the fulfilled service cohort. Record the returned physical material as customer custody. Attach the service to the matching customer goods model once and include upstream stock supply separately once. | `unsd-cpc3-veneer-services-2025` |\n| `classify_green_residuals` | cores, clippings and rejected sheets | Retained stock and recoverable material circulated within the same order stay in the site ledger. Track actual usable transfers and wastes separately with title, specification or status, destination and responsibility. For a genuine additional productive output, first subdivide attributable activities then apply the study's documented allocation method and sensitivity to any shared burden. A sale, storage, possible fuel use or waste transfer alone supplies no avoided-burden credit. Link actual treatment once at the responsibility boundary. | `corrim-western-plywood-2025`; `usda-fpl-plymap-1990` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 47
+          text: "# Toll rotary peeling of green softwood veneer"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21541
+              line: 316
+              column: 1
+            end:
+              offset: 21581
+              line: 316
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32262"
+      family: "validation"
+      span:
+        start:
+          offset: 32262
+          line: 355
+          column: 1
+        end:
+          offset: 34489
+          line: 365
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_and_cutoffs` | Contract, site and model boundary | Verify the service fee and retained title, conditioning before intake, the accepted green handoff before drying, and isolation from stock planing, dryers and panel operations. Match the order and site meter cutoffs to the modeled cohort. | `unsd-cpc3-veneer-services-2025`; `corrim-western-plywood-2025` |\n| `validate_unique_net_volume` | Service denominator and signed release | Recompute positive accepted net green volume in cubic metres from dimensions, count and acceptance. Check specification, grade and actual green moisture and remove duplicates, pending stock and rejects. An accepted sheet after reclipping contributes its final net volume once. Ensure every exchange uses the same denominator. | `usda-fpl-plymap-1990`; `usda-wood-moisture-2021` |\n| `validate_wood_reconciliation` | Wood, rework and residuals | Check dry-basis stock closure and dry mass calculation by lot and moisture stratum. Require a documented fate, status and responsibility for each transfer, with separate tracking for cores, clippings and rejected sheets. Require evidence and justified tolerances for any material difference. | `corrim-western-plywood-2025`; `usda-wood-moisture-2021` |\n| `validate_measured_electricity` | Site meters and shared load | Check measured interval kWh, meter nesting and state-based shares. Reconcile loads once and confirm the energy conversion where used. Missing material loads, overlapping meters or unsupported shared-load attribution make coverage incomplete. | `corrim-western-plywood-2025`; `usda-fpl-plymap-1990` |\n| `validate_identity_and_model_links` | Reference and all used exchanges | Verify the service and each actual exchange's identity, property, unit and provider before linking. Check that wood procurement, service, custody handoff and residual treatment represent distinct roles and are counted once. Report unresolved identities and important evidence gaps in completeness; withhold a qualified downstream dataset where a required check is unresolved. | `unsd-cpc3-veneer-services-2025`; `corrim-western-plywood-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 47
+          text: "# Toll rotary peeling of green softwood veneer"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32262
+              line: 355
+              column: 1
+            end:
+              offset: 32284
+              line: 355
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_custody_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_6675"
+      source_span:
+        start:
+          offset: 7988
+          line: 72
+          column: 1
+        end:
+          offset: 8403
+          line: 72
+          column: 416
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_green_end"
+      identity_kind: "explicit"
+      unit_id: "normative_6675"
+      source_span:
+        start:
+          offset: 8404
+          line: 73
+          column: 1
+        end:
+          offset: 8827
+          line: 73
+          column: 424
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_source_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_6675"
+      source_span:
+        start:
+          offset: 8828
+          line: 74
+          column: 1
+        end:
+          offset: 9243
+          line: 74
+          column: 416
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_measured_line_load"
+      identity_kind: "explicit"
+      unit_id: "normative_21541"
+      source_span:
+        start:
+          offset: 21654
+          line: 320
+          column: 1
+        end:
+          offset: 22166
+          line: 320
+          column: 513
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_21541"
+      source_span:
+        start:
+          offset: 22167
+          line: 321
+          column: 1
+        end:
+          offset: 22541
+          line: 321
+          column: 375
+    - pointer: "/allocation_rules/2"
+      rule_id: "classify_green_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_21541"
+      source_span:
+        start:
+          offset: 22542
+          line: 322
+          column: 1
+        end:
+          offset: 23215
+          line: 322
+          column: 674
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope_and_cutoffs"
+      identity_kind: "explicit"
+      unit_id: "normative_32262"
+      source_span:
+        start:
+          offset: 32357
+          line: 359
+          column: 1
+        end:
+          offset: 32731
+          line: 359
+          column: 375
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_unique_net_volume"
+      identity_kind: "explicit"
+      unit_id: "normative_32262"
+      source_span:
+        start:
+          offset: 32732
+          line: 360
+          column: 1
+        end:
+          offset: 33185
+          line: 360
+          column: 454
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_wood_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_32262"
+      source_span:
+        start:
+          offset: 33186
+          line: 361
+          column: 1
+        end:
+          offset: 33602
+          line: 361
+          column: 417
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_measured_electricity"
+      identity_kind: "explicit"
+      unit_id: "normative_32262"
+      source_span:
+        start:
+          offset: 33603
+          line: 362
+          column: 1
+        end:
+          offset: 33968
+          line: 362
+          column: 366
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_identity_and_model_links"
+      identity_kind: "explicit"
+      unit_id: "normative_32262"
+      source_span:
+        start:
+          offset: 33969
+          line: 363
+          column: 1
+        end:
+          offset: 34487
+          line: 363
+          column: 519
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6675"
+      source_span:
+        start:
+          offset: 6675
+          line: 57
+          column: 1
+        end:
+          offset: 6696
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6675"
+      source_span:
+        start:
+          offset: 6724
+          line: 61
+          column: 1
+        end:
+          offset: 7915
+          line: 68
+          column: 229
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21541"
+      source_span:
+        start:
+          offset: 21541
+          line: 316
+          column: 1
+        end:
+          offset: 21581
+          line: 316
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32262"
+      source_span:
+        start:
+          offset: 32262
+          line: 355
+          column: 1
+        end:
+          offset: 32284
+          line: 355
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:35732ffa7a55b6e024551c9e1bcc6b3e5999d842b366e144daede1030a6af363"
+  generated_content_sha256: "sha256:934e43cadbdd3157825996f037c69b64f25f4751c5d4dfe7e52585f36a0a2ad7"

@@ -1,0 +1,71 @@
+{
+  "code": "88165",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "e8af3cccaaf50311af396d3aaae61a423a1fef67",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/cocoa-chocolate-and-sugar-confectionery-manufacturing-services",
+  "fileSha256": {
+    "manifest.yaml": "2db4aa808111a92dadc9faa95117d3de4e4ba08192fe691108e27525764c5190",
+    "pcr.en-US.md": "aa466a0871a6253b0b2716e22f959455e257124a2b7f54a57f10507b8767b616",
+    "pcr.zh-CN.md": "ab3db8047e72b8fa62f2d7559b3cd2a8e5ee5e76e50e4a749de02b654931bbab",
+    "structured.yaml": "da63fbcfa546d7d099de7b74ad13a42a01a7fd22fdcb0d417218b50f3ce3aa1b"
+  },
+  "boundary": "Continuously customer-owned dried whole cocoa beans converted by a paid toll service into unsweetened non-alkalized unpressed cocoa mass. The denominator remains the first verified positive kg of net accepted cocoa mass at the processor gate.",
+  "methods": [
+    "roaster_natural_gas, cp_gas_combustion and calc_gas_supply use the cohort-attributed burned gas plus documented noncombustion losses for upstream fuel, and actual burned gas alone for combustion activity. Gas loss fate is accounted for separately and unused quantities and unrelated users are excluded.",
+    "calc_stationary_release and cp_direct_release bind each species to actual fuel grade, unit, controls, duty and evidence in compatible volume, mass or heat units. Fossil and biogenic CO2 remain distinct. CH4 and N2O have collection-linked cards. Material CO and separately resolved NO or NO2 need compatible evidence.",
+    "calc_outlet_release counts a species total once in its covered stack and interval, or sums independently supported disjoint contributions. PM10 uses matched particle-size and fraction evidence. roast_acetic_acid requires species-specific final-outlet data or a demonstrably compatible factor for that configuration and outlet. Bypasses and separately emitted gas losses use evidenced coverage."
+  ],
+  "sources": [
+    {
+      "id": "epa-ap42-natural-gas-combustion",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+      "locator": "October 2026, sections 1.4.2-1.4.4 and Tables 1.4-1 and 1.4-2",
+      "judgment": "Boilers and furnaces provide evidence for stationary natural-gas GHG and other pollutant mechanisms, fuel basis and controls. Applicability to a specific roaster, boiler or oxidizer remains conditional. Aggregate NOx cannot establish separate NO or NO2."
+    },
+    {
+      "id": "ipcc-2006-stationary-combustion",
+      "url": "https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf",
+      "locator": "Volume 2, Chapter 2, sections 2.3.1.1-2.3.1.3, Equations 2.1 and 2.3, and section 2.3.3.4",
+      "judgment": "Fuel burned times a compatible stationary emission factor and different factors by fuel and technology. Physical fuel-origin split for joint combustion of fossil and biofuel. No inventory factors or ranges transferred."
+    },
+    {
+      "id": "pa-dep-blommer-cocoa-roast-ract",
+      "url": "https://files.dep.state.pa.us/Air/AirQuality/AQPortalFiles/Permits/RACT/RACT%20II%20is%20RACT%20III/Blommer%20Chocolate%20Co%20Greenville%20Plant/RACT%202%20equals%20R3%20Review%20memo%20Blommer%208.1.2023%20%28updated%29%20JR.pdf#page=13",
+      "locator": "PDF page 13, process-related VOC paragraph (lines 363-364 in the indexed text) and historical Method 25 discussion for source 109 (line 345)",
+      "judgment": "Primary site review identifies acetic acid among bean volatiles and liberation of volatile constituents when heated. Historical total VOC and different-plant estimates are not evidence for route-specific acetic-acid mass."
+    }
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "88165-author-r2-check.json",
+    "checkReceiptSha256": "f4d69ba2387c93310a1181e7b8e3351cd29fe4242b14e60100df6918eba6699b",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 48,
+      "performed": 97,
+      "skipped": 0
+    },
+    "warnings": 22,
+    "amountRangeWarnings": 22
+  },
+  "remainingEvidence": [
+    "Actual site configuration and matched lot records, gas composition and heating value, burner use, losses and loss fate, outlet condition, compatible method or factors and pollutant/speciation measurements. No normal quantities or ranges adopted.",
+    "Native exchange and service UUIDs remain unresolved. The public CLI search for Acetic acid returned SUPABASE_OAUTH_LOGIN_REQUIRED. The manifest lists specific missing native flow and relevant quantity evidence by amended row.",
+    "Independent factual acceptance remains with the controller. The check is scoped to the current PCR."
+  ],
+  "previousAuthorCommit": "4cd5246a4a6c992a8f9982246121170eaae49554",
+  "previousAuthorEvidence": "88165-author.json",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "reviewRepair": "calc_gas_supply accepts burner meter readings only in evidenced active firing intervals with downstream unburned pathways reconciled. Document and remove unburned purges, bypass diversions and unused returns from actual combustion. If needed, use the documented fuel reconciliation with the same exclusions. cp_gas_combustion and validate_air_inventory require compatible evidence. Attributable unburned losses remain in upstream supply and their fate is recorded separately.",
+  "sourceAccessRecheck": {
+    "ipccChapterArchive": "Verified full 47-page document today, with the amount of fuel combusted as activity in section 2.3.1 and equations 2.1 and 2.3. No DOI is shown in the publisher's index.",
+    "ipccCurrentIndex": "https://www.ipcc-nggip.iges.or.jp/guidelines/2006gl/vol2",
+    "ipccCurrentIndexDownload": "https://www.ipcc-nggip.iges.or.jp/wp-content/uploads/2026/02/V2_2_Ch2_Stationary_Combustion.pdf",
+    "ipccCurrentIndexDownloadStatus": "Unavailable in web tools and returned HTTP 403 on direct fetch. PCR retains the verified institute archive chapter URL.",
+    "otherSources": "EPA AP-42 and Pennsylvania DEP site memo reopened at the exact cited URLs."
+  }
+}

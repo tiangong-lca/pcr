@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-other-goods-n-e-c
 title:
-  en-US: "Maintenance and repair services of other goods n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: "Workshop puncture repair by inner tube replacement on conventional bicycles"
+  zh-CN: "常规自行车内胎更换式扎胎车间修理服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,49 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "87290"
     title: "Maintenance and repair services of other goods n.e.c."
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope_note: "The CPC 3.0 explanatory notes (p. 471) expressly include bicycle repair. This scope covers one accepted workshop tube replacement and same-bicycle handback. Consult the canonical CPC mapping for the separate acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  identity_evidence:
+    evidence_kind: historical_authenticated_direct_read
+    evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/flowproperties/3"
+    unit_group_evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/unitgroups/3"
+    evidence_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    fresh_remote_verification: false
+    semantic_basis: "The count property and its linked unit group support item as the singular alias of Item(s). The counted object is one accepted repair episode."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: replacement_tube
+        reason_code: lookup_unavailable
+        explanation: "A direct read of a specific compatible replacement tube flow is unavailable. The retained evidence for a broader tyre and tube category does not establish this part identity."
+      - row_id: workshop_electricity
+        reason_code: lookup_unavailable
+        explanation: "The correct low-voltage supply identity depends on the shop's actual grid geography and native provider evidence."
+      - row_id: supplied_air
+        reason_code: lookup_unavailable
+        explanation: "An exact external compressed-air product flow and its supported reference conditions are unverified."
+      - row_id: accepted_repair
+        reason_code: lookup_unavailable
+        explanation: "An authenticated direct read has not confirmed a service flow with this specific accepted repair scope and reference basis."
+      - row_id: discarded_tube
+        reason_code: lookup_unavailable
+        explanation: "An exact discarded bicycle tube flow matched to the observed material and custody route is unverified."
+      - row_id: discarded_carton
+        reason_code: lookup_unavailable
+        explanation: "An exact paperboard carton waste flow matched to the observed disposal stream is unverified."
+    evidence:
+      - "A site dataset requires an episode roster with passing check and acceptance records, matched part issues and returns, actual meter and inflation activity evidence, and residual disposition and receiver records. Public shop menus support scope only."

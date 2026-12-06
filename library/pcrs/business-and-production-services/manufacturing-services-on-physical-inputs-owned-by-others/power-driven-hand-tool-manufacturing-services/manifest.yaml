@@ -1,37 +1,82 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.power-driven-hand-tool-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.power-driven-hand-tool-manufacturing-services"
 title:
-  en-US: "Power-driven hand tool manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract assembly of customer-owned handheld electric drills"
+  zh-CN: "客户自有手持式电钻来料装配服务"
+version: "0.1.0"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88768"
     title: "Power-driven hand tool manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  scope_note: "Fee-paid factory assembly of a new ordinary non-impact handheld electric drill from customer-owned prepared motor-drive and housing articles, with the customer retaining title through first documented factory acceptance and physical handback. The canonical classification relation and decision are governed by classifications/mappings/cpc-3.0-to-pcr.yaml."
+  evidence_limits: "Published sources support the goods classification and demonstrate workshop assembly offers using customer parts, hybrid supply for a power-tool order and paid external processing of parts. They do not establish an exact completed drill lot with continuous customer title, a separately paid conversion charge and first accepted physical return. Require matched primary shop records for each dataset. No transferable factory inventory range is established."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "No directly verified dedicated fee-paid drill assembly service flow with a compatible item basis was identified."
+  unresolved_flow_uuids:
+    - row_id: "motor_drive_in"
+      flow_name: "Customer-owned prepared electric drill motor-drive assembly"
+      reason: "Verify the prepared article, actual configuration and matching identity."
+    - row_id: "housing_in"
+      flow_name: "Customer-owned prepared molded drill housing assembly"
+      reason: "Verify the molded housing article and documented material and configuration."
+    - row_id: "grid_electricity"
+      flow_name: "Purchased grid electricity at the assembly workshop"
+      reason: "Verify the site supply, region, voltage and boundary."
+    - row_id: "carton_in"
+      flow_name: "Corrugated shipping box supplied to the workshop"
+      reason: "Verify the actual grade, packaging format and reuse state."
+    - row_id: "drill_conversion_service"
+      flow_name: "Contract assembly service for an accepted customer-owned handheld electric drill"
+      reason: "No directly verified dedicated paid assembly service flow with a compatible item basis was identified."
+    - row_id: "drill_custody_out"
+      flow_name: "Accepted customer-owned complete handheld electric drill"
+      reason: "Verify the exact complete physical drill and accepted configuration separately from the service."
+    - row_id: "motor_drive_return"
+      flow_name: "Unused customer-owned prepared electric drill motor-drive assembly"
+      reason: "Verify the native product identity and usable return condition."
+    - row_id: "housing_return"
+      flow_name: "Unused customer-owned prepared molded drill housing assembly"
+      reason: "Verify the native product identity and usable return condition."
+    - row_id: "carton_out"
+      flow_name: "Corrugated shipping box handed back with the drill"
+      reason: "Verify actual outbound box identity and transfer state."
+    - row_id: "rejected_drill_waste"
+      flow_name: "Discarded complete handheld electric drill"
+      reason: "Verify waste identity, actual article state and receiver destination."
+updated_at_utc: "2026-11-30T17:38:07.285Z"

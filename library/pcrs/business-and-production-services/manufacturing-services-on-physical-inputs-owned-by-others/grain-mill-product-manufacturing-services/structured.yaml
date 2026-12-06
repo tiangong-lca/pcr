@@ -1,10 +1,1059 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88161"
-  title: "Grain mill product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.grain-mill-product-manufacturing-services"
+  classification_refs: "CPC 3.0 88161, narrower scope within grain mill product manufacturing services (unsd-cpc3-manufacturing-services-2025)"
+  covered_products: "Completed dry roller milling service for customer-owned common wheat, with bulk refined flour accepted at the mill gate"
+  excluded_products: "Operator-owned flour manufacturing, contracts transferring a useful fraction to the mill as payment, and the grain types, routes and finishing services excluded in section 1"
+  representative_product: "Fee-based conversion of precleaned common wheat into bulk refined flour with customer custody transfers reconciled by lot"
+  production_route: "Dry final cleaning, potable-water tempering, roller breaking and reduction, sifting and purification, dry holding and bulk loading"
+  market_state: "Completed conversion service at the mill gate, evidenced by the customer's acceptance of the bulk flour and documented disposition of all separated fractions"
+functional_unit:
+  what: "Completed fee-based dry roller milling service for customer-owned common wheat"
+  how_much: "Completed service per 1 kg of received processing-lot dry matter at accepted intake, including incoming impurities, net of material returned unprocessed"
+  how_well: "The bulk unfortified refined flour meets the contract's flour grade and acceptance criteria, with separately reconciled fractions and residues"
+  how_long_or_cycle: "One traceable lot or campaign from intake to accepted handover, including lot-attributable holding, start-up, run-out and rework"
+  reference_flow_link: "toll_milling_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_contract
+      applies_to: "eligibility and start/end"
+      rule: "Verify title from the tolling agreement and separate the service invoice from the goods. Open the lot at accepted intake and close it at bulk flour handover and documented fraction or waste transfer. Exclude grain production, off-site inbound and onward goods transport, baking and flour use."
+      source_ids:
+        - unsd-cpc3-manufacturing-services-2025
+        - eu-pef-method-2021
+    - rule_id: boundary_site
+      applies_to: "on-site operations"
+      rule: "Include attributable wheat unloading and holding, final dry cleaning, water tempering, break and reduction rollers, separation, conveying, aspiration and filters, lot-related start-up, idle, run-out and rework, holding and bulk loading. Include releases at their actual source and residue management once according to responsibility."
+      source_ids:
+        - epa-ap42-flour-milling-2003
+        - eu-pef-method-2021
+    - rule_id: boundary_custody
+      applies_to: "interface with customer"
+      rule: "Maintain physical amounts for the custody ledger even when no material supplier links are made in the service model. Use custody records as separate balance evidence if a modelling format would connect these exchanges to upstream production or generate separate goods burdens. At the interface reconcile measured transfers, utility providers and treatment links; count each activity exactly once across the service and the customer's goods model."
+      source_ids:
+        - unsd-cpc3-manufacturing-services-2025
+        - eu-pef-method-2021
+boundary_abstraction:
+  declared_starting_condition: "Customer's precleaned, food-grade common wheat accepted at the mill intake before final dry cleaning and water tempering"
+  starting_condition_role: "Physical custody input with prior wheat production, precleaning, storage and off-site transport accounted for by the customer"
+  product_classification_scope: "Outsourced toll dry roller milling for a fee, with customer title to grain and useful outputs. The flour and separated useful fractions are material handovers alongside the completed service."
+  recursive_input_rule: "Keep same-lot returns to earlier milling stages inside the service boundary. The purchased service is linked once by the customer. An additional dataset covering any of the same mill operations would duplicate that link."
+  upstream_dataset_requirement: "Link grid electricity, supplied water and actual service-attributable residue transport and treatment once, in the party model that accounts for each activity. Keep customer-owned wheat supply and transport in the customer's material chain."
+  disclosure: "Provide the exact intake and dispatch points, contract responsibilities, energy and water meter coverage, mass balance, destinations and treatment responsibility, and any excluded activities or material data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll dry roller milling service for common wheat"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "customer title to wheat and useful outputs"
+    - "fee-based contract and its operations"
+    - "common-wheat intake grade"
+    - "intake-lot moisture and incoming impurity basis"
+    - "roller and dry-cleaning route"
+    - "unfortified bulk refined flour grade and acceptance criteria"
+    - "mill gate and campaign coverage"
+    - "received processing-lot dry matter basis including impurities and deducting unprocessed returns"
+    - "useful-fraction and residue destinations"
+    - "responsibility for utilities and residue treatment"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_throughput
+    applies_to: "completed service reference and inventory"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use 1 kg reference flow per 1 kg of received processing-lot dry matter. Weigh accepted lots net of tare and measure their moisture before final cleaning and tempering. Include all incoming dry solids in the accepted lots, including impurities later removed during cleaning. Exclude loads rejected at intake and deduct the dry solids, including impurities, of any portion returned before processing. Exclude added tempering water and count each received quantity once."
+  - id: moisture_basis
+    applies_to: "intake lots, flour, fractions, residues and stock changes"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg; wet-basis moisture fraction"
+    rule: "Pair each net wet mass with a representative wet-basis moisture fraction for the same material. Calculate dry solids as net wet mass multiplied by one minus that fraction. If only grain moisture is measured, use separately measured constituent masses and moisture for mixed intake and unprocessed returns. Use documented dry mass for demonstrably dry inorganic material. Include added tempering water only in the wet and water balances."
+  - id: meter_basis
+    applies_to: "electricity and tempering water"
+    required_property_ref:
+      name: "Energy or mass"
+      uuid: ""
+    required_unit: "kWh or kg"
+    rule: "Preserve unrounded meter readings and original units. For a volumetric water meter convert to mass using a documented density and temperature basis. Retain electricity in kWh or convert using 1 kWh = 3.6 MJ."
+process_map:
+  - id: intake_cleaning
+    name: "Intake and final dry cleaning"
+    inclusion: "required"
+    inclusion_condition: "Every covered lot"
+    role: "grain custody and screenings"
+    quantitative_reference: "kg wet mass and kg dry matter of accepted intake lots, including impurities"
+  - id: tempering
+    name: "Water tempering"
+    inclusion: "required"
+    inclusion_condition: "Every covered lot"
+    role: "grain conditioning"
+    quantitative_reference: "kg tempered grain released to first break"
+  - id: milling_sieving
+    name: "Roller milling and separation"
+    inclusion: "required"
+    inclusion_condition: "Every covered lot"
+    role: "staged grinding, sifting and purification"
+    quantitative_reference: "kg flour and separately measured fractions"
+  - id: bulk_handover
+    name: "Bulk handover and service completion"
+    inclusion: "required"
+    inclusion_condition: "Every covered lot"
+    role: "closed customer custody and service acceptance"
+    quantitative_reference: "1 kg reference flow"
+  - id: shared_operations
+    name: "Attributable utilities and air control"
+    inclusion: "required"
+    inclusion_condition: "Every covered lot"
+    role: "meter attribution and deduplicated controlled releases"
+    quantitative_reference: "1 kg reference flow"
+process_inventory:
+  - id: intake_cleaning
+    label: "Intake and final dry cleaning"
+    inputs:
+      product:
+        - row_id: accepted_common_wheat
+          role: "Customer grain intake"
+          name: "Precleaned common wheat"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the accepted customer lot including incoming impurities before final cleaning. Retain the moisture basis for the full lot and reconcile unprocessed returns separately."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unprocessed_wheat_return
+          role: "Unprocessed customer wheat returned"
+          name: "Unprocessed precleaned common wheat"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh and measure moisture separately for any portion of accepted intake returned before processing. Deduct its full dry mass, including impurities in that portion, in dry_throughput."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-manufacturing-services-2025
+            ranges: []
+      waste:
+        - row_id: discarded_grain_screenings
+          role: "Grain screenings for treatment"
+          name: "Dry wheat screenings sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the organic screenings stream when sent to waste treatment. Where a separately verified use exists, document it as a distinct customer handover."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+        - row_id: discarded_stones
+          role: "Stones from the destoner"
+          name: "Stone waste from wheat cleaning"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If collected separately, weigh the destoner reject and document its treatment route."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+        - row_id: discarded_ferrous_metal
+          role: "Ferrous debris from magnetic separation"
+          name: "Ferrous metal waste from wheat cleaning"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If collected separately, weigh the magnetic reject and document its actual treatment or recycling route."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+      elementary:
+        []
+  - id: tempering
+    label: "Water tempering"
+    inputs:
+      product:
+        - row_id: potable_tempering_water
+          role: "Supplied potable water for tempering"
+          name: "Potable water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use attributable dose or submeter records. Measure only water added to the process; moisture already in the grain is part of the grain balance."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: process_water_evaporation
+          role: "Water evaporated to air"
+          name: "Water vapor to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Where supported by moisture, dosing and stock records, quantify atmospheric water loss across the covered process. Report this as a water-balance estimate with the uncertainty and discharge compartment; use an explicit elementary exchange where the selected method requires it."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+  - id: milling_sieving
+    label: "Roller milling and separation"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: released_wheat_bran
+          role: "Wheat bran released for use"
+          name: "Wheat bran"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record bulk bran at actual handover, with wet-basis moisture, customer authorization, receiver and intended use."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+        - row_id: released_wheat_middlings
+          role: "Wheat middlings released for use"
+          name: "Wheat middlings"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separately collected middlings released outside the mill; middlings sent through the reduction rolls stay internal."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+      waste:
+        - row_id: discarded_wheat_bran
+          role: "Wheat bran sent to treatment"
+          name: "Discarded wheat bran"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only to the separately recorded amount removed as waste, with actual treatment and responsibility documented."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: discarded_wheat_middlings
+          role: "Wheat middlings sent to treatment"
+          name: "Discarded wheat middlings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only to the separately recorded amount removed as waste, with actual treatment and responsibility documented."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        []
+  - id: bulk_handover
+    label: "Bulk handover and service completion"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: toll_milling_service_out
+          role: "Completed toll milling service"
+          name: "Toll dry roller milling service for common wheat"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use a service-class product flow with a mass property based on received processing-lot dry matter. Release it only for a completed service with conforming flour and reconciled fractions."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-manufacturing-services-2025
+            ranges: []
+        - row_id: accepted_bulk_flour
+          role: "Accepted bulk flour handed over"
+          name: "Bulk refined common wheat flour"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net actual-moisture flour at bulk transfer with lot, grade and acceptance evidence. It is a customer custody transfer."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: shared_operations
+    label: "Attributable utilities and air control"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Grid electricity attributable to the service"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual electricity for the covered operations, from receiving through bulk load-out, with an appropriate provider and voltage at each linked site."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_wheat_cleaning_dust
+          role: "Separately discarded wheat-cleaning aspiration dust"
+          name: "Captured wheat-cleaning aspiration-dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only dust collected by final dry cleaning before tempering and transferred separately to an evidenced waste receiver. Keep it separate from flour dust, air releases and internal reuse. Dust sent in the same weighed load as screenings is included once in the screenings total."
+          amount:
+            expression: "Matched as-received kg of separately transferred wheat cleaning dust divided by the positive accepted processing-lot dry matter D in kg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+        - row_id: discarded_flour_dust
+          role: "Captured flour dust sent to treatment"
+          name: "Captured flour dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Report collector catch removed as waste. Record reuse within the lot as an internal return, and only report uncaptured atmospheric release in the elementary row."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+      elementary:
+        - row_id: filterable_particulate_to_air
+          role: "Filterable particulate released to air"
+          name: "Total filterable particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use attributable post-control releases. Before linkage select the measured size definition and air subcompartment; use a disjoint size split when required by the impact method."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_service_activity
+    applies_to: "joint equipment and utilities"
+    rule: "Use direct meters or dedicated time windows for each step and lot first. For a shared electricity meter, partition only the unassigned remainder using compatible equipment duty time weighted by measured operating power. Document attributable idle, run-out and cleaning and reconcile resulting totals to the same meter and interval. If the driver cannot explain a material share, flag a primary-data gap."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: retain_single_service
+    applies_to: "contracted conversion service"
+    rule: "Keep the complete covered conversion burden on the service output. Track accepted bulk flour and all useful fractions as separate customer material handovers. The service fee establishes the type of transaction; neither invoice shares nor milling fractions partition the single service result."
+    source_ids:
+      - unsd-cpc3-manufacturing-services-2025
+      - eu-pef-method-2021
+  - rule_id: customer_product_partition
+    applies_to: "downstream flour and useful fractions"
+    rule: "In a separate customer goods model, link the service once using the measured received processing-lot dry matter D for the applicable lots. Link the customer's upstream wheat once. Preserve the whole balance before applying the customer's applicable product allocation. Trace separately measured burdens to the relevant outputs first, then apply a documented, relevant physical relationship or the applicable method's fallback to residual joint burdens. Report basis and shares; leave modelling incomplete when a material joint allocation lacks evidence."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: distinguish_use_and_waste
+    applies_to: "bran, released middlings and residues"
+    rule: "Require a quantity, condition, receiver and documented intended use before classifying a fraction as a useful output; track waste by actual treatment route and responsible party. Keep captured dust, air releases and internally recirculated material separate. Do not credit feed substitution in the toll service or count a waste treatment link again in the goods model."
+    source_ids:
+      - epa-ap42-flour-milling-2003
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: record_intake
+      process_id: "intake_cleaning"
+      flow_role: "accepted intake lots including impurities"
+      record_type: "weigh tickets and moisture tests"
+      raw_fields: "lot id; gross; tare; grade; acceptance; net rejected and unprocessed-return mass; wet-basis moisture and the material it represents; constituent wet masses and moisture or documented dry masses if measured separately; clean-grain mass and moisture if extraction yield is reported"
+      collection_method: "Weigh accepted intake before final cleaning and tempering and weigh unprocessed returns separately on a calibrated scale. Obtain representative wet-basis moisture for each weighed mixture or measure its constituents separately. If reporting extraction yield, separately weigh and sample clean wheat feed at the final dry-cleaning outlet before tempering."
+      unit: "kg; mass fraction"
+      frequency: "delivery and return; per lot for clean-grain measurement when used"
+      temporal_coverage: "complete covered lots"
+      site_scope: "identified intake scale and silo; clean-grain measurement point when used"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration evidence, intake tickets, traceable moisture results and constituent or return records"
+    - protocol_id: record_water
+      process_id: "tempering"
+      flow_role: "tempering water"
+      record_type: "dosing or submeter log"
+      raw_fields: "opening and closing readings; lot; density if volumetric; dosing interval; line"
+      collection_method: "Read calibrated dosing meters and reconcile doses against supply for the same period"
+      unit: "kg or m3"
+      frequency: "each tempering batch"
+      temporal_coverage: "same lot or campaign"
+      site_scope: "tempering line"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "meter checks, dose and supply reconciliation"
+    - protocol_id: record_outputs
+      process_id: "milling_sieving"
+      flow_role: "released physical fractions and stock"
+      record_type: "weigh tickets, moisture tests and bin logs"
+      raw_fields: "input lot; stream; wet mass; moisture; opening and closing stock; any internal return; receiver; intended use"
+      collection_method: "Reconcile stage records to calibrated scales, representative moisture tests and customer-approved transfer documents"
+      unit: "kg; mass fraction"
+      frequency: "lot, dispatch or inventory cut"
+      temporal_coverage: "status at intake and close"
+      site_scope: "mill and dispatch silos"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "scale calibration, sample records, bin logs and destination evidence"
+    - protocol_id: record_residues
+      process_id: "shared_operations"
+      flow_role: "residues to treatment"
+      record_type: "container weights and transfer records"
+      raw_fields: "lot; stream; net mass; moisture or validated dry mass; handling route; receiver; responsible party"
+      collection_method: "Weigh by stream, reconcile captured material to return or removal records, and verify off-site transfer separately. Record collector ID and cleaning stage, gross and tare, moisture sampling, collector catch, reuse, separately confirmed waste transfer and whether screenings weight includes catch."
+      unit: "kg; mass fraction"
+      frequency: "each measured disposal or return"
+      temporal_coverage: "same campaigns through disposition"
+      site_scope: "cleaning and dust collection areas"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "weights, dust collector logs and treatment tickets"
+    - protocol_id: record_service
+      process_id: "bulk_handover"
+      flow_role: "completed service"
+      record_type: "title, work order and release records"
+      raw_fields: "work order; client; terms; fee; lot id; grade criteria; test result; acceptance date; recipient; return and waste disposition; received processing-lot dry matter D"
+      collection_method: "Match purchase order, site records, test results, release records and disposition to the same lots and record D from dry_throughput"
+      unit: "kg received processing-lot dry matter"
+      frequency: "each completed lot"
+      temporal_coverage: "intake to accepted handover"
+      site_scope: "covered service line"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "signed contract, lot acceptance and open-lot reconciliation"
+    - protocol_id: record_power
+      process_id: "shared_operations"
+      flow_role: "grid electricity"
+      record_type: "meter and duty logs"
+      raw_fields: "interval kWh; hierarchy of meters; lot times; measured load; idle, cleaning and rework times"
+      collection_method: "Use meter hierarchy and time records to isolate attributable electricity and reconcile to main meter for same time window"
+      unit: "kWh"
+      frequency: "by lot or time interval"
+      temporal_coverage: "same campaign; account for start-up and run-out"
+      site_scope: "all included operations, including dust collection and loading"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "meter calibration, time log and remainder allocation record"
+    - protocol_id: record_air
+      process_id: "shared_operations"
+      flow_role: "filterable dust emitted to air"
+      record_type: "source tests or engineering calculation"
+      raw_fields: "source; compartment; controlled or fugitive release; test method; concentration; flow; run time or factor and activity; moisture if relevant"
+      collection_method: "Prefer representative controlled emission measurements, estimate remaining sources only using justified matching control and activity bases"
+      unit: "kg particulate matter"
+      frequency: "representative source conditions, updated after changes"
+      temporal_coverage: "same lot or representative campaign"
+      site_scope: "each stack and relevant fugitive source"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "test report or source-specific factor and activity verification"
+  calculation_rules:
+    - id: dry_throughput
+      applies_to: "toll_milling_service_out"
+      rule: "For completed lots, D equals the sum of accepted intake dry masses minus the sum of dry masses of portions returned before processing. Calculate both at their respective measured moisture bases under moisture_basis, with incoming impurities included. Require D to be positive. Reconcile opening and closing stocks by lot so each eligible quantity is counted once upon completion. Keep final-cleaning rejects in the received dry mass and record them as separate outputs. Internal rework adds no throughput."
+      inputs:
+        - record_intake
+        - record_service
+      output: "received processing-lot dry matter D in kg"
+      source_ids:
+        - unsd-cpc3-manufacturing-services-2025
+        - eu-pef-method-2021
+    - id: inventory_per_service
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable exchange total for the same completed lots by D in kg, then report per 1 kg reference flow. Use the ratio of sums across lots. Retain attributable intake rejection, cleaning, scrap, rework and failed-pass burdens in the numerators without adding throughput. Reconcile open and cancelled work and its burdens separately."
+      inputs:
+        - D
+        - "attributable exchange totals"
+      output: "exchange per 1 kg reference flow"
+      source_ids:
+        - eu-pef-method-2021
+    - id: solids_water_balance
+      applies_to: "intake lots, water, outputs and inventories"
+      rule: "Reconcile inputs plus opening stocks against external outputs plus closing stocks and actual or supported estimated losses on wet-mass, dry-solids and water bases. Record cleaning rejects and unprocessed returns as distinct outputs. Calculate each water mass as net mass multiplied by the corresponding wet-basis moisture fraction, add tempering water, and identify evaporation separately. Retain signed residuals and their uncertainty. Establish a site-specific tolerance from scale, sampling and meter uncertainties, and investigate discrepancies beyond it before use. Keep dry-solids residual separate from inferred evaporation. Calculate received-lot flour recovery as accepted flour dry mass divided by D. If reporting clean-grain flour extraction yield, divide the corresponding dry flour mass by independently measured clean-wheat dry mass after final dry cleaning and before tempering, matched to the same flour and lots. Keep D as the service denominator."
+      inputs:
+        - D
+        - record_intake
+        - record_water
+        - record_outputs
+        - record_residues
+        - record_air
+      output: "lot balance, residual, estimates, received-lot flour recovery and, where separately measured, clean-grain flour extraction yield"
+      source_ids:
+        - epa-ap42-flour-milling-2003
+        - eu-pef-method-2021
+    - id: weigh_wheat_cleaning_dust
+      applies_to: "discarded_wheat_cleaning_dust"
+      rule: "Subtract measured tare from gross transfer weight. Sum verified separate transfers and reconcile opening holdings and catch against closing holdings, reuse, and catch mixed with screenings. Allocate a shared collector using documented causal use and reconcile all shares. Report attributable net mass divided by D. For the dry-solids ledger use the same net mass multiplied by one minus its measured wet-basis moisture fraction. Count a mixed screenings transfer once at its combined weight."
+      inputs:
+        - record_residues
+        - dry_throughput
+        - solids_water_balance
+      output: "kg as received per kg processing-lot dry matter and dry kg for the solids reconciliation"
+      source_ids:
+        - epa-ap42-flour-milling-2003
+  data_quality_requirements:
+    - id: quality_contract_chain
+      applies_to: "covered lots"
+      requirement: "Verify title and match completed lots across the contract, intake and unprocessed-return weighing and moisture records, impurity accounting, flour moisture, fraction dispositions and acceptance record. Preserve a ledger of excluded or open lots and their assigned activities."
+      evidence: "signed agreement, acceptance record and custody ledger"
+    - id: quality_mass_meter
+      applies_to: "balance and utility shares"
+      requirement: "Show measured share, estimate coverage, meter reconciliation, dry and wet closure and sensitivity of attribution. Report missing or unresolved exchanges explicitly."
+      evidence: "signed reconciliation, calibration records, meter logs, uncertainty basis"
+    - id: quality_interface
+      applies_to: "downstream linkage"
+      requirement: "Provide a service handover with measured D, the incoming impurity and unprocessed-return treatment used to derive it, external transfer quantities and a responsibility register. Support treatment destinations and document each overlap check against the customer model."
+      evidence: "transfer record, evidence of actual use or treatment and dataset linkage record"
+validation_rules:
+  - rule_id: validate_eligibility
+    applies_to: "applicability and reference"
+    rule: "Require evidence of a fee-based common-wheat route, retained customer title, covered operations and accepted bulk flour. Require positive D under dry_throughput and a unique completed-service reference output."
+    source_ids:
+      - unsd-cpc3-manufacturing-services-2025
+      - epa-ap42-flour-milling-2003
+  - rule_id: validate_temporal_mass
+    applies_to: "amounts and moisture"
+    rule: "Check numerator and denominator against the same lots and boundaries. Verify moisture fractions match the weighed material, D includes dry impurities present at accepted intake and deducts dry mass returned before processing, and any reported extraction yield uses its own measured clean-grain denominator. Check scale calibration, wet-mass, dry-solids and water balances, stock changes, internal returns, and records for every excluded or rejected load. Flag unresolved residuals beyond the documented tolerance."
+    source_ids:
+      - epa-ap42-flour-milling-2003
+      - eu-pef-method-2021
+  - rule_id: validate_attribution
+    applies_to: "utility and residue accounting"
+    rule: "Reconcile submeters and allocation of shared load to the facility total, check source-specific air releases against accounted capture, and classify each off-site fraction once with destination and competent party. Missing evidence requires review; a missing record alone never establishes a zero."
+    source_ids:
+      - epa-ap42-flour-milling-2003
+      - eu-pef-method-2021
+  - rule_id: validate_no_duplicate_links
+    applies_to: "customer model handover"
+    rule: "Review the combined link list for grain supply, conversion, utilities, useful fractions and waste treatment. Require a single conversion link and no co-product substitution credit in the service. Keep unresolved database flow identities visible until verified."
+    source_ids:
+      - unsd-cpc3-manufacturing-services-2025
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for matched toll milling"
+  downstream_use: "Represent conversion in the customer goods model using measured kg of received processing-lot dry matter D, including incoming impurities and deducting unprocessed returns. Link customer material and agreed treatment burdens separately."
+  allowed_use: "Comparable grids, sites and contracts within the dry common-wheat roller route, bulk handover and stated quality and responsibility scope"
+  excluded_use: "Standalone wheat flour or bran product footprint, supplier-owned milling, wholemeal and other grain milling routes, packaged flour and cradle-to-gate wheat supply"
+  required_metadata: "Required reference qualifiers, gate coordinates, contract responsibilities, reporting period, flour and fraction amounts and destinations, and foreground/upstream provider links"
+  required_quality_disclosure: "Moisture and service-denominator bases, incoming impurity and unprocessed-return accounting, received-lot flour recovery basis and separately measured clean-grain basis if extraction yield is reported, data gaps, balance residuals, meter and emissions coverage, utility attribution and any excluded or separately linked activities"
+  update_trigger: "Change in ownership, contract scope, wheat or flour grade, process technology, utilities, emission control, treatment or handover conditions"
+data_sources:
+  - id: "unsd-cpc3-manufacturing-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473–474](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership, fee and outsourced-process test; subclass scope"
+  - id: "epa-ap42-flour-milling-2003"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42, §9.9.1 Grain Elevators and Processes, April 2003, wheat flour milling and Figure 9.9.1-2](https://www.epa.gov/sites/default/files/2020-10/documents/c9s0909-1.pdf)"
+    used_for: "Process decomposition, sources of particulate emissions and milling fractions; use source-specific factor applicability if estimating releases"
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1–3.2.2, 4.4.2 and 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Reference flow, data and multifunctionality principles as methodology support; application does not establish PEF conformity"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8967182a8a1615172d9e36f3dec20741a0681b2c6e15eb0127ec5be218757b0a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6043"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6043
+          line: 57
+          column: 1
+        end:
+          offset: 8894
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer's precleaned, food-grade common wheat accepted at the mill intake before final dry cleaning and water tempering |\n| starting_condition_role | Physical custody input with prior wheat production, precleaning, storage and off-site transport accounted for by the customer |\n| product_classification_scope | Outsourced toll dry roller milling for a fee, with customer title to grain and useful outputs. The flour and separated useful fractions are material handovers alongside the completed service. |\n| recursive_input_rule | Keep same-lot returns to earlier milling stages inside the service boundary. The purchased service is linked once by the customer. An additional dataset covering any of the same mill operations would duplicate that link. |\n| upstream_dataset_requirement | Link grid electricity, supplied water and actual service-attributable residue transport and treatment once, in the party model that accounts for each activity. Keep customer-owned wheat supply and transport in the customer's material chain. |\n| disclosure | Provide the exact intake and dispatch points, contract responsibilities, energy and water meter coverage, mass balance, destinations and treatment responsibility, and any excluded activities or material data gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_contract` | eligibility and start/end | Verify title from the tolling agreement and separate the service invoice from the goods. Open the lot at accepted intake and close it at bulk flour handover and documented fraction or waste transfer. Exclude grain production, off-site inbound and onward goods transport, baking and flour use. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n| `boundary_site` | on-site operations | Include attributable wheat unloading and holding, final dry cleaning, water tempering, break and reduction rollers, separation, conveying, aspiration and filters, lot-related start-up, idle, run-out and rework, holding and bulk loading. Include releases at their actual source and residue management once according to responsibility. | `epa-ap42-flour-milling-2003`; `eu-pef-method-2021` |\n| `boundary_custody` | interface with customer | Maintain physical amounts for the custody ledger even when no material supplier links are made in the service model. Use custody records as separate balance evidence if a modelling format would connect these exchanges to upstream production or generate separate goods burdens. At the interface reconcile measured transfers, utility providers and treatment links; count each activity exactly once across the service and the customer's goods model. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 277
+              line: 8
+              column: 66
+          text: "# Toll dry roller milling of common wheat into bulk refined flour"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6043
+              line: 57
+              column: 1
+            end:
+              offset: 6064
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22543"
+      family: "allocation"
+      span:
+        start:
+          offset: 22543
+          line: 376
+          column: 1
+        end:
+          offset: 24719
+          line: 385
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_service_activity` | joint equipment and utilities | Use direct meters or dedicated time windows for each step and lot first. For a shared electricity meter, partition only the unassigned remainder using compatible equipment duty time weighted by measured operating power. Document attributable idle, run-out and cleaning and reconcile resulting totals to the same meter and interval. If the driver cannot explain a material share, flag a primary-data gap. | `eu-pef-method-2021` |\n| `retain_single_service` | contracted conversion service | Keep the complete covered conversion burden on the service output. Track accepted bulk flour and all useful fractions as separate customer material handovers. The service fee establishes the type of transaction; neither invoice shares nor milling fractions partition the single service result. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n| `customer_product_partition` | downstream flour and useful fractions | In a separate customer goods model, link the service once using the measured received processing-lot dry matter D for the applicable lots. Link the customer's upstream wheat once. Preserve the whole balance before applying the customer's applicable product allocation. Trace separately measured burdens to the relevant outputs first, then apply a documented, relevant physical relationship or the applicable method's fallback to residual joint burdens. Report basis and shares; leave modelling incomplete when a material joint allocation lacks evidence. | `eu-pef-method-2021` |\n| `distinguish_use_and_waste` | bran, released middlings and residues | Require a quantity, condition, receiver and documented intended use before classifying a fraction as a useful output; track waste by actual treatment route and responsible party. Keep captured dust, air releases and internally recirculated material separate. Do not credit feed substitution in the toll service or count a waste treatment link again in the goods model. | `epa-ap42-flour-milling-2003`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 277
+              line: 8
+              column: 66
+          text: "# Toll dry roller milling of common wheat into bulk refined flour"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22543
+              line: 376
+              column: 1
+            end:
+              offset: 22583
+              line: 376
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34422"
+      family: "validation"
+      span:
+        start:
+          offset: 34422
+          line: 418
+          column: 1
+        end:
+          offset: 36284
+          line: 427
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | applicability and reference | Require evidence of a fee-based common-wheat route, retained customer title, covered operations and accepted bulk flour. Require positive D under `dry_throughput` and a unique completed-service reference output. | `unsd-cpc3-manufacturing-services-2025`; `epa-ap42-flour-milling-2003` |\n| `validate_temporal_mass` | amounts and moisture | Check numerator and denominator against the same lots and boundaries. Verify moisture fractions match the weighed material, D includes dry impurities present at accepted intake and deducts dry mass returned before processing, and any reported extraction yield uses its own measured clean-grain denominator. Check scale calibration, wet-mass, dry-solids and water balances, stock changes, internal returns, and records for every excluded or rejected load. Flag unresolved residuals beyond the documented tolerance. | `epa-ap42-flour-milling-2003`; `eu-pef-method-2021` |\n| `validate_attribution` | utility and residue accounting | Reconcile submeters and allocation of shared load to the facility total, check source-specific air releases against accounted capture, and classify each off-site fraction once with destination and competent party. Missing evidence requires review; a missing record alone never establishes a zero. | `epa-ap42-flour-milling-2003`; `eu-pef-method-2021` |\n| `validate_no_duplicate_links` | customer model handover | Review the combined link list for grain supply, conversion, utilities, useful fractions and waste treatment. Require a single conversion link and no co-product substitution credit in the service. Keep unresolved database flow identities visible until verified. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 277
+              line: 8
+              column: 66
+          text: "# Toll dry roller milling of common wheat into bulk refined flour"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34422
+              line: 418
+              column: 1
+            end:
+              offset: 34444
+              line: 418
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_contract"
+      identity_kind: "explicit"
+      unit_id: "normative_6043"
+      source_span:
+        start:
+          offset: 7489
+          line: 72
+          column: 1
+        end:
+          offset: 7899
+          line: 72
+          column: 411
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_site"
+      identity_kind: "explicit"
+      unit_id: "normative_6043"
+      source_span:
+        start:
+          offset: 7900
+          line: 73
+          column: 1
+        end:
+          offset: 8330
+          line: 73
+          column: 431
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6043"
+      source_span:
+        start:
+          offset: 8331
+          line: 74
+          column: 1
+        end:
+          offset: 8892
+          line: 74
+          column: 562
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_service_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_22543"
+      source_span:
+        start:
+          offset: 22656
+          line: 380
+          column: 1
+        end:
+          offset: 23148
+          line: 380
+          column: 493
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_22543"
+      source_span:
+        start:
+          offset: 23149
+          line: 381
+          column: 1
+        end:
+          offset: 23568
+          line: 381
+          column: 420
+    - pointer: "/allocation_rules/2"
+      rule_id: "customer_product_partition"
+      identity_kind: "explicit"
+      unit_id: "normative_22543"
+      source_span:
+        start:
+          offset: 23569
+          line: 382
+          column: 1
+        end:
+          offset: 24220
+          line: 382
+          column: 652
+    - pointer: "/allocation_rules/3"
+      rule_id: "distinguish_use_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_22543"
+      source_span:
+        start:
+          offset: 24221
+          line: 383
+          column: 1
+        end:
+          offset: 24717
+          line: 383
+          column: 497
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_34422"
+      source_span:
+        start:
+          offset: 34517
+          line: 422
+          column: 1
+        end:
+          offset: 34860
+          line: 422
+          column: 344
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_temporal_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_34422"
+      source_span:
+        start:
+          offset: 34861
+          line: 423
+          column: 1
+        end:
+          offset: 35482
+          line: 423
+          column: 622
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_34422"
+      source_span:
+        start:
+          offset: 35483
+          line: 424
+          column: 1
+        end:
+          offset: 35895
+          line: 424
+          column: 413
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_no_duplicate_links"
+      identity_kind: "explicit"
+      unit_id: "normative_34422"
+      source_span:
+        start:
+          offset: 35896
+          line: 425
+          column: 1
+        end:
+          offset: 36282
+          line: 425
+          column: 387
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6043"
+      source_span:
+        start:
+          offset: 6043
+          line: 57
+          column: 1
+        end:
+          offset: 6064
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6043"
+      source_span:
+        start:
+          offset: 6092
+          line: 61
+          column: 1
+        end:
+          offset: 7416
+          line: 68
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22543"
+      source_span:
+        start:
+          offset: 22543
+          line: 376
+          column: 1
+        end:
+          offset: 22583
+          line: 376
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34422"
+      source_span:
+        start:
+          offset: 34422
+          line: 418
+          column: 1
+        end:
+          offset: 34444
+          line: 418
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8967182a8a1615172d9e36f3dec20741a0681b2c6e15eb0127ec5be218757b0a"
+  generated_content_sha256: "sha256:988d92a5795a302bd4e23843042d8b3f1b250652c68d5d0327ffc3f3ecadbb91"

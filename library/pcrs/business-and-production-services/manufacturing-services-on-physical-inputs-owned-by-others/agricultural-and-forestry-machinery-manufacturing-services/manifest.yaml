@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.agricultural-and-forestry-machinery-manufacturing-services
 title:
-  en-US: "Agricultural and forestry machinery manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Contract shop manufacture of corn-header cross-auger assemblies
+  zh-CN: 玉米收获割台横向喂入绞龙总成车间委托制造服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,75 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88771"
     title: "Agricultural and forestry machinery manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope_note: >-
+    Separately paid workshop manufacture of a new complete dedicated corn-header cross-auger.
+    The same executed order must establish actual physical issue of the principal steel core tube
+    and the preformed flight or its incoming steel stock, with purchaser title before conversion
+    and through first accepted uninstalled workshop handback. See the canonical mapping for the
+    acceptance decision.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: owner_core_tube
+        reason_code: exact_match_unverified
+        explanation: A native commodity flow must match the actual purchaser-issued tube and its material state.
+      - row_id: owner_preformed_flight
+        reason_code: exact_match_unverified
+        explanation: Verify native identity for the actual preformed steel flight issued under purchaser title before conversion.
+      - row_id: shop_electricity
+        reason_code: exact_match_unverified
+        explanation: Native supply identity depends on actual electricity geography and voltage.
+      - row_id: steel_welding_wire
+        reason_code: exact_match_unverified
+        explanation: The as-used wire composition and form need a compatible native consumable flow.
+      - row_id: cross_auger_service
+        reason_code: exact_match_unverified
+        explanation: No compatible count-based native flow has been verified for this specific completed conversion service.
+      - row_id: owner_cross_auger
+        reason_code: exact_match_unverified
+        explanation: Verify a mass-based native product flow for this dedicated physical assembly handback.
+      - row_id: usable_tube_return
+        reason_code: exact_match_unverified
+        explanation: Verify native product identity against the actual condition and grade of usable returned tube.
+      - row_id: tube_offcut_waste
+        reason_code: exact_match_unverified
+        explanation: Verify a waste flow for the actual discarded steel tube offcuts and transfer route.
+      - row_id: rejected_assembly_scrap
+        reason_code: exact_match_unverified
+        explanation: Verify whether the actual whole rejected assembly has a matching native scrap flow.
+      - row_id: captured_steel_dust
+        reason_code: exact_match_unverified
+        explanation: Match native waste identity to the captured material and documented treatment route.
+      - row_id: owner_raw_flight_steel
+        reason_code: exact_match_unverified
+        explanation: Verify the actual purchaser-issued grade and form, lot and closed-cohort receipt. No amount bounds are established.
+      - row_id: welding_argon
+        reason_code: exact_match_unverified
+        explanation: Verify purchased pure argon, compatible mass basis and actual covered delivery. No supply or rate is established.
+      - row_id: flight_trim_scrap
+        reason_code: exact_match_unverified
+        explanation: Verify actual separated flight scrap identity, weighed transfer and treatment.
+      - row_id: unmelted_wire_waste
+        reason_code: exact_match_unverified
+        explanation: Verify actual discard identity, separate measured net transfer and treatment.
+      - row_id: welding_manganese_air
+        reason_code: exact_match_unverified
+        explanation: Verify a compatible native airborne particulate Mn identity, measured mass basis and receiving compartment. No site release range is available.
+      - row_id: pm10_air
+        reason_code: exact_match_unverified
+        explanation: Verify native elementary flow identity against the measured particle fraction and receiving compartment.

@@ -1,0 +1,75 @@
+{
+  "code": "87159",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "25fd0e4d806234705e4d72637b0fa5c8cfc91dcf",
+  "directory": "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment",
+  "sha256": {
+    "manifest.yaml": "0235ca51b344b002e16e07387350448def60de0cdd19ecd54a6d33d21387c64f",
+    "pcr.en-US.md": "e2c5c3a18e8adb3d3aaadaced9181f753d05dabd1837db8ac254939fedf9a87e",
+    "pcr.zh-CN.md": "c4cd7dcaf106fbe11c05199ef2bde7db8e27f61eb4987d67d98198d7eb35aad0",
+    "structured.yaml": "f87581e721d999c66db1741a303939a23a40e03696786a813adfc2c2a429bb34"
+  },
+  "changes": [
+    "Retain separate fuel supply versus actual combustion and tracked unburned losses, with optional integrated equipment path only once on its verified source coverage.",
+    "Add conditional LPG-source CH4, N2O, CO and NOx checks matched to actual documented equipment, fuel, load, duty and emissions/controls. Keep possible exhaust quantities unresolved without valid tests or locally compatible factors.",
+    "For evidenced one-board repair generation only, distinguish actual captured clean solid wood dust sent to a verified receiver and documented size-selective filterable PM10 release to air. No release derived from process board mass or captured material. Accepted original same pallet, grade and repair basis unchanged."
+  ],
+  "sources": [
+    {
+      "id": "danish-epa-lpg-forklifts",
+      "url": "https://www2.mst.dk/udgiv/publications/2006/87-7052-085-2/html/kap05_eng.htm",
+      "locator": "§5.3.2, historic LPG forklift fleet and separate exhaust species",
+      "judgment": "Documents CH4 and N2O as separate possible LPG forklift inventory species. Historic fleet values do not transfer to the actual handler."
+    },
+    {
+      "id": "epa-lpg-spark-ignition",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10081YF.TXT",
+      "locator": "Large SI LPG/CNG engine technology and controls, Table 14 transient terms",
+      "judgment": "Supports factor applicability by actual nonroad spark-ignition fuel, duty mode, control class and pollutant."
+    },
+    {
+      "id": "epa-pm-size-201a",
+      "url": "https://www.epa.gov/sites/default/files/2019-08/documents/method_201a_0.pdf#page=1",
+      "locator": "§§1–3, filterable PM10 and PM2.5 nominal aerodynamic cuts",
+      "judgment": "Supports an applicable outlet's documented filterable PM size basis. Does not establish a condition, size distribution, or emission rate at the repair site."
+    },
+    {
+      "id": "usda-fpl-pallet-repair-2022",
+      "url": "https://research.fs.usda.gov/download/treesearch/64847.pdf#page=5",
+      "locator": "Published inventory section and Table 1, 2018 survey",
+      "judgment": "Primary mixed facility records establish actual propane/forklift and wood/steel waste categories. The historic combined repair/remanufacture cohort does not yield figures for separately charged one-board work."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 30,
+      "performed": 52,
+      "skipped": 0
+    },
+    "warningCount": 13,
+    "warnings": [
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Replacement solid-wood deck board\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Steel pallet nails\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Site electricity\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"LPG for on-site handling\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Accepted pallet repair service\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Discarded solid-wood deck board\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Segregated discarded nails\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Intact failed pallet sent to waste\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Discarded separately captured solid wood dust from pallet repair\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Fossil carbon dioxide from LPG handling\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Methane from LPG handler exhaust to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Nitrous oxide from LPG handler exhaust to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/maintenance-and-repair-services-of-other-equipment/pcr.en-US.md: process pallet_repair_return flow \"Filterable PM10 from solid wood dust emitted to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "No matched actual LPG grade, duty, source fate or size-specific wood release data, no transferable per-repair amounts/ranges. EPA GHG Hub January 2025 Table 5 lacks an applicable LPG forklift factor; Danish report demonstrates plausible CH4 and N2O only.",
+    "Native lookup returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ]
+}

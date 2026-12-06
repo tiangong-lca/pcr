@@ -1,10 +1,992 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88757"
-  title: "Domestic appliance manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.domestic-appliance-manufacturing-services"
+  classification_refs: "Narrower relationship within CPC 3.0 domestic appliance manufacturing services. Consult the canonical mapping for the acceptance record."
+  covered_products: "Separately charged first factory assembly of a complete new mains-powered, dry-only, non-networked household canister vacuum cleaner from customer-owned principal assemblies."
+  excluded_products: "Provider-owned goods sales, parts or standalone operations, repair or reuse of existing appliances, ineligible vacuum types, other appliances and off-site stages."
+  representative_product: "Completed assembly service for one accepted new dry canister vacuum cleaner in the agreed household configuration."
+  production_route: "Verified component intake, site assembly, inspection and acceptance disposition, attributable pre-acceptance rework, and accepted factory handback."
+  market_state: "Separately charged manufacturing service completed at accepted factory handback of the customer's appliance."
+functional_unit:
+  what: "First factory assembly service on the customer-owned principal kit to deliver a complete qualified household canister vacuum cleaner."
+  how_much: "One completed service for one accepted appliance."
+  how_well: "The full new agreed configuration, including the components and standard accessories in the order, has a traceable conformance disposition and one evidenced accepted handback."
+  how_long_or_cycle: "One verified intake-to-first-accepted-factory-handback cycle. Close the cohort with all attributable attempts reconciled."
+  reference_flow_link: "vacuum_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: owner_input_and_service_fee
+      applies_to: "Eligibility"
+      rule: "Match the order, custody receipts and principal kit to independently traceable title records for the input lots, work in progress and final appliances. Match a fee line or equivalent settlement evidence to this service. Customer shipping labels, component sourcing services and brand labels alone establish neither legal title nor the fee basis."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - biazet-assembly-service
+        - biazet-cooperation
+    - rule_id: foreground_gate
+      applies_to: "Factory conversion and release"
+      rule: "Include attributable intake, internal movement, assembly, factory checks, internal rework before acceptance, site support and packing required for this handback. Close the gate at the first physical transfer to the owner or authorized recipient with a matching order-specific accepted release. A recorded convention may designate the recipient at the site gate. An inspection pass or carrier pickup alone is insufficient. Keep off-site freight and distribution separate."
+      source_ids:
+        - biazet-assembly-service
+        - biazet-household-appliances
+        - eu-ilcd-general-lca
+    - rule_id: residual_boundary
+      applies_to: "Material custody and documented treatment"
+      rule: "Record actual reusable owner returns and transfers separately from waste. Identify waste by condition, documented receiver and actual treatment route. Record only measured or substantiated elementary releases using the relevant receiving compartment. A waste shipment handed to a handler is a waste flow."
+      source_ids:
+        - eu-ilcd-general-lca
+boundary_abstraction:
+  declared_starting_condition: "Documented site receipt of the new, identified customer-owned principal assemblies against the service order and its title terms."
+  starting_condition_role: "Incoming physical transfers into temporary factory custody for a separately charged manufacturing service."
+  product_classification_scope: "Site assembly of first-release, standalone, mains-powered, non-networked dry household canister vacuum cleaners. Partition the study by site, compatible configuration and defined cohort."
+  recursive_input_rule: "Carry component and appliance IDs through the stock and disposition ledgers. Internal work in progress and reissued items stay within the site gate. Prior component manufacture belongs to the component dataset and does not initiate a second instance of the assembly service."
+  upstream_dataset_requirement: "Use declared supplier or background references for electricity, provider inputs and treatment. Retain upstream inventories for customer-owned principal assemblies in the consuming study under a consistent convention, linking each once, even though ownership and purchase cost sit outside the service provider."
+  disclosure: "Declare the owner, contract scope, fee evidence, site, period, configuration, handback gate, accepted count, open stock, attribution basis, residual routes and uncovered data. Use traceable references to commercially sensitive evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted household canister vacuum cleaner factory assembly service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "service order and separately identifiable assembly fee evidence"
+    - "prior and continuous customer title to principal assemblies and resulting appliance"
+    - "owner and site and period and cohort"
+    - "principal assembly lot IDs and final serial or equivalent unique IDs"
+    - "declared model and revision and included standard accessories"
+    - "approved release specification and linked conformance disposition"
+    - "accepted factory handback record and authorized recipient and event timestamp"
+    - "coverage of factory inputs and stock and residual fates"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_accepted
+    applies_to: "vacuum_assembly_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count a unique eligible appliance once only after first qualifying handback. Keep inspection passes, retests, dispatch and subsequent returns as separate events."
+  - id: custody_net_mass
+    applies_to: "physical component and appliance transfers"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use calibrated weighing or verified lot-specific net mass tied to the order. Record tare, configuration and traceable IDs. The accepted appliance mass includes the agreed standard accessories and excludes transport and release packaging. Use exact component counts and verified lot-specific net mass when converting count-based stock records."
+  - id: attributable_grid_energy
+    applies_to: "factory_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use actual active electrical energy readings attributable to operations from intake through the release gate. Retain the metered unit. Where MJ is required, convert at 3.6 MJ per kWh."
+process_map:
+  - id: vacuum_factory_assembly
+    name: "Contract canister vacuum cleaner assembly"
+    inclusion: "required"
+    inclusion_condition: "A closed, identifiable eligible order cohort within one factory and compatible configuration."
+    role: "Assembly and initial acceptance, including attributable intake, handling, testing, rework and handback."
+    quantitative_reference: "vacuum_assembly_service"
+process_inventory:
+  - id: vacuum_factory_assembly
+    label: "Contract canister vacuum cleaner assembly"
+    inputs:
+      product:
+        - row_id: owner_body
+          role: "Customer-owned vacuum cleaner body assembly"
+          name: "Customer-owned vacuum cleaner body assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this casing assembly only if physically received as one identified stock item."
+          amount:
+            expression: "Capture the identified casing assembly received from the owner when carried as one stock item. Use cohort-attributed net received mass divided by N, including replaced units explicitly linked to the order."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - biazet-assembly-service
+            ranges: []
+        - row_id: owner_motor_fan
+          role: "Customer-owned vacuum cleaner motor–fan assembly"
+          name: "Customer-owned vacuum cleaner motor–fan assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This principal assembly crosses into site custody while remaining customer property."
+          amount:
+            expression: "Track receipts of the principal motor–fan assembly as a verified stock item by lot and order. Divide cohort-attributed inbound net mass by N. If separately stocked, use separate verified constituent exchanges."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - biazet-assembly-service
+            ranges: []
+        - row_id: owner_mains_cord
+          role: "Customer-owned vacuum cleaner mains cord set"
+          name: "Customer-owned vacuum cleaner mains cord set"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A cord set belongs in this row when it enters as a separately received item."
+          amount:
+            expression: "Record separately received mains cord sets when present, excluding any integral set counted inside an incoming higher assembly. Divide the attributable net received mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
+        - row_id: owner_hose
+          role: "Customer-owned vacuum cleaner suction hose"
+          name: "Customer-owned vacuum cleaner suction hose"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the hose included in the declared handback configuration."
+          amount:
+            expression: "Use this exchange for the separately received suction hose included in the accepted configuration. Divide its attributable received net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
+        - row_id: owner_wand
+          role: "Customer-owned vacuum cleaner wand"
+          name: "Customer-owned vacuum cleaner wand"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the separate tube or wand in the agreed configuration."
+          amount:
+            expression: "Use for a separately received wand included in the accepted configuration. Divide its attributable received net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
+        - row_id: owner_floor_nozzle
+          role: "Customer-owned vacuum cleaner floor nozzle"
+          name: "Customer-owned vacuum cleaner floor nozzle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the designated floor nozzle supplied with the appliance."
+          amount:
+            expression: "Record compatible floor nozzles that are separately received as part of the agreed configuration. Divide the attributable received net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
+        - row_id: owner_washable_exhaust_filter
+          role: "Owner-issued washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+          name: "Owner-issued washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for the separately received, BOM-matched original washable HEPA 13 exhaust-filter assembly installed or consumed during eligible first factory assembly. The actual grade and compatibility must be backed by the build record. A filter already included in the owner body is accounted in its BOM without a second input. A separately marketed spare is outside the service."
+          amount:
+            expression: "Verified kg of filter assemblies actually issued and consumed within the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
+        - row_id: owner_dust_bag
+          role: "Customer-owned vacuum cleaner dust bag"
+          name: "Customer-owned vacuum cleaner dust bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This flow applies to the installed original bag of an eligible bagged model."
+          amount:
+            expression: "Use where the agreed bagged model includes a separately received new installed bag. Record its cohort-attributed received net mass divided by N. Separately marketed spare bags fall outside the service."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
+        - row_id: provider_steel_screw
+          role: "Provider-supplied steel assembly screw"
+          name: "Provider-supplied steel assembly screw"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "An incidental fastener is a separate input when issued from provider stock."
+          amount:
+            expression: "Use only where stock records substantiate separately provider-supplied steel screws consumed by the same cohort. Reconcile issued and unused returned net mass and divide the consumed cohort mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+        - row_id: release_carton_in
+          role: "New corrugated fibreboard handback carton"
+          name: "New corrugated fibreboard handback carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This exchange covers a separately issued fibreboard carton for the agreed release."
+          amount:
+            expression: "Include only cartons actually consumed as required for this factory handback. Divide reconciled issued mass, after unused returns to stock, by N. Model other packaging items separately if present."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - biazet-assembly-service
+            ranges: []
+        - row_id: factory_electricity
+          role: "Purchased grid electricity at the assembly factory"
+          name: "Purchased grid electricity at the assembly factory"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "This is the active electrical energy imported across the factory boundary."
+          amount:
+            expression: "Divide actual cohort-attributed active electrical energy by N. Keep measured assembly, checks, rework and relevant support within the matched factory window. Reconcile dedicated and shared measurement without overlap."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: vacuum_assembly_service
+          role: "Accepted household canister vacuum cleaner factory assembly service"
+          name: "Accepted household canister vacuum cleaner factory assembly service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This quantitative reference represents the separately charged service completed for one qualifying new appliance."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+            ranges: []
+        - row_id: owner_appliance_out
+          role: "Accepted customer-owned dry canister vacuum cleaner"
+          name: "Accepted customer-owned dry canister vacuum cleaner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The finished appliance crosses the site gate in the documented condition without a change of title."
+          amount:
+            expression: "Divide the verified net mass of eligible accepted appliance transfers by N. Include standard accessories in the agreed configuration and record release packaging in a separate exchange. This physical custody stream carries no second factory service charge or burden."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
+        - row_id: release_carton_out
+          role: "Corrugated fibreboard carton transferred with handback"
+          name: "Corrugated fibreboard carton transferred with handback"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This carton crosses the site gate with the accepted appliance when used."
+          amount:
+            expression: "Divide actual transferred carton net mass by N. Reconcile it against packing issues, damaged material and retained stock. This is a physical packaging transfer."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - biazet-assembly-service
+            ranges: []
+        - row_id: owner_motor_return
+          role: "Unused customer-owned vacuum cleaner motor–fan assembly returned to owner"
+          name: "Unused customer-owned vacuum cleaner motor–fan assembly returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is a documented outward return of customer property in reusable condition."
+          amount:
+            expression: "Use when the original unused assembly leaves factory custody for return to its owner in verified reusable condition. Divide returned net mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - biazet-assembly-service
+            ranges: []
+      waste:
+        - row_id: rejected_washable_exhaust_filter
+          role: "Discarded washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+          name: "Discarded washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only a separately taken-out filter identified to the actual eligible assembly and independently accepted into waste. A filter left inside a discarded complete vacuum remains in the whole-appliance waste exchange."
+          amount:
+            expression: "Confirmed net kg of the independently transferred filter waste divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
+        - row_id: rejected_appliance_waste
+          role: "Rejected complete canister vacuum cleaner sent to waste treatment"
+          name: "Rejected complete canister vacuum cleaner sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "A pre-acceptance reject belongs here after an actual waste handoff."
+          amount:
+            expression: "Use only when the identified rejected complete unit actually leaves custody as waste. Divide dispatched net mass by N. Exclude reworked, held or physically returned goods and any dismantled, separately inventoried parts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+        - row_id: corrugated_carton_waste
+          role: "Discarded corrugated fibreboard carton"
+          name: "Discarded corrugated fibreboard carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use a separate row for actually discarded corrugated cartons."
+          amount:
+            expression: "Use when separately identified rejected carton stock leaves the site for waste treatment. Divide actual outbound net mass by N. Include only stock attributable to the cohort and record observed receiver and treatment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: separate_custody_and_service
+    applies_to: "Service and physical flows"
+    rule: "Attribute the site's conversion burden to the accepted manufacturing service. Carry customer-owned components, WIP and the returned appliance in the physical ledger. For an integrated product model, give the appliance its component inventory and the conversion service once each. The physical handback has no separately sold co-function."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - eu-ilcd-general-lca
+  - rule_id: partition_measured_energy
+    applies_to: "Shared site resources"
+    rule: "Prefer separate job readings, dedicated feeder data or separately measured intervals. Where a meter covers several orders or services, allocate the measured pool using justified causal physical records, such as measured load-weighted logged equipment occupation across all benefiting jobs. Document window boundaries, driver observations, eligible and ineligible shares, idle or standby treatment, conservation and sensitivity. Where physical attribution is unsupported, report a gap. Do not allocate by goods value or nominal equipment power."
+    source_ids:
+      - eu-ilcd-general-lca
+  - rule_id: attribute_pre_acceptance_attempts
+    applies_to: "Rework, rejected jobs and delayed releases"
+    rule: "Capture actual attempts, repeated checks and irrecoverable rejects attributable to the cohort. Count an eligible reworked appliance once when accepted. For units still held at cut-off, carry their traced resource use forward or reconcile an explicit opening and closing burden, excluding them from the completed count. Assign a failed attempt only once by traceable causal cohort. A zero-acceptance cohort has no per-service result."
+    source_ids:
+      - biazet-assembly-service
+      - eu-ilcd-general-lca
+  - rule_id: trace_waste_fate
+    applies_to: "Treatment and recovery"
+    rule: "Charge documented waste handling and treatment linked to the cohort. Record returned usable stock separately, and require receiver and treatment evidence for any resource recovery claim. If a separately sold recovery output establishes a genuine co-function, disclose the boundary and method and reassess allocation before claiming a credit."
+    source_ids:
+      - eu-ilcd-general-lca
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_gate
+      process_id: "vacuum_factory_assembly"
+      flow_role: "Eligibility and first accepted service"
+      record_type: "Service order, title records, release and physical transfer"
+      raw_fields: "site; cohort; order; principal lot IDs; title at receipt, WIP and release; fee document reference; configuration; unit ID; inspection disposition; authorized acceptance and handback event; date; recipient"
+      collection_method: "Join independent order and fee records to lot custody, production history, signed acceptance or equivalent authorization, and physical handback proof by traceable IDs"
+      unit: "item"
+      frequency: "Every order, candidate appliance and event"
+      temporal_coverage: "Verified intake through first qualifying handback or documented final disposition"
+      site_scope: "Declared factory and eligible model revision"
+      aggregation_rule: "Count only first eligible accepted handbacks as N. Keep reworked, held, rejected and repeat records in the cohort reconciliation"
+      quality_evidence: "Redacted traceable title, fee, quality release, recipient and receipt records with versioned acceptance specification"
+    - protocol_id: cp_custody_stock
+      process_id: "vacuum_factory_assembly"
+      flow_role: "Owner kit, provider issues, appliance handback and material returns"
+      record_type: "Inventory ledger, goods receipt, calibrated weighing and lot mass records"
+      raw_fields: "order; stock item; lot; owner; unit or lot ID; opening stock; receipt; issue; return; final disposition; closing stock; net mass; tare or item mass basis; accessory scope; filter part number and maker data, BOM revision, separate issue or preassembly, actual installed, net mass or count and matched unit weight, retentions and unused returns or separately received waste"
+      collection_method: "Reconcile transaction histories to physical stock and calibrated net weights or verified lot-specific weights. Join consumption and replacements to unit, order and final disposition"
+      unit: "kg"
+      frequency: "Each stock movement or documented weighable lot, plus opening and closing stock checks"
+      temporal_coverage: "Same cohort and attributed opening and closing stocks"
+      site_scope: "Receiving, line stock, rework, quarantine and release gate at the declared site"
+      aggregation_rule: "Aggregate by item identity and ownership. Remove internal returns and count crossings once. Resolve recorded open stock before assigning to completed units"
+      quality_evidence: "Calibrated scale or weight records, cut-off stock reconciliation, item lineage and stock discrepancy explanation"
+    - protocol_id: cp_factory_energy
+      process_id: "vacuum_factory_assembly"
+      flow_role: "Attributable active factory electricity"
+      record_type: "Meter extracts and equipment occupation records"
+      raw_fields: "meter and feeder; period; start and end readings; unit; operations; model and order; measured load; runtime or occupancy; standby; meter gaps; pool shares"
+      collection_method: "Join dedicated meter or submeter readings with order timestamps and equipment logs. For mixed windows, retain measured pool and measured physical allocation drivers"
+      unit: "kWh"
+      frequency: "By job or metering interval and shift reconciliation"
+      temporal_coverage: "Matched intake, manufacture, testing, rework and release windows"
+      site_scope: "Factory equipment, test benches and relevant shared site services within the disclosed perimeter"
+      aggregation_rule: "Sum dedicated readings and justified shared pool shares attributable to the closed cohort. Reconcile all shared loads and divide attributed kWh by N"
+      quality_evidence: "Meter register and calibration or plausibility check, intervals, weights, coverage, idle treatment and sum of allocated shares"
+    - protocol_id: cp_material_fates
+      process_id: "vacuum_factory_assembly"
+      flow_role: "Pre-acceptance rejects, packaging and residuals"
+      record_type: "Stock and quality disposition plus treatment and recovery records"
+      raw_fields: "unit or lot ID; material and condition; owning party; net mass; returned, reused, held or removed status; receiver; collection date and treatment evidence"
+      collection_method: "Join rejection and return records to the weighed outbound material and treatment receipt. Retain open stock or unknown treatment until it is resolved"
+      unit: "kg"
+      frequency: "Each return, reject disposition, waste shipment or count close"
+      temporal_coverage: "Same cohort with treatment lag and open stock disclosed"
+      site_scope: "Factory gate and identifiable downstream receivers"
+      aggregation_rule: "Separate actual owner returns and internal reuse from documented waste shipments. Assign each physical quantity once and normalize attributable flows by N"
+      quality_evidence: "Verified stock entries, handback or disposal record, manifests or receiver confirmation and treatment linkage"
+  calculation_rules:
+    - id: derive_service_count
+      applies_to: "vacuum_assembly_service"
+      rule: "N equals the count of distinct eligible unit IDs with evidence of first accepted factory handback. Retain the complete cohort with attributable rejected attempts. Report no per-service amounts when N is zero."
+      inputs:
+        - cp_order_gate
+      output: "Completed assembly services and matched denominator"
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - biazet-assembly-service
+    - id: reconcile_physical_flows
+      applies_to: "Custody inventory"
+      rule: "For each individual stock balance, opening stock plus receipts equals closing stock plus net issues, outward returns and recorded losses. Deduct unused internal returns from gross issues. For the whole-gate material balance, reconcile opening material stock and WIP plus physical receipts with closing material stock and WIP plus actual outward mass. Include appliances, packaging, owner returns, treatment shipments and other documented outward mass when applicable. Eliminate internal recirculation and reissue from the whole-gate balance. For an eligible physical exchange use its reconciled cohort amount divided by N."
+      inputs:
+        - cp_custody_stock
+        - cp_material_fates
+        - N
+      output: "Reconciled observed exchange amounts per service"
+      source_ids:
+        - eu-ilcd-general-lca
+    - id: reconcile_exhaust_filter
+      applies_to: "owner_washable_exhaust_filter; rejected_washable_exhaust_filter"
+      rule: "For the verified separately issued washable exhaust filter, reconcile inventory change and new issues to fitted quantities, distinct serviceable returns and evidenced rejects by part and revision. Measure net filter mass directly or multiply verified item count by net mass per item of the same lot. Use the actual receiver and remove no estimated amount from a mixed whole-appliance reject. Normalize the two eligible filter exchanges once against the same first accepted count."
+      inputs:
+        - cp_custody_stock
+        - cp_material_fates
+        - derive_service_count
+      output: "kg per first accepted complete unit"
+      source_ids:
+        - philips-performer-specification
+    - id: attribute_and_normalize_energy
+      applies_to: "factory_electricity"
+      rule: "Sum dedicated attributable energy and each measured shared pool multiplied by the cohort's justified driver share. Driver share equals the measured eligible driver divided by the measured driver total for every benefiting job or activity in the window. Divide cohort energy by N, with MJ conversion only if required."
+      inputs:
+        - cp_factory_energy
+        - N
+      output: "Attributed factory electricity per service"
+      source_ids:
+        - eu-ilcd-general-lca
+    - id: assign_observed_dispositions
+      applies_to: "Custody returns and waste outputs"
+      rule: "Sum the net mass of each actual, atomically identified outbound transfer or waste stream using its final disposition. Use the linked outbound mass divided by N. Retain held and internally recovered material in the stock reconciliation until an actual external crossing."
+      inputs:
+        - cp_custody_stock
+        - cp_material_fates
+        - N
+      output: "Recorded outgoing physical masses per service by fate"
+      source_ids:
+        - eu-ilcd-general-lca
+  data_quality_requirements:
+    - id: order_and_title_quality
+      applies_to: "Eligibility and reference count"
+      requirement: "Verify continuity of principal material and product title, distinct fee and authorized first accepted handback. Sample back from accepted serials and forward from receipt lots."
+      evidence: "Matched order clauses, evidence of customer ownership, assembly charge, stock receipts, QC disposition and handback records"
+    - id: closed_cohort_quality
+      applies_to: "Stock, output and attempts"
+      requirement: "The accepted IDs, full cohort build and check attempts, physical stock, reworks, rejects and remaining WIP reconcile within a disclosed measurement tolerance. Review any unexplained deficit or surplus."
+      evidence: "Serialized event export, stock ledger with tare, scrap and return records, cut-off and documented reconciliation"
+    - id: actual_energy_quality
+      applies_to: "Shared and dedicated activity"
+      requirement: "Show scope and coverage of measured energy intervals and basis of any causal driver, including excluded loads and sensitivity of assigned shared energy. Explain estimated or missing data and their effects."
+      evidence: "Meter read and confidence checks, line and testing logs, driver calculation and shared-pool checks"
+    - id: verified_fate_quality
+      applies_to: "Waste, recovery and absence claims"
+      requirement: "Use traceable receiver and actual treatment evidence. Distinguish unverified treatment, observed absence, unavailable data and background modelling choices."
+      evidence: "Weight docket, waste receipt, treatment confirmation or recorded unavailable evidence, and site survey"
+validation_rules:
+  - rule_id: validate_eligible_service
+    applies_to: "Eligibility and reference"
+    rule: "Reject applicability when title to the principal components or issued appliance transfers to the provider, the assembly charge is not identifiable, the scope is limited to assembly of an accessory or replacement module, or the product is outside the declared dry household configuration. Mark missing or insufficient fee, title or release evidence as unresolved and withhold a qualified dataset result."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - unsd-isic4-2750
+      - biazet-assembly-service
+  - rule_id: validate_gate_and_count
+    applies_to: "Quantitative reference and custody"
+    rule: "Confirm one unit ID per accepted first factory handback. Cross-check conformance, written acceptance authority and physical transfer. Require a positive N over the same cohort as the inventory and reconcile separately reported physical goods with the counted units. Reject counts based on intake, cartons, attempted builds, retests or dispatch alone."
+    source_ids:
+      - biazet-household-appliances
+      - biazet-assembly-service
+  - rule_id: validate_stock_and_power
+    applies_to: "Inventory coverage"
+    rule: "Check opening/closing stock, owner physical receipts, separately identified provider inputs, actual metered consumption, treatment, timing and net mass bases. For shared loads verify each assigned share, total coverage and reproducibility. Flag unreconciled stock, physical plus service double counting, unsupported zeroes, nameplate-energy estimates and unjustified allocation."
+    source_ids:
+      - eu-ilcd-general-lca
+  - rule_id: validate_residuals_and_limits
+    applies_to: "Output scope and quality"
+    rule: "Check actual custody transfer or waste disposition and treatment references. Reject speculative recovery credits or duplicated returns in waste. Report absent data and qualifiers as coverage gaps. Review unresolved native flow matches before using the dataset as interoperable guidance."
+    source_ids:
+      - eu-ilcd-general-lca
+published_dataset_profile:
+  dataset_role: "Attributional gate-to-gate unit process for separately charged factory assembly of a new household dry canister vacuum cleaner."
+  downstream_use: "Direct input when modelling an appliance supply chain. Carry actual upstream customer component inventories independently as needed and include factory conversion only once."
+  allowed_use: "Same declared service route, title basis, site, qualified complete configuration and first accepted factory release boundary."
+  excluded_use: "Appliance sale, full appliance cradle-to-grave or use-phase inventory, other cleaner routes, field repair, process instructions, regulatory or product conformity claims, and comparison of unverified factory data."
+  required_metadata: "Owner and provider site and region, configuration and accessories, contract/fee/title and accepted handback evidence references, representative period, cohort definition, accepted count, physical mass basis and inventory coverage."
+  required_quality_disclosure: "Primary data and scope, metering, shared attribution and sensitivity, stock reconciliation, rework and reject handling, provider selection and waste fate, unresolved identities, omitted flows and uncertainties."
+  update_trigger: "Another model or component ownership route, site or line change, metering or allocation perimeter change, changed acceptance gate, material energy mix or documented treatment change."
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 482](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee rules, subclass 88757."
+  - id: "unsd-isic4-2750"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4, class 2750](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2750)"
+    used_for: "Household electric vacuum cleaner manufacture and adjacent exclusions."
+  - id: "biazet-production-archive"
+    type: "literature"
+    reference: "[Biazet S.A. brochure, Production, p. 4, 10 February 2014 archive capture](https://web.archive.org/web/20140210232137id_/http://www.biazet.pl:80/pol/pdf_pol.pdf)"
+    used_for: "Actual manufacture of Philips Specialist, Universe and Mobilo ranges."
+  - id: "biazet-household-appliances"
+    type: "literature"
+    reference: "[Biazet household appliance production, examples of implementations](https://www.biazet.pl/en/agd/)"
+    used_for: "Vacuum cleaner implementation, finished devices, outgoing quality and delivery context."
+  - id: "applia-biazet-visit-2022"
+    type: "literature"
+    reference: "[APPLiA site visit to Biazet S.A., 28 March 2022](https://applia.pl/z-wizyta-w-biazet-s-a-firmie-czlonkowskiej/)"
+    used_for: "Independent site observation of finished vacuum cleaner manufacture."
+  - id: "biazet-assembly-service"
+    type: "literature"
+    reference: "[Biazet product assembly service, product assembly, quality control, traceability and FAQ](https://www.biazet.pl/en/usluga-montazu/)"
+    used_for: "Distinct customer-owned-parts option, complete assembly, incoming/outgoing quality, tests and client delivery."
+  - id: "biazet-cooperation"
+    type: "literature"
+    reference: "[Biazet cooperation, project analysis and commercial offer](https://www.biazet.pl/en/wspolpraca/)"
+    used_for: "Project-specific proposal, scope, costs and delivery stages."
+  - id: "philips-performer-specification"
+    type: "literature"
+    reference: "[Philips Performer FC9170/67 product specification, pp. 1 and 3](https://www.documents.philips.com/assets/20230414/b6b3c3437bcc4c28901fafe4005fa460.pdf)"
+    used_for: "Example of a complete corded household dry canister configuration."
+  - id: "eu-ilcd-general-lca"
+    type: "handbook"
+    reference: "[European Commission JRC ILCD Handbook, General guide for life cycle assessment, 2010, §§7.4, 7.6, 7.9.3](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
+    used_for: "Boundary, inventory, attribution hierarchy and physical allocation guidance."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b70b11fa8e16b55338fe49c9023e17fc7b15d5013d4d4d0a9f85ecc9920b55ea"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6925"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6925
+          line: 59
+          column: 1
+        end:
+          offset: 9976
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented site receipt of the new, identified customer-owned principal assemblies against the service order and its title terms. |\n| starting_condition_role | Incoming physical transfers into temporary factory custody for a separately charged manufacturing service. |\n| product_classification_scope | Site assembly of first-release, standalone, mains-powered, non-networked dry household canister vacuum cleaners. Partition the study by site, compatible configuration and defined cohort. |\n| recursive_input_rule | Carry component and appliance IDs through the stock and disposition ledgers. Internal work in progress and reissued items stay within the site gate. Prior component manufacture belongs to the component dataset and does not initiate a second instance of the assembly service. |\n| upstream_dataset_requirement | Use declared supplier or background references for electricity, provider inputs and treatment. Retain upstream inventories for customer-owned principal assemblies in the consuming study under a consistent convention, linking each once, even though ownership and purchase cost sit outside the service provider. |\n| disclosure | Declare the owner, contract scope, fee evidence, site, period, configuration, handback gate, accepted count, open stock, attribution basis, residual routes and uncovered data. Use traceable references to commercially sensitive evidence. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| owner_input_and_service_fee | Eligibility | Match the order, custody receipts and principal kit to independently traceable title records for the input lots, work in progress and final appliances. Match a fee line or equivalent settlement evidence to this service. Customer shipping labels, component sourcing services and brand labels alone establish neither legal title nor the fee basis. | `unsd-cpc3-notes-2025`, `biazet-assembly-service`, `biazet-cooperation` |\n| foreground_gate | Factory conversion and release | Include attributable intake, internal movement, assembly, factory checks, internal rework before acceptance, site support and packing required for this handback. Close the gate at the first physical transfer to the owner or authorized recipient with a matching order-specific accepted release. A recorded convention may designate the recipient at the site gate. An inspection pass or carrier pickup alone is insufficient. Keep off-site freight and distribution separate. | `biazet-assembly-service`, `biazet-household-appliances`, `eu-ilcd-general-lca` |\n| residual_boundary | Material custody and documented treatment | Record actual reusable owner returns and transfers separately from waste. Identify waste by condition, documented receiver and actual treatment route. Record only measured or substantiated elementary releases using the relevant receiving compartment. A waste shipment handed to a handler is a waste flow. | `eu-ilcd-general-lca` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 10
+              column: 1
+            end:
+              offset: 347
+              line: 10
+              column: 67
+          text: "# Fee-based factory assembly of household canister vacuum cleaners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6925
+              line: 59
+              column: 1
+            end:
+              offset: 6946
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25396"
+      family: "allocation"
+      span:
+        start:
+          offset: 25396
+          line: 358
+          column: 1
+        end:
+          offset: 27567
+          line: 367
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| separate_custody_and_service | Service and physical flows | Attribute the site's conversion burden to the accepted manufacturing service. Carry customer-owned components, WIP and the returned appliance in the physical ledger. For an integrated product model, give the appliance its component inventory and the conversion service once each. The physical handback has no separately sold co-function. | `unsd-cpc3-notes-2025`, `eu-ilcd-general-lca` |\n| partition_measured_energy | Shared site resources | Prefer separate job readings, dedicated feeder data or separately measured intervals. Where a meter covers several orders or services, allocate the measured pool using justified causal physical records, such as measured load-weighted logged equipment occupation across all benefiting jobs. Document window boundaries, driver observations, eligible and ineligible shares, idle or standby treatment, conservation and sensitivity. Where physical attribution is unsupported, report a gap. Do not allocate by goods value or nominal equipment power. | `eu-ilcd-general-lca` |\n| attribute_pre_acceptance_attempts | Rework, rejected jobs and delayed releases | Capture actual attempts, repeated checks and irrecoverable rejects attributable to the cohort. Count an eligible reworked appliance once when accepted. For units still held at cut-off, carry their traced resource use forward or reconcile an explicit opening and closing burden, excluding them from the completed count. Assign a failed attempt only once by traceable causal cohort. A zero-acceptance cohort has no per-service result. | `biazet-assembly-service`, `eu-ilcd-general-lca` |\n| trace_waste_fate | Treatment and recovery | Charge documented waste handling and treatment linked to the cohort. Record returned usable stock separately, and require receiver and treatment evidence for any resource recovery claim. If a separately sold recovery output establishes a genuine co-function, disclose the boundary and method and reassess allocation before claiming a credit. | `eu-ilcd-general-lca` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 10
+              column: 1
+            end:
+              offset: 347
+              line: 10
+              column: 67
+          text: "# Fee-based factory assembly of household canister vacuum cleaners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25396
+              line: 358
+              column: 1
+            end:
+              offset: 25436
+              line: 358
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36539"
+      family: "validation"
+      span:
+        start:
+          offset: 36539
+          line: 397
+          column: 1
+        end:
+          offset: 38475
+          line: 406
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_eligible_service | Eligibility and reference | Reject applicability when title to the principal components or issued appliance transfers to the provider, the assembly charge is not identifiable, the scope is limited to assembly of an accessory or replacement module, or the product is outside the declared dry household configuration. Mark missing or insufficient fee, title or release evidence as unresolved and withhold a qualified dataset result. | `unsd-cpc3-notes-2025`, `unsd-isic4-2750`, `biazet-assembly-service` |\n| validate_gate_and_count | Quantitative reference and custody | Confirm one unit ID per accepted first factory handback. Cross-check conformance, written acceptance authority and physical transfer. Require a positive N over the same cohort as the inventory and reconcile separately reported physical goods with the counted units. Reject counts based on intake, cartons, attempted builds, retests or dispatch alone. | `biazet-household-appliances`, `biazet-assembly-service` |\n| validate_stock_and_power | Inventory coverage | Check opening/closing stock, owner physical receipts, separately identified provider inputs, actual metered consumption, treatment, timing and net mass bases. For shared loads verify each assigned share, total coverage and reproducibility. Flag unreconciled stock, physical plus service double counting, unsupported zeroes, nameplate-energy estimates and unjustified allocation. | `eu-ilcd-general-lca` |\n| validate_residuals_and_limits | Output scope and quality | Check actual custody transfer or waste disposition and treatment references. Reject speculative recovery credits or duplicated returns in waste. Report absent data and qualifiers as coverage gaps. Review unresolved native flow matches before using the dataset as interoperable guidance. | `eu-ilcd-general-lca` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 281
+              line: 10
+              column: 1
+            end:
+              offset: 347
+              line: 10
+              column: 67
+          text: "# Fee-based factory assembly of household canister vacuum cleaners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36539
+              line: 397
+              column: 1
+            end:
+              offset: 36561
+              line: 397
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "owner_input_and_service_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_6925"
+      source_span:
+        start:
+          offset: 8502
+          line: 74
+          column: 1
+        end:
+          offset: 8969
+          line: 74
+          column: 468
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "foreground_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6925"
+      source_span:
+        start:
+          offset: 8970
+          line: 75
+          column: 1
+        end:
+          offset: 9577
+          line: 75
+          column: 608
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "residual_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6925"
+      source_span:
+        start:
+          offset: 9578
+          line: 76
+          column: 1
+        end:
+          offset: 9974
+          line: 76
+          column: 397
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_custody_and_service"
+      identity_kind: "explicit"
+      unit_id: "normative_25396"
+      source_span:
+        start:
+          offset: 25509
+          line: 362
+          column: 1
+        end:
+          offset: 25958
+          line: 362
+          column: 450
+    - pointer: "/allocation_rules/1"
+      rule_id: "partition_measured_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_25396"
+      source_span:
+        start:
+          offset: 25959
+          line: 363
+          column: 1
+        end:
+          offset: 26582
+          line: 363
+          column: 624
+    - pointer: "/allocation_rules/2"
+      rule_id: "attribute_pre_acceptance_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_25396"
+      source_span:
+        start:
+          offset: 26583
+          line: 364
+          column: 1
+        end:
+          offset: 27151
+          line: 364
+          column: 569
+    - pointer: "/allocation_rules/3"
+      rule_id: "trace_waste_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_25396"
+      source_span:
+        start:
+          offset: 27152
+          line: 365
+          column: 1
+        end:
+          offset: 27565
+          line: 365
+          column: 414
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_service"
+      identity_kind: "explicit"
+      unit_id: "normative_36539"
+      source_span:
+        start:
+          offset: 36634
+          line: 401
+          column: 1
+        end:
+          offset: 37167
+          line: 401
+          column: 534
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_gate_and_count"
+      identity_kind: "explicit"
+      unit_id: "normative_36539"
+      source_span:
+        start:
+          offset: 37168
+          line: 402
+          column: 1
+        end:
+          offset: 37644
+          line: 402
+          column: 477
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_stock_and_power"
+      identity_kind: "explicit"
+      unit_id: "normative_36539"
+      source_span:
+        start:
+          offset: 37645
+          line: 403
+          column: 1
+        end:
+          offset: 38099
+          line: 403
+          column: 455
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_residuals_and_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_36539"
+      source_span:
+        start:
+          offset: 38100
+          line: 404
+          column: 1
+        end:
+          offset: 38473
+          line: 404
+          column: 374
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6925"
+      source_span:
+        start:
+          offset: 6925
+          line: 59
+          column: 1
+        end:
+          offset: 6946
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6925"
+      source_span:
+        start:
+          offset: 6974
+          line: 63
+          column: 1
+        end:
+          offset: 8429
+          line: 70
+          column: 254
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25396"
+      source_span:
+        start:
+          offset: 25396
+          line: 358
+          column: 1
+        end:
+          offset: 25436
+          line: 358
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36539"
+      source_span:
+        start:
+          offset: 36539
+          line: 397
+          column: 1
+        end:
+          offset: 36561
+          line: 397
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b70b11fa8e16b55338fe49c9023e17fc7b15d5013d4d4d0a9f85ecc9920b55ea"
+  generated_content_sha256: "sha256:ffabd268301c7238f4e9c077f49e546a29b87980c7202002f8ef0676815023ea"

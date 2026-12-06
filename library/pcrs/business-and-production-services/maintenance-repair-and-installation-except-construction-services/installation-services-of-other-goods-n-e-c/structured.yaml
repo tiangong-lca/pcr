@@ -1,10 +1,1123 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87390"
-  title: "Installation services of other goods n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-other-goods-n-e-c"
+  classification_refs: "See the manifest reference and canonical mapping for this narrower household electronics installation scope."
+  covered_products: "Fee-identifiable add-on physical installation, local check and first accepted handoff of one customer-owned powered non-networked soundbar at a prepared dwelling"
+  excluded_products: "Retail goods and distribution, main TV installation, multiple-device systems, communications, broadcast or recording equipment, office and electrical machinery, repair, network or building work, regular use"
+  representative_product: "On-site fitting of one existing household playback soundbar using a prepared support and existing power and local audio provision"
+  production_route: "Work order and scope confirmation, authorized access, ordinary fitting, bounded local playback verification, acceptance, handoff and residual reconciliation"
+  market_state: "First accepted installation service for the same identified soundbar under continuous customer ownership"
+functional_unit:
+  what: "Deliver one paid add-on physical installation of a household playback soundbar."
+  how_much: "One completed and accepted add-on for one identified soundbar at one dwelling."
+  how_well: "Recorded fitting at the agreed prepared position, successful authorized local sound output check and documented first acceptance for the same device."
+  how_long_or_cycle: "From attributable work order preparation or dispatch through first acceptance, including linked pre-acceptance attempts and residual closure."
+  reference_flow_link: "accepted_soundbar_installation"
+system_boundary:
+  rules:
+    - rule_id: boundary_qualify
+      applies_to: "Entry and handback"
+      rule: "Require a separately charged physical fitting line or a linked charge and executed task record that unambiguously identify the add-on. Confirm prior ownership, prepared support, the same device and successful local sound output at first acceptance. Require distinct activity records where the charge covers broader work."
+      source_ids:
+        - unsd-cpc3-2025
+        - best-buy-soundbar-addon
+        - best-buy-addon-booking
+        - just-push-play-install-sheet
+        - tvright-soundbar-install
+    - rule_id: boundary_include
+      applies_to: "Delivered activities"
+      rule: "Include attributable job preparation, provider and subcontractor mobilization, on-site fitting, actual new mounting consumables, attributable tool and check energy, pre-acceptance rework and service-generated residual handling. Document the compatible existing mounting position and the role of every customer or provider supply. Include measurable dispatch or staging shared with other jobs only for its evidenced service share. Record other attributable administrative energy or equipment burdens when significant under the study scope, with evidence for the selected modelling treatment."
+      source_ids:
+        - best-buy-soundbar-bundle
+        - just-push-play-install-sheet
+        - tvright-soundbar-install
+        - ghg-product-standard-2011
+    - rule_id: boundary_separate
+      applies_to: "Main job, owner assets and out-of-scope work"
+      rule: "Remove the TV job, device manufacture and distribution, pre-existing owner assets, ordinary listening, later repair, network or software setup, other audio devices, wall reinforcement, construction, and new or concealed building wiring from the add-on boundary. If disjoint scope and attributable material use cannot be verified, leave the whole order ineligible."
+      source_ids:
+        - unsd-cpc3-2025
+        - best-buy-soundbar-bundle
+        - ghg-product-standard-2011
+    - rule_id: boundary_fates
+      applies_to: "Transfer and residuals"
+      rule: "Maintain separate records for goods temporarily held, installed new material, reusable tools or unused returns, and each job-generated waste. Record actual waste owner, carrier, receiving facility and treatment. If the household takes custody, retain its handoff and use the evidenced downstream route, disclosing any unverified fate. Attribute direct emissions only where the model includes the activity generating them."
+      source_ids:
+        - best-buy-soundbar-bundle
+        - ghg-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "A dated and separately itemized add-on for one qualifying soundbar already owned by the customer, at a dwelling with compatible prepared support, an existing local sound source and power provision"
+  starting_condition_role: "Customer asset placed under limited installation custody or made available for authorized on-site access, with ownership and condition documented"
+  product_classification_scope: "Household playback equipment physical fitting and first accepted local check for this fee-based add-on through handback at the dwelling"
+  recursive_input_rule: "Link actual subcontracted work or transport once if modelled as a purchased service. If the supplying activity is modelled explicitly, use its exchanges and omit the equivalent purchased-service burden. Use separate devices or service records for other jobs."
+  upstream_dataset_requirement: "Link the actual provider or customer supplies newly consumed or installed for this order, active electricity, transport supply and delivered residual treatment once. Assign prior acquisition and support manufacture to the underlying goods system."
+  disclosure: "Identify the performing provider, residence and period using non-sensitive keys, custody, actual route, itemized fee and main job, direct and shared supplies, retry closure, residual fate, provider-data coverage and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted residential add-on soundbar installation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "actual provider and any subcontractor"
+    - "dwelling class and region and period"
+    - "stable work order and device identifier"
+    - "evidence of pre-existing customer title and separately charged add-on"
+    - "prepared support and soundbar compatibility"
+    - "existing power and local audio source"
+    - "adjacent job and resource split"
+    - "local check result and date and first acceptance"
+    - "linked attempts and material disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "Accepted add-on service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count unique accepted work order, dwelling and device combinations once after reconciling successor or duplicate job records. Count only positive first acceptances with passing check evidence."
+  - id: energy_window
+    applies_to: "Verification and allocated tool electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Record original meter values and units plus attributable start and stop. Retain the meter's resolution and any baseline deduction. Convert kWh to MJ only where required using 3.6 MJ per kWh. An unresolved amount remains a gap."
+  - id: dispatch_basis
+    applies_to: "Installer mobilization"
+    required_property_ref:
+      name: "Vehicle distance and carrier quantities"
+      uuid: ""
+    required_unit: "km and original carrier units"
+    rule: "Keep the distance by vehicle and segment plus the measured fuel or delivered charging energy. Use distance to apportion a documented carrier total only where matched to the same vehicle and operating interval. Never substitute straight-line distance or labour hours for missing transport activity."
+process_map:
+  - id: installation_handoff
+    name: "Confirm scope, fit, verify and hand back"
+    inclusion: "required"
+    inclusion_condition: "In-scope order with prepared provision, qualifying fitting and first accepted playback check. Include attributable pre-acceptance attempts and residuals."
+    role: "Model the delivered installation and site exchanges."
+    quantitative_reference: "1 item reference flow"
+  - id: installer_dispatch
+    name: "Attributable installer mobilization"
+    inclusion: "conditional"
+    inclusion_condition: "An installer or subcontractor uses motorized access, including an attributable shared dispatch or return. Record evidenced zero motorized activity if applicable."
+    role: "Model visit, failed dispatch and return burdens in the same cohort."
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: installation_handoff
+    label: "Confirm scope, fit, verify and hand back"
+    inputs:
+      product:
+        - row_id: owner_soundbar_receipt
+          role: "Soundbar received into temporary custody"
+          name: "Customer-owned powered non-networked soundbar"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the same identified customer-owned non-networked soundbar when the installer takes physical custody at the dwelling. Use an access record when custody remains with the customer."
+          amount:
+            expression: "Count actual device custody receipts deduplicated by work order and device."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - best-buy-soundbar-bundle
+                - tvright-soundbar-install
+            ranges: []
+        - row_id: new_mounting_screw
+          role: "New mounting screw"
+          name: "Zinc-plated steel mounting screw"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include a newly consumed zinc-plated steel screw only if its identity and use are documented for this fitting. Include newly consumed stock supplied by either party, with its owner and issue recorded. Keep pre-existing fitted hardware that is only reused in the asset ledger. Record returned unused material before computing net issues."
+          amount:
+            expression: "Measure issued mass minus unused returned mass, using actual tare or a verified batch-specific count-to-mass conversion."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - just-push-play-install-sheet
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: verification_electricity
+          role: "Local check electricity"
+          name: "Low-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record residential low-voltage electricity actually drawn for the authorized bounded playback check, including attributable existing source draw. Isolate unrelated resident use and subsequent use."
+          amount:
+            expression: "Sum measured check-window electricity with documented meter resolution and attributable baseline, including failed checks for the same cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - tvright-soundbar-install
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: tool_electricity
+          role: "Installation tool electricity"
+          name: "Low-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Track distinct low-voltage supply for installation tools. For pooled charging, reconcile the measured input to the documented tools, job duty and all jobs drawing on that charge."
+          amount:
+            expression: "Sum measured installation tool draw or the supported job share of measured tool charging consumption."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_soundbar_installation
+          role: "Accepted installation"
+          name: "Accepted residential add-on soundbar installation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the first accepted job after confirming the same identified soundbar, completed fit, successful local check and handoff."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-2025
+                - best-buy-soundbar-addon
+                - tvright-soundbar-install
+            ranges: []
+        - row_id: owner_soundbar_handback
+          role: "Installed customer soundbar handback"
+          name: "Customer-owned installed powered non-networked soundbar"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Close the custody transfer by matching the same device to receipt and handback. Record a terminal unaccepted custody exit in its actual state in the custody ledger, outside the accepted-service denominator."
+          amount:
+            expression: "Count documented at-site handbacks of the matched installed device when the provider had temporary custody."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - tvright-soundbar-install
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        - row_id: discarded_paperboard
+          role: "Discarded service packaging"
+          name: "Discarded paperboard packaging"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record paperboard waste from job-specific material provision when it leaves the installation foreground. Trace its destination and separate paperboard from each other actual packaging material."
+          amount:
+            expression: "Measure net discarded paperboard mass attributable to the add-on and tie it to the custody and destination record."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - best-buy-soundbar-bundle
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: discarded_mounting_screw
+          role: "Discarded mounting screw"
+          name: "Discarded zinc-plated steel mounting screw"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the job's damaged zinc-plated steel screw discarded after an attempt. Keep unused returns and any other residual material distinct."
+          amount:
+            expression: "Sum actual net discarded screw mass from evidenced in-scope attempts, linked to its actual receiving route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      elementary:
+        []
+  - id: installer_dispatch
+    label: "Attributable installer mobilization"
+    inputs:
+      product:
+        - row_id: dispatch_gasoline
+          role: "Provider vehicle gasoline"
+          name: "Automotive gasoline"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use actual motor gasoline for separately modelled attributable provider travel on the recorded legs. Confirm grade and blend, stock movement, actual burn and separately documented attributable unburned loss and its fate. Count verified complete transport once for its covered scope."
+          amount:
+            expression: "Attributable litres burned plus documented attributable unburned losses, divided by N."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard-2011
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: dispatch_charging
+          role: "Provider vehicle charging"
+          name: "Low-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Apply when the inventory models an electric dispatch vehicle charged on a documented low-voltage grid supply. Register a distinct row for a different actual supply."
+          amount:
+            expression: "Use measured delivered charging energy linked to the vehicle interval and attributable route legs, with shared charge reconciled."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: dispatch_fossil_co2
+          role: "Direct fossil carbon dioxide from gasoline mobilization"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible origin-resolved measurement or match actual burned fuel and its verified fossil carbon share to a compatible factor. Model the biogenic contribution separately where established. Disclose an unresolved split and any independently supported total."
+          amount:
+            expression: "Calculate using allocated actual fuel and a documented compatible fossil carbon dioxide emission factor. Convert to the factor's native basis with properties of the actual fuel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ghg-product-standard-2011
+            ranges: []
+        - row_id: dispatch_methane
+          role: "Methane from road tailpipe to air"
+          name: "Methane from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: dispatch_nitrous_oxide
+          role: "Nitrous oxide from road tailpipe to air"
+          name: "Nitrous oxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: dispatch_biogenic_co2
+          role: "Biogenic carbon dioxide from road tailpipe to air"
+          name: "Biogenic carbon dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the documented biogenic carbon content of the actual burned fuel blend, such as bioethanol in the verified gasoline blend, or a compatible origin-resolved measurement. Keep the fossil share separate."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: dispatch_carbon_monoxide
+          role: "Carbon monoxide from road tailpipe to air"
+          name: "Carbon monoxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured or calculated CO mass matched to the attributable vehicle and operating phases."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: dispatch_nox
+          role: "Nitrogen oxides from road tailpipe to air"
+          name: "Nitrogen oxides from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: dispatch_exhaust_pm25
+          role: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+          name: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: dispatch_sulfur_dioxide
+          role: "Sulfur dioxide from road tailpipe to air"
+          name: "Sulfur dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-road-fuel-sulfur
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "Exclusive work or visit leg"
+    rule: "Assign documented add-on labour-linked tool use, actual materials, exclusive checks and dedicated or incremental route legs directly. Use separate task intervals, meters and materials records to subdivide a multi-service visit and record the observed complete resource total. Treat a fee as evidence of commercial scope."
+    source_ids:
+      - best-buy-soundbar-addon
+      - best-buy-addon-booking
+      - just-push-play-install-sheet
+      - ghg-product-standard-2011
+  - rule_id: allocation_shared
+    applies_to: "Shared route or tool load"
+    rule: "For road dispatch use evidenced incremental legs against a recorded feasible route with the other jobs retained, or use an evidenced physical driver for genuinely joint legs, such as measured pickup, access and stop-related distance contributions for all beneficiaries. Use measured energy duty and active duration for genuinely shared tools. Reconcile all beneficiary shares to the observed resource pool. Equal splitting and fee fractions are unsupported. Leave inseparable material burdens unresolved if a physical driver cannot be justified."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: allocation_attempts
+    applies_to: "Retry and failed-job closure"
+    rule: "Track each pre-acceptance attempt, aborted travel and consumed input to the original job key. Retain attributable burdens of accepted cases and of closed unaccepted eligible jobs within the same declared order-entry cohort and comparable dispatch pool. Allocate closed failure burdens within that pool using compatible job requirements and route evidence. Keep authorized failed attempts with a documented add-on charge basis even if a final fee is cancelled. Keep open jobs and their burdens in a separate ledger pending closure. Later distinct service uses its own job. Count first acceptance only."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: allocation_handoff
+    applies_to: "Customer asset and waste"
+    rule: "Return the same underlying asset to the customer's goods model as a custody handback with no co-product allocation. Account for actual waste handling to the party incurring it, reconcile new inputs, installed stock, unused returns and losses, and keep recovery claims outside the core installation inventory. Assign distinct paid deliverables to their own process results."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_handoff
+      process_id: "installation_handoff"
+      flow_role: "Service identity, receipt and handback"
+      record_type: "Fee and order register with custody and signed closure"
+      raw_fields: "Work order and device key, prior title, charge line, adjacent jobs, household class, support and utilities, custody events, check and acceptance dates, test result, opener and closer, attempt status"
+      collection_method: "Link executed work order and fee confirmation to before-and-after evidence, scope, matching device, local check log and customer or delegate acknowledgment. Record reopened and rerouted order IDs."
+      unit: "item"
+      frequency: "Every order, occurrence and closure"
+      temporal_coverage: "Order-entry window with follow-up to observed final disposition"
+      site_scope: "Each qualifying dwelling and actual performing provider"
+      aggregation_rule: "Count unique valid first acceptances per declared cohort. Keep non-accepted exits by status and recorded custody."
+      quality_evidence: "Invoice line or executed schedule, field task and check logs, device match and acknowledgement"
+    - protocol_id: cp_electricity_windows
+      process_id: "installation_handoff"
+      flow_role: "Test and tool energy"
+      record_type: "Submeter or compatible tool charging records"
+      raw_fields: "Work order, attempt, source/voltage, meter ID and resolution, start and stop, measured total, baseline evidence, simultaneous load and charging beneficiary keys"
+      collection_method: "Measure complete attributable intervals. Keep testing and tool meters or phases separate. Reconcile any subtractions or measured tool shares to original records."
+      unit: "kWh"
+      frequency: "Each check and attributable tool or charger interval"
+      temporal_coverage: "Dispatch through closure including earlier attempts and endpoint date"
+      site_scope: "Dwelling and any measured provider or subcontractor staging point"
+      aggregation_rule: "Sum attributable energy separately by supply per reference flow."
+      quality_evidence: "Meter trace, time sync, sensitivity to baseline and tool allocation records"
+    - protocol_id: cp_install_materials
+      process_id: "installation_handoff"
+      flow_role: "New supplies and residuals"
+      record_type: "Material and disposition ledger"
+      raw_fields: "Item and material spec, provider or customer responsibility, stock issues/returns, installed and loss quantities, new or existing status, waste type and custody, destination and treatment"
+      collection_method: "Reconcile actual issue and return records by item. Weigh or apply verified item-specific unit mass. Follow each residual to the receiving party and actual destination."
+      unit: "kg"
+      frequency: "Each material issue, fitting, stock return or residue transfer"
+      temporal_coverage: "Order-entry window and follow-up to disposition"
+      site_scope: "Dwelling, provider stock and actual waste receiving parties"
+      aggregation_rule: "Retain one balance for each material and normalize verified amounts per reference flow."
+      quality_evidence: "Issue log, spec, mass evidence, owner records, transfer and receiving record"
+    - protocol_id: cp_dispatch_routes
+      process_id: "installer_dispatch"
+      flow_role: "Dedicated and shared visit resource"
+      record_type: "Dispatch and carrier records"
+      raw_fields: "All order and leg IDs, vehicle and operator, trip purpose, dispatch/return and idle timestamps, odometer or telematics, fuel or charging total and native unit, feasible baseline evidence, beneficiary weights, supplier coverage"
+      collection_method: "Map actual legs and return to job records with the original route schedule and measured vehicle activity. Where available, reconstruct measured incremental legs from feasible documented dispatch without the add-on. Verify purchased service or carrier boundaries. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed."
+      unit: "km, L or kWh as applicable"
+      frequency: "Each leg, vehicle resource interval and invoice"
+      temporal_coverage: "Declared cohort from dispatch through terminal closure"
+      site_scope: "Actual provider, subcontractor and servicing region"
+      aggregation_rule: "Subdivide direct legs and allocate justified joint shares, then reconcile with complete measured pools per reference flow."
+      quality_evidence: "Dispatch notes, odometer, charging or fuel log, and representation for all actual beneficiaries"
+    - protocol_id: cp_closure_coverage
+      process_id: "installation_handoff"
+      flow_role: "Retry and primary-data coverage"
+      record_type: "Provider and attempt reconciliation"
+      raw_fields: "Attempt and parent IDs, success/terminal failure/open status, reason, actual provider, dates, residual or dispatch record IDs, covered and missing resources and data source"
+      collection_method: "Reconcile affirmative scope, provider logs and first accepted closeout. Trace terminal failures and deferred open jobs separately, including handbacks and shares. Mark missing primary evidence and gaps by stream."
+      unit: "item and each native exchange unit"
+      frequency: "Each attempt and cohort close"
+      temporal_coverage: "Fixed entry cohort followed to closure and dated cut-off"
+      site_scope: "All actual performers, dwellings and dispatch pools"
+      aggregation_rule: "Segregate open and closed resources with the same beneficiary ledger as the accepted count."
+      quality_evidence: "Cohort tally and source-level coverage by provider, stream and dates"
+  calculation_rules:
+    - id: calc_reference_normalization
+      applies_to: "Accepted service and attributable inventory"
+      rule: "N = count of unique qualifying first accepted jobs. For each exchange divide summed direct plus physically attributed quantities in the matched closed cohort by N. Require N greater than zero. Track unsuccessful closed burdens and exclude held open burdens from both normalized results and acceptance count until closed."
+      inputs:
+        - cp_order_handoff
+        - cp_closure_coverage
+        - cp_electricity_windows
+        - cp_install_materials
+        - cp_dispatch_routes
+      output: "Exchange quantity per item of accepted service"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: calc_material_balance
+      applies_to: "Material issue, installation and discard"
+      rule: "For each actual material reconcile issued minus unused returned to installed plus discarded and any documented other destinations. Reconcile customer asset custody by device separately."
+      inputs:
+        - cp_install_materials
+        - cp_order_handoff
+      output: "Net material inventory and separate custody balance"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: calc_shared_resource
+      applies_to: "Genuinely joint activity"
+      rule: "For one resource pool subtract uniquely attributable measured amounts, then allocate the evidenced joint remainder using each beneficiary's nonnegative causal weight divided by the positive total of weights. Require assigned amounts plus any unresolved remainder to equal the original pool."
+      inputs:
+        - cp_dispatch_routes
+        - cp_electricity_windows
+      output: "Conserved attribution per resource and beneficiary"
+      source_ids:
+        - ghg-product-standard-2011
+    - id: reconcile_dispatch_gasoline
+      applies_to: "dispatch_gasoline"
+      rule: "Match actual gasoline supply pool to observed burns, opening and closing stock, issues, unused returns and any documented unburned attributable loss and fate. Only the separately inventoried supply includes actual burn plus documented loss. Reconcile direct and shared legs over all beneficiaries. Use the distinct evidence of the soundbar add-on if attributing joint travel. Unsupported shares, losses or quantities remain unresolved."
+      inputs:
+        - cp_dispatch_routes
+        - cp_order_handoff
+      output: "Matched supply and actual burn and loss in L"
+      source_ids:
+        - epa-mobile-combustion-2023
+    - id: calc_other_dispatch_emissions
+      applies_to: "dispatch_methane, dispatch_nitrous_oxide, dispatch_biogenic_co2, dispatch_carbon_monoxide, dispatch_nox, dispatch_exhaust_pm25, dispatch_sulfur_dioxide"
+      rule: "For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. A battery-electric leg has no fuel tailpipe, and mixed powertrains use the actual source mode. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence."
+      inputs:
+        - cp_dispatch_routes
+        - "documented source"
+        - activity
+        - "compatible measured mass or factor"
+      output: "Attributable kg by species before normalization"
+      source_ids:
+        - epa-mobile-combustion-2023
+        - epa-moves6-road
+        - epa-road-fuel-sulfur
+    - id: calc_dispatch_co2
+      applies_to: "Provider gasoline vehicle"
+      rule: "For each attributable separately inventoried gasoline segment, use an actual origin-resolved mass or multiply actual burned fuel by its matched fossil carbon dioxide factor and verified fossil fraction when required. Document covered release and operation once. Do not substitute net supply loss for burn."
+      inputs:
+        - cp_dispatch_routes
+        - "documented fuel and compatible factor"
+      output: "Attributable fossil CO2 kg before normalization"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - ghg-product-standard-2011
+  data_quality_requirements:
+    - id: dq_order
+      applies_to: "Eligibility and reference"
+      requirement: "Bind the add-on charge and physical task to the same prior-owned device and first accepted test record. Segregate companion work using actual task data."
+      evidence: "Executed order and invoice detail, support readiness, device ID match and acceptance"
+    - id: dq_meter
+      applies_to: "Electricity and dispatch"
+      requirement: "Use site and vehicle records with date, meter coverage, original units and resolution. If a test draw falls below quantification, disclose the detection limit and uncertainty. Do not record an unsupported zero."
+      evidence: "Time-aligned meter windows, vehicle interval and applicable variance or uncertainties"
+    - id: dq_provider
+      applies_to: "Actual performing providers"
+      requirement: "State which periods, work orders and exchanges have primary evidence for each actual installer, subcontractor and transport provider. Report coverage for accepted and failed jobs and identify secondary and unknown portions by exchange."
+      evidence: "Provider and job roster reconciled to dispatch, closure and exchange evidence or matched supplier documentation"
+    - id: dq_custody
+      applies_to: "Material and waste"
+      requirement: "Distinguish pre-existing owner items, temporary custody, newly consumed stock and service waste by item and fate. Report a missing receiving or downstream route as unknown."
+      evidence: "Work-order stock ledger, handback records, waste owner, transfer and receiver evidence"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Fee and physical deliverable"
+    rule: "Check the executed add-on line, device identity and continuous prior ownership, compatible prepared support, completed physical fit, existing local source and power, and matching first accepted sound output. Reject pure setup, networks, primary or bundled services with unverified disaggregation, and work requiring an excluded route."
+    source_ids:
+      - unsd-cpc3-2025
+      - best-buy-soundbar-addon
+      - just-push-play-install-sheet
+      - tvright-soundbar-install
+  - rule_id: validate_reference
+    applies_to: "Positive denominator and matched cohort"
+    rule: "Require one service reference of 1 item and at least one eligible accepted installation in the cohort. Reconcile counts, measured resources, unique keys and dates, and verify that retry, closed failure and open-job quantities follow their recorded cohort treatment."
+    source_ids:
+      - ghg-product-standard-2011
+  - rule_id: validate_allocation
+    applies_to: "Shared activity and site utilities"
+    rule: "Validate underlying task and route records, meter intervals, causal allocation weights and the measured pool balance. Check that dedicated and shared allocations never exceed that pool and that same-provider fuel, utility or subcontractor supply is counted once."
+    source_ids:
+      - ghg-product-standard-2011
+      - ipcc-mobile-combustion-2006
+  - rule_id: validate_custody
+    applies_to: "Material and actual fate"
+    rule: "Reconcile receipt to handback or actual disposition per identified device. Reconcile new stock and individual discarded material. Report unverified applicable destination, meter coverage or applicable exchange identity as unresolved."
+    source_ids:
+      - best-buy-soundbar-bundle
+      - ghg-product-standard-2011
+  - rule_id: validate_dispatch_and_gate_measurements
+    applies_to: "Actual add-on travel, fuel and direct release"
+    rule: "Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Reconcile added or shared trip attribution to actual soundbar and companion beneficiary records. Attribute measured check electricity only for the timed original-device verification. Keep observed mount inputs, tool duty and handback packaging decisions in the same job. No emissions or material losses are assigned based on bundled fees or equipment nominal values."
+    source_ids:
+      - epa-mobile-combustion-2023
+      - epa-moves6-road
+      - epa-road-fuel-sulfur
+      - just-push-play-install-sheet
+  - rule_id: validate_disclosure
+    applies_to: "Limitations"
+    rule: "State completeness by actual covered provider, cohort and exchange. Disclose any unverified identity or amount, provider proxy and shared route uncertainty. Use as a comparable narrow installation inventory only after the stated checks and study-specific review."
+    source_ids:
+      - ghg-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset after qualification for a comparable add-on installation route"
+  downstream_use: "Link once to the household soundbar life cycle or to a compatible service study. Keep prior device manufacture, main job and later use in their own applicable inventories."
+  allowed_use: "Same service scope, eligible device and prepared location, regional and temporal match, equivalent gate and documented effort, custody and coverage basis"
+  excluded_use: "Proxy for all residual goods installations, broad home theatre, networked installations, equipment production, in-use energy, repair, building work, or safety and acoustic certification"
+  required_metadata: "Reference and all qualifiers, performer/supplier coverage, scope and signed closeout, allocation method, device custody, actual test and dispatch evidence, material and waste fate"
+  required_quality_disclosure: "Original units and measurement resolution, cohort closure, shared route uncertainty, unknown exchange identities or quantities, coverage and source scope"
+  update_trigger: "Change in charged scope, owner/device eligibility, prepared support or test boundary, service and provider route, vehicle supply, allocation basis or material/waste destination"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 472–473"
+    used_for: "Installation other than construction, distinct communications and recording examples, and inclusion of residential home theatre and electronics in the residual subclass"
+  - id: "best-buy-soundbar-addon"
+    type: "extension_guidance"
+    reference: "[Best Buy Geek Squad, Add-On Soundbar Setup & Mounting, SKU 1277646](https://www.bestbuy.com/product/add-on-soundbar-setup-mounting/JCQ6SGTTLQ)"
+    used_for: "Retained service listing identifies a distinct physical soundbar installation add-on."
+  - id: "best-buy-addon-booking"
+    type: "extension_guidance"
+    reference: "[Best Buy, TV & Home Theater Service Pricing](https://www.bestbuy.com/site/tv-home-theater-services/tv-home-theater-service-pricing/pcmcat1757013463338.c?id=pcmcat1757013463338), add-on disclosures"
+    used_for: "Companion-service booking condition for add-on charges and distinction from other audio and TV services"
+  - id: "best-buy-soundbar-bundle"
+    type: "extension_guidance"
+    reference: "[Best Buy Geek Squad, Soundbar Setup & Mounting, SKU 6433395](https://www.bestbuy.com/product/soundbar-setup-mounting/JCQ6HRTYLJ/sku/6433395), Features"
+    used_for: "Broader in-home offering documents physical fitting, connection to existing components, demonstration and packaging removal, as well as activities requiring disaggregation."
+  - id: "just-push-play-install-sheet"
+    type: "extension_guidance"
+    reference: "[Just Push Play, TV Installation Sizes and Cost Sheet](https://www.justpushplay.us/wp-content/uploads/Just-Push-Play-TV-Installation-Cost-Sheet-2024-Final.pdf), p. 4, Additional Services"
+    used_for: "Independent provider's separately itemized soundbar mounting with customer-supplied mount, distinct from electrical outlet addition"
+  - id: "tvright-soundbar-install"
+    type: "extension_guidance"
+    reference: "[TVRight, Soundbar Installation](https://www.tvrightusa.com/soundbar-installation), service scope and existing-TV example"
+    used_for: "Independent provider's residential soundbar fitting with a test, including installation at an already mounted TV"
+  - id: "ghg-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), 2011, chapters 7–9"
+    used_for: "Boundary and primary-data rationale, documentation of completeness and uncertainty, process subdivision and physical allocation principles"
+  - id: "ipcc-mobile-combustion-2006"
+    type: "method_factor"
+    reference: "[2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html), Mobile Combustion"
+    used_for: "Basis selection for actual fuel use and direct mobile combustion emissions"
+  - id: "epa-mobile-combustion-2023"
+    type: "method_factor"
+    reference: "[US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O."
+  - id: "epa-moves6-road"
+    type: "method_factor"
+    reference: "[US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear."
+  - id: "epa-road-fuel-sulfur"
+    type: "method_factor"
+    reference: "[US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112)"
+    used_for: "On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e69dee7f4e29c3906dfeffbe88257ae4c95b9a99934009b02423fc6835d0e787"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6405"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6405
+          line: 59
+          column: 1
+        end:
+          offset: 10267
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A dated and separately itemized add-on for one qualifying soundbar already owned by the customer, at a dwelling with compatible prepared support, an existing local sound source and power provision |\n| starting_condition_role | Customer asset placed under limited installation custody or made available for authorized on-site access, with ownership and condition documented |\n| product_classification_scope | Household playback equipment physical fitting and first accepted local check for this fee-based add-on through handback at the dwelling |\n| recursive_input_rule | Link actual subcontracted work or transport once if modelled as a purchased service. If the supplying activity is modelled explicitly, use its exchanges and omit the equivalent purchased-service burden. Use separate devices or service records for other jobs. |\n| upstream_dataset_requirement | Link the actual provider or customer supplies newly consumed or installed for this order, active electricity, transport supply and delivered residual treatment once. Assign prior acquisition and support manufacture to the underlying goods system. |\n| disclosure | Identify the performing provider, residence and period using non-sensitive keys, custody, actual route, itemized fee and main job, direct and shared supplies, retry closure, residual fate, provider-data coverage and exclusions. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_qualify` | Entry and handback | Require a separately charged physical fitting line or a linked charge and executed task record that unambiguously identify the add-on. Confirm prior ownership, prepared support, the same device and successful local sound output at first acceptance. Require distinct activity records where the charge covers broader work. | `unsd-cpc3-2025`, `best-buy-soundbar-addon`, `best-buy-addon-booking`, `just-push-play-install-sheet`, `tvright-soundbar-install` |\n| `boundary_include` | Delivered activities | Include attributable job preparation, provider and subcontractor mobilization, on-site fitting, actual new mounting consumables, attributable tool and check energy, pre-acceptance rework and service-generated residual handling. Document the compatible existing mounting position and the role of every customer or provider supply. Include measurable dispatch or staging shared with other jobs only for its evidenced service share. Record other attributable administrative energy or equipment burdens when significant under the study scope, with evidence for the selected modelling treatment. | `best-buy-soundbar-bundle`, `just-push-play-install-sheet`, `tvright-soundbar-install`, `ghg-product-standard-2011` |\n| `boundary_separate` | Main job, owner assets and out-of-scope work | Remove the TV job, device manufacture and distribution, pre-existing owner assets, ordinary listening, later repair, network or software setup, other audio devices, wall reinforcement, construction, and new or concealed building wiring from the add-on boundary. If disjoint scope and attributable material use cannot be verified, leave the whole order ineligible. | `unsd-cpc3-2025`, `best-buy-soundbar-bundle`, `ghg-product-standard-2011` |\n| `boundary_fates` | Transfer and residuals | Maintain separate records for goods temporarily held, installed new material, reusable tools or unused returns, and each job-generated waste. Record actual waste owner, carrier, receiving facility and treatment. If the household takes custody, retain its handoff and use the evidenced downstream route, disclosing any unverified fate. Attribute direct emissions only where the model includes the activity generating them. | `best-buy-soundbar-bundle`, `ghg-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 281
+              line: 8
+              column: 62
+          text: "# Residential add-on installation of a non-networked soundbar"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6405
+              line: 59
+              column: 1
+            end:
+              offset: 6426
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25249"
+      family: "allocation"
+      span:
+        start:
+          offset: 25249
+          line: 366
+          column: 1
+        end:
+          offset: 27650
+          line: 375
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct` | Exclusive work or visit leg | Assign documented add-on labour-linked tool use, actual materials, exclusive checks and dedicated or incremental route legs directly. Use separate task intervals, meters and materials records to subdivide a multi-service visit and record the observed complete resource total. Treat a fee as evidence of commercial scope. | `best-buy-soundbar-addon`, `best-buy-addon-booking`, `just-push-play-install-sheet`, `ghg-product-standard-2011` |\n| `allocation_shared` | Shared route or tool load | For road dispatch use evidenced incremental legs against a recorded feasible route with the other jobs retained, or use an evidenced physical driver for genuinely joint legs, such as measured pickup, access and stop-related distance contributions for all beneficiaries. Use measured energy duty and active duration for genuinely shared tools. Reconcile all beneficiary shares to the observed resource pool. Equal splitting and fee fractions are unsupported. Leave inseparable material burdens unresolved if a physical driver cannot be justified. | `ghg-product-standard-2011` |\n| `allocation_attempts` | Retry and failed-job closure | Track each pre-acceptance attempt, aborted travel and consumed input to the original job key. Retain attributable burdens of accepted cases and of closed unaccepted eligible jobs within the same declared order-entry cohort and comparable dispatch pool. Allocate closed failure burdens within that pool using compatible job requirements and route evidence. Keep authorized failed attempts with a documented add-on charge basis even if a final fee is cancelled. Keep open jobs and their burdens in a separate ledger pending closure. Later distinct service uses its own job. Count first acceptance only. | `ghg-product-standard-2011` |\n| `allocation_handoff` | Customer asset and waste | Return the same underlying asset to the customer's goods model as a custody handback with no co-product allocation. Account for actual waste handling to the party incurring it, reconcile new inputs, installed stock, unused returns and losses, and keep recovery claims outside the core installation inventory. Assign distinct paid deliverables to their own process results. | `unsd-cpc3-2025`, `ghg-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 281
+              line: 8
+              column: 62
+          text: "# Residential add-on installation of a non-networked soundbar"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25249
+              line: 366
+              column: 1
+            end:
+              offset: 25289
+              line: 366
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38228"
+      family: "validation"
+      span:
+        start:
+          offset: 38228
+          line: 407
+          column: 1
+        end:
+          offset: 41082
+          line: 418
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | Fee and physical deliverable | Check the executed add-on line, device identity and continuous prior ownership, compatible prepared support, completed physical fit, existing local source and power, and matching first accepted sound output. Reject pure setup, networks, primary or bundled services with unverified disaggregation, and work requiring an excluded route. | `unsd-cpc3-2025`, `best-buy-soundbar-addon`, `just-push-play-install-sheet`, `tvright-soundbar-install` |\n| `validate_reference` | Positive denominator and matched cohort | Require one service reference of 1 item and at least one eligible accepted installation in the cohort. Reconcile counts, measured resources, unique keys and dates, and verify that retry, closed failure and open-job quantities follow their recorded cohort treatment. | `ghg-product-standard-2011` |\n| `validate_allocation` | Shared activity and site utilities | Validate underlying task and route records, meter intervals, causal allocation weights and the measured pool balance. Check that dedicated and shared allocations never exceed that pool and that same-provider fuel, utility or subcontractor supply is counted once. | `ghg-product-standard-2011`, `ipcc-mobile-combustion-2006` |\n| `validate_custody` | Material and actual fate | Reconcile receipt to handback or actual disposition per identified device. Reconcile new stock and individual discarded material. Report unverified applicable destination, meter coverage or applicable exchange identity as unresolved. | `best-buy-soundbar-bundle`, `ghg-product-standard-2011` |\n| `validate_dispatch_and_gate_measurements` | Actual add-on travel, fuel and direct release | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Reconcile added or shared trip attribution to actual soundbar and companion beneficiary records. Attribute measured check electricity only for the timed original-device verification. Keep observed mount inputs, tool duty and handback packaging decisions in the same job. No emissions or material losses are assigned based on bundled fees or equipment nominal values. | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur; just-push-play-install-sheet |\n| `validate_disclosure` | Limitations | State completeness by actual covered provider, cohort and exchange. Disclose any unverified identity or amount, provider proxy and shared route uncertainty. Use as a comparable narrow installation inventory only after the stated checks and study-specific review. | `ghg-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 220
+              line: 8
+              column: 1
+            end:
+              offset: 281
+              line: 8
+              column: 62
+          text: "# Residential add-on installation of a non-networked soundbar"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38228
+              line: 407
+              column: 1
+            end:
+              offset: 38250
+              line: 407
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_qualify"
+      identity_kind: "explicit"
+      unit_id: "normative_6405"
+      source_span:
+        start:
+          offset: 7969
+          line: 76
+          column: 1
+        end:
+          offset: 8467
+          line: 76
+          column: 499
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_include"
+      identity_kind: "explicit"
+      unit_id: "normative_6405"
+      source_span:
+        start:
+          offset: 8468
+          line: 77
+          column: 1
+        end:
+          offset: 9224
+          line: 77
+          column: 757
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_6405"
+      source_span:
+        start:
+          offset: 9225
+          line: 78
+          column: 1
+        end:
+          offset: 9737
+          line: 78
+          column: 513
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_6405"
+      source_span:
+        start:
+          offset: 9738
+          line: 79
+          column: 1
+        end:
+          offset: 10265
+          line: 79
+          column: 528
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_25249"
+      source_span:
+        start:
+          offset: 25362
+          line: 370
+          column: 1
+        end:
+          offset: 25853
+          line: 370
+          column: 492
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_25249"
+      source_span:
+        start:
+          offset: 25854
+          line: 371
+          column: 1
+        end:
+          offset: 26483
+          line: 371
+          column: 630
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_25249"
+      source_span:
+        start:
+          offset: 26484
+          line: 372
+          column: 1
+        end:
+          offset: 27173
+          line: 372
+          column: 690
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_25249"
+      source_span:
+        start:
+          offset: 27174
+          line: 373
+          column: 1
+        end:
+          offset: 27648
+          line: 373
+          column: 475
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_38228"
+      source_span:
+        start:
+          offset: 38323
+          line: 411
+          column: 1
+        end:
+          offset: 38817
+          line: 411
+          column: 495
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_38228"
+      source_span:
+        start:
+          offset: 38818
+          line: 412
+          column: 1
+        end:
+          offset: 39182
+          line: 412
+          column: 365
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_38228"
+      source_span:
+        start:
+          offset: 39183
+          line: 413
+          column: 1
+        end:
+          offset: 39571
+          line: 413
+          column: 389
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_38228"
+      source_span:
+        start:
+          offset: 39572
+          line: 414
+          column: 1
+        end:
+          offset: 39915
+          line: 414
+          column: 344
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_dispatch_and_gate_measurements"
+      identity_kind: "explicit"
+      unit_id: "normative_38228"
+      source_span:
+        start:
+          offset: 39916
+          line: 415
+          column: 1
+        end:
+          offset: 40745
+          line: 415
+          column: 830
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_38228"
+      source_span:
+        start:
+          offset: 40746
+          line: 416
+          column: 1
+        end:
+          offset: 41080
+          line: 416
+          column: 335
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6405"
+      source_span:
+        start:
+          offset: 6405
+          line: 59
+          column: 1
+        end:
+          offset: 6426
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6405"
+      source_span:
+        start:
+          offset: 6454
+          line: 63
+          column: 1
+        end:
+          offset: 7876
+          line: 70
+          column: 245
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25249"
+      source_span:
+        start:
+          offset: 25249
+          line: 366
+          column: 1
+        end:
+          offset: 25289
+          line: 366
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38228"
+      source_span:
+        start:
+          offset: 38228
+          line: 407
+          column: 1
+        end:
+          offset: 38250
+          line: 407
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e69dee7f4e29c3906dfeffbe88257ae4c95b9a99934009b02423fc6835d0e787"
+  generated_content_sha256: "sha256:65a485cc658c61906ca04f567bc18704f8b9772e84279d1901aa24ce75e813ad"

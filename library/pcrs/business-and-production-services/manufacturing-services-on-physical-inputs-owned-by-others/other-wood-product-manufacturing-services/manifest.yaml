@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-wood-product-manufacturing-services
 title:
-  en-US: "Other wood product manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Workshop fabrication of empty picture frames from customer-owned solid wood"
+  zh-CN: "使用客户自有实木在车间制作空画框的服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,86 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88319"
     title: "Other wood product manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope: "CPC 3.0 subclass 88319 applies Division 88 to other wood product manufacturing. This method covers separately paid workshop fabrication of one new empty unglazed rectangular solid-wood picture-frame surround from prepared dry stock, where the customer retains title to the principal wood and resulting surround. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted edges and decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "A native product flow for the paid workshop fabrication service compatible with the accepted-frame count remains unverified. The customer-owned physical frame is a distinct transfer."
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    source_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_pointer: /flowproperties/3
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_pointer: /unitgroups/3
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    verified_chain: "Number of items links to Units of items, whose reference slot 0 is Item(s) at factor 1.0."
+  unresolved_quantity_evidence:
+    - "Public examples establish that fabricators work with customer-supplied timber and quote for that work. Executed job terms, a standalone charge, continuous title, gate acceptance, measured quantities, and actual residual fates require source records for the represented cohort."
+    - "The sources provide no transferable numerical range for wood moisture, yield, consumables, electricity, or dust emissions for the specified route."
+    - "Match actual in-contract finish, supplier formulation and net use, reused or separately discarded media, receiver and independently supported outdoor emissions. Published frame and finish references provide no service quantity or transferable range."
+  unresolved_flow_identities:
+    - row_id: customer_solid_wood
+      name: "Customer-owned prepared solid-wood stock"
+      reason: "The actual timber species, condition and native transfer identity remain unverified."
+    - row_id: grid_electricity
+      name: "Purchased grid electricity"
+      reason: "The workshop supply and compatible native flow remain unverified."
+    - row_id: pvac_adhesive
+      name: "Polyvinyl acetate wood adhesive"
+      reason: "The actual product formulation and compatible native flow remain unverified."
+    - row_id: steel_v_nails
+      name: "Steel V-nail frame fastener"
+      reason: "The actual fastener material and compatible native flow remain unverified."
+    - row_id: kraft_wrap
+      name: "Kraft paper frame wrap"
+      reason: "The actual paper construction and compatible native flow remain unverified."
+    - row_id: reference_product
+      name: "Paid workshop fabrication of an empty picture frame from customer-owned solid wood"
+      reason: "No native service flow compatible with the accepted-frame count has been verified."
+    - row_id: finished_frame_transfer
+      name: "Customer-owned empty solid-wood picture-frame surround"
+      reason: "The actual timber and frame configuration and their native transfer identity remain unverified."
+    - row_id: returned_wood_offcut
+      name: "Customer-returned solid-wood offcut for reuse"
+      reason: "The actual species, reuse status and compatible native transfer identity remain unverified."
+    - row_id: waste_wood_offcut
+      name: "Solid-wood fabrication offcut classified as waste"
+      reason: "The waste designation, actual destination and compatible native waste identity remain unverified."
+    - row_id: rejected_frame_waste
+      name: "Rejected joined solid-wood picture frame classified as waste"
+      reason: "The construction and mixed-material waste designation and compatible native waste identity remain unverified."
+    - row_id: captured_wood_dust
+      name: "Captured wood dust classified as waste"
+      reason: "The actual wood and any contamination, waste status and native exchange remain unverified."
+    - row_id: outdoor_wood_dust
+      name: "Wood dust released to outdoor air"
+      reason: "The actual release pathway, size fraction and compatible native elementary flow remain unverified."
+    - row_id: liberon_pure_tung_oil_in
+      name: "Libéron Pure Tung Oil"
+      reason: "Verify actual formulation or waste identity, compatible mass and native flow. No verified match retained."
+    - row_id: liberon_black_bison_neutral_paste_in
+      name: "Libéron Black Bison Neutral wax polish paste"
+      reason: "Verify actual formulation or waste identity, compatible mass and native flow. No verified match retained."
+    - row_id: cotton_finish_applicator
+      name: "Cotton cloth for integrated frame finishing"
+      reason: "Verify actual formulation or waste identity, compatible mass and native flow. No verified match retained."
+    - row_id: separate_tung_oil_finish_residue
+      name: "Separately transferred Pure Tung Oil finishing residue"
+      reason: "Verify actual formulation or waste identity, compatible mass and native flow. No verified match retained."
+    - row_id: separate_black_bison_wax_residue
+      name: "Separately transferred Black Bison Neutral wax paste finishing residue"
+      reason: "Verify actual formulation or waste identity, compatible mass and native flow. No verified match retained."

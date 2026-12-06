@@ -1,10 +1,1084 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88423"
-  title: "Plastics and rubber manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.plastics-and-rubber-manufacturing-services"
+  classification_refs: "CPC 3.0 88423, narrower coverage of Plastics and rubber manufacturing services. See the manifest and unsd-cpc3-2025."
+  covered_products: "Toll melt compounding of prepared customer-owned virgin PP resin and specified compatible customer-owned additives to one customer-owned grade of primary-form bulk pellets."
+  excluded_products: "Own-account compound or resin sales, polymer synthesis, waste recovery and recyclate preparation, standalone dry blending or formulation, rubber and other resin compounding, downstream injection molding, extrusion of articles or parts, and transport after release."
+  representative_product: "Contracted PP melt compounding on a documented line, with an identified grade specification, lot certificate or equivalent inspection record, and authorized net-mass release."
+  production_route: "Feed receipt and checks, component issue and dosing, melt blending with pelletizing and cooling, lot conditioning and testing, and first conforming release. Include changeover and documented internal rework attributable to the lot."
+  market_state: "Completed paid conversion service at the first authorized plant release of conforming bulk pellets. Pellets remain in customer ownership before off-site dispatch."
+functional_unit:
+  what: "Provide toll compounding from prepared customer-owned PP resin and specified compatible additives to accepted primary-form PP compound pellets."
+  how_much: "Service for 1 kg net accepted pellets of a single declared grade at first authorized site release."
+  how_well: "Meet the approved grade and formulation revision and agreed tests and limits. Record actual methods, test conditions and measured results for the specified properties, such as melt flow rate, density, colour or pellet integrity as applicable."
+  how_long_or_cycle: "From intake of identified feed lots through first conforming release of the matched campaign. Link earlier work or later residual custody through ledger events. There is no use-phase performance duration."
+  reference_flow_link: "pp_compounding_service"
+system_boundary:
+  rules:
+    - rule_id: b_toll_intake
+      applies_to: "pp_compounding"
+      rule: "Verify the service order, fee and customer title to the identified feed and resulting pellets. Include intake checks, in-plant custody before release, feed handling, setup and attributable changeover. Link polymer synthesis and other upstream production as separate activities in the customer system where applicable."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-resin
+        - ccc-toll-compounding
+    - rule_id: b_pellet_release
+      applies_to: "pp_compounding_service; accepted_pellets_return"
+      rule: "Include dosing, melt blending, primary-form pelletization, cooling, conditioning, inspection and in-boundary rework. Stop normal operations at recorded conforming net-mass release before dispatch or shaping into plastic articles or parts. Keep post-release transport and downstream forming separately modeled."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-resin
+        - unsd-isic4-articles
+        - green-plast-pp-compounding
+    - rule_id: b_actual_losses
+      applies_to: "pp_compounding"
+      rule: "Follow material losses through recovery, documented waste handoff or actual entry to a receiving compartment. Record collected pellet spills, purges and captured fines separately from environmental releases. Keep the origin, treatment responsibility and downstream handoff evidence for each actual residual."
+      source_ids:
+        - lyb-jackson-pp
+        - ec-environmental-footprint-2021
+boundary_abstraction:
+  declared_starting_condition: "Prepared virgin PP resin and individually identified compatible additives owned by the customer, documented at the compounder's intake and suitable for the specified grade."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower CPC 3.0 88423 fee-based manufacturing of primary-form PP compound pellets on physical inputs owned by the customer."
+  recursive_input_rule: "Track authorized internal rework as linked stock and operations inside the same foreground boundary. Carry prior burdens once with traceable lots crossing periods. Treat externally prepared inputs as identified upstream feeds."
+  upstream_dataset_requirement: "Use the applicable upstream data once for each material in the customer pellet product system, and once for energy and consumed operator supplies in the conversion service. Preserve material pass-through quantities and use a combined product inventory with explicit linkage and no duplicated incoming material burdens."
+  disclosure: "Declare intake and release gates, accepted grade and pellet condition, ownership and fee, line and utility coverage, stock and cohort matching, rework and purges, water circuit, residual mass and actual destination, and quantitative gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll compounding service for accepted primary-form polypropylene compound pellets"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "toll order and fee basis"
+    - "resin and additive identity"
+    - "lots and customer title"
+    - site
+    - "line and coverage dates"
+    - "approved formulation and grade revision"
+    - "pellet condition at release"
+    - "acceptance methods"
+    - "test conditions"
+    - "limits and results"
+    - "unique release identifier"
+    - "gross weight"
+    - "tare and released net mass"
+    - "matched cohort"
+    - "opening and closing stock and rework linkage"
+    - "residue custody and fate"
+reference_flows:
+  []
+measurement_rules:
+  - id: released_net_mass
+    applies_to: "pp_compounding_service; accepted_pellets_return"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Sum unique weighed portions of the grade first authorized for release in the matched cohort. Deduct the measured tare of the same carrier or vessel from gross readings, or use verified direct net weighing. Document pellet conditioning and release moisture criteria if specified. Exclude free water, equipment and package tare, unapproved hold or reject quantities, and repeat releases from Q."
+  - id: physical_stock_mass
+    applies_to: "resin, additives, intermediate stock, transfers and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Keep actual net masses by material identity and lot. Declare the weighing condition and any supported moisture correction used for the solids balance. Keep water and carrier mass on separate ledgers from pellet solids."
+  - id: power_energy
+    applies_to: "grid_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "kWh, MJ"
+    rule: "Use metered interval energy or integrate observed power over elapsed time. Preserve meter units and convert 1 kWh to 3.6 MJ once where required. Before binding a native exchange, verify the selected flow's declared property slot and document how its unit and amount basis preserve the attributable metered electrical energy. Retain the native property identity and leave the exchange binding unresolved until compatibility is verified."
+  - id: matched_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Assign the amounts to the same site, grade and matched release cohort and divide once by its positive Q. Keep net accepted pellet mass distinct from intake, extruder throughput, packed weight and invoiced mass."
+process_map:
+  - id: pp_compounding
+    name: "Toll PP melt compounding and pellet release"
+    inclusion: "required"
+    inclusion_condition: "One site, route and grade with a matched intake, conversion, control, stock, release and residual ledger."
+    role: "foreground"
+    quantitative_reference: "pp_compounding_service"
+process_inventory:
+  - id: pp_compounding
+    label: "Toll PP melt compounding and pellet release"
+    inputs:
+      product:
+        - row_id: pp_resin_in
+          role: "Virgin PP resin pellets"
+          name: "Virgin PP resin pellets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match supplier grade, resin lot, customer title and net external input to the inventory and feed issue. Reconcile residual usable resin by lot."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-plast-pp-compounding
+                - ccc-toll-compounding
+            ranges: []
+        - row_id: calcium_carbonate_in
+          role: "Calcium carbonate mineral filler"
+          name: "Calcium carbonate mineral filler"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the net as-supplied mass for the verified customer-supplied calcium carbonate needed by the declared PP grade. Identify its untreated or surface-treated state and whether it is separately dosed as a powder. A carrier-bound concentrate supplied as one material uses its actual material identity and mass once, with embedded filler on the formulation ledger."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-plast-pp-compounding
+                - omya-pp-mineral-filler
+            ranges: []
+        - row_id: colour_masterbatch_in
+          role: "PP-carrier colour masterbatch"
+          name: "PP-carrier colour masterbatch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for an identified PP-carrier colour masterbatch. Record the actual item and lot separately from base resin and any other formulation. Include its entire as-supplied mass in the solids ledger."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-plast-pp-compounding
+                - ccc-toll-compounding
+            ranges: []
+        - row_id: grid_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure line and attributable auxiliary electricity including startup, running, cooling, testing, rework, changeover and extraction where present. Reconcile shared loads across the site supply."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-plast-pp-compounding
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: mains_cooling_water
+          role: "Mains water used for pellet cooling"
+          name: "Mains water used for pellet cooling"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Where the circuit uses mains water, measure external intake or makeup. Track recirculated volume internally and measure blowdown separately where applicable."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-plast-pp-compounding
+                - ec-environmental-footprint-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: pp_compounding_service
+          role: "Toll compounding service for accepted primary-form polypropylene compound pellets"
+          name: "Toll compounding service for accepted primary-form polypropylene compound pellets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The reference output records completed fee-based service corresponding to net authorized pellet release. Its mass basis measures completed work, and this service entry stays outside the physical solids balance."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - green-plast-pp-compounding
+                - ccc-toll-compounding
+            ranges: []
+        - row_id: accepted_pellets_return
+          role: "Accepted primary-form polypropylene compound pellets"
+          name: "Accepted primary-form polypropylene compound pellets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net physical quantity of customer-owned pellets made available for return at first conforming release. Keep the lot acceptance and custody records associated with the corresponding service."
+          amount:
+            expression: "Physical net accepted pellet mass Q / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - green-plast-pp-compounding
+            ranges: []
+        - row_id: unused_resin_return
+          role: "Unused virgin PP resin pellets"
+          name: "Unused virgin PP resin pellets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record verified unused resin returned out of the process boundary. Keep resin retained onsite in closing stock and record each separately returned additive by identity."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - ccc-toll-compounding
+            ranges: []
+        - row_id: offspec_pellets_return
+          role: "Nonconforming PP compound pellets returned as customer material"
+          name: "Nonconforming PP compound pellets returned as customer material"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record segregated nonconforming lots when the contract and release evidence show a physical customer-material return outside the accepted grade. Retain disposition evidence and exclude from Q."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - green-plast-pp-compounding
+            ranges: []
+      waste:
+        - row_id: offspec_pellet_waste
+          role: "Rejected PP compound pellet waste"
+          name: "Rejected PP compound pellet waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record off-spec pellet mass that leaves the boundary as waste, including waste sent for external recovery. Use the lot disposition and receiving records and exclude clean internal rework."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-plast-pp-compounding
+                - lyb-jackson-pp
+            ranges: []
+        - row_id: purge_waste
+          role: "PP compound changeover purge waste"
+          name: "PP compound changeover purge waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh and identify generated purge that is sent to waste management. Trace the triggering order and the lot source when a purge spans two production runs."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-plast-pp-compounding
+                - lyb-jackson-pp
+            ranges: []
+        - row_id: captured_fines_waste
+          role: "Captured PP compound fines waste"
+          name: "Captured PP compound fines waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for retained PP compound fines sent to waste management, by actual net collection weight and documented fate. Keep reused fines in the stock ledger. Treat independently quantified particulate reaching outside air as a separate release. Report other captured materials by their actual stream identity and disposition."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - lyb-jackson-pp
+            ranges: []
+        - row_id: collected_spill_waste
+          role: "Collected PP compound pellet spill waste"
+          name: "Collected PP compound pellet spill waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record caught pellets discarded as waste. Pellet recapture for authorized internal reuse remains a stock event. Distinguish material collected in drains from verified loss beyond containment."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - lyb-jackson-pp
+            ranges: []
+        - row_id: cooling_blowdown_wastewater
+          role: "Pellet cooling blowdown wastewater sent to treatment"
+          name: "Pellet cooling blowdown wastewater sent to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use where cooling blowdown is sent for wastewater treatment. Measure the net discharged volume and retain receiving and quality records. Keep captured solids and any substantiated releases after treatment separately attributable."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - green-plast-pp-compounding
+                - ec-environmental-footprint-2021
+            ranges: []
+      elementary:
+        - row_id: pellets_to_freshwater
+          role: "PP compound pellets emitted to freshwater"
+          name: "PP compound pellets emitted to freshwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when evidence identifies pellet mass actually reaching freshwater. Document incident, size class, quantity basis, uncertainty and destination. Keep identified releases to other media separate and unresolved loss explicit."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - lyb-jackson-pp
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: calcium_carbonate_particulate_to_air
+          role: "Calcium carbonate particulate from PP compounding to air"
+          name: "Calcium carbonate particulate from PP compounding to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply where independently measured or chemically characterized outlet particulate is attributable to the charged calcium carbonate filler and actually reaches outside air after any controls. Verify actual dry dosing or other observed release source. A carrier-bound filler, raw product particle size, total dust or collected baghouse weight alone cannot establish this emitted species and fraction."
+          amount:
+            expression: "Attributable measured mass A_i / Q for the matched release cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_pp_air_release
+              source_ids:
+                - omya-pp-mineral-filler
+                - us-epa-filterable-pm-method-5
+            ranges: []
+        - row_id: pp_polymer_particulate_to_air
+          role: "Polypropylene polymer in emitted particulate to air"
+          name: "Polypropylene polymer in emitted particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply where the actual outlet or separately quantified fugitive release contains independently identified and quantified PP polymer as solid particulate. Use mass of the measured PP polymer fraction on the actual discharge basis. Keep composite particles and bulk particulate measurements traceable. Captured fines, an input formulation and pellets reaching water do not provide this atmospheric quantity."
+          amount:
+            expression: "Attributable measured mass A_i / Q for the matched release cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_pp_air_release
+              source_ids:
+                - us-epa-filterable-pm-method-5
+                - airborne-polymer-analytical-pyrolysis
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct_and_shared
+    applies_to: "Line and common equipment"
+    rule: "Assign directly metered run, start-up, changeover and rework resources to causal orders. For shared cooling, extraction, air supply or testing, use synchronized measurements of branch demand, load and duty to subdivide service use. Reconcile to the same supply meter after separating non-production use and explicitly allocating or disclosing standby. Justify the physical driver and sensitivity where direct subdivision is impracticable."
+    source_ids:
+      - green-plast-pp-compounding
+      - ec-environmental-footprint-2021
+  - rule_id: a_rework_and_failed_runs
+    applies_to: "Work in progress and grade campaigns"
+    rule: "Link approved internal rework to the donor and receiving lots by unique movement and mass. Carry prior attributable burden once and add later work once. Link losses and failed runs to their causal order or campaign and keep them in its numerator. Postpone normalization for zero-release campaigns or report them separately with their burdens and reason, without assigning them to an unrelated grade."
+    source_ids:
+      - green-plast-pp-compounding
+      - ec-environmental-footprint-2021
+  - rule_id: a_customer_and_residue
+    applies_to: "Customer material, conversion service and residuals"
+    rule: "Attribute the conversion to the service while retaining accepted pellets and other property returns as physical custody transfers with their measured quantities. Use linked customer material burdens once in the combined product system. Classify each leaving residual by actual owner, function and fate. Subdivide any independently demonstrated co-product activity where possible and document a justified causal partition for a shared activity. Apply no default recycling, substitution or disposal credit."
+    source_ids:
+      - unsd-cpc3-2025
+      - ccc-toll-compounding
+      - ec-environmental-footprint-2021
+      - lyb-jackson-pp
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_contract_lot
+      process_id: "pp_compounding"
+      flow_role: "Fee, ownership and input lot genealogy"
+      record_type: "Order and custody register"
+      raw_fields: "Order and fee basis, supplier, customer and owner, grade and revision, each resin and additive identity, input lot, receipt and issue timestamps, line and campaign"
+      collection_method: "Cross-check the order and customer supply and title terms against intake, batch issue and stock documents"
+      unit: "Record"
+      frequency: "Each order and lot movement"
+      temporal_coverage: "Intake through campaign close and attributable cross-period transfers"
+      site_scope: "Named site, line and declared customer order"
+      aggregation_rule: "Join unique order, revision, lot and movement keys and retain custody changes"
+      quality_evidence: "Contract or purchase order, intake check and source-lot trace"
+    - protocol_id: cp_release
+      process_id: "pp_compounding"
+      flow_role: "Accepted net pellet mass Q"
+      record_type: "Net weighing and quality release record"
+      raw_fields: "Lot and portion IDs, test method and conditions, required limits and measured results, approval, time, gross, matched tare or net, pellet condition"
+      collection_method: "Match calibrated scale or vessel records for released portions to the authorized first conforming release and test results"
+      unit: "kg"
+      frequency: "Each weighed portion and release"
+      temporal_coverage: "First release in matched cohort, mapping earlier holds and retests"
+      site_scope: "Named site, declared line and grade"
+      aggregation_rule: "Sum accepted net mass across unique released portions before normalizing to the reference flow"
+      quality_evidence: "Scale calibration, signed certificate or equivalent, approved release log and duplicate check"
+    - protocol_id: cp_solids
+      process_id: "pp_compounding"
+      flow_role: "External feed, opening and closing stocks and internal rework"
+      record_type: "Lot-level material and rework ledger"
+      raw_fields: "Item and lot, owner, net mass at actual condition, documented solids correction if applicable, material location, movement status, source and recipient lot, rejected or returned amount"
+      collection_method: "Join calibrated receipt, feeder issue and stock quantities to weighbacks, purge events, authorized rework and stocktake; distinguish external crossings and internal movement"
+      unit: "kg"
+      frequency: "Each movement and start and end of campaign or reporting window"
+      temporal_coverage: "Entire cohort including traced earlier stock and closing held stock"
+      site_scope: "Named line, in-scope storage and actual inventory location"
+      aggregation_rule: "Reconcile per item and lot before aggregating on a common solids basis; count each internal transfer once in both movement records and net it out of external totals"
+      quality_evidence: "Scale and feeder checks, stocktake and source-to-recipient genealogy"
+    - protocol_id: cp_power
+      process_id: "pp_compounding"
+      flow_role: "Electricity and shared auxiliaries"
+      record_type: "Meter and run-state register"
+      raw_fields: "Meter and supply ID, timestamps, integrated reading and unit, load, state, common equipment and recipient, allocation driver and gaps"
+      collection_method: "Use reconciled line submeters or a synchronized observed load trace and run-state log; measure shared branch demand or substantiate its physical driver"
+      unit: "kWh or MJ"
+      frequency: "Per meter interval and production state"
+      temporal_coverage: "Setup through release including stopped, trial and rework states and cross-period burden"
+      site_scope: "Site supply, named line, relevant common equipment and nonproduction metering coverage"
+      aggregation_rule: "Sum direct and allocated interval electricity over the same cohort, reconciling to the supply meter"
+      quality_evidence: "Meter calibration and reset logs, reconciliation and uncertainty check"
+    - protocol_id: cp_water
+      process_id: "pp_compounding"
+      flow_role: "Cooling circuit and effluent"
+      record_type: "Water meter and wastewater register"
+      raw_fields: "Supply and circuit ID, external intake or makeup, blowdown, recipient, observation interval, measurements of cooling-water quality where applicable"
+      collection_method: "Check intake and outlet readings or documented measured volumes and receiving records; differentiate water held in circuit and closed-loop circulation"
+      unit: "m3"
+      frequency: "Meter interval and each distinct disposal or discharge event"
+      temporal_coverage: "Match production, cleanup and any carry-over water stock to the cohort"
+      site_scope: "In-scope line and shared cooling boundary, known wastewater outlet"
+      aggregation_rule: "Sum external water and separately sum net effluent by destination; attribute shared volumes on measured duty or another substantiated physical basis"
+      quality_evidence: "Checked meter records, wastewater receipt or release monitoring and stock adjustment"
+    - protocol_id: cp_pp_air_release
+      process_id: "pp_compounding"
+      flow_role: "Actual emitted solids and independently identified gases"
+      record_type: "Line, extraction and control records, sample and test reports"
+      raw_fields: "Facility, line and formulation lot, dry or carrier-bound charge, transfer and pelletization operation, melt or degassing vent, actual atmospheric outlet or verified fugitive path, active and bypass state, air volume and gas conditions, analyte and sampling fraction, compatible concentration or measured mass, detection limit, captured or recovered material and receiver"
+      collection_method: "Map each included operation to its actual exhaust and control. Use representative post-control outlet or supported fugitive measurements for the same order and operating state. Identify each species or polymer in the actual sample and log incompatible, unmeasured and non-detect cases. Measure and track captured or recovered solids separately."
+      unit: "kg, mg/m3, m3, h"
+      frequency: "Each applicable source, test and matched state"
+      temporal_coverage: "Matched lot operations and first conforming release cohort, including attributable startups and rework"
+      site_scope: "Actual external air boundary, extraction, control and associated stock points"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Actual lot and material form, representative operating and control evidence, valid species and fraction method, calibrated flow, blank checks and detection limits"
+    - protocol_id: cp_residual
+      process_id: "pp_compounding"
+      flow_role: "Rejected pellets, purges, fines and physical pellet loss"
+      record_type: "Residual, spill and fate register"
+      raw_fields: "Origin lot and event, material identity and condition, measured net mass, captured or escaped status, recipient or environmental compartment, incident and sampling basis, fate, uncertainty and unaccounted mass"
+      collection_method: "Trace each event to stock or a handoff, weigh segregated residues, and follow actual escape via incident and monitoring evidence"
+      unit: "kg"
+      frequency: "Every residual movement, waste transfer or spill event"
+      temporal_coverage: "All attributable processing, release and residual handoff events for the cohort"
+      site_scope: "Named line, collection points, containment and first documented recipient or environmental compartment"
+      aggregation_rule: "Differentiate reuse, custody return, waste treatment and environmental loss; account for captured and escaped fractions without overlap"
+      quality_evidence: "Waste or recovery receipt, incident log, calibrated weighing or supported site measurement, and balance reconciliation"
+  calculation_rules:
+    - id: calc_accepted_q
+      applies_to: "pp_compounding_service; accepted_pellets_return"
+      rule: "Q = sum of net kg over unique portions with first authorized conforming release for the declared grade. Use verified net scale readings or matched gross less tare at release condition. Exclude free water, discard, held stock and duplicate events. Q must be positive for normalization."
+      inputs:
+        - cp_contract_lot
+        - cp_release
+      output: "Accepted release net mass Q"
+      source_ids:
+        - green-plast-pp-compounding
+        - unsd-cpc3-2025
+    - id: calc_solids_close
+      applies_to: "Solid materials and residuals"
+      rule: "On a common documented solids basis, compute the difference between external feed plus opening stock and accepted pellets plus external returns, managed solids, observed direct releases and closing stock. Keep the service entry and recirculating water outside the solids sum and cancel internal transfers. Preserve the difference with uncertainty as unresolved unless evidence identifies its fate."
+      inputs:
+        - cp_solids
+        - cp_release
+        - cp_residual
+        - cp_water
+      output: "Cohort mass balance, completeness and unresolved difference"
+      source_ids:
+        - green-plast-pp-compounding
+        - lyb-jackson-pp
+        - ec-environmental-footprint-2021
+    - id: calc_energy_share
+      applies_to: "grid_electricity"
+      rule: "Add measured line energy and each synchronized shared interval energy multiplied by the supported order share in that interval. Reconcile fractions for all users, including explicit idle attribution, to the metered total. Convert between kWh and MJ only on the declared output basis."
+      inputs:
+        - cp_contract_lot
+        - cp_power
+      output: "Attributable electrical energy A_i"
+      source_ids:
+        - green-plast-pp-compounding
+        - ec-environmental-footprint-2021
+    - id: calc_pp_air_releases
+      applies_to: "Actual emitted solids and independently established melt-vent species"
+      rule: "Use separately measured release mass or sum representative measured concentration in mg/m3 times actual discharged m3 for matched operating intervals on the same gas basis. Multiply by 10^-6 for kg. Identify particle composition and sampled fraction with actual outlet tests. For each individually evidenced gaseous compound use its own validated method and emitted mass. Keep captured or recovered solids and freshwater pellets independent. Record supporting overlapping total and component observations without adding the same emitted fraction twice. Divide each eligible assigned mass by positive Q."
+      inputs:
+        - cp_pp_air_release
+        - cp_solids
+        - cp_residual
+        - calc_accepted_q
+      output: "kg of each supported air release per reference flow"
+      source_ids:
+        - us-epa-filterable-pm-method-5
+        - airborne-polymer-analytical-pyrolysis
+        - us-epa-organic-compounds-method-18
+        - pp-copolymer-extrusion-experiment
+    - id: calc_exchange_basis
+      applies_to: "all inventory rows"
+      rule: "Normalize each attributable numerator A_i in its native measurement unit as A_i / Q for the matched cohort. Include linked carry-in burdens once and assign the burden of unreleased closing stock to its future cohort. Use separately traced accepted, returned, wasted and emitted mass rather than throughput. The physical accepted pellet quantity is Q / Q and is recorded independently from the unit service."
+      inputs:
+        - cp_release
+        - cp_contract_lot
+        - cp_solids
+        - cp_power
+        - cp_water
+        - cp_residual
+      output: "Each exchange per 1 kg reference flow and separately traced stock burdens"
+      source_ids:
+        - unsd-cpc3-2025
+        - green-plast-pp-compounding
+        - lyb-jackson-pp
+        - ec-environmental-footprint-2021
+  data_quality_requirements:
+    - id: dq_custody
+      applies_to: "Applicability and lot identity"
+      requirement: "Demonstrate paid service and customer ownership at receipt and release. Trace each feed and output lot to the single grade revision and named site. Record any restriction that affects evidentiary access."
+      evidence: "Order, ownership clauses, goods receipt and release register"
+    - id: dq_release
+      applies_to: "Released net mass"
+      requirement: "Preserve unique accepted portion keys, actual measured quality results and authorized state. Where portions are combined or split, reconcile parent and child IDs and confirm that mass enters Q once. Match tare to the measured carrier and assess scale resolution against accepted mass."
+      evidence: "Certificate or equivalent, portion trace, scale records and cross-check"
+    - id: dq_water_energy
+      applies_to: "Utilities and coverage"
+      requirement: "Reconcile measured and allocated quantities to site supply and documented actual routes. Quantify incomplete interval coverage and resulting uncertainty. Keep intake and once-through or recirculated water boundaries distinct."
+      evidence: "Synchronized load and line records, meter reconciliation and wastewater records"
+    - id: dq_residual_balance
+      applies_to: "Stock balance and residual fate"
+      requirement: "Identify allocated materials and stocks on the same mass basis. Investigate material imbalance relative to documented scale, sampling and stock uncertainty. State unknown quantities or fates explicitly and preserve them for resolution."
+      evidence: "Materials balance, calibration and uncertainty record, inventory and incident or destination evidence"
+    - id: dq_native_data
+      applies_to: "Dataset identity and quantitative transfer"
+      requirement: "Confirm each actual exchange and the service's native mass support before a native data package claims usable completeness. Use site observations and declared uncertainty. Public supplier route examples supply neither a quantitative range nor a cut-off or specification for reuse."
+      evidence: "Verified flow identities and mass support, data coverage and provenance register"
+validation_rules:
+  - rule_id: v_scope_order
+    applies_to: "scope and fee"
+    rule: "Check declared customer title and service fee, prepared PP feed with identified additives, and a single grade of bulk primary-form pellet output. Flag own-account transactions, resin synthesis, waste reprocessing or flows measured beyond the pellet release gate for separate study."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-resin
+      - unsd-isic4-articles
+      - ccc-toll-compounding
+  - rule_id: v_reference_reconciliation
+    applies_to: "pp_compounding_service; accepted_pellets_return"
+    rule: "Confirm 1 kg reference flow and a unique positive matched Q. Reconcile accepted mass to the signed release and measured net weight. Flag nonconforming output, any duplicate release and incomplete acceptance evidence in Q. Exclude the service exchange from the solids sum."
+    source_ids:
+      - green-plast-pp-compounding
+      - ec-environmental-footprint-2021
+  - rule_id: v_loss_and_rework
+    applies_to: "stock and residuals"
+    rule: "Reconcile net feed and opening inventory against accepted and other outbound solids and closing inventory, checking the actual weighing and solids bases. Verify internal rework and captured pellets against movements and destinations. Record material imbalance as unresolved unless corroborated; an unreconciled difference alone cannot establish a release."
+    source_ids:
+      - lyb-jackson-pp
+      - green-plast-pp-compounding
+      - ec-environmental-footprint-2021
+  - rule_id: v_pp_air_and_fate
+    applies_to: "PP compounding particulate and melt vent releases"
+    rule: "Verify actual formulation and source state, post-control or separately quantified fugitive exit, sample fraction and emitted mass for each applicable species or material. Confirm dry versus carrier-bound filler. Keep recovered and captured solid stock, environmental media and overlapping air fractions separate in the evidence. Flag unmatched or unquantified applicable releases. A total VOC reading, an experimental volatile signal or an upstream resin-synthesis factor does not establish a named release."
+    source_ids:
+      - omya-pp-mineral-filler
+      - pp-copolymer-extrusion-experiment
+      - us-epa-filterable-pm-method-5
+  - rule_id: v_utility_and_identity
+    applies_to: "energy, water and exchange records"
+    rule: "Check measured coverage, synchronization, allocation and unit conversion, positive matched denominator and complete native flow identities for any native dataset claim. Flag unsupported fills, untraced stock burdens, mismatched cohorts and inferred zeros."
+    source_ids:
+      - green-plast-pp-compounding
+      - ec-environmental-footprint-2021
+published_dataset_profile:
+  dataset_role: "Site-specific conversion service dataset per kg of accepted pellets after lot evidence, quantities and relevant flow identities are independently verified."
+  downstream_use: "Link the service to the matching customer-owned grade and retain the material inventory and losses; combine the measured conversion burdens with the applicable feed datasets once in the customer's physical product model."
+  allowed_use: "One matching grade and declared facility, process configuration, fee and custody terms, reporting period, release condition and measured cohort."
+  excluded_use: "Merchant compound supply, upstream resin synthesis or waste recycling, downstream forming or a complete article life cycle, cross-plant defaulting, and supply, quality or regulatory certifications beyond recorded evidence."
+  required_metadata: "Order and site, customer title and fee evidence, grade and revision, input identity and lots, release quality and mass basis, coverage dates and cohort, physical flows, utilities, mass reconciliation, record provenance, stock transfer, allocations and residual fate."
+  required_quality_disclosure: "Share of measured and estimated quantities, basis and uncertainty of calculations and allocations, meter and solids reconciliation, stock and loss discrepancies, unverified flow identities, confidentiality restrictions and how evidence remains auditable."
+  update_trigger: "Changes to feed title or grade, formulation revision, site, route, process and meter boundary, release specification or measurement, rework treatment, residual fate, or native flow mapping."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473, 478–479 and 487](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and service fee, 88423 classification and distinction from plastic product manufacturing services under 88520 and third-party forming of plastic parts under 89200."
+  - id: "unsd-isic4-resin"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4 class 2013](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2013)"
+    used_for: "Custom blending of resins in primary forms, including propylene polymer context and older CPC 88423 correspondences."
+  - id: "unsd-isic4-articles"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4 class 2220](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2220)"
+    used_for: "Intermediate or finished plastic product forming and explicit exclusion of primary-form plastics under 2013."
+  - id: "green-plast-pp-compounding"
+    type: "literature"
+    reference: "[Green Plast, Polyethylene and polypropylene compounding, process overview and phases 02–05](https://www.greenplastsrl.com/en/produzione/compoundazione-di-polietilene-o-polipropilene)"
+    used_for: "Primary commercial example of toll pelletization of virgin feed, feed traceability and weighing, and batch quality and release."
+  - id: "ccc-toll-compounding"
+    type: "literature"
+    reference: "[CCC Plastics, Toll Compounding and Custom Blending](https://www.ccc-group.com/plastics/services/toll-compounding-and-custom-blending/)"
+    used_for: "Primary commercial evidence of customer-supplied formulations, specifications and material in a toll compounding route that includes PP."
+  - id: "lyb-jackson-pp"
+    type: "literature"
+    reference: "[LyondellBasell, Jackson site](https://www.lyondellbasell.com/en/locations/north-america/united-states/jackson-site/)"
+    used_for: "Industrial PP resin compounding and pellet-loss prevention context. The site's objective supplies no loss measurement."
+  - id: "omya-pp-mineral-filler"
+    type: "literature"
+    reference: "[Omya, Polyolefin masterbatch and Omyafiber 800 powder description](https://www.omya.com/Documents/POL%20Microsites/POL_Article_IndustryEurope_Omyafiber.pdf#page=1)"
+    used_for: "Manufacturer distinguishes the mineral supplied as powder from calcium carbonate incorporated into PP carrier pellets. It supports the material state decision and not an emission quantity."
+  - id: "pp-copolymer-extrusion-experiment"
+    type: "literature"
+    reference: "[Cáceres, Zborowski and Canevarolo (2011), Thermo-mechanical degradation and VOC emission of polypropylene copolymer during multiple extrusions, §§2.2 and 3.2.1](https://www.scielo.br/j/mr/a/p8TkWytHhNSfMhkSMn7q8nq/?lang=en)"
+    used_for: "Instrumented extrusion of a PP copolymer identifies a possible degassing pathway. Experimental collected volatile signals do not quantify this service's actual facility discharge."
+  - id: "us-epa-filterable-pm-method-5"
+    type: "official_guidance"
+    reference: "[US EPA, Method 5, §§1–2](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf)"
+    used_for: "Atmospheric outlet test example for filterable particulate, requiring an additional compatible identification of the measured component."
+  - id: "airborne-polymer-analytical-pyrolysis"
+    type: "literature"
+    reference: "[Development and validation of an analytical pyrolysis method for determination of microplastic polymers in atmospheric aerosols, abstract and method validation](https://doi.org/10.1016/j.jaap.2025.107423)"
+    used_for: "Primary aerosol matrix method validation shows polymer-specific PP quantification is possible. Validate matrix, recovery and suitability independently for the actual process outlet and sampling fraction."
+  - id: "us-epa-organic-compounds-method-18"
+    type: "official_guidance"
+    reference: "[US EPA, Method 18, §§1–2](https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf)"
+    used_for: "Example of individually quantified gaseous compounds where suitable. The method requires compound-specific applicability and sensitivity."
+  - id: "ec-environmental-footprint-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.5 and 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "General inventory principles for subdivision and justified allocation, and measured data quality and coverage."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e56817989a58ee173a125dff3bb9d47d47328e41c78ad659742faf7db79edd71"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7793"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7793
+          line: 59
+          column: 1
+        end:
+          offset: 10533
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Prepared virgin PP resin and individually identified compatible additives owned by the customer, documented at the compounder's intake and suitable for the specified grade. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower CPC 3.0 88423 fee-based manufacturing of primary-form PP compound pellets on physical inputs owned by the customer. |\n| recursive_input_rule | Track authorized internal rework as linked stock and operations inside the same foreground boundary. Carry prior burdens once with traceable lots crossing periods. Treat externally prepared inputs as identified upstream feeds. |\n| upstream_dataset_requirement | Use the applicable upstream data once for each material in the customer pellet product system, and once for energy and consumed operator supplies in the conversion service. Preserve material pass-through quantities and use a combined product inventory with explicit linkage and no duplicated incoming material burdens. |\n| disclosure | Declare intake and release gates, accepted grade and pellet condition, ownership and fee, line and utility coverage, stock and cohort matching, rework and purges, water circuit, residual mass and actual destination, and quantitative gaps. |\n\n### Custody and attribution\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_toll_intake | pp_compounding | Verify the service order, fee and customer title to the identified feed and resulting pellets. Include intake checks, in-plant custody before release, feed handling, setup and attributable changeover. Link polymer synthesis and other upstream production as separate activities in the customer system where applicable. | unsd-cpc3-2025; unsd-isic4-resin; ccc-toll-compounding |\n| b_pellet_release | pp_compounding_service; accepted_pellets_return | Include dosing, melt blending, primary-form pelletization, cooling, conditioning, inspection and in-boundary rework. Stop normal operations at recorded conforming net-mass release before dispatch or shaping into plastic articles or parts. Keep post-release transport and downstream forming separately modeled. | unsd-cpc3-2025; unsd-isic4-resin; unsd-isic4-articles; green-plast-pp-compounding |\n| b_actual_losses | pp_compounding | Follow material losses through recovery, documented waste handoff or actual entry to a receiving compartment. Record collected pellet spills, purges and captured fines separately from environmental releases. Keep the origin, treatment responsibility and downstream handoff evidence for each actual residual. | lyb-jackson-pp; ec-environmental-footprint-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 62
+          text: "# Toll compounding of polypropylene into primary-form pellets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7793
+              line: 59
+              column: 1
+            end:
+              offset: 7814
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25199"
+      family: "allocation"
+      span:
+        start:
+          offset: 25199
+          line: 344
+          column: 1
+        end:
+          offset: 27076
+          line: 352
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_and_shared | Line and common equipment | Assign directly metered run, start-up, changeover and rework resources to causal orders. For shared cooling, extraction, air supply or testing, use synchronized measurements of branch demand, load and duty to subdivide service use. Reconcile to the same supply meter after separating non-production use and explicitly allocating or disclosing standby. Justify the physical driver and sensitivity where direct subdivision is impracticable. | green-plast-pp-compounding; ec-environmental-footprint-2021 |\n| a_rework_and_failed_runs | Work in progress and grade campaigns | Link approved internal rework to the donor and receiving lots by unique movement and mass. Carry prior attributable burden once and add later work once. Link losses and failed runs to their causal order or campaign and keep them in its numerator. Postpone normalization for zero-release campaigns or report them separately with their burdens and reason, without assigning them to an unrelated grade. | green-plast-pp-compounding; ec-environmental-footprint-2021 |\n| a_customer_and_residue | Customer material, conversion service and residuals | Attribute the conversion to the service while retaining accepted pellets and other property returns as physical custody transfers with their measured quantities. Use linked customer material burdens once in the combined product system. Classify each leaving residual by actual owner, function and fate. Subdivide any independently demonstrated co-product activity where possible and document a justified causal partition for a shared activity. Apply no default recycling, substitution or disposal credit. | unsd-cpc3-2025; ccc-toll-compounding; ec-environmental-footprint-2021; lyb-jackson-pp |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 62
+          text: "# Toll compounding of polypropylene into primary-form pellets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25199
+              line: 344
+              column: 1
+            end:
+              offset: 25239
+              line: 344
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39393"
+      family: "validation"
+      span:
+        start:
+          offset: 39393
+          line: 388
+          column: 1
+        end:
+          offset: 41841
+          line: 398
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_order | scope and fee | Check declared customer title and service fee, prepared PP feed with identified additives, and a single grade of bulk primary-form pellet output. Flag own-account transactions, resin synthesis, waste reprocessing or flows measured beyond the pellet release gate for separate study. | unsd-cpc3-2025; unsd-isic4-resin; unsd-isic4-articles; ccc-toll-compounding |\n| v_reference_reconciliation | pp_compounding_service; accepted_pellets_return | Confirm 1 kg reference flow and a unique positive matched Q. Reconcile accepted mass to the signed release and measured net weight. Flag nonconforming output, any duplicate release and incomplete acceptance evidence in Q. Exclude the service exchange from the solids sum. | green-plast-pp-compounding; ec-environmental-footprint-2021 |\n| v_loss_and_rework | stock and residuals | Reconcile net feed and opening inventory against accepted and other outbound solids and closing inventory, checking the actual weighing and solids bases. Verify internal rework and captured pellets against movements and destinations. Record material imbalance as unresolved unless corroborated; an unreconciled difference alone cannot establish a release. | lyb-jackson-pp; green-plast-pp-compounding; ec-environmental-footprint-2021 |\n| v_pp_air_and_fate | PP compounding particulate and melt vent releases | Verify actual formulation and source state, post-control or separately quantified fugitive exit, sample fraction and emitted mass for each applicable species or material. Confirm dry versus carrier-bound filler. Keep recovered and captured solid stock, environmental media and overlapping air fractions separate in the evidence. Flag unmatched or unquantified applicable releases. A total VOC reading, an experimental volatile signal or an upstream resin-synthesis factor does not establish a named release. | omya-pp-mineral-filler, pp-copolymer-extrusion-experiment, us-epa-filterable-pm-method-5 |\n| v_utility_and_identity | energy, water and exchange records | Check measured coverage, synchronization, allocation and unit conversion, positive matched denominator and complete native flow identities for any native dataset claim. Flag unsupported fills, untraced stock burdens, mismatched cohorts and inferred zeros. | green-plast-pp-compounding; ec-environmental-footprint-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 313
+              line: 9
+              column: 62
+          text: "# Toll compounding of polypropylene into primary-form pellets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39393
+              line: 388
+              column: 1
+            end:
+              offset: 39415
+              line: 388
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_toll_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7793"
+      source_span:
+        start:
+          offset: 9256
+          line: 76
+          column: 1
+        end:
+          offset: 9667
+          line: 76
+          column: 412
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_pellet_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7793"
+      source_span:
+        start:
+          offset: 9668
+          line: 77
+          column: 1
+        end:
+          offset: 10134
+          line: 77
+          column: 467
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_actual_losses"
+      identity_kind: "explicit"
+      unit_id: "normative_7793"
+      source_span:
+        start:
+          offset: 10135
+          line: 78
+          column: 1
+        end:
+          offset: 10531
+          line: 78
+          column: 397
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_25199"
+      source_span:
+        start:
+          offset: 25312
+          line: 348
+          column: 1
+        end:
+          offset: 25866
+          line: 348
+          column: 555
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_rework_and_failed_runs"
+      identity_kind: "explicit"
+      unit_id: "normative_25199"
+      source_span:
+        start:
+          offset: 25867
+          line: 349
+          column: 1
+        end:
+          offset: 26398
+          line: 349
+          column: 532
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_customer_and_residue"
+      identity_kind: "explicit"
+      unit_id: "normative_25199"
+      source_span:
+        start:
+          offset: 26399
+          line: 350
+          column: 1
+        end:
+          offset: 27074
+          line: 350
+          column: 676
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope_order"
+      identity_kind: "explicit"
+      unit_id: "normative_39393"
+      source_span:
+        start:
+          offset: 39488
+          line: 392
+          column: 1
+        end:
+          offset: 39883
+          line: 392
+          column: 396
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_39393"
+      source_span:
+        start:
+          offset: 39884
+          line: 393
+          column: 1
+        end:
+          offset: 40300
+          line: 393
+          column: 417
+    - pointer: "/validation_rules/2"
+      rule_id: "v_loss_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_39393"
+      source_span:
+        start:
+          offset: 40301
+          line: 394
+          column: 1
+        end:
+          offset: 40780
+          line: 394
+          column: 480
+    - pointer: "/validation_rules/3"
+      rule_id: "v_pp_air_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_39393"
+      source_span:
+        start:
+          offset: 40781
+          line: 395
+          column: 1
+        end:
+          offset: 41455
+          line: 395
+          column: 675
+    - pointer: "/validation_rules/4"
+      rule_id: "v_utility_and_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_39393"
+      source_span:
+        start:
+          offset: 41456
+          line: 396
+          column: 1
+        end:
+          offset: 41839
+          line: 396
+          column: 384
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7793"
+      source_span:
+        start:
+          offset: 7793
+          line: 59
+          column: 1
+        end:
+          offset: 7814
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7793"
+      source_span:
+        start:
+          offset: 7842
+          line: 63
+          column: 1
+        end:
+          offset: 9154
+          line: 70
+          column: 256
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25199"
+      source_span:
+        start:
+          offset: 25199
+          line: 344
+          column: 1
+        end:
+          offset: 25239
+          line: 344
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39393"
+      source_span:
+        start:
+          offset: 39393
+          line: 388
+          column: 1
+        end:
+          offset: 39415
+          line: 388
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e56817989a58ee173a125dff3bb9d47d47328e41c78ad659742faf7db79edd71"
+  generated_content_sha256: "sha256:0f13661e014f04bfb97d7b44e0203131e27d3b83bc0e9b0d68c566a6bc760c5f"

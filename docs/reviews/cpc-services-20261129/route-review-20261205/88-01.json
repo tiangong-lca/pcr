@@ -1,0 +1,297 @@
+[
+  {
+    "code": "88110",
+    "route": "Fee-based processing of customer-owned chilled beef sides through short chilled holding, cutting, trimming, wrapping and first authorized chilled raw-cut release. Slaughter, cooking and own-account beef are outside this route.",
+    "keyInputs": "chilled_beef_side_receipt is a custody flow. wrapping_film_input, paper_label_input, cut_wrap_electricity, refrigeration_electricity and purchased_cooling are separate conditional inputs.",
+    "auxiliaries": "cleanup_supply_water, cleanup_alkaline_solution and cleanup_electricity cover named cleaning needs. Confirm any additional formulated supplies by issue and concentration. The fitted refrigeration system has a named release card, but refrigerant makeup has no named input or calculation.",
+    "wastes": "Keep returned bone/fat/trim distinct from their waste fates, discarded rejects and wrap separate, and captured_beef_solids separate from wash_water_to_treatment. Refused sides returned to owner are not processor waste.",
+    "directEmissions": "refrigeration_ammonia_release is conditional on equipment and evidenced release. cp_cleanup requires actual release, measured pollutant and outlet evidence separately from wastewater transfer. No slaughter emissions in this route.",
+    "collectionCalculation": "cp_custody_release and net_released_kg identify and sum unique first-release net cut mass. cp_wrap, cp_utilities, cp_residuals and cp_cleanup support cohort allocation before dividing by mass. Separate measured purge from an unresolved meat difference. Bilingual and projection row presence checked.",
+    "sources": [
+      {
+        "id": "mda-custom-processing",
+        "url": "https://www.mda.state.mn.us/food-feed/custom-exempt-meat-processing",
+        "locator": "What is Custom Exempt Processing?",
+        "judgment": "Owner custody and labeled non-sale handoff plausibly support the narrower custom route, independently of inspection rules for other processors."
+      },
+      {
+        "id": "epa-meat-effluent-2004",
+        "url": "https://www.epa.gov/sites/default/files/2015-11/documents/meat-poultry-products_tdd_2004_0.pdf#page=124",
+        "locator": "§5, Meat Cutters Subpart F; §8.2.2, wastewater treatment",
+        "judgment": "Distinguishes meat cutters from first processors and confirms downstream treatment changes pollutant fate; plant factors are not this service's inventory."
+      },
+      {
+        "id": "eu-fdm-bat-2019",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?toc=OJ%3AL%3A2019%3A313%3ATOC&uri=uriserv%3AOJ.L_.2019.313.01.0060.01.ENG",
+        "locator": "Annex BAT 8–9",
+        "judgment": "Supports site-specific cleaning chemical selection and equipment-specific ammonia, CO₂ or different refrigerant; no assumed leak or flow quantity."
+      },
+      {
+        "id": "ec-jrc-fdm-bref-2019",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf",
+        "locator": "§10.2.2 and §10.3.1.5, printed p. 499 for air emissions",
+        "judgment": "Full report verified by direct download. Open-system manual detergent cleaning and possible cold-circuit leaks support conditional evidence hooks. Boiler and smoking examples are not assumed for this route."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The cutting gate, solids and actual wastewater routes are handled by the existing methods. The supplied refrigerant side of the identified cooling exchange is implicit only and can be omitted when a verified loss is captured.",
+    "proposedChanges": [
+      "Add a conditional anhydrous ammonia makeup input for an installed ammonia circuit. Extend cp_utilities to reconcile acquired/issued, returned, retained and recovered refrigerant by equipment and to apportion actual attributable makeup separately from its air release. Use the corresponding species for another installed circuit. Keep complete purchased cooling and foreground refrigerant burdens mutually exclusive where the delivered utility dataset covers them."
+    ],
+    "evidenceGaps": [
+      "No installed refrigerant type, site records, or transferable intensity established by the cited sources."
+    ]
+  },
+  {
+    "code": "88120",
+    "route": "Fee-based conversion of customer-owned chilled headed-and-gutted commercial Pacific halibut through filleting, trimming, vacuum pouching and freezing to the first authorized release of unglazed raw frozen fillets. Harvest, upstream heading/gutting, stand-alone freezing/storage and transport are outside.",
+    "keyInputs": "halibut_in is custody; grid_electricity includes in-scope cold equipment, tap_water covers documented rinsing and sanitation, and vacuum_pouch is the measured primary pack input.",
+    "auxiliaries": "b_actual_flows and cp_additional already require actual ice, cleaners, purchased utilities and refrigerant species. No conditional named procurement or release rows for the refrigerant at the mandatory freezing stage.",
+    "wastes": "Maintain returned trim/unused/nonconforming fish separate from actual frame, trim, rejected fish and pouch wastes. process_wastewater represents offsite treatment only; actual captured solids and direct discharge follow cp_residuals rather than treating offsite sewage as a universal fate.",
+    "directEmissions": "b_actual_flows/cp_additional require documented refrigerant loss and separate actual elementary substances and receiving compartment. cp_residuals requires flow, monitor and discharge evidence; absent a demonstrated outlet or equipment loss, do not assume an elementary release.",
+    "collectionCalculation": "cp_intake_stock, cp_first_release and first_release_net reconcile positive accepted net frozen fish after removing packaging and evidenced removable ice; utility_and_pack_totals and normalize_cohort apply a once-only division. cp_additional distinguishes missing from absent. Bilingual and projection row presence checked.",
+    "sources": [
+      {
+        "id": "adfg-coar-custom",
+        "url": "https://www.adfg.alaska.gov/static/license/fishing/pdfs/coar_custom_production_for_you.pdf#page=1",
+        "locator": "p. 1, custom production instructions and halibut example",
+        "judgment": "Primary example confirms commercial custom halibut processing and net-weight reporting; stage and release rules need the site contract."
+      },
+      {
+        "id": "epa-seafood-effluent",
+        "url": "https://www.epa.gov/eg/seafood-processing-effluent-guidelines",
+        "locator": "What is Seafood Processing?; Facilities Covered, Subpart T",
+        "judgment": "Identifies preparation/freezing stages that can produce wastewater and bottomfish category; limits or grades from different facilities cannot supply site flows."
+      },
+      {
+        "id": "ak-dec-seafood-wastewater",
+        "url": "https://dec.alaska.gov/water/wastewater/seafood/",
+        "locator": "AKG521000 remote onshore permit and monthly DMR requirements",
+        "judgment": "Documents a separate marine, estuarine or fresh-water branch when permit and site records establish it; cannot assume every toll processor has it."
+      },
+      {
+        "id": "eu-fdm-bat-2019",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?toc=OJ%3AL%3A2019%3A313%3ATOC&uri=uriserv%3AOJ.L_.2019.313.01.0060.01.ENG",
+        "locator": "Annex BAT 9",
+        "judgment": "Confirms equipment-specific refrigerant choice for freezing and abatement motivation, without defaulting to a species."
+      },
+      {
+        "id": "codex-fillet-standard",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/zh/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B190-1995%252FCXS_190e.pdf#page=3",
+        "locator": "CXS 190-1995, §§2.1–2.2, PDF p. 3",
+        "judgment": "Supports fillet preparation and quick-freezing completion where this standard is applicable; actual freezing specification, unglazed condition and first release come from the service contract and checks."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Existing generic refrigeration instructions are technically useful but the compulsory freezing step has no material refrigerant exchange visible in the cards. Explicit conditional rows and source-boundary rules would make the material branch actionable.",
+    "proposedChanges": [
+      "Add conditional named refrigerant supply and direct air release exchange coverage for a documented installed circuit, beginning with anhydrous ammonia where installed and recording other refrigerants by actual species in separate entries. Distinguish makeup from measured release, recovery and stock, attach the existing cp_additional evidence and prevent overlap with complete purchased refrigeration."
+    ],
+    "evidenceGaps": [
+      "No observed plant circuit, leak quantity, actual sanitation composition or applicable outlet is established. No route-specific default quantities."
+    ]
+  },
+  {
+    "code": "88130",
+    "route": "Toll factory conversion of fresh customer carrots through washing, steam peeling, trimming/dicing, hot-water blanching, chilled-water cooling/draining and mechanical blast quick freezing to first accepted net frozen dice. Uses purchased steam and a closed ammonia system.",
+    "keyInputs": "raw_customer_carrots is custody; wash_water, blanch_water, cooling_water, ammonia_makeup, grid_electricity and purchased_steam_heat distinguish the actual stage uses. Upstream purchased steam combustion stays at delivered-heat supply.",
+    "auxiliaries": "sanitation_water and site-specific chemical catch-all cover cleaning conceptually; no net issue, concentration or separate formulation evidence protocol for actual cleaners/sanitizers used on the line or reusable totes. Internal circulation and reusable tote tare are tracked separately.",
+    "wastes": "Keep washed screenings, separately accepted usable peels, discarded peels, trim, raw-dice and frozen-dice rejects distinct. vegetable_wastewater_to_treatment sums actual same-destination streams only and retains defrost, peel and sanitation contributions.",
+    "directEmissions": "ammonia_to_air requires related circuit loss evidence. calc_water_ledger pairs measured pollutant concentration and volume only at the actual receiving route; internally treated releases are distinct from offsite wastewater. No boiler combustion is assumed on the purchased steam route.",
+    "collectionCalculation": "cp_release_carrots uses first acceptance net of tote and evidenced removable ice/water; cp_carrot_residues and calc_carrot_yield reconcile wet masses, moisture and stocks. cp_process_water/calc_water_ledger track steam condensate, retained water, evaporation and release. cp_refrigerant_charge distinguishes charge, additions and recovery. Bilingual and projection row presence checked.",
+    "sources": [
+      {
+        "id": "jrc-fdm-bref-2019",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf",
+        "locator": "§§8.2.2, 8.2.12, 8.3.5.3, 19.2.6.1; §2.3.3.2.4",
+        "judgment": "Full report supports steam peeling, blanch/cool/quick-freeze stage order, blast defrost water and cleaning solution reuse. Published energy figures cover broader or different operations."
+      },
+      {
+        "id": "eu-fdm-bat-2019",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?toc=OJ%3AL%3A2019%3A313%3ATOC&uri=uriserv%3AOJ.L_.2019.313.01.0060.01.ENG",
+        "locator": "Annex BAT 7(h) and 8(a)–(b)",
+        "judgment": "Supports actual cleaning chemical use, dose and reuse; establishes no mandatory formulation or amount for this line."
+      },
+      {
+        "id": "codex-quick-frozen-vegetables-2022",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/ua/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B320-2015%252FCXS_320e.pdf#page=7",
+        "locator": "CXS 320-2015, Annex on Carrots, §§1.1 and 1.2.2(i), PDF p. 7",
+        "judgment": "Supports intake carrots, peel removal, and classification of the diced frozen style. Permits a broader variety of routes and ingredients than the plain blanched dice in this record."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The route has explicit sanitation activities and detailed water accounting, but an actual cleaner can disappear between the catch-all inventory instruction and the water/drain protocol.",
+    "proposedChanges": [
+      "Add a sanitation supply protocol for line/tote cleaning. Use actual formulation and concentration, stock/issue/return or fresh dosing evidence, track reuse and match it to the documented cohort and drain route. Provide separate conditional named exchanges for sufficiently supported actual formulations, such as aqueous sodium hydroxide where plant records establish a caustic cleaner, without treating it as an input to steam peeling."
+    ],
+    "evidenceGaps": [
+      "Specific sanitizer, use concentration, actual outfall and site intensity depend on the plant. No transferable quantitative range supported."
+    ]
+  },
+  {
+    "code": "88140",
+    "route": "Mechanical screw pressing of prepared cleaned/dried food-grade customer rapeseed then crude oil transfer, coarse filtration, holding and first accepted unrefined bulk oil release. No upstream seed cleaning/drying, hexane extraction, refining or bottling.",
+    "keyInputs": "prepared_rapeseed_in custody, grid_electricity_in for pressing, pumps, filter, holding and matched shared states; unchanged_rapeseed_return stays as custody.",
+    "auxiliaries": "supplied_cleaning_water_in applies only when used. Actual individual cleaning materials, spent media and site treatment use are explicitly conditional in §6 and record_cleaning; dry-only operation is supported. Permanent filtration equipment does not establish recurring virgin filter aid consumption.",
+    "wastes": "useful_press_cake_out and discarded_press_cake_out are mutually exclusive fates. discarded_rapeseed_oil_out and rapeseed_filter_solids_out are separate; external_cleaning_wastewater_out requires actual transfer. No solvent-extraction waste on this route.",
+    "directEmissions": "boundary_waste requires individual actual releases at the environment interface. calc_normalized_load provides matched effluent monitoring. Prepared seed scope does not require upstream aspiration dust; at-gate dust, an outfall or other release remains conditional on evidence.",
+    "collectionCalculation": "record_oil_release + calc_accepted_net use first release net measured oil mass at actual moisture. record_seed_intake, record_cake_fate, record_residue_fate and calc_mass_reconcile compare wet/dry ledgers with stock and uncertainty; record_power and record_cleaning reconcile conditional utilities and flows. Bilingual and projection row presence checked.",
+    "sources": [
+      {
+        "id": "iveagh-rapeseed-oil-spec",
+        "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/902584/iveagh-rapeseed-oil-spec.pdf#page=6",
+        "locator": "§3.5, PDF pp. 5–6, Cold Pressing Process, Primary Filtering, Intermediate Storage",
+        "judgment": "Primary screw pressing and primary plate filtration example with cake separation and dry in-place filter cleaning. Seed aspiration and bottling are adjacent operations outside this PCR gate. No default filter aid or mass factor."
+      },
+      {
+        "id": "jrc-fdm-bref-2019",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf",
+        "locator": "§§11.2.1–11.2.2, printed pp. 513–514",
+        "judgment": "Distinguishes mechanical expelling and press cake from subsequent hexane extraction and refining. Broad route figures cannot substitute for the particular lot ledger."
+      }
+    ],
+    "disposition": "keep",
+    "rationale": "Concrete core flows fit the dry mechanical gate, and actual optional consumables and releases already have method hooks. Primary evidence supports the dry equipment example without establishing an additional consumable common to the gate.",
+    "proposedChanges": [],
+    "evidenceGaps": [
+      "Optional filter media identity or evidence of direct release requires specific line records."
+    ]
+  },
+  {
+    "code": "88150",
+    "route": "Customer-owned raw whole cow milk through continuous indirect HTST with heat regeneration, electric chilling and first authorized accepted bulk return, including attributable line CIP. The customer milk product life cycle remains separate.",
+    "keyInputs": "raw_whole_cow_milk custody, htst_electricity, htst_delivered_steam; chilled equipment electricity is in scope. Pasteurization_service is normalized to accepted bulk pasteurized milk, not raw intake.",
+    "auxiliaries": "cip_electricity, cip_delivered_steam, cip_makeup_water, cip_sodium_hydroxide_solution and cip_nitric_acid_solution. calc_cip_makeup already requires every purchased chemical separately. A separate HTST refrigeration/cooling circuit makeup water or anhydrous ammonia supply has no named card or independent calculation despite the utilities rule.",
+    "wastes": "discarded_offspec_cow_milk, milk_rich_first_rinse and spent_cip_effluent require actual fallbacks and distinct fates; combined discharge is measured once. Separately segregated returned rejected milk remains custody.",
+    "directEmissions": "refrigeration_ammonia_to_air is conditional, and other actual species must be recorded separately. calc_effluent_load pairs measured concentrations and flow at actual discharge, keeps COD as a monitoring indicator and distinguishes transfer from environmental release.",
+    "collectionCalculation": "collect_milk_custody and collect_thermal_release tie thermal records, diversion, verification, net milk and signed acceptance to unique release. calc_service_intensity includes failed-run and rework burdens and uses positive matched net accepted kg. collect_htst_utilities mentions balance but not explicit makeup/stock/recovery partition; collect_cip_utilities and calc_cip_makeup distinguish makeup from recirculation. Bilingual and projection row presence checked.",
+    "sources": [
+      {
+        "id": "codex-cxc57-milk-hygiene",
+        "url": "https://www.fao.org/4/i2085e/i2085e00.pdf#page=232",
+        "locator": "CXC 57-2004 Annex II Appendix B, §1.2, PDF pp. 232–233",
+        "judgment": "Continuous-flow heat/time, verification and matrix dependence support site release evidence, with no generalized process burden."
+      },
+      {
+        "id": "jrc-fdm-bref-2019",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf",
+        "locator": "§5.2.8.1.1, printed p. 347; §2.3.3.2.4",
+        "judgment": "Supports actual aqueous alkali, acid and optional sanitizer formulations and fresh dose versus recirculation."
+      },
+      {
+        "id": "eu-fdm-bat-2019",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?toc=OJ%3AL%3A2019%3A313%3ATOC&uri=uriserv%3AOJ.L_.2019.313.01.0060.01.ENG",
+        "locator": "Annex BAT 7(h), 8, 9 and 21(c), (d), (g)",
+        "judgment": "Continuous pasteurization, regeneration and returning ice-water loop are adjacent compatible techniques; different refrigerant and cooling makeup branches depend on installed circuit."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The cleaning inventory is actionable and no default chemical addition is needed. Explicit supply-side collection is missing for the named installed refrigeration branch and any fresh cooling water serving it.",
+    "proposedChanges": [
+      "Add conditional anhydrous ammonia makeup and fresh cooling-circuit water input coverage within bulk_htst where corresponding additions are observed. Extend collect_htst_utilities to tie measured makeups, stock, recovery and releases to equipment and interval. Exclude internal ice-water circulation from supply totals and keep HTST water distinct from cip_makeup_water. If a materially different utility arrangement changes the declared route, review applicability instead of silently substituting."
+    ],
+    "evidenceGaps": [
+      "Cooling circuit configuration, supplier composition, actual release and makeup rates require site evidence."
+    ]
+  },
+  {
+    "code": "88161",
+    "route": "Toll common-wheat dry roller milling from accepted precleaned customer wheat through final dry cleaning, water tempering, break/reduction, separation and accepted bulk flour handover. Denominator is net received processing-lot dry matter, not flour output.",
+    "keyInputs": "accepted_common_wheat custody, potable_tempering_water and grid_electricity. Record unprocessed_wheat_return at its actual dry mass; only final cleaning losses stay in completed throughput.",
+    "auxiliaries": "Aspiration and filters are in scope and their loads covered by record_power; no evidence for universally consumed wet sanitation, fumigant or steam input on this dry route.",
+    "wastes": "discarded_grain_screenings, discarded_stones, discarded_ferrous_metal, separate useful or discarded bran and middlings, and discarded_flour_dust cover the known fates. Separately handled raw wheat cleaning/aspirator collector catch lacks a specific identity and must not be mislabeled flour dust or double-counted as screenings.",
+    "directEmissions": "filterable_particulate_to_air and record_air cover attributed post-control and material fugitive outlets separately, using fit-for-source measurement or factor. No default total/PM10 split, and capture is not emitted.",
+    "collectionCalculation": "dry_throughput calculates accepted incoming dry mass less measured pre-process returns, including incoming impurities and retaining final cleaning wastes in D. inventory_per_service uses same-lot positive D. record_residues tracks collected material and return; solids_water_balance records moisture change and process_water_evaporation. Bilingual and projection row presence checked.",
+    "sources": [
+      {
+        "id": "epa-ap42-flour-milling-2003",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s0909-1.pdf#page=25",
+        "locator": "§9.9.1.1.1, Fig. 9.9.1-2; §9.9.1.2 and Table 9.9.1-2 wheat flour mills",
+        "judgment": "Separates grain receiving/handling and cyclone-controlled cleaning-house separators from roller milling and bulk loading. Source/size/control match is required; where factors are unavailable this does not imply zero."
+      },
+      {
+        "id": "eu-fdm-bat-2019",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?toc=OJ%3AL%3A2019%3A313%3ATOC&uri=uriserv%3AOJ.L_.2019.313.01.0060.01.ENG",
+        "locator": "Annex BAT 5 and 28",
+        "judgment": "Separately identifies monitored dust from grain cleaning and milling and use of bag filters for channelled releases. Captured material and outlet dust follow different fates."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Actual early-stage collector catch can differ physically and by disposal route from flour dust and the coarser screenings stream, even on the declared final dry cleaning line. Existing air quantification is sufficiently specific.",
+    "proposedChanges": [
+      "Add conditional captured wheat cleaning/aspiration dust waste only when collected and managed separately. Weigh catch under record_residues with moisture if needed, destination and reuse/combined-stream checks. If the catch leaves already included in weighed screenings, keep a single waste total and document that composition."
+    ],
+    "evidenceGaps": [
+      "No evidence the actual line has a separate collector waste transfer. No common factor or grain-dust mass range for the transfer."
+    ]
+  },
+  {
+    "code": "88162",
+    "route": "Wet fractionation of customer-owned pre-milled wheat flour through mixing, separation, starch washing/refining, dewatering, powder drying and first accepted bulk native powder release. Grain milling, starch modification, gluten drying and concentrated solubles production are outside.",
+    "keyInputs": "wheat_flour_in custody, supplied_potable_water, grid_electricity and purchased_steam for actual delivered service. The steam card explicitly allows provider-site heat generation but the resulting fuel and combustion inventory is generic only.",
+    "auxiliaries": "record_utilities captures actual chemical and supply identity and quantity; separate only demonstrated supplies or media. Record fresh versus internally recycled process water under record_water.",
+    "wastes": "Separate accepted or discarded wet gluten and aqueous wheat solubles according to actual disposition. starch_powder_waste and separately captured catch excluded from dryer_particulate_to_air; starch_plant_wastewater and wastewater_sludge represent actual external treatment and outgoing solids once.",
+    "directEmissions": "dryer_water_vapour and dryer_particulate_to_air cover evidenced drying/release outlets, with latter including powder loadout; record_air is scoped to drying_release. In-scope pre-milled flour conveying/bin feeding has no explicit independent dust source hook. Onsite heat branch has no species cards or distinct burner/boiler calculation.",
+    "collectionCalculation": "record_release and eligible_release use positive unique accepted net as-released powder at actual measured moisture. mass_water_solids_closure tracks dry solids, water, exhaust, returns and stocks; actual_driven_shares keeps concentration times matched outlet flow and unsubdivided shared attribution distinct. Bilingual and projection row presence checked.",
+    "sources": [
+      {
+        "id": "jrc-fdm-bref-2019",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf",
+        "locator": "§14.2.2 Fig. 14.6, printed pp. 574–575; §§14.3.1, 14.3.5.1–14.3.5.2, printed pp. 578, 580–582",
+        "judgment": "Supports pre-milled wet fractionation and distinct dryer and raw-material preparation dust source screening. The latter's aggregate installations do not establish a flour receiving emission by default."
+      },
+      {
+        "id": "vito-starch-pcr-2015",
+        "url": "https://starch.eu/wp-content/uploads/2015/05/PCR-for-starch-industry-products-report-2015.pdf#page=14",
+        "locator": "§4.4.2, Gate-to-gate/core process scope, printed p. 9 (PDF p. 14)",
+        "judgment": "Documents the distinction between raw material supply/transport and starch plant operations, including drying. The product PCR is broader than this customer-owned conversion."
+      },
+      {
+        "id": "epa-ap42-gas-combustion-2026",
+        "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+        "locator": "§1.4.3, Tables 1.4-1 and 1.4-2",
+        "judgment": "Relevant only for documented compatible natural-gas combustion equipment; generic boiler factor is not transferable automatically to a dryer, different fuel or unmatched control."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "Two conditional in-boundary operations need explicit methods: onsite heat already allowed by purchased_steam, and flour handling distinct from the dryer and powder-loading outlets.",
+    "proposedChanges": [
+      "Extend record_air to the intake/fractionation flour unloading, bin vent and feed points where release is demonstrated. Add named conditional filterable flour dust to air and separate actual collector catch if externally managed, with unit, source, method, capture and particle definition. Use the measured dryer or powder loading exhaust coverage only once.",
+      "Replace generic onsite heat text with an explicit branch for documented combustion equipment. Use separately named actual fuel and applicable direct CO₂, CH₄ and N₂O, and other material verified species. Require fuel origin/composition, duty and measured stack or properly scoped factor, plus purchased steam versus internal production and supply-only versus full-use linkage rules. Keep customer pre-milled flour and original powder denominator."
+    ],
+    "evidenceGaps": [
+      "No route-specific default fuel or vent arrangement, site measurements or transferable powder service intensity. No qualified basis for a universal fuel type or particle fraction."
+    ]
+  },
+  {
+    "code": "88163",
+    "route": "Customer-owned ingredients and bags for industrial straight-dough white pan bread with electric proof, indirect natural-gas-fired oven without dough-contact steam, ambient cooling, slicing and LDPE bagging to first accepted release.",
+    "keyInputs": "customer_flour, customer_yeast, customer_salt, separately metered customer_formula_water and customer_ldpe_bag custody; operator oven_natural_gas and grid_electricity. Internal delivered oven heat is measured separately from fuel and is not a second input.",
+    "auxiliaries": "potable_cleaning_water and sodium_hydroxide_solution if applied, with formulation and amount protocol. No expansion to a different recipe, direct fire or steam-assisted route.",
+    "wastes": "captured_flour_dust, discarded_wheat_dough, discarded_baked_bread, discarded_slice_crumbs and discarded_ldpe_bag; conditional approved crumb handover stays separate from waste, and cleaning_wastewater links actual treatment.",
+    "directEmissions": "baking_water_vapour, fermentation_biogenic_co2 and baking_ethanol_to_air are process releases separate from flour_particulate_to_air and gas_fossil_co2, gas_nitrogen_oxides (as NO₂), gas_carbon_monoxide, gas_methane_to_air and gas_nitrous_oxide. record_air distinguishes actual exhausts and applicable factors and excludes aggregate VOC overlap. No additional stack species is established as material without actual fuel/burner evidence.",
+    "collectionCalculation": "record_release and accepted_net_mass sum unique cooled accepted bread net of attached bag, positive by cohort. record_energy and utility_carrier_balance use corrected gas volume and matching LHV with actual duty; record_oven_moisture and stage_mass_balance use paired stage weights and moisture. Once-only gas link is stated, but no explicit check that background gas contains no same combustion when foreground stacks are modeled. Bilingual and projection row presence checked.",
+    "sources": [
+      {
+        "id": "epa-ap42-bread-baking-1992",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100AUBP.TXT",
+        "locator": "§§2.2.2.5–2.2.3 and 2.3.1–2.3.2, printed pp. 2-8–2-18",
+        "judgment": "Distinguishes oven technology, cooling/slicing and yeast-generated VOC. Ethanol depends on recipe, fermentation/proof times, and applicable exhaust and controls; studies are not default rates for a plant."
+      },
+      {
+        "id": "epa-ap42-gas-combustion-2026",
+        "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+        "locator": "§1.4.3, Tables 1.4-1 and 1.4-2, corrected October 2026, PDF pp. 3 and 6–7",
+        "judgment": "Confirms species and distinction of NOx reporting basis, burner ratings/controls, fuel sulfur, filterable/condensable PM, and non-universal factors. Bakery compatibility needs equipment evidence."
+      }
+    ],
+    "disposition": "amend",
+    "rationale": "The route already has named material-emission and waste coverage. One explicit gas dataset boundary rule would prevent duplicate counting of the combustion represented by its existing foreground rows.",
+    "proposedChanges": [
+      "When modelling foreground burner exhaust, use a gas supply dataset to the inlet and verify that it excludes this use phase. If a compatible combustion-inclusive activity is deliberately used, record its covered emissions and do not duplicate them with foreground rows. Maintain actual source tests and factor conditions; retain separate yeast-derived emissions and the original first-accepted net bread denominator."
+    ],
+    "evidenceGaps": [
+      "Actual oven burner, exhaust separation, data representativeness, gas composition and background activity boundary need plant/dataset records. No generic SO₂ or PM numerator added."
+    ]
+  }
+]

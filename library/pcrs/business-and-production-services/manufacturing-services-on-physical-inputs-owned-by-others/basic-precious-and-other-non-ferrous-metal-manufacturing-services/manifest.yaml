@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.basic-precious-and-other-non-ferrous-metal-manufacturing-services
 title:
-  en-US: "Basic precious and other non-ferrous metal manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll conversion of copper concentrate to accepted copper cathode
+  zh-CN: 铜精矿制合格阴极铜委托加工服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,141 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88602"
-    title: "Basic precious and other non-ferrous metal manufacturing services"
-    mapping_type: exact
+    title: Basic precious and other non-ferrous metal manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  semantic_boundary:
+    decision: promote_legacy
+    scope: Paid processing of customer-owned conventional sulfidic copper concentrate to first accepted electrolytic copper cathode at one permitted integrated smelter and refinery. Consult the canonical mapping for the acceptance decision.
+    exclusions: Merchant or processor-owned conversion, mine and beneficiation, standalone smelting or refining, secondary-only or oxide-leach conversion, and downstream metal refining and fabrication.
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: Confirm the fee-service product identity and its native link to the independently verified mass property and reference kg unit group.
+  unresolved_quantity_evidence:
+    - Actual site permits, contract and settlement, inventory, acceptance, coproduct fates, utilities, emissions and uncertainty need matched foreground evidence. Public historical and sector documents provide no transferable exchange ranges or allocation factors.
+    - Verify actual in-gate firing technology, fuel grade and activity, imported or recovered heat, vent or leakage fate, species-specific mixed outlet and capture coverage, and cohort quantities. No sector values or burner configurations are adopted.
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: copper_concentrate_in
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Customer-owned sulfidic copper concentrate at the declared gate or compartment."
+      - row_id: grid_electricity
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kWh support for Grid electricity at the declared gate or compartment."
+      - row_id: natural_gas
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and MJ support for Purchased natural gas at the declared gate or compartment."
+      - row_id: industrial_oxygen
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Purchased industrial oxygen at the declared gate or compartment."
+      - row_id: piped_industrial_water
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and m3 support for Piped industrial water at the declared gate or compartment."
+      - row_id: refining_acid_purchase
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Purchased sulfuric acid solution at the declared gate or compartment."
+      - row_id: silica_flux
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Silica flux at the declared gate or compartment."
+      - row_id: lime_purchase
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Calcium hydroxide at the declared gate or compartment."
+      - row_id: steel_strapping
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Steel strapping at the declared gate or compartment."
+      - row_id: copper_toll_service
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Toll conversion service for accepted copper cathode at the declared gate or compartment."
+      - row_id: accepted_cathode_return
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Accepted customer-owned electrolytic copper cathode at the declared gate or compartment."
+      - row_id: concentrate_return
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Unprocessed customer-owned sulfidic copper concentrate at the declared gate or compartment."
+      - row_id: acid_transfer
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Qualified sulfuric acid solution at the declared gate or compartment."
+      - row_id: gypsum_transfer
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Qualified gypsum at the declared gate or compartment."
+      - row_id: slag_product
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Qualified copper smelter slag at the declared gate or compartment."
+      - row_id: anode_slime_transfer
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Qualified copper-refinery anode slime at the declared gate or compartment."
+      - row_id: copper_telluride_transfer
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Qualified copper telluride at the declared gate or compartment."
+      - row_id: slag_waste
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Copper smelter slag sent to treatment at the declared gate or compartment."
+      - row_id: filter_dust_waste
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Captured copper smelter filter dust sent to treatment at the declared gate or compartment."
+      - row_id: wwtp_sludge
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Copper-site wastewater treatment sludge at the declared gate or compartment."
+      - row_id: industrial_wastewater
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and m3 support for Industrial wastewater transferred to external treatment at the declared gate or compartment."
+      - row_id: rejected_cathode_waste
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Rejected copper cathode waste sent to treatment at the declared gate or compartment."
+      - row_id: so2_air
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Sulfur dioxide to outdoor air at the declared gate or compartment."
+      - row_id: nox_air
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Nitrogen oxides as nitrogen dioxide to outdoor air at the declared gate or compartment."
+      - row_id: particulate_air
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Total suspended particulate matter to outdoor air at the declared gate or compartment."
+      - row_id: copper_air
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Copper to outdoor air at the declared gate or compartment."
+      - row_id: arsenic_air
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Arsenic to outdoor air at the declared gate or compartment."
+      - row_id: acid_mist_air
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Sulfuric acid mist to outdoor air at the declared gate or compartment."
+      - row_id: fossil_co2_air
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Fossil carbon dioxide to outdoor air, with verified fossil fraction and process, fired or mixed source coverage."
+      - row_id: combustion_methane_air
+        reason_code: lookup_unavailable
+        explanation: "Verify a compatible native outdoor-air fossil methane identity for the evidenced unit or separately evidenced release."
+      - row_id: combustion_nitrous_oxide_air
+        reason_code: lookup_unavailable
+        explanation: "Verify a compatible native outdoor-air N₂O flow for the applicable direct combustion source."
+      - row_id: combustion_carbon_monoxide_air
+        reason_code: lookup_unavailable
+        explanation: "Verify a compatible native outdoor-air CO flow and measured outlet or unit source coverage."
+      - row_id: copper_water
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Copper to surface water at the declared gate or compartment."
+      - row_id: arsenic_water
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Arsenic to surface water at the declared gate or compartment."
+      - row_id: sulfate_water
+        reason_code: lookup_unavailable
+        explanation: "Verify native identity, exchange type and kg support for Sulfate to surface water at the declared gate or compartment."

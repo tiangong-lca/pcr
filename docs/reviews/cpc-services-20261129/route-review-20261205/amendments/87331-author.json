@@ -1,0 +1,91 @@
+{
+  "code": "87331",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "e0abb899915961beb7c50f1ef4e9633ae3f2e484",
+  "directory": "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers",
+  "sha256": {
+    "manifest.yaml": "6d29fedde1b7e4ce92664a94b40ebe02d4009b09fb1907d2dbd79035c2600511",
+    "pcr.en-US.md": "e15027ebc49cec2b9cc47da59c904024187fa30c3d191a8809715551673f8dc8",
+    "pcr.zh-CN.md": "c33c05d1becfe554f3288d0a8e532298e87cf91375dcde7a10863284e76bee5d",
+    "structured.yaml": "3022ab32eb493de226fc45aab12ff7a1baedb9e54594f7438b16f079184391c7"
+  },
+  "changes": [
+    "Correct English and Chinese language and property fields in readiness_grid_electricity. Match actual tool/handling and authorized hardware-only check windows to the same site records, preserving MJ and N.",
+    "Add actual separately inventoried vehicle burn versus upstream supply and documented losses, grade/origin, matched equipment and phase, conditional CH4/N2O/biogenic CO2 and material air species, with covered vehicle operation and charging counted once.",
+    "Require actual packing evidence and first mutually exclusive receiving fates without assigning a complete material list from model. Keep physical fit-up increments separate from original frame or kit. First signed original-frame hardware readiness and paid package boundaries unchanged."
+  ],
+  "sources": [
+    {
+      "id": "epa-mobile-combustion-2023",
+      "url": "https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf",
+      "locator": "Biofuels and §§2–4",
+      "judgment": "Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O."
+    },
+    {
+      "id": "epa-moves6-road",
+      "url": "https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf",
+      "locator": "§1.1, §§3.1–3.4",
+      "judgment": "Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear."
+    },
+    {
+      "id": "epa-road-fuel-sulfur",
+      "url": "https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112",
+      "locator": "§9.7, physical PDF p. 112",
+      "judgment": "On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources."
+    },
+    {
+      "id": "doe-epa-ev-charging",
+      "url": "https://fueleconomy.gov/feg/atv-ev.shtml",
+      "locator": "Charging Losses",
+      "judgment": "Charging energy at the supply point includes losses that vary with the vehicle, charging equipment and observation conditions. Use actual measurements."
+    },
+    {
+      "id": "ibm-machine-installation-bulletin-2024",
+      "url": "https://public.dhe.ibm.com/systems/support/warranty/pdfs/install/Machine_Installation_Client_Bulletin_9-2024.pdf",
+      "locator": "§§2 and 3.1–3.2, physical pp. 4–5",
+      "judgment": "Supports distinguishing an uncrating and minor physical relocation from broader machine installation or operation, without providing candidate paid separate evidence or test settings."
+    },
+    {
+      "id": "ibm-z17-physical-planning-2025",
+      "url": "https://www.ibm.com/docs/en/systems-hardware/zsystems/9175-ME1?topic=introduction-site-planning-checklist",
+      "locator": "Checkpoint 13, Machine Arrival, and corresponding OEM IMPP p. 39",
+      "judgment": "Separate custody, packing reuse/removal and floor protection planning. No actual model-wide packaging material identity, supply mass or fate inferred."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 44,
+      "performed": 71,
+      "skipped": 0
+    },
+    "warningCount": 17,
+    "warnings": [
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Contracted passenger car travel\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Gasoline for a contractor-operated vehicle\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Diesel for a contractor-operated vehicle\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Electricity for a contractor-operated vehicle\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Direct fossil carbon dioxide from separately modelled fuel combustion\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Methane from road tailpipe to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Nitrous oxide from road tailpipe to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Biogenic carbon dioxide from road tailpipe to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Primary road tailpipe particulate matter ≤ 2.5 µm to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process contractor_mobilization flow \"Sulfur dioxide from road tailpipe to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process physical_fit_up flow \"Electricity for contractor tools and powered handling\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process physical_fit_up flow \"Electricity for short, documented physical verification\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process installation_closeout flow \"Discarded plywood shipping packaging\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process installation_closeout flow \"Discarded corrugated shipping material\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process installation_closeout flow \"Discarded LDPE packaging film\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process installation_closeout flow \"Discarded polypropylene floor protection sheet\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/installation-services-of-mainframe-computers/pcr.en-US.md: process installation_closeout flow \"Discarded steel installation fastener\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "Actual job activity, approved check window and meter observations, package state and receiving route, and actual vehicle/measurements still require matched project evidence. Neither OEM material rates nor downstream electricity, computing activity or configuration were assigned.",
+    "Native lookup returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ]
+}

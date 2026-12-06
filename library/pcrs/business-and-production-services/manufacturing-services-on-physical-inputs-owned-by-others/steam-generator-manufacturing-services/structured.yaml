@@ -1,10 +1,950 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88713"
-  title: "Steam generator manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.steam-generator-manufacturing-services"
+  classification_refs: "CPC 3.0 Steam generator manufacturing services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Paid shop manufacture of a new complete primary screen-box assembly dedicated to a stationary civil steam generator, from purchaser-owned principal steel sheet through first accepted handback."
+  excluded_products: "Seller-owned goods, generic fabrication, secondary screen boxes, other internals, pressure-retaining assemblies, complete boilers, nuclear and military uses, engineering, standalone treatment or inspection, repair, installation, transport and operation."
+  representative_product: "Shop manufacture service for one declared primary screen-box assembly of the identified civil steam generator."
+  production_route: "Documented purchaser-material intake, attributable workshop conversion and integral acceptance work, first purchaser-accepted handback."
+  market_state: "Completed separately payable shop manufacture service with documented same-order handback and retained purchaser title."
+functional_unit:
+  what: "Deliver the ordered shop manufacture of a new complete primary screen-box assembly through the first purchaser-accepted handback."
+  how_much: "Service for one complete accepted primary screen-box assembly of the single declared configuration."
+  how_well: "The purchaser's signed or authenticated acceptance for the complete identified assembly is closed, with any reservation resolved and the same assembly traced to the executed order."
+  how_long_or_cycle: "One cycle from documented receipt of principal purchaser material at the workshop through first eligible handback, including attributable earlier attempts and pre-acceptance rework."
+  reference_flow_link: "screen_box_service"
+system_boundary:
+  rules:
+    - rule_id: b_order
+      applies_to: "commercial and physical applicability"
+      rule: "Require executed records for retained purchaser title to principal sheet, work in progress and finished assembly, separately identifiable conversion consideration and dedicated civil steam-generator part. Free issue and a nominal work contract require title and actual fee corroboration. Keep seller-owned goods supply outside this boundary."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-cpc3-parts
+        - bhel-screen-box-2025
+    - rule_id: b_workshop
+      applies_to: "shop_manufacture"
+      rule: "Include internal handling, attributable conversion, integral shop acceptance activity, ordinary pre-acceptance rework and on-site collection of residues. Keep engineering, independent inspection services, upstream material manufacture, freight, installation, operation and post-acceptance work outside."
+      source_ids:
+        - bhel-screen-box-2025
+        - bhel-drum-internals-2019
+        - jrc-ilcd-2010
+    - rule_id: b_handback
+      applies_to: "screen_box_service"
+      rule: "Use the first documented handback where the purchaser accepts the complete identified item under the order. If signed acceptance is at purchaser intake, match the dispatch key and exclude separately evidenced transit and handling outside the workshop. Keep a cohort with inseparable offsite burdens incomplete for this boundary."
+      source_ids:
+        - bhel-screen-box-2025
+        - bhel-drum-internals-2019
+        - jrc-ilcd-2010
+    - rule_id: b_fates
+      applies_to: "custody and environmental outlets"
+      rule: "Record principal sheet, matched handback, reusable returns, inventory still held, discarded pieces, captured residues and any evidenced direct release by their actual fate. Keep physical title and waste destination evidence independent of the source of the service fee."
+      source_ids:
+        - bhel-screen-box-2025
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Documented workshop custody receipt of purchaser-owned principal steel sheet traceable to one new primary screen-box order."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Separately payable shop manufacture of one declared complete non-pressure-retaining primary screen-box assembly for an identified stationary civil steam generator."
+  recursive_input_rule: "Carry work in progress, internal material movements and attributable rework inside the service. Treat purchaser steel as a separately traceable upstream input and prevent duplicate linkage of identical work or steel."
+  upstream_dataset_requirement: "Link principal material production once in the wider product study, alongside separate logistics. Match supplies and treatment datasets to actual flow, route, geography, technology and period."
+  disclosure: "Declare start and first accepted handback, ownership, item and lot keys, fee scope and freight split, exposure of measurement gaps, material closure and verified residual destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract shop manufacture service for a first-accepted civil steam-generator primary screen-box assembly"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "executed order and identifiable job-work fee"
+    - "purchaser title and issue-lot trace"
+    - "declared civil parent equipment and part configuration revision"
+    - "workshop and reporting period"
+    - "unique assembly ID or traceable order-line item key"
+    - "first complete signed acceptance and handback route"
+    - "intended material basis"
+    - "cohort closure"
+    - "residual routes and measurement coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each distinct eligible assembly key once at first complete accepted handback. A lot-level record supports an item count only if it links a complete, non-duplicated item list to that acceptance. Exclude held, rejected or partial items and repeated signatures."
+  - id: net_custody_mass
+    applies_to: "purchaser sheet, assembly and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use traceable net weights with actual tare and a consistent recorded material condition. Reconcile purchaser sheet on its own material basis. Record the total net handed-back assembly mass separately from the attributable sheet content."
+  - id: cohort_basis
+    applies_to: "all normalized foreground exchanges"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Count N for one closed order cohort, configuration and workshop. Match every numerator, including eligible earlier attempts, to that cohort, and divide by positive N once. Tender tonnage, invoice mass and the number of loose pieces cannot substitute for accepted service count."
+  - id: meter_units
+    applies_to: "purchased electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ"
+    rule: "Retain meter units and the measured period. Use 1 kWh = 3.6 MJ when changing the energy representation and preserve the raw readings."
+process_map:
+  - id: shop_manufacture
+    name: "Workshop manufacture through first accepted handback"
+    inclusion: "required"
+    inclusion_condition: "Executed fee order, retained title, a known dedicated part, and linked complete first accepted handback"
+    role: "Collect the covered workshop activity and connect item and material records to purchaser acceptance"
+    quantitative_reference: "screen_box_service"
+process_inventory:
+  - id: shop_manufacture
+    label: "Workshop manufacture through first accepted handback"
+    inputs:
+      product:
+        - row_id: principal_steel_sheet
+          role: "Purchaser-issued principal sheet"
+          name: "Steel sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace the purchaser's steel sheet into the covered cohort. Specify the actual sheet commodity and split materially distinct grades into separate exchanges."
+          amount:
+            expression: "Net principal-sheet intake traceable to the cohort over the entire covered cycle, divided by N. Include traced receipts from an earlier reporting period exactly once. Track opening custody and internal issues for reconciliation without counting them as new receipts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+            ranges: []
+        - row_id: shop_electricity
+          role: "Purchased workshop electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use shop consumption records on the actual supply basis and split identifiable shared and out-of-scope consumption."
+          amount:
+            expression: "Direct and apportioned purchased electricity attributable to the cohort, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: steel_welding_electrode
+          role: "Steel welding electrode supplied to the covered work"
+          name: "Steel welding electrode"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where an actual steel electrode is documented. Keep other supplies in separately identified exchanges."
+          amount:
+            expression: "Net traceable consumption after unused returns and stock change, divided by N. Separate input mass from retained metal in the assembly."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+            ranges: []
+        - row_id: purchaser_rust_preventive_oil
+          role: "Purchaser-issued rust preventive oil"
+          name: "Purchaser-issued rust preventive oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual purchaser-issued oil where the covered work order documents workshop application. Reconcile approved attributable consumption and evidenced losses with the opened and unopened stock, receipts and returns."
+          amount:
+            expression: "Attributable as-supplied net oil mass before normalization, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: screen_box_service
+          role: "Completed contract manufacture service"
+          name: "Contract shop manufacture service for a first-accepted civil steam-generator primary screen-box assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count once when the unique complete eligible assembly is accepted at handback. Divide N eligible first acceptances by the same N to obtain the reference amount."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - bhel-screen-box-2025
+            ranges: []
+        - row_id: customer_screen_box
+          role: "Purchaser's completed assembly at handback"
+          name: "Primary screen-box assembly for a civil steam generator"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this transfer to trace the purchaser's material. It does not create a second remunerated output."
+          amount:
+            expression: "Actual summed net mass handed back for the accepted items in the cohort, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+            ranges: []
+        - row_id: reusable_steel_sheet_return
+          role: "Reusable purchaser-owned steel sheet returned"
+          name: "Reusable steel sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for measured, identified usable sheet returned into the purchaser's stock. Keep internal reuse in the custody ledger."
+          amount:
+            expression: "Net weight of the actual usable sheet return from the cohort, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+            ranges: []
+      waste:
+        - row_id: discarded_sheet_offcuts
+          role: "Discarded steel sheet offcuts"
+          name: "Steel sheet offcut waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track offcuts that leave custody as waste to the evidenced receiver. Record usable returns separately."
+          amount:
+            expression: "Attributable net disposed offcut mass from outgoing transfer records, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: captured_steel_dust
+          role: "Captured steel fabrication dust"
+          name: "Captured steel fabrication dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when the shop documents captured steel dust sent for treatment. Verify composition and destination separately."
+          amount:
+            expression: "Attributable net captured steel dust transferred for treatment, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: discarded_rust_preventive_oil
+          role: "Separated rust preventive oil sent to waste handling"
+          name: "Separated rust preventive oil sent to waste handling"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an actual segregated and manifested oil residue, including an evidenced waste return where that is the actual destination. Track usable returns, retained film and spilled or captured oil by their actual distinct fates."
+          amount:
+            expression: "Attributable gross waste less tare on the segregated transfer, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: rust_preventive_oil_wipes_waste
+          role: "Oil-contaminated wipes sent to waste handling"
+          name: "Oil-contaminated wipes sent to waste handling"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only separately transferred oil-contaminated wipes or an evidenced equivalent solid wiping medium. Use the actual waste identity and count the associated oil only as a constituent of the carrier in the oil balance."
+          amount:
+            expression: "Attributable measured net transferred wipe waste mass, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+                - jrc-ilcd-2010
+            ranges: []
+      elementary:
+        - row_id: direct_pm10_air
+          role: "Measured particulate release to ambient air"
+          name: "Particulate matter, PM10"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a documented release of the specified particle size to ambient air. A capture record alone cannot establish emitted mass or environmental compartment."
+          amount:
+            expression: "Net mass emitted to ambient air as measured or calculated from compatible documented source measurements for the cohort, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: weld_manganese_air
+          role: "Manganese in welding particulate to outdoor air, as Mn"
+          name: "Manganese in welding particulate to outdoor air, as Mn"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when compatible actual final outlet evidence or a validated species-specific method supports a material release for the identified operation. Report elemental Mn mass; separately verify a named compound if available. Record other evidenced purchases, purchaser-issued fitted parts, discarded builds, waste or emissions in separate actual exchange rows using verified identity, quantity and direction. Reconcile steel from discarded builds in the custody balance. Classify material still held as stock or work in progress until its actual fate is recorded. Apply zero or not applicable only where the actual data support that decision."
+          amount:
+            expression: "Attributable Mn mass actually discharged to outdoor air, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-electric-arc-welding
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "shop_manufacture"
+    rule: "Subdivide records by job and activity. Charge directly traced conversion, setup, repeated integral acceptance and rework to their causal cohort. Retain attributable terminal rejection burdens in a closed cohort with positive N. Keep standalone failed orders or open items identifiable until separately resolved."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_shared
+    applies_to: "pooled meters and outlet sources"
+    rule: "Remove nested or direct readings from the measured source total first. Attribute the residual using a measured physical driver matched to the source and interval, such as observed equipment load and active time for shared electricity. Include all covered and competing users, relevant standby and unassigned quantities. Disclose a material unattributable remainder as a gap."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_custody
+    applies_to: "purchaser materials and residuals"
+    rule: "Protect against duplicate input and waste linkage in the purchaser's wider study. Ownership movements and residual collections alone establish no co-product or avoided burden. If a distinct beneficial co-output is demonstrated by quality and disposition records, document it and apply the study's attributed allocation method. Do not default to invoice price, mass or scrap proceeds."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_handback
+      process_id: "shop_manufacture"
+      flow_role: "title, fee and counted service"
+      record_type: "executed order, issue, dispatch and acceptance ledger"
+      raw_fields: "Shop, order, priced job-work line, owner and material lot, parent steam generator, part and revision, item key, release and receiving events, final state and timestamp"
+      collection_method: "Link executed title and pricing, material issue, shop job record and purchaser acceptance for the same complete item. Record a freight split when applicable"
+      unit: "item"
+      frequency: "Every material intake, item state change and handback"
+      temporal_coverage: "Complete closed cohort and attributable earlier attempts"
+      site_scope: "Shop receipt and purchaser handback checkpoints"
+      aggregation_rule: "Count each first accepted eligible item once and retain the signed disposition of held, reworked and rejected items"
+      quality_evidence: "Executed agreement and fee record, material issue, item-specific linkage and authenticated acceptance"
+    - protocol_id: cp_custody
+      process_id: "shop_manufacture"
+      flow_role: "principal-sheet and assembly mass"
+      record_type: "net weighing and material-custody ledger"
+      raw_fields: "Lot and item keys, gross and tare weights, scale identity, actual material condition, receipt, carry-in, remaining stocks and unfinished items, net assembly mass and evidenced material composition"
+      collection_method: "Reconcile scale and stock records by actual material basis without substituting full assembly mass for input sheet content. Record the actual recipient and fate of returns"
+      unit: "kg"
+      frequency: "Each transfer and custody close"
+      temporal_coverage: "Same cohort with evidenced carry-in and carry-out"
+      site_scope: "Shop material stores, workshop and handback"
+      aggregation_rule: "Close owner-sheet mass by origin and disposition and report total physical handback mass separately"
+      quality_evidence: "Scale verification, actual tare, material trace and signed transfer records"
+    - protocol_id: cp_utilities_supplies
+      process_id: "shop_manufacture"
+      flow_role: "electricity and as-used consumables"
+      record_type: "metering, usage and job issue ledger"
+      raw_fields: "Source and period, supply identity, nested readings, equipment duty, all shared users, shop activity, product and lot, issues, returns and stock change"
+      collection_method: "Reconcile source meters and actual job issue records and retain all users of shared consumption. Link to accepted and attributable failed activity"
+      unit: "kWh, MJ or kg as recorded"
+      frequency: "Each metered interval, stock close and issue record"
+      temporal_coverage: "Covered job periods, earlier attempts and shared intervals"
+      site_scope: "Shop work areas and associated source meters"
+      aggregation_rule: "Attribute direct quantities first and reconcile compatible shared remainder, documented drivers, actual consumption and unexplained amounts"
+      quality_evidence: "Meter map and calibration, issue records, load evidence, source invoices and reconciliation"
+    - protocol_id: cp_oil_weld
+      process_id: "shop_manufacture"
+      flow_role: "Oil use and actual welding release"
+      record_type: "Purchaser issue and return, job, stock and release records"
+      raw_fields: "material and item IDs, oil lot and formulation, original units, opening and closing opened and unopened stock, receipts and issues, reusable returns, actual application, film, spent oil, wipe carrier and destination, base and filler grade and consumed amount, arc method and mode, controls, species fraction and outlet coverage"
+      collection_method: "Reconcile oil to order, issue and actual stock with custody and fate evidence. Verify actual welding by consumable and job records and match measurements or validated calculation to the actual final source and interval."
+      unit: "kg, original supplier units, mg/m3 or m3"
+      frequency: "Each issue, return, application, welding and release interval"
+      temporal_coverage: "Closed acceptance cohort and attributable pre-acceptance rework"
+      site_scope: "Shop storage, oiling, welding and control points for the order"
+      aggregation_rule: "Reconciled usage, fate and species mass by lot and process, with unresolved quantities visible"
+      quality_evidence: "Product specifications, issue/return and receiving proof, stock and scale, control state and actual source evidence"
+    - protocol_id: cp_outlets
+      process_id: "shop_manufacture"
+      flow_role: "discarded, captured and direct outlet quantities"
+      record_type: "transfer and outlet ledger"
+      raw_fields: "Job and source, destination, material state, constituent or particle size, quantity, units, period, route, coverage and detection limits"
+      collection_method: "Match verified waste transfers to their receiving route. Derive environmental releases only from measured released mass or compatible concentration and discharge records"
+      unit: "kg, mg/m3 or m3 as recorded"
+      frequency: "Each transfer and observed outlet interval"
+      temporal_coverage: "Same cohort or a compatible attributable observation window"
+      site_scope: "Shop exits, capture points and ambient releases"
+      aggregation_rule: "Count each transfer or emission by actual fate once and keep resulting stocks and unassigned portions visible"
+      quality_evidence: "Receiver record, source map, calibration, actual monitoring or calculation records and uncertainty"
+  calculation_rules:
+    - id: c_count
+      applies_to: "screen_box_service"
+      rule: "Form N by counting distinct eligible item keys at first complete accepted handback under the same cohort. Retain each key's first accepted date and flag duplicates and open or failed statuses."
+      inputs:
+        - cp_order_handback
+      output: "Positive N and matched accepted item list"
+      source_ids:
+        - bhel-screen-box-2025
+        - bhel-drum-internals-2019
+    - id: c_sheet
+      applies_to: "purchaser sheet balance"
+      rule: "Opening tracked sheet and its portion in work in progress plus net received sheet equals its portion in accepted assemblies, reusable return, terminal rejects and offcuts, captured or other independently evidenced loss, and closing tracked sheet and work in progress, plus the unresolved difference. Use real trace records to distinguish contributions in mixed material."
+      inputs:
+        - cp_custody
+        - cp_order_handback
+        - cp_outlets
+      output: "Origin-specific net sheet balance, separate net physical assembly mass, unclosed difference and assessment"
+      source_ids:
+        - bhel-screen-box-2025
+        - jrc-ilcd-2010
+    - id: c_share
+      applies_to: "shared utilities, supplies and outlet quantities"
+      rule: "For each compatible source interval, sum attributable direct quantity and retained shared remainder multiplied by the evidenced cohort share among all relevant users. Retain unmatched or unattributable quantity separately."
+      inputs:
+        - cp_order_handback
+        - cp_utilities_supplies
+        - cp_outlets
+      output: "Matched numerators, share and source reconciliation"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_rust_preventive_fate
+      applies_to: "Purchaser-issued rust preventive oil actually applied in the shop"
+      rule: "Reconcile opening inventory plus attributable receipts less closing inventory, verified reusable returns and retransfers, by lot on an as-supplied basis. Distinguish opened and unopened containers at each stock close. Retain the raw unit and convert volume only with density matched to actual lot and temperature basis. Retain actual application as an activity record. Reconcile net oil to disjoint terminal fates including adherent film, separately transferred spent oil, oil in wipes and actual environmental release. Trace any spill to its final fate. Keep recovered reusable oil in the stock or return ledger, and preserve any unclosed difference. Distinguish waste by actual receiving destination and avoid adding the oil in wipes as a second liquid waste stream. Link attributable net oil supply once upstream across purchaser and processor. Record air species only with actual formulation, use and final discharge evidence for identified chemicals."
+      inputs:
+        - cp_oil_weld
+        - cp_custody
+        - cp_outlets
+        - c_share
+      output: "Attributable oil and disjoint material amounts and fates, with unresolved difference"
+      source_ids:
+        - bhel-screen-box-2025
+        - jrc-ilcd-2010
+    - id: c_weld_species
+      applies_to: "Particulate constituents of actual welding"
+      rule: "Use representative final outlet species mass or compatible concentration times discharged volume. Apply a verified species factor only on matched base metal, filler, process mode, units and controls and multiply by actual electrode consumed. Exclude unused stock, unconsumed stubs and reusable returns, while deposited electrode remains part of consumption. Deduct actual matched capture only from an uncontrolled estimate for the same species, interval and fraction. Keep actual Mn chemical basis and matched PM10 coverage, without counting constituent mass again as total particulate."
+      inputs:
+        - cp_oil_weld
+        - cp_outlets
+        - c_share
+      output: "Actual released welding species masses and resolved coverage"
+      source_ids:
+        - epa-ap42-electric-arc-welding
+    - id: c_release
+      applies_to: "direct release"
+      rule: "Sum documented emitted mass or calculate it from compatible measured concentration and actual discharged volume using explicit unit conversion, common conditions, substance, particle size and environmental compartment. Report the measurement window and detection limit."
+      inputs:
+        - cp_outlets
+      output: "Attributable direct release mass with coverage and uncertainty"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_normalize
+      applies_to: "all foreground exchange rows"
+      rule: "Divide each same-cohort attributable numerator by positive N once. Report one service item and each physical flow in its own unit, with unscaled source quantities retained."
+      inputs:
+        - cp_order_handback
+        - cp_custody
+        - cp_utilities_supplies
+        - cp_outlets
+        - cp_oil_weld
+        - c_rust_preventive_fate
+        - c_weld_species
+      output: "Per-service-item inventory and auditable source totals"
+      source_ids:
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "order, dedicated part and first accepted count"
+      requirement: "Require contemporaneous proof of the new assembly's parent equipment, retained title, identifiable conversion fee, order trace and matching unique accepted item. Leave conditional, rejected and untraceable items outside the count."
+      evidence: "Executed order, item and title audit, authenticated handback with charge evidence"
+    - id: dq_match
+      applies_to: "measurement and cohort consistency"
+      requirement: "Reconcile material received, held, returned and discarded on the same actual mass basis. Trace earlier work and any unfinished work across the reporting boundary and disclose uncertainties and material unclosed differences."
+      evidence: "Custody, net weighing, work-in-progress and time-coverage records"
+    - id: dq_outlets
+      applies_to: "electricity attribution, treatment and direct release"
+      requirement: "Demonstrate matching time windows and source boundaries, actual residual destinations and the basis for split quantities. Distinguish measured or supported calculated, below detection, evidenced absent and missing values."
+      evidence: "Source-meter map, full shared ledger, waste transfer, receiving route and monitoring evidence"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "executed order"
+    rule: "Confirm dedicated stationary civil parent equipment, new complete primary screen box, continuous purchaser ownership and identifiable paid conversion. Set evidence unresolved where commercial documents cannot separate merchant supply or actual offsite activity from the covered service."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2513
+      - unsd-cpc3-parts
+      - bhel-screen-box-2025
+  - rule_id: v_handover
+    applies_to: "screen_box_service"
+    rule: "Verify a single matched first complete accepted handback per unique item key, positive N, one declared configuration and site, and linkage to the released cohort. Track repeat sign-offs, held items, rework and terminal rejects without creating duplicate output."
+    source_ids:
+      - bhel-screen-box-2025
+      - bhel-drum-internals-2019
+  - rule_id: v_closure
+    applies_to: "foreground quantities"
+    rule: "Verify finite attributable numerators and one division by N. Match the net material, stock, attributable consumption and residual routes to the same cohort. Report unresolved differences and bound effects before asserting completeness."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: v_native
+    applies_to: "native modeling and comparison"
+    rule: "Require confirmed native service and exchange identities and compatible properties before claiming a linked native model. Describe evidence gaps, actual handback date and boundary. Compare datasets only on compatible configuration, production boundary, allocation, units and completeness."
+    source_ids:
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Link evidenced shop manufacture to the purchaser's wider civil steam-generator study. Link principal material, external freight, installation, operation and downstream stages separately using their own scope."
+  allowed_use: "Retrospective site-specific inventories for the same narrowly defined separately paid shop route, with actual purchaser ownership, dedicated configuration, closed cohort and documented handback."
+  excluded_use: "Complete steam-generator or standalone part-supply inventory, design, operating or inspection guidance, evidence of regulatory compliance, other part families and other service boundaries."
+  required_metadata: "Purchaser title, fee and custody trail, parent equipment, part and revision, shop and cohort, accepted item identities, net weights, raw evidence and coverage, source allocation and residual destinations."
+  required_quality_disclosure: "Public documents establish classification and procurement context. They supply no transferable site consumption, mass loss, waste or emissions range and no execution proof for a modeled order. Disclose uncertainties, unevidenced or excluded activities, balance differences and unresolved native identities."
+  update_trigger: "Change to part definition, ownership, fee scope, site, attributable process, gate, measurement method, allocation, source coverage or residual destination."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 466, 473 and 480](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 title and fee conditions, steam-generator manufacturing services and distinct equipment maintenance or repair."
+  - id: "unsd-isic4-2513"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4, class 2513](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2513)"
+    used_for: "Independent activity classification for steam generating boilers and associated auxiliary plant."
+  - id: "unsd-cpc3-parts"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0, subclass 42342](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/42342)"
+    used_for: "Physical-parts category for steam-generating boilers and auxiliary plant, distinct from the shop service."
+  - id: "bhel-screen-box-2025"
+    type: "official_guidance"
+    reference: "[BHEL, drum internals enquiry 002, 2 May 2025, §§3.8 and 4.2, Annex I material returns and Annex II](https://tenders.bhel.com/sites/default/files/NIT002-2025-05-02-03%3A57%3A08.pdf)"
+    used_for: "Named primary screen boxes and the Annex II item-count basis, complete new manufacture at vendor shop, purchaser-issued oil, vendor application, stock and returns reconciliation, documented return and job-work fees. A tender records offered terms."
+  - id: "bhel-drum-internals-2019"
+    type: "official_guidance"
+    reference: "[BHEL, drum internals enquiry 064, 5 October 2019, §§1–7 and GST annex](https://www.bhel.com/sites/default/files/tender-enquiry-64_-drum-internals-1570278437.pdf)"
+    used_for: "Separate boiler-project procurement with free-issue principal sheet, shop manufacture, accepted return and job-work invoices. A tender records offered terms."
+  - id: "bhel-hrsg-2019"
+    type: "official_guidance"
+    reference: "[BHEL, NIT_45391, 4 April 2019](https://www.bhel.com/fabrication-hp-drum-internals-hrsg-and-auxiliary-boiler-projects-against-so-7843-7845-7846-and-7790)"
+    used_for: "Purchaser identifies dedicated drum internals for heat-recovery steam generators and auxiliary boilers under a work contract."
+  - id: "seam-boiler-components"
+    type: "literature"
+    reference: "[SEAM, projects, boiler parts and services](https://seamlimited.co.in/projects.php)"
+    used_for: "Supplier reports other dedicated boiler component work. Evidence is for related parts, with title conditions and any particular screen-box completion to be proven separately."
+  - id: "epa-ap42-electric-arc-welding"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §12.19 Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf), §12.19.2 and Tables 12.19-1 and 12.19-2"
+    used_for: "Conditional process and consumed-electrode basis for measured or demonstrably compatible particulate and chemical species evidence."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf)"
+    used_for: "Foreground inventory, subdivision, physical allocation, completeness and evidence quality."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0e5ba8efe65166bef3d4d63311da26860d71a13ec9567bde68bc874b35a9508a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7631"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7631
+          line: 61
+          column: 1
+        end:
+          offset: 10510
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented workshop custody receipt of purchaser-owned principal steel sheet traceable to one new primary screen-box order. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Separately payable shop manufacture of one declared complete non-pressure-retaining primary screen-box assembly for an identified stationary civil steam generator. |\n| recursive_input_rule | Carry work in progress, internal material movements and attributable rework inside the service. Treat purchaser steel as a separately traceable upstream input and prevent duplicate linkage of identical work or steel. |\n| upstream_dataset_requirement | Link principal material production once in the wider product study, alongside separate logistics. Match supplies and treatment datasets to actual flow, route, geography, technology and period. |\n| disclosure | Declare start and first accepted handback, ownership, item and lot keys, fee scope and freight split, exposure of measurement gaps, material closure and verified residual destinations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order | commercial and physical applicability | Require executed records for retained purchaser title to principal sheet, work in progress and finished assembly, separately identifiable conversion consideration and dedicated civil steam-generator part. Free issue and a nominal work contract require title and actual fee corroboration. Keep seller-owned goods supply outside this boundary. | unsd-cpc3-2025; unsd-cpc3-parts; bhel-screen-box-2025 |\n| b_workshop | shop_manufacture | Include internal handling, attributable conversion, integral shop acceptance activity, ordinary pre-acceptance rework and on-site collection of residues. Keep engineering, independent inspection services, upstream material manufacture, freight, installation, operation and post-acceptance work outside. | bhel-screen-box-2025; bhel-drum-internals-2019; jrc-ilcd-2010 |\n| b_handback | screen_box_service | Use the first documented handback where the purchaser accepts the complete identified item under the order. If signed acceptance is at purchaser intake, match the dispatch key and exclude separately evidenced transit and handling outside the workshop. Keep a cohort with inseparable offsite burdens incomplete for this boundary. | bhel-screen-box-2025; bhel-drum-internals-2019; jrc-ilcd-2010 |\n| b_fates | custody and environmental outlets | Record principal sheet, matched handback, reusable returns, inventory still held, discarded pieces, captured residues and any evidenced direct release by their actual fate. Keep physical title and waste destination evidence independent of the source of the service fee. | bhel-screen-box-2025; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 79
+          text: "# Contract shop manufacture of primary screen boxes for civil steam generators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7631
+              line: 61
+              column: 1
+            end:
+              offset: 7652
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20967"
+      family: "allocation"
+      span:
+        start:
+          offset: 20967
+          line: 287
+          column: 1
+        end:
+          offset: 22352
+          line: 295
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shop_manufacture | Subdivide records by job and activity. Charge directly traced conversion, setup, repeated integral acceptance and rework to their causal cohort. Retain attributable terminal rejection burdens in a closed cohort with positive N. Keep standalone failed orders or open items identifiable until separately resolved. | jrc-ilcd-2010 |\n| a_shared | pooled meters and outlet sources | Remove nested or direct readings from the measured source total first. Attribute the residual using a measured physical driver matched to the source and interval, such as observed equipment load and active time for shared electricity. Include all covered and competing users, relevant standby and unassigned quantities. Disclose a material unattributable remainder as a gap. | jrc-ilcd-2010 |\n| a_custody | purchaser materials and residuals | Protect against duplicate input and waste linkage in the purchaser's wider study. Ownership movements and residual collections alone establish no co-product or avoided burden. If a distinct beneficial co-output is demonstrated by quality and disposition records, document it and apply the study's attributed allocation method. Do not default to invoice price, mass or scrap proceeds. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 79
+          text: "# Contract shop manufacture of primary screen boxes for civil steam generators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20967
+              line: 287
+              column: 1
+            end:
+              offset: 21007
+              line: 287
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32866"
+      family: "validation"
+      span:
+        start:
+          offset: 32866
+          line: 329
+          column: 1
+        end:
+          offset: 34347
+          line: 338
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | executed order | Confirm dedicated stationary civil parent equipment, new complete primary screen box, continuous purchaser ownership and identifiable paid conversion. Set evidence unresolved where commercial documents cannot separate merchant supply or actual offsite activity from the covered service. | unsd-cpc3-2025; unsd-isic4-2513; unsd-cpc3-parts; bhel-screen-box-2025 |\n| v_handover | screen_box_service | Verify a single matched first complete accepted handback per unique item key, positive N, one declared configuration and site, and linkage to the released cohort. Track repeat sign-offs, held items, rework and terminal rejects without creating duplicate output. | bhel-screen-box-2025; bhel-drum-internals-2019 |\n| v_closure | foreground quantities | Verify finite attributable numerators and one division by N. Match the net material, stock, attributable consumption and residual routes to the same cohort. Report unresolved differences and bound effects before asserting completeness. | jrc-ilcd-2010 |\n| v_native | native modeling and comparison | Require confirmed native service and exchange identities and compatible properties before claiming a linked native model. Describe evidence gaps, actual handback date and boundary. Compare datasets only on compatible configuration, production boundary, allocation, units and completeness. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 9
+              column: 1
+            end:
+              offset: 326
+              line: 9
+              column: 79
+          text: "# Contract shop manufacture of primary screen boxes for civil steam generators"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32866
+              line: 329
+              column: 1
+            end:
+              offset: 32888
+              line: 329
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7631"
+      source_span:
+        start:
+          offset: 8865
+          line: 76
+          column: 1
+        end:
+          offset: 9316
+          line: 76
+          column: 452
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_workshop"
+      identity_kind: "explicit"
+      unit_id: "normative_7631"
+      source_span:
+        start:
+          offset: 9317
+          line: 77
+          column: 1
+        end:
+          offset: 9719
+          line: 77
+          column: 403
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_7631"
+      source_span:
+        start:
+          offset: 9720
+          line: 78
+          column: 1
+        end:
+          offset: 10150
+          line: 78
+          column: 431
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7631"
+      source_span:
+        start:
+          offset: 10151
+          line: 79
+          column: 1
+        end:
+          offset: 10508
+          line: 79
+          column: 358
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_20967"
+      source_span:
+        start:
+          offset: 21080
+          line: 291
+          column: 1
+        end:
+          offset: 21441
+          line: 291
+          column: 362
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_20967"
+      source_span:
+        start:
+          offset: 21442
+          line: 292
+          column: 1
+        end:
+          offset: 21882
+          line: 292
+          column: 441
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_20967"
+      source_span:
+        start:
+          offset: 21883
+          line: 293
+          column: 1
+        end:
+          offset: 22350
+          line: 293
+          column: 468
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_32866"
+      source_span:
+        start:
+          offset: 32961
+          line: 333
+          column: 1
+        end:
+          offset: 33351
+          line: 333
+          column: 391
+    - pointer: "/validation_rules/1"
+      rule_id: "v_handover"
+      identity_kind: "explicit"
+      unit_id: "normative_32866"
+      source_span:
+        start:
+          offset: 33352
+          line: 334
+          column: 1
+        end:
+          offset: 33700
+          line: 334
+          column: 349
+    - pointer: "/validation_rules/2"
+      rule_id: "v_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_32866"
+      source_span:
+        start:
+          offset: 33701
+          line: 335
+          column: 1
+        end:
+          offset: 33992
+          line: 335
+          column: 292
+    - pointer: "/validation_rules/3"
+      rule_id: "v_native"
+      identity_kind: "explicit"
+      unit_id: "normative_32866"
+      source_span:
+        start:
+          offset: 33993
+          line: 336
+          column: 1
+        end:
+          offset: 34345
+          line: 336
+          column: 353
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7631"
+      source_span:
+        start:
+          offset: 7631
+          line: 61
+          column: 1
+        end:
+          offset: 7652
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7631"
+      source_span:
+        start:
+          offset: 7680
+          line: 65
+          column: 1
+        end:
+          offset: 8792
+          line: 72
+          column: 202
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20967"
+      source_span:
+        start:
+          offset: 20967
+          line: 287
+          column: 1
+        end:
+          offset: 21007
+          line: 287
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32866"
+      source_span:
+        start:
+          offset: 32866
+          line: 329
+          column: 1
+        end:
+          offset: 32888
+          line: 329
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0e5ba8efe65166bef3d4d63311da26860d71a13ec9567bde68bc874b35a9508a"
+  generated_content_sha256: "sha256:8720192e7c1c7a13d1a7fd1e7978f3eb9a85f177a7497328c7fad4e1759c0fcf"

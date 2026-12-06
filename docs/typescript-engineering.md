@@ -269,6 +269,14 @@ The full test-shard jobs, web build and documentation sealing each have a
 120-minute GitHub Actions job timeout. This limit applies independently to each job; dependency
 waiting time and the complete workflow duration are separate.
 
+Sealed browser preparation replaces the exact Azure Ubuntu archive URI with the
+official HTTPS archive in the runner's APT mirror list and source files. This
+avoids the observed slow Azure package transfers without changing repository
+suites, signing keys, package verification or the pinned Playwright engines.
+The browser job retains its 30-minute limit, all per-case deadlines, complete
+desktop/mobile matrix and native download assertions. See the
+[PR #222 infrastructure evidence](reviews/cpc-services-20261129/upstream-evidence/ci-followup-20261204.md).
+
 Full qualification partitions the entire discovered test inventory into eight
 fixed shards: `harness`, `core`, `builder`, `consumer`, `docs`, `engineering`,
 `corpus` and `general`. `scripts/engineering/qualification-plan.ts` records test

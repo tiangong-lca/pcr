@@ -1,10 +1,1322 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88184"
-  title: "Soft drink manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.soft-drink-manufacturing-services"
+  classification_refs: "CPC 3.0 Soft drink manufacturing services, narrower route under subclass 88184"
+  covered_products: "Toll conversion of customer-owned ready-to-dose ingredients into a nonalcoholic carbonated soft drink filled and closed in externally manufactured finished PET bottles"
+  excluded_products: "Packing-only services, own-account beverage goods, still drinks, juice and nectar, bottled water, alcoholic beverages, preform blowing and other container routes"
+  representative_product: "Contract carbonated soft drink manufacturing service measured by accepted net beverage volume"
+  production_route: "Receive and issue lots, blend ready-to-dose ingredients, carbonate the finished blend, prepare externally made bottles, fill, close, check and release, and account for line cleaning and residuals"
+  market_state: "Accepted, closed and lot-identified drink at the provider gate under customer title, with a separately documented manufacturing fee"
+functional_unit:
+  what: "Perform fee-based blending, carbonation, filling, closure and release of a customer-owned carbonated soft drink in finished PET bottles"
+  how_much: "Service for 1 m3 net liquid beverage accepted at the provider release gate, measured at the declared temperature and carbonation state"
+  how_well: "Released lots satisfy the contract's formula and carbonation specification, fill and closure integrity criteria, and applicable site quality and hygiene release plan"
+  how_long_or_cycle: "A matched site, line, recipe and package cohort over a stated reporting period with closed lot dispositions, including attributable startup, interruptions, failed runs, rework, changeovers, cleaning and closeout"
+  reference_flow_link: "soft_drink_manufacturing_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_title
+      applies_to: "contract eligibility"
+      rule: "Verify title to all recipe material and primary packages before use and continuity of title through release. Include externally made bottles; a plant that blows preforms for this cohort is outside the route. A packaging-only order that receives a finished drink is classified separately from conversion."
+      source_ids:
+        - unsd-cpc-3-2025
+        - ec-jrc-food-emas-2018
+    - rule_id: boundary_line
+      applies_to: "provider foreground"
+      rule: "Include the scoped receipt and staging, blending, carbonation, any attributable cooling and compressed-air demand, bottle preparation, filling, capping, labelling where used, verification, release and short in-facility staging to release. Include starts, idle time attributable to the run, failures and cleaning. Treat line-internal circulations as internal and account once for each external utility supply."
+      source_ids:
+        - ec-jrc-food-emas-2018
+        - ec-jrc-fdm-bref-2019
+    - rule_id: boundary_upstream
+      applies_to: "provider supplies and customer material"
+      rule: "Account for provider-purchased utilities, cleaning agents, actual ancillary materials and attributable third-party treatment. Record actual supplier and quantity for customer ingredients and finished packages at custody and reconcile physical return. Retain the owner-side upstream material and primary-packaging inventory where it can be linked once in a finished-goods model; state any gap. Keep external transport and downstream activity outside this service dataset."
+      source_ids:
+        - unsd-cpc-3-2025
+        - ec-jrc-food-emas-2018
+    - rule_id: boundary_outlets
+      applies_to: "gas, rejects and wastewater"
+      rule: "Trace product, opening and closing hold-up, vented gas, rejects, rinser wastewater and cleaning streams to their documented fates. If streams combine, retain identifiable branch quantities where measured, then account for the combined outlet and treatment once. A transfer to sewer or treatment is distinct from a direct environmental discharge."
+      source_ids:
+        - ec-jrc-food-emas-2018
+        - ec-jrc-fdm-bref-2019
+boundary_abstraction:
+  declared_starting_condition: "Released-for-use, customer-owned recipe ingredients and finished PET bottles with identified lots, plus the corresponding closures and any labels, received at the provider's line custody point"
+  starting_condition_role: "Custody transfer and opening condition for the provider's service inventory"
+  product_classification_scope: "Fee-based manufacture on customer-owned physical inputs with continued customer title to the drink and primary packages"
+  recursive_input_rule: "Track customer-owned inputs and actual physical return separately from the service exchange. Keep within-line blend transfers and authorized rework internal and prevent a recursive link to the service itself."
+  upstream_dataset_requirement: "Link applicable supplies and residue treatment attributable to the provider. Give the customer measured quantities and ownership tags for ingredient and package upstream linkage once in a separate finished-drink model."
+  disclosure: "Report site, line, custody and release gates, timing, empty-bottle sourcing, utility and treatment responsibilities, and the location of upstream burdens assigned to customer materials."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract carbonated soft drink manufacturing service in finished PET bottles"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+  reference_unit: "m3"
+  required_qualifiers:
+    - "customer title for ingredients and primary packaging and drink"
+    - "fee and gate terms"
+    - "site and line and period"
+    - "formula class and batch identifiers"
+    - "carbonation target and measurement basis"
+    - "finished PET container format and closure"
+    - "release specifications and disposition"
+    - "net accepted liquid quantity and its temperature and carbonation state and measurement method"
+    - "attributable utility and cleaning boundaries and residual destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_volume
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Volume"
+      uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+    required_unit: "m3"
+    rule: "Use calibrated measurements of the liquid content of accepted, closed lots at a common declared temperature and carbonation basis. Exclude bottle and closure, headspace gas, nominal capacity, samples removed from sale, unreleased bottles and rejects. Convert litres to cubic metres by dividing by 1000."
+  - id: released_lot_volume
+    applies_to: "accepted closed lots"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Multiply reconciled accepted count in each represented lot stratum by a calibrated and documented mean net liquid volume from a representative fill measurement at the declared state. Sum the stratum results. When deriving volume from corrected net liquid mass, divide by the measured liquid density for the same formula, temperature and carbonation state in compatible units. Preserve tare and headspace corrections, sampling coverage and uncertainty. If a method alters the carbonation state, verify the conversion back to the declared state or report the resulting gap. Never substitute label volume or water density."
+  - id: matched_denominator
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Divide row totals attributable to the matched cohort by its strictly positive accepted net beverage volume. For cohorts with no accepted volume, preserve failure loads and trace them to the same order or justified production pool before reporting; report a gap if attribution cannot be established."
+  - id: composition_basis
+    applies_to: "syrup, dissolved carbon dioxide and cleaning chemicals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Distinguish delivered product or solution mass from active ingredient mass. Retain actual concentration where used to derive an active amount. Track carbonation gas charged, retained and vented independently with a recorded balance and gas origin."
+process_map:
+  - id: blend_fill_release
+    name: "Custody, blending, carbonation, filling and release"
+    inclusion: "required"
+    inclusion_condition: "Every scoped order on the assigned line"
+    role: "Material conversion, finished-bottle filling, verification and service gate"
+    quantitative_reference: "1 m3 reference flow"
+  - id: line_cleaning
+    name: "Attributable line cleaning and effluent handling"
+    inclusion: "required"
+    inclusion_condition: "All recorded cycles and wet-cleaning tasks serving the cohort"
+    role: "Cleaning-in-place (CIP), cleaning supplies and the documented effluent route"
+    quantitative_reference: "1 m3 reference flow"
+process_inventory:
+  - id: blend_fill_release
+    label: "Custody, blending, carbonation, filling and release"
+    inputs:
+      product:
+        - row_id: ingredient_water
+          role: "Municipal drinking water"
+          name: "Municipal drinking water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure ready-to-dose municipal water issued under the customer's title at the contract interface. Use a dedicated meter or reconciled tank issue, independent of rinse and cleaning water. Use the actual source identity if another eligible drinking-water source is documented."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: recipe_syrup
+          role: "Formulated liquid soft drink syrup"
+          name: "Formulated liquid soft drink syrup"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use lot actuals from calibrated weigh or issue records for the customer's ready-to-dose syrup. If the recipe calls for separate ingredients, identify and record each actual ingredient independently; do not expand the syrup into its upstream recipe within the provider exchange."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: carbonation_co2
+          role: "Food-grade carbon dioxide"
+          name: "Food-grade carbon dioxide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure food-grade CO2 issued to the line under the customer's title from flow or stock records and retain its origin. Reconcile gas charged to product, vent and stock change; gas purchased as a product and any air emission are distinct exchanges."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: pet_bottle
+          role: "Finished single-use PET bottle"
+          name: "Finished single-use PET bottle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use issued customer bottle counts by SKU reconciled to stocks, returns and defects, and calibrated component mass by bottle lot. The provider receives externally made bottles."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: hdpe_closure
+          role: "HDPE screw cap"
+          name: "HDPE screw cap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use verified closure specification and issue counts with measured cap mass. Record a distinct component identity if another actual material is used."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: polypropylene_label
+          role: "Polypropylene label"
+          name: "Polypropylene label"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when the line applies this label. Measure issue less documented stock return, and use a representative measured label mass for counts. Declare other actual labelling materials separately."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: bottle_rinse_water
+          role: "Treated supply water for bottle rinsing"
+          name: "Treated supply water for bottle rinsing"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use measured fresh bottle rinser input if the line uses a wet rinse. Track reused water internally and meter freshwater separately from ingredient and CIP water."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: line_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use line and auxiliary metering for blending, carbonation, filling and release. Include onsite chiller and compressor electricity where attributable and exclude it from separately purchased air or cooling burdens. Replace the supply identity if site evidence shows a different voltage."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: purchased_compressed_air
+          role: "Purchased compressed air"
+          name: "Purchased compressed air"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include only for externally supplied air. Record consumption at declared pressure and temperature and the measured equivalent on a common supplier basis before aggregation. Track onsite compression using its actual inputs."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: purchased_cooling
+          role: "Purchased cooling energy"
+          name: "Purchased cooling energy"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include only for externally delivered cooling. Use a supplier heat meter or an independently reconciled delivery calculation and record the metering interface, without duplicating onsite electricity."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: soft_drink_manufacturing_service
+          role: "Contract carbonated soft drink manufacturing service in finished PET bottles"
+          name: "Contract carbonated soft drink manufacturing service in finished PET bottles"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "The sole quantitative reference is the service for the declared accepted net volume."
+          amount:
+            expression: "1 m3"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: bottled_drink_custody_return
+          role: "Released carbonated soft drink in sealed PET bottles"
+          name: "Released carbonated soft drink in sealed PET bottles"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record the physical return under customer title with accepted package counts and separate component quantities attached to the same lot. The exchange amount is net liquid volume; its accompanying package records do not create additional packaged-product exchanges."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: unused_pet_bottle_return
+          role: "Unused finished single-use PET bottle"
+          name: "Unused finished single-use PET bottle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When unused bottles physically return to customer custody, record them from a signed return and actual count with matched component mass. Reconcile other unused material returns as individual transfers when they occur."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        - row_id: discarded_beverage
+          role: "Discarded off-specification carbonated soft drink"
+          name: "Discarded off-specification carbonated soft drink"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use measured net liquid from a segregated disposal transfer after rework decisions. If routed to wastewater, account at the actual outlet and retain the line loss as an internal record."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_pet_bottle
+          role: "Discarded PET bottle"
+          name: "Discarded PET bottle"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure dry, separated bottle rejects sent to a documented receiver. If a filled reject is treated intact, identify the actual composite disposal flow and keep measured liquid and components in the balance without booking them again as outputs."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_hdpe_closure
+          role: "Discarded HDPE screw cap"
+          name: "Discarded HDPE screw cap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure separate discarded HDPE caps using waste weighing or count and measured component mass. Preserve actual fate and exclude any caps already included in an intact reject flow."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_pp_labels
+          role: "Discarded polypropylene bottle labels"
+          name: "Discarded polypropylene bottle labels"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record identified polypropylene labels separately dispatched for waste treatment, including verified loose setup or cut rejects. Track retained, reused or returned material separately. Keep labels on intact rejects in their existing disposition."
+          amount:
+            expression: "Divide attributable net kg by positive accepted net beverage volume for the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: label_discard_records
+              source_ids:
+                - lebal-beverage-opp-labeling
+            ranges: []
+        - row_id: bottle_rinse_effluent
+          role: "Bottle-rinse wastewater for treatment"
+          name: "Bottle-rinse wastewater for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record the volume and receiver where discharged separately; when combined, preserve the branch evidence and book only the final treatment transfer."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        - row_id: vented_co2
+          role: "Carbon dioxide to air from beverage carbonation"
+          name: "Carbon dioxide to air from beverage carbonation"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record evidenced purges and other direct releases from the line using measured or reconciled gas balances with origin and uncertainty. Exclude CO2 retained in product or contained in other documented outgoing streams. Do not convert an unresolved balance difference to a confirmed release."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+  - id: line_cleaning
+    label: "Attributable line cleaning and effluent handling"
+    inputs:
+      product:
+        - row_id: cip_makeup_water
+          role: "Supply water for CIP makeup"
+          name: "Supply water for CIP makeup"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use fresh water entering the scoped CIP circuits, measured at the intake or by accounted cycle totals. Do not add recirculated solution to freshwater intake."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cip_caustic
+          role: "Aqueous sodium hydroxide cleaning solution"
+          name: "Aqueous sodium hydroxide cleaning solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used, retain the actual solution issue quantity and concentration. Include fresh replenishment and do not repeat the reused charge at each circulation."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cip_peracetic
+          role: "Peracetic acid disinfectant solution"
+          name: "Peracetic acid disinfectant solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used, retain the delivered formulation, its dose and active concentration. Record the actual separate chemical identity if the plant uses another disinfectant instead."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cip_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use pump, controls and electric heating attributable to the cleaning cycle when metered or equivalently evidenced. Remove duplication if the line meter already covers cleaning."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cip_delivered_steam
+          role: "Delivered steam for CIP heating"
+          name: "Delivered steam for CIP heating"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include externally delivered steam when used. Record actual delivered energy from metering or documented steam and condensate conditions. For actual onsite gas heat use cip_gas_supply_balance and retain internally generated steam as an internal transfer."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cip_pipeline_natural_gas
+          role: "Pipeline natural gas for onsite CIP heat"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include when actual pipeline gas supplies in-scope CIP heat, directly or through onsite steam. Include documented attributable nonburn losses in supply. Verify the actual device, gas grade and heating-value basis."
+          amount:
+            expression: "Divide attributable gas supply MJ by positive accepted net beverage volume for the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cip_actual_gas_firing
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: product_rich_first_rinse
+          role: "Soft-drink-rich first-rinse wastewater for treatment"
+          name: "Soft-drink-rich first-rinse wastewater for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Measure separately routed first rinse at its transfer, including matched flow evidence and destination. If it joins the CIP outlet, retain it as a branch record and book the combined stream once."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cip_effluent
+          role: "Spent CIP wastewater for treatment"
+          name: "Spent CIP wastewater for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use the actual measured discharge to sewer or treatment with its routing and measured characteristics. Document any combined inlet streams; do not book them twice. For any direct final environmental discharge, add the verified individual environmental releases at the actual outlet."
+          amount:
+            expression: "Attributable cohort total divided by accepted net beverage volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-emas-2018
+                - ec-jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        - row_id: cip_gas_fossil_co2
+          role: "Fossil carbon dioxide from onsite CIP gas firing"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual monitored or source-matched combustion emissions with evidenced fossil origin. Keep carbonation releases in the separate gas account."
+          amount:
+            expression: "Divide attributable net kg by positive accepted net beverage volume for the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cip_actual_gas_firing
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: cip_gas_methane
+          role: "Methane from onsite CIP gas firing"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual firing exhaust measurements or a compatible source factor. Track evidenced unburned gas losses and fate separately."
+          amount:
+            expression: "Divide attributable net kg by positive accepted net beverage volume for the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cip_actual_gas_firing
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: cip_gas_nitrous_oxide
+          role: "Nitrous oxide from onsite CIP gas firing"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual representative N2O measurement or a factor matched to the device, fuel, duty and controls. Keep this species separate from nitrogen oxides."
+          amount:
+            expression: "Divide attributable net kg by positive accepted net beverage volume for the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cip_actual_gas_firing
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_meter_first
+    applies_to: "shared line, cooling and compressed air"
+    rule: "Prefer physical subdivision and attributable submeter readings or measured batch demand. Reconcile shared meter totals before allocating the balance using a documented causal driver, such as measured load and runtime for a shared electrical circuit or delivered air volume on a consistent pressure basis for compressed air. Include attributable starts and stoppages. If a fallback uses occupied line time, establish comparable loads, disclose the bound and test sensitivity."
+    source_ids:
+      - ec-jrc-food-emas-2018
+      - ec-jrc-fdm-bref-2019
+  - rule_id: allocate_cleaning
+    applies_to: "shared CIP and changeovers"
+    rule: "Assign dedicated cycles directly. For a shared cycle split actual stage utilities by documented circuit service and measured evidence of attributable cleaning demand. Include order-specific changeovers based on the actual trigger. Reconcile assigned totals and leave unsupported contributions visible as gaps."
+    source_ids:
+      - ec-jrc-food-emas-2018
+      - ec-jrc-fdm-bref-2019
+  - rule_id: allocate_rework
+    applies_to: "rework and failed lots"
+    rule: "Keep same-cohort rework internal and count final accepted volume once. Track original material, added utility and residual exit. Record cross-cohort rework explicitly as a measured internal transfer with a single burden assignment; identify and investigate unreconciled transfers. Include failed lot processing and attributed treatment in the covered service numerator."
+    source_ids:
+      - ec-jrc-food-emas-2018
+      - ec-jrc-fdm-bref-2019
+  - rule_id: allocate_residuals
+    applies_to: "customer goods, rejects and recycling"
+    rule: "Recognize one service reference. Return of customer-owned drink or unused material does not earn a co-product credit. Treat documented discard or recycling as its actual waste route without an automatic substitution credit. If a genuinely marketed secondary product is documented, disclose it and require a separately justified multifunctionality method before comparison. Do not allocate by beverage sales price or contract fee."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ec-jrc-fdm-bref-2019
+dataset_production:
+  collection_protocols:
+    - protocol_id: release_and_custody
+      process_id: "blend_fill_release"
+      flow_role: "Service reference and customer material custody"
+      record_type: "Contract, lot custody, quality release and fill measurement records"
+      raw_fields: "Signed contract and fee terms, material and packaging ownership, incoming and issued lot keys, package format, final QA release status and date, accepted count, sample plan, calibrated net fill, volume basis and uncertainty, and, when applicable, net liquid mass, tare, headspace correction and matched liquid density."
+      collection_method: "Link contract and custody records to signed QA release by order and lot. Sample net fill with calibrated equipment on the declared temperature and carbonation basis."
+      unit: "Accepted bottle count and m3 net liquid. Retain raw fill and, where applicable, mass and density units."
+      frequency: "Each order, lot and disposition, with fill measurements according to the lot sampling plan"
+      temporal_coverage: "Stated reporting period for the matched cohort, from receipt through final disposition"
+      site_scope: "Declared provider, line, custody point and release gate"
+      aggregation_rule: "Reconcile bottle counts to signed release and sum measured accepted net volume by lot stratum on the common declared basis. Retain held, sample, reject and rework dispositions separately."
+      quality_evidence: "Signed contract and release, traceable lot keys, sampling plan, instrument calibration and fill measurement uncertainty"
+    - protocol_id: material_balance
+      process_id: "blend_fill_release"
+      flow_role: "Ingredients, packaging, carbonation gas, returns and rework"
+      record_type: "Formula, issue, stock, return, reject and rework records"
+      raw_fields: "Formula identifier, ingredient masses or traceable volumes, gas delivered and inventoried, packaging issued, PET bottle and closure counts, labels used, opening and closing stocks, return tickets, reject quantities and measured rework transfers."
+      collection_method: "Match issues, returns and measured transfers to the ingredient or component and batch. Track CO2 from receipt and inventory through use and documented fate."
+      unit: "kg or m3 as applicable for measured material quantity, kg CO2, and component counts where recorded"
+      frequency: "Each issued recipe or packaging lot and each charge, return or exit"
+      temporal_coverage: "Matched cohort, including opening and closing stocks for the reporting period"
+      site_scope: "Declared provider and assigned line, including customer material stock and issue records"
+      aggregation_rule: "Reconcile quantities by ingredient or packaging component and batch. Retain a separate CO2 balance showing gas in product, vent, inventory and unresolved remainder."
+      quality_evidence: "Traceable formula and inventory records, return tickets, reject and rework measurements, and documented balance differences"
+    - protocol_id: utilities_and_cleaning
+      process_id: "line_cleaning"
+      flow_role: "Line and cleaning utilities, cleaning supplies and effluent routing"
+      record_type: "Line, chiller, compressor, water and CIP logs"
+      raw_fields: "Timestamped line, chiller and compressor readings, meter bounds, energy carrier and units, run and idle times, water circuit totals, CIP cycle and phases, fresh water, reuse, each chemical's supply identity, solution mass and active concentration, and effluent routing."
+      collection_method: "Take time-linked readings at the identified meters and record supplies, reuse and routing by water circuit and CIP stage. Record purchased or internally generated utility supply."
+      unit: "m3 water or compressed air, kWh electricity, MJ cooling or steam, kg cleaning solution, and recorded concentration and time units"
+      frequency: "Each line shift, cleaning cycle and attributable shared utility period"
+      temporal_coverage: "Matched reporting period covering operation, attributable idle time and cleaning"
+      site_scope: "Assigned line and cleaning circuits, with attributable shared utility meters and physical meter bounds"
+      aggregation_rule: "Separate ingredient, rinser and CIP water. Reconcile submeters to parent meters, assign shared quantities on the documented attribution basis, and account for purchased and internally generated utilities once."
+      quality_evidence: "Timestamped readings, meter bounds and calibration, CIP stage records, chemical supply identity and submeter reconciliation"
+    - protocol_id: residue_and_release
+      process_id: "line_cleaning"
+      flow_role: "Rejects, wastewater transfers and measured releases from the production line and cleaning circuits"
+      record_type: "Reject and transfer logs, outlet metering and discharge or vent evidence"
+      raw_fields: "Root lot and reason, separated beverage and packaging weights, destination and treatment evidence, measurement and composition of product-rich first rinse, later CIP effluent and rinser drainage, sewer or outfall metering, and actual discharge analyses or vent evidence."
+      collection_method: "Trace each reject or transfer to its originating lot and documented destination. Tag branches, measure the outlet and retain analyses or vent evidence for actual releases."
+      unit: "kg for weighed residues and vented CO2, m3 for wastewater, and reported concentration units for analyses"
+      frequency: "Each reject event or transfer and each monitored outfall measurement"
+      temporal_coverage: "Matched reporting interval for the cohort and its attributable transfers and releases"
+      site_scope: "Declared line and cleaning circuits through their documented sewer, treatment, outfall or vent interfaces"
+      aggregation_rule: "Reconcile labelled branches to the final outlet for mixed streams and count the combined outlet once. Keep measured release linked to its documented destination."
+      quality_evidence: "Lot and reason records, weights and meter readings, destination and treatment records, and matching analyses or vent evidence"
+    - protocol_id: label_discard_records
+      process_id: "blend_fill_release"
+      flow_role: "Separately discarded polypropylene labels"
+      record_type: "Specification, issue, weighing and receiving records"
+      raw_fields: "label lot and verified substrate, issues, fitted use, returns, stock, attachment to whole rejects, separate waste, receiver and date, distinct core or liner"
+      collection_method: "Reconcile and weigh net labels or use a matched lot count and measured unit mass. Verify discard state and handoff."
+      unit: "kg or verified count and unit mass"
+      frequency: "Each issue, return and dispatch"
+      temporal_coverage: "Accepted cohort and carryover"
+      site_scope: "Labelling operation, stores and waste exit"
+      aggregation_rule: "per 1 m3 reference flow"
+      quality_evidence: "Lot, material specification, net mass and actual fate"
+    - protocol_id: cip_actual_gas_firing
+      process_id: "line_cleaning"
+      flow_role: "Actual CIP gas supply, firing and release"
+      record_type: "Supply, meter, equipment and CIP logs and measured release or factor documentation"
+      raw_fields: "heating device and outlet, gas grade, composition and carbon origin, meter conditions and heating basis, active firing, duty, controls, nonburn fates, CIP cohort and coverage, measured species or factor class"
+      collection_method: "Reconcile heat attribution, actual burn and nonburn fates. Separate onsite and purchased steam and match actual release evidence."
+      unit: "MJ or documented reference m³ and kg emitted"
+      frequency: "Each actual operating and monitoring interval"
+      temporal_coverage: "Matched production, CIP and traceable carryover"
+      site_scope: "Actual heat equipment and outlet serving CIP"
+      aggregation_rule: "per 1 m3 reference flow"
+      quality_evidence: "Supply and firing, meter and coverage evidence and applicable measurements or factors"
+  calculation_rules:
+    - id: accepted_volume_total
+      applies_to: "accepted liquid denominator"
+      rule: "Sum accepted bottle counts by lot stratum multiplied by their representative calibrated net liquid fill on a common declared temperature and carbonation basis; convert to m3. Where net fill derives from mass, use matching liquid density and retain measurement and sampling uncertainty."
+      inputs:
+        - "accepted bottle counts"
+        - "measured mean liquid fill"
+        - "declared temperature and carbonation state"
+        - "matched density where needed"
+      output: "accepted net beverage volume in m3"
+      source_ids:
+        - ec-jrc-food-emas-2018
+        - ec-jrc-fdm-bref-2019
+        - nist-hb133-2026
+    - id: service_intensity
+      applies_to: "all inventory rows"
+      rule: "For each exchange divide its attributable cohort amount by the strictly positive accepted net beverage volume in m3, after lot reconciliation and any supported sharing of measured utility or cleanout. Keep each exchange's numerator unit."
+      inputs:
+        - "attributable exchange totals"
+        - "accepted net beverage volume in m3"
+      output: "exchange amount per 1 m3 reference flow"
+      source_ids:
+        - ec-jrc-food-emas-2018
+        - ec-jrc-fdm-bref-2019
+    - id: effluent_load
+      applies_to: "measured direct discharge"
+      rule: "Derive a constituent mass only when a representative concentration and a matching measured discharge volume support it. Preserve time matching, units, destination and the uncertainty of the concentration and flow measurements."
+      inputs:
+        - "discharge volume"
+        - "representative constituent concentration"
+        - "routing and measurement evidence"
+      output: "constituent mass at the documented outlet"
+      source_ids:
+        - ec-jrc-fdm-bref-2019
+    - id: label_waste_fate
+      applies_to: "discarded_pp_labels"
+      rule: "Reconcile matched label issues to fitted use, returns, ending stock, separately discarded labels and labels attached to whole rejects. For separate physical dispatch use measured net mass or verified lot count times measured net unit mass, excluding distinct cores and liners. Keep the measured whole-reject treatment amount intact when its labels already follow that route. Normalize under service_intensity by positive accepted net beverage volume for the same cohort."
+      inputs:
+        - label_discard_records
+        - material_balance
+        - residue_and_release
+      output: "Net kg of polypropylene labels separately sent to waste treatment"
+      source_ids:
+        - lebal-beverage-opp-labeling
+        - ec-jrc-fdm-bref-2019
+    - id: cip_gas_supply_balance
+      applies_to: "cip_pipeline_natural_gas; cip_delivered_steam"
+      rule: "Reconcile opening amounts and receipts with actual burn, other uses, documented nonburn losses, returns and ending amounts on a common basis by device. Use equipment readings as burn only during evidenced firing with downstream purge, bypass, return and other nonburn paths reconciled. Supply covers attributable burn and documented attributable losses. Trace loss fates separately. Keep purchased heat at its external interface and site steam internal."
+      inputs:
+        - cip_actual_gas_firing
+        - utilities_and_cleaning
+      output: "Attributable gas supply MJ and actual firing activity by device and interval"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - ec-jrc-fdm-bref-2019
+    - id: cip_combustion_load
+      applies_to: "Actual onsite CIP heat combustion releases"
+      rule: "Prefer representative measured species mass by outlet and period, or integrate compatible concentration and flow on the same reference, wet or dry and applicable oxygen bases. For uncovered actual combustion multiply burned fuel by a factor matching device, fuel, load and controls. Align gas standard volume or heating value and count covered species at common outlets once. Use a supply-only background when recording direct onsite firing. Keep purchased heat coverage and carbonation vents separate. Report uncertainty and gaps and normalize under service_intensity."
+      inputs:
+        - cip_actual_gas_firing
+        - cip_gas_supply_balance
+        - residue_and_release
+      output: "Attributable released kg by species and outlet"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - ec-jrc-fdm-bref-2019
+  data_quality_requirements:
+    - id: cohort_traceability
+      applies_to: "all accepted and rejected lots"
+      requirement: "Match title, facility, line, recipe, bottle format, release and inventories. Flag unsettled product dispositions and exclude their volume from the denominator until resolved. Preserve failures and cleaning in the relevant burden ledger."
+      evidence: "Contract, release ledger, measurement time stamps, returns and stock reconciliation"
+    - id: meter_and_balance
+      applies_to: "all major measured totals"
+      requirement: "Show completeness by period, meter coverage, sampling uncertainty, instrument calibration, allocation reconciliation and the unexplained balance. Report the site's documented acceptance thresholds, missing data and substituted measurements with tested sensitivity."
+      evidence: "Meter checks, calibration certificates, stock and custody reconciliation, quality files"
+    - id: quantitative_limits
+      applies_to: "utility, CIP, reject, yield and emissions assumptions"
+      requirement: "Use matched site evidence. The integrated plant results in the references combine technologies and may combine soft drinks and juice, water uses, throughput denominators or discharge routes. They provide monitoring context only. No transferable route-specific ranges, recipe, tolerance, or default value is established."
+      evidence: "Scope comparison to JRC reports and recorded primary measurements"
+validation_rules:
+  - rule_id: validate_title_and_route
+    applies_to: "declared eligibility"
+    rule: "Reject as out of scope when the provider owns the recipe ingredients, primary packaging or finished drink during covered transformation, the customer sends an already manufactured drink for packing only, or the assigned line blows preforms for the cohort. Flag missing title, receipt or release evidence for review."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ec-jrc-food-emas-2018
+  - rule_id: validate_reference_cohort
+    applies_to: "service reference"
+    rule: "Require one service reference and a positive accepted net liquid quantity in m3 with matching cohort, release, declared state, measured fill and uncertainty. Reject a denominator derived solely from nominal volume, cumulative line throughput or invoice quantity. Trace the physical custody return independently."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ec-jrc-food-emas-2018
+      - nist-hb133-2026
+  - rule_id: validate_balances
+    applies_to: "materials, loads and outlet"
+    rule: "Reconcile accepted volume, material and packaging stocks, losses, utilities and each relevant destination. A missing meter, imbalanced rework, unsupported gas release, duplicated effluent branch or missing routing requires documented resolution or incomplete scope. Confirm scaling uses the single matched denominator."
+    source_ids:
+      - ec-jrc-food-emas-2018
+      - ec-jrc-fdm-bref-2019
+  - rule_id: validate_identity_and_quality
+    applies_to: "dataset release"
+    rule: "Verify native flow identity and property/unit compatibility for each linked exchange, provider and owner background boundaries, data quality and representativeness. Document unmeasured or excluded checks. Do not derive a beverage product profile, a treatment performance claim or hygiene compliance from this service PCR alone."
+    source_ids:
+      - unsd-cpc-3-2025
+      - ec-jrc-food-emas-2018
+      - ec-jrc-fdm-bref-2019
+published_dataset_profile:
+  dataset_role: "secondary_dataset for a specific provider service after evidence review"
+  downstream_use: "Link once for contracted manufacturing conversion within the owner's separately modelled beverage system"
+  allowed_use: "Matched line and reporting period, ready-to-dose recipe class, finished PET bottle format, positive accepted volume basis and declared service gate"
+  excluded_use: "Finished beverage footprint, generic PET conversion factor, provider-owned beverage production, packing-only activity, bulk and returnable bottle routes, or use and disposal"
+  required_metadata: "Ownership and fee terms; facility and geography; period, line and package specification; quality and release conditions; net volume basis; flows and source allocation; waste and discharge routes; customer material links and review provenance"
+  required_quality_disclosure: "Coverage, accepted measurement uncertainty, reconciliation of rejects and failed runs, allocation sensitivity, background exclusions, residual data gaps and separate scientific review state"
+  update_trigger: "Contract or title change, new formulation class or container route, changed quality gate or reference measurement, new meter coverage, material change in utilities, cleaning, treatment or outlet"
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), PDF pp. 450, 473 and 475, subclass 85400, Division 88 and subclass 88184."
+    used_for: "Ownership and fee conditions, soft drink service classification and the express packing-only distinction."
+  - id: "ec-jrc-food-emas-2018"
+    type: "official_guidance"
+    reference: "[European Commission Joint Research Centre, Best Environmental Management Practice for the Food and Beverage Manufacturing Sector, JRC113418, 2018](https://publications.jrc.ec.europa.eu/repository/handle/JRC113418), sections 3.5 and 6.1–6.4, especially Figure 6.1, Table 6.1 and section 6.4.1."
+    used_for: "Blending and carbonation, purchased finished PET bottle preparation and filling, environmental pressures and monitoring for cleaning, water, energy, compressed air and waste."
+  - id: "lebal-beverage-opp-labeling"
+    type: "literature"
+    reference: "[LEBAL, round-bottle OPP/BOPP roll-fed labeller, selection and specifications](https://lebal.com.tw/en/products/roll-fed-800r-round-bottle-labeler/)"
+    used_for: "Applicable material and equipment options for some PET carbonated beverage bottles. Verify actual job material, discards and fate."
+  - id: "epa-ap42-natural-gas-combustion"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2"
+    used_for: "Stationary species and factor selection. Match actual CIP equipment, duty and controls."
+  - id: "ec-jrc-fdm-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission Joint Research Centre, Best Available Techniques Reference Document for the Food, Drink and Milk Industries, JRC118627, 2019](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627), sections 2.1.3.1–2.1.3.2, 2.2.3 and 13.2–13.4."
+    used_for: "Water and CIP stream separation, blending and carbonation technologies, integrated site evidence limitations, utility and wastewater monitoring, and separation of residues."
+  - id: "nist-hb133-2026"
+    type: "handbook"
+    reference: "[National Institute of Standards and Technology, Handbook 133, Checking the Net Contents of Packaged Goods, 2026 edition](https://doi.org/10.6028/NIST.HB.133-2026), sections 3.1–3.3."
+    used_for: "Sampling, tare, temperature and density principles for packaged net content. The PCR requires evidence for the declared carbonated liquid state and assigns no legal label tolerance."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:76871e1c63c341e27fa201048dea005aff9d8fdaeae0162ead3ae4a1a0ada4cd"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6698"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6698
+          line: 58
+          column: 1
+        end:
+          offset: 9986
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Released-for-use, customer-owned recipe ingredients and finished PET bottles with identified lots, plus the corresponding closures and any labels, received at the provider's line custody point |\n| starting_condition_role | Custody transfer and opening condition for the provider's service inventory |\n| product_classification_scope | Fee-based manufacture on customer-owned physical inputs with continued customer title to the drink and primary packages |\n| recursive_input_rule | Track customer-owned inputs and actual physical return separately from the service exchange. Keep within-line blend transfers and authorized rework internal and prevent a recursive link to the service itself. |\n| upstream_dataset_requirement | Link applicable supplies and residue treatment attributable to the provider. Give the customer measured quantities and ownership tags for ingredient and package upstream linkage once in a separate finished-drink model. |\n| disclosure | Report site, line, custody and release gates, timing, empty-bottle sourcing, utility and treatment responsibilities, and the location of upstream burdens assigned to customer materials. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_title` | contract eligibility | Verify title to all recipe material and primary packages before use and continuity of title through release. Include externally made bottles; a plant that blows preforms for this cohort is outside the route. A packaging-only order that receives a finished drink is classified separately from conversion. | `unsd-cpc-3-2025`, `ec-jrc-food-emas-2018` |\n| `boundary_line` | provider foreground | Include the scoped receipt and staging, blending, carbonation, any attributable cooling and compressed-air demand, bottle preparation, filling, capping, labelling where used, verification, release and short in-facility staging to release. Include starts, idle time attributable to the run, failures and cleaning. Treat line-internal circulations as internal and account once for each external utility supply. | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |\n| `boundary_upstream` | provider supplies and customer material | Account for provider-purchased utilities, cleaning agents, actual ancillary materials and attributable third-party treatment. Record actual supplier and quantity for customer ingredients and finished packages at custody and reconcile physical return. Retain the owner-side upstream material and primary-packaging inventory where it can be linked once in a finished-goods model; state any gap. Keep external transport and downstream activity outside this service dataset. | `unsd-cpc-3-2025`, `ec-jrc-food-emas-2018` |\n| `boundary_outlets` | gas, rejects and wastewater | Trace product, opening and closing hold-up, vented gas, rejects, rinser wastewater and cleaning streams to their documented fates. If streams combine, retain identifiable branch quantities where measured, then account for the combined outlet and treatment once. A transfer to sewer or treatment is distinct from a direct environmental discharge. | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 73
+          text: "# Contract manufacture of carbonated soft drinks in finished PET bottles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6698
+              line: 58
+              column: 1
+            end:
+              offset: 6719
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34104"
+      family: "allocation"
+      span:
+        start:
+          offset: 34104
+          line: 542
+          column: 1
+        end:
+          offset: 36239
+          line: 551
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_meter_first` | shared line, cooling and compressed air | Prefer physical subdivision and attributable submeter readings or measured batch demand. Reconcile shared meter totals before allocating the balance using a documented causal driver, such as measured load and runtime for a shared electrical circuit or delivered air volume on a consistent pressure basis for compressed air. Include attributable starts and stoppages. If a fallback uses occupied line time, establish comparable loads, disclose the bound and test sensitivity. | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |\n| `allocate_cleaning` | shared CIP and changeovers | Assign dedicated cycles directly. For a shared cycle split actual stage utilities by documented circuit service and measured evidence of attributable cleaning demand. Include order-specific changeovers based on the actual trigger. Reconcile assigned totals and leave unsupported contributions visible as gaps. | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |\n| `allocate_rework` | rework and failed lots | Keep same-cohort rework internal and count final accepted volume once. Track original material, added utility and residual exit. Record cross-cohort rework explicitly as a measured internal transfer with a single burden assignment; identify and investigate unreconciled transfers. Include failed lot processing and attributed treatment in the covered service numerator. | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |\n| `allocate_residuals` | customer goods, rejects and recycling | Recognize one service reference. Return of customer-owned drink or unused material does not earn a co-product credit. Treat documented discard or recycling as its actual waste route without an automatic substitution credit. If a genuinely marketed secondary product is documented, disclose it and require a separately justified multifunctionality method before comparison. Do not allocate by beverage sales price or contract fee. | `unsd-cpc-3-2025`, `ec-jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 73
+          text: "# Contract manufacture of carbonated soft drinks in finished PET bottles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34104
+              line: 542
+              column: 1
+            end:
+              offset: 34144
+              line: 542
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_48738"
+      family: "validation"
+      span:
+        start:
+          offset: 48738
+          line: 585
+          column: 1
+        end:
+          offset: 50559
+          line: 594
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_title_and_route` | declared eligibility | Reject as out of scope when the provider owns the recipe ingredients, primary packaging or finished drink during covered transformation, the customer sends an already manufactured drink for packing only, or the assigned line blows preforms for the cohort. Flag missing title, receipt or release evidence for review. | `unsd-cpc-3-2025`, `ec-jrc-food-emas-2018` |\n| `validate_reference_cohort` | service reference | Require one service reference and a positive accepted net liquid quantity in m3 with matching cohort, release, declared state, measured fill and uncertainty. Reject a denominator derived solely from nominal volume, cumulative line throughput or invoice quantity. Trace the physical custody return independently. | `unsd-cpc-3-2025`, `ec-jrc-food-emas-2018`, `nist-hb133-2026` |\n| `validate_balances` | materials, loads and outlet | Reconcile accepted volume, material and packaging stocks, losses, utilities and each relevant destination. A missing meter, imbalanced rework, unsupported gas release, duplicated effluent branch or missing routing requires documented resolution or incomplete scope. Confirm scaling uses the single matched denominator. | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |\n| `validate_identity_and_quality` | dataset release | Verify native flow identity and property/unit compatibility for each linked exchange, provider and owner background boundaries, data quality and representativeness. Document unmeasured or excluded checks. Do not derive a beverage product profile, a treatment performance claim or hygiene compliance from this service PCR alone. | `unsd-cpc-3-2025`, `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 204
+              line: 8
+              column: 1
+            end:
+              offset: 276
+              line: 8
+              column: 73
+          text: "# Contract manufacture of carbonated soft drinks in finished PET bottles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 48738
+              line: 585
+              column: 1
+            end:
+              offset: 48760
+              line: 585
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_title"
+      identity_kind: "explicit"
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 8052
+          line: 75
+          column: 1
+        end:
+          offset: 8446
+          line: 75
+          column: 395
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_line"
+      identity_kind: "explicit"
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 8447
+          line: 76
+          column: 1
+        end:
+          offset: 8949
+          line: 76
+          column: 503
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_upstream"
+      identity_kind: "explicit"
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 8950
+          line: 77
+          column: 1
+        end:
+          offset: 9533
+          line: 77
+          column: 584
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 9534
+          line: 78
+          column: 1
+        end:
+          offset: 9984
+          line: 78
+          column: 451
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_meter_first"
+      identity_kind: "explicit"
+      unit_id: "normative_34104"
+      source_span:
+        start:
+          offset: 34217
+          line: 546
+          column: 1
+        end:
+          offset: 34812
+          line: 546
+          column: 596
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_cleaning"
+      identity_kind: "explicit"
+      unit_id: "normative_34104"
+      source_span:
+        start:
+          offset: 34813
+          line: 547
+          column: 1
+        end:
+          offset: 35227
+          line: 547
+          column: 415
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_34104"
+      source_span:
+        start:
+          offset: 35228
+          line: 548
+          column: 1
+        end:
+          offset: 35696
+          line: 548
+          column: 469
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_34104"
+      source_span:
+        start:
+          offset: 35697
+          line: 549
+          column: 1
+        end:
+          offset: 36237
+          line: 549
+          column: 541
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_title_and_route"
+      identity_kind: "explicit"
+      unit_id: "normative_48738"
+      source_span:
+        start:
+          offset: 48833
+          line: 589
+          column: 1
+        end:
+          offset: 49249
+          line: 589
+          column: 417
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_48738"
+      source_span:
+        start:
+          offset: 49250
+          line: 590
+          column: 1
+        end:
+          offset: 49679
+          line: 590
+          column: 430
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_48738"
+      source_span:
+        start:
+          offset: 49680
+          line: 591
+          column: 1
+        end:
+          offset: 50104
+          line: 591
+          column: 425
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_identity_and_quality"
+      identity_kind: "explicit"
+      unit_id: "normative_48738"
+      source_span:
+        start:
+          offset: 50105
+          line: 592
+          column: 1
+        end:
+          offset: 50557
+          line: 592
+          column: 453
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 6698
+          line: 58
+          column: 1
+        end:
+          offset: 6719
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 6747
+          line: 62
+          column: 1
+        end:
+          offset: 7959
+          line: 69
+          column: 203
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34104"
+      source_span:
+        start:
+          offset: 34104
+          line: 542
+          column: 1
+        end:
+          offset: 34144
+          line: 542
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_48738"
+      source_span:
+        start:
+          offset: 48738
+          line: 585
+          column: 1
+        end:
+          offset: 48760
+          line: 585
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:76871e1c63c341e27fa201048dea005aff9d8fdaeae0162ead3ae4a1a0ada4cd"
+  generated_content_sha256: "sha256:add00193334f904bc4e47210405dc34a15d1f0af92d5bf2daf91613a7f37889a"

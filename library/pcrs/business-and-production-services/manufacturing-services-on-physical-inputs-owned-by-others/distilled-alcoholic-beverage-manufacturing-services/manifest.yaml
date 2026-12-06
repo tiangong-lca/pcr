@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.distilled-alcoholic-beverage-manufacturing-services
 title:
-  en-US: "Distilled alcoholic beverage manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract distillation of customer-owned apple cider to first accepted bulk apple spirit"
+  zh-CN: "从客户所有苹果西打酒到首次放行验收散装苹果蒸馏酒的委托蒸馏服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,83 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88181"
     title: "Distilled alcoholic beverage manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 88181 narrower subset for separately paid fixed-site conversion of customer-owned fully fermented apple cider to customer-owned first accepted bulk apple spirit. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Native Mass and the Units of mass group support kg. A dedicated service flow and its native mass compatibility require independent confirmation."
+  unresolved_quantity_evidence:
+    - "The cited public sources do not provide a common transaction proving title, a separate fee and first accepted bulk release at a qualifying fixed premises. A study needs linked actual job and lot evidence."
+    - "No transferable quantity ranges are established. Obtain matched measured records for accepted liquid and alcoholic strength, resource use, residual outputs and fate, emissions, and stock or rework at the actual site."
+    - "Actual covered burner, firing, fuel origin and measurements/factors, separately evidenced unburned-gas releases and native flow identity require matched site records; no site-specific intensity or range is retained."
+  unresolved_inventory_flow_candidates:
+    - row_id: cider_in
+      candidate: "Fully fermented apple cider"
+      rejection_reason: "Verify the actual fully fermented apple cider input and compatible net-mass property."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the site geography, grid supply and energy property for the actual electricity flow."
+    - row_id: pipeline_natural_gas_in
+      candidate: "Pipeline natural gas"
+      rejection_reason: "Verify the supplied natural gas identity and the measured heating-value energy basis."
+    - row_id: municipal_potable_water_in
+      candidate: "Municipal potable water"
+      rejection_reason: "Verify the supplier-specific potable water identity and compatible volume property."
+    - row_id: completed_apple_distilling_service
+      candidate: "Contract apple cider distillation service at first accepted bulk release"
+      rejection_reason: "Verify a dedicated contract distillation service flow with native support for accepted liquid mass, independent of the spirit material."
+    - row_id: accepted_apple_spirit_out
+      candidate: "First accepted bulk apple spirit"
+      rejection_reason: "Verify first accepted unmatured bulk apple spirit and native net-mass support."
+    - row_id: returned_apple_spirit_out
+      candidate: "Returned off-specification bulk apple spirit"
+      rejection_reason: "Verify the off-specification bulk liquid and evidenced non-waste return state."
+    - row_id: recovered_apple_stillage_out
+      candidate: "Accepted liquid apple stillage"
+      rejection_reason: "Verify the specific accepted liquid stillage state, recipient use and compatible mass property."
+    - row_id: discarded_apple_stillage_out
+      candidate: "Discarded liquid apple stillage"
+      rejection_reason: "Verify the specific waste stillage state, destination and compatible mass property."
+    - row_id: discarded_apple_spirit_out
+      candidate: "Discarded off-specification bulk apple spirit"
+      rejection_reason: "Verify the separately managed rejected spirit waste and consistent net mass."
+    - row_id: process_wastewater_out
+      candidate: "Apple distillery process wastewater to treatment"
+      rejection_reason: "Verify the wastewater state, observed treatment destination and compatible volume property."
+    - row_id: ethanol_air
+      candidate: "Ethanol to air"
+      rejection_reason: "Verify ethanol identity, actual environmental air compartment and mass property."
+    - row_id: fossil_co2_air
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Verify fossil carbon dioxide identity, environmental compartment and mass property."
+    - row_id: "gas_combustion_biogenic_co2_air"
+      candidate: "Biogenic combustion carbon dioxide to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_ch4_air"
+      candidate: "Combustion methane to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_n2o_air"
+      candidate: "Combustion nitrous oxide to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_co_air"
+      candidate: "Combustion carbon monoxide to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_nox_air"
+      candidate: "Combustion nitrogen oxides as NO₂ to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_unburned_ch4_air"
+      candidate: "Unburned gas methane to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."

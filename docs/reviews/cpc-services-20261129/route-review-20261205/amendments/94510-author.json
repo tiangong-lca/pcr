@@ -1,0 +1,98 @@
+{
+  "code": "94510",
+  "scope": "94-04",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorTask": "/root/amend_87157",
+  "branch": "codex/pcr-222-route-94510",
+  "commit": "12ded03ccadfff5963c77eef22d6cc1f3938d2a2",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "pcrPath": "library/pcrs/community-social-and-personal-services/sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207/sweeping-and-snow-removal-services",
+  "filesSha256": {
+    "manifest.yaml": "ee86ec66cf70091f5ad90ef222358519e781543ec98d6c4a2be2c8e0e3f67750",
+    "pcr.en-US.md": "dce95d4a4318124d0c0089236dc473050ab318007aec86fc55bffb0d9a4aee7f",
+    "pcr.zh-CN.md": "5120dd2e830b791e0855ee623ebe30e1381e639ef1c322c24e645032d327aa37",
+    "structured.yaml": "59cf4a2985eb35de2912993864b48e2ed159624c247f43233483f812844bf8d7"
+  },
+  "checks": {
+    "currentPcrCheck": "pass",
+    "measurement": "pass",
+    "problems": 0,
+    "warnings": 10,
+    "structuredSync": "two byte-identical official regenerations",
+    "inventoryAlignment": "13 matching English, Chinese and projected row IDs",
+    "diffCheck": "pass"
+  },
+  "artifactsSha256": {
+    "94510-author-sync.txt": "7085f7c948d64f0d201fbbdadd364ebbb727d320aee2b618b5bc3cfcf7677320",
+    "94510-author-pcr-check.json": "6b2515cd2bc2451ec5a4932ad20c71ea11dd18d8db7f573171fa6c30147436fd",
+    "94510-author-pcr-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "addedRows": [
+    "plow_exhaust_biogenic_co2",
+    "plow_exhaust_ch4",
+    "plow_exhaust_n2o",
+    "plow_exhaust_co",
+    "plow_exhaust_nox",
+    "plow_exhaust_so2",
+    "plow_exhaust_pm25"
+  ],
+  "changes": [
+    "Preserved one verified accepted mechanical lane-km by lane and direction, event coverage, separate chemicals and snow placement.",
+    "Added conditional bio CO2, CH4, N2O, CO, NOx, SO2 and PM2.5 source cards by evidence of mode, controls, actual fuel and outlet. Separated cold/warm starts, loaded blade/wing, idle and travel, nonroad equipment if verified, and separately powered attachments or electricity.",
+    "Reconciled grade-specific supply once and actual burn separately, prevented overlap with contracted full-use services and deicing on mixed passes, and retained uncertain blade wear without inferring emissions or the receiving compartment."
+  ],
+  "sources": [
+    {
+      "id": "iowa-winter-avl-2020",
+      "url": "https://rosap.ntl.bts.gov/view/dot/55767/dot_55767_DS1.pdf#page=3",
+      "locator": "Ch. 2, Automatic Vehicle Location, and ch. 3, operator blade wear measurements and field limitations",
+      "judgment": "Records timestamped equipment movement, blade and wing positions and separate spreader sensor data. Establishes campaign wear measurements, not environmental release rates."
+    },
+    {
+      "id": "iowa-dot-snow-operations",
+      "url": "https://iowadot.gov/modes-travel/roads-highways/maintenance/winter-operations/snow-removal-operations",
+      "locator": "FAQ, fleet, GPS, weather and work conditions",
+      "judgment": "The direct URL open initially failed in the web tool, but the indexed official page was available. It supports actual route/work context and no transferable fleet rate."
+    },
+    {
+      "id": "ipcc-mobile-combustion-2006",
+      "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+      "locator": "2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1",
+      "judgment": "Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR."
+    },
+    {
+      "id": "epa-mobile-ghg",
+      "url": "https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf",
+      "locator": "U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4",
+      "judgment": "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+    },
+    {
+      "id": "epa-moves6-overview-2026",
+      "url": "https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf",
+      "locator": "U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1",
+      "judgment": "Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred."
+    },
+    {
+      "id": "epa-nonroad-ci-exhaust",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+      "locator": "U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6",
+      "judgment": "Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated."
+    },
+    {
+      "id": "iowa-dot-winter-equipment",
+      "url": "https://iowadot.gov/modes-travel/roads-highways/maintenance/winter-operations/equipment-winter-storms",
+      "locator": "Iowa DOT, Equipment for Winter Storms, vehicle and attachment descriptions",
+      "judgment": "Shows actual plow truck blade/wing and spreader configurations and distinct winter machines. Does not show which equipment operated during the modeled event."
+    }
+  ],
+  "unresolvedEvidence": [
+    "Confirm the compatible native receiving-air flow, measured species or aggregate reporting basis, and mass unit. matched cold-event, vehicle or engine mode, fuel and outlet evidence across representative accepted-lane cohorts.",
+    "Confirm the compatible native receiving-air flow, measured species or aggregate reporting basis, and mass unit. matched cold-event, vehicle or engine mode, fuel and outlet evidence across representative accepted-lane cohorts.",
+    "Confirm the compatible native receiving-air flow, measured species or aggregate reporting basis, and mass unit. matched cold-event, vehicle or engine mode, fuel and outlet evidence across representative accepted-lane cohorts.",
+    "Confirm the compatible native receiving-air flow, measured species or aggregate reporting basis, and mass unit. matched cold-event, vehicle or engine mode, fuel and outlet evidence across representative accepted-lane cohorts.",
+    "Confirm the compatible native receiving-air flow, measured species or aggregate reporting basis, and mass unit. matched cold-event, vehicle or engine mode, fuel and outlet evidence across representative accepted-lane cohorts.",
+    "Confirm the compatible native receiving-air flow, measured species or aggregate reporting basis, and mass unit. matched cold-event, vehicle or engine mode, fuel and outlet evidence across representative accepted-lane cohorts.",
+    "Confirm the compatible native receiving-air flow, measured species or aggregate reporting basis, and mass unit. matched cold-event, vehicle or engine mode, fuel and outlet evidence across representative accepted-lane cohorts."
+  ]
+}

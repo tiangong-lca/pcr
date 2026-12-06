@@ -1,10 +1,1139 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86211"
-  title: "Support services to oil and gas extraction"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-oil-and-gas-extraction"
+  classification_refs: "See the manifest reference and the canonical classification mapping."
+  covered_products: "Contracted permanent plugging of an identified inactive conventional onshore oil or gas production well through documented authority acceptance of the plugging work"
+  excluded_products: "Extraction-unit operation, geology or geophysics consulting, temporary closure, newly drilled dry-hole closure, offshore or unconventional wells, injection wells, standalone later remediation, surface rehabilitation and long-term monitoring"
+  representative_product: "One accepted permanent plugging service for the same eligible well identified in the commissioned work package"
+  production_route: "Authorized job intake and attributable mobilization, on-site plugging and associated handling, documented verification and reporting, authority acceptance and attributable job closeout"
+  market_state: "Permanent plugging accepted for the identified well, with any separate surface or post-closure obligations recorded independently"
+functional_unit:
+  what: "Completed contractor permanent plugging service for an identified inactive conventional onshore oil or gas production well"
+  how_much: "One authority-accepted permanent plugging event for one well"
+  how_well: "The competent authority explicitly recognizes the permanent plugging of the same well, traceable to the completion report and the applicable inspection or acceptance record."
+  how_long_or_cycle: "One contracted closure cycle from allocated job intake and mobilization through plugging acceptance, with associated rework and closeout included in the inventory"
+  reference_flow_link: "accepted_plugging_service"
+system_boundary:
+  rules:
+    - rule_id: define_work_package
+      applies_to: "well_plugging"
+      rule: "Establish the eligible well and authorized scope before charging activities. Include attributable job preparation, mobilization and demobilization, execution, immediate work-area cleanup, acceptance-related verification and repeat visits, even when a different party supplies a resource. Match all records to the same well and service cycle."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - blm-pim-2018-014
+        - us-cfr-3171-25-2025
+    - rule_id: recognize_service_gate
+      applies_to: "accepted_plugging_service"
+      rule: "Link the completed work report, authority decision or recognized official status, date and well identifier. A notice of intent, received filing, contractor completion ticket or payment alone leaves output pending. A joint decision must explicitly identify acceptance of the plugging work and its effective date."
+      source_ids:
+        - blm-pim-2018-014
+        - us-cfr-3171-25-2025
+    - rule_id: separate_surface_work
+      applies_to: "well_plugging"
+      rule: "Include immediate cleanup for the plugging job and related residual handling. Account separately for final recontouring, revegetation, remediation of historical contamination, and long-term surveillance. A shared meter, haul or invoice is insufficient to combine these activities. Flag jobs with inseparable material burdens as incomplete for this profile."
+      source_ids:
+        - us-cfr-3171-25-2025
+        - blm-oil-gas-site-reclamation
+    - rule_id: track_actual_disposition
+      applies_to: "well_plugging"
+      rule: "Trace removed material from its identified source to custody return, retained stock, reuse, recovery, treatment or disposal. Retain the first receiver and verified onward fate where known. The applicable classification and receiver evidence determine waste status. Document later collection as clearance of job-attributed stock and count it once."
+      source_ids:
+        - epa-oil-gas-production-wastes-2019
+        - blm-oil-gas-site-reclamation
+    - rule_id: separate_release_windows
+      applies_to: "well_plugging"
+      rule: "Keep pre-service well measurements and independent later monitoring in separate context records. Within the service window include well-origin releases only with a supported source attribution and duration, including any job-related verification before the acceptance gate. Record in-scope measurement effort and any measured residual methane independently. Do not create avoided emissions or extrapolate service observations over the well's future life."
+      source_ids:
+        - netl-conventional-well-methane-2024
+        - blm-oil-gas-site-reclamation
+boundary_abstraction:
+  declared_starting_condition: "One identified existing conventional onshore oil or gas production well, documented inactive and covered by a contractor's permanent plugging work package"
+  starting_condition_role: "The well is the pre-existing asset receiving the service. Its identifier, status and ownership establish eligibility and responsibility. Account for its construction and production history in the wider product system where relevant."
+  product_classification_scope: "Permanent plugging of one eligible well by contract through authority acceptance within oil and gas extraction support services"
+  recursive_input_rule: "For each subcontract or supplied activity use either its appropriately bounded inventory or its separately inventoried constituent exchanges. Match the actual work package and avoid overlap, including mobilization, haulage and disposal."
+  upstream_dataset_requirement: "Match fuel grade and market, material grades, water supply, actual transport mode and treatment route to representative datasets. Record whether linked datasets include delivery, fuel use, combustion or treatment."
+  disclosure: "State jurisdiction, gate evidence, all included work packages, resource providers, allocation and data coverage, intermediate stock, receiving boundaries, and the scope of separate restoration and post-closure monitoring. Keep manufacture of existing rigs and vehicles outside the operating-service inventory. Disclose any linked equipment dataset and its capital coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Authority-accepted permanent plugging service for one inactive conventional onshore oil or gas well"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "unique regulatory well identifier or auditable pseudonym"
+    - site
+    - "jurisdiction and relevant authority"
+    - "conventional onshore oil or gas production well and evidenced inactive starting state"
+    - "job/work package and operator or commissioning party"
+    - "dates and covered stages"
+    - "completion and authority acceptance references"
+    - "rework and cutoff status"
+    - "any distinct reclamation or monitoring scope"
+    - "material and residual custody and destination"
+    - "coverage of shared loads and direct releases"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_well_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one accepted closure for the same well in one permanent plugging cycle. Separate plug records, site visits, inspection entries and rework remain evidence for that one event. A pending or rejected event contributes no accepted output."
+  - id: fuel_and_water_volume
+    applies_to: "diesel_fuel, supplied_freshwater"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Use net, attributable metered or traceably delivered liquid volume and preserve the original unit. Convert litres to m3 as 1 L = 0.001 m3. Keep other conversions traceable to the recorded unit and conditions. Fuel purchased and fuel consumed have separate records."
+  - id: net_material_mass
+    applies_to: "solids and spent well fluid"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use observed net mass with as-handled state and tare. A volume-to-mass conversion requires documented density for the same lot and conditions. Reconcile dry cement input separately from hydrated material and as-received waste."
+  - id: direct_release_basis
+    applies_to: "elementary emissions"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "A concentration or a point-in-time flow rate alone does not establish mass over the job. Require measured mass or applicable rate evidence with supported duration. For any estimation factor require compatible source, activity basis, units and coverage."
+process_map:
+  - id: well_plugging
+    name: "Contract permanent well plugging, verification and closeout"
+    inclusion: "required"
+    inclusion_condition: "Identified eligible inactive conventional onshore production well, commissioned work and authority acceptance of permanent plugging"
+    role: "Tag mobilization, well work, verification, residual handling and closeout as distinct activities within one service process"
+    quantitative_reference: "accepted_plugging_service"
+process_inventory:
+  - id: well_plugging
+    label: "Contract permanent well plugging, verification and closeout"
+    inputs:
+      product:
+        - row_id: diesel_fuel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record attributable delivered fuel for supply separately from actual burned fuel and documented unburned loss. Match them through metered equipment or a reconciled job tank. Separate onsite equipment, actual travel and subcontracted haul coverage."
+          amount:
+            expression: "Job-attributable actual diesel burned plus independently evidenced attributable unburned losses in m3 divided by N."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ghg-emission-factors-2025
+            ranges: []
+        - row_id: dry_well_cement
+          role: "Dry oil-well cement"
+          name: "Dry oil-well cement"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the supplied dry grade and lot. Retain the ticket and any unused stock or returns. Record other constituents of the delivered material on the actual supply basis and avoid counting them again."
+          amount:
+            expression: "Net kilograms of dry well cement used, including material that becomes job residual after use."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-cfr-3171-25-2025
+            ranges: []
+        - row_id: supplied_freshwater
+          role: "Supplied freshwater"
+          name: "Supplied freshwater"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use this product flow for actual delivered freshwater, recording supplier and route. Record abstracted water or another supply as its own exchange if used."
+          amount:
+            expression: "Attributable metered or reconciled delivered m3 used, excluding water returned unused."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-cfr-3171-25-2025
+            ranges: []
+        - row_id: supplied_water_based_well_fluid
+          role: "Separately supplied water-based well fluid"
+          name: "Separately supplied water-based well fluid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately procured water-based fluid product actually introduced for the included plugging work. Record supplied state and formulation for native linking. Exclude fluid already in the well, idle stock, on-site mixing water already covered by constituent inputs and any fluid already included in a supplier service."
+          amount:
+            expression: "Attributed net supplied product kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - epa-well-plugging-materials
+            ranges: []
+        - row_id: job_polypropylene_sorbent
+          role: "Polypropylene sorbent for attributable immediate cleanup"
+          name: "Polypropylene sorbent for attributable immediate cleanup"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only documented polypropylene sorbent issued to included immediate plugging-related cleanup. Exclude unused returns, unrelated legacy contamination and material already counted in a cleanup contractor's inventory."
+          amount:
+            expression: "Attributed dry sorbent supplied kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - epa-job-sorbent-identity
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_plugging_service
+          role: "Authority-accepted permanent plugging service for one inactive conventional onshore oil or gas well"
+          name: "Authority-accepted permanent plugging service for one inactive conventional onshore oil or gas well"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Recognize the finalized closure event from the authority's recorded decision on the same eligible well."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+                - blm-pim-2018-014
+                - us-cfr-3171-25-2025
+            ranges: []
+      waste:
+        - row_id: removed_waste_steel_tubing
+          role: "Discarded steel well tubing"
+          name: "Discarded steel well tubing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only tubing transferred as waste. Customer-retained tubing returned in usable condition belongs on the custody ledger. Record the actual receiver and disposition."
+          amount:
+            expression: "Net measured kilograms of waste steel tubing by matching dispatch and receiver records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-oil-gas-production-wastes-2019
+            ranges: []
+        - row_id: spent_water_based_well_fluid
+          role: "Spent water-based well fluid"
+          name: "Spent water-based well fluid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for the identified spent water-based fluid actually removed as waste. Separate another fluid type or segregated solids when present. Keep treatment and temporary storage distinct."
+          amount:
+            expression: "Net mass as transferred, measured or derived using same-lot density and metered volume at stated conditions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-oil-gas-production-wastes-2019
+            ranges: []
+        - row_id: discarded_set_cement
+          role: "Discarded set well cement"
+          name: "Discarded set well cement"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately observed set cement discarded by the job. Keep this waste distinct from material left in the well and from any separately removed well cuttings or slurry."
+          amount:
+            expression: "Net kilograms of observed as-handled waste by weighed lot and documented receiving fate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-cfr-3171-25-2025
+                - epa-oil-gas-production-wastes-2019
+            ranges: []
+        - row_id: job_spent_polypropylene_sorbent
+          role: "Spent polypropylene sorbent transferred to a waste receiver"
+          name: "Spent polypropylene sorbent transferred to a waste receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include actual separately weighed used sorbent with verified waste classification and receiving evidence. Record its measured as-transferred state and retained liquid. Avoid counting the same captured liquid in separately transferred well fluid or as an ambient release."
+          amount:
+            expression: "Attributed net as-transferred spent media kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_custody_and_waste
+              source_ids:
+                - epa-job-sorbent-identity
+                - epa-well-plugging-materials
+            ranges: []
+      elementary:
+        - row_id: fossil_co2_to_air
+          role: "Fossil carbon dioxide to air from diesel combustion"
+          name: "Fossil carbon dioxide to air from diesel combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report fossil carbon dioxide in the air compartment from in-scope diesel combustion when supported. Check whether the linked transport or equipment dataset already includes the same combustion."
+          amount:
+            expression: "Measured fossil CO₂ mass or supported fuel consumption times a verified applicable fossil CO₂ factor, with matching units and equipment scope."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ghg-emission-factors-2025
+            ranges: []
+        - row_id: well_methane_to_air
+          role: "Well-origin methane emitted to air during service"
+          name: "Well-origin methane emitted to air during service"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only attributable methane observed from the identified well within the service window. Keep pre-service readings and later measurements as context records. Retain detections, non-detections and missing observations distinctly."
+          amount:
+            expression: "Measured methane mass or integrate the supported rate over the demonstrated interval. Keep uncovered time and detection limits explicit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - netl-conventional-well-methane-2024
+            ranges: []
+        - row_id: diesel_biogenic_co2_to_air
+          role: "Biogenic carbon dioxide from documented blend combustion"
+          name: "Biogenic carbon dioxide from documented blend combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for verified biogenic carbon in the actual fueled job combustion, with origin-resolved measurement or applicable component factors. Keep measured combined, fossil and individual parts disjoint. If the origin is unknown, keep it unresolved."
+          amount:
+            expression: "Attributed direct biogenic CO2 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-well-job-mobile-ghg
+                - epa-ghg-emission-factors-2025
+            ranges: []
+        - row_id: equipment_combustion_methane_to_air
+          role: "Methane from included equipment combustion"
+          name: "Methane from included equipment combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a documented fuel-, equipment-, control- and duty-matched measurement or factor. Record any verified carbon-origin coverage. Keep engine methane separate from unburned well-origin methane and do not assign blend methane origin by a fuel volume fraction alone."
+          amount:
+            expression: "Attributed combustion CH4 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ghg-emission-factors-2025
+                - epa-well-job-mobile-ghg
+            ranges: []
+        - row_id: equipment_combustion_n2o_to_air
+          role: "Nitrous oxide from included equipment combustion"
+          name: "Nitrous oxide from included equipment combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Match documented road, non-road or stationary engine activity, source controls, vintage and fuel to a verified compatible N2O factor or measured exhaust mass. Preserve actual cold start, loaded operation and idle coverage where the evidence separates them."
+          amount:
+            expression: "Attributed combustion N2O kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ghg-emission-factors-2025
+                - epa-well-job-mobile-ghg
+            ranges: []
+        - row_id: equipment_exhaust_co_to_air
+          role: "Carbon monoxide from included equipment exhaust"
+          name: "Carbon monoxide from included equipment exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use documented load and controls with an applicable source-matched CO measurement or factor. Keep unrelated combustion sources separate."
+          amount:
+            expression: "Attributed direct CO kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-well-job-stationary-diesel
+                - epa-well-job-road-exhaust
+            ranges: []
+        - row_id: equipment_exhaust_nox_to_air
+          role: "Nitrogen oxides expressed as nitrogen dioxide from included equipment exhaust"
+          name: "Nitrogen oxides expressed as nitrogen dioxide from included equipment exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only a documented NO2-equivalent aggregate and compatible native coverage. Keep single species disjoint from the same covered aggregate."
+          amount:
+            expression: "Attributed direct NOx as NO2 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-well-job-stationary-diesel
+                - epa-well-job-road-exhaust
+            ranges: []
+        - row_id: equipment_exhaust_pm25_to_air
+          role: "PM2.5 from included equipment exhaust"
+          name: "PM2.5 from included equipment exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible aerodynamic exhaust PM2.5 with actual control, filterable or condensable coverage. Keep traffic abrasion, resuspended dust and overlapping particle fractions separate."
+          amount:
+            expression: "Attributed direct exhaust PM2.5 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-well-job-stationary-diesel
+                - epa-well-job-road-exhaust
+            ranges: []
+        - row_id: equipment_exhaust_so2_to_air
+          role: "Sulfur dioxide from included equipment exhaust"
+          name: "Sulfur dioxide from included equipment exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use matched gaseous SO2 measurement or actual burned fuel, verified sulfur and a method-compatible gaseous conversion or control basis. Separate particulate sulfate and do not infer sulfur from fuel limits."
+          amount:
+            expression: "Attributed gaseous combustion SO2 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-well-job-stationary-diesel
+                - epa-well-job-fuel-sulfur
+            ranges: []
+allocation_rules:
+  - rule_id: direct_job_assignment
+    applies_to: "well_plugging"
+    rule: "Subdivide by well and activity first. Assign dedicated equipment, fuel, deliveries, materials, residual handling and job closeout directly from the well's records, including actual operator-supplied or subcontracted resources within the boundary."
+    source_ids:
+      - blm-pim-2018-014
+      - us-cfr-3171-25-2025
+  - rule_id: measured_common_pool
+    applies_to: "shared mobilization or equipment"
+    rule: "Allocate a documented common burden only after direct assignment. Use attribution evidence such as route legs and payload-distance for shared material haul or metered equipment load and matched activity intervals for common fuel. Retain the whole pool, shares by beneficiary, exclusions and unapportioned quantity with uncertainty. Do not divide a campaign total equally by wells, payments or plugs. Mark inseparable material burdens incomplete."
+    source_ids:
+      - epa-ghg-emission-factors-2025
+  - rule_id: retries_and_open_work
+    applies_to: "accepted_plugging_service"
+    rule: "All attributable failed attempts, checks, waiting loads, remobilizations and corrections for the same well remain with its closure cycle. Carry open work and its inventory together across cutoffs. Track jobs cancelled without acceptance separately without shifting their burdens to a different well. Count an accepted corrected closure once."
+    source_ids:
+      - blm-pim-2018-014
+      - us-cfr-3171-25-2025
+  - rule_id: retained_asset_and_fates
+    applies_to: "well_plugging"
+    rule: "Assign the in-scope inventory to the plugging service. Document custody of the well and reused or returned assets and track waste disposition separately. Do not allocate by recovered steel value or assign recovery and avoided methane credits. Document any independently supplied co-function outside the profile and disclose how its burden was separated."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - epa-oil-gas-production-wastes-2019
+      - netl-conventional-well-methane-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_closure
+      process_id: "well_plugging"
+      flow_role: "Well eligibility and completion acceptance"
+      record_type: "Work order, completion report, agency decision and exception ledger"
+      raw_fields: "well_id, site, jurisdiction, well_type, status_at_entry, operator, commissioning_party, contractor, work_order, report_id, completion_date, authority, acceptance_id, effective_date, decision_scope, attempt_id, status, related_work_orders"
+      collection_method: "Cross-match the work package and completion report with the competent authority's verified decision or official status. Record the separate reclamation or monitoring package and audit the chain across corrections."
+      unit: "Item(s)"
+      frequency: "Each job authorization, acceptance decision, status change and rework"
+      temporal_coverage: "Job intake through accepted decision and attributable closeout, including bridged periods"
+      site_scope: "Same eligible well and work package identified in every ledger"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source copies or verified document references, matching well identifier and decision date, and reconciliation of attempts"
+    - protocol_id: cp_fuel_and_haul
+      process_id: "well_plugging"
+      flow_role: "Equipment consumption and job travel or haul"
+      record_type: "Meter, inventory and movement log"
+      raw_fields: "well_id, equipment_id, task, shift, meter_id, opening_reading, closing_reading, multiplier, fuel grade and blend, volume unit, tank stocks, deliveries, unused returns or transfers, evidence of actual burn, unburned loss and fate, trip ID, distance, payload, shared_loads, allocation_driver"
+      collection_method: "Meter fuel actually burned or verify tank balances against unused returns, transfers, evidenced unburned losses and independent engine activity. Record what the meter measures before using delivered amounts as burned fuel. Match journey records and subcontract activity to the actual job without counting the same fuel twice. Record the uncovered portions."
+      unit: "m3, km, kg as recorded"
+      frequency: "Each meter window, fuel movement and applicable trip"
+      temporal_coverage: "Mobilization through demobilization, including verification and rework"
+      site_scope: "Equipment, road legs and receiving routes actually attributable to the work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Device verification, meter readings, fuel and transport tickets, task records and documented pool reconciliation"
+    - protocol_id: cp_materials
+      process_id: "well_plugging"
+      flow_role: "Well work inputs"
+      record_type: "Delivery, issue, stock and use ledger"
+      raw_fields: "well_id, task, supplier, supplied_by, product_grade, water_source, lot_id, as_supplied_state, delivered_quantity, stock_open, returned_unused, stock_close, quantity_unit, density, measurement_reference"
+      collection_method: "Reconcile supplier tickets, scale or meter observations, actual use, remaining stock and transfers for every material. Keep each constituent distinct where supplied independently."
+      unit: "kg or m3 by material"
+      frequency: "Each delivery, in-scope use, stock transfer, return and closeout"
+      temporal_coverage: "Job set-up through attributable work, rework and closeout"
+      site_scope: "Actual job storage, use point and material contractor or operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Lot and supplier records, witnessed meter or scale evidence and stock reconciliation"
+    - protocol_id: cp_custody_and_waste
+      process_id: "well_plugging"
+      flow_role: "Removed material, waste and receiving fate"
+      record_type: "Stock, dispatch and receiving ledger"
+      raw_fields: "well_id, stream_id, source_activity, state, quantity_unit, gross, tare, net, opening_stock, closing_stock, custody_party, dispatch_id, receiver, receiving_ticket, disposition, downstream_evidence"
+      collection_method: "Observe generated material in its measured state. Cross-match movements, receiver receipts, stock and subsequent treatment evidence. Describe the first transfer and keep unknown later treatment explicit. Distinguish owner-retained items from discarded materials."
+      unit: "kg, or m3 with a supported density conversion where used"
+      frequency: "Each generation record, movement, stock change and receipt"
+      temporal_coverage: "Formation during the job and traceable later clearance of job-attributed residual stock"
+      site_scope: "Identified well, temporary storage and actual receiving or treatment locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched scale tickets or liquid quantity records, signed handback, receiver documentation and storage balances"
+    - protocol_id: cp_air
+      process_id: "well_plugging"
+      flow_role: "Direct releases and measurement coverage"
+      record_type: "Source-resolved release and evidence log"
+      raw_fields: "well_id, activity_id, source_id, substance, compartment, interval, observation_time, instrument, calibration, method, detection_limit, rate_unit, mass, duration_basis, engine or well source class, equipment date, grade and blend origin, controls and load, actual burn, compatible activity and fuel_record, factor_reference and native reporting basis, uncertainty, data_status"
+      collection_method: "Record measured emissions and supported calculation inputs separately. Check boundaries of fuel, transport and equipment datasets before booking direct combustion. Use well methane data only when the observed source and documented time coverage are attributable to the work."
+      unit: "kg by substance, plus observed rate units and time"
+      frequency: "Each monitored interval or material incident and each factor calculation"
+      temporal_coverage: "Declared service windows with before, during, in-scope acceptance verification and later records identified separately"
+      site_scope: "Identified well, work equipment and documented receiving compartment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observation records, calibration, source/time attribution, compatible factor pedigree, fuel coverage and uncertainty"
+    - protocol_id: cp_noncombustion_fate
+      process_id: "well_plugging"
+      flow_role: "Actual noncombustion liquid and material losses"
+      record_type: "Job incident, stock, sampling and receiving records"
+      raw_fields: "Well ID, service interval, source task, documented fluid formulation and original state, verified source and reached medium, measured quantity and constituent basis, collected or retained quantity, receiver and date, process and release coverage"
+      collection_method: "Cross-check independent observations, actual receiving tickets and stock transitions. Identify new supplied fluids and existing removed contents separately; preserve in-scope noncombustion spills or residuals by documented path."
+      unit: "kg or supported unit and documented conversion"
+      frequency: "Each attributable event and documented clearance"
+      temporal_coverage: "Included well work and matched immediate cleanup, with historical contamination and independent later monitoring separate"
+      site_scope: "Identified in-scope well and actual environmental or waste receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verify disjoint contained and actual released parcels. Hold unmatched quantity, compartment or affected material unsupported."
+  calculation_rules:
+    - id: recognize_one_closure
+      applies_to: "accepted_plugging_service"
+      rule: "Reconcile the same well identifier and closure cycle across the commissioned work, completed report and competent authority decision. Use N = 1 for one evidenced accepted closure. For open, rejected or cancelled work, N = 0 and no normalized dataset is produced. Each repeat attempt stays under the same closure identifier."
+      inputs:
+        - cp_closure
+      output: "Accepted count N and matched job/activity window"
+      source_ids:
+        - blm-pim-2018-014
+        - us-cfr-3171-25-2025
+    - id: reconcile_material_and_fuel
+      applies_to: "measured inputs and actual burn"
+      rule: "Compute metered amounts as closing minus opening reading times the verified multiplier, correcting resets only with records. Close each fuel grade: opening stock plus receipts equals closing stock, unused returns/transfers, actual fuel burned and separately evidenced unburned losses. Off-engine inventory, bypass and unburned drainage stay separate from burn. For upstream supply include attributed burned fuel plus attributable independently evidenced unburned losses once. Record actual fate separately, exclude unrelated quantities and leave unknown stock differences unresolved. Subdivide distinct drivers and sources before allocating common pools and reconcile measured, attributed and remaining shares."
+      inputs:
+        - cp_fuel_and_haul
+        - "cp_materials and cp_noncombustion_fate"
+      output: "Attributable raw supplied and burned fuel and job material amounts on recorded units"
+      source_ids:
+        - epa-ghg-emission-factors-2025
+        - epa-well-job-mobile-ghg
+    - id: reconcile_waste_fates
+      applies_to: "waste and custody ledgers"
+      rule: "For each stream and measurement basis, reconcile opening stock plus generated quantity to dispatched quantity, authorized on-site disposition and closing stock. Compute weighed net mass as gross minus tare. Bridge delayed receipts back to the original job and report unresolved mass, identity or fate. The original well's removed stock, moisture changes and additions prevent using dry cement input as a proxy for total waste."
+      inputs:
+        - cp_materials
+        - cp_custody_and_waste
+      output: "Verified amounts and destinations by stream, on its measured basis"
+      source_ids:
+        - epa-oil-gas-production-wastes-2019
+    - id: quantify_job_material_fates
+      applies_to: "separately supplied well fluid, consumed cleanup sorbent and documented noncombustion release or handoff"
+      rule: "Close each actual stock on its measured basis. Count net new supply as an input only when independently delivered and used for the well job. Match a premixed fluid product or separately purchased constituents without duplicating them. Distinguish removed legacy contents and separately weighed residues. Record consumed sourced dry sorbent and actual as-transferred wet mass independently. For a job-specific environmental loss use only identified substance and amount in the verified reached compartment, with an independently supported source estimate or measurement. Keep retained stocks, captured fluid and verified dispatch disjoint from ambient losses. A stock residual, sorbent capacity, observed stain or waste ticket alone does not establish direct emission."
+      inputs:
+        - cp_materials
+        - cp_custody_and_waste
+        - cp_noncombustion_fate
+        - "actual mass measurements"
+        - "composition and receiver support"
+      output: "Raw attributable compatible supply, waste and actual separate release masses before normalization"
+      source_ids:
+        - epa-well-plugging-materials
+        - epa-job-sorbent-identity
+    - id: quantify_direct_air
+      applies_to: "fossil_co2_to_air, well_methane_to_air, diesel_biogenic_co2_to_air, equipment_combustion_methane_to_air, equipment_combustion_n2o_to_air, equipment_exhaust_co_to_air, equipment_exhaust_nox_to_air, equipment_exhaust_pm25_to_air, equipment_exhaust_so2_to_air"
+      rule: "Sum compatible nonoverlapping direct species mass or integrate supported rate observations over their documented same-source service intervals. Record well-origin methane separately, including only job-attributable measured or defensibly integrated intervals through acceptance verification. Exclude non-service before/after comparisons from the numerator. For combustion select measured exhaust mass or a matching species factor times actual burn, net fuel energy, work or source-specific operation on its original units. Distinguish verified road, non-road and stationary categories by actual installation or equipment use. Match fuel, vintage, load, controls and start, idle or running coverage. Use verified carbon origin for CO2 and preserve methane origin where known. Exclude covered exchanges from matching purchased haul or full-use equipment components. Keep unsupported modes, detection limits, non-overlap and unresolved coverage documented."
+      inputs:
+        - cp_air
+        - "cp_fuel_and_haul and actual job/source boundaries"
+      output: "Attributable raw air species kg by source before normalization"
+      source_ids:
+        - netl-conventional-well-methane-2024
+        - epa-ghg-emission-factors-2025
+        - epa-well-job-mobile-ghg
+        - epa-well-job-stationary-diesel
+    - id: normalize_service
+      applies_to: "observed job inventory"
+      rule: "For the accepted well, divide each attributable exchange total by N once, using the same well and service-cycle population for numerator and denominator. Include corrections and evidenced closeout associated with that cycle. Preserve both the measured totals and the attribution before normalization."
+      inputs:
+        - cp_closure
+        - cp_fuel_and_haul
+        - cp_materials
+        - cp_custody_and_waste
+        - cp_air
+      output: "Job-specific exchange amounts per authority-accepted plugging service"
+      source_ids:
+        - blm-pim-2018-014
+        - us-cfr-3171-25-2025
+  data_quality_requirements:
+    - id: accepted_gate_evidence
+      applies_to: "accepted_plugging_service"
+      requirement: "Verify authority and date, the scope of the accepted decision and the link to the same eligible well and completed work. Record acceptance pending where the authority evidence is missing."
+      evidence: "Matching well/job references, completed report and accepted decision or confirmed official status"
+    - id: complete_attribution
+      applies_to: "well_plugging"
+      requirement: "Declare the observed portion of the window, verified units, measurement accuracy, job-level assignment, excluded loads and uncertainty. Reconcile common loads against the measured total and identify any material remainder."
+      evidence: "Meter and movement logs, allocation worksheets, work breakdown and verification logs"
+    - id: traceable_fate
+      applies_to: "all material exchanges"
+      requirement: "Require the actual exchanged material, quantity basis, supplier or receiver, role and disposition. Distinguish verified absence from an unknown or pending amount or fate. Keep direct environmental releases separate from managed transfers."
+      evidence: "Inventory log, measurement and handover records, stock balance and receiving evidence"
+    - id: distinguish_emissions_evidence
+      applies_to: "elementary emissions"
+      requirement: "Report observation coverage and detection limits and describe any transfer to a wider model without exceeding the evidenced intervals. Public sources establish documentation and measurement context. They do not supply a representative per-well benchmark or a generic methane factor."
+      evidence: "Site source records, competent measurement evidence, unit checks and any source-specific factor documentation"
+validation_rules:
+  - rule_id: check_contract_scope
+    applies_to: "well_plugging"
+    rule: "Verify the eligible well, inactive starting state, contractor's work package, scope and separate obligations. Flag bundled restoration or monitoring with materially inseparable burdens."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - blm-oil-gas-site-reclamation
+  - rule_id: check_service_quantity
+    applies_to: "accepted_plugging_service"
+    rule: "Require one unique well identifier, one accepted service event and independently traceable authority evidence. Unaccepted work, rework attempts, visits and the number of plugs have no accepted output count."
+    source_ids:
+      - blm-pim-2018-014
+      - us-cfr-3171-25-2025
+  - rule_id: check_matching_coverage
+    applies_to: "all material inventory rows"
+    rule: "Align numerator and denominator to the same job, cohort and time window. Review unit conversions, net quantities, input supply and metered coverage. Record uncovered intervals, unresolved identities, direct-release gaps and unapportioned material burdens."
+    source_ids:
+      - epa-ghg-emission-factors-2025
+      - us-cfr-3171-25-2025
+  - rule_id: check_atomic_fates_and_air
+    applies_to: "waste and elementary flows"
+    rule: "Check individual material and substance identities and documented, nonoverlapping handling and emissions coverage. Require evidence of first receiver, actual fate or a declared gap. Never convert a filing, a non-detection or an unknown release into zero emissions or an avoided burden."
+    source_ids:
+      - epa-oil-gas-production-wastes-2019
+      - netl-conventional-well-methane-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "One site-specific operating service inventory for a compatible end-of-life or well-closure study after required reviews and evidence checks"
+  allowed_use: "Link one accepted permanent plugging service for a documented comparable well and boundary. Explicitly link separately covered reclamation and monitoring in a wider study where relevant."
+  excluded_use: "Generic regional closure average, extraction production inventory, regulatory finding, engineering design, whole-site restoration or methane abatement credit"
+  required_metadata: "Reference service count and well/job qualifiers, authority acceptance, geography, period, covered operations, supply and treatment dataset boundaries, allocation, and data quality"
+  required_quality_disclosure: "Disclose data gaps, uncertain quantities or fates, direct air release coverage and detection limits, observed route, and any unverified native flow/property linkage. The authoritative evidence for the actual well governs applicability."
+  update_trigger: "Update after changed work, a superseding decision, evidence of late residue disposition, a corrected measurement, or a material change in applicable site, supply or treatment conditions."
+data_sources:
+  - id: "unsd-cpc-3-0-explanatory-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, p. 465](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=465)"
+    used_for: "Inclusion of well plugging and abandonment, distinction from operating a whole extraction unit and from geological or geophysical prospecting and consulting"
+  - id: "blm-pim-2018-014"
+    type: "official_guidance"
+    reference: "[US BLM PIM 2018-014, Directional Drilling into Federal Mineral Estate from Well Pads on Non-Federal Locations, Inspection and Enforcement](https://www.blm.gov/policy/pim-2018-014)"
+    used_for: "Jurisdiction-specific example of approval of a subsequent abandonment report and the resulting well-status change, distinct from the surface responsibilities"
+  - id: "us-cfr-3171-25-2025"
+    type: "official_guidance"
+    reference: "[43 CFR § 3171.25(a)–(b), Abandonment, 2025 annual edition, pp. 508–509](https://www.govinfo.gov/content/pkg/CFR-2025-title43-vol2/pdf/CFR-2025-title43-vol2-part3170.pdf)"
+    used_for: "Distinct prior approval, completed plugging report and final surface reclamation acceptance records in the relevant US federal context"
+  - id: "blm-oil-gas-site-reclamation"
+    type: "official_guidance"
+    reference: "[US BLM Oil and Gas Site Reclamation, Post-operation and Long-term](https://www.blm.gov/programs/energy-and-minerals/oil-and-gas/reclamation)"
+    used_for: "Distinction between plugging, final site acceptance, restoration work and long-term monitoring"
+  - id: "epa-oil-gas-production-wastes-2019"
+    type: "official_guidance"
+    reference: "[US EPA Management of Oil and Gas Exploration and Production Waste and 2019 review](https://www.epa.gov/hw/management-oil-and-gas-exploration-and-production-waste)"
+    used_for: "Traceable waste identity, variable composition and route evidence, with applicable local classification and receiving data required"
+  - id: "netl-conventional-well-methane-2024"
+    type: "official_guidance"
+    reference: "[US DOE NETL Methane Measurement Guidelines for Marginal Conventional Wells, version 1.0, 17 April 2024](https://netl.doe.gov/sites/default/files/2024-06/DOE-NETL%20Methane%20Measurement%20Guidelines%20for%20Marginal%20Conventional%20Wells%20April%202024.pdf)"
+    used_for: "Evidence context for time-bounded, site-specific pre- and post-plugging methane observations"
+  - id: "epa-ghg-emission-factors-2025"
+    type: "official_guidance"
+    reference: "[US EPA Emission Factors for Greenhouse Gas Inventories, 15 January 2025, combustion and transport tables](https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf)"
+    used_for: "Fuel activity units and boundary distinctions when checking an applicable combustion factor or transport inventory, with no adopted default per well"
+  - id: "epa-well-plugging-materials"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Management of Exploration, Development and Production Wastes, 2019, Chapter 2, plugging and abandonment](https://www.epa.gov/sites/default/files/2019-04/documents/management_of_exploration_development_and_production_wastes_4-23-19.pdf#page=30)"
+    used_for: "Documents circumstances where separate well fluids and residual streams may be present. Use only the actual job's procurement and composition evidence."
+  - id: "epa-job-sorbent-identity"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Guidance for Listing Products on the NCP Product Schedule and NCP Sorbent Product List, 2024, §5.1](https://www.epa.gov/system/files/documents/2024-06/ncpsubpartj_listing_guidance-_6-11-2024_partial508.pdf#page=31)"
+    used_for: "Identifies polypropylene as a distinct sorbent material. Verify the actual immediate job cleanup, contamination and receiver; no material mandate or waste status is inferred."
+  - id: "epa-well-job-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, Biofuels and §§2–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Distinguishes source-specific road and non-road GHG factors, actual burned fuel versus purchases, and separate carbon-origin reporting for supported blends."
+  - id: "epa-well-job-stationary-diesel"
+    type: "method_factor"
+    reference: "[U.S. EPA, AP-42 §3.3 Gasoline and Diesel Industrial Engines and §3.4 Large Stationary Diesel Engines, technical source categories](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0)"
+    used_for: "Provides source-specific stationary categories for actual engine, fuel and load evidence. A heading or engine label alone cannot establish a valid factor."
+  - id: "epa-well-job-road-exhaust"
+    type: "method_factor"
+    reference: "[U.S. EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1 and §§2–5](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf)"
+    used_for: "Distinguishes model year, control and operating categories for certain heavy road vehicles. Use only exact class and duty match, never for a well-site non-road engine by analogy."
+  - id: "epa-well-job-fuel-sulfur"
+    type: "method_factor"
+    reference: "[U.S. EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §§9.4 and 9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf)"
+    used_for: "Identifies distinct gaseous sulfur and sulfate terms. Verify applicability to actual fuel and source or use separate direct measurement."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:eddc5ea89c17f1e08ed2b6520dcbe1c8286028270a9b40e3936ff8b8026885a5"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6595"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6595
+          line: 58
+          column: 1
+        end:
+          offset: 10664
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One identified existing conventional onshore oil or gas production well, documented inactive and covered by a contractor's permanent plugging work package |\n| starting_condition_role | The well is the pre-existing asset receiving the service. Its identifier, status and ownership establish eligibility and responsibility. Account for its construction and production history in the wider product system where relevant. |\n| product_classification_scope | Permanent plugging of one eligible well by contract through authority acceptance within oil and gas extraction support services |\n| recursive_input_rule | For each subcontract or supplied activity use either its appropriately bounded inventory or its separately inventoried constituent exchanges. Match the actual work package and avoid overlap, including mobilization, haulage and disposal. |\n| upstream_dataset_requirement | Match fuel grade and market, material grades, water supply, actual transport mode and treatment route to representative datasets. Record whether linked datasets include delivery, fuel use, combustion or treatment. |\n| disclosure | State jurisdiction, gate evidence, all included work packages, resource providers, allocation and data coverage, intermediate stock, receiving boundaries, and the scope of separate restoration and post-closure monitoring. Keep manufacture of existing rigs and vehicles outside the operating-service inventory. Disclose any linked equipment dataset and its capital coverage. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| define_work_package | well_plugging | Establish the eligible well and authorized scope before charging activities. Include attributable job preparation, mobilization and demobilization, execution, immediate work-area cleanup, acceptance-related verification and repeat visits, even when a different party supplies a resource. Match all records to the same well and service cycle. | `unsd-cpc-3-0-explanatory-notes-2025`, `blm-pim-2018-014`, `us-cfr-3171-25-2025` |\n| recognize_service_gate | accepted_plugging_service | Link the completed work report, authority decision or recognized official status, date and well identifier. A notice of intent, received filing, contractor completion ticket or payment alone leaves output pending. A joint decision must explicitly identify acceptance of the plugging work and its effective date. | `blm-pim-2018-014`, `us-cfr-3171-25-2025` |\n| separate_surface_work | well_plugging | Include immediate cleanup for the plugging job and related residual handling. Account separately for final recontouring, revegetation, remediation of historical contamination, and long-term surveillance. A shared meter, haul or invoice is insufficient to combine these activities. Flag jobs with inseparable material burdens as incomplete for this profile. | `us-cfr-3171-25-2025`, `blm-oil-gas-site-reclamation` |\n| track_actual_disposition | well_plugging | Trace removed material from its identified source to custody return, retained stock, reuse, recovery, treatment or disposal. Retain the first receiver and verified onward fate where known. The applicable classification and receiver evidence determine waste status. Document later collection as clearance of job-attributed stock and count it once. | `epa-oil-gas-production-wastes-2019`, `blm-oil-gas-site-reclamation` |\n| separate_release_windows | well_plugging | Keep pre-service well measurements and independent later monitoring in separate context records. Within the service window include well-origin releases only with a supported source attribution and duration, including any job-related verification before the acceptance gate. Record in-scope measurement effort and any measured residual methane independently. Do not create avoided emissions or extrapolate service observations over the well's future life. | `netl-conventional-well-methane-2024`, `blm-oil-gas-site-reclamation` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 235
+              line: 8
+              column: 1
+            end:
+              offset: 316
+              line: 8
+              column: 82
+          text: "# Contract permanent plugging of an inactive conventional onshore oil or gas well"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6595
+              line: 58
+              column: 1
+            end:
+              offset: 6616
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26169"
+      family: "allocation"
+      span:
+        start:
+          offset: 26169
+          line: 381
+          column: 1
+        end:
+          offset: 28120
+          line: 390
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_job_assignment | well_plugging | Subdivide by well and activity first. Assign dedicated equipment, fuel, deliveries, materials, residual handling and job closeout directly from the well's records, including actual operator-supplied or subcontracted resources within the boundary. | `blm-pim-2018-014`, `us-cfr-3171-25-2025` |\n| measured_common_pool | shared mobilization or equipment | Allocate a documented common burden only after direct assignment. Use attribution evidence such as route legs and payload-distance for shared material haul or metered equipment load and matched activity intervals for common fuel. Retain the whole pool, shares by beneficiary, exclusions and unapportioned quantity with uncertainty. Do not divide a campaign total equally by wells, payments or plugs. Mark inseparable material burdens incomplete. | `epa-ghg-emission-factors-2025` |\n| retries_and_open_work | accepted_plugging_service | All attributable failed attempts, checks, waiting loads, remobilizations and corrections for the same well remain with its closure cycle. Carry open work and its inventory together across cutoffs. Track jobs cancelled without acceptance separately without shifting their burdens to a different well. Count an accepted corrected closure once. | `blm-pim-2018-014`, `us-cfr-3171-25-2025` |\n| retained_asset_and_fates | well_plugging | Assign the in-scope inventory to the plugging service. Document custody of the well and reused or returned assets and track waste disposition separately. Do not allocate by recovered steel value or assign recovery and avoided methane credits. Document any independently supplied co-function outside the profile and disclose how its burden was separated. | `unsd-cpc-3-0-explanatory-notes-2025`, `epa-oil-gas-production-wastes-2019`, `netl-conventional-well-methane-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 235
+              line: 8
+              column: 1
+            end:
+              offset: 316
+              line: 8
+              column: 82
+          text: "# Contract permanent plugging of an inactive conventional onshore oil or gas well"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26169
+              line: 381
+              column: 1
+            end:
+              offset: 26209
+              line: 381
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_42019"
+      family: "validation"
+      span:
+        start:
+          offset: 42019
+          line: 425
+          column: 1
+        end:
+          offset: 43523
+          line: 434
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_contract_scope | well_plugging | Verify the eligible well, inactive starting state, contractor's work package, scope and separate obligations. Flag bundled restoration or monitoring with materially inseparable burdens. | `unsd-cpc-3-0-explanatory-notes-2025`, `blm-oil-gas-site-reclamation` |\n| check_service_quantity | accepted_plugging_service | Require one unique well identifier, one accepted service event and independently traceable authority evidence. Unaccepted work, rework attempts, visits and the number of plugs have no accepted output count. | `blm-pim-2018-014`, `us-cfr-3171-25-2025` |\n| check_matching_coverage | all material inventory rows | Align numerator and denominator to the same job, cohort and time window. Review unit conversions, net quantities, input supply and metered coverage. Record uncovered intervals, unresolved identities, direct-release gaps and unapportioned material burdens. | `epa-ghg-emission-factors-2025`, `us-cfr-3171-25-2025` |\n| check_atomic_fates_and_air | waste and elementary flows | Check individual material and substance identities and documented, nonoverlapping handling and emissions coverage. Require evidence of first receiver, actual fate or a declared gap. Never convert a filing, a non-detection or an unknown release into zero emissions or an avoided burden. | `epa-oil-gas-production-wastes-2019`, `netl-conventional-well-methane-2024` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 235
+              line: 8
+              column: 1
+            end:
+              offset: 316
+              line: 8
+              column: 82
+          text: "# Contract permanent plugging of an inactive conventional onshore oil or gas well"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 42019
+              line: 425
+              column: 1
+            end:
+              offset: 42041
+              line: 425
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "define_work_package"
+      identity_kind: "explicit"
+      unit_id: "normative_6595"
+      source_span:
+        start:
+          offset: 8287
+          line: 75
+          column: 1
+        end:
+          offset: 8753
+          line: 75
+          column: 467
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "recognize_service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6595"
+      source_span:
+        start:
+          offset: 8754
+          line: 76
+          column: 1
+        end:
+          offset: 9166
+          line: 76
+          column: 413
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_surface_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6595"
+      source_span:
+        start:
+          offset: 9167
+          line: 77
+          column: 1
+        end:
+          offset: 9623
+          line: 77
+          column: 457
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "track_actual_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_6595"
+      source_span:
+        start:
+          offset: 9624
+          line: 78
+          column: 1
+        end:
+          offset: 10088
+          line: 78
+          column: 465
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "separate_release_windows"
+      identity_kind: "explicit"
+      unit_id: "normative_6595"
+      source_span:
+        start:
+          offset: 10089
+          line: 79
+          column: 1
+        end:
+          offset: 10662
+          line: 79
+          column: 574
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_job_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_26169"
+      source_span:
+        start:
+          offset: 26282
+          line: 385
+          column: 1
+        end:
+          offset: 26616
+          line: 385
+          column: 335
+    - pointer: "/allocation_rules/1"
+      rule_id: "measured_common_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_26169"
+      source_span:
+        start:
+          offset: 26617
+          line: 386
+          column: 1
+        end:
+          offset: 27158
+          line: 386
+          column: 542
+    - pointer: "/allocation_rules/2"
+      rule_id: "retries_and_open_work"
+      identity_kind: "explicit"
+      unit_id: "normative_26169"
+      source_span:
+        start:
+          offset: 27159
+          line: 387
+          column: 1
+        end:
+          offset: 27600
+          line: 387
+          column: 442
+    - pointer: "/allocation_rules/3"
+      rule_id: "retained_asset_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_26169"
+      source_span:
+        start:
+          offset: 27601
+          line: 388
+          column: 1
+        end:
+          offset: 28118
+          line: 388
+          column: 518
+    - pointer: "/validation_rules/0"
+      rule_id: "check_contract_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 42114
+          line: 429
+          column: 1
+        end:
+          offset: 42414
+          line: 429
+          column: 301
+    - pointer: "/validation_rules/1"
+      rule_id: "check_service_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 42415
+          line: 430
+          column: 1
+        end:
+          offset: 42722
+          line: 430
+          column: 308
+    - pointer: "/validation_rules/2"
+      rule_id: "check_matching_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 42723
+          line: 431
+          column: 1
+        end:
+          offset: 43095
+          line: 431
+          column: 373
+    - pointer: "/validation_rules/3"
+      rule_id: "check_atomic_fates_and_air"
+      identity_kind: "explicit"
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 43096
+          line: 432
+          column: 1
+        end:
+          offset: 43521
+          line: 432
+          column: 426
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6595"
+      source_span:
+        start:
+          offset: 6595
+          line: 58
+          column: 1
+        end:
+          offset: 6616
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6595"
+      source_span:
+        start:
+          offset: 6644
+          line: 62
+          column: 1
+        end:
+          offset: 8194
+          line: 69
+          column: 391
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26169"
+      source_span:
+        start:
+          offset: 26169
+          line: 381
+          column: 1
+        end:
+          offset: 26209
+          line: 381
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_42019"
+      source_span:
+        start:
+          offset: 42019
+          line: 425
+          column: 1
+        end:
+          offset: 42041
+          line: 425
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:eddc5ea89c17f1e08ed2b6520dcbe1c8286028270a9b40e3936ff8b8026885a5"
+  generated_content_sha256: "sha256:248bad079ea4fa1af796839fe9a7473105d781eb1a33830f59c5424f08a55b04"

@@ -1,10 +1,1349 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88182"
-  title: "Wine manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.wine-manufacturing-services"
+  classification_refs: "CPC 3.0 88182, Wine manufacturing services, narrower. UNSD explanatory notes (pp. 473, 475)"
+  covered_products: "Fee-based conversion of customer-owned fresh white wine grapes to customer-owned still bulk white wine, ending at first accepted tank release"
+  excluded_products: "Own-account wine goods (CPC 24212 for the corresponding still grape wine), self-operated or bare equipment rental (CPC 7312 for relevant machinery without operator), crush-only work, supplied juice or must, red, rosé, sparkling, aromatized or fortified routes, malt and malt liquor services (88183), distilled beverage services (88181), and separately commissioned bottling-only services (85400)"
+  representative_product: "Completed winemaking service for still bulk white wine recorded as accepted and available in a designated release tank"
+  production_route: "Crush-pad acceptance, pressing, juice fermentation, contracted pre-release cellar operations, and first acceptance in tank"
+  market_state: "Still bulk white wine in identified tank at the measured release condition, before separately commissioned aging, storage, bottling or dispatch"
+functional_unit:
+  what: "Complete the contracted white-grape conversion service through first accepted release in tank"
+  how_much: "Service delivering 1 m3 of net accepted still bulk white wine"
+  how_well: "The wine meets the signed lot-specific acceptance criteria for the declared still bulk white wine at tank release"
+  how_long_or_cycle: "One matched set of lots followed from accepted grape receipt through first accepted release, with opening and closing stocks reconciled"
+  reference_flow_link: "completed_white_wine_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_title_and_fee
+      applies_to: "qualifying jobs"
+      rule: "Verify fee-based conversion, provider operation, and customer title to grapes and wine continuously through first accepted release. Document production or compliance roles independently. Separate provider-owned wine and customer-operated equipment leases."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - us-ttb-wine-application
+        - us-ttb-wine-permits-2025
+        - sonoma-winegrowers-custom-crush
+        - mazza-custom-crush-fees-2025
+    - rule_id: boundary_operations
+      applies_to: "service foreground"
+      rule: "Include accepted intake, crush and press before alcoholic fermentation, wine transfers, settling and racking plus other evidenced finishing needed for first release, along with directly attributable cooling, pumps, cleaning, waste handling and rework. End at signed first acceptance in tank. Place separately commissioned aging, post-release storage, bottling, and dispatch beyond this gate."
+      source_ids:
+        - mazza-custom-crush-fees-2025
+        - mazza-bottling-fees-2025
+        - us-epa-wine-ap42-background
+        - lbnl-best-winery-2005
+    - rule_id: boundary_water
+      applies_to: "process drainage"
+      rule: "Measure process wastewater at its transfer to separately modeled treatment or at the documented final outlet of this foreground. Distinguish sewer, hauled treatment, site-controlled treatment, recirculation and direct discharge. Keep sanitary, unrelated wash and clean stormwater streams separate where possible and document any inseparable share. Link on-site and off-site treatment as applicable. A sewer or treatment transfer is a technosphere waste flow. Add only evidenced, constituent-specific elementary emissions at the actual environmental outlet and account for treatment once."
+      source_ids:
+        - ca-water-board-winery-order
+        - wa-ecology-winery-permit
+        - awri-yarra-yering-wastewater-2025
+    - rule_id: boundary_exclusions
+      applies_to: "wider wine inventory"
+      rule: "Model vineyard production and inbound freight before receipt, and post-release logistics, aging, packaging, consumption and end of life in their respective processes when required by study scope. Keep the supplied grape burden and the service burden traceable to one attribution each."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - mazza-custom-crush-fees-2025
+boundary_abstraction:
+  declared_starting_condition: "Fresh white wine grapes accepted into processor custody at a documented crush-pad receipt. The agreement and lot ledger show customer title to the grapes and resulting wine."
+  starting_condition_role: "Customer-owned physical input commissioned for conversion"
+  product_classification_scope: "Fee-based white wine manufacturing subset under CPC 3.0 88182, ending at first accepted tank release."
+  recursive_input_rule: "Trace juice and wine movements within the job as internal transfers. Bought-in must, bought-in wine and already processed lots cannot establish the fresh-grape starting condition. Opening work in process from the same traceable job retains its prior recorded service burdens once."
+  upstream_dataset_requirement: "Show the supplied grapes in the custody ledger, and disclose the vineyard and inbound freight datasets or gaps for wider wine studies. Connect utility and material supply and waste treatment to the documented provider or destination. Link site or third-party wastewater treatment once, including attributable treatment operations and final discharges when a wider model includes them."
+  disclosure: "Declare measured receipt and release, site and vintage, accepted wine specification, title evidence, unit and temperature basis, applicable cellar operations, links and excluded stages, wastewater path, and evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll winemaking service for first accepted still bulk white wine"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+  reference_unit: "m3"
+  required_qualifiers:
+    - "Winery and geography"
+    - "customer title to grapes and wine"
+    - "fee and scope"
+    - "cultivar or declared lot blend and vintage"
+    - "batch and tank genealogy"
+    - "first release time and acceptance evidence"
+    - "still and bulk state"
+    - "actual release temperature and volume basis"
+    - "measured alcohol content and contracted quality criteria"
+    - "excluded post-release operations"
+    - "waste and co-product destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: release_volume
+    applies_to: "reference flow"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Measure net accepted liquid with a calibrated meter or calibrated tank gauge and tank chart at the first release. Record actual liquid temperature, timestamp, instrument, reading basis, and exclusion of lees, headspace, held or rejected liquid and unrelated stock."
+  - id: volume_basis
+    applies_to: "accepted wine"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Retain raw units and the actual measurement condition. Convert litres with 1 L = 0.001 m3. Aggregate across temperature conditions only after a documented correction to one stated basis supported by the actual wine and measured temperatures, or keep separate reporting strata."
+  - id: normalization
+    applies_to: "all exchanges"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Exchange-specific unit"
+    rule: "Divide each attributable cohort exchange by the same strictly positive net accepted release volume in m3. Maintain numerator units. Record received grapes in net kg and retain the wet or dry basis and any measured conversion for residuals. If converting between liquid mass and volume for reconciliation, use measured lot- and temperature-specific density."
+process_map:
+  - id: toll_white_winemaking
+    name: "White grape toll winemaking through first tank release"
+    inclusion: "required"
+    inclusion_condition: "Documented customer title and paid conversion spanning crush-pad receipt to signed first tank release"
+    role: "One integrated service process with receipt and press, juice fermentation, pre-release cellar work and cleaning duties tagged in the ledger"
+    quantitative_reference: "completed_white_wine_service"
+process_inventory:
+  - id: toll_white_winemaking
+    label: "White grape toll winemaking through first tank release"
+    inputs:
+      product:
+        - row_id: white_grapes_in
+          role: "Fresh white wine grapes"
+          name: "Fresh white wine grapes"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record accepted net fruit at the crush pad from the weigh ticket, with source lot, vintage and container tare. Keep custody and title records linked to that fruit."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-epa-wine-ap42-background
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include attributable intake, pressing, pumping, cooling and cleaning electricity. Use submeter readings or reconcile the documented physical share to the site meter."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lbnl-best-winery-2005
+            ranges: []
+        - row_id: municipal_wash_water_in
+          role: "Municipal potable wash water"
+          name: "Municipal potable wash water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include supplied municipal water used for equipment and area cleaning where applicable. Use metered fresh make-up only and record other water supplies as separate actual flows."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - awri-yarra-yering-wastewater-2025
+                - ca-water-board-winery-order
+            ranges: []
+        - row_id: natural_gas_in
+          role: "Pipeline natural gas"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record the attributable metered in-boundary gas supply as gas actually fired plus documented attributable unburned supply losses once at the supply interface. Reconcile out-of-cohort use, unused stock or transfer and meter-to-equipment quantities. Retain actual fuel origin, volume conditions and heating-value basis. Use a supply-only background link for separately modeled on-site exhaust and loss. Reconcile any purchased-heat or broader dataset's included stages before modeling additional flows. Attribute only the gas-fired hot-water equipment actually serving the covered cellar work."
+          amount:
+            expression: "Attributable documented supply energy (MJ) divided by matched first accepted net release volume (m3)."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lbnl-best-winery-2005
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: dry_wine_yeast_in
+          role: "Active dry wine yeast"
+          name: "Active dry wine yeast"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the actual issued mass if the winery adds an active dry culture. Retain the product specification and batch issue record."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-epa-wine-ap42-background
+            ranges: []
+        - row_id: sodium_hydroxide_solution_in
+          role: "Aqueous sodium hydroxide cleaning solution"
+          name: "Aqueous sodium hydroxide cleaning solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only to actual sodium hydroxide solution purchases. Record delivered solution mass attributed to the job from issue records, including strength and returns. Keep other cleaning products separate."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - wineaustralia-ryecroft-caustic
+            ranges: []
+        - row_id: sulfur_dioxide_in
+          role: "Food-grade sulfur dioxide"
+          name: "Food-grade sulfur dioxide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only actual sulfur dioxide issued directly, with physical form and mass confirmed by supply and dosing records. A sulfite salt or mixed preparation requires its own flow and composition."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-epa-wine-ap42-background
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_white_wine_service
+          role: "Toll winemaking service for first accepted still bulk white wine"
+          name: "Toll winemaking service for first accepted still bulk white wine"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "This is the commissioned service output measured by net accepted wine volume at the lot's first authorized tank release."
+          amount:
+            expression: "1 m3."
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+                - sonoma-winegrowers-custom-crush
+                - mazza-custom-crush-fees-2025
+            ranges: []
+        - row_id: accepted_white_wine_custody_out
+          role: "Accepted still bulk white wine"
+          name: "Accepted still bulk white wine"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record the physical customer-owned liquid made available at first tank release, with the same net volume, actual temperature and acceptance record that support the service measure. Retain this material transfer as separately traceable custody information and join the service burden only once."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+                - sonoma-winegrowers-custom-crush
+            ranges: []
+        - row_id: offspec_white_wine_custody_out
+          role: "Returned off-specification still bulk white wine"
+          name: "Returned off-specification still bulk white wine"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include only when off-specification wine is verifiably returned as customer material for a documented non-waste destination. Exclude this amount from accepted release, even when the return remains chargeable."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sonoma-winegrowers-custom-crush
+                - mazza-custom-crush-fees-2025
+            ranges: []
+        - row_id: pomace_coproduct_out
+          role: "Accepted wet white grape pomace coproduct"
+          name: "Accepted wet white grape pomace coproduct"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when an identified receiver accepts a separately measured wet pressing residue for a specified product use and documents its status. Keep the accepted portion separate from that discarded."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ca-water-board-winery-order
+                - oiv-viti-641-2020
+            ranges: []
+        - row_id: lees_coproduct_out
+          role: "Accepted wet white wine fermentation lees coproduct"
+          name: "Accepted wet white wine fermentation lees coproduct"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separately measured wet racking lees with evidenced product status and receiver acceptance. Record retained wine and moisture basis and keep clarified juice solids separate."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ca-water-board-winery-order
+                - oiv-viti-641-2020
+            ranges: []
+      waste:
+        - row_id: pomace_waste_out
+          role: "Discarded wet white grape pomace"
+          name: "Discarded wet white grape pomace"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the net wet mass of separately discarded skins, seeds and retained pulp constituting the press-cake material. Link its actual disposal or waste-treatment destination."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-epa-wine-ap42-background
+                - ca-water-board-winery-order
+            ranges: []
+        - row_id: lees_waste_out
+          role: "Discarded wet white wine fermentation lees"
+          name: "Discarded wet white wine fermentation lees"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record segregated wet fermentation sediment removed in racking and sent for waste management. Keep wine entrained in the sediment in the same measured residual. When it instead enters the process drain, record it there without duplicating the mass as separately collected waste."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ca-water-board-winery-order
+                - wa-ecology-winery-permit
+                - awri-yarra-yering-wastewater-2025
+            ranges: []
+        - row_id: wine_reject_waste_out
+          role: "Discarded off-specification bulk white wine"
+          name: "Discarded off-specification bulk white wine"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record the measured liquid reject sent separately for waste management. Wine drained into the process wastewater path is tracked as an incident and included in the wastewater ledger without a second disposal flow."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ca-water-board-winery-order
+                - wa-ecology-winery-permit
+            ranges: []
+        - row_id: winery_wastewater_out
+          role: "Untreated winery process wastewater to treatment"
+          name: "Untreated winery process wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "For the waste transfer, use attributable drain or tank measurements and actual recipient records. Record lees entrained in a drain here and avoid a second solid waste transfer. Represent treatment outlet emissions separately at their actual environmental boundary."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ca-water-board-winery-order
+                - wa-ecology-winery-permit
+                - awri-yarra-yering-wastewater-2025
+            ranges: []
+      elementary:
+        - row_id: fermentation_biogenic_co2_air
+          role: "Biogenic carbon dioxide to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify actual vented fermentation-derived CO₂ using representative measured gas observations or a supported lot-specific balance. Separate biogenic origin, retained and captured fractions, and any separately evidenced combustion emissions."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-epa-wine-ap42-background
+                - grape-must-fermentation-gas-2023
+            ranges: []
+        - row_id: fermentation_ethanol_air
+          role: "Ethanol to air"
+          name: "Ethanol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use specific vent data or a route-matched documented estimate for actual pre-release ethanol emissions after any control. Preserve the activity and capture evidence. Total volatile organic compounds and liquid alcohol content cannot establish emitted ethanol mass."
+          amount:
+            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-epa-wine-ap42-background
+            ranges: []
+        - row_id: gas_combustion_fossil_co2_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_biogenic_co2_air
+          role: "Biogenic combustion carbon dioxide to air"
+          name: "Biogenic combustion carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_ch4_air
+          role: "Combustion methane to air"
+          name: "Combustion methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_n2o_air
+          role: "Combustion nitrous oxide to air"
+          name: "Combustion nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_co_air
+          role: "Combustion carbon monoxide to air"
+          name: "Combustion carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_nox_air
+          role: "Combustion nitrogen oxides as NO₂ to air"
+          name: "Combustion nitrogen oxides as NO₂ to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_unburned_ch4_air
+          role: "Unburned gas methane to air"
+          name: "Unburned gas methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: sulfiting_so2_air
+          role: "Sulfur dioxide to air from pre-fermentation addition"
+          name: "Sulfur dioxide to air from pre-fermentation addition"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for site-evidenced SO₂ emitted to outdoor air when the identified sulfur dioxide product is added to grapes, juice or must before fermentation within the covered job. Quantify escaped SO₂ after capture or treatment, using measured outlet or valid source-specific evidence. Keep retained, captured and transferred fates separate and identify any common physical outlet with other processes."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-wine-ap42-background
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "lot and site-specific exchanges"
+    rule: "Assign dedicated electricity, supplies, emissions and wastes to their source lots. For jointly metered duties, subdivide by calibrated measurements where feasible. Otherwise use a measured physical driver for the relevant duty, such as press runtime and measured load, cooling duty, or cleaning-cycle use. Reconcile the allocated shares to the meter or purchase total, with unrelated lots and idle loads accounted for, and disclose residual uncertainty."
+    source_ids:
+      - lbnl-best-winery-2005
+      - oiv-viti-641-2020
+  - rule_id: allocation_custody
+    applies_to: "customer grapes and released wine"
+    rule: "Keep the physical wine transfer and service delivery linked to one acceptance. Include burdens from failed portions, rework and losses attributable to the qualifying jobs. Assign the accepted wine and its service no second independent share for the same delivery."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - sonoma-winegrowers-custom-crush
+  - rule_id: allocation_residuals
+    applies_to: "pressing pomace and fermentation lees"
+    rule: "Determine product or waste status from actual condition, transfer, receiver purpose and acceptance, and applicable responsibilities. Split documented fractions by destination. Include treatment for waste flows. For genuine co-products, subdivide dedicated operations first, then disclose a supported causal allocation of joint burdens. If no defensible causal relationship is available, document the selected study rule and a sensitivity analysis; show unresolved shares explicitly. Avoid recovery, substitution or zero-burden claims based only on material labels, mass or haulage."
+    source_ids:
+      - ca-water-board-winery-order
+      - wa-ecology-winery-permit
+      - oiv-viti-641-2020
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_contract_lots
+      process_id: "toll_white_winemaking"
+      flow_role: "Title and lot genealogy"
+      record_type: "Executed job agreement and chain of custody"
+      raw_fields: "job and customer ID, fee scope, grape and wine title at each transfer, incoming lot, process and tank IDs, vintage, site and event timestamps"
+      collection_method: "Join title clauses, weighbridge receipts, transfers and signed release or non-release records by job and lot"
+      unit: "event"
+      frequency: "Every contract and event"
+      temporal_coverage: "Each cohort from receipt through disposition or reconciled stock"
+      site_scope: "Contracted processor and customer material"
+      aggregation_rule: "Resolve one continuous documented title chain and unique job-lot/tank lineage"
+      quality_evidence: "Executed agreement, signed receipts, lot genealogy and exceptions"
+    - protocol_id: cp_grape_receipt
+      process_id: "toll_white_winemaking"
+      flow_role: "Fresh grapes accepted"
+      record_type: "Weighbridge ticket and crush-pad receipt"
+      raw_fields: "job, source lot, cultivar, vintage, truck/bin and scale IDs, gross, tare, refused quantity, time"
+      collection_method: "Reconcile calibrated weighbridge net fruit weight with accepted intake; log refusals separately"
+      unit: "kg"
+      frequency: "Every delivery"
+      temporal_coverage: "All included receipt events"
+      site_scope: "Crush pad"
+      aggregation_rule: "Sum only accepted net grape mass by lot; retain rejected or returned material dispositions"
+      quality_evidence: "Weighbridge calibration, weigh tickets and acceptance record"
+    - protocol_id: cp_release
+      process_id: "toll_white_winemaking"
+      flow_role: "First net accepted liquid"
+      record_type: "Tank log and signed acceptance"
+      raw_fields: "lot and tank ID, unique release ID, time, actual liquid temperature, calibrated gross liquid reading, exclusions, original units, approved conversion, product specification and acceptance report"
+      collection_method: "Measure with calibrated flowmeter or tank gauge and chart. Check nonreleasable tank heels, lees, holds and unrelated lots against the readings and record any correction method"
+      unit: "m3"
+      frequency: "Every first release or accepted partial release"
+      temporal_coverage: "All matched release events"
+      site_scope: "Accepted customer wine in identified tank"
+      aggregation_rule: "Sum mutually exclusive first accepted portions within stated matched temperature basis"
+      quality_evidence: "Release signature, lab results, validation of gauge and tank chart or meter calibration, raw temperature and stock reconciliation"
+    - protocol_id: cp_cellar_stock
+      process_id: "toll_white_winemaking"
+      flow_role: "Stock, rework and rejection"
+      record_type: "Tank movement, inventory and incident records"
+      raw_fields: "start and end inventory, lot split or merge, transfer source and destination, volume, temperature, density if needed, reason, acceptance state, return or disposal"
+      collection_method: "Reconcile dated tank readings and paired moves, log documented spill, sampling, rework events, residuals and off-spec disposition"
+      unit: "m3 or kg"
+      frequency: "Every move or incident and both stock cutoffs"
+      temporal_coverage: "Receipt to first gate for matched lots, including inputs carried from earlier period"
+      site_scope: "Process tanks, cellar, actual returns and waste transfers"
+      aggregation_rule: "Pair internal movements and carry unmatched opening or closing stock to the identified lot"
+      quality_evidence: "Stock reports, tank gauge records, incident report and disposition receipts"
+    - protocol_id: cp_utilities
+      process_id: "toll_white_winemaking"
+      flow_role: "Electricity, fuel and supplied water"
+      record_type: "Meters and equipment or cleaning logs"
+      raw_fields: "meter and job IDs, readings, unit, time, stage, duty, unassigned and unrelated shares, gas heating value basis where relevant"
+      collection_method: "Sum dedicated meters or use an evidenced physical driver reconciled to site total and stages"
+      unit: "kWh, MJ, m3"
+      frequency: "Meter interval or batch and invoice reconciliation each reporting period"
+      temporal_coverage: "Include dated charging, crushing, chilling and pre-release cellar/cleaning activity for matched cohort"
+      site_scope: "Provider's units and utility service points"
+      aggregation_rule: "Attribute each supply separately and divide its cohort quantity by the common accepted release volume"
+      quality_evidence: "Meter calibration, utility invoices, duty and allocation records"
+    - protocol_id: cp_materials
+      process_id: "toll_white_winemaking"
+      flow_role: "Each identifiable input addition"
+      record_type: "Stock card, job issue, supplier specification"
+      raw_fields: "material ID and composition, lot, quantity, units, concentration or moisture, date, stage, job, returns"
+      collection_method: "Use verified issue weights and supplier composition; reconcile inventory changes and returns"
+      unit: "kg or flow-specific unit"
+      frequency: "Every issue or return"
+      temporal_coverage: "Entire matched cohort"
+      site_scope: "Materials store and dispensing point"
+      aggregation_rule: "Sum net consumption of each actual material separately and divide by common accepted release volume"
+      quality_evidence: "Stock entries, issue logs and technical sheets"
+    - protocol_id: cp_residuals
+      process_id: "toll_white_winemaking"
+      flow_role: "Pomace, lees and rejected liquid by actual fate"
+      record_type: "Scales, tank readings and destination evidence"
+      raw_fields: "lot, source stage, stream identity, mass or volume, wet basis and moisture when needed, destination, transfer time, classification and receiver acceptance"
+      collection_method: "Weigh net segregated residuals or use calibrated tank liquid measurement; verify hauled, returned, drain-bound, and accepted co-product portions"
+      unit: "kg or m3"
+      frequency: "Each removal, transfer or fate change"
+      temporal_coverage: "Actual residuals caused by this cohort"
+      site_scope: "Crush pad, cellar, loading point and actual recipient"
+      aggregation_rule: "Sum each mutually exclusive flow and fate and divide by common accepted release volume"
+      quality_evidence: "Weigh ticket, receiver receipt, drain records and verified specification where relevant"
+    - protocol_id: cp_wastewater
+      process_id: "toll_white_winemaking"
+      flow_role: "Wastewater transfer and actual outlet"
+      record_type: "Flow measurements, stage logs, manifests and lab observations"
+      raw_fields: "drain and job or assigned share, interval, volume, separately identified liquid residues, treatment, reuse or discharge, outlet, matched concentration, detection limits"
+      collection_method: "Meter or reconcile tank transfers against drain logs, verify actual route with permits and recipient evidence, and pair discharge samples with their measured outlet volume"
+      unit: "m3, mg/L for sampled species"
+      frequency: "Meter interval or transfer; matched sampling as required for actual outlet"
+      temporal_coverage: "All attributable washing and discharge including high-use vintage intervals"
+      site_scope: "Winery process drainage and relevant treatment or final outlet"
+      aggregation_rule: "Sum each actual recipient pathway separately and tally only matched measured constituent loads at real environmental outlets"
+      quality_evidence: "Calibration, signed transfers or sewer records, route records and lab evidence"
+    - protocol_id: cp_stationary_gas
+      process_id: "toll_white_winemaking"
+      flow_role: "Stationary gas supply, firing and distinct outlet or loss"
+      record_type: "Meter and burner log, supplier and stack or incident records"
+      raw_fields: "Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage"
+      collection_method: "Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence."
+      unit: "MJ on declared basis or standard m3, kg emitted"
+      frequency: "Per firing, meter interval, test or incident"
+      temporal_coverage: "Covered lot and all loads sharing the same period"
+      site_scope: "Actual in-boundary gas use and verified air release points"
+      aggregation_rule: "Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply."
+      quality_evidence: "Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence"
+    - protocol_id: cp_sulfiting_air
+      process_id: "toll_white_winemaking"
+      flow_role: "Pre-fermentation sulfiting sulfur dioxide air release"
+      record_type: "Product, event, monitoring and control records"
+      raw_fields: "Grape/juice or must lot and job ID, pre-fermentation addition event, actual product and added amount, transfer mode, vent or fugitive point, controls, measured outlet SO₂ mass or concentration and matched gas volume, operating conditions and detection limit, bound/dissolved or held/recovered and treated fates where measured"
+      collection_method: "Match weighed issue to event and plant logs. Trace occupancy and releases to the actual source and outdoor-air interface. Align gas concentration and volume conditions and measurement window. Retain validated evidence for any open handling release and for included controls."
+      unit: "kg SO₂ with actual concentrations, gas volume and original basis retained"
+      frequency: "Each covered addition and actual outlet measurement interval"
+      temporal_coverage: "Same in-scope job, production and source operating window"
+      site_scope: "Pre-fermentation handling points and their actual control/outlet"
+      aggregation_rule: "Sum distinct attributable outlet intervals and disjoint measured fugitive contributions once; assign shared vent fraction by verified source evidence"
+      quality_evidence: "Supplier and issue records, monitoring or validated source method, actual capture and treatment evidence"
+    - protocol_id: cp_fermentation_air
+      process_id: "toll_white_winemaking"
+      flow_role: "Biogenic carbon dioxide and ethanol air releases"
+      record_type: "Vent observations or validated site-specific estimates"
+      raw_fields: "actual tank batch and interval, vent mass or flow and species concentration, units and gas conditions, route, temperature, relevant sugar and activity data, capture or retention evidence"
+      collection_method: "Use calibrated vent observations with matched gas volumes, or use a justified route-specific model with actual batch records. Document carbon origin, measurement boundary and controls"
+      unit: "kg, gas volume or concentration in original units"
+      frequency: "Each representative fermentation interval and event for captures or controls"
+      temporal_coverage: "Full fermentation and attributable pre-release air emissions for cohort"
+      site_scope: "Tank vent or actual air emission point, with controlled and fugitive routes identified"
+      aggregation_rule: "Sum by species and actual emitted compartment, keep retained and captured quantities separate, then divide by matched release volume"
+      quality_evidence: "Instrument QA or model and applicability record, original batch data, uncertainty and control logs"
+  calculation_rules:
+    - id: calc_net_release
+      applies_to: "completed_white_wine_service and accepted_white_wine_custody_out"
+      rule: "Sum measured net liquid amounts for unique signed first release portions in the matched cohort at the declared comparable basis. Deduct measured nonreleasable heel or unrelated or held material only where still present in the gross reading. Preserve measured temperature and any documented correction. Require a strictly positive total. Count any accepted quantity once even if moved or dispatched later."
+      inputs:
+        - cp_release
+        - cp_contract_lots
+        - cp_cellar_stock
+      output: "Common net accepted release volume in m3"
+      source_ids:
+        - sonoma-winegrowers-custom-crush
+        - mazza-custom-crush-fees-2025
+    - id: calc_cohort
+      applies_to: "inventory and stock reconciliation"
+      rule: "For each lot trace receipt, opening stock, process moves, additions and losses to unique accepted release, other external fates and closing stock. Pair internal moves and distinguish fermentation transformations from missing transfer amounts. Carry recorded burdens with work in process and include linked pre-release rework and rejected fractions once. Treat an all-failed cohort as zero accepted service and document actual burdens separately with no per-unit result."
+      inputs:
+        - cp_grape_receipt
+        - cp_release
+        - cp_cellar_stock
+        - cp_residuals
+      output: "Matched material, stock and burden ledger with explained discrepancies"
+      source_ids:
+        - us-epa-wine-ap42-background
+        - oiv-viti-641-2020
+    - id: calc_exchange_intensity
+      applies_to: "all inventory rows"
+      rule: "Divide the attributable matched-cohort total for each exchange by common net release volume in m3, preserving the exchange numerator unit. Calculate shared duty shares separately from each calibrated total and include or explain the difference. Use no aggregate of lot-level ratios with different denominators."
+      inputs:
+        - cp_release
+        - cp_utilities
+        - cp_materials
+        - cp_residuals
+        - cp_wastewater
+        - cp_fermentation_air
+      output: "Separate attributable amounts per 1 m3 reference flow"
+      source_ids:
+        - lbnl-best-winery-2005
+        - oiv-viti-641-2020
+    - id: calc_stationary_gas
+      applies_to: "Metered supply, actual stationary firing and gas-side loss"
+      rule: "Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals."
+      inputs:
+        - cp_stationary_gas
+        - "applicable outlet"
+        - "custody and activity evidence"
+      output: "Attributed MJ of supply and kg of independently identified species by source and fate before normalization"
+      source_ids:
+        - epa-ap42-natural-gas-2026
+        - ipcc-gas-stationary-carbon
+    - id: calc_outlet_load
+      applies_to: "each evidenced environmental discharge constituent"
+      rule: "Multiply each matched constituent concentration in mg/L by measured corresponding direct outlet volume in m3 and divide by 1,000 to obtain kg for the interval. Sum matched intervals and preserve gaps and detection limits. Apply no direct load to a transfer to treatment."
+      inputs:
+        - cp_wastewater
+        - cp_release
+      output: "Constituent-specific discharge quantity within the declared foreground boundary"
+      source_ids:
+        - ca-water-board-winery-order
+        - wa-ecology-winery-permit
+    - id: calc_sulfiting_air
+      applies_to: "Outdoor-air SO₂ from documented pre-fermentation addition"
+      rule: "Use measured actual post-control SO₂ mass or integrate its measured concentration and gas volume on the same wet or dry basis and at compatible temperature and pressure. With mg/m3 and matching m3, divide their product by 1,000,000 to obtain kg per interval. For a source without a measured outlet, use only a validated matching fugitive or source-specific estimate that represents actual escaped mass and documented capture. The mass supplied or retained in liquid does not establish air loss. Reconcile actual capture and documented other fates and report missing source coverage. Sum eligible disjoint releases per matched lot before applying the existing first-release intensity rule once."
+      inputs:
+        - cp_sulfiting_air
+        - "cp_materials and cp_release"
+      output: "Actual SO₂ kg released from covered addition before normalization, with source coverage and fates"
+      source_ids:
+        - us-epa-wine-ap42-background
+    - id: calc_vent_species
+      applies_to: "each evidenced fermentation air emission"
+      rule: "Integrate species concentration on the compatible gas-volume basis by interval or quantify using the documented applicable lot model. Report actual emitted species mass at the outlet; use a documented mass balance for any retained or captured share deducted from an upstream measurement. Keep biogenic carbon origin, ethanol and other species distinct."
+      inputs:
+        - cp_fermentation_air
+        - cp_release
+      output: "Separate emitted kg by species and air compartment before normalization"
+      source_ids:
+        - us-epa-wine-ap42-background
+        - grape-must-fermentation-gas-2023
+  data_quality_requirements:
+    - id: dq_title_release
+      applies_to: "cohort eligibility"
+      requirement: "Tie title and the fee scope to each grape/wine lot and signed first tank release, including first partial acceptance where documented."
+      evidence: "Executed service contract, chain of custody and signed release and lab records"
+    - id: dq_matched_cohort
+      applies_to: "release normalization"
+      requirement: "Align numerator events and stock carryovers with the matched release cohort. Explain scale and volume reconciliation tolerances from instrument uncertainty and investigate unexplained differences."
+      evidence: "Raw dated gauges and measures, calibration records, stock balance and exception log"
+    - id: dq_material_fate
+      applies_to: "residuals and wastewater"
+      requirement: "Check separate measurements and mutually exclusive actual fates including any drained or internally reused fractions and actual recipient status."
+      evidence: "Weigh tickets, reuse or sewer records, treatment invoices, facility permits, acceptance receipts and lab records"
+    - id: dq_air_evidence
+      applies_to: "direct air"
+      requirement: "Document coverage, vent conditions, modeled or measured basis, uncertainty, control and capture where observed. Identify unquantified sources as missing evidence."
+      evidence: "Source records, sampling/model scope, calibration and batch-linked control logs"
+    - id: dq_release_limits
+      applies_to: "reuse boundary"
+      requirement: "Disclose vintage and site representativeness, stage exclusions, unresolved actual quantities and identities, and differences between absence and missing observation."
+      evidence: "Dataset metadata, quality report, inventory ledger and evidence register"
+validation_rules:
+  - rule_id: validate_eligibility
+    applies_to: "title and conversion work"
+    rule: "Require verified continuous customer title to grapes and wine, a conversion fee, fresh white grapes at intake, provider-led juice fermentation and first accepted still bulk white wine in tank before separately commissioned downstream stages. Check production responsibilities independently."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - sonoma-winegrowers-custom-crush
+      - us-ttb-wine-permits-2025
+  - rule_id: validate_reference
+    applies_to: "service denominator"
+    rule: "Require one reference product, strictly positive first net accepted volume, actual measurement temperature and stated volume basis, calibrated readings, unique release linkage, still bulk state and signed specification. Reject assumed yield, chargeable or nominal tank volume, duplicate rereleases, and incompatible temperature aggregation."
+    source_ids:
+      - mazza-custom-crush-fees-2025
+      - oiv-viti-641-2020
+  - rule_id: validate_reconcile
+    applies_to: "matched lots and stage records"
+    rule: "Require receipt and release genealogy, attributable utilities and additives, linked opening/closing stock and transfers, explicit rework and rejected fates, each distinct flow and numerator unit, and traceable shared duty balance. Reject quantified waste or co-product totals assembled from the same material fraction twice."
+    source_ids:
+      - lbnl-best-winery-2005
+      - oiv-viti-641-2020
+      - ca-water-board-winery-order
+  - rule_id: validate_stationary_gas
+    applies_to: "Stationary gas supplies, outlets and results"
+    rule: "Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass."
+    source_ids:
+      - epa-ap42-natural-gas-2026
+      - ipcc-gas-stationary-carbon
+  - rule_id: validate_sulfiting_air
+    applies_to: "Sulfiting release and independent sources"
+    rule: "Verify actual sulfur dioxide addition within the same job and evidence of emitted SO₂ mass, controls, timing and measured or supported source coverage. Reconcile known retained, captured and transferred fates without treating unaccounted amounts as air releases. Document missing discharge or unresolved source attribution. For a shared vent count only verified attributable mass once across process and fuel sources."
+    source_ids:
+      - us-epa-wine-ap42-background
+  - rule_id: validate_emissions
+    applies_to: "water pathway and fermentation"
+    rule: "Require documented collector, treatment and outlet pathway, and attributable mass or volume basis. Require compatible vent evidence or justified models for separately reported air constituents. Reject technosphere transfers as elementary discharges, unsupported zero releases and inferred recovery credits."
+    source_ids:
+      - ca-water-board-winery-order
+      - wa-ecology-winery-permit
+      - us-epa-wine-ap42-background
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "In a compatible wine inventory, connect the declared service at the first bulk tank release and reconcile the customer material once."
+  allowed_use: "Site- and vintage-representative comparisons or modelling of matched paid custom white wine conversion of customer-owned fresh grapes into still bulk white wine through first tank release."
+  excluded_use: "Market-ready winery goods, cradle-to-bottle or product labeling claims, sparkling or other routes, winery-operated own-account wine, bottling-only, bare equipment rental and unsupported assumptions of waste reuse or avoided products."
+  required_metadata: "PCR ID, site and geography, campaign, route, release and title evidence, accepted net volume and actual temperature/basis, lot scope and acceptance, matched inventory units, treatment links, co-product fate and allocations."
+  required_quality_disclosure: "Vintage and technology representativeness, meter coverage and calibration, stock and losses, plant shares, estimate methods and limitations, confirmed absences, unknown quantities/identities, treatment/outlet and co-product evidence."
+  update_trigger: "Change in title structure or gate, fruit or wine scope, site, production campaign, major equipment or supplies, measurement basis, waste and air pathways, or materially improved evidence."
+data_sources:
+  - id: "unsd-cpc-3-0-explanatory-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473 and 475. See also 24212, 7312 and 85400."
+    used_for: "Official wine manufacturing service scope, third-party title, fee basis and exclusions"
+  - id: "us-ttb-wine-application"
+    type: "official_guidance"
+    reference: "[TTB, The Federal Application Process for the Wine Industry, Custom Crush Operations](https://www.ttb.gov/regulated-commodities/beverage-alcohol/wine/federal-application-process)"
+    used_for: "Winery production and regulatory responsibility, and the distinction from a tenant winery producing for its own account"
+  - id: "us-ttb-wine-permits-2025"
+    type: "official_guidance"
+    reference: "[TTB, Wine Boot Camp Basics: Permits, Custom Crush Arrangement](https://www.ttb.gov/system/files/2025-03/Permits__wine_bootcamp.pdf)"
+    used_for: "Contrasting winery-title arrangement requiring lot-level title verification"
+  - id: "sonoma-winegrowers-custom-crush"
+    type: "extension_guidance"
+    reference: "[Sonoma County Winegrowers, Custom Crush Facilities, assessment collection procedure](https://sonomawinegrape.org/marketplace/custom-crush-facilities/)"
+    used_for: "Industry commission example expressly retaining the customer's title to fruit and resulting product"
+  - id: "mazza-custom-crush-fees-2025"
+    type: "dataset"
+    reference: "[Mazza, Custom Crush and Winemaking 2025 Rates](https://enjoymazza.com/wp-content/uploads/2025/05/Custom-Crush-and-Winemaking-Fees.pdf)"
+    used_for: "Fee-based white crush and press, winemaking with fermentation and racking, and distinct bulk storage"
+  - id: "mazza-bottling-fees-2025"
+    type: "dataset"
+    reference: "[Mazza, Custom Winemaking and Bottling 2025 Fees](https://enjoymazza.com/wp-content/uploads/2025/05/Custom-Winemaking-and-Bottling-Fees-2025.pdf)"
+    used_for: "Separately charged bottling and its own wine-readiness gate"
+  - id: "us-epa-wine-ap42-background"
+    type: "literature"
+    reference: "[U.S. EPA, Emission Factor Documentation for AP-42 Section 9.12.2, Wines and Brandy, 1995](https://www.epa.gov/sites/default/files/2020-10/documents/b9s12-2.pdf), process and emissions chapters; §§2.2.1.5 and 2.3 (PDF pp. 16 and 22)"
+    used_for: "Juice fermentation route, pressing, cooling, racking, source tests and ethanol/CO₂ emission determinants; potential SO₂ release from actual pre-fermentation sulfiting and its separate source from fermentation"
+  - id: "lbnl-best-winery-2005"
+    type: "handbook"
+    reference: "[Galitsky et al., BEST Winery Guidebook, LBNL/PUB-3184, 2005](https://escholarship.org/uc/item/7qb4h9g0)"
+    used_for: "Production stage decomposition and utility duties including refrigeration, pumping, hot water and cleaning"
+  - id: "ca-water-board-winery-order"
+    type: "standard"
+    reference: "[California State Water Resources Control Board, Order WQ 2021-0002-DWQ](https://water.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/2022/wqo2021-0002-dwq.pdf), Findings and Attachment G"
+    used_for: "Process water and separate solids definitions, metering and waste-specific destinations"
+  - id: "wa-ecology-winery-permit"
+    type: "official_guidance"
+    reference: "[Washington Department of Ecology, Winery permit and FAQ](https://ecology.wa.gov/regulations-permits/permits-certifications/winery-permit)"
+    used_for: "Distinct treatment/destination paths, equipment wash-water and solids that may enter drains"
+  - id: "awri-yarra-yering-wastewater-2025"
+    type: "extension_guidance"
+    reference: "[AWRI and Yarra Yering, Overcoming water and wastewater challenges](https://sustainablewinegrowing.com.au/wp-content/uploads/2025/06/SWA_CaseStudy_Yarra-Yering_V2.pdf)"
+    used_for: "Actual winery cleaning, solids separation and wash-water fate example"
+  - id: "wineaustralia-ryecroft-caustic"
+    type: "extension_guidance"
+    reference: "[Wine Australia, Caustic Recovery, Ryecroft Winery case study](https://www.wineaustralia.com/getmedia/9780ab94-40fb-41ba-b5bd-d0f2eb0081e1/Caustic-re-use-%E2%80%93-transportable-container.pdf)"
+    used_for: "Actual differentiated caustic cleaning and racked lees destination evidence"
+  - id: "grape-must-fermentation-gas-2023"
+    type: "literature"
+    reference: "[Capture of Fermentation Gas from Fermentation of Grape Must, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9914771/)"
+    used_for: "Measured fermentation gas and distinct capture conditions, used to distinguish generation and actual release"
+  - id: "oiv-viti-641-2020"
+    type: "official_guidance"
+    reference: "[OIV-VITI 641-2020, Guide for the implementation of principles of sustainable vitiviniculture](https://www.oiv.int/standards/oiv-guide-for-the-implementation-of-principles-of-sustainable-vitiviniculture-)"
+    used_for: "Wine environmental monitoring and separation of resources, by-products, waste and wastewater"
+  - id: "epa-ap42-natural-gas-2026"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf)"
+    used_for: "Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis."
+  - id: "ipcc-gas-stationary-carbon"
+    type: "official_guidance"
+    reference: "[IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4)"
+    used_for: "Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b67b36f8f4db23da9573a5bf7ba1db53b342e0dc192d24990465f7da2b3540da"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6060"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6060
+          line: 60
+          column: 1
+        end:
+          offset: 9766
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Fresh white wine grapes accepted into processor custody at a documented crush-pad receipt. The agreement and lot ledger show customer title to the grapes and resulting wine. |\n| starting_condition_role | Customer-owned physical input commissioned for conversion |\n| product_classification_scope | Fee-based white wine manufacturing subset under CPC 3.0 88182, ending at first accepted tank release. |\n| recursive_input_rule | Trace juice and wine movements within the job as internal transfers. Bought-in must, bought-in wine and already processed lots cannot establish the fresh-grape starting condition. Opening work in process from the same traceable job retains its prior recorded service burdens once. |\n| upstream_dataset_requirement | Show the supplied grapes in the custody ledger, and disclose the vineyard and inbound freight datasets or gaps for wider wine studies. Connect utility and material supply and waste treatment to the documented provider or destination. Link site or third-party wastewater treatment once, including attributable treatment operations and final discharges when a wider model includes them. |\n| disclosure | Declare measured receipt and release, site and vintage, accepted wine specification, title evidence, unit and temperature basis, applicable cellar operations, links and excluded stages, wastewater path, and evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_title_and_fee | qualifying jobs | Verify fee-based conversion, provider operation, and customer title to grapes and wine continuously through first accepted release. Document production or compliance roles independently. Separate provider-owned wine and customer-operated equipment leases. | `unsd-cpc-3-0-explanatory-notes-2025`, `us-ttb-wine-application`, `us-ttb-wine-permits-2025`, `sonoma-winegrowers-custom-crush`, `mazza-custom-crush-fees-2025` |\n| boundary_operations | service foreground | Include accepted intake, crush and press before alcoholic fermentation, wine transfers, settling and racking plus other evidenced finishing needed for first release, along with directly attributable cooling, pumps, cleaning, waste handling and rework. End at signed first acceptance in tank. Place separately commissioned aging, post-release storage, bottling, and dispatch beyond this gate. | `mazza-custom-crush-fees-2025`, `mazza-bottling-fees-2025`, `us-epa-wine-ap42-background`, `lbnl-best-winery-2005` |\n| boundary_water | process drainage | Measure process wastewater at its transfer to separately modeled treatment or at the documented final outlet of this foreground. Distinguish sewer, hauled treatment, site-controlled treatment, recirculation and direct discharge. Keep sanitary, unrelated wash and clean stormwater streams separate where possible and document any inseparable share. Link on-site and off-site treatment as applicable. A sewer or treatment transfer is a technosphere waste flow. Add only evidenced, constituent-specific elementary emissions at the actual environmental outlet and account for treatment once. | `ca-water-board-winery-order`, `wa-ecology-winery-permit`, `awri-yarra-yering-wastewater-2025` |\n| boundary_exclusions | wider wine inventory | Model vineyard production and inbound freight before receipt, and post-release logistics, aging, packaging, consumption and end of life in their respective processes when required by study scope. Keep the supplied grape burden and the service burden traceable to one attribution each. | `unsd-cpc-3-0-explanatory-notes-2025`, `mazza-custom-crush-fees-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 11
+              column: 1
+            end:
+              offset: 358
+              line: 11
+              column: 74
+          text: "# Toll winemaking from fresh white wine grapes to first bulk tank release"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6060
+              line: 60
+              column: 1
+            end:
+              offset: 6081
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31849"
+      family: "allocation"
+      span:
+        start:
+          offset: 31849
+          line: 468
+          column: 1
+        end:
+          offset: 33652
+          line: 476
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | lot and site-specific exchanges | Assign dedicated electricity, supplies, emissions and wastes to their source lots. For jointly metered duties, subdivide by calibrated measurements where feasible. Otherwise use a measured physical driver for the relevant duty, such as press runtime and measured load, cooling duty, or cleaning-cycle use. Reconcile the allocated shares to the meter or purchase total, with unrelated lots and idle loads accounted for, and disclose residual uncertainty. | `lbnl-best-winery-2005`, `oiv-viti-641-2020` |\n| allocation_custody | customer grapes and released wine | Keep the physical wine transfer and service delivery linked to one acceptance. Include burdens from failed portions, rework and losses attributable to the qualifying jobs. Assign the accepted wine and its service no second independent share for the same delivery. | `unsd-cpc-3-0-explanatory-notes-2025`, `sonoma-winegrowers-custom-crush` |\n| allocation_residuals | pressing pomace and fermentation lees | Determine product or waste status from actual condition, transfer, receiver purpose and acceptance, and applicable responsibilities. Split documented fractions by destination. Include treatment for waste flows. For genuine co-products, subdivide dedicated operations first, then disclose a supported causal allocation of joint burdens. If no defensible causal relationship is available, document the selected study rule and a sensitivity analysis; show unresolved shares explicitly. Avoid recovery, substitution or zero-burden claims based only on material labels, mass or haulage. | `ca-water-board-winery-order`, `wa-ecology-winery-permit`, `oiv-viti-641-2020` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 11
+              column: 1
+            end:
+              offset: 358
+              line: 11
+              column: 74
+          text: "# Toll winemaking from fresh white wine grapes to first bulk tank release"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31849
+              line: 468
+              column: 1
+            end:
+              offset: 31889
+              line: 468
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_50466"
+      family: "validation"
+      span:
+        start:
+          offset: 50466
+          line: 516
+          column: 1
+        end:
+          offset: 53391
+          line: 527
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_eligibility | title and conversion work | Require verified continuous customer title to grapes and wine, a conversion fee, fresh white grapes at intake, provider-led juice fermentation and first accepted still bulk white wine in tank before separately commissioned downstream stages. Check production responsibilities independently. | `unsd-cpc-3-0-explanatory-notes-2025`, `sonoma-winegrowers-custom-crush`, `us-ttb-wine-permits-2025` |\n| validate_reference | service denominator | Require one reference product, strictly positive first net accepted volume, actual measurement temperature and stated volume basis, calibrated readings, unique release linkage, still bulk state and signed specification. Reject assumed yield, chargeable or nominal tank volume, duplicate rereleases, and incompatible temperature aggregation. | `mazza-custom-crush-fees-2025`, `oiv-viti-641-2020` |\n| validate_reconcile | matched lots and stage records | Require receipt and release genealogy, attributable utilities and additives, linked opening/closing stock and transfers, explicit rework and rejected fates, each distinct flow and numerator unit, and traceable shared duty balance. Reject quantified waste or co-product totals assembled from the same material fraction twice. | `lbnl-best-winery-2005`, `oiv-viti-641-2020`, `ca-water-board-winery-order` |\n| validate_stationary_gas | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |\n| validate_sulfiting_air | Sulfiting release and independent sources | Verify actual sulfur dioxide addition within the same job and evidence of emitted SO₂ mass, controls, timing and measured or supported source coverage. Reconcile known retained, captured and transferred fates without treating unaccounted amounts as air releases. Document missing discharge or unresolved source attribution. For a shared vent count only verified attributable mass once across process and fuel sources. | `us-epa-wine-ap42-background` |\n| validate_emissions | water pathway and fermentation | Require documented collector, treatment and outlet pathway, and attributable mass or volume basis. Require compatible vent evidence or justified models for separately reported air constituents. Reject technosphere transfers as elementary discharges, unsupported zero releases and inferred recovery credits. | `ca-water-board-winery-order`, `wa-ecology-winery-permit`, `us-epa-wine-ap42-background` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 11
+              column: 1
+            end:
+              offset: 358
+              line: 11
+              column: 74
+          text: "# Toll winemaking from fresh white wine grapes to first bulk tank release"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 50466
+              line: 516
+              column: 1
+            end:
+              offset: 50488
+              line: 516
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_title_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_6060"
+      source_span:
+        start:
+          offset: 7613
+          line: 75
+          column: 1
+        end:
+          offset: 8077
+          line: 75
+          column: 465
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6060"
+      source_span:
+        start:
+          offset: 8078
+          line: 76
+          column: 1
+        end:
+          offset: 8633
+          line: 76
+          column: 556
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_water"
+      identity_kind: "explicit"
+      unit_id: "normative_6060"
+      source_span:
+        start:
+          offset: 8634
+          line: 77
+          column: 1
+        end:
+          offset: 9358
+          line: 77
+          column: 725
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_6060"
+      source_span:
+        start:
+          offset: 9359
+          line: 78
+          column: 1
+        end:
+          offset: 9764
+          line: 78
+          column: 406
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_31849"
+      source_span:
+        start:
+          offset: 31962
+          line: 472
+          column: 1
+        end:
+          offset: 32520
+          line: 472
+          column: 559
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_31849"
+      source_span:
+        start:
+          offset: 32521
+          line: 473
+          column: 1
+        end:
+          offset: 32920
+          line: 473
+          column: 400
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_31849"
+      source_span:
+        start:
+          offset: 32921
+          line: 474
+          column: 1
+        end:
+          offset: 33650
+          line: 474
+          column: 730
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 50561
+          line: 520
+          column: 1
+        end:
+          offset: 51009
+          line: 520
+          column: 449
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 51010
+          line: 521
+          column: 1
+        end:
+          offset: 51451
+          line: 521
+          column: 442
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 51452
+          line: 522
+          column: 1
+        end:
+          offset: 51912
+          line: 522
+          column: 461
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_stationary_gas"
+      identity_kind: "explicit"
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 51913
+          line: 523
+          column: 1
+        end:
+          offset: 52410
+          line: 523
+          column: 498
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_sulfiting_air"
+      identity_kind: "explicit"
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 52411
+          line: 524
+          column: 1
+        end:
+          offset: 52933
+          line: 524
+          column: 523
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 52934
+          line: 525
+          column: 1
+        end:
+          offset: 53389
+          line: 525
+          column: 456
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6060"
+      source_span:
+        start:
+          offset: 6060
+          line: 60
+          column: 1
+        end:
+          offset: 6081
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6060"
+      source_span:
+        start:
+          offset: 6109
+          line: 64
+          column: 1
+        end:
+          offset: 7540
+          line: 71
+          column: 239
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31849"
+      source_span:
+        start:
+          offset: 31849
+          line: 468
+          column: 1
+        end:
+          offset: 31889
+          line: 468
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 50466
+          line: 516
+          column: 1
+        end:
+          offset: 50488
+          line: 516
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b67b36f8f4db23da9573a5bf7ba1db53b342e0dc192d24990465f7da2b3540da"
+  generated_content_sha256: "sha256:1f03f9b05d035658a945650f0f5d3bd8e548618350ff75ce939ee2b0fcebb36f"

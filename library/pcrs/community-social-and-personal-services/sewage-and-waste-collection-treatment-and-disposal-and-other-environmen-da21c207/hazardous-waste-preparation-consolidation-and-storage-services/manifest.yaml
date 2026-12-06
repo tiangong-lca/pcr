@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.hazardous-waste-preparation-consolidation-and-storage-services
+version: "0.1.0"
 title:
-  en-US: "Hazardous waste preparation, consolidation and storage services"
-  zh-CN: null
-status: scaffold
+  en-US: "Facility holding and consolidation of spent vehicle lead-acid batteries"
+  zh-CN: "废旧车用铅酸蓄电池的场站暂存与集并服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,75 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94311"
     title: "Hazardous waste preparation, consolidation and storage services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope_note: >-
+    UNSD CPC 3.0 Explanatory Notes page 514 encompasses hazardous waste
+    consolidation, temporary storage and transfer stations. This record covers the
+    narrower paid facility holding and consolidation of already closed, intact
+    conventional hazardous end-of-life vehicle lead-acid batteries from documented
+    gate acceptance through first verified outbound custody. See the canonical
+    CPC mapping for the acceptance decision.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: facility_grid_electricity
+      reason: "The compatible grid supply flow depends on the documented site geography, voltage and supply gate."
+    - row_id: wooden_pallet_input
+      reason: "No verified native wooden pallet flow matches the case-specific pallet specification and supplied product reference unit."
+    - row_id: received_vehicle_battery_waste
+      reason: "No verified native waste mass flow matches the closed intact spent vehicle lead-acid battery at accepted inbound custody."
+    - row_id: completed_holding_service
+      reason: "Native Mass and its unit group are verified. A native service product flow for this verified completed stage on the kg basis remains unverified."
+    - row_id: dispatched_vehicle_battery_waste
+      reason: "No verified native waste mass flow matches the unchanged, custody-transferred outbound qualifying batteries."
+    - row_id: damaged_vehicle_battery_waste
+      reason: "The damaged battery waste state and receiving scope must be supported by actual exception records and verified against a native mass flow."
+    - row_id: "polypropylene_electrolyte_sorbent"
+      name: "Polypropylene chemical spill sorbent pad"
+      reason: "Verify actual supplied chemical pad material, grade, and compatible native mass identity."
+    - row_id: "leaked_battery_electrolyte_waste"
+      name: "Separately transferred leaked lead-acid battery electrolyte"
+      reason: "Verify the actual controlled waste identity, net wet basis and first authorized receiver."
+    - row_id: "spent_electrolyte_sorbent_pad"
+      name: "Lead-acid battery electrolyte-contaminated polypropylene pad waste"
+      reason: "Verify the actual controlled waste identity, net wet basis and first authorized receiver."
+    - row_id: "battery_exception_lead_to_freshwater"
+      name: "Lead from a battery custody incident to freshwater"
+      reason: "Verify native chemical or elemental Pb mass and actual environmental receiving compartment."
+    - row_id: "battery_exception_lead_to_soil"
+      name: "Lead from a battery custody incident to soil"
+      reason: "Verify native chemical or elemental Pb mass and actual environmental receiving compartment."
+    - row_id: "battery_exception_sulfuric_acid_to_freshwater"
+      name: "Sulfuric acid from a battery custody incident to freshwater"
+      reason: "Verify native chemical or elemental Pb mass and actual environmental receiving compartment."
+    - row_id: "battery_exception_sulfuric_acid_to_soil"
+      name: "Sulfuric acid from a battery custody incident to soil"
+      reason: "Verify native chemical or elemental Pb mass and actual environmental receiving compartment."
+  unresolved_range_evidence:
+    - "polypropylene_electrolyte_sorbent needs documented dry consumption on representative qualifying completed cohorts and matched usable stock changes."
+    - "leaked_battery_electrolyte_waste needs representative segregated net quantities, receiving records, and matched qualifying dispatched kg."
+    - "spent_electrolyte_sorbent_pad needs representative segregated net quantities, receiving records, and matched qualifying dispatched kg."
+    - "battery_exception_lead_to_freshwater needs matched incident-specific release traces, analytical basis and eligible dispatched kg for comparable documented events."
+    - "battery_exception_lead_to_soil needs matched incident-specific release traces, analytical basis and eligible dispatched kg for comparable documented events."
+    - "battery_exception_sulfuric_acid_to_freshwater needs matched incident-specific release traces, analytical basis and eligible dispatched kg for comparable documented events."
+    - "battery_exception_sulfuric_acid_to_soil needs matched incident-specific release traces, analytical basis and eligible dispatched kg for comparable documented events."
+  unresolved_atomic_expansion_requirements:
+    - requirement_id: actual_facility_exchange_roster
+      process_id: battery_holding_transfer
+      status: mandatory_refinement_pending_actual_records
+      reason: >-
+        Inventory records must resolve actual site resources, including any
+        separately used fuel and its substantiated elementary emissions, additional
+        supplied goods or services, and any physically identified exception
+        material or release. The public evidence establishes no specific measured
+        operations, chemical emissions, completed cohort or representative range.
+      blocks_dataset_completion: true
+updated_at_utc: "2026-12-04T18:22:29Z"

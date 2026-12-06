@@ -1,10 +1,1415 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94110"
-  title: "Sewerage and sewage treatment services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.sewerage-and-sewage-treatment-services"
+  classification_refs: "CPC 3.0:94110 (narrower)"
+  covered_products: "Municipal sewage treatment service with activated sludge, permitted surface-water discharge and dewatered sludge handoff"
+  excluded_products: "Sewer network service; septic servicing; industrial-only treatment; water production, reclamation and distribution; standalone residual treatment"
+  representative_product: "Volumetric municipal activated sludge treatment service measured as inlet-equivalent sewage volume treated through the required train"
+  production_route: "Inlet metering and preliminary treatment; activated sludge and secondary clarification; discharge control; mechanical sludge dewatering and handoff"
+  market_state: "Completed plant treatment service with a declared permit, hydraulic basis and measured performance"
+functional_unit:
+  what: "Treatment of municipal sewage through the declared activated sludge train with controlled surface-water discharge and sludge handoff"
+  how_much: "1 m3"
+  how_well: "Plant, reporting period and catchment mix; route and outfall permit limits/averaging bases; measured inlet and outlet BOD5, COD and TSS with concentrations and loads; applicable nitrogen, phosphorus and disinfection targets and results; wet-weather, bypass and compliance status; sludge handoff"
+  how_long_or_cycle: "One complete treatment pass represented by a matched reporting period that captures seasonal and wet-weather operation"
+  reference_flow_link: "treatment_service"
+system_boundary:
+  rules:
+    - rule_id: wastewater_start
+      applies_to: "plant and sewage input"
+      rule: "Open the foreground at the plant inlet. Exclude prior sewer pumping, external pretreatment and the life cycle burdens of activities that generated the sewage. Preserve incoming mass loads and record releases occurring within the plant boundary."
+      source_ids:
+        - unsd-cpc3-2025
+        - epa-npdes-inspection-2017
+    - rule_id: treatment_exit
+      applies_to: "water line and sludge line"
+      rule: "Include actual operations through compliant or noncompliant discharges at the declared outfall and segregated bypass points, and through on-site handling and handoff of sludge, screenings and grit. Keep off-site storage, transport after handoff, disposal, use and downstream emissions outside this service."
+      source_ids:
+        - epa-npdes-inspection-2017
+        - ipcc-wastewater-2019
+    - rule_id: event_boundary
+      applies_to: "site and reporting period"
+      rule: "Keep plant-caused bypass and off-spec releases as separately characterized site emissions and retain their operating burdens in plant-period totals. Route bypassed volume outside the denominator. Include off-spec flow that completes the required train in the measured activity total and disclose it separately. Only independently measured strata with matched resources, volumes and emissions can support a separate quality-qualified profile."
+      source_ids:
+        - epa-npdes-inspection-2017
+        - ea-wwtw-monitoring
+    - rule_id: internal_returns
+      applies_to: "recirculation and temporary storage"
+      rule: "Reconcile return activated sludge, internal mixed liquor recycle and centrate in process balances; cancel paired internal transfers from total external exchanges. Include energy and materials consumed to circulate them."
+      source_ids:
+        - epa-npdes-inspection-2017
+    - rule_id: infrastructure_scope
+      applies_to: "plant infrastructure"
+      rule: "This operational profile excludes original plant construction and decommissioning. Include operational consumables and replacements within the reporting window. Disclose that exclusion and match infrastructure treatment when comparing operational datasets."
+      source_ids:
+        - ec-environmental-footprint-2021
+boundary_abstraction:
+  declared_starting_condition: "Municipal sewage arrives at the first plant inlet meter upstream of internal returns, with external inlet streams identified"
+  starting_condition_role: "Waste requiring treatment"
+  product_classification_scope: "Centralized municipal activated sludge treatment with permitted surface-water discharge and dewatered sludge handoff"
+  recursive_input_rule: "Record received sewage as a waste input with its volume and load. The activities generating sewage and upstream collection carry their own burdens. Returned activated sludge and centrate stay within the plant balance."
+  upstream_dataset_requirement: "Link actual purchased electricity, fuels, water and each reagent to representative supply datasets. Disclose infrastructure and capital maintenance coverage separately for this operational profile."
+  disclosure: "State the inlet meter position, plant and outfall, reporting period, completion basis, operating route, geographic permit, residual handoff and excluded activities"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Municipal sewage treatment by activated sludge"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+  reference_unit: "m3"
+  required_qualifiers:
+    - plant
+    - "reporting period and catchment mix including industrial contributions"
+    - "treatment train and completion gate"
+    - "receiving water and site permit limits"
+    - "averaging periods and measured compliance"
+    - "inlet and outlet BOD5"
+    - "COD and TSS concentrations and loads"
+    - "applicable nitrogen"
+    - "phosphorus and disinfection targets and results"
+    - wet-weather
+    - "bypass and unqualified volume"
+    - "sludge wet mass"
+    - "dry solids and handoff destination"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_volume
+    applies_to: "treatment_service"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Define D as positive inlet-equivalent external sewage volume completing all required stages in the reporting period. Remove bypassed or partly treated volume and adjust for measured change in the stock of sewage awaiting completion. Count each volume once. Use inlet-equivalent volume, with a separate final discharge reconciliation."
+  - id: analyte_mass
+    applies_to: "aqueous emissions"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Match each concentration to the volume, outlet and interval it represents. Multiply concentration in mg/L by volume in m3 and by 0.001 to obtain kg. Retain the measured analyte and chemical basis."
+  - id: sludge_basis
+    applies_to: "sludge handoff"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use measured net wet shipment mass and a representative contemporaneous total-solids mass fraction. Keep wet mass and dry mass separate, with moisture, stock change and centrate returns documented."
+process_map:
+  - id: headworks
+    name: "Inlet metering and preliminary treatment"
+    inclusion: "required"
+    inclusion_condition: "Covered plant"
+    role: "External sewage receipt, screening and grit removal"
+    quantitative_reference: "per 1 m3 reference flow"
+  - id: primary
+    name: "Primary clarification"
+    inclusion: "conditional"
+    inclusion_condition: "Primary clarifier operated"
+    role: "Separate primary solids and send them to the sludge line"
+    quantitative_reference: "per 1 m3 reference flow"
+  - id: biology
+    name: "Activated sludge and secondary clarification"
+    inclusion: "required"
+    inclusion_condition: "Covered plant"
+    role: "Aeration, biological treatment and solids separation"
+    quantitative_reference: "per 1 m3 reference flow"
+  - id: discharge
+    name: "Final effluent and release control"
+    inclusion: "required"
+    inclusion_condition: "Covered plant"
+    role: "Disinfection and dechlorination where used, effluent and bypass release accounting"
+    quantitative_reference: "per 1 m3 reference flow"
+  - id: sludge
+    name: "Sludge dewatering and handoff"
+    inclusion: "required"
+    inclusion_condition: "Covered plant"
+    role: "Dewater and transfer sludge to documented receiver"
+    quantitative_reference: "per 1 m3 reference flow"
+  - id: support
+    name: "Shared plant utilities and support"
+    inclusion: "conditional"
+    inclusion_condition: "Utilities measured at plant or shared circuit"
+    role: "Count reconciled external purchases once"
+    quantitative_reference: "per 1 m3 reference flow"
+process_inventory:
+  - id: headworks
+    label: "Inlet metering and preliminary treatment"
+    inputs:
+      product:
+        []
+      waste:
+        - row_id: sewage_inlet
+          role: "Municipal sewage at plant inlet"
+          name: "Municipal sewage at plant inlet"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "This waste crosses the inlet boundary before internal recirculation."
+          amount:
+            expression: "Use the full metered external influent with source mix and load, including the portion later bypassed. Normalize the reporting-period total by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: screenings
+          role: "Screenings from municipal sewage"
+          name: "Screenings from municipal sewage"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the screened solid waste dispatched from the site."
+          amount:
+            expression: "Use net wet mass from shipment or disposal records. Record storage change and receiver, and divide the period total by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+            ranges: []
+        - row_id: grit
+          role: "Grit from municipal sewage"
+          name: "Grit from municipal sewage"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track grit separately from screenings and dewatered sludge."
+          amount:
+            expression: "Use net wet mass at handoff from weighbridge records. Record storage change and receiver, and divide the period total by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+            ranges: []
+      elementary:
+        []
+  - id: primary
+    label: "Primary clarification"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: biology
+    label: "Activated sludge and secondary clarification"
+    inputs:
+      product:
+        - row_id: ferric_chloride
+          role: "Ferric chloride solution"
+          name: "Ferric chloride solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A purchased phosphorus-removal reagent entering the covered water line."
+          amount:
+            expression: "Include only where dosed for phosphorus removal. Use metered solution consumption reconciled to tank stocks; record active fraction and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: air_nitrous_oxide
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This is an elementary release to air from plant operations."
+          amount:
+            expression: "Use representative on-site observations across the operating modes of the biological train and any other contributing source area. Report kg of nitrous oxide and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ahn-activated-sludge-n2o-2010
+                - ipcc-wastewater-2019
+            ranges: []
+        - row_id: air_methane
+          role: "Methane to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Count methane emitted within the plant, including any incoming dissolved methane that is released on site."
+          amount:
+            expression: "Assess inlet stripping, aeration and on-site solids handling separately and sum actual disjoint source areas. Divide period methane mass by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - daelman-municipal-methane-2012
+                - ipcc-wastewater-2019
+            ranges: []
+  - id: discharge
+    label: "Final effluent and release control"
+    inputs:
+      product:
+        - row_id: sodium_hypochlorite
+          role: "Sodium hypochlorite solution"
+          name: "Sodium hypochlorite solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Purchased disinfectant enters the discharge control step."
+          amount:
+            expression: "Include only if used for disinfection. Use actual solution feed after stock reconciliation, record active concentration and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+            ranges: []
+        - row_id: sodium_bisulfite_solution
+          role: "Sodium bisulfite solution"
+          name: "Sodium bisulfite solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include purchased sodium bisulfite solution only when the covered train uses that product for dechlorination. Give other reagents their own exchange identified by actual purchased form."
+          amount:
+            expression: "Use the stock-reconciled mass of purchased solution consumed by the covered train and record its active mass fraction. Exclude on-site dilution water from this reagent quantity and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-dechlorination-2000
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: treatment_service
+          role: "Municipal sewage treatment by activated sludge"
+          name: "Municipal sewage treatment by activated sludge"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "The output represents completed treatment on the inlet-equivalent basis D. Track final outfall volume as a separate measurement."
+          amount:
+            expression: "1 m3"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+                - ea-wwtw-monitoring
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: water_ammonium
+          role: "Ammonium to surface water"
+          name: "Ammonium to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual ammonium releases by receiving water and pathway, including separately monitored bypasses."
+          amount:
+            expression: "Pair discharge volumes with measured ammonium concentrations. Convert from ammonium as N only with documented species equivalence; sum interval masses and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+                - ea-wwtw-monitoring
+            ranges: []
+        - row_id: water_nitrate
+          role: "Nitrate to surface water"
+          name: "Nitrate to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record nitrate at release, before transformations in the receiving water."
+          amount:
+            expression: "Pair discharge volumes with measured nitrate concentrations. Convert from nitrate as N only with documented species equivalence; sum interval masses and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+                - ea-wwtw-monitoring
+            ranges: []
+        - row_id: water_nitrite
+          role: "Nitrite to surface water"
+          name: "Nitrite to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual nitrite at the final outfall or a separately monitored bypass. Identify the receiving compartment for each release."
+          amount:
+            expression: "Pair a nitrite-specific concentration with the matching discharge volume. Convert measured nitrite as N to nitrite ion using the molar mass ratio of NO2 to N. Sum the interval nitrite masses and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-anions-300-0
+                - epa-npdes-inspection-2017
+            ranges: []
+        - row_id: water_orthophosphate
+          role: "Orthophosphate to surface water"
+          name: "Orthophosphate to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use orthophosphate results that match the declared inventory species and identify the outfall or bypass."
+          amount:
+            expression: "Pair discharge volumes with measured orthophosphate concentrations. Convert a P basis only if it refers to orthophosphate; sum interval masses and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+                - ea-wwtw-monitoring
+            ranges: []
+        - row_id: water_hypochlorous_acid
+          role: "Hypochlorous acid to surface water"
+          name: "Hypochlorous acid to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual outfall or bypass sample supports hypochlorous acid (HOCl) as a discharged species."
+          amount:
+            expression: "Use a species-specific concentration from the discharge sample or a wastewater-validated speciation result tied to that sample. Convert the supported basis to kg HOCl with the matching discharge volume and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-dechlorination-2000
+                - epa-residual-chlorine-2015
+            ranges: []
+        - row_id: water_hypochlorite
+          role: "Hypochlorite ion to surface water"
+          name: "Hypochlorite ion to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual outfall or bypass sample supports hypochlorite ion (OCl−) as a discharged species."
+          amount:
+            expression: "Use a species-specific concentration from the discharge sample or a wastewater-validated speciation result tied to that sample. Convert the supported basis to kg OCl− with the matching discharge volume and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-dechlorination-2000
+                - epa-residual-chlorine-2015
+            ranges: []
+        - row_id: water_monochloramine
+          role: "Monochloramine to surface water"
+          name: "Monochloramine to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual outfall or bypass sample supports monochloramine (NH2Cl) as a discharged species."
+          amount:
+            expression: "Use a species-specific concentration from the discharge sample or a wastewater-validated speciation result tied to that sample. Convert the supported basis to kg NH2Cl with the matching discharge volume and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-dechlorination-2000
+                - epa-chlorination-1999
+                - epa-residual-chlorine-2015
+            ranges: []
+  - id: sludge
+    label: "Sludge dewatering and handoff"
+    inputs:
+      product:
+        - row_id: polyacrylamide
+          role: "Cationic polyacrylamide"
+          name: "Cationic polyacrylamide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A purchased flocculant dosed before mechanical dewatering."
+          amount:
+            expression: "Include only where this polymer is used. Reconcile purchased grade and stock; record active polymer mass, distinct from dilution water, and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: dewatered_sludge
+          role: "Dewatered municipal sewage sludge"
+          name: "Dewatered municipal sewage sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Dewatered sludge crosses the plant boundary as a waste at documented handoff."
+          amount:
+            expression: "Use net wet mass at handoff divided by D. Report the matching dry solids and solids fraction as basis metadata, without creating a duplicate waste exchange."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+            ranges: []
+      elementary:
+        []
+  - id: support
+    label: "Shared plant utilities and support"
+    inputs:
+      product:
+        - row_id: purchased_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "This external supply includes metered use across the covered plant processes."
+          amount:
+            expression: "Use purchased electricity reconciled to invoices and covered submeter loads for the period, including aeration and sludge handling; divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: purchased_water
+          role: "Purchased potable water"
+          name: "Purchased potable water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Purchased utility water enters the plant water balance separately from external sewage."
+          amount:
+            expression: "Include when purchased for plant operation, using attributable metered consumption divided by D; record where water enters the balance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+            ranges: []
+        - row_id: diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record purchases attributable to the plant. Record applicable direct fuel combustion emissions as separate flows."
+          amount:
+            expression: "Reconcile deliveries, transfers and stock by engine and fuel grade. Count fuel burned in covered operations plus documented attributable unburned losses once as the supply quantity. Exclude unused returns and remaining stock. Use only fuel actually burned for exhaust estimates. Record the actual fate of unburned losses separately. Convert volumes using documented fuel density and divide the supply mass by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-npdes-inspection-2017
+                - ec-environmental-footprint-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: diesel_co2_fossil
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for carbon dioxide from the fossil fraction of diesel actually burned."
+          amount:
+            expression: "Use stack measurements by operating mode, or a validated balance from fuel carbon content and oxidation with documented fossil share. Divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ghg-stationary-combustion
+            ranges: []
+        - row_id: diesel_co2_biogenic
+          role: "Biogenic carbon dioxide to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply when the burned diesel contains a documented biogenic blend fraction."
+          amount:
+            expression: "Determine biogenic carbon from blend and fuel certificates, and quantify its release separately from fossil carbon dioxide. Divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ghg-stationary-combustion
+            ranges: []
+        - row_id: diesel_ch4
+          role: "Methane to air from diesel combustion"
+          name: "Methane to air from diesel combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record exhaust methane separately from methane generated or released in the sewage train."
+          amount:
+            expression: "Use species-specific measurements or an independently reviewed matching source model. Sum attributable operating modes and divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ghg-stationary-combustion
+            ranges: []
+        - row_id: diesel_n2o
+          role: "Nitrous oxide to air from diesel combustion"
+          name: "Nitrous oxide to air from diesel combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record exhaust nitrous oxide separately from biological treatment emissions."
+          amount:
+            expression: "Use species-specific measurements or an independently reviewed matching source model, with documented aftertreatment. Divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ghg-stationary-combustion
+            ranges: []
+        - row_id: diesel_co
+          role: "Carbon monoxide to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This is the carbon monoxide released from the attributable engine exhaust."
+          amount:
+            expression: "Use carbon monoxide measurements with matching exhaust flow and duration, or an independently reviewed matching source model. Divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-diesel-2025
+            ranges: []
+        - row_id: diesel_no
+          role: "Nitric oxide to air"
+          name: "Nitric oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Model this species only when separate nitric oxide evidence supports the mass."
+          amount:
+            expression: "Use measured or separately verified speciated mass and divide by D. A total NOx-as-NO2 result alone establishes no nitric oxide mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-diesel-2025
+            ranges: []
+        - row_id: diesel_no2
+          role: "Nitrogen dioxide to air"
+          name: "Nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Distinguish true nitrogen dioxide mass from total NOx reported as nitrogen dioxide equivalents."
+          amount:
+            expression: "Use measured or separately verified speciated mass and divide by D. Where speciation cannot be established, retain the aggregate in the monitoring ledger with its reporting basis and disclose the inventory gap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-diesel-2025
+            ranges: []
+        - row_id: diesel_so2
+          role: "Sulfur dioxide to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This is the sulfur dioxide released from attributable engine operation."
+          amount:
+            expression: "Use matched stack data or an independently reviewed balance using measured diesel sulfur and documented release and retention. Divide by D."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-diesel-2025
+            ranges: []
+        - row_id: diesel_pm25
+          role: "Particulates below 2.5 micrometres to air"
+          name: "Particulates below 2.5 micrometres to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the measured exhaust particle fraction on its sampling and condensable basis."
+          amount:
+            expression: "Use matched particle mass measurements or an independently reviewed compatible source estimate and divide by D. Avoid overlap with another particle fraction or total."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-diesel-2025
+            ranges: []
+allocation_rules:
+  - rule_id: single_service
+    applies_to: "covered plant or separable train"
+    rule: "Assign all attributable operating inputs and direct releases to the one treatment service. Effluent discharged to the environment and dewatered sludge transferred as waste do not provide co-product allocation bases."
+    source_ids:
+      - epa-npdes-inspection-2017
+      - ec-environmental-footprint-2021
+  - rule_id: shared_burdens
+    applies_to: "shared meters and common equipment"
+    rule: "Subdivide using direct meter, batch or work-order records first. For unavoidable shared use, document a physical driver for each burden, such as pump duty at measured flow and head or aeration energy based on measured blower duty or oxygen demand. Reconcile partitions to the site total and test material uncertainty. Use a simple volume share only for demonstrated volume-driven burdens. Exclude sites with a material distinct product or service whose burdens and releases cannot be separated with these rules."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - epa-npdes-inspection-2017
+  - rule_id: no_substitution
+    applies_to: "effluent, sludge, screenings and grit"
+    rule: "Report destination and quantities at handoff. Keep any claimed recovery, substituted water, fertilizer, energy or avoided disposal outside the service inventory."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - ipcc-wastewater-2019
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_water_ledger
+      process_id: "headworks"
+      flow_role: "Hydraulic monitoring ledger"
+      record_type: "Calibrated totalizers, tank level and event logs"
+      raw_fields: "meter ID and location; cumulative readings and timestamp; operating route; external inflow and bypass path; final discharge; imported water; liquid stock change; timestamped meter faults"
+      collection_method: "Validate meter placement and exclusion of internal returns. Use coincident totalizer differences with reset handling. Where an inlet meter includes returns, quantify and subtract the metered return volume for the same intervals. Distinguish bypass points upstream of each downstream meter to prevent duplicate counting."
+      unit: "m3"
+      frequency: "Continuous metering and event logs, with daily reconciliation"
+      temporal_coverage: "Full declared period"
+      site_scope: "Inlet, connecting treatment lines, bypass points, storage and discharge"
+      aggregation_rule: "Sum contemporaneous external volumes by path and reconcile to completed service and discharge separately"
+      quality_evidence: "Meter calibration and uncertainty, time alignment, gap and bypass event logs, stock reconciliation"
+    - protocol_id: cp_water_quality
+      process_id: "discharge"
+      flow_role: "Paired influent, effluent and bypass quality"
+      record_type: "Laboratory analysis, process sampling and permit monitoring"
+      raw_fields: "point, time and sampled interval; representative volume; method, parameter and chemical basis; concentration; reporting limit; permit averaging basis; compliance result"
+      collection_method: "Use validated methods and flow-proportional composites where compatible with the analyte and permit. Record representative instantaneous samples separately when required. For reactive chlorine residuals, sample the actual release after any on-site dechlorination, or at the actual bypass. Record the method, sample-to-analysis time, and conditions needed for speciation, such as pH and temperature when the method requires them. Use validated short holding times and pair each result only with the volume it represents. For bypasses use event-specific monitoring or a documented site-specific estimate with uncertainty and known basis."
+      unit: "mg/L and m3, permit-specific units"
+      frequency: "Permit frequency and representative event coverage"
+      temporal_coverage: "Align to metered volumes and disclose unsampled intervals"
+      site_scope: "Inlet before internal returns, final outlet and each actual bypass release"
+      aggregation_rule: "Derive matched load totals and separately reproduce the permit statistic. Report the sampling coverage and uncertainty"
+      quality_evidence: "Chain of custody, controls and detection limits, flow and sampling alignment, monitored/estimated distinction"
+    - protocol_id: cp_sludge_ledger
+      process_id: "sludge"
+      flow_role: "Residual delivery and solids ledger"
+      record_type: "Scale tickets, receiver receipts, solids tests and storage logs"
+      raw_fields: "shipment identifier and date; gross and tare; residual type; receiving party; representative total-solids fraction; opening and closing wet mass and solids; centrate"
+      collection_method: "Match dispatch and receipt; pair each shipment or justified group with representative solids samples. Check weighing controls and establish period stock changes separately."
+      unit: "kg wet, kg dry solids, kg solids/kg wet"
+      frequency: "Every handoff, with representative solids testing and stock checks"
+      temporal_coverage: "Full declared period"
+      site_scope: "Plant handoff and in-plant stocks"
+      aggregation_rule: "Sum net wet transfers and corresponding dry solids by residual, keeping units and bulk returned liquid separate"
+      quality_evidence: "Scale calibration, shipment closure, samples, report moisture and stock change"
+    - protocol_id: cp_site_inputs
+      process_id: "support"
+      flow_role: "Utility and chemical activity ledger"
+      record_type: "Invoices, calibrated meters, operating hours, dosing and stores records"
+      raw_fields: "meter and circuit; material or fuel grade; readings and timestamps; shipments and stock; solution density and active fraction; operating logs and meter uncertainty"
+      collection_method: "Reconcile total purchases to submetered process demands and actual inventory change. Record which chemicals enter which train; document solution versus active basis."
+      unit: "kWh, kg, m3"
+      frequency: "Continuous or shift use logs, plus reconciliation each billing or stock period"
+      temporal_coverage: "Full declared period"
+      site_scope: "Covered train and attributed site services"
+      aggregation_rule: "Sum actual consumption by material or utility, subtract separately measured out-of-scope use, and normalize by D"
+      quality_evidence: "Calibration, invoice and meter closure, active-strength certificate, process subdivision records"
+    - protocol_id: cp_air_campaign
+      process_id: "biology"
+      flow_role: "Direct process release monitoring"
+      record_type: "Gas concentration and extraction flow records or surface flux campaigns"
+      raw_fields: "source area; timestamp and operating mode; species and chemical basis; concentration and exhaust flow or flux and representative area; background; operating duration; data coverage"
+      collection_method: "Cover significant treatment and handling sources across representative conditions, including wet weather and upset modes where material. Pair concentration with gas flow, or flux with area, and account for background and coverage. Use independently reviewed, route- and site-specific estimates only when direct coverage is inadequate."
+      unit: "kg per species"
+      frequency: "Continuous or repeated mode-specific campaigns"
+      temporal_coverage: "Report represented period and uncovered modes"
+      site_scope: "Inlet, activated sludge tanks, clarification and sludge handling where applicable"
+      aggregation_rule: "Integrate source measurements over matched durations, transparently extend supported strata, and sum without overlap"
+      quality_evidence: "Instrument calibration and blanks, area/mode coverage, uncertainty and documented model provenance"
+    - protocol_id: cp_diesel_ledger
+      process_id: "support"
+      flow_role: "Stationary engine operation and exhaust monitoring"
+      record_type: "Fuel meters, duty logs, fuel certificates and source tests"
+      raw_fields: "engine, rating and exhaust controls; duty and runtime by event; consumed fuel, carbon origin and sulfur; exhaust volume and pollutant mass or concentration; reporting basis"
+      collection_method: "Reconcile fuel burned by covered engines with deliveries, transfers, returns, stock changes and documented noncombustion losses. Use only the burned fuel as exhaust activity. Include routine runs, tests and outages. Prefer pollutant-specific source tests or compatible continuous measurements. Any estimate needs independent review for matching engine, fuel, load, controls, species and units."
+      unit: "kg fuel and kg per pollutant"
+      frequency: "Each run or event with representative source tests"
+      temporal_coverage: "Full declared period"
+      site_scope: "Attributable stationary generators and pumps"
+      aggregation_rule: "Reconcile engine-level fuel totals. Sum exhaust loads by source, species and operating mode. Normalize attributable mass by D."
+      quality_evidence: "Engine and fuel records, measured or estimated coverage, applicability evidence and uncertainty"
+  calculation_rules:
+    - id: completed_volume
+      applies_to: "treatment service"
+      rule: "D = external sewage inlet volume less externally released or transferred unfinished sewage and less the increase in stored unfinished sewage, all on an inlet-equivalent basis. Trace separately metered diversions so any volume re-treated and completed in the period contributes only once. Exclude utility water and internal recycle from D."
+      inputs:
+        - "Inlet and side-stream meter totals"
+        - "route logs and unfinished influent-equivalent stock change"
+      output: "Positive completed external sewage volume D (m3)"
+      source_ids:
+        - epa-npdes-inspection-2017
+    - id: hydraulic_closure
+      applies_to: "water ledger"
+      rule: "Reconcile external sewage and imported water plus other documented water inputs such as precipitation against final outfall discharge, bypass to environment, other external liquid transfers, water leaving in wet residuals, evaporation and the increase in total in-plant liquid stock. Cancel internal returns and document the closure residual and limits supported by meter and estimation uncertainties."
+      inputs:
+        - "Matched interval meter volumes"
+        - stock
+        - "water in residuals"
+        - "any estimated rain and evaporation volumes"
+      output: "Water closure residual (m3), with uncertainty"
+      source_ids:
+        - epa-npdes-inspection-2017
+    - id: discharge_load
+      applies_to: "each measured analyte"
+      rule: "Add interval loads, each equal to 0.001 times concentration (mg/L) times representative volume (m3). For summary concentration divide total load by corresponding volume and convert units. Derive inlet minus outlet load only over matching representative periods, accounting for bypass and storage when material. Report removal as a diagnostic rather than an elementary emission or credit. Convert analyte basis with documented stoichiometry and analytical equivalence only. Keep units as reported until the method supports a conversion. Use the actual receiving compartment, including freshwater when documented."
+      inputs:
+        - "Paired sample and volume"
+        - "chemical basis"
+        - "reporting limit"
+        - "outlet and bypass labels"
+      output: "Mass of measured analyte by disjoint release to water (kg), with measured/estimated share"
+      source_ids:
+        - epa-npdes-inspection-2017
+        - ea-wwtw-monitoring
+        - epa-anions-300-0
+        - epa-residual-chlorine-2015
+    - id: sludge_dry_solids
+      applies_to: "each sludge shipment"
+      rule: "Net wet mass equals gross less tare. Dry solids mass equals net wet mass multiplied by the matching dry-solids mass fraction. Calculated water mass equals wet mass less dry solids mass. Reconcile opening stock, produced solids and closing stock against handoff quantities by residual type. Convert residual water mass to volume only with a documented appropriate density."
+      inputs:
+        - "Weighing record"
+        - "total-solids measurements and stock records"
+      output: "Wet and dry masses (kg), moisture basis and reconciliation for the same shipments"
+      source_ids:
+        - epa-npdes-inspection-2017
+    - id: service_normalization
+      applies_to: "external exchanges"
+      rule: "Divide each attributable reporting-period exchange amount in its declared unit by D for the same period and boundary. Sum row and event contributions before normalizing. Retain signed balance adjustments in the ledger and the actual exchange directions in the inventory."
+      inputs:
+        - "Reporting-period values"
+        - "overhead splits"
+        - "volume D"
+      output: "Exchange amount per 1 m3 reference flow"
+      source_ids:
+        - epa-npdes-inspection-2017
+        - ec-environmental-footprint-2021
+  data_quality_requirements:
+    - id: completeness_window
+      applies_to: "all exchanges"
+      requirement: "Reconcile date ranges, flow path and plant scope. Record missing observations, substitutions, uncertainty and limits on representative operation. Revisit balances that exceed tolerance based on meter and measurement uncertainty, before comparison."
+      evidence: "Meter checks and balance ledger, uncertainty rationale, coverage table"
+    - id: actual_releases
+      applies_to: "air and water"
+      requirement: "Include actual direct releases during normal operation and site events. Distinguish true zero, below reporting limit, estimated value and unknown. An unobserved emission is a data gap. Record direct plant releases separately from greenhouse gases formed after discharge in receiving waters. A measured dissolved constituent at the outfall and greenhouse gas formation downstream represent distinct quantities. Keep any downstream calculation in its own ledger with its own measured load and model scope. National or other plant default factors cannot establish site emissions."
+      evidence: "Validated tests, calibration, route-specific evidence and uncertainty or explicit gap"
+    - id: chemical_identity
+      applies_to: "effluent and bypass"
+      requirement: "Preserve the original method and basis, including nitrite as N and residual chlorine as chlorine equivalents where reported. For each release, interval and receiving compartment, assign each measured mass once. Combined nitrate plus nitrite, total nitrogen, total phosphorus and total/free/combined residual chlorine are method-defined aggregates. Use a compatible aggregate inventory exchange only when its definition and unit match the assay and the selected inventory method. With constituent exchanges, omit the covering aggregate except for a verified disjoint remainder supported by that method. Keep unsupported aggregates as monitoring results. Do not estimate residual from dosing. A total, free or combined residual result alone or an assumed composition cannot determine the mass of an individual chlorine species. BOD5, COD and TSS remain performance indicators unless the inventory method provides a compatible nonoverlapping exchange."
+      evidence: "Original assay and units, site-specific species evidence, compartment, supported conversion and aggregate coverage check"
+    - id: gross_burdens
+      applies_to: "purchased inputs and outputs"
+      requirement: "Record direct fossil and biogenic carbon dioxide separately where applicable, with evidence of origin. Preserve direct combustion emissions separately from fuel supply; report actual other material elementary emissions individually. Keep off-site disposal, recovery scenarios and their results separate. Screen stationary engine tests and emergency operation from dated logs, and disclose pollutant coverage gaps. Use no unverified generic combustion factor."
+      evidence: "Consumption reconciliation, engine logs, source tests and waste handoff records"
+validation_rules:
+  - rule_id: service_identity
+    applies_to: "reference and metadata"
+    rule: "Require one service product output of 1 m3, exact treatment route, identified inlet and outfall, positive D, permit conditions and actual status, reporting period, and all required qualifiers."
+    source_ids:
+      - unsd-cpc3-2025
+      - epa-npdes-inspection-2017
+      - ea-wwtw-monitoring
+  - rule_id: volume_and_load
+    applies_to: "water ledger and discharges"
+    rule: "Reject mismatched interval or site numerators and denominators. Reconcile bypass, stock changes and final outfall separately and flag unresolved residuals or dilution treated as pollutant removal. Require paired volumes and concentrations, with compatible chemical basis and stated treatment of censored data."
+    source_ids:
+      - epa-npdes-inspection-2017
+      - ea-wwtw-monitoring
+  - rule_id: handoff_basis
+    applies_to: "screenings, grit and sludge"
+    rule: "Verify accepted quantities, wet/dry distinction and traceable receiver. Where available, dry solids and water must sum to wet sludge mass for the same handoff. Reject duplicate wet and dry waste exchanges."
+    source_ids:
+      - epa-npdes-inspection-2017
+  - rule_id: emission_evidence
+    applies_to: "air, water and bypass releases"
+    rule: "Flag missing or nonrepresentative monitoring and unsupported estimates. Confirm compartment and chemical basis, and prevent duplicate coverage between permit analytics or separate release points. Verify that each chlorine species has sample-specific evidence from the actual discharge and that any chlorine-equivalent conversion matches the reported species and method. Mark the affected coverage as incomplete when evidence remains unresolved."
+    source_ids:
+      - epa-npdes-inspection-2017
+      - ipcc-wastewater-2019
+      - ahn-activated-sludge-n2o-2010
+      - daelman-municipal-methane-2012
+      - epa-residual-chlorine-2015
+  - rule_id: transfer_and_allocation
+    applies_to: "wastewater, shared services and waste outputs"
+    rule: "Reject inherited sewage-generation burdens, unexplained sharing, upstream sewer operation within this plant inventory, and downstream avoided-burden credits. Verify treatment utilities and plant emissions are attributed once."
+    source_ids:
+      - epa-npdes-inspection-2017
+      - ec-environmental-footprint-2021
+published_dataset_profile:
+  dataset_role: "Plant-operation inventory for one qualified municipal sewage treatment service, with background links for purchased inputs"
+  downstream_use: "Associate the service with documented waste delivery at the same boundary and compatible sewage load and treatment requirement"
+  allowed_use: "Operational treatment modelling for comparable routes, loads, quality, discharge and sludge management boundaries"
+  excluded_use: "Sewer network and septic services, full collection-to-disposal systems, reclaimed water product accounting, permit certification or unspecified generic sewage treatment"
+  required_metadata: "Reference qualifiers, service and waste handoff definitions, collection period, closed volume and solids evidence, allocation and background links"
+  required_quality_disclosure: "Compliance and bypass events, completeness of monitoring, treatment of detection limits and missing data, uncertainty, and omitted infrastructure or emissions coverage"
+  update_trigger: "Change to influent mix, outfall or permit, treatment or sludge route, significant direct emissions evidence, or representative operating conditions"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, p. 513](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Inclusion/exclusion of 94110 and neighboring 94120; basis for narrower classification reference"
+  - id: "epa-npdes-inspection-2017"
+    type: "official_guidance"
+    reference: "[U.S. EPA, NPDES Compliance Inspection Manual (2017), chapters 4–7 and 10](https://www.epa.gov/compliance/compliance-inspection-manual-national-pollutant-discharge-elimination-system)"
+    used_for: "Treatment and sludge process boundaries, calibrated flow measurement, sampling and records. Use the actual site permit for requirements."
+  - id: "ea-wwtw-monitoring"
+    type: "official_guidance"
+    reference: "[Environment Agency, Waste water treatment works: treatment, monitoring and compliance limits](https://www.gov.uk/government/publications/waste-water-treatment-works-treatment-monitoring-and-compliance-limits/waste-water-treatment-works-treatment-monitoring-and-compliance-limits)"
+    used_for: "Report both concentration and load basis and actual jurisdictional compliance; do not transfer England-specific limits"
+  - id: "epa-anions-300-0"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Method 300.0, revision 2.1, §§1 and 8 and Table 1A](https://www.epa.gov/sites/default/files/2015-08/documents/method_300-0_rev_2-1_1993.pdf)"
+    used_for: "Distinguish nitrite as N, nitrate as N and combined results, and establish wastewater test basis and sample handling."
+  - id: "epa-chlorination-1999"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Wastewater Technology Fact Sheet: Chlorine Disinfection, EPA 832-F-99-062, Design Criteria](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100EKRQ.TXT)"
+    used_for: "Identify possible chloramine species in chlorinated wastewater. Site speciation still depends on discharge evidence."
+  - id: "epa-dechlorination-2000"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Wastewater Technology Fact Sheet: Dechlorination, EPA 832-F-00-022, Applicability and Chemistry of Dechlorination by Sulfonation](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1001L40.TXT)"
+    used_for: "Identify conditional reagent inputs and possible residual species in wastewater. Use actual release measurements after on-site controls."
+  - id: "epa-residual-chlorine-2015"
+    type: "official_guidance"
+    reference: "[U.S. EPA Region 4, Field Screening of Total Residual Chlorine, SESDPROC-112-R4, §§3.1 and 3.3](https://www.epa.gov/sites/default/files/2015-10/documents/field_screening_of_total_resid_chlorine112_af.r4.pdf)"
+    used_for: "Distinguish aggregate free, combined and total residual chlorine results and document the collection-to-analysis time. Screening aggregates alone cannot identify individual species."
+  - id: "ipcc-wastewater-2019"
+    type: "official_guidance"
+    reference: "[IPCC, 2019 Refinement, Volume 5, Chapter 6: Wastewater Treatment and Discharge](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf)"
+    used_for: "Identify direct methane and nitrous oxide pathways and distinguish plant from discharge-related processes. National factors are not prescribed for plant inventories."
+  - id: "ahn-activated-sludge-n2o-2010"
+    type: "literature"
+    reference: "[Ahn et al. (2010), U.S. activated sludge nitrous oxide monitoring survey](https://doi.org/10.1021/es903845y)"
+    used_for: "Full-scale activated sludge evidence of variable nitrous oxide release; assess operation-specific emissions"
+  - id: "daelman-municipal-methane-2012"
+    type: "literature"
+    reference: "[Daelman et al. (2012), Methane emission during municipal wastewater treatment](https://doi.org/10.1016/j.watres.2012.04.024)"
+    used_for: "Full-scale evidence of dissolved methane release in treatment; the study included digestion and gives no transferable plant intensity to this route"
+  - id: "ec-environmental-footprint-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, section 4.5](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021H2279R%2801%29)"
+    used_for: "Subdivision and causal physical allocation principles; this PCR defines its own operational gate and waste handoff treatment"
+  - id: "epa-ghg-stationary-combustion"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Greenhouse Gas Inventory Guidance: Direct Emissions from Stationary Combustion Sources](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101AWWT.TXT)"
+    used_for: "Direct fuel-combustion greenhouse gas accounting, including carbon origin and fuel- or measurement-based quantification; no default factor is prescribed"
+  - id: "epa-ap42-diesel-2025"
+    type: "official_guidance"
+    reference: "[U.S. EPA, AP-42, sections 3.3 and 3.4, April 2025](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0)"
+    used_for: "Identify stationary diesel exhaust species, particulate fractions and effects of engine class, controls and fuel. Aggregate pollutant measurements do not infer chemical species."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:820ec129300bea5ce855f1ffa5fe081019ea709add18ad8445eb088e68b051a2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5627"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5627
+          line: 61
+          column: 1
+        end:
+          offset: 8756
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Municipal sewage arrives at the first plant inlet meter upstream of internal returns, with external inlet streams identified |\n| starting_condition_role | Waste requiring treatment |\n| product_classification_scope | Centralized municipal activated sludge treatment with permitted surface-water discharge and dewatered sludge handoff |\n| recursive_input_rule | Record received sewage as a waste input with its volume and load. The activities generating sewage and upstream collection carry their own burdens. Returned activated sludge and centrate stay within the plant balance. |\n| upstream_dataset_requirement | Link actual purchased electricity, fuels, water and each reagent to representative supply datasets. Disclose infrastructure and capital maintenance coverage separately for this operational profile. |\n| disclosure | State the inlet meter position, plant and outfall, reporting period, completion basis, operating route, geographic permit, residual handoff and excluded activities |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| wastewater_start | plant and sewage input | Open the foreground at the plant inlet. Exclude prior sewer pumping, external pretreatment and the life cycle burdens of activities that generated the sewage. Preserve incoming mass loads and record releases occurring within the plant boundary. | `unsd-cpc3-2025`, `epa-npdes-inspection-2017` |\n| treatment_exit | water line and sludge line | Include actual operations through compliant or noncompliant discharges at the declared outfall and segregated bypass points, and through on-site handling and handoff of sludge, screenings and grit. Keep off-site storage, transport after handoff, disposal, use and downstream emissions outside this service. | `epa-npdes-inspection-2017`, `ipcc-wastewater-2019` |\n| event_boundary | site and reporting period | Keep plant-caused bypass and off-spec releases as separately characterized site emissions and retain their operating burdens in plant-period totals. Route bypassed volume outside the denominator. Include off-spec flow that completes the required train in the measured activity total and disclose it separately. Only independently measured strata with matched resources, volumes and emissions can support a separate quality-qualified profile. | `epa-npdes-inspection-2017`, `ea-wwtw-monitoring` |\n| internal_returns | recirculation and temporary storage | Reconcile return activated sludge, internal mixed liquor recycle and centrate in process balances; cancel paired internal transfers from total external exchanges. Include energy and materials consumed to circulate them. | `epa-npdes-inspection-2017` |\n| infrastructure_scope | plant infrastructure | This operational profile excludes original plant construction and decommissioning. Include operational consumables and replacements within the reporting window. Disclose that exclusion and match infrastructure treatment when comparing operational datasets. | `ec-environmental-footprint-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 49
+          text: "# Municipal sewage treatment by activated sludge"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5627
+              line: 61
+              column: 1
+            end:
+              offset: 5648
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30194"
+      family: "allocation"
+      span:
+        start:
+          offset: 30194
+          line: 573
+          column: 1
+        end:
+          offset: 31564
+          line: 581
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| single_service | covered plant or separable train | Assign all attributable operating inputs and direct releases to the one treatment service. Effluent discharged to the environment and dewatered sludge transferred as waste do not provide co-product allocation bases. | `epa-npdes-inspection-2017`, `ec-environmental-footprint-2021` |\n| shared_burdens | shared meters and common equipment | Subdivide using direct meter, batch or work-order records first. For unavoidable shared use, document a physical driver for each burden, such as pump duty at measured flow and head or aeration energy based on measured blower duty or oxygen demand. Reconcile partitions to the site total and test material uncertainty. Use a simple volume share only for demonstrated volume-driven burdens. Exclude sites with a material distinct product or service whose burdens and releases cannot be separated with these rules. | `ec-environmental-footprint-2021`, `epa-npdes-inspection-2017` |\n| no_substitution | effluent, sludge, screenings and grit | Report destination and quantities at handoff. Keep any claimed recovery, substituted water, fertilizer, energy or avoided disposal outside the service inventory. | `ec-environmental-footprint-2021`, `ipcc-wastewater-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 49
+          text: "# Municipal sewage treatment by activated sludge"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30194
+              line: 573
+              column: 1
+            end:
+              offset: 30234
+              line: 573
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_44804"
+      family: "validation"
+      span:
+        start:
+          offset: 44804
+          line: 615
+          column: 1
+        end:
+          offset: 46933
+          line: 625
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| service_identity | reference and metadata | Require one service product output of 1 m3, exact treatment route, identified inlet and outfall, positive D, permit conditions and actual status, reporting period, and all required qualifiers. | `unsd-cpc3-2025`, `epa-npdes-inspection-2017`, `ea-wwtw-monitoring` |\n| volume_and_load | water ledger and discharges | Reject mismatched interval or site numerators and denominators. Reconcile bypass, stock changes and final outfall separately and flag unresolved residuals or dilution treated as pollutant removal. Require paired volumes and concentrations, with compatible chemical basis and stated treatment of censored data. | `epa-npdes-inspection-2017`, `ea-wwtw-monitoring` |\n| handoff_basis | screenings, grit and sludge | Verify accepted quantities, wet/dry distinction and traceable receiver. Where available, dry solids and water must sum to wet sludge mass for the same handoff. Reject duplicate wet and dry waste exchanges. | `epa-npdes-inspection-2017` |\n| emission_evidence | air, water and bypass releases | Flag missing or nonrepresentative monitoring and unsupported estimates. Confirm compartment and chemical basis, and prevent duplicate coverage between permit analytics or separate release points. Verify that each chlorine species has sample-specific evidence from the actual discharge and that any chlorine-equivalent conversion matches the reported species and method. Mark the affected coverage as incomplete when evidence remains unresolved. | `epa-npdes-inspection-2017`, `ipcc-wastewater-2019`, `ahn-activated-sludge-n2o-2010`, `daelman-municipal-methane-2012`, `epa-residual-chlorine-2015` |\n| transfer_and_allocation | wastewater, shared services and waste outputs | Reject inherited sewage-generation burdens, unexplained sharing, upstream sewer operation within this plant inventory, and downstream avoided-burden credits. Verify treatment utilities and plant emissions are attributed once. | `epa-npdes-inspection-2017`, `ec-environmental-footprint-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 238
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 49
+          text: "# Municipal sewage treatment by activated sludge"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 44804
+              line: 615
+              column: 1
+            end:
+              offset: 44826
+              line: 615
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "wastewater_start"
+      identity_kind: "explicit"
+      unit_id: "normative_5627"
+      source_span:
+        start:
+          offset: 6806
+          line: 76
+          column: 1
+        end:
+          offset: 7146
+          line: 76
+          column: 341
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "treatment_exit"
+      identity_kind: "explicit"
+      unit_id: "normative_5627"
+      source_span:
+        start:
+          offset: 7147
+          line: 77
+          column: 1
+        end:
+          offset: 7557
+          line: 77
+          column: 411
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "event_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_5627"
+      source_span:
+        start:
+          offset: 7558
+          line: 78
+          column: 1
+        end:
+          offset: 8100
+          line: 78
+          column: 543
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "internal_returns"
+      identity_kind: "explicit"
+      unit_id: "normative_5627"
+      source_span:
+        start:
+          offset: 8101
+          line: 79
+          column: 1
+        end:
+          offset: 8411
+          line: 79
+          column: 311
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "infrastructure_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5627"
+      source_span:
+        start:
+          offset: 8412
+          line: 80
+          column: 1
+        end:
+          offset: 8754
+          line: 80
+          column: 343
+    - pointer: "/allocation_rules/0"
+      rule_id: "single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_30194"
+      source_span:
+        start:
+          offset: 30307
+          line: 577
+          column: 1
+        end:
+          offset: 30643
+          line: 577
+          column: 337
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_burdens"
+      identity_kind: "explicit"
+      unit_id: "normative_30194"
+      source_span:
+        start:
+          offset: 30644
+          line: 578
+          column: 1
+        end:
+          offset: 31278
+          line: 578
+          column: 635
+    - pointer: "/allocation_rules/2"
+      rule_id: "no_substitution"
+      identity_kind: "explicit"
+      unit_id: "normative_30194"
+      source_span:
+        start:
+          offset: 31279
+          line: 579
+          column: 1
+        end:
+          offset: 31562
+          line: 579
+          column: 284
+    - pointer: "/validation_rules/0"
+      rule_id: "service_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_44804"
+      source_span:
+        start:
+          offset: 44899
+          line: 619
+          column: 1
+        end:
+          offset: 45209
+          line: 619
+          column: 311
+    - pointer: "/validation_rules/1"
+      rule_id: "volume_and_load"
+      identity_kind: "explicit"
+      unit_id: "normative_44804"
+      source_span:
+        start:
+          offset: 45210
+          line: 620
+          column: 1
+        end:
+          offset: 45623
+          line: 620
+          column: 414
+    - pointer: "/validation_rules/2"
+      rule_id: "handoff_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_44804"
+      source_span:
+        start:
+          offset: 45624
+          line: 621
+          column: 1
+        end:
+          offset: 45909
+          line: 621
+          column: 286
+    - pointer: "/validation_rules/3"
+      rule_id: "emission_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_44804"
+      source_span:
+        start:
+          offset: 45910
+          line: 622
+          column: 1
+        end:
+          offset: 46562
+          line: 622
+          column: 653
+    - pointer: "/validation_rules/4"
+      rule_id: "transfer_and_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_44804"
+      source_span:
+        start:
+          offset: 46563
+          line: 623
+          column: 1
+        end:
+          offset: 46931
+          line: 623
+          column: 369
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5627"
+      source_span:
+        start:
+          offset: 5627
+          line: 61
+          column: 1
+        end:
+          offset: 5648
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5627"
+      source_span:
+        start:
+          offset: 5676
+          line: 65
+          column: 1
+        end:
+          offset: 6733
+          line: 72
+          column: 181
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30194"
+      source_span:
+        start:
+          offset: 30194
+          line: 573
+          column: 1
+        end:
+          offset: 30234
+          line: 573
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_44804"
+      source_span:
+        start:
+          offset: 44804
+          line: 615
+          column: 1
+        end:
+          offset: 44826
+          line: 615
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:820ec129300bea5ce855f1ffa5fe081019ea709add18ad8445eb088e68b051a2"
+  generated_content_sha256: "sha256:56b575e7acebe02e905b16249cdc334cdada09261fdd8f8c42dda3b0ff4ef531"

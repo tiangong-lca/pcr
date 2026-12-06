@@ -1,10 +1,1395 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88904"
-  title: "Musical instrument manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.musical-instrument-manufacturing-services"
+  classification_refs: "CPC 3.0 Musical instrument manufacturing services, narrower route. See the manifest and unsd-cpc3-2025."
+  covered_products: "Fee fabrication of a new non-electrified, solid-wood, flat-top, six-string steel-string acoustic guitar from the customer's evidenced principal set of prepared tonewood blanks."
+  excluded_products: "Manufacture for sale, sale or resale of guitars or parts, raw wood preparation, incomplete manufacture, limited personalization, repair or tuning of an existing guitar, separate electronics installation and other instrument constructions."
+  representative_product: "One customer-owned flat-top steel-string acoustic guitar fabricated from identified prepared solid-wood soundboard, back, side and neck blanks and first accepted at the maker's workshop gate."
+  production_route: "Record intake and conditioning, body and neck fabrication from the blanks, assembly and finishing, then first stringing, setup, verification and authorized same-order handback."
+  market_state: "Completed fee-based workshop service at first accepted handback of the complete playable guitar, with the owner's physical instrument recorded separately."
+functional_unit:
+  what: "Complete paid fabrication of the customer's specified new steel-string acoustic guitar."
+  how_much: "Fabrication service for one uniquely identified guitar first accepted and handed back under the same work order."
+  how_well: "Meet the signed build specification and release checklist. Verify the agreed body, neck and soundboard construction and dimensions, structural integrity, finish, full stringing, tuning and observed playability before handback."
+  how_long_or_cycle: "One order cycle from documented intake of the prepared principal wood set through first accepted workshop handback, including assigned setup, trials and corrective work before release."
+  reference_flow_link: "completed_guitar_fabrication"
+system_boundary:
+  rules:
+    - rule_id: b_custody
+      applies_to: "contract_guitar_build"
+      rule: "Include actual receipt checks and attributable acclimation, storage and in-shop moves of the identified blanks. Verify continuity of customer title, separate fabrication fee and principal material set from the same job. Exclude forestry, sawmilling, rough-wood preparation and transport before workshop intake."
+      source_ids:
+        - unsd-cpc3-2025
+        - worland-ordering
+        - wilborn-corkage
+    - rule_id: b_conversion
+      applies_to: "contract_guitar_build"
+      rule: "Include actual shaping and bending, soundboard and body assembly, neck making, joining, fretwork, finishing and curing, and first stringing, setup and play check. Include attributable jigs or consumable use, extraction and ventilation during those operations, actual pre-release rework and drying or cure within the workshop. Record externally performed integral steps in the same model with a separate provider interface and one burden."
+      source_ids:
+        - savino-acoustic-build
+        - martin-first-setup
+        - epa-coating-records
+    - rule_id: b_gate
+      applies_to: "completed_guitar_fabrication; accepted_guitar_return"
+      rule: "End at the workshop when the identified, complete, playable instrument meets the agreed checklist and first acceptance and actual release into the customer's or authorized recipient's custody are evidenced. If approval and physical release are at different times, record both and date the completed event at the later time. Exclude downstream dispatch, transit, independent protective cases sold separately, use and later service. Include only packaging actually consumed in achieving the agreed gate."
+      source_ids:
+        - martin-first-setup
+        - unsd-cpc3-2025
+    - rule_id: b_actual_exchanges
+      applies_to: "contract_guitar_build"
+      rule: "Use individual flows for actual materials, purchased utilities, dissipative releases and residuals. Separate collected clean wood, finish-contaminated dust, independently discarded coating, container or filter waste, article returns and proven net air releases. Link treatment beyond the gate through the actual residual destination."
+      source_ids:
+        - fpl-moisture-2021
+        - epa-coating-records
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Prepared principal tonewood blanks enter documented workshop custody with order, title, species, lot and condition identified. Stock is ready for instrument-scale fitting after any in-shop acclimation."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "The specified first full guitar build is a narrower part of the broader fee-based musical instrument manufacturing service."
+  recursive_input_rule: "Treat in-shop preassembly, temporary staging, remanufactured components, rework and verified internal reuse as linked activities within the order or recipient order. Carry forward already incurred burdens once. The same guitar manufacture may enter as a purchased service only for a documented distinct upstream instance with an explicit interface and without duplicated foreground activities."
+  upstream_dataset_requirement: "Retain material quantities and provenance for owner stock and the finished instrument. Link original owner wood supply and pre-intake logistics in the customer's downstream product model. Link provider-supplied attributable electricity, components, consumables and residual-treatment interfaces to the service. In a combined model represent each upstream chain and treatment once."
+  disclosure: "Identify the work order, title and fee, actual input specification and supply split, workshop and gates, finish and controls, planned and actual process, measured losses, residual fates, rework and any attribution, exclusions and gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed contract fabrication service for a steel-string acoustic guitar"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "order and instrument identity"
+    - "fabrication fee and input and output title"
+    - "principal set and proof of principal role"
+    - "workshop and dates"
+    - "lot and provenance with species and preparation state"
+    - "ownership of additional components"
+    - "body and neck specifications with strings and finish"
+    - "checklist revision and readiness for play"
+    - "first acceptance and workshop handback evidence"
+    - "matched cohort with failed orders and work in progress"
+    - "measurement coverage for energy and for residuals and emissions"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item
+    applies_to: "completed_guitar_fabrication"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique qualifying order and instrument once at first documented positive acceptance and authorized workshop handback. Keep failed starts, provisional approvals, duplicate inspections, rework, cancelled jobs and incomplete work out of Q. Require positive Q for a per-item result."
+  - id: wood_measurement
+    applies_to: "blanks, installed wood, offcuts and dust"
+    required_property_ref:
+      name: "Mass and moisture"
+      uuid: ""
+    required_unit: "kg, %"
+    rule: "Take tared net masses and document species, lot, moisture method and basis. With dry-basis moisture fraction u, dry-equivalent wood mass is net wood mass divided by (1 + u). Convert percentages to fractions. Use a measured wood fraction for mixed or coated material before assigning dry wood and retain measured gross waste mass separately. [fpl-moisture-2021]"
+  - id: ingredient_measurement
+    applies_to: "adhesive and finishing"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use as-issued and returned masses and current formulation evidence. Convert volume only with measured or formulation-specific density at the applicable state. Reconcile application, residue and stock before assigning material-specific emissions. [fpl-adhesives-2021; epa-coating-records]"
+  - id: electricity_measurement
+    applies_to: "workshop_ac"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record metered interval electricity once. When a recipient requires MJ, use 1 kWh = 3.6 MJ once and retain the original meter records and energy units."
+  - id: matched_denominator
+    applies_to: "inventory numerator"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Sum attributable raw quantities for the same workshop, route and matched cohort and divide each numerator once by Q. Keep custody mass on the actual physical basis."
+process_map:
+  - id: contract_guitar_build
+    name: "Contract guitar fabrication and first accepted handback"
+    inclusion: "required"
+    inclusion_condition: "Matched workshop cohort with an eligible full-build order, instrument identity, material custody, observed operations and first authorized accepted handback."
+    role: "foreground"
+    quantitative_reference: "completed_guitar_fabrication"
+process_inventory:
+  - id: contract_guitar_build
+    label: "Contract guitar fabrication and first accepted handback"
+    inputs:
+      product:
+        - row_id: soundboard_blank
+          role: "Sitka spruce soundboard blank"
+          name: "Sitka spruce soundboard blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where this soundboard species is issued. Identify the owner, actual species, lot, dimensions, net mass and moisture at receipt or issue."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - savino-acoustic-build
+                - fpl-moisture-2021
+            ranges: []
+        - row_id: back_blank
+          role: "Maple back blank"
+          name: "Maple back blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Issue the back blank by lot and identify the actual maple species and origin. Record customer custody or provider supply as evidenced."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - worland-ordering
+                - fpl-moisture-2021
+            ranges: []
+        - row_id: side_blank
+          role: "Maple side blank"
+          name: "Maple side blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the side blanks by lot and actual maple species. Retain the link to the identified back where the order uses paired stock."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - worland-ordering
+                - savino-acoustic-build
+            ranges: []
+        - row_id: neck_blank
+          role: "Maple neck blank"
+          name: "Maple neck blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Attribute the tared issue mass to the actual maple species, ownership, order and neck role. Track any qualifying replacement as a new issue."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - savino-acoustic-build
+                - fpl-moisture-2021
+            ranges: []
+        - row_id: spruce_brace_stock
+          role: "Sitka spruce brace stock"
+          name: "Sitka spruce brace stock"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record separately issued brace stock if used. Retain the material link for brace stock made internally from an already issued blank."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - savino-acoustic-build
+            ranges: []
+        - row_id: walnut_fingerboard_blank
+          role: "Walnut fingerboard blank"
+          name: "Walnut fingerboard blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where this wood is used, record the specific walnut species and actual net issued blank mass, ownership and lot."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ivo-steel-string-demo
+            ranges: []
+        - row_id: walnut_bridge_blank
+          role: "Walnut bridge blank"
+          name: "Walnut bridge blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record separately issued bridge stock by actual walnut species, lot and net mass. If cut from an already issued blank, preserve the internal transfer and original mass."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ivo-steel-string-demo
+            ranges: []
+        - row_id: ebony_guitar_bridge_pins
+          role: "Ebony acoustic guitar bridge pins"
+          name: "Ebony acoustic guitar bridge pins"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separate ebony bridge pins identified in the actual instrument's bill of materials and issued to that order. Preserve the supplier part, documented wood species and provenance, counted units and verified net mass. Keep pins already present in an incoming assembly or made from previously inventoried stock in the job ledger without a second input."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bending_and_pins
+              source_ids:
+                - savino-acoustic-build
+            ranges: []
+        - row_id: rosewood_guitar_bridge_pins
+          role: "Rosewood acoustic guitar bridge pins"
+          name: "Rosewood acoustic guitar bridge pins"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separate rosewood bridge pins identified and issued for this instrument. Verify actual wood species and provenance instead of substituting an inferred species from a trade name. Record the actual lot, supplier part, net mass and number, and match installation or return to the same order."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bending_and_pins
+              source_ids:
+                - savino-acoustic-build
+            ranges: []
+        - row_id: bone_nut
+          role: "Bone acoustic guitar nut"
+          name: "Bone acoustic guitar nut"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual count and specification where a bone nut is supplied as a separate article. Record discarded pieces or internally made parts at their own actual material or fate."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - savino-acoustic-build
+                - martin-first-setup
+            ranges: []
+        - row_id: bone_saddle
+          role: "Bone acoustic guitar saddle"
+          name: "Bone acoustic guitar saddle"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual count and specification where a bone saddle is supplied as a separate article. Keep it distinct from the nut and from replacement or rejected pieces."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - savino-acoustic-build
+                - martin-first-setup
+            ranges: []
+        - row_id: guitar_fret_wire
+          role: "Nickel-silver fret wire"
+          name: "Nickel-silver fret wire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the measured issue net of reusable stock returned, where this specified alloy is used. Measure removed trim separately."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - martin-first-setup
+                - hosco-fretwire
+            ranges: []
+        - row_id: guitar_tuner
+          role: "Acoustic guitar machine head"
+          name: "Acoustic guitar machine head"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count actual issued tuning machines by model and installed or rejected fate. Do not count the set and its machines together."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - savino-acoustic-build
+                - martin-first-setup
+            ranges: []
+        - row_id: steel_core_string
+          role: "Steel-core acoustic guitar string"
+          name: "Steel-core acoustic guitar string"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record initial and replacement strings by the actual specification, with separate rows by distinct physical identity such as a different winding. Confirm first fitting, any discarded tests and installed strings by the issue ledger."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - martin-first-setup
+            ranges: []
+        - row_id: pvac_wood_adhesive
+          role: "Polyvinyl acetate wood adhesive formulation"
+          name: "Polyvinyl acetate wood adhesive formulation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional formulation row. Weigh actual net issue for this adhesive and record its identity, solids and use events. Record each other formulation separately."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-adhesives-2021
+            ranges: []
+        - row_id: shellac_finishing_solution
+          role: "Shellac finishing solution"
+          name: "Shellac finishing solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual formulated solution issued when this finish is used. Identify its solvent and solids fractions and distinguish unusable residue from returned usable material."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - savino-acoustic-build
+                - epa-coating-records
+            ranges: []
+        - row_id: separately_issued_ethanol
+          role: "Ethyl alcohol"
+          name: "Ethyl alcohol"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a separately issued ethanol product only when used and confirmed by the formulation. Alcohol already contained in a premixed product belongs to that product's composition ledger."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-coating-records
+            ranges: []
+        - row_id: side_bending_aluminium_foil
+          role: "Aluminium foil for side bending"
+          name: "Aluminium foil for side bending"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when a verified aluminium wrapping foil is actually issued for integral heat bending of the side stock. Weigh net foil, or use measured sheet area and a verified same-lot areal mass. Reused foil stays in the shop ledger. A repeat bend or another use of the same sheet does not create a fresh material input."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bending_and_pins
+              source_ids:
+                - savino-acoustic-build
+            ranges: []
+        - row_id: bending_water
+          role: "Public-supply water"
+          name: "Public-supply water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure separately attributable network-supplied water for moistening wood when used. Record the actual source and quantify fate with the applicable process water balance."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - worland-ordering
+                - savino-acoustic-build
+            ranges: []
+        - row_id: workshop_ac
+          role: "Workshop grid alternating-current electricity"
+          name: "Workshop grid alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter and attribute consumption for tooling, powered bending, extraction, finish ventilation and attributable conditioning or setup. Document supply location and voltage in the dataset."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - savino-acoustic-build
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_guitar_fabrication
+          role: "Completed contract fabrication service for a steel-string acoustic guitar"
+          name: "Completed contract fabrication service for a steel-string acoustic guitar"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count first accepted workshop handback by unique eligible work order and instrument ID. Record one service item on the declared reference basis."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - martin-first-setup
+            ranges: []
+        - row_id: accepted_guitar_return
+          role: "Accepted six-string steel-string acoustic guitar"
+          name: "Accepted six-string steel-string acoustic guitar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record tared actual net mass with strings and installed hardware, excluding case, stand and packaging. Match the finished owner's instrument to the service event and physical handback. This row records custody only."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - martin-first-setup
+            ranges: []
+        - row_id: unused_back_blank_return
+          role: "Unused maple back blank returned to the owner"
+          name: "Unused maple back blank returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace actual unused blank return to the original species, lot, mass, moisture and recipient. Use a separate actual item row for every other stock identity handed back."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - fpl-moisture-2021
+            ranges: []
+        - row_id: rejected_guitar_return
+          role: "Rejected acoustic guitar returned as customer property"
+          name: "Rejected acoustic guitar returned as customer property"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When returned as an article, weigh and identify the rejected guitar and record condition and recipient. Exclude it from Q and use a distinct waste row only if actually discarded."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        - row_id: clean_maple_offcut
+          role: "Clean maple wood offcut sent to waste treatment"
+          name: "Clean maple wood offcut sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured clean offcut mass by actual species and route after separating verified internal reuse and customer article returns. Identify treatment, recipient and governing waste status."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-moisture-2021
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: collected_spruce_dust
+          role: "Collected clean spruce sanding dust"
+          name: "Collected clean spruce sanding dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh collected dust in the matching measured batch when the recorded material supports that identity. Keep the collected stream out of net air release and segregate dust contaminated with finish."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fpl-moisture-2021
+                - epa-coating-records
+            ranges: []
+        - row_id: shellac_sanding_dust
+          role: "Shellac-contaminated sanding dust"
+          name: "Shellac-contaminated sanding dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When present, record actual collected contaminated dust mass and authorized fate. Keep its wood fraction separate from measured whole-waste mass in the balance."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-coating-records
+                - fpl-moisture-2021
+            ranges: []
+        - row_id: discarded_side_bending_aluminium_foil
+          role: "Discarded side-bending aluminium foil"
+          name: "Discarded side-bending aluminium foil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only separately collected aluminium foil that actually leaves for a documented waste destination. Determine net foil mass apart from water, wood or other materials. Keep foil held for reuse out of waste. Where foil cannot be separated from other residues, identify and weigh the actual combined waste and avoid a second separate foil amount."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bending_and_pins
+              source_ids:
+                - savino-acoustic-build
+            ranges: []
+        - row_id: spent_shellac_solution
+          role: "Discarded shellac finishing solution"
+          name: "Discarded shellac finishing solution"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the portion collected for disposal at measured mass and its actual solvent and solids state. Use the residual record in the emissions balance without modelling its solvent again as an air release."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-coating-records
+            ranges: []
+      elementary:
+        - row_id: ethanol_air
+          role: "Ethanol released to air"
+          name: "Ethanol released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual speciated net ethanol release where supported by source measurements or a complete documented balance. Identify stack and fugitive air release without double-counting."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-coating-records
+            ranges: []
+        - row_id: air_pm25
+          role: "Particulate matter ≤ 2.5 µm released to air"
+          name: "Particulate matter ≤ 2.5 µm released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this card only for an evidenced net PM2.5 release in the applicable compartment. Size data must prevent adding this fraction to an overlapping total. Collected dust goes to the observed waste or material route."
+          amount:
+            expression: "Attributable quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-wood-particulates
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct_assignment
+    applies_to: "atelier work and residuals"
+    rule: "Subdivide attributable physical flows by order, lot, operation and measured interval. Assign dedicated machine, setup, trial, first inspection, repeat inspection and scrap treatment directly to the originating job where traceable. For shared intervals allocate the measured residual using a documented physically causal basis such as measured machine load and runtime for process equipment or airflow and service time for shared extraction. Show conservation across all benefiting jobs and test sensitivity when choices are material."
+    source_ids:
+      - jrc-ilcd-2010
+      - savino-acoustic-build
+  - rule_id: a_rework_and_failure
+    applies_to: "rework, aborted builds and open work"
+    rule: "Include first attempts and corrective work for the same eligible instrument, including newly issued blanks or consumables, in its final cohort. Keep open work and associated burdens identifiable until its closing disposition. Document a failed job's causally connected accepted cohort where evidenced and disclose any failed burden without an attributable positive cohort separately. Do not omit it from workshop reconciliation or create a successful unit for it."
+    source_ids:
+      - jrc-ilcd-2010
+      - unsd-cpc3-2025
+  - rule_id: a_custody_and_residues
+    applies_to: "accepted guitar, returned stock, offcuts and dust"
+    rule: "The baseline has one service function. The owner's accepted or rejected guitar and returned stock are physical custody movements. Assign attributable handling and treatment to the job or its causal pool. Internal reuse transfers actual quantity and its attributable prior burden once. Use the actual waste or recovery path without a default credit. If the shop produces a distinct marketable co-product, substantiate its function and market status and review subdivision or system expansion, then physical causality and a justified alternative where needed before claiming a comparable result."
+    source_ids:
+      - jrc-ilcd-2010
+      - unsd-cpc3-2025
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_contract_intake
+      process_id: "contract_guitar_build"
+      flow_role: "transaction qualification and incoming wood"
+      record_type: "Work order, custody and receiving ledger"
+      raw_fields: "order and instrument ID, fee basis, title through completion, actual principal-set evidence, owner, lot, species, legal source, role, dimensions, count, tare, mass, moisture method and basis, receipts and replacements"
+      collection_method: "Verify signed order, specification, fee and title. Weigh labelled prepared blanks with a checked scale and capture actual moisture and dimensions at intake and issuance. Trace substitutes to an amended order."
+      unit: "item, kg, mm, %"
+      frequency: "Each order, intake event, covered stock issue and replacement"
+      temporal_coverage: "Entire matched order cohort including intake and earlier receipts supporting opening stock"
+      site_scope: "Named workshop including any documented inbound custody point within its gate"
+      aggregation_rule: "Join by order, instrument and material lot. Keep customer and maker stocks separate by component and authority."
+      quality_evidence: "Signed agreement, source declarations or traceable receipts, stock issue and receipt records, scale and moisture instrument checks"
+    - protocol_id: cp_conversion
+      process_id: "contract_guitar_build"
+      flow_role: "conversion, balance and rework"
+      record_type: "Shop traveler and work-in-progress register"
+      raw_fields: "order, instrument and part IDs, material lots, operation, start and end, stage masses, prior work, installed mass basis, defect, rework, failed case, replacement, transfers and end state"
+      collection_method: "Record as-performed steps. Weigh identifiable components at stages before adding unrelated materials when possible. Trace installed wood by component and measured processing losses. Preserve sequence for failures and replacement attempts."
+      unit: "kg, item, h, %"
+      frequency: "Each stage closure, defect, rework, transfer and final disposition"
+      temporal_coverage: "Intake through first handback or recorded closed failure, plus opening and closing work-in-progress"
+      site_scope: "Workshop process stations and documented integral subcontract interface"
+      aggregation_rule: "Join raw observations to the instrument and cause. Reconcile opening and closing work-in-progress and preserve normal and replacement manufacture once."
+      quality_evidence: "Timestamped travelers, instrument and lot identifiers, scale checks, defect and rework records"
+    - protocol_id: cp_utilities
+      process_id: "contract_guitar_build"
+      flow_role: "purchased energy and shared load"
+      record_type: "Meter and equipment activity logs"
+      raw_fields: "supply, circuit, parent and submeter IDs, interval dates, kWh and power readings, hours, shared loads and basis, affected jobs, gap and confidence"
+      collection_method: "Read checked meters or integrate measured loads over actual hours. Match circuit boundaries to extraction, finishing, machines and conditioning. Check against parent readings and supplier records."
+      unit: "kWh, h"
+      frequency: "Each meter interval and shared run that serves an eligible order"
+      temporal_coverage: "All matched intervals serving the cohort, with prior and closing work explicitly traced"
+      site_scope: "Workshop and identified integral subcontract steps"
+      aggregation_rule: "Count dedicated energy or a metered parent total less covered submeters and use causal shares of the unassigned remainder."
+      quality_evidence: "Circuit map, synchronized interval logs, readings and allocation reconciliation"
+    - protocol_id: cp_chemistry
+      process_id: "contract_guitar_build"
+      flow_role: "adhesive, finish, solvent and air releases"
+      record_type: "Formulation, issue, waste and emissions records"
+      raw_fields: "order, formulation revision and batch, ingredient fractions, as-used mass or density, usable returns, stored and retained mass, captured residue, recovered solvent, destruction evidence and measured stack or fugitive releases"
+      collection_method: "Weigh issues, usable returns and waste. Use actual product data or measurements for composition and constituent fractions. Use a documented facility release inventory or measurement with a matched interval."
+      unit: "kg, %, h"
+      frequency: "Each issue, recipe change, finishing batch, capture and disposal event or supported monitoring period"
+      temporal_coverage: "Same finishing and cure windows and residual handling for matched jobs"
+      site_scope: "Workstations, finish booth or other application area and its extraction boundary"
+      aggregation_rule: "Bind each formulation and constituent to its real fate. Keep matched material balances and distinguish release from capture and holdover."
+      quality_evidence: "Safety and technical sheets, composition records, treatment receipts, measurement scope and method, uncertainty record"
+    - protocol_id: cp_residuals
+      process_id: "contract_guitar_build"
+      flow_role: "residual and material return custody"
+      record_type: "Segregated residue and destination ledger"
+      raw_fields: "order and lot, actual material or part, clean or contaminated state, tare and mass, moisture, owner, authority, recipient, recovery, treatment or air fate, offsite receipt, date"
+      collection_method: "Weigh by separated material and fate. Obtain custody receipt, transfer note or processor's receipt. Preserve actual separate quantities for offcuts, dust, spent products and failed guitars."
+      unit: "kg, %"
+      frequency: "Every residual transfer, return or disposal event"
+      temporal_coverage: "Matched cohort including stored residuals and later traceable disposition records"
+      site_scope: "In-scope workshop and documented treatment or recipient interface"
+      aggregation_rule: "Reconcile one destination for each portion of a stream and retain the original job link through temporary storage."
+      quality_evidence: "Scale checks, labelled residuals, dated transfer and disposal records, treatment coverage"
+    - protocol_id: cp_particulates
+      process_id: "contract_guitar_build"
+      flow_role: "dust capture and released particle fractions"
+      record_type: "Extraction and particulate monitoring records"
+      raw_fields: "process and interval, extraction fan and control IDs, filter state, clean or coated wood origin, collection mass, capture, sampling location and particle size cut, stack or fugitive result, uncertainty"
+      collection_method: "Trace captured residues to their own measurement. Use monitored net particulate release or a site-specific documented balance with measured inputs and supported size fractions."
+      unit: "kg, h"
+      frequency: "Each dust collection transfer and each representative monitoring interval with unchanged controls"
+      temporal_coverage: "Covered shaping and sanding intervals and documented control interruptions serving the matched cohort"
+      site_scope: "Dust extraction system and direct release points in the workshop"
+      aggregation_rule: "Disaggregate captured or otherwise contained dust and separately measured net releases. Reconcile particle fractions without overlapping bins."
+      quality_evidence: "Extraction coverage, measured collector residues, sampling method and control-state records"
+    - protocol_id: cp_bending_and_pins
+      process_id: "contract_guitar_build"
+      flow_role: "Bending foil and separately issued bridge pins"
+      record_type: "Material issue, rework and fate ledger"
+      raw_fields: "Order and instrument, supplier article and lot, foil grade and tare or verified areal mass, pin wood species and provenance, issue, usable return, installed or held quantity, opening and closing stock, separate discard and receiver"
+      collection_method: "Weigh net amounts or convert traceable article counts or foil area using actual verified unit mass. Match issue to use, installation, return, reuse, discarded materials and actual receiving records. Trace reissues through the same stock ID."
+      unit: "kg, item and m2 where used"
+      frequency: "Per issue, reissue, return, installation and transfer"
+      temporal_coverage: "Matched complete build and stock cutoffs including attributable rework"
+      site_scope: "Bending station, article stores, order ledger and actual material handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated weights, same-lot verification, exact installed parts, receipt and recipient"
+    - protocol_id: cp_first_handoff
+      process_id: "contract_guitar_build"
+      flow_role: "completion, count and physical handback"
+      record_type: "Signed final checklist and custody delivery register"
+      raw_fields: "order and instrument ID, build revision, inspection dates, agreed configuration and defects, tuning and play-check record, signer, first accepted result, handback date, recipient, net instrument mass, hold or reversal"
+      collection_method: "Inspect to the agreed checklist, observe setup and play check, weigh without case or packaging, and join signed gate approval to custody delivery to the customer or authorized recipient."
+      unit: "item, kg"
+      frequency: "Each inspection, decision and physical handback"
+      temporal_coverage: "Full cohort including rejected, repeated or reversed inspections, open orders and successes"
+      site_scope: "Final workshop inspection and physical handback point"
+      aggregation_rule: "Derive Q from unique first eligible accepted handbacks. Record failed or rejected transfers separately and reconcile with the physical-return ledger."
+      quality_evidence: "Instrument ID, signed inspection, calibrated mass record, approved release and recipient acknowledgement"
+  calculation_rules:
+    - id: first_accepted_count
+      applies_to: "completed_guitar_fabrication"
+      rule: "Q = number of distinct eligible order and instrument pairs with first positive acceptance and matching authorized workshop handback. Use the later of those events. Exclude holds or overturned approvals before actual handback, failed and unfinished cases, and duplicate releases. Retain source evidence with each counted event."
+      inputs:
+        - cp_contract_intake
+        - cp_first_handoff
+        - cp_conversion
+      output: "Q accepted service items"
+      source_ids:
+        - unsd-cpc3-2025
+        - martin-first-setup
+    - id: reconcile_wood
+      applies_to: "solid wood"
+      rule: "By owner, species and lot, dry-equivalent opening stock and receipts equal closing stock, wood installed in accepted guitars, wood in failed or rejected work, unused article returns, measured residual wood, evidenced wood releases and an explained balance residual. Define stocks as material and work in progress at the outstanding order boundary. Net internal reuse and stage transfers to zero at the workshop perimeter and retain the corresponding ledger links. Assign each failed article to one exit or to closing stock. Use dry-basis moisture conversion and a component-resolved wood estimate whenever final assembled mass includes other materials."
+      inputs:
+        - cp_contract_intake
+        - cp_conversion
+        - cp_residuals
+        - cp_first_handoff
+      output: "dry-equivalent mass by wood lot and fate, with discrepancy and uncertainty"
+      source_ids:
+        - fpl-moisture-2021
+        - savino-acoustic-build
+    - id: reconcile_formulation
+      applies_to: "finish and adhesive"
+      rule: "For a defined stock perimeter, use opening stock plus material receipts less closing stock and unused withdrawals that leave the perimeter, or sum measured per-order issues less usable returns to the same stock. Do not apply both approaches to the same material. For each actual volatile substance s, determine available mass using as-used formulation and density evidence. Reconcile retention, closing holdover, captured waste and equipment residue, recovery and verified destruction before quantifying net emitted mass. Use measured net release when available and use the balance as a check. With incomplete speciation or fate record the gap and uncertainty."
+      inputs:
+        - cp_chemistry
+        - cp_residuals
+        - cp_conversion
+      output: "separately supported as-used input, residual and net air masses by identity"
+      source_ids:
+        - epa-coating-records
+        - fpl-adhesives-2021
+    - id: reconcile_electricity
+      applies_to: "workshop_ac"
+      rule: "Attribute disjoint dedicated intervals to jobs. For hierarchical meters, subtract covered submeter quantities from the parent total before assigning the remaining shared load using measured causal drivers and disclosing uncertainty. Match extraction, ventilation, conditioning and integral subcontract data without overlapping coverage."
+      inputs:
+        - cp_utilities
+        - cp_conversion
+      output: "attributable electricity in kWh by job or shared pool"
+      source_ids:
+        - jrc-ilcd-2010
+        - savino-acoustic-build
+    - id: reconcile_bending_and_pins
+      applies_to: "Aluminium foil and bridge pin reconciliation"
+      rule: "Reconcile each actual identified foil lot and bridge pin article opening stock and receipts to net issue, usable returns, installation, retained or discarded stock, and final physical handoff. Use measured issue less usable returns for the matched order with stock cutoff reconciliation. For shared reusable foil, allocate any physical new foil consumption once across evidenced jobs using supported use or another causal driver. Retain foil loops and same-job reissues as internal movements. Exclude parts already included in a supplied assembly or produced from previously counted wood stock from individual new supply. Carry open orders and unresolved quantity differences forward without assigning a default use."
+      inputs:
+        - cp_bending_and_pins
+        - cp_conversion
+        - cp_residuals
+      output: "Attributable foil and each issued pin article by actual use and destination"
+      source_ids:
+        - savino-acoustic-build
+    - id: normalize_cohort
+      applies_to: "all inventory rows"
+      rule: "Select matching closed build records for the declared site, route and period. Assign actual raw quantities once, including prior-period effort for the same orders and allocated linked failure costs supported by evidence. Keep open work and unresolved failed attribution separate. For each supported exchange report attributable A_i / Q in the numerator unit per reference flow. With Q = 0 retain raw activity but issue no normalized factor."
+      inputs:
+        - first_accepted_count
+        - reconcile_wood
+        - reconcile_formulation
+        - reconcile_electricity
+        - cp_conversion
+        - cp_residuals
+      output: "one service item and supported per-item exchange quantities"
+      source_ids:
+        - unsd-cpc3-2025
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_ownership
+      applies_to: "order applicability"
+      requirement: "Verify complete fabrication, fee and continuing customer title to principal inputs and complete output. Document provenance, actual species, material responsibility and substitutions by lot."
+      evidence: "Signed customer and provider terms, invoice or fee record, issued bill of materials, lot and recipient receipts"
+    - id: dq_acceptance
+      applies_to: "live instrument and service count"
+      requirement: "Link the actual accepted configuration, recorded setup and play check, and custody release to the same order and instrument. Record instrument weight and date separately."
+      evidence: "Checklists, instrument ID and approval, scale records and handback acknowledgement"
+    - id: dq_coverage
+      applies_to: "joined material balances and meter scope"
+      requirement: "Reconstruct the matching cohort from raw events and quantify missing records, sampling, uncertainty, balance residuals and allocation sensitivity. Trace opening and closing stocks, failed jobs, replacements and rework."
+      evidence: "Journey through signed orders, shop travelers, time series, mass balance and reconciliation by cohort"
+    - id: dq_exchanges
+      applies_to: "unsupported identity, amounts or fate"
+      requirement: "Verify each represented identity and provenance. Distinguish observed absence, an estimate with documented applicability, and a gap. Quantitative ranges require matched site evidence."
+      evidence: "Actual formulation, waste and control records, site measurement coverage and unresolved-gap inventory"
+validation_rules:
+  - rule_id: v_eligible_order
+    applies_to: "applicability"
+    rule: "Require evidence of a paid qualifying full-build order, prepared principal inputs, no installed electronics and continuing customer ownership of the inputs and output. Confirm separation from a finished article sale, repair or partial service. Require the same documented ownership and fee when a replacement or alternative principal set is used. Hold ambiguous contracts for evidence."
+    source_ids:
+      - unsd-cpc3-2025
+      - worland-ordering
+      - wilborn-corkage
+      - fay-own-tonewood
+  - rule_id: v_gate_and_denominator
+    applies_to: "completed_guitar_fabrication"
+    rule: "Reproduce positive Q from source-linked first accepted handbacks. Match the specification, recorded playability and finished custody return. Duplicate records, rejected or cancelled projects, in-process guitar parts and failed builds cannot be counted as service output. The model result is one service item."
+    source_ids:
+      - unsd-cpc3-2025
+      - martin-first-setup
+  - rule_id: v_wood_mass
+    applies_to: "materials and residues"
+    rule: "Reconcile actual tared input and output, moisture basis, customer versus provider inputs, offcuts, captured dust, donations or disposal and open or failed work. Audit representative lot evidence and judge differences against documented measurement uncertainty. A mixed residue or whole-instrument scale result does not by itself establish a species-specific wood mass."
+    source_ids:
+      - fpl-moisture-2021
+      - jrc-ilcd-2010
+  - rule_id: v_bending_and_pins
+    applies_to: "Aluminium foil and bridge pin reconciliation"
+    rule: "Match actual foil and pin supplier, species or grade to the linked order. Verify plant stock, retained or reused foil, installed pins and the documented waste receiver. Do not link another purchased article or treatment exchange for any amount already included in a supplied item or managed waste."
+    source_ids:
+      - savino-acoustic-build
+  - rule_id: v_attribution
+    applies_to: "energy, formulation and release"
+    rule: "Verify one-time assignment of separate meter intervals, treatment and custody transfers. Reconcile as-used formulations and actual collected residues to speciated releases, with documented conditions and uncertainty. Flag overlaps, missing chemistry and unknown fate."
+    source_ids:
+      - epa-coating-records
+      - jrc-ilcd-2010
+  - rule_id: v_dataset_readiness
+    applies_to: "published dataset profile"
+    rule: "Require each modeled exchange to have defensible identity, unit, quantity basis, provenance and applicable boundary. Review unresolved flow identities, missing measured values, control evidence or residual destinations before a data package is designated as suitable for downstream use."
+    source_ids:
+      - jrc-ilcd-2010
+      - unsd-cpc3-2025
+published_dataset_profile:
+  dataset_role: "Unit-process service inventory for a named outsourced first build from received prepared owner materials to first verified workshop handback."
+  downstream_use: "Link the service to the customer's matching guitar production inventory with each attributable background chain represented once. Preserve physical custody exchanges separately."
+  allowed_use: "Same named workshop or demonstrably equivalent setting, stock condition, ownership, declared guitar configuration and gate with documented representativeness."
+  excluded_use: "Finished guitar cradle-to-grave results, provider-owned sales, guitar parts, repair, tuning or electronics installation, generic wood yields, play-life, quality ranking and comparative public claims without the applicable product study."
+  required_metadata: "Site and timeframe, validated route and ownership evidence, principal set, supply geography and provenance, construction and finish, cohort and gate records, work in progress, allocation, measurement basis, delivery and waste interfaces and provenance."
+  required_quality_disclosure: "Document actual material, control and energy coverage, residual destinations, uncertainty and missing identities or quantities. Available sources provide transaction and process evidence without transferable production ranges, default release factors or performance thresholds."
+  update_trigger: "Change in contract or ownership, principal material set, instrument construction, workshop, stage boundary or chemicals, utilities, controls, residual fate or verified identity evidence."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 190, 470, 473 and 485](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Goods for other stringed instruments and separate parts, maintenance and tuning services, ownership and fee conditions for outsourced manufacturing, and subclass for musical instrument manufacturing services."
+  - id: "unsd-hs-string-goods"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, HS 2017 subclass 920290](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2089/920290)"
+    used_for: "Independently identifies the non-bowed guitar article under stringed musical instruments. Used as product terminology and goods context."
+  - id: "worland-ordering"
+    type: "literature"
+    reference: "[Worland Custom Guitars, workshop FAQ](https://worlandguitars.com/info-ordering/faq/) and [custom acoustic ordering options](https://worlandguitars.com/info-ordering/custom-guitar-prices-options/)"
+    used_for: "First-party offer of building custom acoustic guitars with customer-provided wood sets. Supports route feasibility and the distinction between selecting and supplying stock. No verified qualifying job contract or quantitative inventory data."
+  - id: "wilborn-corkage"
+    type: "literature"
+    reference: "[Wilborn Guitars, Pricing and Options, customer-supplied wood](https://www.wilbornguitars.com/options_prices/)"
+    used_for: "First-party intake, acceptance and added-fee terms for wood outside maker inventory. Terms do not alone establish an eligible separately billed build and continuing customer title."
+  - id: "fay-own-tonewood"
+    type: "literature"
+    reference: "[Fay Guitars, FAQ, supplying your own wood](https://www.fayguitars.com/Guitars/faq.html)"
+    used_for: "First-party example of paid use of owner back and side sets, limits on owner supply and responsibility for replacement wood. Its exclusion of owner soundboards applies only to its own offer."
+  - id: "savino-acoustic-build"
+    type: "literature"
+    reference: "[A. R. Savino Custom Built Guitars, The System of building custom Acoustic guitars](https://www.arsave.com/system.html)"
+    used_for: "First-party flat-top build. Back selection item 6 describes wood bridge pins, principally ebony or rosewood. Heat bending the sides describes aluminium foil. Establish exact material, use and fate from the actual order."
+  - id: "martin-first-setup"
+    type: "literature"
+    reference: "[C. F. Martin, Stringing and Setup at the Martin Factory, 2024](https://www.martinguitar.com/blog-categories/from-the-factory/blog-080724-stringing-and-setup-at-the-martin-factory.html)"
+    used_for: "First-party documentation of first fitting, tuning and inspection. Supports the verification sequence without supplying acceptance limits for a workshop order."
+  - id: "fpl-moisture-2021"
+    type: "handbook"
+    reference: "[USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, chapter 4](https://research.fs.usda.gov/treesearch/62243)"
+    used_for: "Moisture methods, dry wood basis and context for stock and loss comparison."
+  - id: "fpl-adhesives-2021"
+    type: "handbook"
+    reference: "[USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, chapter 10](https://research.fs.usda.gov/treesearch/62250)"
+    used_for: "Wood adhesive formulation and bonding context for actual issue, application and residue records."
+  - id: "epa-coating-records"
+    type: "official_guidance"
+    reference: "[US EPA Air Emissions Monitoring Knowledge Base, Compliant Low/No VOC/HAP Inks and Coatings, archived 2021](https://19january2021snapshot.epa.gov/air-emissions-monitoring-knowledge-base/monitoring-control-technique-compliant-lowno-vochap-inks-and_.html)"
+    used_for: "Formulation, solids, constituent and solvent use monitoring concepts. Example permit limits have no application as workshop thresholds or estimates."
+  - id: "ivo-steel-string-demo"
+    type: "literature"
+    reference: "[Ivo Guitars, 2024 Acoustic No. 1 demonstration instrument](https://ivoguitars.rs/en/)"
+    used_for: "First-party documentation of an acoustic steel-string guitar with separate walnut fingerboard and bridge. Component evidence with no transaction or quantitative transfer."
+  - id: "hosco-fretwire"
+    type: "handbook"
+    reference: "[Hosco, Parts Catalog 2025, nickel-silver fretwire](https://www.hosco.co.jp/en/wp-content/themes/hosco_en/dl/hosco-parts-catalog2025_s.pdf)"
+    used_for: "A supplier's example of the selected fretwire material. Actual alloy, profile and amount are determined from the job."
+  - id: "epa-wood-particulates"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §10.9, Engineered Wood Products Manufacturing, §10.9.3](https://www.epa.gov/sites/default/files/2020-10/documents/c10s09.pdf)"
+    used_for: "Evidence of distinct captured dust and size-fraction air releases in wood sanding and cutting. No engineered-wood emission factor transfers to a guitar workshop."
+  - id: "jrc-ilcd-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook General Guide, 2010, §§7.9.2–7.9.3](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
+    used_for: "Subdivision and resolution of multifunctionality, including causal allocation of shared process inventory."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c8a1a36be9359af603b3531382677d92d58d96f454e16e184803ecd14d27a443"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8197"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8197
+          line: 62
+          column: 1
+        end:
+          offset: 11881
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Prepared principal tonewood blanks enter documented workshop custody with order, title, species, lot and condition identified. Stock is ready for instrument-scale fitting after any in-shop acclimation. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | The specified first full guitar build is a narrower part of the broader fee-based musical instrument manufacturing service. |\n| recursive_input_rule | Treat in-shop preassembly, temporary staging, remanufactured components, rework and verified internal reuse as linked activities within the order or recipient order. Carry forward already incurred burdens once. The same guitar manufacture may enter as a purchased service only for a documented distinct upstream instance with an explicit interface and without duplicated foreground activities. |\n| upstream_dataset_requirement | Retain material quantities and provenance for owner stock and the finished instrument. Link original owner wood supply and pre-intake logistics in the customer's downstream product model. Link provider-supplied attributable electricity, components, consumables and residual-treatment interfaces to the service. In a combined model represent each upstream chain and treatment once. |\n| disclosure | Identify the work order, title and fee, actual input specification and supply split, workshop and gates, finish and controls, planned and actual process, measured losses, residual fates, rework and any attribution, exclusions and gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_custody | contract_guitar_build | Include actual receipt checks and attributable acclimation, storage and in-shop moves of the identified blanks. Verify continuity of customer title, separate fabrication fee and principal material set from the same job. Exclude forestry, sawmilling, rough-wood preparation and transport before workshop intake. | unsd-cpc3-2025; worland-ordering; wilborn-corkage |\n| b_conversion | contract_guitar_build | Include actual shaping and bending, soundboard and body assembly, neck making, joining, fretwork, finishing and curing, and first stringing, setup and play check. Include attributable jigs or consumable use, extraction and ventilation during those operations, actual pre-release rework and drying or cure within the workshop. Record externally performed integral steps in the same model with a separate provider interface and one burden. | savino-acoustic-build; martin-first-setup; epa-coating-records |\n| b_gate | completed_guitar_fabrication; accepted_guitar_return | End at the workshop when the identified, complete, playable instrument meets the agreed checklist and first acceptance and actual release into the customer's or authorized recipient's custody are evidenced. If approval and physical release are at different times, record both and date the completed event at the later time. Exclude downstream dispatch, transit, independent protective cases sold separately, use and later service. Include only packaging actually consumed in achieving the agreed gate. | martin-first-setup; unsd-cpc3-2025 |\n| b_actual_exchanges | contract_guitar_build | Use individual flows for actual materials, purchased utilities, dissipative releases and residuals. Separate collected clean wood, finish-contaminated dust, independently discarded coating, container or filter waste, article returns and proven net air releases. Link treatment beyond the gate through the actual residual destination. | fpl-moisture-2021; epa-coating-records; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 56
+          text: "# Contract fabrication of steel-string acoustic guitars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8197
+              line: 62
+              column: 1
+            end:
+              offset: 8218
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34820"
+      family: "allocation"
+      span:
+        start:
+          offset: 34820
+          line: 544
+          column: 1
+        end:
+          offset: 36831
+          line: 552
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_assignment | atelier work and residuals | Subdivide attributable physical flows by order, lot, operation and measured interval. Assign dedicated machine, setup, trial, first inspection, repeat inspection and scrap treatment directly to the originating job where traceable. For shared intervals allocate the measured residual using a documented physically causal basis such as measured machine load and runtime for process equipment or airflow and service time for shared extraction. Show conservation across all benefiting jobs and test sensitivity when choices are material. | jrc-ilcd-2010; savino-acoustic-build |\n| a_rework_and_failure | rework, aborted builds and open work | Include first attempts and corrective work for the same eligible instrument, including newly issued blanks or consumables, in its final cohort. Keep open work and associated burdens identifiable until its closing disposition. Document a failed job's causally connected accepted cohort where evidenced and disclose any failed burden without an attributable positive cohort separately. Do not omit it from workshop reconciliation or create a successful unit for it. | jrc-ilcd-2010; unsd-cpc3-2025 |\n| a_custody_and_residues | accepted guitar, returned stock, offcuts and dust | The baseline has one service function. The owner's accepted or rejected guitar and returned stock are physical custody movements. Assign attributable handling and treatment to the job or its causal pool. Internal reuse transfers actual quantity and its attributable prior burden once. Use the actual waste or recovery path without a default credit. If the shop produces a distinct marketable co-product, substantiate its function and market status and review subdivision or system expansion, then physical causality and a justified alternative where needed before claiming a comparable result. | jrc-ilcd-2010; unsd-cpc3-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 56
+          text: "# Contract fabrication of steel-string acoustic guitars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34820
+              line: 544
+              column: 1
+            end:
+              offset: 34860
+              line: 544
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_51279"
+      family: "validation"
+      span:
+        start:
+          offset: 51279
+          line: 587
+          column: 1
+        end:
+          offset: 53851
+          line: 598
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligible_order | applicability | Require evidence of a paid qualifying full-build order, prepared principal inputs, no installed electronics and continuing customer ownership of the inputs and output. Confirm separation from a finished article sale, repair or partial service. Require the same documented ownership and fee when a replacement or alternative principal set is used. Hold ambiguous contracts for evidence. | unsd-cpc3-2025; worland-ordering; wilborn-corkage; fay-own-tonewood |\n| v_gate_and_denominator | completed_guitar_fabrication | Reproduce positive Q from source-linked first accepted handbacks. Match the specification, recorded playability and finished custody return. Duplicate records, rejected or cancelled projects, in-process guitar parts and failed builds cannot be counted as service output. The model result is one service item. | unsd-cpc3-2025; martin-first-setup |\n| v_wood_mass | materials and residues | Reconcile actual tared input and output, moisture basis, customer versus provider inputs, offcuts, captured dust, donations or disposal and open or failed work. Audit representative lot evidence and judge differences against documented measurement uncertainty. A mixed residue or whole-instrument scale result does not by itself establish a species-specific wood mass. | fpl-moisture-2021; jrc-ilcd-2010 |\n| v_bending_and_pins | Aluminium foil and bridge pin reconciliation | Match actual foil and pin supplier, species or grade to the linked order. Verify plant stock, retained or reused foil, installed pins and the documented waste receiver. Do not link another purchased article or treatment exchange for any amount already included in a supplied item or managed waste. | `savino-acoustic-build` |\n| v_attribution | energy, formulation and release | Verify one-time assignment of separate meter intervals, treatment and custody transfers. Reconcile as-used formulations and actual collected residues to speciated releases, with documented conditions and uncertainty. Flag overlaps, missing chemistry and unknown fate. | epa-coating-records; jrc-ilcd-2010 |\n| v_dataset_readiness | published dataset profile | Require each modeled exchange to have defensible identity, unit, quantity basis, provenance and applicable boundary. Review unresolved flow identities, missing measured values, control evidence or residual destinations before a data package is designated as suitable for downstream use. | jrc-ilcd-2010; unsd-cpc3-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 251
+              line: 9
+              column: 1
+            end:
+              offset: 306
+              line: 9
+              column: 56
+          text: "# Contract fabrication of steel-string acoustic guitars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 51279
+              line: 587
+              column: 1
+            end:
+              offset: 51301
+              line: 587
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_8197"
+      source_span:
+        start:
+          offset: 9885
+          line: 77
+          column: 1
+        end:
+          offset: 10287
+          line: 77
+          column: 403
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_conversion"
+      identity_kind: "explicit"
+      unit_id: "normative_8197"
+      source_span:
+        start:
+          offset: 10288
+          line: 78
+          column: 1
+        end:
+          offset: 10833
+          line: 78
+          column: 546
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8197"
+      source_span:
+        start:
+          offset: 10834
+          line: 79
+          column: 1
+        end:
+          offset: 11440
+          line: 79
+          column: 607
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_actual_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_8197"
+      source_span:
+        start:
+          offset: 11441
+          line: 80
+          column: 1
+        end:
+          offset: 11879
+          line: 80
+          column: 439
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_34820"
+      source_span:
+        start:
+          offset: 34933
+          line: 548
+          column: 1
+        end:
+          offset: 35560
+          line: 548
+          column: 628
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_rework_and_failure"
+      identity_kind: "explicit"
+      unit_id: "normative_34820"
+      source_span:
+        start:
+          offset: 35561
+          line: 549
+          column: 1
+        end:
+          offset: 36122
+          line: 549
+          column: 562
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody_and_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_34820"
+      source_span:
+        start:
+          offset: 36123
+          line: 550
+          column: 1
+        end:
+          offset: 36829
+          line: 550
+          column: 707
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligible_order"
+      identity_kind: "explicit"
+      unit_id: "normative_51279"
+      source_span:
+        start:
+          offset: 51374
+          line: 591
+          column: 1
+        end:
+          offset: 51868
+          line: 591
+          column: 495
+    - pointer: "/validation_rules/1"
+      rule_id: "v_gate_and_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_51279"
+      source_span:
+        start:
+          offset: 51869
+          line: 592
+          column: 1
+        end:
+          offset: 52274
+          line: 592
+          column: 406
+    - pointer: "/validation_rules/2"
+      rule_id: "v_wood_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_51279"
+      source_span:
+        start:
+          offset: 52275
+          line: 593
+          column: 1
+        end:
+          offset: 52721
+          line: 593
+          column: 447
+    - pointer: "/validation_rules/3"
+      rule_id: "v_bending_and_pins"
+      identity_kind: "explicit"
+      unit_id: "normative_51279"
+      source_span:
+        start:
+          offset: 52722
+          line: 594
+          column: 1
+        end:
+          offset: 53117
+          line: 594
+          column: 396
+    - pointer: "/validation_rules/4"
+      rule_id: "v_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_51279"
+      source_span:
+        start:
+          offset: 53118
+          line: 595
+          column: 1
+        end:
+          offset: 53476
+          line: 595
+          column: 359
+    - pointer: "/validation_rules/5"
+      rule_id: "v_dataset_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_51279"
+      source_span:
+        start:
+          offset: 53477
+          line: 596
+          column: 1
+        end:
+          offset: 53849
+          line: 596
+          column: 373
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8197"
+      source_span:
+        start:
+          offset: 8197
+          line: 62
+          column: 1
+        end:
+          offset: 8218
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8197"
+      source_span:
+        start:
+          offset: 8246
+          line: 66
+          column: 1
+        end:
+          offset: 9812
+          line: 73
+          column: 253
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34820"
+      source_span:
+        start:
+          offset: 34820
+          line: 544
+          column: 1
+        end:
+          offset: 34860
+          line: 544
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_51279"
+      source_span:
+        start:
+          offset: 51279
+          line: 587
+          column: 1
+        end:
+          offset: 51301
+          line: 587
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c8a1a36be9359af603b3531382677d92d58d96f454e16e184803ecd14d27a443"
+  generated_content_sha256: "sha256:80430f635e3e16c4ecb91a52459c1ce18f71f33c974c24e956266491c682fec2"

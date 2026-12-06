@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.site-remediation-and-clean-up-services-surface-water
 title:
-  en-US: "Site remediation and clean-up services, surface water"
-  zh-CN: null
-status: scaffold
+  en-US: "Mechanical removal of floating petroleum from a freshwater river reach"
+  zh-CN: "淡水河段漂浮石油机械清除服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,112 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94412"
     title: "Site remediation and clean-up services, surface water"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope: "On-site mechanical removal of floating petroleum in a defined freshwater river reach under an authority-approved remediation stage. The canonical mapping owns the acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a Tiangong service flow identity and its native compatibility with the measured petroleum-mass service basis. The verified Mass property and kg unit group establish the measurement basis."
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    source_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_pointer: /flowproperties/0
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    unit_group_pointer: /unitgroups/2
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    verified_chain: "Mass links to Units of mass. Reference slot 0 is kg with factor 1.0."
+  unresolved_flow_identities:
+    - row_id: mobilization_diesel
+      name: "Diesel fuel for mobilization"
+      reason: "Fuel grade, supplier and native property compatibility are unverified."
+    - row_id: recovery_diesel
+      name: "Diesel fuel for recovery equipment"
+      reason: "Fuel grade and supplier depend on the actual recovery equipment inventory."
+    - row_id: staging_electricity
+      name: "Purchased grid electricity"
+      reason: "Grid geography, voltage and native provider identity require site evidence."
+    - row_id: cleaning_water
+      name: "Potable water"
+      reason: "Water utility scope and native supplier identity require site evidence."
+    - row_id: polypropylene_pad
+      name: "Polypropylene oil sorbent pad"
+      reason: "Pad construction and compatible native product identity are unverified."
+    - row_id: accepted_removal_service
+      name: "Mechanical freshwater surface petroleum removal service"
+      reason: "Native service identity and reference property compatibility are unverified."
+    - row_id: recovered_oily_liquid
+      name: "Petroleum-contaminated recovery liquid"
+      reason: "Native waste identity depends on the actual characterization and accepted routing."
+    - row_id: equipment_washwater
+      name: "Petroleum-contaminated equipment washwater"
+      reason: "Native waste-water type and authorized treatment provider depend on the actual outlet."
+    - row_id: waste_polypropylene_pad
+      name: "Petroleum-contaminated polypropylene sorbent pad"
+      reason: "Native waste identity requires the pad material, characterization and receiving classification."
+    - row_id: diesel_carbon_dioxide
+      name: "Carbon dioxide, fossil, to air"
+      reason: "Native elementary fossil carbon dioxide identity and applicable air compartment are unverified."
+    - row_id: benzene_to_air
+      name: "Benzene to air"
+      reason: "Native substance identity and receiving-air compartment are unverified."
+    - row_id: benzene_to_freshwater
+      name: "Benzene to freshwater"
+      reason: "Native substance identity and receiving-freshwater compartment are unverified."
+    - row_id: "polypropylene_sorbent_boom"
+      name: "Polypropylene sorbent boom supplied to the stage"
+      reason: "Native sorbent boom product, verified construction and dry mass linkage are unverified."
+    - row_id: "waste_polypropylene_sorbent_boom"
+      name: "Spent polypropylene sorbent boom transferred separately"
+      reason: "Native wet contaminated boom waste identity, mass linkage and receiving route are unverified."
+    - row_id: "stage_biogenic_co2_exhaust"
+      name: "Biogenic carbon dioxide from stage diesel equipment"
+      reason: "Native elementary biogenic carbon dioxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "stage_ch4_exhaust"
+      name: "Methane from stage diesel equipment"
+      reason: "Native elementary methane identity, compatible mass and actual air compartment are unverified."
+    - row_id: "stage_n2o_exhaust"
+      name: "Nitrous oxide from stage diesel equipment"
+      reason: "Native elementary nitrous oxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "stage_co_exhaust"
+      name: "Carbon monoxide from stage diesel equipment"
+      reason: "Native elementary carbon monoxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "stage_nox_exhaust"
+      name: "Nitrogen oxides expressed as nitrogen dioxide from stage diesel equipment"
+      reason: "Native elementary nitrogen oxides expressed as nitrogen dioxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "stage_so2_exhaust"
+      name: "Sulfur dioxide from stage diesel equipment"
+      reason: "Native elementary sulfur dioxide identity, compatible mass and actual air compartment are unverified."
+    - row_id: "stage_pm25_exhaust"
+      name: "Exhaust particulate matter no larger than 2.5 micrometres from stage diesel equipment"
+      reason: "Native elementary exhaust particulate matter no larger than 2.5 micrometres identity, compatible mass and actual air compartment are unverified."
+  unresolved_range_evidence:
+    - "mobilization_diesel needs attributable trip and operating data, grade-specific burn, stock, returns, noncombustion losses and accepted petroleum Q."
+    - "recovery_diesel needs grade-specific fuel reconciliation and loss evidence, true propulsion, auxiliary or fixed/mobile source duty and accepted petroleum Q."
+    - "diesel_carbon_dioxide needs representative measured or matched fossil-carbon basis and real source burn, provider coverage and accepted petroleum Q."
+    - "benzene_to_air needs species-resolved source mass above incident background, representative stage-controlled pathway and accepted petroleum Q."
+    - "benzene_to_freshwater needs stage-caused actual freshwater escape and matched benzene analysis separate from original spill and managed liquid, plus accepted petroleum Q."
+    - "polypropylene_sorbent_boom needs actual dry unit material, issue, returns, reuse and stage attribution records and matched Q."
+    - "waste_polypropylene_sorbent_boom needs actual separately weighed and signed wet waste consignments, material and fate verification, stage attribution and Q."
+    - "stage_biogenic_co2_exhaust needs specific actual fuel blend and biogenic carbon, burn and controls, regime-specific complete stage coverage and measured Q."
+    - "stage_ch4_exhaust needs matched species-specific source results or compatible factors and activity, regime-specific complete stage coverage and measured Q."
+    - "stage_n2o_exhaust needs matched species-specific source results or compatible factors and activity, regime-specific complete stage coverage and measured Q."
+    - "stage_co_exhaust needs matched species-specific source results or compatible factors and activity, regime-specific complete stage coverage and measured Q."
+    - "stage_nox_exhaust needs matched species-specific source results or compatible factors and activity, regime-specific complete stage coverage and measured Q."
+    - "stage_so2_exhaust needs actual fuel sulfur, control and a matched source method, regime-specific complete stage coverage and measured Q."
+    - "stage_pm25_exhaust needs actual pollutant size basis, source engine and controls, regime-specific complete stage coverage and measured Q."
+  evidence_limitations:
+    - "Independent scientific review and site-specific validation of the accepted stage, petroleum quantification, stream and stock reconciliation, and inventory attribution are pending. The reference case supplies no default cleanup endpoint, consumption, removal rate, composition, emission or treatment quantity."
+updated_at_utc: "2026-12-04T18:53:16Z"

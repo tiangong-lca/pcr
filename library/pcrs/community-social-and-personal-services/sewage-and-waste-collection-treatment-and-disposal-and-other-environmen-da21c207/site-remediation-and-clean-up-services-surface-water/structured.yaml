@@ -1,10 +1,1179 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94412"
-  title: "Site remediation and clean-up services, surface water"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.site-remediation-and-clean-up-services-surface-water"
+  classification_refs: "CPC 3.0 94412, narrower. Consult the canonical mapping for the acceptance decision."
+  covered_products: "Approved on-site mechanical collection and verified handover of floating petroleum from a delineated freshwater river reach."
+  excluded_products: "Design alone, source repair, independent containment or monitoring, bank-soil and groundwater remediation, sediment dredging, chemical or thermal response, seawater recovery, and post-handover transport or treatment."
+  representative_product: "One completed and accepted freshwater surface collection stage, quantified by the empirically confirmed petroleum content of its first transferred recovery-liquid lots."
+  production_route: "Stage-specific mobilization, mechanical surface collection, segregated temporary liquid holding, site verification and authorized custody handover."
+  market_state: "Contractor service delivered to the purchaser at the approved stage gate. The oily liquid crosses the physical gate under a separate custody record."
+functional_unit:
+  what: "Implement and complete one defined on-site mechanical floating petroleum removal stage in a freshwater river reach."
+  how_much: "1 kg of empirically confirmed petroleum represented in eligible recovery-liquid lots at their first authorized handover."
+  how_well: "Satisfy the applicable approved reach-specific stage endpoint and verification method, and document acceptance and the authorized receiving custodian."
+  how_long_or_cycle: "Complete matched reach-stage cohort from attributable mobilization through the later of endpoint acceptance or its final first authorized liquid handover."
+  reference_flow_link: "accepted_removal_service"
+system_boundary:
+  rules:
+    - rule_id: b_gate
+      applies_to: "reach_stage"
+      rule: "Begin with attributable mobilization under the approved plan. Include mechanical collection, integral containment, temporary holding, assigned equipment cleaning and actual endpoint checks. Close only with the approved stage endpoint accepted by its designated authority or documented delegate and the last eligible first liquid handover signed by the authorized receiver."
+      source_ids:
+        - unsd-cpc-3-2025
+        - epa-enbridge-plan-2010
+        - epa-enbridge-qa
+    - rule_id: b_route
+      applies_to: "reach_stage"
+      rule: "Apply to a floating petroleum collection route that retains the recovered liquid for transfer, including natural phase stratification in holding. Exclude reaches whose claimed output depends on bank or sediment removal, submerged oil agitation, chemical or thermal treatment, or routine decanting before custody transfer."
+      source_ids:
+        - epa-enbridge-fosc-2016
+        - noaa-skimming-mixture
+    - rule_id: b_fate
+      applies_to: "reach_stage"
+      rule: "Keep vessel-to-tank and tank-to-tank movements under the same custodian in the internal ledger. Use the first documented handover to the authorized receiving custodian, even when that receiver's next action is temporary storage. Classify actual waste and recipient from custody and characterization evidence. Represent attributable releases crossing to an environmental compartment as separate elementary flows and carry off-site transport and treatment in the recipient's system where studied."
+      source_ids:
+        - epa-enbridge-fosc-2016
+        - noaa-skimming-mixture
+    - rule_id: b_stage_duties_and_coverage
+      applies_to: "reach_stage"
+      rule: "Include road support, vessel propulsion or auxiliaries, recovery machinery and actual stationary generation only for documented duties assigned to the approved stage through its existing endpoint and liquid handoff. Keep travel, pumping, transfers and others' responses outside that assignment separate. Match engine source class before applying any emissions method. Where a purchased complete workboat or vehicle operation covers fuel and direct emissions, record the actual provider coverage and suppress duplicate foreground exchanges for the same duties."
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - epa-port-emission-guidance-2022
+        - epa-moves6-overview-2026
+        - epa-nonroad-ci-exhaust
+        - epa-stationary-ghg
+        - epa-ap42-industrial-engines
+boundary_abstraction:
+  declared_starting_condition: "Pre-existing floating petroleum of identified origin or defensibly bounded class in a mapped freshwater reach, with baseline condition, relevant flow/water levels, response stage designation, and approved plan and endpoint."
+  starting_condition_role: "Pre-existing contamination is a site condition. The foreground is the contractor's remediation activity and actual stage-caused exchanges."
+  product_classification_scope: "On-site approved surface-water remediation by mechanical collection of floating petroleum in one freshwater reach."
+  recursive_input_rule: "Record evidenced purchased support as its actual input with declared activity and provider coverage. Consolidate work within the same stage by reach, task and asset; pre-existing site conditions and prior independently delivered stages enter through the baseline record."
+  upstream_dataset_requirement: "Link supplied fuel, grid electricity, consumables and any purchased support to representative backgrounds with declared technology, geography and inclusion. Check the division of transport, fuel supply and direct operation before chaining datasets."
+  disclosure: "State site/staging boundaries, plan version, ownership and first accepted liquid custody transfer, stage window, actual observation conditions, resource attribution, stock carry, unresolved measurements and independently documented subsequent handling."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Mechanical freshwater surface petroleum removal service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "incident and reach identifier and mapped limits"
+    - "documented baseline oil class and surface condition"
+    - "freshwater flow and water level context"
+    - "approved plan version and jurisdiction"
+    - "endpoint and actual verification method"
+    - "collection and staging configuration"
+    - "observation and gate dates"
+    - "acceptance and first transfer identifiers"
+    - "actual phase and petroleum measurement basis"
+    - "uncertainty and coverage"
+    - "responsibility and custody at the handover"
+reference_flows:
+  []
+measurement_rules:
+  - id: petroleum_mass
+    applies_to: "reference_product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use each unique accepted lot's measured petroleum mass across its sampled phases at first custody transfer. Keep wet mixture, co-recovered water and any other material on independently declared bases."
+  - id: match_stage
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared numerator property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Match all quantities to the same completed reach-stage cohort and report them per 1 kg reference flow. Retain unique identifiers, original units and unnormalized evidence."
+  - id: align_units
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Measured mass or energy"
+      uuid: ""
+    required_unit: "kg or MJ"
+    rule: "Convert litres or other volume records only with a documented density for the corresponding stream, phase and measurement conditions. Convert metered kWh to MJ with 3.6 MJ/kWh. Retain the original reading, conversion and applicable conditions."
+process_map:
+  - id: reach_stage
+    name: "Stage mobilization, collection, verification and first handover"
+    inclusion: "required"
+    inclusion_condition: "An approved freshwater reach stage with both verified endpoint and first authorized custody transfer"
+    role: "foreground"
+    quantitative_reference: "accepted_removal_service, 1 kg"
+process_inventory:
+  - id: reach_stage
+    label: "Stage mobilization, collection, verification and first handover"
+    inputs:
+      product:
+        - row_id: mobilization_diesel
+          role: "Diesel for mobilization"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include fuel for geographically attributable mobilization, demobilization and local support trips in the approved stage."
+          amount:
+            expression: "Reconcile the grade-specific upstream fuel supplied for documented trips, including attributable burn and identified unburned losses once. Keep unused returns and other-duty fuel out. Include only the supply uncovered by a complete provider operation. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-enbridge-fosc-2016
+                - epa-mobile-ghg
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: recovery_diesel
+          role: "Diesel for recovery equipment"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include fuel for diesel-powered collection and transfer equipment, including logged idle time within the stage."
+          amount:
+            expression: "Use records for actual skimmer, pump, workboat propulsion and auxiliary engines and generators. Attribute upstream supply for burn plus evidenced unburned losses, excluding unrelated or full-use provider coverage. Electricity produced by a foreground generator is internal. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-enbridge-fosc-2016
+                - epa-port-emission-guidance-2022
+                - epa-stationary-ghg
+            ranges: []
+        - row_id: staging_electricity
+          role: "Grid electricity for recovery and staging"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include grid electricity delivered to recovery pumps, tanks, decontamination or stage-attributable quality checks."
+          amount:
+            expression: "Use submetered consumption or validated time-linked metering and record the actual supplying grid and voltage. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-enbridge-fosc-2016
+            ranges: []
+        - row_id: cleaning_water
+          role: "Water supplied to equipment cleaning"
+          name: "Potable water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include potable water used for equipment cleaning attributable to this stage where this supply is used."
+          amount:
+            expression: "Record actual drawn mass or convert a metered volume using documented water density and conditions. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-enbridge-fosc-2016
+            ranges: []
+        - row_id: polypropylene_pad
+          role: "Polypropylene sorbent pad consumed"
+          name: "Polypropylene oil sorbent pad"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include polypropylene pads where used for collection-adjacent control or equipment handling."
+          amount:
+            expression: "Verify pad material and dry unit mass by stock and use records. Reconcile issued, unused returned and closing quantities. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_sorbent_material
+              source_ids:
+                - epa-enbridge-fosc-2016
+                - epa-ncp-sorbents
+            ranges: []
+        - row_id: polypropylene_sorbent_boom
+          role: "Polypropylene sorbent boom supplied to the stage"
+          name: "Polypropylene oil sorbent boom"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for independently identified sorbent boom with verified polypropylene construction used in the approved mechanical recovery stage. Confirm the sorbent core and cover construction from actual product evidence. If a distinct composite assembly is used, inventory it under its verified identity or its evidenced constituent mass bases. Keep dry inputs distinct from pads, reusable non-sorbent barriers and captured liquid. Subtract unused returns; count a shared reusable boom using its documented service coverage and exclude any coverage already purchased with the equipment service."
+          amount:
+            expression: "Attributed dry polypropylene sorbent boom kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_sorbent_material
+              source_ids:
+                - epa-enbridge-recovery-plan-approved
+                - epa-enbridge-waste-plan
+                - epa-ncp-sorbents
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_removal_service
+          role: "Accepted freshwater surface petroleum removal service"
+          name: "Mechanical freshwater surface petroleum removal service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This product exchange quantifies the completed stage service. Only confirmed petroleum in uniquely accepted handover lots supplies the mass basis."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-2025
+                - epa-enbridge-fosc-2016
+                - noaa-skimming-mixture
+            ranges: []
+      waste:
+        - row_id: recovered_oily_liquid
+          role: "Recovered oily liquid at first authorized handover"
+          name: "Petroleum-contaminated recovery liquid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actual whole liquid handed into the named authorized recipient's custody. Batch petroleum content remains a service measurement attribute while whole-stream mass represents the physical transfer."
+          amount:
+            expression: "Use each signed lot's net wet mass, including water, once. Keep tank-to-tank movement internal and link the recorded waste classification and receiving route. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-enbridge-fosc-2016
+                - noaa-skimming-mixture
+            ranges: []
+        - row_id: equipment_washwater
+          role: "Equipment washwater sent to authorized handling"
+          name: "Petroleum-contaminated equipment washwater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the separately collected oily washwater from attributable equipment cleaning when it crosses into authorized handling."
+          amount:
+            expression: "Use net measured wet mass at transfer and keep washwater and associated petroleum in the operating-waste ledger. Disclose any remaining stock and establish destination with actual records. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-enbridge-fosc-2016
+            ranges: []
+        - row_id: waste_polypropylene_pad
+          role: "Used polypropylene sorbent pads sent to authorized handling"
+          name: "Petroleum-contaminated polypropylene sorbent pad"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record used pads as a separate waste stream when transferred. Uptake on pads is recorded separately from the liquid service basis."
+          amount:
+            expression: "Use net transferred wet mass after container tare. Reconcile used pad stocks, loading evidence, and documented recipient and routing. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_sorbent_material
+              source_ids:
+                - epa-enbridge-fosc-2016
+                - epa-enbridge-waste-plan
+            ranges: []
+        - row_id: waste_polypropylene_sorbent_boom
+          role: "Spent polypropylene sorbent boom transferred separately"
+          name: "Petroleum-contaminated polypropylene sorbent boom"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when the actual spent boom of verified construction is transferred under a distinct authorized waste record. Count net wet mass after container tare, including attached oil and water. Deduplicate co-managed wet wastes against the authority's actual transfer classification. Keep retained, reused and cleaned equipment in the appropriate site ledgers, and account for any separated liquid only at its actual eligible route and gate. Sorbent petroleum remains outside the accepted liquid service basis while held on the boom."
+          amount:
+            expression: "Attributed separately transferred wet boom kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_sorbent_material
+              source_ids:
+                - epa-enbridge-recovery-plan-approved
+                - epa-enbridge-waste-plan
+                - epa-ncp-sorbents
+            ranges: []
+      elementary:
+        - row_id: diesel_carbon_dioxide
+          role: "Direct fossil carbon dioxide from diesel combustion"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for direct combustion of diesel within the foreground when the linked dataset covers fuel supply alone."
+          amount:
+            expression: "Use actual compatible site measurement or a source-matched fossil carbon factor on reconciled actual burn. Account for the same carbon only once with the biogenic combustion row and provider scope. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-enbridge-fosc-2016
+                - ipcc-mobile-combustion-2006
+                - epa-port-emission-guidance-2022
+                - epa-stationary-ghg
+            ranges: []
+        - row_id: benzene_to_air
+          role: "Stage-attributable benzene released to air"
+          name: "Benzene to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply when evidence identifies a benzene release attributable to in-scope collection or staging."
+          amount:
+            expression: "Use a stage-specific mass measurement or an independently supported estimate separating attributable releases from ambient incident levels. Report any unresolved release explicitly. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-enbridge-fosc-2016
+            ranges: []
+        - row_id: benzene_to_freshwater
+          role: "Stage-attributable benzene released to freshwater"
+          name: "Benzene to freshwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply when an evidenced stage-caused freshwater release contains benzene. River contamination before mobilization is a starting condition."
+          amount:
+            expression: "Pair the actual escaped liquid quantity with representative analytical evidence for the release when available and carry uncertainty. Record the applicable recipient compartment. Divide the matched-stage quantity by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-enbridge-fosc-2016
+            ranges: []
+        - row_id: stage_biogenic_co2_exhaust
+          role: "Biogenic carbon dioxide from stage diesel equipment"
+          name: "Biogenic carbon dioxide from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts. Apply only to the actual foreground engine and activity class with an independently matched coverage record."
+          amount:
+            expression: "Attributed direct exhaust biogenic carbon dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+                - epa-port-emission-guidance-2022
+                - epa-stationary-ghg
+            ranges: []
+        - row_id: stage_ch4_exhaust
+          role: "Methane from stage diesel equipment"
+          name: "Methane from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release. Apply only to the actual foreground engine and activity class with an independently matched coverage record."
+          amount:
+            expression: "Attributed direct exhaust methane kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+                - epa-port-emission-guidance-2022
+                - epa-stationary-ghg
+            ranges: []
+        - row_id: stage_n2o_exhaust
+          role: "Nitrous oxide from stage diesel equipment"
+          name: "Nitrous oxide from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved. Apply only to the actual foreground engine and activity class with an independently matched coverage record."
+          amount:
+            expression: "Attributed direct exhaust nitrous oxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+                - epa-moves6-overview-2026
+                - epa-port-emission-guidance-2022
+                - epa-stationary-ghg
+            ranges: []
+        - row_id: stage_co_exhaust
+          role: "Carbon monoxide from stage diesel equipment"
+          name: "Carbon monoxide from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate. Apply only to the actual foreground engine and activity class with an independently matched coverage record."
+          amount:
+            expression: "Attributed direct exhaust carbon monoxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+                - epa-port-emission-guidance-2022
+                - epa-ap42-industrial-engines
+            ranges: []
+        - row_id: stage_nox_exhaust
+          role: "Nitrogen oxides expressed as nitrogen dioxide from stage diesel equipment"
+          name: "Nitrogen oxides expressed as nitrogen dioxide from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage. Apply only to the actual foreground engine and activity class with an independently matched coverage record."
+          amount:
+            expression: "Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+                - epa-port-emission-guidance-2022
+                - epa-ap42-industrial-engines
+            ranges: []
+        - row_id: stage_so2_exhaust
+          role: "Sulfur dioxide from stage diesel equipment"
+          name: "Sulfur dioxide from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released. Apply only to the actual foreground engine and activity class with an independently matched coverage record."
+          amount:
+            expression: "Attributed direct exhaust sulfur dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+                - epa-port-emission-guidance-2022
+                - epa-ap42-industrial-engines
+            ranges: []
+        - row_id: stage_pm25_exhaust
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from stage diesel equipment"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice. Apply only to the actual foreground engine and activity class with an independently matched coverage record."
+          amount:
+            expression: "Attributed direct exhaust PM2.5 kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_stage_engine_activity
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+                - epa-port-emission-guidance-2022
+                - epa-ap42-industrial-engines
+            ranges: []
+allocation_rules:
+  - rule_id: a_assign
+    applies_to: "reach_stage"
+    rule: "Assign dedicated trip fuel, collection effort, staging, verification and demobilization directly from traceable logs. Subdivide shared assets or allocate residual shared totals using a documented causal driver such as assigned operating hours or metered duty. Reconcile assigned and other-task shares to the raw total and disclose allocation uncertainty."
+    source_ids:
+      - epa-enbridge-fosc-2016
+  - rule_id: a_attempts
+    applies_to: "reach_stage"
+    rule: "Keep repeated passes, no-recovery shifts and repeat tests needed for this reach-stage in its numerator. If closure is deferred, keep stocks and associated burdens with their original cohort until gate completion. For a cancelled or separate stage without qualified output, disclose its activities and zero qualified mass outside the normalized output of other stages."
+    source_ids:
+      - epa-enbridge-plan-2010
+      - epa-enbridge-fosc-2016
+  - rule_id: a_waste
+    applies_to: "recovered_oily_liquid, equipment_washwater, waste_polypropylene_pad, waste_polypropylene_sorbent_boom"
+    rule: "Attribute the foreground to the removal service. The liquid and other wastes follow their documented custody route. Later recovery value, treatment benefits and avoided spill damages require separate downstream or consequential analysis."
+    source_ids:
+      - epa-enbridge-fosc-2016
+      - noaa-skimming-mixture
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_stage_gate
+      process_id: "reach_stage"
+      flow_role: "Reach, endpoint and eligible completion"
+      record_type: "Approved plan, inspection and acceptance register"
+      raw_fields: "reach ID and mapped limits; initial floating petroleum and water conditions; applicable plan/version and approved endpoint; observations and method; authority/delegate and signature; timing; deviations; lot and receiver IDs"
+      collection_method: "Verify the plan approval and permit conditions when relevant; match time- and location-stamped observations, testing where specified, and actual authorized endpoint signoff to the reach and custody register"
+      unit: "stage, dated event"
+      frequency: "Baseline, each required verification and each gate event"
+      temporal_coverage: "First attributable mobilization through acceptance and final first liquid handover"
+      site_scope: "Declared freshwater reach and its designated staging and handover points"
+      aggregation_rule: "One qualified cohort with the complete set of unique first handover lots"
+      quality_evidence: "Approved plan, inspection and deviation records, signed acceptance and first receiver records"
+    - protocol_id: cp_liquid_mass
+      process_id: "reach_stage"
+      flow_role: "Bulk liquid, phase composition and accepted petroleum"
+      record_type: "Transfer, tank and analytical records"
+      raw_fields: "unique lot, tank and phase IDs; time; gross and tare or volume and density at measured conditions; phase mass or shares; measured petroleum and water mass fractions; solids or other documented constituents; method, uncertainty and custody"
+      collection_method: "Pair calibrated weight or volume and density with traceable representative samples and documented phase coverage. Match signed manifests and actual first transfers to tank movements and sample chain of custody"
+      unit: "kg, kg/kg, m3, kg/m3"
+      frequency: "Each capture lot, tank stock boundary, relevant phase sample and first handover"
+      temporal_coverage: "Earliest capture through final first transfer, including stock carryover at reporting cuts"
+      site_scope: "Reach-linked recovery tanks and receiving handover points"
+      aggregation_rule: "Sum eligible phase petroleum mass once per accepted first transfer, keeping whole wet mass and water separate"
+      quality_evidence: "Calibration and field logs, laboratory report with detection limits and uncertainty, signed net mass, manifest and sample custody records"
+    - protocol_id: cp_resources
+      process_id: "reach_stage"
+      flow_role: "Inputs, support and assigned equipment use"
+      record_type: "Asset, meter, stock and trip records"
+      raw_fields: "task, shift and asset IDs; actual activity and idle hours; fuel grade and readings; trip scope; purchased kWh and grid; cleaning-water quantity; dry pad stock and returns; bought support scope; allocation driver"
+      collection_method: "Meter use when possible; reconcile inventory changes and utilization logs to deliveries and invoices; verify provider and direct coverage before normalizing"
+      unit: "kg, kWh, MJ, h"
+      frequency: "Each trip and shift, with stock reconciliation at every reporting cut"
+      temporal_coverage: "Attributable mobilization and support through completion, including assigned demobilization and repeated attempts"
+      site_scope: "Declared reach, local staging and identified service-related travel"
+      aggregation_rule: "Sum attributable unnormalized quantities by exchange and cohort before dividing by qualified petroleum mass"
+      quality_evidence: "Meter or stock records, matched dispatch logs, invoices, asset duties and allocation reconciliation"
+    - protocol_id: cp_fates
+      process_id: "reach_stage"
+      flow_role: "Residual stocks, waste custody and direct releases"
+      record_type: "Waste, balance and incident register"
+      raw_fields: "stream/lot IDs; opening and closing wet mass and composition; unique movements; washwater, pads and samples; recipient and treatment status; spills or losses; release substance, compartment, quantity and method"
+      collection_method: "Reconcile gross/tare or calibrated volume-based measurements and sampled composition against the stock and transfer ledgers. Link actual destination and retain measured or method-supported direct emissions independently of the balance gap"
+      unit: "kg, dated event"
+      frequency: "Each material custody change, stock boundary and documented release"
+      temporal_coverage: "From first capture through first handover and the matched activity window"
+      site_scope: "Foreground staging tanks, handling, points of authorized transfer and actual release points"
+      aggregation_rule: "Reconcile stock movements and transfers by stream and preserve distinct environmental releases and unresolved variances"
+      quality_evidence: "Transfer tickets, stock ledger, authorized custody, incident reports and method evidence"
+    - protocol_id: cp_stage_engine_activity
+      process_id: "reach_stage"
+      flow_role: "Fuel supply, actual diesel burn, equipment duty and exhaust"
+      record_type: "Fuel reconciliation, engine and trip records, source tests or model runs and provider inventory"
+      raw_fields: "asset, owned or contracted duty, vehicle class or vessel and propulsion/auxiliary engine ID, power and model year, emission tier and controls, grade and blend, carbon and fuel sulfur where relevant, fuel meters and stock returns, loss and fate, starts, idle or load and runtime, engine work or trip distance, duty and reach ID, model or measurement basis and coverage"
+      collection_method: "Record attributable trip segments, vessel operating observations and engine duty directly or with evidenced allocations. Reconcile supply versus net burn and record fuel conversions, unrelated work and full-use coverage separately."
+      unit: "L, kg, h, km, kWh"
+      frequency: "per trip or shift, source window and stock cut"
+      temporal_coverage: "all assigned mobilization, recovery, verification and in-scope demobilization"
+      site_scope: "road segments, reach-stage vessel and support assets and actual land equipment"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "asset and power records, calibrated meters, fuel grade and documented source-method validity and supplier coverage"
+    - protocol_id: cp_stage_sorbent_material
+      process_id: "reach_stage"
+      flow_role: "Actual dry sorbent supplies and separately transferred wastes"
+      record_type: "Product specifications, issue and return logs and signed waste manifests"
+      raw_fields: "sorbent type and product ID, core and cover composition, dry net mass, issues and unused returns, reuse and common-duty hours or placements and burdens, wet net weight and tare, run or reach, first distinct custody transfer, receiver, treatment route, any recovered oil or water and stock change"
+      collection_method: "Trace supplied and used mass separately from whole wet transferred waste. Trace reused boom and separately recovered liquids to actual fates. Link split or mixed consignments to approved classification and enter them only once."
+      unit: "kg"
+      frequency: "each issue, reuse or stock cut and actual waste handoff"
+      temporal_coverage: "same approved stage through the existing acceptance and handoff gate"
+      site_scope: "recovery gear, local staging and documented solid-waste transfer"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "supplier or manufacturer specification, original duty logs, weighed and signed independent custody, opening and closing amount reconciliation"
+  calculation_rules:
+    - id: calc_lot_petroleum
+      applies_to: "accepted_removal_service, recovered_oily_liquid"
+      rule: "For lot j, correct measured wet mass for tare. Use m_jk for the measured wet mass of each phase k and f_jk for its measured petroleum mass fraction. Determine P_j = sum over k of (m_jk × f_jk). Use one phase encompassing the lot only when whole-lot representativeness is supported. Verify phase mass totals against independently measured whole wet mass and use separately measured water fractions to check water and other constituents. Apply uncertainty at the actual measurement basis."
+      inputs:
+        - cp_liquid_mass
+        - cp_fates
+      output: "Accepted-lot petroleum in kg, whole wet kg, water kg and uncertainty"
+      source_ids:
+        - epa-enbridge-fosc-2016
+        - noaa-skimming-mixture
+    - id: calc_stock_reconcile
+      applies_to: "reach_stage"
+      rule: "Reconcile wet mass and petroleum and water separately: opening stock + measured captures + evidenced stage additions = signed first handovers + other documented dispositions + closing stock + separately quantified losses, within justified measurement uncertainty. Cancel paired internal movements when aggregating. Keep oil in separately discarded pads, sorbent boom and washwater outside the signed recovery-liquid denominator and distinguish recorded movements into these streams from environmental loss. Investigate unreconciled differences and preserve them with stated uncertainty."
+      inputs:
+        - cp_liquid_mass
+        - cp_fates
+      output: "Reconciled stocks, transfers and measured losses by compartment and constituent"
+      source_ids:
+        - epa-enbridge-fosc-2016
+        - noaa-skimming-mixture
+    - id: stage_fuel_supply_burn_and_exhaust
+      applies_to: "Stage mobile and fixed diesel assets"
+      rule: "By actual grade and asset reconcile opening usable stock plus receipts and transfers in with closing stock, unused returns and transfers out, verified combustion and verified noncombustion losses. Attribute both to the eligible duty and subtract unrelated work. Use verified grade-specific density or heating value only for compatible conversions. For upstream-only fuel inputs record actual attributable burn plus evidenced attributable unburned losses once, with their actual containment, waste or environmental fate recorded separately. Loading, dispensing or metering establishes actual burn only when unused returns, drainage, bypass or recirculation and other noncombustion uses are ruled out or quantified and subtracted. Preserve unexplained balances as gaps. For each source and species use valid measured exhaust mass or multiply the matching factor and activity. Fuel-based factors use burned fuel only. Work factors use evidenced engine work or power times measured or justified stage load and operating time on the offered basis. Distance and mode factors use actual road segments, starts and idle periods with a compatible duty basis. Distinguish vessel propulsion and auxiliaries, portable nonroad machinery and stationary generators or pumps. Check engine class, year, size, emission controls and sulfur or carbon basis as applicable. Match intervals and fuel blend, and record fossil and evidenced biogenic CO2 separately without overlapping carbon accounting. Keep full-use provider coverage and foreground segments disjoint."
+      inputs:
+        - "Duty and fuel ledger"
+        - "matched fuel and equipment records"
+        - "source measurements or factors"
+        - "method-appropriate modes and conversions"
+        - "known unburned fate and auditable supplier scope"
+      output: "Unnormalized attributable fuel inputs, net burn or other compatible activity and released exhaust kg by species and source, with gaps"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - epa-port-emission-guidance-2022
+        - epa-moves6-overview-2026
+        - epa-nonroad-ci-exhaust
+        - epa-stationary-ghg
+        - epa-ap42-industrial-engines
+    - id: stage_sorbent_and_containment_fates
+      applies_to: "Sorbent inputs and actual net waste transfers"
+      rule: "Track each pad or sorbent boom by actual material, dry mass, new issue, usable stock, unused returns and documented consumption. Attribute reusable equipment once over actual covered duty or documented service life. Record actual wear or measured waste transfer; gross wet mass less container tare is not dry material consumed. Identify any spent boom separately on verified transfer. Cancel paired internal relocations and record the first distinct external transfer of each physical material only once. Keep liquid recovered within scope on its own trace, with contaminated sorbents and washwater excluded from Q. Never derive an environmental release from net uptake or an unreconciled amount."
+      inputs:
+        - "Dry stock and duty ledger"
+        - "product construction"
+        - "actual wet tare and receiver records and matched stage ID"
+      output: "Unnormalized attributable dry supplied or allocated mass and separately conveyed wet waste mass by actual identity"
+      source_ids:
+        - epa-enbridge-recovery-plan-approved
+        - epa-enbridge-waste-plan
+        - epa-ncp-sorbents
+    - id: calc_service_basis
+      applies_to: "all inventory rows"
+      rule: "Q is the sum of P_j across unique eligible first handover lots for the complete accepted reach-stage. Count only contents traced to this stage; segregate pre-existing or other-reach contents in shared equipment, and withhold unresolvable lots. Where using an unadjusted ledger, apply attributable opening carry and current measured quantities less closing carry and other-task shares once. Use reconciled raw numerator quantities from source-specific rules without another adjustment. For each exchange report its reconciled assigned numerator divided once by Q, where Q is positive and empirically supported. Verify receiver corrections or returned/rejected loads by restating the original lot outcome before any subsequent eligible handover is counted."
+      inputs:
+        - cp_stage_gate
+        - cp_liquid_mass
+        - cp_resources
+        - cp_fates
+      output: "Exchange quantity per 1 kg reference flow"
+      source_ids:
+        - epa-enbridge-plan-2010
+        - epa-enbridge-fosc-2016
+        - noaa-skimming-mixture
+    - id: calc_direct_emissions
+      applies_to: "stage-caused noncombustion releases and diesel source integration"
+      rule: "Quantify only actual stage-attributable material release. For air use measured source mass or validated net source flux or compatible concentration and measured discharged gas volume matched to the stage, with incident background separated. For freshwater use actual attributable escaped quantity and matched representative constituent analysis on that liquid's mass or volume basis. Use measured compound concentration multiplied by the matching escaped volume or mass with applicable unit conversion. Do not substitute a whole-lot petroleum assay, overlapping hydrocarbon totals, ambient concentrations, starting river contamination or material in managed containment. Keep other named constituents as individual species only where actual evidence identifies and quantifies them. For engines use the source-specific raw output and provider coverage above. Preserve unsupported quantities, detection limits and measured incident and baseline distinctions."
+      inputs:
+        - cp_resources
+        - cp_fates
+      output: "Attributed pollutant mass by substance and receiving compartment, provider coverage and disclosed gaps"
+      source_ids:
+        - epa-enbridge-fosc-2016
+  data_quality_requirements:
+    - id: q_gate
+      applies_to: "accepted_removal_service"
+      requirement: "The authority-approved endpoint applies to this reach and this stage, with the outcome and actual duties signed by a designated entity. Every included liquid lot is linked to unique first authorized receipt and an accountable custodian."
+      evidence: "Approved plan and geography, time-linked inspection or tests, gate signoff and signed transfer register"
+    - id: q_sampling
+      applies_to: "accepted_removal_service, recovered_oily_liquid"
+      requirement: "Demonstrate representative coverage of free oil, water and emulsion where present, an analysis compatible with the actual petroleum, unit/density traceability and uncertainty sufficient to support positive qualified petroleum mass."
+      evidence: "Independent weight and phase evidence, sample plan and chain of custody, analytical results, reporting limits and balance"
+    - id: q_coverage
+      applies_to: "all inventory rows"
+      requirement: "Reconcile the numerator and denominator to the same complete cohort, including repeated work, stock carryovers, residue disposition and actual direct or purchased support. Every material missing or unresolved exchange remains identifiable and materiality is documented before use."
+      evidence: "Cohort task and meter logs, baseline and closing inventory, provider boundary review, custody and uncertainty records"
+    - id: q_comparability
+      applies_to: "accepted_removal_service"
+      requirement: "Comparison needs equivalent reach and starting condition classes, petroleum, hydrology, endpoint performance, evidence quality and downstream boundary coverage. Declare route variation that changes any of these dimensions."
+      evidence: "Mapped reach, baseline observations, stage acceptance, laboratory scope and destination records"
+validation_rules:
+  - rule_id: v_gate
+    applies_to: "accepted_removal_service"
+    rule: "Require approved plan, dated and location-matched verification, authorized stage acceptance and traceable signed first liquid handovers. Hold results when either gate condition is pending or an allocated cohort remains open."
+    source_ids:
+      - unsd-cpc-3-2025
+      - epa-enbridge-plan-2010
+      - epa-enbridge-qa
+  - rule_id: v_denominator
+    applies_to: "accepted_removal_service, recovered_oily_liquid"
+    rule: "Reproduce Q from unique reach-attributed lots on a consistent petroleum basis. Check the phase coverage, fractions, net weights, analytical limits, uncertainty, independently checked water and petroleum balances, and duplicate or reversed transactions. Reject whole oily liquid mass, reported original spill volume and assumed removal percentages as bases."
+    source_ids:
+      - epa-enbridge-fosc-2016
+      - noaa-skimming-mixture
+  - rule_id: v_inventory
+    applies_to: "all inventory rows"
+    rule: "Verify numerator assignment and provider coverage and retain actual directly caused emissions in the correct compartment. Keep first custody transfers separate from environmental releases and later treatment. Document measurement gaps and why any remaining variance is acceptable under the declared uncertainty, or withhold the affected result."
+    source_ids:
+      - epa-enbridge-fosc-2016
+      - noaa-skimming-mixture
+  - rule_id: v_identity
+    applies_to: "accepted_removal_service"
+    rule: "Verify the native service flow and the actual property and unit-group link before using a database-linked exchange. Verify the site requirements and applicability separately."
+    source_ids:
+      - unsd-cpc-3-2025
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "Link the stage-specific service inventory to a remediation assessment with separately documented downstream handling."
+  allowed_use: "One qualified freshwater reach-stage through verified endpoint acceptance and first liquid custody transfer, on measured petroleum mass with traceable composition."
+  excluded_use: "Spill-wide oil budget, percentage removed, ecological restoration, submerged or soil remediation, generic oil-collection production, cross-route comparison without matched endpoints, or authorization for treatment."
+  required_metadata: "Reach, petroleum and water context, scope and jurisdiction, approved endpoint and verification results, dates, equipment and staging, signed custody, petroleum and water measurement basis, and inventory attribution."
+  required_quality_disclosure: "Phase representativeness and uncertainty, accepted lot coverage, reversible transfers and stock carryovers, actual stream fate, missing data, linked-flow compatibility and downstream exclusions."
+  update_trigger: "Changed plan, stage endpoint, reach or petroleum, collection or custody route, phase sampling or mass measurement basis, or allocation of shared support."
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 516](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=516)"
+    used_for: "Approved on-site surface-water remediation boundary and neighboring soil/groundwater, containment and monitoring scopes."
+  - id: "epa-enbridge-plan-2010"
+    type: "official_guidance"
+    reference: "[U.S. EPA Enbridge Administrative Record, Oil Recovery and Containment Plan, AR-0008, §§5 and 6.3–6.5](https://archive.epa.gov/region5/enbridgespill/ar/web/pdf/enbridge-ar-0008.pdf), and [final approved August 2010 work plans](https://www.epa.gov/enbridge-spill-michigan/final-approved-enbridge-work-plans-august-2010)"
+    used_for: "Reach-specific endpoint and signoff conditions, documented operations and recovery in a freshwater response, with a separate plan for waste transport and treatment."
+  - id: "epa-enbridge-qa"
+    type: "official_guidance"
+    reference: "[U.S. EPA Enbridge response questions and answers, river system and containment](https://archive.epa.gov/region5/enbridgespill/web/html/qanda.html)"
+    used_for: "Floating oil collection at river control points and its distinction from protective or submerged-oil containment."
+  - id: "epa-enbridge-fosc-2016"
+    type: "official_guidance"
+    reference: "[U.S. EPA Federal On-Scene Coordinator Desk Report for the Enbridge Line 6B Oil Spill, 2016, §§5.1.4–5.1.5 and 5.10.1–5.10.3](https://www.epa.gov/sites/default/files/2016-04/documents/enbridge-fosc-report-20160407-241pp.pdf)"
+    used_for: "Actual freshwater mechanical recovery, holding and waste streams, and use of analytical evidence paired with measured waste quantity to estimate recovered oil."
+  - id: "noaa-skimming-mixture"
+    type: "official_guidance"
+    reference: "[NOAA Office of Response and Restoration, What Does It Take to Clean up the Cleanup From an Oil Spill?](https://response.restoration.noaa.gov/node/1312)"
+    used_for: "Mechanical surface skimming collects water together with oil. Supports separate petroleum and mixture accounting, with site-specific quantities and freshwater eligibility determined independently."
+  - id: "ipcc-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "epa-moves6-overview-2026"
+    type: "method_factor"
+    reference: "[U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred."
+  - id: "epa-nonroad-ci-exhaust"
+    type: "method_factor"
+    reference: "[U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated."
+  - id: "epa-port-emission-guidance-2022"
+    type: "method_factor"
+    reference: "[US EPA Port Emissions Inventory Guidance, §§4.2–4.6, 6 and 7](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1014J1S.TXT)"
+    used_for: "Distinguishes the spill-response workboat category, propulsion and auxiliaries, and other mobile regimes. Use actual engine sizing, controls and duty and verify that methods apply. No fleet-average values are assigned."
+  - id: "epa-ap42-industrial-engines"
+    type: "method_factor"
+    reference: "[US EPA AP-42 §§3.3 and 3.4, Industrial and Large Stationary Diesel Engines](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0)"
+    used_for: "Source-method screening for an actual stationary diesel generator or pump. Establish engine size, control, duty and pollutant basis before use, including measured size-specific exhaust if the factor is incompatible."
+  - id: "epa-stationary-ghg"
+    type: "official_guidance"
+    reference: "[US EPA, Direct Emissions from Stationary Combustion Sources, §§1–2](https://www.epa.gov/sites/default/files/2020-12/documents/stationaryemissions.pdf)"
+    used_for: "Describes source measurement and fuel-based accounting of fuel carbon, stationary CH4 and N2O. Stationary applicability is independent of mobile-source methods."
+  - id: "epa-enbridge-recovery-plan-approved"
+    type: "official_guidance"
+    reference: "[US EPA approved Enbridge Oil Recovery and Containment Plan, August 2010, §§6.2–6.5](https://www.epa.gov/sites/default/files/2016-06/documents/enbridge_final_oilrecovcontain_20100819.pdf)"
+    used_for: "Documents absorptive boom as distinct from containment and recovery equipment, its inspection and replacement. Does not establish actual polymer grade or use at another site."
+  - id: "epa-enbridge-waste-plan"
+    type: "official_guidance"
+    reference: "[Enbridge Line 6B Waste Treatment, Transportation and Disposal Plan, waste characterization and solid waste handling](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1016WAV.txt)"
+    used_for: "Identifies impacted boom, pads and sorbents as potentially managed solid waste streams. Use actual transfer, routing and waste characterization for this reach-stage."
+  - id: "epa-ncp-sorbents"
+    type: "official_guidance"
+    reference: "[US EPA National Contingency Plan Subpart J product guidance, Chapter 5](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101AQ0I.TXT)"
+    used_for: "Lists polypropylene as one possible sorbent material. Verify actual construction and do not infer polymer from use or waste type."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:462caf0c645ba2a0cd3d9d1ec010c06e00afdfd49b6587c759e50cc7506460f5"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6383"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6383
+          line: 59
+          column: 1
+        end:
+          offset: 10201
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Pre-existing floating petroleum of identified origin or defensibly bounded class in a mapped freshwater reach, with baseline condition, relevant flow/water levels, response stage designation, and approved plan and endpoint. |\n| starting_condition_role | Pre-existing contamination is a site condition. The foreground is the contractor's remediation activity and actual stage-caused exchanges. |\n| product_classification_scope | On-site approved surface-water remediation by mechanical collection of floating petroleum in one freshwater reach. |\n| recursive_input_rule | Record evidenced purchased support as its actual input with declared activity and provider coverage. Consolidate work within the same stage by reach, task and asset; pre-existing site conditions and prior independently delivered stages enter through the baseline record. |\n| upstream_dataset_requirement | Link supplied fuel, grid electricity, consumables and any purchased support to representative backgrounds with declared technology, geography and inclusion. Check the division of transport, fuel supply and direct operation before chaining datasets. |\n| disclosure | State site/staging boundaries, plan version, ownership and first accepted liquid custody transfer, stage window, actual observation conditions, resource attribution, stock carry, unresolved measurements and independently documented subsequent handling. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_gate | reach_stage | Begin with attributable mobilization under the approved plan. Include mechanical collection, integral containment, temporary holding, assigned equipment cleaning and actual endpoint checks. Close only with the approved stage endpoint accepted by its designated authority or documented delegate and the last eligible first liquid handover signed by the authorized receiver. | `unsd-cpc-3-2025`, `epa-enbridge-plan-2010`, `epa-enbridge-qa` |\n| b_route | reach_stage | Apply to a floating petroleum collection route that retains the recovered liquid for transfer, including natural phase stratification in holding. Exclude reaches whose claimed output depends on bank or sediment removal, submerged oil agitation, chemical or thermal treatment, or routine decanting before custody transfer. | `epa-enbridge-fosc-2016`, `noaa-skimming-mixture` |\n| b_fate | reach_stage | Keep vessel-to-tank and tank-to-tank movements under the same custodian in the internal ledger. Use the first documented handover to the authorized receiving custodian, even when that receiver's next action is temporary storage. Classify actual waste and recipient from custody and characterization evidence. Represent attributable releases crossing to an environmental compartment as separate elementary flows and carry off-site transport and treatment in the recipient's system where studied. | `epa-enbridge-fosc-2016`, `noaa-skimming-mixture` |\n| b_stage_duties_and_coverage | reach_stage | Include road support, vessel propulsion or auxiliaries, recovery machinery and actual stationary generation only for documented duties assigned to the approved stage through its existing endpoint and liquid handoff. Keep travel, pumping, transfers and others' responses outside that assignment separate. Match engine source class before applying any emissions method. Where a purchased complete workboat or vehicle operation covers fuel and direct emissions, record the actual provider coverage and suppress duplicate foreground exchanges for the same duties. | `ipcc-mobile-combustion-2006` `epa-mobile-ghg` `epa-port-emission-guidance-2022` `epa-moves6-overview-2026` `epa-nonroad-ci-exhaust` `epa-stationary-ghg` `epa-ap42-industrial-engines` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 324
+              line: 8
+              column: 73
+          text: "# Mechanical removal of floating petroleum from a freshwater river reach"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6383
+              line: 59
+              column: 1
+            end:
+              offset: 6404
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30747"
+      family: "allocation"
+      span:
+        start:
+          offset: 30747
+          line: 418
+          column: 1
+        end:
+          offset: 32132
+          line: 426
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_assign | reach_stage | Assign dedicated trip fuel, collection effort, staging, verification and demobilization directly from traceable logs. Subdivide shared assets or allocate residual shared totals using a documented causal driver such as assigned operating hours or metered duty. Reconcile assigned and other-task shares to the raw total and disclose allocation uncertainty. | `epa-enbridge-fosc-2016` |\n| a_attempts | reach_stage | Keep repeated passes, no-recovery shifts and repeat tests needed for this reach-stage in its numerator. If closure is deferred, keep stocks and associated burdens with their original cohort until gate completion. For a cancelled or separate stage without qualified output, disclose its activities and zero qualified mass outside the normalized output of other stages. | `epa-enbridge-plan-2010`, `epa-enbridge-fosc-2016` |\n| a_waste | recovered_oily_liquid, equipment_washwater, waste_polypropylene_pad, waste_polypropylene_sorbent_boom | Attribute the foreground to the removal service. The liquid and other wastes follow their documented custody route. Later recovery value, treatment benefits and avoided spill damages require separate downstream or consequential analysis. | `epa-enbridge-fosc-2016`, `noaa-skimming-mixture` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 324
+              line: 8
+              column: 73
+          text: "# Mechanical removal of floating petroleum from a freshwater river reach"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30747
+              line: 418
+              column: 1
+            end:
+              offset: 30787
+              line: 418
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_48733"
+      family: "validation"
+      span:
+        start:
+          offset: 48733
+          line: 461
+          column: 1
+        end:
+          offset: 50313
+          line: 470
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | accepted_removal_service | Require approved plan, dated and location-matched verification, authorized stage acceptance and traceable signed first liquid handovers. Hold results when either gate condition is pending or an allocated cohort remains open. | `unsd-cpc-3-2025`, `epa-enbridge-plan-2010`, `epa-enbridge-qa` |\n| v_denominator | accepted_removal_service, recovered_oily_liquid | Reproduce Q from unique reach-attributed lots on a consistent petroleum basis. Check the phase coverage, fractions, net weights, analytical limits, uncertainty, independently checked water and petroleum balances, and duplicate or reversed transactions. Reject whole oily liquid mass, reported original spill volume and assumed removal percentages as bases. | `epa-enbridge-fosc-2016`, `noaa-skimming-mixture` |\n| v_inventory | all inventory rows | Verify numerator assignment and provider coverage and retain actual directly caused emissions in the correct compartment. Keep first custody transfers separate from environmental releases and later treatment. Document measurement gaps and why any remaining variance is acceptable under the declared uncertainty, or withhold the affected result. | `epa-enbridge-fosc-2016`, `noaa-skimming-mixture` |\n| v_identity | accepted_removal_service | Verify the native service flow and the actual property and unit-group link before using a database-linked exchange. Verify the site requirements and applicability separately. | `unsd-cpc-3-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 324
+              line: 8
+              column: 73
+          text: "# Mechanical removal of floating petroleum from a freshwater river reach"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 48733
+              line: 461
+              column: 1
+            end:
+              offset: 48755
+              line: 461
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6383"
+      source_span:
+        start:
+          offset: 7965
+          line: 74
+          column: 1
+        end:
+          offset: 8429
+          line: 74
+          column: 465
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6383"
+      source_span:
+        start:
+          offset: 8430
+          line: 75
+          column: 1
+        end:
+          offset: 8831
+          line: 75
+          column: 402
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_6383"
+      source_span:
+        start:
+          offset: 8832
+          line: 76
+          column: 1
+        end:
+          offset: 9405
+          line: 76
+          column: 574
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_stage_duties_and_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_6383"
+      source_span:
+        start:
+          offset: 9406
+          line: 77
+          column: 1
+        end:
+          offset: 10199
+          line: 77
+          column: 794
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_assign"
+      identity_kind: "explicit"
+      unit_id: "normative_30747"
+      source_span:
+        start:
+          offset: 30860
+          line: 422
+          column: 1
+        end:
+          offset: 31270
+          line: 422
+          column: 411
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_30747"
+      source_span:
+        start:
+          offset: 31271
+          line: 423
+          column: 1
+        end:
+          offset: 31722
+          line: 423
+          column: 452
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_30747"
+      source_span:
+        start:
+          offset: 31723
+          line: 424
+          column: 1
+        end:
+          offset: 32130
+          line: 424
+          column: 408
+    - pointer: "/validation_rules/0"
+      rule_id: "v_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_48733"
+      source_span:
+        start:
+          offset: 48828
+          line: 465
+          column: 1
+        end:
+          offset: 49157
+          line: 465
+          column: 330
+    - pointer: "/validation_rules/1"
+      rule_id: "v_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_48733"
+      source_span:
+        start:
+          offset: 49158
+          line: 466
+          column: 1
+        end:
+          offset: 49636
+          line: 466
+          column: 479
+    - pointer: "/validation_rules/2"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_48733"
+      source_span:
+        start:
+          offset: 49637
+          line: 467
+          column: 1
+        end:
+          offset: 50072
+          line: 467
+          column: 436
+    - pointer: "/validation_rules/3"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_48733"
+      source_span:
+        start:
+          offset: 50073
+          line: 468
+          column: 1
+        end:
+          offset: 50311
+          line: 468
+          column: 239
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6383"
+      source_span:
+        start:
+          offset: 6383
+          line: 59
+          column: 1
+        end:
+          offset: 6404
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6383"
+      source_span:
+        start:
+          offset: 6432
+          line: 63
+          column: 1
+        end:
+          offset: 7892
+          line: 70
+          column: 270
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30747"
+      source_span:
+        start:
+          offset: 30747
+          line: 418
+          column: 1
+        end:
+          offset: 30787
+          line: 418
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_48733"
+      source_span:
+        start:
+          offset: 48733
+          line: 461
+          column: 1
+        end:
+          offset: 48755
+          line: 461
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:462caf0c645ba2a0cd3d9d1ec010c06e00afdfd49b6587c759e50cc7506460f5"
+  generated_content_sha256: "sha256:03c60ae020e2555c418746e146b491d016af04f89602e18ff34dcf77d30a67eb"

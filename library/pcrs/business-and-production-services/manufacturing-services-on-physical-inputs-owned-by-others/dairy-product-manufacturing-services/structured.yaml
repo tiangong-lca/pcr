@@ -1,10 +1,953 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88150"
-  title: "Dairy product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.dairy-product-manufacturing-services"
+  classification_refs: "CPC 3.0, Dairy product manufacturing services, narrower route within the class"
+  covered_products: "Toll processing of customer-owned raw whole cow milk to chilled bulk pasteurized whole cow milk"
+  excluded_products: "Provider-owned milk manufacture, batch or sterilization routes, milk fractionation or reformulation, retail packaging and distribution"
+  representative_product: "Contract HTST pasteurization service measured by accepted net mass of bulk pasteurized whole cow milk"
+  production_route: "Bulk receipt, intake checks and temporary chilling as needed, continuous indirect HTST with heat regeneration as installed, cooling and bulk handoff, plus attributable cleaning and loss handling"
+  market_state: "Customer-owned, chilled, released bulk milk at the provider gate and a separately invoiced processing service"
+functional_unit:
+  what: "Perform contractual continuous HTST pasteurization and deliver the associated accepted customer-owned bulk whole cow milk at the provider gate"
+  how_much: "Service for 1 kg net accepted bulk pasteurized whole cow milk"
+  how_well: "Accepted handoff complies with the specified composition, cold-handoff condition and thermal-process release criteria of the applicable site control plan"
+  how_long_or_cycle: "A same-scope reporting period of completed runs, including attributable startup, shutdown, cleaning and failed processing; account for opening and closing milk stocks"
+  reference_flow_link: "pasteurization_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_custody
+      applies_to: "milk and service"
+      rule: "Check contractual ownership at receipt and bulk handoff. Keep milk production, inbound collection transport and customer-side downstream activity outside the provider service inventory. Record the underlying milk transfers so the customer can link the upstream inventory once."
+      source_ids:
+        - unsd-cpc-3-2025
+    - rule_id: boundary_operations
+      applies_to: "provider line"
+      rule: "Include receipt pumping and any short raw holding, heating and holding, starts and stoppages, electric cooling and chilled staging through release and handoff, and cleaning of the equipment used. Treat internal heat regeneration and utility recirculation within the line as internal transfers. Capture all externally supplied utility burdens once."
+      source_ids:
+        - jrc-fdm-bref-2019
+        - codex-cxc57-milk-hygiene
+    - rule_id: boundary_waste
+      applies_to: "runoff, residue and effluent"
+      rule: "Keep milk-only rejects and segregated milk-rich first rinse identifiable before mixing with spent cleaning effluent. Include attributable onsite or third-party treatment with documented routing. Record direct releases only at their actual environmental discharge point and avoid repeating treatment burdens at a transfer."
+      source_ids:
+        - jrc-fdm-bref-2019
+        - eu-fdm-bat-2019
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned raw whole cow milk at the receiving connection, with lot identification and net mass"
+  starting_condition_role: "Customer-provided material transfer and beginning of the provider's foreground responsibility"
+  product_classification_scope: "Fee-based processing of others' inputs; the resulting bulk milk remains under customer ownership"
+  recursive_input_rule: "Model raw milk and released milk as separate physical transfer records distinct from the processing-service reference. Reconcile internal recirculation within the provider process and never add this service as its own upstream input."
+  upstream_dataset_requirement: "Link the supply of purchased electricity, delivered steam, makeup water and chemicals and the attributable third-party treatment of residues. Preserve measured raw milk quantities as transfers for customer-side linkage to farm supply and inbound transport in the separate milk life cycle."
+  disclosure: "Identify the receipt and bulk-handoff points and the organization responsible for each utility, residue treatment and external milk-life-cycle stage. Declare which burdens are assigned to the service and which are linked separately."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract HTST pasteurization service for customer-owned cow milk"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "input and product ownership"
+    - "provider site and reporting period"
+    - "bovine whole-milk state and fat and protein mass fractions"
+    - "continuous HTST equipment and heat source"
+    - "applicable control plan and release specification"
+    - "cooling and handoff temperature criteria"
+    - "accepted net mass and rejected or diverted lot disposition"
+    - "treatment boundary for milk residues and effluent"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Normalize to 1 kg net accepted bulk milk at the provider gate. Use calibrated transfer weighing or gross-minus-tare records linked to signed lot acceptance. Exclude tanker tare and unaccepted mass."
+  - id: volume_to_mass
+    applies_to: "milk transfers recorded by volume"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Retain the original volume and temperature. Multiply volume by measured or traceably determined density for the same milk and temperature, using compatible units."
+  - id: composition_basis
+    applies_to: "fat and protein results"
+    required_property_ref:
+      name: "Mass fraction"
+      uuid: ""
+    required_unit: "% by mass"
+    rule: "Identify the reported protein basis consistently and retain the sampling method and represented mass for incoming and released milk. Use mass-weighted aggregation for each declared milk grade and site period."
+process_map:
+  - id: bulk_htst
+    name: "Bulk receipt, continuous HTST and release"
+    inclusion: "required"
+    inclusion_condition: "Every covered run, including attributable starts, stops and failed runs"
+    role: "Milk custody, heat treatment, chilling and service release"
+    quantitative_reference: "1 kg reference flow"
+  - id: line_cip
+    name: "Line cleaning and segregated loss handling"
+    inclusion: "required"
+    inclusion_condition: "Cleaning cycles serving the covered runs and their resulting streams"
+    role: "Cleaning-in-place (CIP), liquid segregation and environmental routing"
+    quantitative_reference: "1 kg reference flow"
+process_inventory:
+  - id: bulk_htst
+    label: "Bulk receipt, continuous HTST and release"
+    inputs:
+      product:
+        - row_id: raw_whole_cow_milk
+          role: "Raw whole cow milk"
+          name: "Raw whole cow milk"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Customer-owned intake at the coupling, including milk subsequently rejected within the service boundary."
+          amount:
+            expression: "Net intake from the matched custody and weighing records"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: htst_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Capture the line power for receipt, pumping and controls, plus any attributable electric chilling through bulk handoff. Add the correct distinct supply flow when the voltage differs."
+          amount:
+            expression: "Line meter totals or reconciled shares of measured power"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: htst_delivered_steam
+          role: "Delivered process steam"
+          name: "Delivered process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record supply where steam serves the indirect pasteurizer heating loop. Capture the supply dataset, and declare supply and condensate conditions if converting measured steam mass to net delivered heat. For another heat source, record that source with its own atomic exchanges and inventory basis."
+          amount:
+            expression: "Measured or traceably calculated delivered energy"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: htst_cooling_water_makeup
+          role: "Fresh municipal water for HTST cooling makeup"
+          name: "Treated municipal supply water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Apply when fresh municipal water is actually added to the indirect chilled-water circuit. Use verified supply geography, meter and boundary for the upstream link. Internal ice-water circulation, recovered water and separate CIP water contribute no new fresh-water makeup."
+          amount:
+            expression: "Actual attributable fresh volume m3 added to the chilled-water circuit divided by accepted bulk milk mass kg."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: htst_ammonia_makeup
+          role: "Anhydrous ammonia for HTST refrigeration makeup"
+          name: "Anhydrous ammonia refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for documented fresh R717 charged to an actual in-scope refrigeration circuit. Link the purchased grade's upstream supply once. Separate new charge from recovered charge reused internally, remaining inventory and evidenced environmental loss."
+          amount:
+            expression: "Actual attributable kg of new anhydrous ammonia charged divided by accepted bulk milk mass kg."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: pasteurization_service
+          role: "Contract HTST pasteurization service for customer-owned cow milk"
+          name: "Contract HTST pasteurization service for customer-owned cow milk"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the sole quantitative reference. The accepted net milk mass measures the quantity of service."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-2025
+                - codex-cxc57-milk-hygiene
+            ranges: []
+        - row_id: bulk_pasteurized_cow_milk_return
+          role: "Chilled bulk pasteurized whole cow milk"
+          name: "Chilled bulk pasteurized whole cow milk"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the physical custody return of accepted milk. Reconcile its lot and net mass to the service denominator and avoid a second valuation or production credit."
+          amount:
+            expression: "Accepted net transfer per reference flow"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - codex-cxc57-milk-hygiene
+            ranges: []
+      waste:
+        - row_id: discarded_offspec_cow_milk
+          role: "Discarded off-specification cow milk"
+          name: "Discarded off-specification cow milk"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately collected milk sent for disposal. Keep milk reprocessed within the site internal, and place milk returned under continued custody in its own transfer row with destination evidence."
+          amount:
+            expression: "Measured net discarded milk for the scoped runs"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - codex-cxc57-milk-hygiene
+            ranges: []
+      elementary:
+        - row_id: refrigeration_ammonia_to_air
+          role: "Ammonia to air"
+          name: "Ammonia to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an attributable release from an ammonia system. Use leak, service and refrigerant balance records. If the line uses another refrigerant, record its specific release separately when present."
+          amount:
+            expression: "Documented attributable ammonia release"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+  - id: line_cip
+    label: "Line cleaning and segregated loss handling"
+    inputs:
+      product:
+        - row_id: cip_electricity
+          role: "Low-voltage electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record pump and control demand separately where cleaning is submetered. Remove double counting when both operations use one meter."
+          amount:
+            expression: "Metered or allocated electricity for scoped circuits"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: cip_delivered_steam
+          role: "Delivered process steam"
+          name: "Delivered process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record steam delivered from the utility when the cleaning loop uses steam heating. Where heat is supplied differently, identify and separately account for its actual exchange."
+          amount:
+            expression: "Measured or traceably calculated delivered energy for cleaning"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: cip_makeup_water
+          role: "Treated municipal supply water"
+          name: "Treated municipal supply water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record fresh municipal makeup intake if supplied. Use a source-specific input for any different supply. Keep recirculation, cooling loops and recovered rinse within separate internal balances."
+          amount:
+            expression: "Fresh supplied water on the recorded volume basis"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: cip_sodium_hydroxide_solution
+          role: "Aqueous sodium hydroxide solution"
+          name: "Aqueous sodium hydroxide solution"
+          flow_type: "product"
+          property_unit: "Mass / kg solution"
+          description: "Include the fresh sodium hydroxide formulation when used. Document its supplied concentration and record a different chemical as its own exchange when actually used."
+          amount:
+            expression: "Net supplied solution mass added, excluding recirculation"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: cip_nitric_acid_solution
+          role: "Aqueous nitric acid solution"
+          name: "Aqueous nitric acid solution"
+          flow_type: "product"
+          property_unit: "Mass / kg solution"
+          description: "Include fresh nitric acid formulation only for circuits that use it. Identify other detergents or disinfectants with their own actual identities and quantities."
+          amount:
+            expression: "Net supplied solution mass added, excluding recirculation"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: milk_rich_first_rinse
+          role: "Milk-rich first-rinse wastewater"
+          name: "Milk-rich first-rinse wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record the first rinse as a distinct waste transfer when segregated and sent for treatment. Preserve its estimated or measured milk fraction for the milk balance."
+          amount:
+            expression: "Recorded segregated first-rinse volume"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: spent_cip_effluent
+          role: "Spent dairy CIP wastewater"
+          name: "Spent dairy CIP wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record discharged cleaning solution and rinse as the actual waste stream at its treatment inlet. If mixed with first rinse before treatment, retain source ledgers and model the combined waste flow once."
+          amount:
+            expression: "Volume sent to treatment matched to the receiving record"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct_first
+    applies_to: "shared utility and CIP equipment"
+    rule: "Submeter or subdivide first. When a utility meter or CIP circuit serves other lines, use recorded thermal duty, measured water draw or cycle-specific pump runtime at known load, as appropriate for that utility. Reconcile allocated shares to the meter total and record why the chosen driver reflects demand."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - eu-fdm-bat-2019
+  - rule_id: allocation_service
+    applies_to: "accepted service and physical milk return"
+    rule: "Attribute the line's processing burdens, including failed runs and their treatment, to the accepted service of the same scope. The customer receives the milk as a custody return. Avoid a split based on milk value, a second service output, or credit for returned milk."
+    source_ids:
+      - unsd-cpc-3-2025
+      - jrc-fdm-bref-2019
+  - rule_id: allocation_residuals
+    applies_to: "milk loss and wastewater"
+    rule: "Use the actual destination and treatment for every residual stream. Return of a segregation stream to the customer requires documented custody and destination. If the provider manufactures a separately marketed or intended co-product, assess a different methodology or service boundary before reusing this result."
+    source_ids:
+      - unsd-cpc-3-2025
+      - jrc-fdm-bref-2019
+dataset_production:
+  collection_protocols:
+    - protocol_id: collect_milk_custody
+      process_id: "bulk_htst"
+      flow_role: "Milk intake, custody return and service denominator"
+      record_type: "Custody and milk release ledger"
+      raw_fields: "Contract, source and release lot IDs, run links, receipt and handoff times, net mass or volume with density and temperature, fat and protein results, signed acceptance, reject weights and custody, opening and closing stocks"
+      collection_method: "Match contract, intake and signed handoff records by lot and run. Use calibrated weighing or documented volume-to-mass conversion."
+      unit: "kg net milk, with original volume, density and temperature where used and fat and protein as mass fractions"
+      frequency: "Each incoming lot, run link and outgoing handoff"
+      temporal_coverage: "Same reporting period as the service inventory, with opening and closing milk stocks"
+      site_scope: "Declared provider site from bulk receipt to bulk handoff"
+      aggregation_rule: "Count same-scope net accepted milk once. Reconcile incoming, held, accepted, returned, sampled and discarded milk."
+      quality_evidence: "Keep signed acceptance and calibrated transfer records. Identify mixed lots and retain documented reject custody."
+    - protocol_id: collect_thermal_release
+      process_id: "bulk_htst"
+      flow_role: "Thermal processing and chilled release"
+      record_type: "Run control and lot release records"
+      raw_fields: "Approved site control-plan reference and applicable standard, time-temperature records and either flow or validated holding time, diversion or equivalent control, rework and release dispositions, pasteurization verification results and accepted handoff temperature"
+      collection_method: "Read the run control and release records. Trace the release lot and accepted handoff temperature to the actual run."
+      unit: "Recorded time, temperature and flow units, plus verification result"
+      frequency: "Each processing run and linked release lot"
+      temporal_coverage: "Same reporting period as accepted service, including failed runs and deviations"
+      site_scope: "Covered HTST line and chilled bulk handoff at the declared site"
+      aggregation_rule: "Match verification and release by run and lot. Retain deviations and associated loads even when the lot yields no accepted milk."
+      quality_evidence: "Keep meter and calibration checks. Apply the acceptance method specified for the milk and jurisdiction, such as alkaline phosphatase verification where appropriate."
+    - protocol_id: collect_htst_utilities
+      process_id: "bulk_htst"
+      flow_role: "Process energy, chilling and refrigerant balance"
+      record_type: "Utility meter and refrigeration records"
+      raw_fields: "Meter start and finish values, voltage, steam supply and condensate conditions, refrigeration electricity, refrigerant balance and relevant downtime. Record circuit or meter IDs and period, fresh makeup m3, water meter balance and documented actual coolant fate. For R717, record supplier grade, stock and installed charge, new and reused additions, recovered and returned kg, and verified medium. Record total served loads and the supplier's covered stages."
+      collection_method: "Read run and reporting-period meters and the site's refrigeration records. Match each reading to the covered operation."
+      unit: "kWh for electricity, MJ for delivered heat and kg for refrigerant balance, retaining original readings, m3 for fresh cooling makeup"
+      frequency: "Each run and the matching reporting-period meter totals"
+      temporal_coverage: "Same reporting period as the service inventory, including attributable downtime"
+      site_scope: "Covered receipt, pasteurization and chilled handoff equipment and its attributed shares of shared utilities"
+      aggregation_rule: "Separate the HTST utility totals from the CIP totals and reconcile shared shares to the measured meter totals."
+      quality_evidence: "Retain original meter readings, the steam and condensate conditions used for conversion and the refrigeration records."
+    - protocol_id: collect_cip_utilities
+      process_id: "line_cip"
+      flow_role: "Cleaning energy, fresh makeup water and cleaning inputs"
+      record_type: "CIP circuit and phase logs, utility readings and chemical dosing records"
+      raw_fields: "Meter start and finish values, voltage, steam supply and condensate conditions, circuit and phase, metered fresh makeup and circulation, detergent identity, supplier concentration, dose, rinse phases and any measured phase endpoint"
+      collection_method: "Match utility readings, phase logs and supplier concentration to the actual circuit and cycle. Keep the measured conductivity or other phase endpoint where available."
+      unit: "kWh for electricity, MJ for delivered heat, m3 for water and kg of supplied solution with its recorded concentration"
+      frequency: "Each CIP cycle and the matching reporting-period meter totals"
+      temporal_coverage: "Cleaning cycles attributable to the covered runs over the same reporting period, including relevant downtime"
+      site_scope: "CIP equipment and circuits serving the covered line, with attributed shares of shared utilities"
+      aggregation_rule: "Separate the CIP utility totals from the HTST totals. Distinguish fresh makeup from circulation and fresh chemical additions from working solution. Reconcile shared shares to the measured meter totals."
+      quality_evidence: "Keep source meter readings, circuit and phase logs, supplier concentration and the recorded dose and rinse endpoint where available."
+    - protocol_id: collect_rejected_milk
+      process_id: "bulk_htst"
+      flow_role: "Milk-only rejects and disposition"
+      record_type: "Reject, custody and disposal records"
+      raw_fields: "Residual mass and milk fraction, reject disposition, custody or disposal ticket and receiving treatment"
+      collection_method: "Match each reject record to its weight and documented custody or disposal route."
+      unit: "kg and milk mass fraction"
+      frequency: "Each reject event"
+      temporal_coverage: "Same reporting period as the service inventory"
+      site_scope: "Milk-only reject streams at the declared site and their documented destinations"
+      aggregation_rule: "Keep milk-only residues separate from first rinse, later CIP effluent and clean segregated water. Match the quantities to the actual destination."
+      quality_evidence: "Retain custody or disposal tickets and treatment evidence for the matched quantities."
+    - protocol_id: collect_cip_effluent
+      process_id: "line_cip"
+      flow_role: "Segregated first rinse and wastewater routing"
+      record_type: "Collection, transfer and discharge monitoring records"
+      raw_fields: "Flow or mass by stream, milk fraction, custody or disposal ticket, receiving treatment, monitoring location and representative effluent results such as pH and chemical oxygen demand (COD)"
+      collection_method: "Match first-rinse collection and measured transfer or discharge to stream and location. Keep representative monitoring results with their actual treatment or discharge route."
+      unit: "Recorded flow or mass units and the reported units of applicable water-quality indicators"
+      frequency: "Each first-rinse collection event, effluent transfer or monitored discharge"
+      temporal_coverage: "Same reporting period as covered cleaning and loss handling"
+      site_scope: "Segregated collection points, treatment transfer or monitored discharge points for the covered line"
+      aggregation_rule: "Keep milk-rich first rinse, later CIP effluent and clean segregated water separate. For a combined outlet, reconcile contributing streams and count the measured combined discharge once."
+      quality_evidence: "Retain stream and location identifiers, transfer or disposal tickets and representative monitoring results."
+  calculation_rules:
+    - id: calc_service_intensity
+      applies_to: "site-period service inventory"
+      rule: "Divide each attributable exchange total by the sum of net accepted bulk milk kilograms for the same reporting boundary. Include burdens from failed runs and attributable rework in the numerator. A period with zero accepted output cannot produce a normalized dataset."
+      inputs:
+        - "attributable exchange totals"
+        - "signed accepted net milk mass"
+      output: "each exchange amount per 1 kg reference flow"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - codex-cxc57-milk-hygiene
+    - id: calc_milk_balance
+      applies_to: "milk-only mass balance"
+      rule: "Reconcile receipt plus opening milk stock against accepted handoff, segregated residual milk, removed samples, milk lost to first rinse and later effluent, and closing milk stock. Include only the milk fraction in diluted streams. Treat any repeat pass through the line as internal. Compare accepted mass with receipts corrected for stock change to report yield. Report unresolved discrepancy and measurement uncertainty."
+      inputs:
+        - "net receipt and release mass"
+        - stock
+        - "residual milk fractions and sample masses"
+      output: "mass balance discrepancy and accepted net yield"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_cip_makeup
+      applies_to: "cleaning chemical and water"
+      rule: "Report fresh makeup water and each separately purchased chemical. If dosed as solution, retain delivered solution mass and concentration, and calculate active-ingredient mass separately when needed for a matching dataset. Match reported basis to the modeled product identity."
+      inputs:
+        - "delivered solution mass and concentration"
+        - "fresh water meter"
+        - "CIP phases"
+      output: "fresh inputs by material in their recorded bases"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - eu-fdm-bat-2019
+    - id: reconcile_htst_cooling_makeup
+      applies_to: "htst_cooling_water_makeup; htst_ammonia_makeup; refrigeration_ammonia_to_air"
+      rule: "For municipal water reconcile the dedicated makeup meter and period with stock, documented exits and losses. Exclude internal ice-water and CIP water; assign discharge only to its evidenced receiver and applicable compartment. For R717, reconcile opening stores and new receipts against closing stores, returns and new assigned charge. Reconcile installed opening charge, plus new and reused charge, against closing charge, recovery and verified fates. Count measured or independently evidenced air release once. Never infer discharge from an unexplained deficit. Allocate each source by measured in-scope load over total supported load and divide the attributable quantity by the matched accepted milk mass. Exclude production, delivery or operation already represented by purchased cooling coverage."
+      inputs:
+        - collect_htst_utilities
+        - collect_milk_custody
+      output: "m3 fresh makeup, kg R717 makeup and kg verified ammonia emitted to air per kg accepted bulk milk"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - eu-fdm-bat-2019
+    - id: calc_effluent_load
+      applies_to: "direct wastewater discharge"
+      rule: "Multiply flow and representative concentration for the same monitoring interval, with compatible units, and sum the interval loads. Keep COD as an aggregate water-quality indicator and model only verified substance identities as constituent elementary flows."
+      inputs:
+        - "effluent volumes"
+        - "concentrations and measurement points"
+      output: "loads for applicable monitored discharge indicators and constituent emissions"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - eu-fdm-bat-2019
+  data_quality_requirements:
+    - id: quality_coverage
+      applies_to: "site-period service"
+      requirement: "Cover the reporting period and disclose gaps by operation and duration. Report calibrated measurements, shared-meter allocations and secondary estimates separately. Require compatible product, route and boundary for comparisons."
+      evidence: "Meter calibration and coverage register, matched cleaning and run schedule, uncertainty and proxy disclosures"
+    - id: quality_release
+      applies_to: "accepted service"
+      requirement: "Document site-specific legal and customer specifications, verification and release records. Use COD and BAT performance metrics as contextual diagnostics only when their treatment and denominator boundaries agree."
+      evidence: "Lot release, site control plan, meter and sampling locations, comparable diagnostic basis"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "service eligibility"
+    rule: "Verify that the provider processes customer-owned raw whole cow milk for a fee and returns released chilled bulk milk to the owner. Confirm continuous HTST and exclude retail packaging and out-of-scope operations."
+    source_ids:
+      - unsd-cpc-3-2025
+      - codex-cxc57-milk-hygiene
+  - rule_id: validate_reference
+    applies_to: "one kg service denominator"
+    rule: "Match accepted net mass, lot qualifiers and thermal verification to the reporting period. Check volume-to-mass conversions and report missing or unreconciled rejects, rework and stock change. Do not count returned milk a second time as service output."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - codex-cxc57-milk-hygiene
+  - rule_id: validate_utilities
+    applies_to: "energy and CIP"
+    rule: "Reconcile shared meter and CIP allocations. Check electricity and steam independently, with refrigeration losses included as applicable, and distinguish fresh makeup, recirculation and wastewater. A missing municipality or site treatment route is an evidence gap."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - eu-fdm-bat-2019
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Link as a gate-to-gate thermal processing service in the customer's milk life cycle on the accepted physical mass basis."
+  allowed_use: "Declared continuous HTST route, whole cow milk, comparable handoff conditions, geography, energy, sanitation and treatment arrangements."
+  excluded_use: "Cradle-to-gate commercial milk product footprint, UHT or batch routes, product own-manufacture, retail packaging or a food-safety approval claim."
+  required_metadata: "Scope and lot ownership; route and criteria; accepted mass and period; process and utility boundaries; CIP and effluent destination; allocation drivers; raw milk linkage instructions."
+  required_quality_disclosure: "Net milk balance and yield, release evidence availability, meter and sampling coverage, direct and estimated shares, omitted or unverified inventory, and treatment assumptions."
+  update_trigger: "Change in input or output ownership, processing or product scope, release requirements, utilities, sanitation, or treatment arrangements."
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473–474, division 88 and subclass 88150"
+    used_for: "Ownership and service-fee classification; narrower application to the specified milk processing route"
+  - id: "jrc-fdm-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission Joint Research Centre, Food, Drink and Milk Industries BREF (2019)](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627), sections 2.3.1.2, 2.3.3.1.4, 2.3.3.2.4, 5.3 and 5.4.2.4"
+    used_for: "Monitoring, milk loss and waste streams, fresh and recirculated cleaning inputs, continuous process and heat recovery context"
+  - id: "codex-cxc57-milk-hygiene"
+    type: "official_guidance"
+    reference: "[Codex Alimentarius, Code of Hygienic Practice for Milk and Milk Products, CXC 57-2004](https://www.fao.org/4/i2085e/i2085e00.pdf), in Milk and Milk Products, second edition, section 5 and annex II, appendix B"
+    used_for: "Appropriate validation and monitoring of the actual control plan and release for pasteurized milk"
+  - id: "eu-fdm-bat-2019"
+    type: "official_guidance"
+    reference: "[European Commission Implementing Decision (EU) 2019/2031](https://eur-lex.europa.eu/eli/dec_impl/2019/2031/oj/eng), BAT 2–5, 7–9 and 21"
+    used_for: "Utility and discharge monitoring, water stream separation, CIP inputs, refrigerants and dairy energy context"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:697db5bc1ed237b43aa12ccee6029995e249c59139683c8771555396839c8ecb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4924"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4924
+          line: 57
+          column: 1
+        end:
+          offset: 7523
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned raw whole cow milk at the receiving connection, with lot identification and net mass |\n| starting_condition_role | Customer-provided material transfer and beginning of the provider's foreground responsibility |\n| product_classification_scope | Fee-based processing of others' inputs; the resulting bulk milk remains under customer ownership |\n| recursive_input_rule | Model raw milk and released milk as separate physical transfer records distinct from the processing-service reference. Reconcile internal recirculation within the provider process and never add this service as its own upstream input. |\n| upstream_dataset_requirement | Link the supply of purchased electricity, delivered steam, makeup water and chemicals and the attributable third-party treatment of residues. Preserve measured raw milk quantities as transfers for customer-side linkage to farm supply and inbound transport in the separate milk life cycle. |\n| disclosure | Identify the receipt and bulk-handoff points and the organization responsible for each utility, residue treatment and external milk-life-cycle stage. Declare which burdens are assigned to the service and which are linked separately. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_custody` | milk and service | Check contractual ownership at receipt and bulk handoff. Keep milk production, inbound collection transport and customer-side downstream activity outside the provider service inventory. Record the underlying milk transfers so the customer can link the upstream inventory once. | `unsd-cpc-3-2025` |\n| `boundary_operations` | provider line | Include receipt pumping and any short raw holding, heating and holding, starts and stoppages, electric cooling and chilled staging through release and handoff, and cleaning of the equipment used. Treat internal heat regeneration and utility recirculation within the line as internal transfers. Capture all externally supplied utility burdens once. | `jrc-fdm-bref-2019`, `codex-cxc57-milk-hygiene` |\n| `boundary_waste` | runoff, residue and effluent | Keep milk-only rejects and segregated milk-rich first rinse identifiable before mixing with spent cleaning effluent. Include attributable onsite or third-party treatment with documented routing. Record direct releases only at their actual environmental discharge point and avoid repeating treatment burdens at a transfer. | `jrc-fdm-bref-2019`, `eu-fdm-bat-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 264
+              line: 8
+              column: 58
+          text: "# Contract HTST pasteurization of customer-owned cow milk"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4924
+              line: 57
+              column: 1
+            end:
+              offset: 4945
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19709"
+      family: "allocation"
+      span:
+        start:
+          offset: 19709
+          line: 335
+          column: 1
+        end:
+          offset: 21029
+          line: 343
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct_first` | shared utility and CIP equipment | Submeter or subdivide first. When a utility meter or CIP circuit serves other lines, use recorded thermal duty, measured water draw or cycle-specific pump runtime at known load, as appropriate for that utility. Reconcile allocated shares to the meter total and record why the chosen driver reflects demand. | `jrc-fdm-bref-2019`, `eu-fdm-bat-2019` |\n| `allocation_service` | accepted service and physical milk return | Attribute the line's processing burdens, including failed runs and their treatment, to the accepted service of the same scope. The customer receives the milk as a custody return. Avoid a split based on milk value, a second service output, or credit for returned milk. | `unsd-cpc-3-2025`, `jrc-fdm-bref-2019` |\n| `allocation_residuals` | milk loss and wastewater | Use the actual destination and treatment for every residual stream. Return of a segregation stream to the customer requires documented custody and destination. If the provider manufactures a separately marketed or intended co-product, assess a different methodology or service boundary before reusing this result. | `unsd-cpc-3-2025`, `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 264
+              line: 8
+              column: 58
+          text: "# Contract HTST pasteurization of customer-owned cow milk"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19709
+              line: 335
+              column: 1
+            end:
+              offset: 19749
+              line: 335
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32186"
+      family: "validation"
+      span:
+        start:
+          offset: 32186
+          line: 373
+          column: 1
+        end:
+          offset: 33296
+          line: 381
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | service eligibility | Verify that the provider processes customer-owned raw whole cow milk for a fee and returns released chilled bulk milk to the owner. Confirm continuous HTST and exclude retail packaging and out-of-scope operations. | `unsd-cpc-3-2025`, `codex-cxc57-milk-hygiene` |\n| `validate_reference` | one kg service denominator | Match accepted net mass, lot qualifiers and thermal verification to the reporting period. Check volume-to-mass conversions and report missing or unreconciled rejects, rework and stock change. Do not count returned milk a second time as service output. | `jrc-fdm-bref-2019`, `codex-cxc57-milk-hygiene` |\n| `validate_utilities` | energy and CIP | Reconcile shared meter and CIP allocations. Check electricity and steam independently, with refrigeration losses included as applicable, and distinguish fresh makeup, recirculation and wastewater. A missing municipality or site treatment route is an evidence gap. | `jrc-fdm-bref-2019`, `eu-fdm-bat-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 264
+              line: 8
+              column: 58
+          text: "# Contract HTST pasteurization of customer-owned cow milk"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32186
+              line: 373
+              column: 1
+            end:
+              offset: 32208
+              line: 373
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_4924"
+      source_span:
+        start:
+          offset: 6322
+          line: 74
+          column: 1
+        end:
+          offset: 6662
+          line: 74
+          column: 341
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_4924"
+      source_span:
+        start:
+          offset: 6663
+          line: 75
+          column: 1
+        end:
+          offset: 7104
+          line: 75
+          column: 442
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_4924"
+      source_span:
+        start:
+          offset: 7105
+          line: 76
+          column: 1
+        end:
+          offset: 7521
+          line: 76
+          column: 417
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_19709"
+      source_span:
+        start:
+          offset: 19822
+          line: 339
+          column: 1
+        end:
+          offset: 20236
+          line: 339
+          column: 415
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_service"
+      identity_kind: "explicit"
+      unit_id: "normative_19709"
+      source_span:
+        start:
+          offset: 20237
+          line: 340
+          column: 1
+        end:
+          offset: 20616
+          line: 340
+          column: 380
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_19709"
+      source_span:
+        start:
+          offset: 20617
+          line: 341
+          column: 1
+        end:
+          offset: 21027
+          line: 341
+          column: 411
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_32186"
+      source_span:
+        start:
+          offset: 32281
+          line: 377
+          column: 1
+        end:
+          offset: 32587
+          line: 377
+          column: 307
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_32186"
+      source_span:
+        start:
+          offset: 32588
+          line: 378
+          column: 1
+        end:
+          offset: 32945
+          line: 378
+          column: 358
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_utilities"
+      identity_kind: "explicit"
+      unit_id: "normative_32186"
+      source_span:
+        start:
+          offset: 32946
+          line: 379
+          column: 1
+        end:
+          offset: 33294
+          line: 379
+          column: 349
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4924"
+      source_span:
+        start:
+          offset: 4924
+          line: 57
+          column: 1
+        end:
+          offset: 4945
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4924"
+      source_span:
+        start:
+          offset: 4973
+          line: 61
+          column: 1
+        end:
+          offset: 6229
+          line: 68
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19709"
+      source_span:
+        start:
+          offset: 19709
+          line: 335
+          column: 1
+        end:
+          offset: 19749
+          line: 335
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32186"
+      source_span:
+        start:
+          offset: 32186
+          line: 373
+          column: 1
+        end:
+          offset: 32208
+          line: 373
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:697db5bc1ed237b43aa12ccee6029995e249c59139683c8771555396839c8ecb"
+  generated_content_sha256: "sha256:a91e1a76962c876400cf9cd3300940e0a2e94de148dbe6f116810cb70f95971e"

@@ -1,10 +1,957 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88739"
-  title: "Other fabricated metal product manufacturing services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-fabricated-metal-product-manufacturing-services-n-e-c"
+  classification_refs: "CPC 3.0 other fabricated metal product manufacturing services n.e.c., narrower eligible service"
+  covered_products: "Paid first manufacture and workshop handback of one new uncoated, single-piece flat mild-steel office or shop name or logo plate from traceable customer-owned sheet"
+  excluded_products: "Unfinished cut parts, independently contracted surface treatment, repairs or marking of existing signs, coated or assembled signs, structural mounts, powered or lit signs, road or traffic signs, military articles, design, advertising, on-site installation, and finished-goods sales"
+  representative_product: "Separately commissioned flat, non-illuminated mild-steel name or logo plate for an ordinary office or shop"
+  production_route: "Receipt of identified uncoated mild-steel sheet, attributable workshop fabrication and any same-order dry edge finishing, documented conformance, and first accepted handback"
+  market_state: "One factory-gate service completion, with the accepted new sign handed back to the owner or the owner’s authorized recipient under uninterrupted owner title"
+functional_unit:
+  what: "A paid workshop manufacture service that delivers a complete flat mild-steel sign plate back to its owner"
+  how_much: "One complete, accepted sign plate returned under one qualifying single-article job"
+  how_well: "Approved order revision against which the workshop records conformity of the intended name or logo, dimensions including thickness, and agreed bare-surface and edge condition"
+  how_long_or_cycle: "From accepted custody of the identified sheet through fabrication, corrections and first accepted workshop handback, including attributable closure of site residual records"
+  reference_flow_link: "accepted_sign_fabrication_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_order_and_title
+      applies_to: "order, intake and gate"
+      rule: "Match the separate charge, sheet lot and initial complete article approval and handback to one job. Require affirmative evidence that the same customer owns the principal sheet and resulting article throughout. Buying a drawing, supplying only a logo, or receiving a quote does not establish title in physical steel."
+      source_ids:
+        - unsd-cpc3-metal-service-notes
+        - unsd-isic4-metal-articles
+        - stroud-metal-signs
+        - platinum-workshop-finishing
+        - laser-alliance-material-orders
+    - rule_id: boundary_workshop_stages
+      applies_to: "attributable site activity"
+      rule: "Cover receiving, sorting and short staging, internal movement, setup, fabrication, qualifying dry edge completion as needed under the same fee, inspection, same-job pre-gate corrections, handback packing if used, and attributable workshop utilities and on-site residual handling. The gate is the first approved completed release and physical transfer to the same owner or its authorized recipient. Link later residual receipts as fate evidence."
+      source_ids:
+        - stroud-metal-signs
+        - platinum-workshop-finishing
+        - ghg-product-standard
+    - rule_id: boundary_separate_activities
+      applies_to: "resources, prior and later activities"
+      rule: "Exclude sheet production, freight beyond the workshop gate, design-only work, independently contracted treatment, mounting, sign use and sign end of life from the standalone service. Include applicable upstream workshop-supplied resource burdens once under the study convention. State how infrastructure and any other exclusions were handled and flag material coverage gaps."
+      source_ids:
+        - unsd-cpc3-metal-service-notes
+        - unsd-cpc3-metal-sign-goods
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Identified uncoated mild-steel sheet that the customer already owns, received and accepted into custody against the signed workshop order"
+  starting_condition_role: "Physical owner-property input after upstream sheet manufacture and off-site inbound freight"
+  product_classification_scope: "Paid first manufacture of a complete non-electrical flat mild-steel office or shop name or logo plate under continuous customer title through first accepted workshop handback"
+  recursive_input_rule: "In-job intermediate work, repeat inspections, authorized pre-handback correction and internal reissuance remain internal activities. Record physical returns across the gate as owner-property transfers with their actual state. Exclude pre-existing finished signs from intake."
+  upstream_dataset_requirement: "Link actual workshop-supplied inputs and utility burdens once and link the substantiated residual treatment as required by the study. A matching customer goods study adds the appropriate upstream sheet and off-site logistics once and pairs the physical handback with this service."
+  disclosure: "Declare workshop, covered activities and periods, stock cut-off, material and title evidence, approved order revision, outcome and handback, treatment responsibility, exclusions, unresolved quantities and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Paid workshop manufacturing service for one accepted customer-owned mild-steel sign plate"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "separate manufacturing fee"
+    - "documented continuous title in sheet and result"
+    - "named workshop and handback gate"
+    - "job ID with cohort dates and cut-off"
+    - "sheet lot with grade and thickness in bare condition"
+    - "approved order revision with dimensions and name or logo conformance"
+    - "completion and first acceptance record"
+    - "authorized recipient and handback record"
+    - "linked rework and custody records with actual residual dispositions"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_handback
+    applies_to: "service output"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Set the service quantity from the distinct completed, accepted plate and signed first workshop handback on the qualifying job. A previously failed inspection followed by accepted correction counts once. Samples, partial plates, duplicate records and rejected or held articles contribute zero to the count."
+  - id: measure_net_steel
+    applies_to: "steel custody"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record each steel mass on the same net metal basis using calibrated tared weighing or auditable same-lot weighing records. Weigh the accepted plate separately from shipping packaging, masking and fixtures. Record opening, closing, issued and returned steel by lot. Keep captured residue gross mixture and its evidenced steel contribution distinct."
+  - id: reconcile_meter_units
+    applies_to: "supplied electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Match original kWh records and the meter hierarchy to the same order and covered intervals. Multiply kWh by 3.6 for MJ when the inventory requires it, retain raw readings, and count overlapping meter coverage only once."
+process_map:
+  - id: sign_workshop
+    name: "Sign plate workshop manufacture and first handback"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying single-article job"
+    role: "Consolidated gate-to-gate process covering intake, production and correction, inspection, physical custody, and disposition"
+    quantitative_reference: "1 Item(s) service reference flow"
+process_inventory:
+  - id: sign_workshop
+    label: "Sign plate workshop manufacture and first handback"
+    inputs:
+      product:
+        - row_id: consigned_mild_steel_sheet
+          role: "Owner-supplied mild-steel sheet"
+          name: "Steel sheet"
+          flow_type: "product"
+          flow_ref:
+            uuid: "13082a6a-e820-45ec-89f5-3c2c3650495b"
+          property_unit: "Mass / kg"
+          description: "Weigh and record uncoated low-carbon steel received into the job’s custody by lot. The native sheet identity denotes the physical steel, without supplying a grade, quantity, site background or title assumption."
+          amount:
+            expression: "Tared net sheet accepted into custody for this job"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_steel_custody
+              source_ids:
+                - unsd-cpc3-metal-service-notes
+            ranges: []
+        - row_id: purchased_grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include nonoverlapping metered and physically attributed grid electricity for covered workshop activity, including local extraction and eligible rework. Keep purchase region, time and actual supply evidence for provider matching."
+          amount:
+            expression: "Attributable site electricity converted from original metered kWh as required"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: purchased_nitrogen_gas
+          role: "Purchased gaseous nitrogen"
+          name: "Purchased nitrogen gas"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If the order record shows nitrogen gas consumption, account for the supplied gas separately. Establish actual quantity from order-specific measurements or auditable physically allocated supply use."
+          amount:
+            expression: "Documented net gaseous nitrogen attributable to the job, if used"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: purchased_oxygen_gas
+          role: "Purchased gaseous oxygen"
+          name: "Purchased oxygen gas"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If the order record shows oxygen gas consumption, account for that supply separately from purchased nitrogen and from any elementary exchange."
+          amount:
+            expression: "Documented net gaseous oxygen attributable to the job, if used"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: dry_edge_abrasive_belt
+          role: "Abrasive belt for dry edge finishing"
+          name: "Abrasive belt for dry edge finishing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this input only if actually consumed by edge work covered under the same order. Base the attributable consumption of a belt shared among jobs on substantiated use and reconcile the remaining share."
+          amount:
+            expression: "Documented mass of abrasive belt attributable to the job, if used"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: corrugated_box_for_handoff
+          role: "Corrugated box used at handback"
+          name: "Corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count actual workshop-supplied corrugated boxes if used, retaining measured net packaging mass and excluding it from the sign’s net steel weight. Identify additional packaging components separately."
+          amount:
+            expression: "Measured net mass of attributable corrugated boxes, if used"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_sign_fabrication_service
+          role: "Completed accepted sign manufacture service"
+          name: "Paid workshop manufacturing service for one accepted customer-owned mild-steel sign plate"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One completed qualifying paid service at first approval and physical handback of the complete job-matched plate. The separate plate custody entry documents the item handed back."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-metal-service-notes
+            ranges: []
+        - row_id: accepted_sign_custody_return
+          role: "Accepted sign handed back in custody"
+          name: "Accepted bare mild-steel office or shop sign plate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the tared net mass of the complete accepted plate handed back under retained owner title, with one linked physical item in the release ledger. The transfer is recorded without a separate sale or duplicated upstream steel burden."
+          amount:
+            expression: "Measured net steel mass of the accepted unpackaged plate"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-metal-sign-goods
+            ranges: []
+        - row_id: unused_mild_steel_sheet_return
+          role: "Unused conforming sheet returned to owner"
+          name: "Steel sheet"
+          flow_type: "product"
+          flow_ref:
+            uuid: "13082a6a-e820-45ec-89f5-3c2c3650495b"
+          property_unit: "Mass / kg"
+          description: "Account for usable surplus sheet actually returned to the owner as a physical custody transfer. Keep intact or reusable sheet in a disjoint ledger state from waste scrap. The native sheet identity denotes physical stock and adds no new supply burden."
+          amount:
+            expression: "Tared net steel mass of evidenced usable stock returned, if present"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_steel_custody
+              source_ids:
+                - unsd-cpc3-metal-service-notes
+            ranges: []
+        - row_id: rejected_sign_owner_return
+          role: "Rejected sign plate returned as owner property"
+          name: "Nonconforming uncoated mild-steel sign plate returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When a nonconforming sign plate is returned under owner direction, record the net mass and actual custody acceptance separately. Do not count it as a completed service or also book it as disposed scrap."
+          amount:
+            expression: "Verified net steel mass of rejected plate actually returned, if present"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-metal-service-notes
+            ranges: []
+      waste:
+        - row_id: new_steel_scrap_to_treatment
+          role: "Segregated prompt mild-steel scrap"
+          name: "New steel scrap"
+          flow_type: "waste"
+          flow_ref:
+            uuid: "5167d5e7-226b-412d-9262-1705043ebedf"
+          property_unit: "Mass / kg"
+          description: "Measure prompt uncoated mild-steel scrap segregated for transfer to treatment, including discarded candidate plates only when directed to that same waste stream. Prove the actual recipient and destination and avoid duplicate owner-return, finer residue, or product entries."
+          amount:
+            expression: "Net mass of prompt waste steel transferred to evidenced treatment"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_offcut_waste
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: captured_steel_workshop_dust
+          role: "Captured dry fabrication particulate waste"
+          name: "Captured dry particulate from uncoated mild-steel fabrication"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When captured dry particulate is segregated, use tared measurements and identify its collection source and actual receiver. Treat the collected waste as under custody; apply only independently evidenced original-sheet contribution in the steel balance."
+          amount:
+            expression: "Net collected dry waste mass attributable to the job, when present"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: spent_abrasive_belt_to_treatment
+          role: "Spent dry edge finishing belt"
+          name: "Spent abrasive belt from dry edge finishing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When a spent belt is actually discarded, document the attributable waste quantity, reported handling and confirmed receiver. Avoid adding material shed into a separately measured dust stream a second time."
+          amount:
+            expression: "Net spent belt waste mass attributable to the job, if present"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        - row_id: unsized_air_particulate_release
+          role: "Evidenced direct particulate release to outdoor air"
+          name: "Particulate matter, particle size unspecified"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
+          property_unit: "Mass / kg"
+          description: "Use this flow only for supported particulate mass crossing directly to outdoor air when particle size and air subcompartment are unspecified in the selected inventory representation. Use an appropriate verified separate flow if the measured subtype is known. Do not report overlapping totals and subtypes, extrapolate from captured waste, or set an unknown release to zero."
+          amount:
+            expression: "Measured or independently supported job-attributable direct release mass"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+allocation_rules:
+  - rule_id: assign_metered_support
+    applies_to: "shared workshop electricity"
+    rule: "Assign direct job measurements first. For each distinct remaining metered electricity pool, document a physical driver related to its consumption, such as recorded operating-state time weighted by measured load for the same machine or extraction zone. Partition all covered jobs and other loads and reconcile shares to the measured pool. Document open intervals, incomplete coverage and material unassigned electricity. Avoid using fee, plate mass alone, workshop floor share alone, or equipment rating alone to assign energy."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: retain_attempts_and_zero_count
+    applies_to: "setup, correction and rejected attempts"
+    rule: "Keep each attributable trial, rejected cut, same-job recut, edge correction, retest, consumed utility and residual with the qualifying job that caused it. Count a successful handback once. Keep a completely failed job’s burdens and verified disposition as an explicitly separate failed job. For a zero-count job the per-service quantity is undefined, never roll it into an unrelated accepted job."
+    source_ids:
+      - platinum-workshop-finishing
+      - ghg-product-standard
+  - rule_id: assign_residual_and_return_fates
+    applies_to: "steel transfers, recovery and treatment"
+    rule: "Distinguish service completion, the accepted sign returned in custody, usable sheet returned, nonconforming plate returned to its owner, and separately measured waste. Actual condition, ownership and receiving records determine each fate. An authorized recycler transfer calls for substantiated treatment and an explicit study convention. A positive scrap payment does not prove a separate functional co-product or establish a virgin steel credit."
+    source_ids:
+      - unsd-cpc3-metal-service-notes
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_title
+      process_id: "sign_workshop"
+      flow_role: "eligibility and retained owner title"
+      record_type: "effective agreement, fee and custody receipts"
+      raw_fields: "order and fee line; owner; stock lot and grade; finished-article title; receiver authorization; site and dates"
+      collection_method: "Match signed title terms for both physical input and resulting article to the receipt and first handback; require the separate fee invoice, payment record or equivalent commercial evidence."
+      unit: "order and events"
+      frequency: "each job and external custody event"
+      temporal_coverage: "effective order through first handback"
+      site_scope: "receiving point and workshop gate"
+      aggregation_rule: "Match by order, identified owner, stock lot, release and transfer; distinguish custody and title."
+      quality_evidence: "signed order, receipt, fee evidence and handback"
+    - protocol_id: cp_steel_custody
+      process_id: "sign_workshop"
+      flow_role: "issued sheet and usable return"
+      record_type: "lot movements and tared mass ledger"
+      raw_fields: "opening; receipt; issue; return; closing; job and lot; material grade and condition; tare; calibration"
+      collection_method: "Measure order-specific net steel on a calibrated scale or use traceable equivalent weigh records; separate packaging and fixtures, and reconcile identical-lot movements."
+      unit: "kg"
+      frequency: "each receipt, issue and return; opening and closing counts"
+      temporal_coverage: "accepted sheet intake through the job cut-off"
+      site_scope: "intake, staging and gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "lot records, measured net weights, scale and signed usable-stock transfer when relevant"
+    - protocol_id: cp_workshop_energy
+      process_id: "sign_workshop"
+      flow_role: "direct and shared electricity"
+      record_type: "meter records, operation log and pool map"
+      raw_fields: "meter ID and parent; interval; readings; overlaps; supply region; elapsed states and measured loads; other loads; driver values; assigned and unassigned quantity"
+      collection_method: "Match process activity, including supporting loads and pre-release work, to nonoverlapping readings. Subdivide direct meter scopes first; substantiate and reconcile each remainder pool."
+      unit: "kWh, with MJ if required"
+      frequency: "each relevant interval and at job closure"
+      temporal_coverage: "intake and setup to first handback and covered support"
+      site_scope: "identified machines, extraction and inspection area at named workshop"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "calibration, meter hierarchy, original readings, event log, and pool reconciliation"
+    - protocol_id: cp_job_auxiliaries
+      process_id: "sign_workshop"
+      flow_role: "separately identified non-steel inputs"
+      record_type: "issue, consumption and stock records"
+      raw_fields: "item identity and composition; supplier line; physical unit; issue; unused return; linked interval and job"
+      collection_method: "Reconcile documented issues, unused returns and opening or closing stocks for each active consumable and package. Use a measured mass basis for gas or a documented conversion with the stated conditions; keep each gas and each packaging item separate."
+      unit: "kg or evidenced physical unit before conversion"
+      frequency: "each issue or stock cut"
+      temporal_coverage: "setup through handback"
+      site_scope: "workshop cell, stores and collection point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "inventory movements, actual supplier record, measuring basis and traceable conversion if used"
+    - protocol_id: cp_sign_release
+      process_id: "sign_workshop"
+      flow_role: "completed article, acceptance and property handback"
+      record_type: "matched order, inspection, correction, and transfer records"
+      raw_fields: "job and plate IDs; material lot; approved revision; nominal and actual dimensions and thickness; name or logo match; surface and edge criteria; outcome; article net mass; date, recipient and authorization"
+      collection_method: "Join inspection and corrective disposition with first complete approval and signed physical transfer. Weigh the unpackaged accepted plate with a calibrated scale. Preserve all unsuccessful attempts and report eventual accepted count separately."
+      unit: "Item(s) and kg for separate custody"
+      frequency: "each attempted plate, inspection and transfer"
+      temporal_coverage: "intake through first approved handback"
+      site_scope: "workshop inspection point and named gate"
+      aggregation_rule: "Match the unique item with actual handback, and retain all failed and pending items in the job evidence."
+      quality_evidence: "approved order revision, signed inspection and correction evidence, tared scale reading, and signed gate handback"
+    - protocol_id: cp_offcut_waste
+      process_id: "sign_workshop"
+      flow_role: "segregated prompt mild-steel scrap sent to treatment"
+      record_type: "weighed dispatch and verified receiving receipt"
+      raw_fields: "lot and job; container tare; net steel mass; composition; provisional and actual destination; custody and receiver treatment"
+      collection_method: "Weigh segregated prompt scrap, obtain the accountable custody handoff and verify actual receiving route. Distinguish returned usable sheet and owner-returned rejects."
+      unit: "kg"
+      frequency: "each segregation and dispatch with receiving confirmation"
+      temporal_coverage: "production through disposal record closure"
+      site_scope: "workshop segregation point, gate and verified receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "net weight and calibration, dispatch record, and evidence of authorized actual destination"
+    - protocol_id: cp_other_residuals
+      process_id: "sign_workshop"
+      flow_role: "held or nonconforming property and captured particulate"
+      record_type: "disposition, tared collection and receiving records"
+      raw_fields: "lot and job; state; container tare; net residue; independently supported steel contribution; owner direction; linked control unit; actual fate"
+      collection_method: "Keep held inventory, owner returns and each separately collected material distinct. Reconcile source activity and any mixture contribution to the steel balance only when independently evidenced. Trace receiving records or disclose pending fate."
+      unit: "kg and item count where appropriate"
+      frequency: "each residue collection, disposition or stock cut"
+      temporal_coverage: "production to job and residual-record closure"
+      site_scope: "workshop control and staging points, gate and verified receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "weigh records, ownership and disposition, receiver evidence, and mixture assessment"
+    - protocol_id: cp_air_release
+      process_id: "sign_workshop"
+      flow_role: "direct outdoor particulate release"
+      record_type: "verified site measurement or documented site-specific estimate"
+      raw_fields: "measured definition and particle fraction if available; mass; extraction outlet and control; sampling interval and method; coverage; assigned job share; uncertainty"
+      collection_method: "Use actual outdoor release evidence for comparable operation with control in service. Document monitored and unmonitored outlet and fugitive coverage. Ensure characterized fractions do not overlap a separately reported total; document incomplete coverage."
+      unit: "kg"
+      frequency: "each supported monitoring or estimate interval"
+      temporal_coverage: "attributable job activity within the verified monitoring basis"
+      site_scope: "actual workshop outlet or investigated fugitive source at boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "test or reviewed estimation basis, source-to-job matching, coverage and uncertainty"
+  calculation_rules:
+    - id: calculate_qualifying_service
+      applies_to: "accepted_sign_fabrication_service and accepted sign handback"
+      rule: "Count a unique plate once after matching qualifying title and fee, complete conformance and initial gate transfer. For one closed single-article job the denominator is one when qualified and zero otherwise."
+      inputs:
+        - cp_order_title
+        - cp_sign_release
+      output: "accepted service count and associated physical plate handback"
+      source_ids:
+        - unsd-cpc3-metal-service-notes
+        - platinum-workshop-finishing
+    - id: reconcile_steel_custody
+      applies_to: "sheet, plate, residues and custody"
+      rule: "Opening job-assigned steel plus receipts equals closing steel stock plus accepted plate steel plus usable returns plus reject returns plus segregated scrap plus separately evidenced steel in other fates or losses. Cancel internal movements. Count only the evidenced original-sheet mass contribution to a mixed or oxidized residue, never its gross residue mass or an inferred release. Report the numerical closure difference, uncertainty and unresolved contributions, without forcing a balance with a guessed loss."
+      inputs:
+        - cp_steel_custody
+        - cp_sign_release
+        - cp_offcut_waste
+        - cp_other_residuals
+        - cp_air_release
+      output: "net steel lot reconciliation and unresolved difference in kg"
+      source_ids:
+        - ghg-product-standard
+    - id: calculate_job_electricity
+      applies_to: "direct and shared electricity"
+      rule: "Sum nonoverlapping direct readings and each separate shared pool multiplied by this job’s measured driver divided by the sum of drivers for every covered load in that pool. Reconcile residual kWh and document uncertainty. Multiply by 3.6 only when expressing kWh as MJ."
+      inputs:
+        - cp_workshop_energy
+      output: "attributable workshop energy per job in kWh or MJ"
+      source_ids:
+        - ghg-product-standard
+    - id: normalize_observed_exchanges
+      applies_to: "all attributable variable inventory amounts"
+      rule: "Divide each supported job-level quantity by the unique accepted service count for that job and keep its original numerator unit or record the explicit conversion. Include attributable unsuccessful attempts within a qualified job, and stop for zero count or a material mismatch or gap."
+      inputs:
+        - cp_sign_release
+        - cp_steel_custody
+        - cp_workshop_energy
+        - cp_job_auxiliaries
+        - cp_offcut_waste
+        - cp_other_residuals
+        - cp_air_release
+      output: "exchange amounts per accepted service with an evidence and coverage register"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: quality_job_joins
+      applies_to: "order, cohort, and release"
+      requirement: "Cover a single fixed workshop, single declared job class and actual single-article order. Identifiers, lot, revision, causal stage and original receiver must join across the source records. Keep the authorization for any designated recipient."
+      evidence: "order and fee terms, movement logs, inspection and signed gate record"
+    - id: quality_precision
+      applies_to: "quantity and reconciliation"
+      requirement: "Retain raw readings, tare, calibration, stock cut-offs, allocation inputs and observed coverage. Compare mass closure to documented measurement uncertainty and the study’s materiality limits. Explain any mismatch with independent evidence."
+      evidence: "scale and meter history, reconciliation, pool calculations and uncertainty register"
+    - id: quality_missing_and_fate
+      applies_to: "residuals, auxiliaries and emissions"
+      requirement: "Retain identity and evidence status for every applicable exchange. Support demonstrated absence with activity records and distinguish it from missing evidence. Show where a direct release, material loss, receiver fate or important use could not be substantiated."
+      evidence: "actual receiving confirmation, measurements, issue records and evidence-gap register"
+    - id: quality_data_access
+      applies_to: "review and reuse"
+      requirement: "Export the approved order and specification identifiers, acceptance criteria and comparable physical descriptors as permitted; keep proprietary artwork and private agreement contents in controlled, auditable source records."
+      evidence: "evidence keys and permitted abstracted job records"
+validation_rules:
+  - rule_id: validate_fabricated_good_and_service
+    applies_to: "applicability and gate"
+    rule: "Verify the approved order specifies a complete new flat, bare, non-electrical business sign. Require recognized conformance and first actual handback, distinct service charge and continuing ownership in both sheet and sign. Reject incomplete blanks, independently contracted modifications, shop-owned material substituted for the owner’s principal sheet, and a finished-goods sale."
+    source_ids:
+      - unsd-cpc3-metal-service-notes
+      - unsd-isic4-metal-articles
+      - unsd-cpc3-metal-sign-goods
+      - stroud-metal-signs
+      - platinum-workshop-finishing
+  - rule_id: validate_measurement_and_attempts
+    applies_to: "count, mass, and cohort"
+    rule: "Verify one counted service and one associated physical plate against unique release and original lot records. Match net kg, lot and cut-off across custody, returns and waste, with no duplicate material or inspection counts. An unresolved material difference or zero accepted count prevents a complete normalized inventory."
+    source_ids:
+      - platinum-workshop-finishing
+      - ghg-product-standard
+  - rule_id: validate_attribution_and_fate
+    applies_to: "electricity, waste, and direct releases"
+    rule: "Verify meter nesting, period, physical driver, all pooled loads, energy conversion, and nonnegative compatible exchange quantities. Require separate custody and treatment evidence, distinct captured mass and supported outdoor release, and avoid overlapping particulate reporting, unsupported credits or assumptions of zero."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: validate_scope_of_result
+    applies_to: "compatibility and data quality"
+    rule: "Report evidence, performed and unperformed checks, findings and completeness. A site result with unresolved material coverage, process-flow identity or unverified support remains review-required for native reuse. This method supplies no generic sign impact, emission factor, commercial grade, installation safety, or product compliance determination."
+    source_ids:
+      - unsd-cpc3-metal-service-notes
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "One gate-to-gate workshop service per qualifying complete plate, applied once in a compatible customer-owned steel sign model."
+  allowed_use: "Matched title, uncoated mild-steel product category and order, first approved gate handback, workshop and route, measured coverage, and explicit comparability considerations."
+  excluded_use: "Generic sheet or sign goods inventory, unrelated or illuminated signs, independently contracted operations, installation, downstream freight, use, end of life or whole-product environmental claims."
+  required_metadata: "Item count and separate plate mass, documented fee/title, site and gate, order and stock IDs and dates, grade and plate specification, first acceptance and handback, balances, coverage, actual fates and rule references."
+  required_quality_disclosure: "Observed versus allocated, absent or unknown values, uncertainty and site representativeness, rejects and returns, unresolved flow identity, outlet coverage, and permitted reuse."
+  update_trigger: "Different principal stock, owner/title or fee model, finishing route, dimensions affecting comparability, workshop, energy supply, acceptance gate, or materially changed treatment or evidence."
+data_sources:
+  - id: "unsd-cpc3-metal-service-notes"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 481, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Division 88 ownership and fee boundary, the retained service leaf and neighboring subclasses."
+  - id: "unsd-isic4-metal-articles"
+    type: "official_guidance"
+    reference: "UNSD, ISIC Rev. 4 class 2599, https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2599"
+    used_for: "Manufacturing inclusion for non-electrical metal signs."
+  - id: "unsd-cpc3-metal-sign-goods"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 subclass 42999, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/42999"
+    used_for: "Goods classification context for base-metal sign plates, distinct from the paid conversion."
+  - id: "stroud-metal-signs"
+    type: "literature"
+    reference: "Stroud’s Texas Sheet Metal, Custom Metal Signs in Lubbock, https://www.stsmfab.com/metal-signs"
+    used_for: "Actual mild-steel business sign example, workshop quote, customer material option, and pickup. It gives no ownership and fee pairing for the named example."
+  - id: "platinum-workshop-finishing"
+    type: "literature"
+    reference: "Platinum Signs, Laser Cutting Sydney, https://www.platinumsigns.com.au/laser-cutting"
+    used_for: "Owner-supplied material option, first-off drawing check, distinction between bare cut components and complete workshop articles, and collection. It gives no contract title or fee evidence for the exact scoped route."
+  - id: "laser-alliance-material-orders"
+    type: "literature"
+    reference: "Laser Alliance, Laser Cutting San Francisco, https://www.laseralliance.com/laser-cutting-san-francisco/"
+    used_for: "Independent corroboration of custom signage, customer materials, quotation, and workshop handback options."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6–10, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "General support for boundary, primary data, physically justified attribution, evidence of quality and uncertainty. Supplies no site-specific quantities or factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5a35d1b6ac016d19ccf58262091b1ba9b07062fdb63ab6fbb8330f49253ae958"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7082"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7082
+          line: 59
+          column: 1
+        end:
+          offset: 10243
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified uncoated mild-steel sheet that the customer already owns, received and accepted into custody against the signed workshop order |\n| starting_condition_role | Physical owner-property input after upstream sheet manufacture and off-site inbound freight |\n| product_classification_scope | Paid first manufacture of a complete non-electrical flat mild-steel office or shop name or logo plate under continuous customer title through first accepted workshop handback |\n| recursive_input_rule | In-job intermediate work, repeat inspections, authorized pre-handback correction and internal reissuance remain internal activities. Record physical returns across the gate as owner-property transfers with their actual state. Exclude pre-existing finished signs from intake. |\n| upstream_dataset_requirement | Link actual workshop-supplied inputs and utility burdens once and link the substantiated residual treatment as required by the study. A matching customer goods study adds the appropriate upstream sheet and off-site logistics once and pairs the physical handback with this service. |\n| disclosure | Declare workshop, covered activities and periods, stock cut-off, material and title evidence, approved order revision, outcome and handback, treatment responsibility, exclusions, unresolved quantities and uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_order_and_title` | order, intake and gate | Match the separate charge, sheet lot and initial complete article approval and handback to one job. Require affirmative evidence that the same customer owns the principal sheet and resulting article throughout. Buying a drawing, supplying only a logo, or receiving a quote does not establish title in physical steel. | `unsd-cpc3-metal-service-notes`; `unsd-isic4-metal-articles`; `stroud-metal-signs`; `platinum-workshop-finishing`; `laser-alliance-material-orders` |\n| `boundary_workshop_stages` | attributable site activity | Cover receiving, sorting and short staging, internal movement, setup, fabrication, qualifying dry edge completion as needed under the same fee, inspection, same-job pre-gate corrections, handback packing if used, and attributable workshop utilities and on-site residual handling. The gate is the first approved completed release and physical transfer to the same owner or its authorized recipient. Link later residual receipts as fate evidence. | `stroud-metal-signs`; `platinum-workshop-finishing`; `ghg-product-standard` |\n| `boundary_separate_activities` | resources, prior and later activities | Exclude sheet production, freight beyond the workshop gate, design-only work, independently contracted treatment, mounting, sign use and sign end of life from the standalone service. Include applicable upstream workshop-supplied resource burdens once under the study convention. State how infrastructure and any other exclusions were handled and flag material coverage gaps. | `unsd-cpc3-metal-service-notes`; `unsd-cpc3-metal-sign-goods`; `ghg-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 8
+              column: 1
+            end:
+              offset: 309
+              line: 8
+              column: 80
+          text: "# Workshop manufacture of flat mild-steel sign plates from customer-owned sheet"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7082
+              line: 59
+              column: 1
+            end:
+              offset: 7103
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22209"
+      family: "allocation"
+      span:
+        start:
+          offset: 22209
+          line: 302
+          column: 1
+        end:
+          offset: 24059
+          line: 310
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_metered_support` | shared workshop electricity | Assign direct job measurements first. For each distinct remaining metered electricity pool, document a physical driver related to its consumption, such as recorded operating-state time weighted by measured load for the same machine or extraction zone. Partition all covered jobs and other loads and reconcile shares to the measured pool. Document open intervals, incomplete coverage and material unassigned electricity. Avoid using fee, plate mass alone, workshop floor share alone, or equipment rating alone to assign energy. | `ghg-product-standard` |\n| `retain_attempts_and_zero_count` | setup, correction and rejected attempts | Keep each attributable trial, rejected cut, same-job recut, edge correction, retest, consumed utility and residual with the qualifying job that caused it. Count a successful handback once. Keep a completely failed job’s burdens and verified disposition as an explicitly separate failed job. For a zero-count job the per-service quantity is undefined, never roll it into an unrelated accepted job. | `platinum-workshop-finishing`; `ghg-product-standard` |\n| `assign_residual_and_return_fates` | steel transfers, recovery and treatment | Distinguish service completion, the accepted sign returned in custody, usable sheet returned, nonconforming plate returned to its owner, and separately measured waste. Actual condition, ownership and receiving records determine each fate. An authorized recycler transfer calls for substantiated treatment and an explicit study convention. A positive scrap payment does not prove a separate functional co-product or establish a virgin steel credit. | `unsd-cpc3-metal-service-notes`; `ghg-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 8
+              column: 1
+            end:
+              offset: 309
+              line: 8
+              column: 80
+          text: "# Workshop manufacture of flat mild-steel sign plates from customer-owned sheet"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22209
+              line: 302
+              column: 1
+            end:
+              offset: 22249
+              line: 302
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35206"
+      family: "validation"
+      span:
+        start:
+          offset: 35206
+          line: 345
+          column: 1
+        end:
+          offset: 37251
+          line: 354
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_fabricated_good_and_service` | applicability and gate | Verify the approved order specifies a complete new flat, bare, non-electrical business sign. Require recognized conformance and first actual handback, distinct service charge and continuing ownership in both sheet and sign. Reject incomplete blanks, independently contracted modifications, shop-owned material substituted for the owner’s principal sheet, and a finished-goods sale. | `unsd-cpc3-metal-service-notes`; `unsd-isic4-metal-articles`; `unsd-cpc3-metal-sign-goods`; `stroud-metal-signs`; `platinum-workshop-finishing` |\n| `validate_measurement_and_attempts` | count, mass, and cohort | Verify one counted service and one associated physical plate against unique release and original lot records. Match net kg, lot and cut-off across custody, returns and waste, with no duplicate material or inspection counts. An unresolved material difference or zero accepted count prevents a complete normalized inventory. | `platinum-workshop-finishing`; `ghg-product-standard` |\n| `validate_attribution_and_fate` | electricity, waste, and direct releases | Verify meter nesting, period, physical driver, all pooled loads, energy conversion, and nonnegative compatible exchange quantities. Require separate custody and treatment evidence, distinct captured mass and supported outdoor release, and avoid overlapping particulate reporting, unsupported credits or assumptions of zero. | `ghg-product-standard` |\n| `validate_scope_of_result` | compatibility and data quality | Report evidence, performed and unperformed checks, findings and completeness. A site result with unresolved material coverage, process-flow identity or unverified support remains review-required for native reuse. This method supplies no generic sign impact, emission factor, commercial grade, installation safety, or product compliance determination. | `unsd-cpc3-metal-service-notes`; `ghg-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 230
+              line: 8
+              column: 1
+            end:
+              offset: 309
+              line: 8
+              column: 80
+          text: "# Workshop manufacture of flat mild-steel sign plates from customer-owned sheet"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35206
+              line: 345
+              column: 1
+            end:
+              offset: 35228
+              line: 345
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_order_and_title"
+      identity_kind: "explicit"
+      unit_id: "normative_7082"
+      source_span:
+        start:
+          offset: 8592
+          line: 74
+          column: 1
+        end:
+          offset: 9116
+          line: 74
+          column: 525
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_workshop_stages"
+      identity_kind: "explicit"
+      unit_id: "normative_7082"
+      source_span:
+        start:
+          offset: 9117
+          line: 75
+          column: 1
+        end:
+          offset: 9701
+          line: 75
+          column: 585
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_separate_activities"
+      identity_kind: "explicit"
+      unit_id: "normative_7082"
+      source_span:
+        start:
+          offset: 9702
+          line: 76
+          column: 1
+        end:
+          offset: 10241
+          line: 76
+          column: 540
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_metered_support"
+      identity_kind: "explicit"
+      unit_id: "normative_22209"
+      source_span:
+        start:
+          offset: 22322
+          line: 306
+          column: 1
+        end:
+          offset: 22934
+          line: 306
+          column: 613
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_attempts_and_zero_count"
+      identity_kind: "explicit"
+      unit_id: "normative_22209"
+      source_span:
+        start:
+          offset: 22935
+          line: 307
+          column: 1
+        end:
+          offset: 23468
+          line: 307
+          column: 534
+    - pointer: "/allocation_rules/2"
+      rule_id: "assign_residual_and_return_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_22209"
+      source_span:
+        start:
+          offset: 23469
+          line: 308
+          column: 1
+        end:
+          offset: 24057
+          line: 308
+          column: 589
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_fabricated_good_and_service"
+      identity_kind: "explicit"
+      unit_id: "normative_35206"
+      source_span:
+        start:
+          offset: 35301
+          line: 349
+          column: 1
+        end:
+          offset: 35898
+          line: 349
+          column: 598
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_measurement_and_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_35206"
+      source_span:
+        start:
+          offset: 35899
+          line: 350
+          column: 1
+        end:
+          offset: 36345
+          line: 350
+          column: 447
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_attribution_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_35206"
+      source_span:
+        start:
+          offset: 36346
+          line: 351
+          column: 1
+        end:
+          offset: 36774
+          line: 351
+          column: 429
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_scope_of_result"
+      identity_kind: "explicit"
+      unit_id: "normative_35206"
+      source_span:
+        start:
+          offset: 36775
+          line: 352
+          column: 1
+        end:
+          offset: 37249
+          line: 352
+          column: 475
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7082"
+      source_span:
+        start:
+          offset: 7082
+          line: 59
+          column: 1
+        end:
+          offset: 7103
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7082"
+      source_span:
+        start:
+          offset: 7131
+          line: 63
+          column: 1
+        end:
+          offset: 8519
+          line: 70
+          column: 235
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22209"
+      source_span:
+        start:
+          offset: 22209
+          line: 302
+          column: 1
+        end:
+          offset: 22249
+          line: 302
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35206"
+      source_span:
+        start:
+          offset: 35206
+          line: 345
+          column: 1
+        end:
+          offset: 35228
+          line: 345
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5a35d1b6ac016d19ccf58262091b1ba9b07062fdb63ab6fbb8330f49253ae958"
+  generated_content_sha256: "sha256:1fc9994e37d9e22b8009fa23d1feaa82dbd3492b08974a0fd5d8854e4359467c"

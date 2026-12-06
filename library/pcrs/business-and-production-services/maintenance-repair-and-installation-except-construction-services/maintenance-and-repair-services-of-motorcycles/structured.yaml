@@ -1,10 +1,985 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87142"
-  title: "Maintenance and repair services of motorcycles"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-motorcycles"
+  classification_refs: "CPC 3.0 87142, narrower workshop brake-pad service (unsd-cpc3-motorcycle-services-2025)"
+  covered_products: "Fee-based replacement of the worn pad set of one front disc brake on a customer's road motorcycle, with in-shop verification and accepted return"
+  excluded_products: "Stand-alone diagnosis or statutory inspection, rear or second front disc work, wider brake repair, required road or vehicle-powered tests, breakdown services, parts retail, own-account resale refurbishment and vehicle manufacture"
+  representative_product: "One accepted replacement job for a declared single-front-disc motorcycle and compatible pad set, with a documented in-shop verification route"
+  production_route: "Authorized intake and condition record → compatible parts issue and pad replacement → applicable in-shop verification → acceptance and same-vehicle handoff"
+  market_state: "Completed paid-service scope, including applicable linked warranty rework, at accepted return to the customer"
+functional_unit:
+  what: "Completed workshop replacement of the worn pad set on one front disc brake of a customer-owned road motorcycle"
+  how_much: "One unique accepted service case on one identified motorcycle"
+  how_well: "Document wear as the job trigger, the actual set's compatibility, completion of the applicable in-shop pad-condition and functional checks, any failed or repeated checks, and signed or equivalent return acceptance. Retain the procedure locator, result fields and disposition."
+  how_long_or_cycle: "One authorized case from intake through first accepted return, with case-linked rework and residuals reconciled through the stated follow-up and waste-custody cutoffs. No post-return service life is implied."
+  reference_flow_link: "accepted_pad_service"
+system_boundary:
+  rules:
+    - rule_id: intake_authority_gate
+      applies_to: "case_intake, verify_return"
+      rule: "Match contract scope, charge or warrantor, pre-service condition and vehicle identity at intake with the final check and return receipt. Segregate customers' vehicle manufacture, routine use, travel to and from the site, and any separate jobs on that vehicle."
+      source_ids:
+        - unsd-cpc3-motorcycle-services-2025
+        - honda-cb500f-2019-pads
+    - rule_id: actual_test_gate
+      applies_to: "verify_return"
+      rule: "Include the actual in-shop verification required for release and every linked repeat. Record the applicable technical reference, equipment, power source, activity interval, result and release decision. If an indispensable road or vehicle-powered test was required, classify the case outside this model. A separately sold statutory inspection remains separately inventoried."
+      source_ids:
+        - unsd-cpc3-motorcycle-services-2025
+        - dvsa-motorcycle-brakes
+    - rule_id: part_supply_once
+      applies_to: "pad_exchange"
+      rule: "Include consumed new sets and directly attributable consumables regardless of whether the customer, workshop or warrantor supplies them. Disclose the input provider and any already linked part or packaging burden. Add separately sourced components or packaging if present."
+      source_ids:
+        - honda-cb500x-parts-catalogue
+    - rule_id: residual_gate
+      applies_to: "residual_handoff"
+      rule: "Track attributable cleanup, segregation and on-site storage through the first documented receiving party. Maintain the original case or cohort link across delayed collection. Keep actual customer returns, waste transfers and held residuals distinct. Use local classification and treatment evidence and disclose operational scope, including exclusion of fixed workshop and equipment capital."
+      source_ids:
+        - ea-vehicle-waste
+boundary_abstraction:
+  declared_starting_condition: "Customer's road motorcycle at authorized workshop intake with worn pads still present on one front disc brake"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Fee-based workshop pad-set replacement through in-shop verification and documented accepted return of the same vehicle"
+  recursive_input_rule: "Same-case repeat fitting or testing stays in the original case. A qualifying external service stage needs evidence of scope, energy boundary and case link, with one upstream account for that activity. A required off-site or vehicle-powered test falls outside this profile."
+  upstream_dataset_requirement: "Link actual parts and consumables, attributable electricity and applicable inbound delivery once. Link evidenced onward waste transport and treatment from the first receiving gate once. Carry prior motorcycle manufacture and driving in the enclosing vehicle model."
+  disclosure: "Report site, custody and fee, acceptance and cohort, verification mode and procedure, specific part supply and fates, meter boundaries, unresolved flows, cutoffs and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted workshop front disc-brake pad replacement service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "case and pseudonymous vehicle identifiers"
+    - "make / model / model year / market / front-brake configuration"
+    - "fee or payer and temporary vehicle custody"
+    - "wear trigger"
+    - "compatible pad part number / specification / supplier ownership"
+    - "actual check procedure revision / mode / equipment / result"
+    - "dates of intake / acceptance / same-vehicle return"
+    - "linked repeats and warranty follow-up cutoff"
+    - "workshop / cohort / measurement coverage"
+    - "fates of removed pads / unused or rejected parts / other residuals"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_case
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one unique case after documented acceptable verification and return of the same motorcycle. Treat failed attempts, repeats, reopening and attributable warranty work as part of the linked case. Count zero service outputs for open, cancelled, failed or unaccepted cases."
+  - id: preserve_metered_energy
+    applies_to: "electricity inputs"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Use calibrated meter differences for matched job and equipment intervals, with 1 kWh = 3.6 MJ when needed. Reconcile parent and submeter readings and standby. Keep powered-bench and workshop allocations traceable by meter boundary. Time, current rating and motor size alone do not establish electricity consumption."
+  - id: reconcile_material_bases
+    applies_to: "pad and residual ledgers"
+    required_property_ref:
+      name: "Number of items and net mass"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Record part-number-specific quantities and package-to-set factors, with installed, returned, held and scrapped fates. Keep removed-pad counts alongside separately tared residual masses. Converting a count to a mass requires a measured or supplier-verified mass for that part and state; a new-set mass cannot substitute for worn-pad mass."
+process_map:
+  - id: case_intake
+    name: "Authorized intake and vehicle custody"
+    inclusion: "required"
+    inclusion_condition: "Every assigned route attempt"
+    role: "Identify customer asset, commercial scope and wear trigger"
+    quantitative_reference: "per reference flow"
+  - id: pad_exchange
+    name: "Pad-set exchange and associated workshop energy"
+    inclusion: "required"
+    inclusion_condition: "Covered exchange attempts"
+    role: "Record stock, fitment, directly attributable consumables and bay loads"
+    quantitative_reference: "per reference flow"
+  - id: verify_return
+    name: "In-shop verification and accepted return"
+    inclusion: "required"
+    inclusion_condition: "Track attempts and count only accepted returns"
+    role: "Tie check evidence and measured test-equipment energy to case"
+    quantitative_reference: "per reference flow"
+  - id: residual_handoff
+    name: "Removed parts and workshop residuals"
+    inclusion: "required"
+    inclusion_condition: "Reconcile fates for covered attempts and cleanup"
+    role: "Track physical returns, segregated waste, stock and receiving evidence"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: case_intake
+    label: "Authorized intake and vehicle custody"
+    inputs:
+      product:
+        - row_id: motorcycle_in
+          role: "Customer-owned road motorcycle at intake"
+          name: "Customer-owned road motorcycle at intake"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Record the accepted custodial intake by case and pseudonymous vehicle key, with single-front-disc configuration and pads present. Carry the vehicle only as a physical custody transfer; the service model adds no new manufacture of the incoming vehicle."
+          amount:
+            expression: "Count actual custodial intakes in the matched case cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motorcycle-services-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: pad_exchange
+    label: "Pad-set exchange and associated workshop energy"
+    inputs:
+      product:
+        - row_id: new_pad_set
+          role: "Compatible new front disc-brake pad set"
+          name: "Compatible new front disc-brake pad set"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Record the actual compatible set by part number, supplier, payer, batch where available, quantity and packaging. Distinguish unused returns from sets consumed by eligible attempts or rework. Count consumed rejects if disposed as waste. Keep distinct part specifications in separate inventory records."
+          amount:
+            expression: "Reconcile issues, unused returns, stock and net consumed sets for the cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - honda-cb500x-parts-catalogue
+            ranges: []
+        - row_id: bay_electricity
+          role: "Grid electricity for workshop work"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Use metered tools and bay demand plus an evidenced share of relevant shared loads. Scope this row to the reported grid and voltage and exclude intervals or loads already booked to electrically powered verification equipment. Record separately any actual additional supply technology."
+          amount:
+            expression: "Sum nonoverlapping measured bay loads and supported attributable shared loads."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: clean_wipe_in
+          role: "Unused cellulose cleaning wipe"
+          name: "Unused cellulose cleaning wipe"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include the dry tared mass or product-specific measured dry mass per wipe used if a cellulose wipe is consumed. Add an actual cleaning formulation separately if used and identify its fate in the release or residual ledger."
+          amount:
+            expression: "Use measured dry mass or actual recorded count with verified corresponding dry unit mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ea-vehicle-waste
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: verify_return
+    label: "In-shop verification and accepted return"
+    inputs:
+      product:
+        - row_id: test_electricity
+          role: "Grid electricity for powered brake test equipment"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "If externally powered equipment is used, meter its actual sessions including attributable startup, standby or repeat checks. Retain the device identity, technology and trace to matching cases. Document verified absence of powered equipment in the stationary stratum. Separate electricity sourcing if different from the workshop supply."
+          amount:
+            expression: "Use nonoverlapping metered verification demand and evidenced shared components."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dvsa-motorcycle-brakes
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_pad_service
+          role: "Accepted workshop front disc-brake pad replacement service"
+          name: "Accepted workshop front disc-brake pad replacement service"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Count once when the reference conditions are satisfied. Link the vehicle and release record, applicable check result, paid scope and any linked follow-up."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motorcycle-services-2025
+                - dvsa-motorcycle-brakes
+            ranges: []
+        - row_id: motorcycle_out
+          role: "Customer-owned road motorcycle at return"
+          name: "Customer-owned road motorcycle at return"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Link to the incoming asset. Record accepted returns and unaccepted returns distinctly in the custody ledger; only accepted cases contribute to the service output. Retain the custody state at the observation cutoff for vehicles still onsite."
+          amount:
+            expression: "Count actual vehicle returns in the matched case cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-motorcycle-services-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: residual_handoff
+    label: "Removed parts and workshop residuals"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: removed_pads_return
+          role: "Removed front disc-brake pads returned as customer property"
+          name: "Removed front disc-brake pads returned as customer property"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "A documented customer-property return uses case-linked count, tare, receiver and signoff. It carries no displacement credit. When the parts leave in a legally designated waste transfer, use the waste output instead."
+          amount:
+            expression: "Use net measured mass of returned pads with matching count in the custody record."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ea-vehicle-waste
+            ranges: []
+      waste:
+        - row_id: worn_pad_waste
+          role: "Discarded worn front disc-brake pads"
+          name: "Discarded worn front disc-brake pads"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh removed pads sent to waste by evidenced material classification and treatment route. Use distinct exchanges when different waste identities or treatment providers apply. Reconcile temporary stock and collection tickets; retain custody gaps explicitly."
+          amount:
+            expression: "Use tared net mass transferred, matched to the cohort and separated by actual waste identity and destination."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ea-vehicle-waste
+            ranges: []
+        - row_id: reject_pad_waste
+          role: "Discarded rejected replacement pad set"
+          name: "Discarded rejected replacement pad set"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Separate scrapped replacement stock from worn originals, conforming unused returns and held items. Link quantities and net weight to the failure or rejection record and disposal receipt."
+          amount:
+            expression: "Use tared net mass of the rejected replacement sets actually transferred as waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ea-vehicle-waste
+            ranges: []
+        - row_id: used_wipe_waste
+          role: "Used cellulose cleaning wipe with brake residue"
+          name: "Used cellulose cleaning wipe with brake residue"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "If a cellulose wipe is used and discarded, measure its collected net waste mass, with residue included and external container tare removed. Keep the waste status and treatment evidence for the actual contaminated stream."
+          amount:
+            expression: "Use tared net mass of segregated wipe waste transferred to the recorded receiver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ea-vehicle-waste
+            ranges: []
+        - row_id: carton_waste
+          role: "Waste corrugated pad-set carton"
+          name: "Waste corrugated pad-set carton"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record corrugated cartons generated by the job separately when observed and disposed. Declare whether their production is included in the linked pad-set supply. Record other packaging materials and actual product or custody returns as distinct flows."
+          amount:
+            expression: "Weigh segregated corrugated board or use counted cartons multiplied by measured net mass by carton type, reconciled with transfer records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ea-packaging-waste
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_first
+    applies_to: "Bundled visits, shared tools and test equipment"
+    rule: "Subdivide by case and activity. Directly assign issued parts, waste, consumables and metered energy. When a meter spans other work, separate its measured loads where possible. Allocate a remaining eligible shared total only over a documented physical driver for that load, such as metered duty-derived occupied equipment time, including other services in the driver total. Report boundaries, fractions, conservation and material sensitivity."
+    source_ids:
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocate_attempts
+    applies_to: "Linked rework and unaccepted attempts"
+    rule: "Assign parts, electricity and residuals from failed attempts, repeat tests and linked callbacks to the original service case. Separately identify unsuccessful in-scope attempts that close without acceptance and include their route losses in the matched site/configuration stratum. Keep open and unrelated workloads separate and disclose all exclusions, pending burdens and late callbacks."
+    source_ids: []
+  - rule_id: allocate_no_recovery_credit
+    applies_to: "Vehicle custody, pad returns and residues"
+    rule: "The same vehicle and customer property returns are custody transfers and carry no share of service burden as co-products. Link evidenced waste management once and state the downstream recycling convention. A salvage receipt alone supplies no avoided-production credit."
+    source_ids:
+      - ea-vehicle-waste
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "case_intake"
+      flow_role: "Eligible job and vehicle custody"
+      record_type: "Authorized work order"
+      raw_fields: "Case key, pseudonymous vehicle key, make/model/year/market, brake configuration, wear trigger and source, authorization, payer and scope lines"
+      collection_method: "Match signed or electronic authorization to custody intake and isolate bundled lines"
+      unit: "case"
+      frequency: "Each candidate job"
+      temporal_coverage: "Published cohort start and end, through each attempted job's intake"
+      site_scope: "Same workshop and configuration"
+      aggregation_rule: "Deduplicate order revisions and map linked attempts to the originating case"
+      quality_evidence: "Work order, intake record and linkage check"
+    - protocol_id: cp_parts
+      process_id: "pad_exchange"
+      flow_role: "Compatible parts and consumed ancillary material"
+      record_type: "Supplier and stock ledger"
+      raw_fields: "Part number, compatibility reference and revision, supplier, payer, package factor, issue, fitment, rejects, returns, balances, actual material and net mass"
+      collection_method: "Trace stock issue, supplier evidence and installer closeout; separately record customer-supplied and warranty parts"
+      unit: "item, kg"
+      frequency: "Each issue, fitment, return or disposition"
+      temporal_coverage: "Cohort starts through stated follow-up cutoff"
+      site_scope: "Actual workshop inventory and attributable suppliers"
+      aggregation_rule: "Sum new sets consumed by part and case; keep counted sets, measured masses and unused stock balances separate"
+      quality_evidence: "Invoice or customer supply receipt, compatibility evidence, stock reconciliation and calibrated scale record when used"
+    - protocol_id: cp_bay_meter
+      process_id: "pad_exchange"
+      flow_role: "Workshop electricity"
+      record_type: "Meter, activity and duty log"
+      raw_fields: "Circuit, electricity provider and voltage, meter ID and calibration, timestamp, start/end readings, standby, equipment occupation and all concurrent activities"
+      collection_method: "Meter tools or use calibrated submetered circuits, reconcile to parent meter and trace each shared driver"
+      unit: "kWh, min"
+      frequency: "Each metered interval; aggregate over the reporting period"
+      temporal_coverage: "Same case activity windows and complete shared-meter intervals"
+      site_scope: "Identified bay, circuit and workshop"
+      aggregation_rule: "Sum exclusive loads and conserved shares of eligible common loads"
+      quality_evidence: "Meter trace, coverage, physical allocation basis and meter overlap reconciliation"
+    - protocol_id: cp_check
+      process_id: "verify_return"
+      flow_role: "Applicable functional verification"
+      record_type: "Check and instrument record"
+      raw_fields: "Case, procedure and revision, verification mode and equipment, checks performed, result fields, units, timestamps, repeat/failure and acceptance decision"
+      collection_method: "Retain the workshop's applicable verification record and instrument evidence for every trial"
+      unit: "case, recorded result unit"
+      frequency: "Each attempt, including repeat verification"
+      temporal_coverage: "From exchange to accepted return and case-linked follow-up"
+      site_scope: "Applicable vehicle configuration and site equipment"
+      aggregation_rule: "Retain result per trial; classify by actual stationary or externally powered bench route"
+      quality_evidence: "Complete check record, equipment trace and dated release authorization"
+    - protocol_id: cp_test_meter
+      process_id: "verify_return"
+      flow_role: "Powered verification electricity"
+      record_type: "Test-device meter log"
+      raw_fields: "Device, power source, case/session IDs, intervals, start/end kWh, idle, calibration and overlapping circuit ID"
+      collection_method: "Use a calibrated device meter or isolated meter intervals; document unpowered checks as such"
+      unit: "kWh"
+      frequency: "Each session or isolated group of sessions"
+      temporal_coverage: "Every in-scope original or repeat verification"
+      site_scope: "Actual test equipment and electricity delivery point"
+      aggregation_rule: "Sum nonoverlapping measured and attributable shared test energy"
+      quality_evidence: "Meter extracts, device/session log and overlap check with bay meter"
+    - protocol_id: cp_release
+      process_id: "verify_return"
+      flow_role: "Accepted service and vehicle handoff"
+      record_type: "Release and callback ledger"
+      raw_fields: "Case and vehicle IDs, matching check, return timestamp, acceptance, failure or withdrawal, payer, reopening and callback links"
+      collection_method: "Reconcile final closure and customer signoff or equivalent handoff record with intake; preserve late work links"
+      unit: "item, case"
+      frequency: "Each release, failure, reopen or linked callback"
+      temporal_coverage: "Cohort close and disclosed follow-up endpoint"
+      site_scope: "Same paid scope and workshop"
+      aggregation_rule: "Count unique qualifying released cases once and report every non-counting status separately"
+      quality_evidence: "Matching intake and release identity, final check and reviewed duplicate log"
+    - protocol_id: cp_residual
+      process_id: "residual_handoff"
+      flow_role: "Removed pads, other wastes and returns"
+      record_type: "Residual and receiver ledger"
+      raw_fields: "Case/lot, stream, part count, gross/tare/net mass, stock, classification, receiver, transfer date and treatment or return evidence"
+      collection_method: "Weigh separately by stream and use matching documented transfer or customer receipt; reconcile delayed collection to residual stock"
+      unit: "item, kg"
+      frequency: "Each removal, stock movement and transfer"
+      temporal_coverage: "In-scope attempts through first receiver handoff or pending-stock cutoff"
+      site_scope: "Workshop and first receiving gate"
+      aggregation_rule: "Sum attributable net mass by physical stream and destination; keep closing untransferred stock separate"
+      quality_evidence: "Tare and calibration record, transfer note or customer receipt, inventory reconciliation"
+  calculation_rules:
+    - id: calc_count
+      applies_to: "accepted_pad_service"
+      rule: "For a fixed eligible cohort, N = the number of distinct origin cases with qualifying final check and first accepted same-vehicle return. Linked repeats or callbacks add zero. A cohort with N = 0 cannot supply a normalized result."
+      inputs:
+        - cp_intake
+        - cp_check
+        - cp_release
+      output: "Accepted unique service count N in item"
+      source_ids:
+        - unsd-cpc3-motorcycle-services-2025
+        - dvsa-motorcycle-brakes
+    - id: calc_part_balance
+      applies_to: "new_pad_set, reject_pad_waste"
+      rule: "Within each part number and stock boundary, consumed sets = opening eligible stock + issues into the boundary − conforming unused returns − closing stock. Reconcile with mutually exclusive accepted fitment and unrecoverable consumption, including scrap or losses from repeat jobs. Count a set again only when a different set is actually consumed."
+      inputs:
+        - cp_parts
+        - cp_release
+        - cp_residual
+      output: "Net consumed sets by part and case, with separately reconciled waste mass"
+      source_ids:
+        - honda-cb500x-parts-catalogue
+    - id: calc_energy
+      applies_to: "bay_electricity, test_electricity"
+      rule: "Use ending minus starting meter readings for each eligible interval. For a measured shared load, multiply its mutually exclusive shared total by the eligible share of the documented physical driver. Sum exclusive and apportioned intervals once. Apply 3.6 MJ per kWh only when needed for the provider link."
+      inputs:
+        - cp_bay_meter
+        - cp_check
+        - cp_test_meter
+        - cp_release
+      output: "Reconciled electricity by supply and activity in kWh or MJ"
+      source_ids:
+        - dvsa-motorcycle-brakes
+        - ghg-protocol-product-standard-2011
+    - id: calc_residual_balance
+      applies_to: "removed_pads_return, worn_pad_waste, reject_pad_waste, used_wipe_waste, carton_waste"
+      rule: "Net transferred mass = gross mass − container tare. Reconcile opening stock + mass received into the residual ledger with documented customer returns, waste transfers and closing stock for each stream. Record changed moisture or contamination basis and measurement discrepancy explicitly. Independently reconcile counts for pad part movements."
+      inputs:
+        - cp_parts
+        - cp_residual
+      output: "Net kg by distinct stream and actual gate fate, plus separate pending stock"
+      source_ids:
+        - ea-vehicle-waste
+        - ea-packaging-waste
+    - id: calc_normalize
+      applies_to: "All attributable inventory exchanges"
+      rule: "Divide each reconciled cohort quantity by N. Include linked repeat burdens and terminal in-scope failures assigned to the same stratum. Disclose separate workloads, unresolved follow-up and the paired cutoff used for both numerator and denominator."
+      inputs:
+        - cp_intake
+        - cp_parts
+        - cp_bay_meter
+        - cp_check
+        - cp_test_meter
+        - cp_release
+        - cp_residual
+      output: "Amount of each atomic exchange per declared reference item"
+      source_ids:
+        - unsd-cpc3-motorcycle-services-2025
+  data_quality_requirements:
+    - id: dq_case_match
+      applies_to: "Cohort and functional output"
+      requirement: "Each counted case has one origin ID, authorized fee scope, same-vehicle return, documented applicable successful check and one acceptance. Keep open, failed, cancelled, unrelated and reopened cases traceable."
+      evidence: "Case crosswalk, acceptance records, status counts and duplicate review"
+    - id: dq_fitment_parts
+      applies_to: "Compatibility and supply"
+      requirement: "Verify the part against the exact configuration. Reconcile who supplied and paid for it, each stock movement and where the upstream burden is accounted for."
+      evidence: "Maker or supplier fitment reference, part/stock evidence, provider link and warranty ledger"
+    - id: dq_actual_test
+      applies_to: "Verification mode and energy"
+      requirement: "Evidence the actual test mode, results, power source, boundaries and any repeat. Match calibration and intervals, eliminate nested-meter overlap, and disclose missing coverage or unresolved energy as a gap."
+      evidence: "Check report, meter traces, calibration, metering map and shared-load driver evidence"
+    - id: dq_residual_fate
+      applies_to: "Removed pads and other waste"
+      requirement: "Match segregated records to first receiver and applicable local waste classification. Disclose any held lot, unresolved handling path or missing measured mass."
+      evidence: "Transfer note, net weighing and tare records, waste classification evidence and stock ledger"
+    - id: dq_scope_cutoff
+      applies_to: "Normalization and review"
+      requirement: "Preserve paired activity, case and residual dates with the follow-up rule and material uncertainty. Report evidence status for each material stream and share, including measured absence or missing evidence."
+      evidence: "Cohort flow reconciliation, coverage notes, uncertainty review and separate out-of-scope workload totals"
+validation_rules:
+  - rule_id: validate_reference
+    applies_to: "Count, scope and custody"
+    rule: "Reject denominator records with no completed check, unresolved vehicle key, incompatible or undocumented pad set, unaccepted return, a duplicate claim, or a required road or vehicle-powered test. Verify N is positive and linked to the matching attempt cohort."
+    source_ids:
+      - unsd-cpc3-motorcycle-services-2025
+      - honda-cb500x-parts-catalogue
+      - dvsa-motorcycle-brakes
+  - rule_id: validate_energy
+    applies_to: "Electricity and shared loads"
+    rule: "Check meter units, nonnegative differences, no overlapping counted intervals, equipment evidence, standby and conserved shared totals. Missing key meter coverage makes the applicable energy result incomplete."
+    source_ids:
+      - dvsa-motorcycle-brakes
+  - rule_id: validate_material
+    applies_to: "Part, custody and residual balances"
+    rule: "Verify count and mass on their own bases. Check supply, part movements, fate exclusivity, return and first receiver, and ensure customer vehicle and installed-part burdens are connected only once."
+    source_ids:
+      - honda-cb500x-parts-catalogue
+      - ea-vehicle-waste
+  - rule_id: validate_disclosures
+    applies_to: "Dataset interpretation"
+    rule: "Report what was checked and any unverified site records, unsupported foreground amounts, unresolved native links and incomplete treatment pathways. Use workshop-specific comparable strata and state restrictions before downstream use."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Candidate foreground workshop-service inventory; eligible for a secondary dataset after review of matched site evidence and compatible providers"
+  downstream_use: "Operation module for a specified brake-pad maintenance event in a motorcycle lifecycle model, with one linked event and separately declared upstream and downstream responsibility"
+  allowed_use: "Declared workshop, customer ownership, single-front-disc configuration, part supply, verification mode and cohort with evidence of comparable conditions"
+  excluded_use: "Motorcycle production, safety certification, statutory test, brake-part product footprint, full brake refurbishment, vehicle use or durability, roadside assistance and road- or vehicle-powered test profiles"
+  required_metadata: "Reference qualifiers, scope/profile, site/cohort and follow-up cutoff, actual checks, supply datasets, utility and waste boundaries, and linked case evidence"
+  required_quality_disclosure: "Acceptance, repeat and terminal-failure counts, measured versus shared loads, regional/temporal representativeness, missing flows or ranges, unresolved native linking, allocation and treatment uncertainties"
+  update_trigger: "Change in brake configuration, parts or payer arrangement, verification power source or procedure, meter/utility setup, residual routing, or evidence for material gaps"
+data_sources:
+  - id: "unsd-cpc3-motorcycle-services-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, [CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), PDF pages 467 and 428"
+    used_for: "Motorcycle maintenance and repair scope of 87142 and the separate periodical road-vehicle inspection scope of 83444"
+  - id: "honda-cb500f-2019-pads"
+    type: "handbook"
+    reference: "Honda, [2019 CB500F/FA Owner's Manual](https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.2019_31mkpb00_cb500f.pdf), printed page 92"
+    used_for: "Model-specific evidence for worn brake pads and separate front and rear pad condition; no transferable material or energy values"
+  - id: "honda-cb500x-parts-catalogue"
+    type: "handbook"
+    reference: "Boon Siew Honda, [CB400XA/CB500X/CB500XA Parts Catalogue](https://boonsiewhonda.com.my/wp-content/uploads/2023/08/CB500XAN-Parts-Catalogue-2022.pdf), frame groups F-12 and F-12-1"
+    used_for: "Model-specific front pad-set identity and applicability distinct from a caliper assembly; variant differences, with no adopted part quantity, rate or time default"
+  - id: "dvsa-motorcycle-brakes"
+    type: "official_guidance"
+    reference: "UK Driver and Vehicle Standards Agency, [MOT inspection manual for motorcycles, section 1: Brakes](https://www.gov.uk/guidance/mot-inspection-manual-for-motorcycles/1-brakes), §§1.1.13 and 1.2"
+    used_for: "Observable pad-condition and functional evidence, and equipment-dependent test scope; statutory thresholds and procedures remain specific to their context"
+  - id: "ea-vehicle-waste"
+    type: "official_guidance"
+    reference: "Environment Agency, [Vehicle and oily wastes: how to classify](https://www.gov.uk/guidance/vehicle-and-oily-wastes-how-to-classify), brake pads and contaminated materials"
+    used_for: "England example for keeping removed-pad and contaminated wipe fates distinct; use actual local classification and receiving evidence"
+  - id: "ea-packaging-waste"
+    type: "official_guidance"
+    reference: "Environment Agency and Defra, [Packaging waste and recyclables: how to classify](https://www.gov.uk/guidance/packaging-waste-and-recyclables-how-to-classify), packaging waste and recyclables"
+    used_for: "England example for segregating actual cardboard packaging waste; document the applicable classification at the site"
+  - id: "ghg-protocol-product-standard-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, [Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard-EReader_041613_0.pdf), chapters 8 and 9"
+    used_for: "Basis for collecting direct site activity data, preferring subdivision and justifying physical allocation of measured shared loads"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4bd4e67fd3283aa214e15643bfb122982f4f4d7c175852ddabd1f8eac5a35688"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7034"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7034
+          line: 57
+          column: 1
+        end:
+          offset: 10001
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer's road motorcycle at authorized workshop intake with worn pads still present on one front disc brake |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Fee-based workshop pad-set replacement through in-shop verification and documented accepted return of the same vehicle |\n| recursive_input_rule | Same-case repeat fitting or testing stays in the original case. A qualifying external service stage needs evidence of scope, energy boundary and case link, with one upstream account for that activity. A required off-site or vehicle-powered test falls outside this profile. |\n| upstream_dataset_requirement | Link actual parts and consumables, attributable electricity and applicable inbound delivery once. Link evidenced onward waste transport and treatment from the first receiving gate once. Carry prior motorcycle manufacture and driving in the enclosing vehicle model. |\n| disclosure | Report site, custody and fee, acceptance and cohort, verification mode and procedure, specific part supply and fates, meter boundaries, unresolved flows, cutoffs and exclusions. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `intake_authority_gate` | `case_intake`, `verify_return` | Match contract scope, charge or warrantor, pre-service condition and vehicle identity at intake with the final check and return receipt. Segregate customers' vehicle manufacture, routine use, travel to and from the site, and any separate jobs on that vehicle. | `unsd-cpc3-motorcycle-services-2025`; `honda-cb500f-2019-pads` |\n| `actual_test_gate` | `verify_return` | Include the actual in-shop verification required for release and every linked repeat. Record the applicable technical reference, equipment, power source, activity interval, result and release decision. If an indispensable road or vehicle-powered test was required, classify the case outside this model. A separately sold statutory inspection remains separately inventoried. | `unsd-cpc3-motorcycle-services-2025`; `dvsa-motorcycle-brakes` |\n| `part_supply_once` | `pad_exchange` | Include consumed new sets and directly attributable consumables regardless of whether the customer, workshop or warrantor supplies them. Disclose the input provider and any already linked part or packaging burden. Add separately sourced components or packaging if present. | `honda-cb500x-parts-catalogue` |\n| `residual_gate` | `residual_handoff` | Track attributable cleanup, segregation and on-site storage through the first documented receiving party. Maintain the original case or cohort link across delayed collection. Keep actual customer returns, waste transfers and held residuals distinct. Use local classification and treatment evidence and disclose operational scope, including exclusion of fixed workshop and equipment capital. | `ea-vehicle-waste` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 65
+          text: "# Workshop front disc-brake pad replacement for road motorcycles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7034
+              line: 57
+              column: 1
+            end:
+              offset: 7055
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21899"
+      family: "allocation"
+      span:
+        start:
+          offset: 21899
+          line: 288
+          column: 1
+        end:
+          offset: 23402
+          line: 296
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_first` | Bundled visits, shared tools and test equipment | Subdivide by case and activity. Directly assign issued parts, waste, consumables and metered energy. When a meter spans other work, separate its measured loads where possible. Allocate a remaining eligible shared total only over a documented physical driver for that load, such as metered duty-derived occupied equipment time, including other services in the driver total. Report boundaries, fractions, conservation and material sensitivity. | `ghg-protocol-product-standard-2011` |\n| `allocate_attempts` | Linked rework and unaccepted attempts | Assign parts, electricity and residuals from failed attempts, repeat tests and linked callbacks to the original service case. Separately identify unsuccessful in-scope attempts that close without acceptance and include their route losses in the matched site/configuration stratum. Keep open and unrelated workloads separate and disclose all exclusions, pending burdens and late callbacks. |  |\n| `allocate_no_recovery_credit` | Vehicle custody, pad returns and residues | The same vehicle and customer property returns are custody transfers and carry no share of service burden as co-products. Link evidenced waste management once and state the downstream recycling convention. A salvage receipt alone supplies no avoided-production credit. | `ea-vehicle-waste` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 65
+          text: "# Workshop front disc-brake pad replacement for road motorcycles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21899
+              line: 288
+              column: 1
+            end:
+              offset: 21939
+              line: 288
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33076"
+      family: "validation"
+      span:
+        start:
+          offset: 33076
+          line: 330
+          column: 1
+        end:
+          offset: 34479
+          line: 339
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | Count, scope and custody | Reject denominator records with no completed check, unresolved vehicle key, incompatible or undocumented pad set, unaccepted return, a duplicate claim, or a required road or vehicle-powered test. Verify N is positive and linked to the matching attempt cohort. | `unsd-cpc3-motorcycle-services-2025`; `honda-cb500x-parts-catalogue`; `dvsa-motorcycle-brakes` |\n| `validate_energy` | Electricity and shared loads | Check meter units, nonnegative differences, no overlapping counted intervals, equipment evidence, standby and conserved shared totals. Missing key meter coverage makes the applicable energy result incomplete. | `dvsa-motorcycle-brakes` |\n| `validate_material` | Part, custody and residual balances | Verify count and mass on their own bases. Check supply, part movements, fate exclusivity, return and first receiver, and ensure customer vehicle and installed-part burdens are connected only once. | `honda-cb500x-parts-catalogue`; `ea-vehicle-waste` |\n| `validate_disclosures` | Dataset interpretation | Report what was checked and any unverified site records, unsupported foreground amounts, unresolved native links and incomplete treatment pathways. Use workshop-specific comparable strata and state restrictions before downstream use. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 65
+          text: "# Workshop front disc-brake pad replacement for road motorcycles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33076
+              line: 330
+              column: 1
+            end:
+              offset: 33098
+              line: 330
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "intake_authority_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7034"
+      source_span:
+        start:
+          offset: 8327
+          line: 72
+          column: 1
+        end:
+          offset: 8714
+          line: 72
+          column: 388
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "actual_test_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7034"
+      source_span:
+        start:
+          offset: 8715
+          line: 73
+          column: 1
+        end:
+          offset: 9196
+          line: 73
+          column: 482
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "part_supply_once"
+      identity_kind: "explicit"
+      unit_id: "normative_7034"
+      source_span:
+        start:
+          offset: 9197
+          line: 74
+          column: 1
+        end:
+          offset: 9544
+          line: 74
+          column: 348
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7034"
+      source_span:
+        start:
+          offset: 9545
+          line: 75
+          column: 1
+        end:
+          offset: 9999
+          line: 75
+          column: 455
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_21899"
+      source_span:
+        start:
+          offset: 22012
+          line: 292
+          column: 1
+        end:
+          offset: 22572
+          line: 292
+          column: 561
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_21899"
+      source_span:
+        start:
+          offset: 22573
+          line: 293
+          column: 1
+        end:
+          offset: 23030
+          line: 293
+          column: 458
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_no_recovery_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_21899"
+      source_span:
+        start:
+          offset: 23031
+          line: 294
+          column: 1
+        end:
+          offset: 23400
+          line: 294
+          column: 370
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_33076"
+      source_span:
+        start:
+          offset: 33171
+          line: 334
+          column: 1
+        end:
+          offset: 33581
+          line: 334
+          column: 411
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_33076"
+      source_span:
+        start:
+          offset: 33582
+          line: 335
+          column: 1
+        end:
+          offset: 33872
+          line: 335
+          column: 291
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_material"
+      identity_kind: "explicit"
+      unit_id: "normative_33076"
+      source_span:
+        start:
+          offset: 33873
+          line: 336
+          column: 1
+        end:
+          offset: 34186
+          line: 336
+          column: 314
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_disclosures"
+      identity_kind: "explicit"
+      unit_id: "normative_33076"
+      source_span:
+        start:
+          offset: 34187
+          line: 337
+          column: 1
+        end:
+          offset: 34477
+          line: 337
+          column: 291
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7034"
+      source_span:
+        start:
+          offset: 7034
+          line: 57
+          column: 1
+        end:
+          offset: 7055
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7034"
+      source_span:
+        start:
+          offset: 7083
+          line: 61
+          column: 1
+        end:
+          offset: 8254
+          line: 68
+          column: 195
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21899"
+      source_span:
+        start:
+          offset: 21899
+          line: 288
+          column: 1
+        end:
+          offset: 21939
+          line: 288
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33076"
+      source_span:
+        start:
+          offset: 33076
+          line: 330
+          column: 1
+        end:
+          offset: 33098
+          line: 330
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4bd4e67fd3283aa214e15643bfb122982f4f4d7c175852ddabd1f8eac5a35688"
+  generated_content_sha256: "sha256:cda62f29f5db6ca89152b117caef6e7aa5bd551ae8b382c33b3ba4c3a27699ea"

@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.domestic-appliance-manufacturing-services
 title:
-  en-US: "Domestic appliance manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Fee-based factory assembly of household canister vacuum cleaners"
+  zh-CN: "家用卧式吸尘器有偿工厂装配服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,88 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88757"
     title: "Domestic appliance manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope: "Narrower service route for separately charged factory assembly of a complete new household dry canister vacuum cleaner from customer-owned principal assemblies, with continuous customer title and evidenced first accepted factory handback. See classifications/mappings/cpc-3.0-to-pcr.yaml for the corresponding acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "No dedicated accepted household dry canister vacuum cleaner assembly service flow has been verified against the paid service boundary and native Number of items reference."
+  measurement_support:
+    status: verified_retained_native_records
+    source: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json"
+    source_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    flow_property_pointer: "/flowproperties/3"
+    flow_property_uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    unit_group_pointer: "/unitgroups/3"
+    unit_group_uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+    verified_chain: "Number of items references Units of items, whose reference slot 0 is Item(s) at factor 1. The PCR uses item."
+  unresolved_quantity_evidence:
+    - "Obtain matched order, separate fee and title evidence from a qualifying cohort and its actual site acceptance, handback, electricity, stock and applicable treatment records."
+    - "Public sources establish product and route boundaries without representative site values, operating ranges, rejection rates or allocation factors."
+  unresolved_flow_identities:
+    - row_id: owner_body
+      name: "Customer-owned vacuum cleaner body assembly"
+      reason: "Resolve the actual complete incoming body stock item and net mass property."
+    - row_id: owner_motor_fan
+      name: "Customer-owned vacuum cleaner motor–fan assembly"
+      reason: "Resolve the stock assembly identity and mass support for the actual motor\u2013fan combination."
+    - row_id: owner_mains_cord
+      name: "Customer-owned vacuum cleaner mains cord set"
+      reason: "Resolve a separate cord-set flow matching the actual configuration and physical basis."
+    - row_id: owner_hose
+      name: "Customer-owned vacuum cleaner suction hose"
+      reason: "Resolve one physically separate hose and verified mass support."
+    - row_id: owner_wand
+      name: "Customer-owned vacuum cleaner wand"
+      reason: "Resolve one physically separate wand and verified mass support."
+    - row_id: owner_floor_nozzle
+      name: "Customer-owned vacuum cleaner floor nozzle"
+      reason: "Resolve the discrete floor nozzle and verified mass support for the accepted configuration."
+    - row_id: owner_dust_bag
+      name: "Customer-owned vacuum cleaner dust bag"
+      reason: "Resolve the delivered distinct collection bag and mass support."
+    - row_id: owner_washable_exhaust_filter
+      name: "Owner-issued washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+      reason: "Verify compatible actual part and native product identity for the independently issued input on a net mass basis."
+    - row_id: rejected_washable_exhaust_filter
+      name: "Discarded washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+      reason: "Verify the native waste identity and actual confirmed separate receiver."
+    - row_id: provider_steel_screw
+      name: "Provider-supplied steel assembly screw"
+      reason: "Resolve the individual stock grade and support for measured net mass."
+    - row_id: release_carton_in
+      name: "New corrugated fibreboard handback carton"
+      reason: "Resolve the actual grade and mass basis of the separately issued carton."
+    - row_id: factory_electricity
+      name: "Purchased grid electricity at the assembly factory"
+      reason: "Resolve actual grid geography, supply level, provider basis and compatible native energy reference for this site."
+    - row_id: vacuum_assembly_service
+      name: "Accepted household canister vacuum cleaner factory assembly service"
+      reason: "Resolve a dedicated paid assembly service flow with compatible Number of items reference support."
+    - row_id: owner_appliance_out
+      name: "Accepted customer-owned dry canister vacuum cleaner"
+      reason: "Resolve a goods flow for the complete qualifying appliance, distinct from the manufacturing service, and verify net mass compatibility."
+    - row_id: release_carton_out
+      name: "Corrugated fibreboard carton transferred with handback"
+      reason: "Confirm the outgoing carton identity and mass basis, distinct from discarded carton."
+    - row_id: owner_motor_return
+      name: "Unused customer-owned vacuum cleaner motor–fan assembly returned to owner"
+      reason: "Resolve the actually returned usable motor\u2013fan assembly, distinct from waste."
+    - row_id: rejected_appliance_waste
+      name: "Rejected complete canister vacuum cleaner sent to waste treatment"
+      reason: "Resolve actual discarded configuration and evidenced treatment route."
+    - row_id: corrugated_carton_waste
+      name: "Discarded corrugated fibreboard carton"
+      reason: "Resolve the actual cardboard waste stream and evidenced treatment route."

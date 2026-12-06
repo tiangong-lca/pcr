@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.collection-services-of-non-hazardous-recyclable-materials-other
 title:
-  en-US: "Collection services of non-hazardous recyclable materials, other"
-  zh-CN: null
-status: scaffold
+  en-US: Dedicated collection of source-separated retail corrugated cardboard
+  zh-CN: 零售场所源头分拣废瓦楞纸箱专线收集服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,112 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94229"
-    title: "Collection services of non-hazardous recyclable materials, other"
-    mapping_type: exact
+    title: Collection services of non-hazardous recyclable materials, other
+    mapping_type: narrower
+version: "0.1.0"
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: >-
+      No native product flow has been verified for this dedicated commercial collection service
+      measured by accepted net kilograms as received. The physical waste, vehicle-distance service,
+      and facility treatment service are separate identities. Native Mass, Units of mass and kg
+      records have been verified independently of the pending product-flow linkage.
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    evidence_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    verified_chain: Mass refers to Units of mass and slot 0 is kg at factor 1.0.
+    inventory_numerator_support:
+      volume:
+        flow_property_uuid: 93a60a56-a3c8-22da-a746-0800200c9a66
+        unit_group_uuid: 93a60a57-a3c8-12da-a746-0800200c9a66
+        verified_chain: Slot 0 is m3 and l has a conversion factor of 0.0010 to m3.
+      number_of_items:
+        flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+        unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+        verified_chain: Slot 0 is Item(s) at factor 1.0.
+  unresolved_range_evidence:
+    - "road_diesel needs actual grade and verified blend, stock and returns, burned volume and independently evidenced unburned loss and terminal fate."
+    - "fossil_carbon_dioxide needs attributable burned fuel and verified fossil carbon/carbon-factor data or separated direct emissions."
+    - "fossil_methane needs actual duty and truck/control evidence plus supported fossil carbon attribution where a blend is burned."
+    - "truck_exhaust_urea_solution needs actual SCR operation, grade, lot-specific mass fraction, consumption, loss and allocated supply quantities."
+    - "retired_provider_hdpe_bin needs actual retirement handoff, weighed bin waste, lifetime shares and provider coverage."
+    - "road_diesel_biogenic_co2 needs verified blend carbon composition and attributed burn, or measured carbon-origin-resolved release."
+    - "road_diesel_co needs actual local truck duty, controls and compatible CO rates or measurement."
+    - "road_diesel_nox needs actual species coverage, NO2-equivalent mass basis, duties and applicable NOx rate or measurement."
+    - "road_diesel_so2 needs actual sulfur, fuel mass and supported gaseous partition, or applicable SO2 measurement."
+    - "road_diesel_pm25 needs applicable actual engine exhaust PM2.5, sized, filterable or condensable coverage, and disjoint brake/tire basis."
+    - "road_diesel_nh3 needs actual aftertreatment and matched measured or modeled NH3 release and mode basis."
+    - "urea_derived_co2_air needs actual SCR operation, consumed solution, actual formulation and carbon origin, or separated measured release."
+  unresolved_flow_identities:
+    - row_id: road_diesel
+      name: Actual on-road diesel grade supplied to the collection truck
+      reason: Native product identity, supplier and unit linkage for the actual diesel grade or verified blend components are unverified.
+    - row_id: collection_bin
+      name: Reusable high-density polyethylene collection bin
+      reason: Native product identity for the specified reusable bin and item basis is unverified.
+    - row_id: loose_occ_pickup
+      name: Source-separated old corrugated containers at retail pickup
+      reason: Native waste flow identity for as-collected retail OCC is unverified.
+    - row_id: collection_service
+      name: Dedicated collection of source-separated retail corrugated cardboard
+      reason: Native service product identity and accepted net mass linkage are unverified.
+    - row_id: accepted_occ
+      name: Accepted old corrugated containers at the first receiver
+      reason: Native waste identity for gate-accepted loose OCC at transfer is unverified.
+    - row_id: rejected_occ
+      name: Rejected wet old corrugated containers at external transfer
+      reason: Native waste identity for the evidenced nonconforming OCC stream is unverified.
+    - row_id: rejected_pe_film
+      name: Rejected polyethylene stretch film at external transfer
+      reason: Native waste identity for separately identified and transferred film is unverified.
+    - row_id: fossil_carbon_dioxide
+      name: Fossil carbon dioxide to air
+      reason: Native elementary flow and the applicable air compartment are unverified.
+    - row_id: fossil_methane
+      name: Fossil methane to air
+      reason: Native elementary flow and the applicable air compartment are unverified.
+    - row_id: nitrous_oxide
+      name: Nitrous oxide to air
+      reason: Native elementary flow and the applicable air compartment are unverified.
+    - row_id: "truck_exhaust_urea_solution"
+      name: "Aqueous urea solution for truck exhaust treatment"
+      reason: "No native supplier exchange readback for the actual solution grade and mass property."
+    - row_id: "retired_provider_hdpe_bin"
+      name: "Retired provider HDPE bin sent to a waste outlet"
+      reason: "No native waste exchange readback for the verified retired provider bin assembly and outlet."
+    - row_id: "road_diesel_biogenic_co2"
+      name: "Biogenic carbon dioxide in blended diesel exhaust"
+      reason: "No native elementary exchange readback for verified biogenic carbon dioxide and the applicable air compartment."
+    - row_id: "road_diesel_co"
+      name: "Carbon monoxide from collection vehicle exhaust"
+      reason: "No native elementary exchange readback for CO to the applicable air compartment."
+    - row_id: "road_diesel_nox"
+      name: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust"
+      reason: "No native aggregate NOx basis and air-compartment readback for the actual reported coverage."
+    - row_id: "road_diesel_so2"
+      name: "Sulfur dioxide from collection vehicle exhaust"
+      reason: "No native elementary exchange readback for gaseous SO2 to the applicable air compartment."
+    - row_id: "road_diesel_pm25"
+      name: "PM2.5 from collection vehicle exhaust"
+      reason: "No native elementary exchange readback for source-specific aerodynamic PM2.5 and air compartment."
+    - row_id: "road_diesel_nh3"
+      name: "Ammonia from collection road vehicle exhaust"
+      reason: "No native elementary NH3 air exchange readback."
+    - row_id: "urea_derived_co2_air"
+      name: "Carbon dioxide from consumed exhaust urea solution"
+      reason: "No native elementary exchange readback with verified reagent carbon origin and air compartment."
+updated_at_utc: "2026-12-04T19:32:48Z"

@@ -1,10 +1,1150 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88824"
-  title: "Air and spacecraft manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.air-and-spacecraft-manufacturing-services"
+  classification_refs: "The manifest identifies a narrower scope within aircraft manufacturing services. The authoritative classification mapping records any accepted relation and its decision."
+  covered_products: "Paid initial manufacture and completion of one complete civilian passenger cabin at one hangar on a new green airframe supplied and continuously owned by its customer."
+  excluded_products: "Airframe transactions, standalone goods sales, aircraft design, flights, avionics and software, subsequent use, maintenance, refurbishment, separate repair or removal, spacecraft, military and special missions, and uncrewed aircraft."
+  representative_product: "One contractually accepted first passenger cabin at the agreed facility boundary, where custody of the cabin-completed aircraft returns to the same owner."
+  production_route: "Documented green-airframe custody intake, attributable on-site cabin completion and pre-handover closeout, first accepted cabin and documented same-owner hand-back."
+  market_state: "Completed cabin service purchased for a separately attributable fee. Title to the incoming airframe, work in progress and completed aircraft remains with the customer."
+functional_unit:
+  what: "Initial civilian passenger cabin completion service on one new customer-owned green airframe."
+  how_much: "One first accepted whole-cabin completion job with hand-back of the same aircraft."
+  how_well: "The job record shows the complete contract cabin scope, resolution of outstanding items, authorized first acceptance and custody returned to the same owner or its documented representative."
+  how_long_or_cycle: "The actual job interval from documented hangar receipt to documented hand-back after first contractual acceptance, including attributable pre-handover holding and cabin rework."
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: ownership_gate
+      applies_to: "service contract and arrival"
+      rule: "Confirm the separate original manufacturer, pre-work green receipt, title to the incoming airframe, continuity of title through completion, and the distinct paid cabin scope from linked documents. For a transfer bundled with provider sale of the aircraft, use the goods boundary."
+      source_ids:
+        - unsd-cpc-3-0-2025
+        - comlux-dc-contract-2019
+        - cboe-aircraft-outfitting-1965
+        - sec-bombardier-purchase-2007
+    - rule_id: close_gate
+      applies_to: "on-site completion and custody return"
+      rule: "Include documented job-attributed material use and aggregate hangar utility demand, pre-acceptance cabin rework and attributable holding. Close at recorded same-owner hand-back following first complete cabin acceptance, with both events matched to the same job and airframe. If flight or offsite work is inseparable from that acceptance or gate, withhold a bounded result."
+      source_ids:
+        - comlux-first-delivery-2020
+        - ec-pef-2021
+    - rule_id: physical_transfers
+      applies_to: "inherited burdens and new inputs"
+      rule: "Keep one incoming green airframe and one outgoing cabin-completed aircraft as separate linked physical observations. If the service dataset cannot represent custody exchanges without duplicating inherited burdens, link its physical ledger and retain the inherited airframe in the customer's model. Assign incremental cabin materials, including applicable owner-supplied new materials, once across the linked models and disclose where each is carried."
+      source_ids:
+        - unsd-cpc-3-0-2025
+        - ec-pef-2021
+    - rule_id: waste_gate
+      applies_to: "attributable residuals"
+      rule: "Include recorded job cleanup and management of actual attributable residuals. Record on-site segregation and documented transfer separately from background transport and treatment. Use observed fates and flag unknown destinations."
+      source_ids:
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "The provider records custody receipt at the fixed hangar of a new green airframe supplied by its customer and sourced from a separate original manufacturer."
+  starting_condition_role: "The customer's existing airframe crosses the service gate in custody. The owner retains title and carries the existing airframe's inherited burdens in the customer model."
+  product_classification_scope: "One distinct paid on-site initial completion of a complete civilian passenger cabin ending in documented first acceptance and same-owner custody hand-back."
+  recursive_input_rule: "Set the incoming boundary at the observed green state. Record site-internal material movement, reuse and rework within the same job. Keep any independently evidenced background supply and treatment activity distinct from work already recorded in the job."
+  upstream_dataset_requirement: "Link incremental cabin materials, job-attributed utilities and contracted treatment using compatible background datasets. In a combined customer model carry each pre-existing or incremental burden once."
+  disclosure: "State the incoming and outgoing physical states, job period and hangar gate, customer and provider roles, item-level inventory scope, exclusions, allocation and unreconciled gaps. Identify which model carries the inherited airframe and incremental cabin burdens."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract first completion service for a civilian passenger aircraft cabin"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "job identifier and stable airframe identifier"
+    - "original manufacturer and new green receipt state"
+    - "owner and custody roles and continuity of title"
+    - "signed contract with separately attributable fee and settlement record"
+    - "fixed hangar and actual job dates"
+    - "contracted cabin boundary and documented exclusions"
+    - "full-scope first acceptance and same-owner hand-back"
+    - "matched material and utility and fate ledgers"
+    - "location and period of background datasets"
+    - "uncertainty and unresolved exchange identities"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_job_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one distinct job only when its single airframe has matching first whole-cabin acceptance and hand-back records. Repeat signoffs, partial milestones, quotations, billing lines and unclosed work add zero to the count."
+  - id: material_mass
+    applies_to: "separately identified cabin materials and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use recorded net mass for each actual material and state. Convert supplier counts to mass only from documented net mass for that exact article or lot. Track the airframe by identity and state. Airframe mass, seat count and hours supply no service conversion."
+  - id: meter_energy
+    applies_to: "grid electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Retain attributable meter readings by interval in kWh and convert using 1 kWh = 3.6 MJ. Reconcile parent meters and submeters before summing. Before creating a native exchange, verify that the selected flow’s property, unit and amount are compatible with the metered quantity, and retain the flow’s actual native property identity."
+process_map:
+  - id: hangar_completion
+    name: "Hangar custody and initial cabin completion"
+    inclusion: "required"
+    inclusion_condition: "A new customer-owned green airframe and eligible separate contract with actual site records."
+    role: "Matches incoming custody, new cabin inputs and aggregate attributable hangar utilities to the job."
+    quantitative_reference: "per 1 item reference flow"
+  - id: accepted_return
+    name: "Acceptance and hand-back"
+    inclusion: "required"
+    inclusion_condition: "Documented first complete cabin acceptance and physical return to the same owner at the declared gate."
+    role: "Records service delivery and matches outgoing custody to the incoming airframe."
+    quantitative_reference: "per 1 item reference flow"
+  - id: residual_handoff
+    name: "Segregation and fate recording"
+    inclusion: "conditional"
+    inclusion_condition: "Attributable unused material returned, residual sent offsite or separately evidenced site release."
+    role: "Reconciles residual fate and records actual treatment scope."
+    quantitative_reference: "per 1 item reference flow"
+process_inventory:
+  - id: hangar_completion
+    label: "Hangar custody and initial cabin completion"
+    inputs:
+      product:
+        - row_id: green_airframe_received
+          role: "One new customer-owned green airframe"
+          name: "One new customer-owned green airframe"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the single new aircraft in its actually received green state. Link the intake and hand-back using the same airframe ID. Keep its inherited production burden in the owner's model."
+          amount:
+            expression: "One recorded airframe receipt matched to the qualifying job"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+                - comlux-dc-contract-2019
+            ranges: []
+        - row_id: aluminum_sheet_input
+          role: "Aluminum sheet"
+          name: "Aluminum sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this exchange where the material ledger identifies aluminum sheet crossing the allocated job boundary. Record the actual grade or supplier designation, purchaser and measured or verified net lot mass."
+          amount:
+            expression: "Net input mass of documented aluminum sheet allocated to the job"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: wool_carpet_input
+          role: "Wool carpet"
+          name: "Wool carpet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this exchange where the received product is recorded as wool carpet. Use the carpet article's actual net mass, including its backing when supplied as one article, and account for that backing once."
+          amount:
+            expression: "Net input mass of documented wool carpet allocated to the job"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: passenger_seat_assembly_in
+          role: "Separately supplied complete passenger seat assembly"
+          name: "Complete passenger aircraft seat assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for a new documented seat assembly physically issued for the eligible new-airframe cabin job. Match the seat model or revision, part identifier, owner, source and installed location. Count upholstery and attachments within the received seat once. Keep inherited aircraft items and separately issued components in their own ledgers."
+          amount:
+            expression: "Net job-attributed mass of separately supplied articles reconciled to actual issue and disposition, per one accepted job."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_install_inputs
+              source_ids:
+                - comlux-bbj-cabin
+                - ec-pef-2021
+            ranges: []
+        - row_id: cabin_pullout_table_in
+          role: "Separately supplied pull-out passenger cabin table assembly"
+          name: "Pull-out passenger cabin table assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for a new pull-out table assembly separately supplied for installation in the declared cabin. Link the actual part and location to the cabin bill of materials. If made in the hangar, report its actual externally supplied materials and carry the resulting table internally. Do not report an additional supply for finishes included in a transferred finished table."
+          amount:
+            expression: "Net job-attributed mass of separately supplied articles reconciled to actual issue and disposition, per one accepted job."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_install_inputs
+              source_ids:
+                - comlux-bbj-cabin
+                - ec-pef-2021
+            ranges: []
+        - row_id: cabin_decorative_wood_veneer_in
+          role: "Separately issued decorative cabin wood veneer"
+          name: "Decorative wood veneer for aircraft cabin"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for new decorative wood veneer itself issued within the covered hangar. Verify the actual wood designation, supplied form, lot and mass. Veneer already applied to a received panel, table or other finished article stays with that article. A publicly described cabin finish does not establish the species or form supplied for another job."
+          amount:
+            expression: "Net stock-reconciled mass drawn into the eligible job, per one accepted job."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_install_inputs
+              source_ids:
+                - comlux-bbj-cabin
+                - ec-pef-2021
+            ranges: []
+        - row_id: cabin_carpet_wet_adhesive_in
+          role: "Separately applied nonstructural carpet adhesive"
+          name: "Wet-applied nonstructural aircraft carpet adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for actual wet-applied adhesive issued for nonstructural carpet bonding in the eligible initial cabin. Verify exact formulation and issued batch. Keep mounting tape or adhesive already included in a supplied flooring article with its actual supplied identity."
+          amount:
+            expression: "Net stock-reconciled mass drawn into the eligible job, per one accepted job."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_install_inputs
+              source_ids:
+                - epa-aerospace-sector-notebook
+                - epa-aerospace-voc-1997
+            ranges: []
+        - row_id: cabin_carpet_mounting_tape_in
+          role: "Separately issued double-sided cabin carpet mounting tape"
+          name: "Double-sided aircraft carpet mounting tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separately issued double-sided tape used to install carpet in the eligible cabin. Verify the actual supplied tape form, including its as-issued liner if integral. Tape already in a preassembled flooring part stays with that part. This card does not establish a brand or formulation."
+          amount:
+            expression: "Net stock-reconciled mass drawn into the eligible job, per one accepted job."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_install_inputs
+              source_ids:
+                - nitto-cabin-carpet-tape-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: cabin_bond_area_cleaner_in
+          role: "Cleaner issued for hand-wiping cabin carpet bond area"
+          name: "Hand-wipe cleaner for aircraft carpet bond area"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for the actual separately supplied cleaner issued to documented preparation or integral cleanup of the carpet bond area during eligible first completion. Match the formulation and supply form. Keep separately supplied wipes identifiable and treat a received premoistened wipe as its actual article without adding contained cleaner again. Exclude wider maintenance and aircraft cleaning."
+          amount:
+            expression: "Net stock-reconciled mass drawn into the eligible job, per one accepted job."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_install_inputs
+              source_ids:
+                - epa-aerospace-voc-1997
+                - ecfr-aerospace-cleaning
+            ranges: []
+        - row_id: hangar_grid_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include grid electricity where the hangar's purchase and meter records show it. Attribute only the observed job share and retain the raw meter hierarchy and time intervals."
+          amount:
+            expression: "Reconciled job-attributed grid electricity in MJ"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: accepted_return
+    label: "Acceptance and hand-back"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Contract first completion service for a civilian passenger aircraft cabin"
+          name: "Contract first completion service for a civilian passenger aircraft cabin"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The service output is earned once when the documented first complete cabin acceptance and same-owner hangar hand-back both close the same verified job."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+                - comlux-first-delivery-2020
+            ranges: []
+        - row_id: cabin_completed_aircraft_returned
+          role: "Customer-owned aircraft with its first passenger cabin completed"
+          name: "Customer-owned aircraft with its first passenger cabin completed"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the outgoing physical aircraft in its cabin-completed state. Match its ID and owner to the incoming green aircraft and document the physical hand-back separately from the service output."
+          amount:
+            expression: "One recorded aircraft hand-back matched to intake and first complete cabin acceptance"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+                - comlux-first-delivery-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: residual_handoff
+    label: "Segregation and fate recording"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_owner_aluminum_sheet_return
+          role: "Unused owner-supplied aluminum sheet"
+          name: "Unused owner-supplied aluminum sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this product transfer only for identified usable surplus from an owner-supplied lot actually returned to that owner. Match it to the input lot and keep waste segregated."
+          amount:
+            expression: "Net mass of the lot quantity returned to its owner"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-2025
+                - ec-pef-2021
+            ranges: []
+      waste:
+        - row_id: aluminum_sheet_scrap
+          role: "Aluminum sheet scrap"
+          name: "Aluminum sheet scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the quantity of segregated aluminum sheet scrap actually assigned a waste transfer. Record observed destination and fate separately, and retain any untransferred balance in the job residual ledger."
+          amount:
+            expression: "Net mass of documented aluminum sheet scrap by actual destination"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: wool_carpet_offcuts
+          role: "Wool carpet offcuts"
+          name: "Wool carpet offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the quantity of wool carpet offcuts actually transferred as waste. Record their documented composition and distinct fate. Returns to stores for use stay in the material ledger."
+          amount:
+            expression: "Net mass of documented wool carpet offcuts by actual destination"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: cabin_carpet_adhesive_residue_waste
+          role: "Separately discarded uncured aircraft carpet adhesive residue"
+          name: "Uncured nonstructural aircraft carpet adhesive waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only where the actual withdrawn uncured adhesive residue from covered nonstructural carpet work is separately weighed and handed to a documented receiver. Keep usable stock, applied or cured adhesive, and residue transferred with wipes or cleaner on their own actual pathways."
+          amount:
+            expression: "Net measured transfer separately attributed to the accepted job, per one reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_finish_fates
+              source_ids:
+                - epa-aerospace-sector-notebook
+                - ec-pef-2021
+            ranges: []
+        - row_id: cabin_carpet_tape_liner_waste
+          role: "Separately discarded carpet tape release liner"
+          name: "Aircraft carpet tape release liner waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use if the actual supplied carpet tape has an identified liner that is physically separated and documented as its own measured waste transfer. Verify the substrate and receiving path. Material carried within another weighed shipment is counted with that shipment."
+          amount:
+            expression: "Net measured transfer separately attributed to the accepted job, per one reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_finish_fates
+              source_ids:
+                - nitto-cabin-carpet-tape-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: cabin_spent_cleaner_liquid_waste
+          role: "Separately managed spent cabin bond-area cleaning liquid"
+          name: "Spent aircraft carpet bond-area cleaning liquid waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an identifiable spent liquid from the covered hand-wipe activity actually collected, independently weighed and transferred for documented treatment. Determine its observed composition or formulation and condition. Keep liquid retained in wipes or other transferred material within that measured waste identity."
+          amount:
+            expression: "Net measured transfer separately attributed to the accepted job, per one reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_finish_fates
+              source_ids:
+                - epa-aerospace-voc-1997
+                - ecfr-aerospace-cleaning
+            ranges: []
+        - row_id: cabin_contaminated_wipe_waste
+          role: "Separately discarded contaminated cabin cleaning wipes"
+          name: "Discarded contaminated aircraft cabin cleaning wipes"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actual spent hand-wipe material from the declared bond-area work, separately weighed and documented as waste at handoff. Measure net wet waste as transferred, identify wipe material and retained contaminant where evidenced, and exclude the same retained quantity from any separate liquid output. Reusable wipe transfers or mixed shipments retain their actual identity and fate."
+          amount:
+            expression: "Net measured transfer separately attributed to the accepted job, per one reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_finish_fates
+              source_ids:
+                - ecfr-aerospace-cleaning
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        - row_id: cabin_cleaning_mek_air
+          role: "Measured 2-butanone from cabin bond-area cleaning released outdoors"
+          name: "2-Butanone to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where the actual cleaner for the covered operation has independently verified 2-butanone (methyl ethyl ketone) content and substance-specific evidence measures a release at the actual outdoor hangar outlet. Match the operating interval, controls and sample coverage. Indoor or workplace concentration, product chemistry alone and total VOC mass cannot substantiate this exchange."
+          amount:
+            expression: "Verified attributable 2-butanone mass discharged outdoors, per one accepted job."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cabin_finish_fates
+              source_ids:
+                - epa-aerospace-voc-1997
+                - epa-aerospace-sector-notebook
+            ranges: []
+allocation_rules:
+  - rule_id: attributable_first
+    applies_to: "materials and hangar utilities"
+    rule: "Assign job-tagged material and directly metered hangar use first. For shared resources, use an independently evidenced physical partition for the same meter, zone and intervals. Reconcile included jobs, excluded work and the unassigned balance against each shared total. If a material share is unresolved, disclose the gap and withhold a complete result. Service fees are eligibility evidence."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: single_service
+    applies_to: "accepted job and physical hand-back"
+    rule: "Assign included burdens to the one accepted service. Retain the physical aircraft hand-back and unused owner material returns as custody movements and reconcile them separately. Repaired or reworked cabin items within the original scope carry their actual attributable inputs and residual burdens under the original job. Keep open, cancelled and rejected jobs visible and segregate their burdens."
+    source_ids:
+      - unsd-cpc-3-0-2025
+      - ec-pef-2021
+  - rule_id: actual_fates
+    applies_to: "residuals and recovered materials"
+    rule: "Keep internal reuse, unused returns and each waste destination distinct. Attribute evidenced treatment and transport once. If recoverable scrap leaves the gate, disclose the actual treatment path and any method-specific downstream modelling separately. The foreground job inventory carries no automatic avoided-production credit."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody_scope
+      process_id: "hangar_completion"
+      flow_role: "input custody, title and paid service scope"
+      record_type: "contract, OEM delivery, receiving and settlement records"
+      raw_fields: "job and airframe IDs, parties and roles, new green state, incoming owner, title continuity, charge line and payment evidence, scope/exclusion split, gate and date"
+      collection_method: "Match signed order and amendments to custody receipt, ownership documentation and paid job charge. Retain traceable redacted references in the dataset."
+      unit: "event and item"
+      frequency: "per job and change"
+      temporal_coverage: "receipt, all amendments and settlement evidence for the same job"
+      site_scope: "one provider hangar"
+      aggregation_rule: "One verified incoming custody event for the airframe associated with the accepted job."
+      quality_evidence: "Same owner and identified aircraft through contract, receipt, first acceptance and hand-back."
+    - protocol_id: cp_material_ledger
+      process_id: "hangar_completion"
+      flow_role: "actual material use and stock reconciliation"
+      record_type: "receiving, issue, return, supplier mass and weigh records"
+      raw_fields: "job and lot IDs, material identity, source and purchaser, net mass basis, opening and closing job stock, issue, incorporation, reuse, return and residual"
+      collection_method: "Trace each physical material by lot or article and verify net mass using inventory and supplier mass or weighing records. Keep internal movements and actual boundary transfers distinct."
+      unit: "kg"
+      frequency: "each stock or material event"
+      temporal_coverage: "actual job, including any carried balance across reporting dates"
+      site_scope: "attributable work and stock at one hangar"
+      aggregation_rule: "Reconcile each observed material identity in the accepted job to incorporated mass, owner or stock return, waste and evidenced losses."
+      quality_evidence: "Matching lots, inventory balance, traceable measurement method and disclosed residual differences."
+    - protocol_id: cp_cabin_install_inputs
+      process_id: "hangar_completion"
+      flow_role: "Actual cabin articles and nonstructural installation supplies"
+      record_type: "Bill of materials, issue, stock and completion ledger"
+      raw_fields: "Job and airframe ID, zone, installed location, part revision and actual supplied state, owner, lot, material and formulation proof, as-supplied net mass, recorded receipt, issue, opening and closing stocks, returns, incorporation, rework and discard"
+      collection_method: "Match the received and installed article to job scope and retain assembly identity. Reconcile actual net masses by material and count contained parts and backing once. Link actual bonded substrate and separately issued cleaner to original job records."
+      unit: "kg"
+      frequency: "Each issue, return and installed-item reconciliation"
+      temporal_coverage: "Matched eligible hangar receipt through first accepted hand-back"
+      site_scope: "Declared civilian passenger cabin work area and stores"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Approved job material record, BOM and supply trace, verified mass, formulation evidence and stock/rework ledger"
+    - protocol_id: cp_utility_ledger
+      process_id: "hangar_completion"
+      flow_role: "job-attributed aggregate utilities"
+      record_type: "hangar meter, invoice and allocation records"
+      raw_fields: "carrier, meter and parent IDs, zone, interval, raw reading and unit, direct job reading or documented share, excluded and unassigned quantities, allocation evidence"
+      collection_method: "Match interval records and bills to the job window. Record a measured or physically supported share and reconcile parent and child meters before summing."
+      unit: "kWh, or the observed native unit for each separately evidenced utility"
+      frequency: "each reading or billing interval"
+      temporal_coverage: "custody receipt through accepted hand-back including attributable holding"
+      site_scope: "utility perimeter of the stated hangar and shared measurement areas"
+      aggregation_rule: "Sum attributable intervals separately by carrier and report the excluded and unassigned parts of each source total."
+      quality_evidence: "Meter hierarchy, interval coverage, source totals, closing reconciliation and uncertainty."
+    - protocol_id: cp_accepted_handover
+      process_id: "accepted_return"
+      flow_role: "observed service count and output custody"
+      record_type: "signed acceptance, open-item disposition and hand-back records"
+      raw_fields: "job and airframe IDs, accepted scope, owner or authorized recipient, first acceptance and hand-back timestamps, gate and unresolved holds"
+      collection_method: "Join actual first whole-cabin acceptance and subsequent or simultaneous hand-back to intake using both IDs. Deduplicate event copies and reconcile outstanding cabin items."
+      unit: "item"
+      frequency: "each acceptance and actual hand-back"
+      temporal_coverage: "complete corresponding custody cycle with hand-back date"
+      site_scope: "agreed boundary at the same fixed hangar"
+      aggregation_rule: "Record one accepted job only after both events are observed and the outgoing aircraft matches the incoming airframe."
+      quality_evidence: "Traceable signatures and aligned parties, IDs, date sequence and gate."
+    - protocol_id: cp_residual_fate
+      process_id: "residual_handoff"
+      flow_role: "usable returns, waste and evidenced losses"
+      record_type: "job cleanup, stock return, waste weight and destination records"
+      raw_fields: "job and material IDs, quantity and basis, reuse or return record, waste transfer, destination and verified fate, documented observation for any release"
+      collection_method: "Trace handover or measured release to the job and avoid counting the same internally circulated quantity twice. Use destination confirmation where available and mark unresolved fates."
+      unit: "kg"
+      frequency: "each transfer or documented release"
+      temporal_coverage: "all attributable job residuals up to the recorded transfer and related treatment evidence"
+      site_scope: "hangar and identified first external destination"
+      aggregation_rule: "Reconcile each material and destination separately, including residue held pending transfer."
+      quality_evidence: "Signed receipts, mass basis and documented assignment of downstream transport and treatment."
+    - protocol_id: cp_cabin_finish_fates
+      process_id: "residual_handoff"
+      flow_role: "Distinct adhesive, liner, liquid and wipe wastes and evidenced 2-butanone release"
+      record_type: "Job, composition, segregation, waste transfer and outlet records"
+      raw_fields: "Job and operation, issue batch and verified substance, material state, separate residue net weight and recipient, collector or control status, uptake or captured quantity where measured, outlet and receiving medium, concentration and discharge volume, sampling and detection limits"
+      collection_method: "Match observed residue and outlet records to the actual covered zone and activity. Distinguish generated, captured, stored, separately treated and released quantities. Separate monitored final exhaust from worker or internal samples."
+      unit: "kg, mg/m3 and compatible m3"
+      frequency: "Each material transfer and monitored interval"
+      temporal_coverage: "Eligible job and traceable corresponding treatment record and outlet observation coverage"
+      site_scope: "Defined hangar, first waste recipient and documented final outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matching records for supply, source and mass, measurement basis, recipient and disjoint fates"
+  calculation_rules:
+    - id: closed_job_count
+      applies_to: "reference_product"
+      rule: "N is 1 for the unique scoped job and airframe with qualifying documented first complete cabin acceptance and documented same-owner hand-back. N is 0 for an incomplete or ineligible job. A reference result requires N = 1."
+      inputs:
+        - "cp_custody_scope and cp_accepted_handover"
+      output: "Accepted job count N"
+      source_ids:
+        - unsd-cpc-3-0-2025
+        - comlux-first-delivery-2020
+    - id: material_balance
+      applies_to: "actual distinct material exchanges"
+      rule: "By material identity and job, opening stock plus attributable inward material equals closing stock plus incorporated quantity, boundary returns, recorded waste and evidenced losses. Reused internal material stays inside this balance. Record remaining differences as unresolved."
+      inputs:
+        - "cp_material_ledger and cp_residual_fate"
+      output: "Mass balance and observed exchange quantities in kg"
+      source_ids:
+        - ec-pef-2021
+    - id: reconcile_utility
+      applies_to: "aggregate hangar utility exchanges"
+      rule: "For each source interval, direct partitions plus supported shared partitions plus excluded and unassigned quantities sum to the measured source total without overlap. Sum the included job's parts over its actual cycle. Multiply attributable grid kWh by 3.6 for MJ."
+      inputs:
+        - "cp_utility_ledger and the job gate dates"
+      output: "Job-attributed quantity by utility and disclosed remainder"
+      source_ids:
+        - ec-pef-2021
+    - id: calculate_cabin_installation_fates
+      applies_to: "Installed cabin articles, separately supplied bonding and cleanup materials, distinct waste and measured outdoor 2-butanone"
+      rule: "Reconcile actual separately supplied article issues and consumable draw as attributed opening stock plus additions less closing stock and usable returns. Account for incorporated materials, recovered stock and physically measured waste transfers separately. Reconcile waste net mass using tare and avoid duplicating liquid retained in wipes or a measured mixed stream. If 2-butanone release is verified, use measured mass or multiply correctly matched outlet concentration by discharged air volume over the same interval and convert mg to kg. Retain consistent constituent balances across installed or retained material, collected liquid and wipes, capture and directly evidenced releases. Report any unresolved differences and overlapping total VOC coverage. Do not assign a balance residual or unobserved interval to outdoor emissions."
+      inputs:
+        - cp_cabin_install_inputs
+        - cp_cabin_finish_fates
+        - cp_material_ledger
+        - cp_residual_fate
+        - cp_accepted_handover
+      output: "Deduplicated actual job quantities in kg, outgoing fates, and uncovered measures"
+      source_ids:
+        - comlux-bbj-cabin
+        - epa-aerospace-sector-notebook
+        - epa-aerospace-voc-1997
+        - ecfr-aerospace-cleaning
+        - ec-pef-2021
+    - id: job_inventory
+      applies_to: "all inventory rows"
+      rule: "For N = 1, report each observed, reconciled job quantity per 1 item reference flow. Carry actual attributable earlier-period work on that job until closeout. Preserve both custody observations and the one service output. Withhold a completed normalized inventory if N = 0 or material scope or quantities remain unverified."
+      inputs:
+        - "Reconciled ledgers including calculate_cabin_installation_fates and accepted job count"
+      output: "One retrospectively quantified job inventory with custody and gap evidence"
+      source_ids:
+        - unsd-cpc-3-0-2025
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: same_job
+      applies_to: "eligibility and count"
+      requirement: "Match contract, fee and settlement, recorded receipt state, first complete acceptance and owner hand-back to one job and physical airframe. Confirm separate OEM and uninterrupted customer title."
+      evidence: "Contract and title record pointers, dated gate records and a stable join key."
+    - id: material_trace
+      applies_to: "mass inventory and residuals"
+      requirement: "Document unit, net mass basis, material lot, origin, use, stocks and each actual fate. Keep inventory shortages and unknown dispositions explicit."
+      evidence: "Supplier or weighing evidence, stock reconciliations, disposal and return records."
+    - id: measured_utilities
+      applies_to: "shared utility attribution"
+      requirement: "Cover actual job dates, including relevant periods across reporting boundaries. Document measured main and submeter totals, exclusions, physical apportionment and unexplained balance."
+      evidence: "Original intervals, mapped meters and documented allocation relationship."
+    - id: representativeness
+      applies_to: "exchange identity and downstream use"
+      requirement: "State site, interval, scope, representativeness, unresolved identities, separate activity bounds and measurement uncertainty. Identify where each inherited and incremental burden is counted."
+      evidence: "Job record index, exchange compatibility evidence, background dataset metadata and reconciliation report."
+validation_rules:
+  - rule_id: verify_title_and_fee
+    applies_to: "applicability"
+    rule: "Reject application where actual title, separate OEM supply, the paid attributable cabin scope or the absence of overlaps with excluded work cannot be demonstrated. An order announcement, aircraft sale amount or invoice by itself gives insufficient evidence."
+    source_ids:
+      - unsd-cpc-3-0-2025
+      - cboe-aircraft-outfitting-1965
+      - comlux-dc-contract-2019
+      - sec-bombardier-purchase-2007
+  - rule_id: verify_first_return
+    applies_to: "reference output"
+    rule: "Require matching first complete cabin acceptance and documented hand-back to the same owner on one airframe after receipt at the hangar gate. A duplicate, interim release, repeat acceptance, missing return or conflicting aircraft ID cannot support the reference count."
+    source_ids:
+      - comlux-first-delivery-2020
+      - unsd-cpc-3-0-2025
+  - rule_id: reconcile_before_use
+    applies_to: "physical and environmental ledger completeness"
+    rule: "Check dates, material flows, unit conversions, actual fate and non-overlapping utility numerators against the same closed job. Flag missing evidence separately from a documented absent exchange. Require verified native identity and measurement compatibility for each native exchange."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: prevent_double_count
+    applies_to: "model linkage"
+    rule: "Check the service count independently of the physical hand-back and trace the original airframe and each incremental burden to its one modelling location. Carry unresolved balance, unknown destinations and unsupported shared loads as explicit gaps."
+    source_ids:
+      - unsd-cpc-3-0-2025
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "A job-specific service module can represent the separately purchased cabin completion stage in a wider customer aircraft inventory after scope and burden reconciliation."
+  allowed_use: "Retrospective use for the documented job and hangar. Reuse for another study requires demonstrated scope, material and utility comparability and matching burden treatment."
+  excluded_use: "An aircraft or cabin goods dataset, an industry average, a national utility proxy, an aircraft use-phase result, or a technical acceptance or certification conclusion."
+  required_metadata: "Reference service, gate dates, origin and receipt state, title/risk and custody evidence as applicable, signed scope and fee linkage, first acceptance and hand-back, fixed site and period, actual ledger bounds and attribution, native identities and background links."
+  required_quality_disclosure: "Record missing identities, coverage, allocation rationale, actual fate evidence, material and utility uncertainty, inherited burden placement and excluded activities. Public case sources provide no transferable material masses, utility intensities, waste factors, service durations or emission ranges for this scope."
+  update_trigger: "A change in site, gate, cabin scope, title or remuneration, material and utility coverage, fate, measurement, or custody evidence requires renewed applicability and dataset review."
+data_sources:
+  - id: "unsd-cpc-3-0-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473 and 484](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee criteria and the aircraft manufacturing service parent scope."
+  - id: "unsd-isic4-3030"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 3030, Explanatory Note](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/3030)"
+    used_for: "Independent activity classification for civilian passenger aircraft manufacture within a wider manufacturing class."
+  - id: "cboe-aircraft-outfitting-1965"
+    type: "official_guidance"
+    reference: "[California State Board of Equalization, annotation 435.0640, 6 April 1965, pp. 1–2](https://cdtfa.ca.gov/lawguides/annotations/435-0640.pdf)"
+    used_for: "Original administrative account of actual paid completion jobs on new aircraft already received from a third-party manufacturer, and separation of job charges by evidence."
+  - id: "comlux-dc-contract-2019"
+    type: "literature"
+    reference: "[Comlux, announcement of DC Aviation Group cabin contract, 26 August 2019](https://comlux.com/comlux-gets-4th-acj320neo-completion-order-with-new-cabin-contract-awarded-by-dc-aviation-group/)"
+    used_for: "Named separate original manufacturer, customer-owned green aircraft and separately awarded cabin work."
+  - id: "comlux-first-delivery-2020"
+    type: "literature"
+    reference: "[Comlux, first ACJ320neo cabin completion, 1 September 2020](https://comlux.com/comlux-completes-its-first-acj320neo-cabin-interior/)"
+    used_for: "Reports a completed handover on a first aircraft and separately identifies the DC customer's then-incomplete job."
+  - id: "sec-bombardier-purchase-2007"
+    type: "literature"
+    reference: "[Bombardier–MicroStrategy aircraft purchase agreement, SEC Exhibit 10.1, 2007, Articles 2 and 3](https://www.sec.gov/Archives/edgar/data/1050446/000119312507017616/dex101.htm)"
+    used_for: "Contrasting goods sale with completion included in the purchase price and a conditional earlier title option."
+  - id: "comlux-bbj-cabin"
+    type: "literature"
+    reference: "[Comlux, Eleventh BBJ VIP Cabin Completion](https://comlux.com/comlux-completes-its-11th-vip-cabin-completion-on-a-bbj/)"
+    used_for: "Completed configuration reports passenger seats, installed pull-out table and wood veneer. The case does not establish supply form, quantities or title for the study job."
+  - id: "epa-aerospace-sector-notebook"
+    type: "official_guidance"
+    reference: "[US EPA, Profile of the Aerospace Industry](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=50000HO7.TXT)"
+    used_for: "Printed p. 32 describes nonstructural carpet bonding and pp. 34–35 separate surface preparation, residuals and releases."
+  - id: "epa-aerospace-voc-1997"
+    type: "official_guidance"
+    reference: "[US EPA, Control of VOC Emissions from Aerospace Coating Operations](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000NWUK.TXT)"
+    used_for: "§§2.2.1–2.2.2.1 distinguish nonstructural bonding from hand-wipe cleaning. 2-Butanone is a reported cleaner example whose actual use and release require verification."
+  - id: "nitto-cabin-carpet-tape-2025"
+    type: "handbook"
+    reference: "[Nitto Aircraft Carpet Tape Product Data, February 2025](https://www.nitto.com/us/en/others/products/file/datasheet/NA_P-55_P55B_022025_EN%20%28002%29.pdf#page=1)"
+    used_for: "Product construction and application document an example of separately supplied double-sided tape and liner. Neither product brand nor formulation is adopted."
+  - id: "ecfr-aerospace-cleaning"
+    type: "official_guidance"
+    reference: "[US eCFR, 40 CFR 63.744(a)(1)–(3)](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-GG/section-63.744)"
+    used_for: "Distinguishes spent cleaning liquids and used contaminated wiping media. Used for physical fate distinction without importing regulatory limits."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, sections 4.5 and 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
+    used_for: "Inventory quality, subdivision and physical attribution principles."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f4dc9f9d47c807f87c9fbb87875c8fcf633192bcfcc3e48c4634899c2ff54adc"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7763"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7763
+          line: 59
+          column: 1
+        end:
+          offset: 11059
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The provider records custody receipt at the fixed hangar of a new green airframe supplied by its customer and sourced from a separate original manufacturer. |\n| starting_condition_role | The customer's existing airframe crosses the service gate in custody. The owner retains title and carries the existing airframe's inherited burdens in the customer model. |\n| product_classification_scope | One distinct paid on-site initial completion of a complete civilian passenger cabin ending in documented first acceptance and same-owner custody hand-back. |\n| recursive_input_rule | Set the incoming boundary at the observed green state. Record site-internal material movement, reuse and rework within the same job. Keep any independently evidenced background supply and treatment activity distinct from work already recorded in the job. |\n| upstream_dataset_requirement | Link incremental cabin materials, job-attributed utilities and contracted treatment using compatible background datasets. In a combined customer model carry each pre-existing or incremental burden once. |\n| disclosure | State the incoming and outgoing physical states, job period and hangar gate, customer and provider roles, item-level inventory scope, exclusions, allocation and unreconciled gaps. Identify which model carries the inherited airframe and incremental cabin burdens. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| ownership_gate | service contract and arrival | Confirm the separate original manufacturer, pre-work green receipt, title to the incoming airframe, continuity of title through completion, and the distinct paid cabin scope from linked documents. For a transfer bundled with provider sale of the aircraft, use the goods boundary. | `unsd-cpc-3-0-2025`, `comlux-dc-contract-2019`, `cboe-aircraft-outfitting-1965`, `sec-bombardier-purchase-2007` |\n| close_gate | on-site completion and custody return | Include documented job-attributed material use and aggregate hangar utility demand, pre-acceptance cabin rework and attributable holding. Close at recorded same-owner hand-back following first complete cabin acceptance, with both events matched to the same job and airframe. If flight or offsite work is inseparable from that acceptance or gate, withhold a bounded result. | `comlux-first-delivery-2020`, `ec-pef-2021` |\n| physical_transfers | inherited burdens and new inputs | Keep one incoming green airframe and one outgoing cabin-completed aircraft as separate linked physical observations. If the service dataset cannot represent custody exchanges without duplicating inherited burdens, link its physical ledger and retain the inherited airframe in the customer's model. Assign incremental cabin materials, including applicable owner-supplied new materials, once across the linked models and disclose where each is carried. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n| waste_gate | attributable residuals | Include recorded job cleanup and management of actual attributable residuals. Record on-site segregation and documented transfer separately from background transport and treatment. Use observed fates and flag unknown destinations. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 69
+          text: "# Contracted first completion of a civilian passenger aircraft cabin"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7763
+              line: 59
+              column: 1
+            end:
+              offset: 7784
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30505"
+      family: "allocation"
+      span:
+        start:
+          offset: 30505
+          line: 404
+          column: 1
+        end:
+          offset: 31981
+          line: 412
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| attributable_first | materials and hangar utilities | Assign job-tagged material and directly metered hangar use first. For shared resources, use an independently evidenced physical partition for the same meter, zone and intervals. Reconcile included jobs, excluded work and the unassigned balance against each shared total. If a material share is unresolved, disclose the gap and withhold a complete result. Service fees are eligibility evidence. | `ec-pef-2021` |\n| single_service | accepted job and physical hand-back | Assign included burdens to the one accepted service. Retain the physical aircraft hand-back and unused owner material returns as custody movements and reconcile them separately. Repaired or reworked cabin items within the original scope carry their actual attributable inputs and residual burdens under the original job. Keep open, cancelled and rejected jobs visible and segregate their burdens. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n| actual_fates | residuals and recovered materials | Keep internal reuse, unused returns and each waste destination distinct. Attribute evidenced treatment and transport once. If recoverable scrap leaves the gate, disclose the actual treatment path and any method-specific downstream modelling separately. The foreground job inventory carries no automatic avoided-production credit. | `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 69
+          text: "# Contracted first completion of a civilian passenger aircraft cabin"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30505
+              line: 404
+              column: 1
+            end:
+              offset: 30545
+              line: 404
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_43331"
+      family: "validation"
+      span:
+        start:
+          offset: 43331
+          line: 445
+          column: 1
+        end:
+          offset: 44913
+          line: 454
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_title_and_fee | applicability | Reject application where actual title, separate OEM supply, the paid attributable cabin scope or the absence of overlaps with excluded work cannot be demonstrated. An order announcement, aircraft sale amount or invoice by itself gives insufficient evidence. | `unsd-cpc-3-0-2025`, `cboe-aircraft-outfitting-1965`, `comlux-dc-contract-2019`, `sec-bombardier-purchase-2007` |\n| verify_first_return | reference output | Require matching first complete cabin acceptance and documented hand-back to the same owner on one airframe after receipt at the hangar gate. A duplicate, interim release, repeat acceptance, missing return or conflicting aircraft ID cannot support the reference count. | `comlux-first-delivery-2020`, `unsd-cpc-3-0-2025` |\n| reconcile_before_use | physical and environmental ledger completeness | Check dates, material flows, unit conversions, actual fate and non-overlapping utility numerators against the same closed job. Flag missing evidence separately from a documented absent exchange. Require verified native identity and measurement compatibility for each native exchange. | `ec-pef-2021` |\n| prevent_double_count | model linkage | Check the service count independently of the physical hand-back and trace the original airframe and each incremental burden to its one modelling location. Carry unresolved balance, unknown destinations and unsupported shared loads as explicit gaps. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 69
+          text: "# Contracted first completion of a civilian passenger aircraft cabin"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 43331
+              line: 445
+              column: 1
+            end:
+              offset: 43353
+              line: 445
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "ownership_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7763"
+      source_span:
+        start:
+          offset: 9299
+          line: 74
+          column: 1
+        end:
+          offset: 9744
+          line: 74
+          column: 446
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "close_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7763"
+      source_span:
+        start:
+          offset: 9745
+          line: 75
+          column: 1
+        end:
+          offset: 10220
+          line: 75
+          column: 476
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "physical_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_7763"
+      source_span:
+        start:
+          offset: 10221
+          line: 76
+          column: 1
+        end:
+          offset: 10768
+          line: 76
+          column: 548
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "waste_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7763"
+      source_span:
+        start:
+          offset: 10769
+          line: 77
+          column: 1
+        end:
+          offset: 11057
+          line: 77
+          column: 289
+    - pointer: "/allocation_rules/0"
+      rule_id: "attributable_first"
+      identity_kind: "explicit"
+      unit_id: "normative_30505"
+      source_span:
+        start:
+          offset: 30618
+          line: 408
+          column: 1
+        end:
+          offset: 31085
+          line: 408
+          column: 468
+    - pointer: "/allocation_rules/1"
+      rule_id: "single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_30505"
+      source_span:
+        start:
+          offset: 31086
+          line: 409
+          column: 1
+        end:
+          offset: 31578
+          line: 409
+          column: 493
+    - pointer: "/allocation_rules/2"
+      rule_id: "actual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_30505"
+      source_span:
+        start:
+          offset: 31579
+          line: 410
+          column: 1
+        end:
+          offset: 31979
+          line: 410
+          column: 401
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_title_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_43331"
+      source_span:
+        start:
+          offset: 43426
+          line: 449
+          column: 1
+        end:
+          offset: 43840
+          line: 449
+          column: 415
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_first_return"
+      identity_kind: "explicit"
+      unit_id: "normative_43331"
+      source_span:
+        start:
+          offset: 43841
+          line: 450
+          column: 1
+        end:
+          offset: 44206
+          line: 450
+          column: 366
+    - pointer: "/validation_rules/2"
+      rule_id: "reconcile_before_use"
+      identity_kind: "explicit"
+      unit_id: "normative_43331"
+      source_span:
+        start:
+          offset: 44207
+          line: 451
+          column: 1
+        end:
+          offset: 44582
+          line: 451
+          column: 376
+    - pointer: "/validation_rules/3"
+      rule_id: "prevent_double_count"
+      identity_kind: "explicit"
+      unit_id: "normative_43331"
+      source_span:
+        start:
+          offset: 44583
+          line: 452
+          column: 1
+        end:
+          offset: 44911
+          line: 452
+          column: 329
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7763"
+      source_span:
+        start:
+          offset: 7763
+          line: 59
+          column: 1
+        end:
+          offset: 7784
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7763"
+      source_span:
+        start:
+          offset: 7812
+          line: 63
+          column: 1
+        end:
+          offset: 9226
+          line: 70
+          column: 280
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30505"
+      source_span:
+        start:
+          offset: 30505
+          line: 404
+          column: 1
+        end:
+          offset: 30545
+          line: 404
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_43331"
+      source_span:
+        start:
+          offset: 43331
+          line: 445
+          column: 1
+        end:
+          offset: 43353
+          line: 445
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f4dc9f9d47c807f87c9fbb87875c8fcf633192bcfcc3e48c4634899c2ff54adc"
+  generated_content_sha256: "sha256:e1c594d815b85ce4d375d10329ca929cd77047b94141c2b10941b395721c9747"

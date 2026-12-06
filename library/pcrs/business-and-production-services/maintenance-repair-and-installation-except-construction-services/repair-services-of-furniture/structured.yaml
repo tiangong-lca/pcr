@@ -1,10 +1,970 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87240"
-  title: "Repair services of furniture"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.repair-services-of-furniture"
+  classification_refs: "CPC 3.0 87240 (narrower)"
+  covered_products: "Paid workshop structural re-gluing and re-tightening of loose wood joints on one identified original eligible customer-owned single-seat chair through first qualified workshop handback"
+  excluded_products: "Upholstery, refinishing, preventive treatment alone, multi-seat benches, outdoor and office seating, principal-member reproduction, new frames or furniture, resale, substituted chairs, separate carriage and post-handoff activities"
+  representative_product: "One accepted workshop joint repair of a used original solid-wood household dining chair with a verified loose leg-to-seat-support joint"
+  production_route: "Identify and screen the received chair → confirm loose joints and authorize a paid repair → restore existing joint fit → verify and document results → hand back the same chair"
+  market_state: "Completed charged service at first qualified workshop handback to the owner or authorized recipient"
+functional_unit:
+  what: "Restore the agreed loose structural joints of an existing eligible solid-wood chair while retaining its principal members and continuing customer ownership."
+  how_much: "One accepted workshop service on one identified original chair at handback."
+  how_well: "Record the agreed repaired joints and applicable workshop method. Require restored fit at those joints, no observable unintended joint movement under the declared stability and fit checks, and no new visible structural damage. Require affirmative acceptance and actual handback by matching records."
+  how_long_or_cycle: "One episode from workshop receipt of the original chair through its first qualified handback, including all pre-handoff retries. Record elapsed days. The declared quality refers to that handback."
+  reference_flow_link: "accepted_joint_repair"
+system_boundary:
+  rules:
+    - rule_id: shop_gate
+      applies_to: "chair_joint_repair"
+      rule: "Include intake diagnosis and authorization, necessary handling and preparation, joint restoration and attendant waiting loads, inspection, correction, attributable cleanup and first workshop handback. Include burdens of enrolled eligible jobs closed without acceptance. Prior chair manufacture and use, separate pickup and delivery, separately attributable ancillary work, fixed workshop capital, and post-handoff use and eventual disposal are outside this operating profile."
+      source_ids:
+        - unsd-cpc3-87240
+        - fizz-chair-cases
+        - fizz-repair-terms
+        - ghgp-product-allocation
+    - rule_id: title_and_handoff
+      applies_to: "chair_joint_repair"
+      rule: "Verify continuity of the chair and ownership through intake and workshop handback. Require recorded release after the agreed stability and fit check passes and documented receipt by the owner or authorized representative at the workshop. Use the matched fee settlement, release and receipt records to substantiate the completed service. Hold uncollected chairs open."
+      source_ids:
+        - fizz-chair-cases
+        - fizz-repair-terms
+        - chair-repair-shop
+    - rule_id: incremental_exchanges
+      applies_to: "chair_joint_repair"
+      rule: "Inventory actual added materials, attributable supply items and utilities. Split each physically identified input into its own exchange. Report only separately evidenced elementary releases by substance and compartment, where applicable. Retain used chair and reused components in the custody records and record quantified discards by their actual physically identified residual stream."
+      source_ids:
+        - fizz-chair-cases
+        - chair-repair-shop
+        - ghgp-product-allocation
+    - rule_id: fate_boundary
+      applies_to: "chair_joint_repair"
+      rule: "Distinguish retained original pieces, owner returns, captured dust, discarded adhesive and other observed streams. Follow waste through tagged stock or the documented first receiving point. If separately evidenced, record cleanup wastewater by its measured discharged volume and actual receiving route, independently of mains water purchases. Add further treatment only where it is explicitly in scope and the receiving route is verified. Disclose pending destinations and unmeasured releases."
+      source_ids:
+        - ghgp-product-allocation
+boundary_abstraction:
+  declared_starting_condition: "One identified customer-owned, single-seat, used solid-wood household chair arrives at the workshop with an observed loose structural wood joint and retainable principal frame members."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Paid workshop structural restoration of loose joints on an eligible original chair through first qualified workshop handback."
+  recursive_input_rule: "Track the received chair and original removable components as continuing customer property. Link only attributable incremental product inputs, utilities and separately evidenced treatment providers."
+  upstream_dataset_requirement: "Link actual incremental adhesive and wood production and attributable supplies and inbound supply transport once, along with the local utility supply. Check the provider's included stages before adding separate transport or packaging."
+  disclosure: "Disclose site, intake cohort and closure cut-off, eligible chair constructions and joint mix, same-chair handback evidence, attempts and failures, shared utility basis, excluded operations and residual destination coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted workshop loose-joint repair service for one original solid-wood dining chair"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "workshop and intake cohort dates"
+    - "closure cut-off"
+    - "anonymized order and chair identifiers"
+    - "continuing customer ownership"
+    - "authorized repair charge and evidence of fee settlement"
+    - "chair construction and original members retained"
+    - "affected joint type and count"
+    - "initial defect"
+    - "re-gluing scope and any documented small joint pieces"
+    - "acceptance criteria and observations"
+    - "first qualified handback receipt"
+    - "attempts and final disposition"
+    - "utility attribution and residual evidence coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_chair_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count 1 Item(s) once per qualifying chair and service episode at first qualified documented handback. Count zero outputs for closed failed episodes. Count no separate unit for another loose joint, inspection, retry, renewed work ticket or warranty correction. Release only with a positive matched count."
+  - id: incremental_mass
+    applies_to: "adhesives, wood and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use tared, lot-specific net mass as supplied for additions and actual measured mass by separate waste stream at its stated measurement condition. Convert g to kg by dividing by 1000. For repetitive small wood pieces, a verified lot-matched net piece mass times its exact net issue count is acceptable. Keep wet adhesive input and dry cured residue on their measured bases."
+  - id: electricity_basis
+    applies_to: "workshop_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Measure attributable grid kWh with time-matched meter boundaries. Multiply kWh by 3.6 for MJ."
+  - id: mains_water_basis
+    applies_to: "workshop_mains_water"
+    required_property_ref:
+      name: "Volume"
+      uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+    required_unit: "m3"
+    rule: "Measure separately supplied mains water using attributable volume in the relevant activity or meter interval. Divide L by 1000 for m3."
+process_map:
+  - id: chair_joint_repair
+    name: "Workshop loose-joint repair and same-chair handback"
+    inclusion: "required"
+    inclusion_condition: "Site performs the authorized eligible structural service and tracks each enrolled episode through disposition."
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: chair_joint_repair
+    label: "Workshop loose-joint repair and same-chair handback"
+    inputs:
+      product:
+        - row_id: pva_wood_adhesive
+          role: "Polyvinyl acetate emulsion wood adhesive"
+          name: "Polyvinyl acetate emulsion wood adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this row only for the actual recorded polyvinyl acetate emulsion formulation approved for the declared original-chair joint and actually consumed. Match the supply identity and lot to the eligible repair episode and attempt. Keep distinct formulations separate."
+          amount:
+            expression: "Net kg as supplied consumed, including rework and measured residue generation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - fizz-chair-cases
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: hardwood_dowel
+          role: "Solid hardwood internal dowel"
+          name: "Solid hardwood internal dowel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the actual compatible internal dowel stock is identified as solid hardwood. Record species if known and distinguish retained chair parts from newly consumed stock."
+          amount:
+            expression: "Net kg of dowels issued minus intact reusable returns, including pieces consumed during unsuccessful attempts."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - chair-repair-shop
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: workshop_electricity
+          role: "Purchased workshop grid electricity"
+          name: "Purchased workshop grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record attributable workbench loads, local extraction and the attributable portion of shared meter loads. Include direct loads only once."
+          amount:
+            expression: "Metered and causally attributed grid kWh, including corrective and failed episodes."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: workshop_mains_water
+          role: "Purchased mains water"
+          name: "Purchased mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include separately supplied mains water only if used for the eligible workshop service. Keep water in the supplied adhesive within that formulation's mass."
+          amount:
+            expression: "Metered or activity-measured net m3 attributable to qualifying operations, including water for in-scope cleanup."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: joint_pva_cleanup_cloth_in
+          role: "Separately issued cloth for wet joint adhesive cleanup"
+          name: "Cleaning cloth for wet PVAc joint adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an identified cloth actually issued separately to remove wet PVAc during the approved joint-only repair. Record its actual supplied material, reusable status and dry net mass basis. Attribute reusable stock over observed use and keep premoistened products separate under their actual supplied identities."
+          amount:
+            expression: "Measured or supported attributed dry cloth supply mass for the eligible closed cohort divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: chair_cleanup_and_outlet
+              source_ids:
+                - veritas-chair-joint-cleanup
+                - ghgp-product-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_joint_repair
+          role: "Accepted workshop loose-joint repair service for one original solid-wood dining chair"
+          name: "Accepted workshop loose-joint repair service for one original solid-wood dining chair"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One service output occurs at first recorded qualified workshop handback of the identified original chair. Exclude rework, duplicate receipts and failed or open episodes from the service count. The original furniture remains tracked under custody."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-87240
+                - fizz-chair-cases
+                - chair-repair-shop
+            ranges: []
+      waste:
+        - row_id: discarded_original_hardwood_dowel
+          role: "Discarded original solid hardwood dowel"
+          name: "Discarded original solid hardwood dowel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record a removed original internal dowel here only if identified as solid hardwood and released to a waste route. Track pieces returned to the owner in the custody ledger."
+          amount:
+            expression: "Net kg of the segregated original dowels discarded with documented measured condition and custody."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - chair-repair-shop
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_new_hardwood_dowel
+          role: "Discarded new solid hardwood dowel"
+          name: "Discarded new solid hardwood dowel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Keep newly issued hardwood dowels that were damaged or rejected and discarded distinguishable from removed original pieces and reusable returns."
+          amount:
+            expression: "Net kg of separately measured discarded new dowels with documented custody."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - chair-repair-shop
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: captured_hardwood_dust
+          role: "Captured hardwood dust"
+          name: "Captured hardwood dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record captured and separately identified hardwood dust when the actual job creates it. Keep mixed capture or material of unknown composition in the site ledger until it can be identified."
+          amount:
+            expression: "Net kg of collected hardwood dust with identified collection interval and recorded stock or receiver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_wet_pva_adhesive
+          role: "Discarded uncured polyvinyl acetate emulsion adhesive"
+          name: "Discarded uncured polyvinyl acetate emulsion adhesive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only where the workshop segregates and identifies unused wet adhesive discarded from the measured formulation. Record separately from cured residues and glue-contaminated cleaning materials."
+          amount:
+            expression: "Net measured kg of segregated wet adhesive residue in its as-discarded condition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_cured_pva_adhesive
+          role: "Discarded cured polyvinyl acetate adhesive"
+          name: "Discarded cured polyvinyl acetate adhesive"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only to separately identified cured polyvinyl acetate residue. Keep removed legacy adhesive of unknown chemistry in its measured site ledger."
+          amount:
+            expression: "Net measured kg of segregated cured adhesive in its as-discarded condition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_pva_joint_cleanup_cloth
+          role: "Separately discarded PVAc-contaminated joint cleanup cloth"
+          name: "Discarded PVAc-contaminated chair joint cleanup cloth"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for the actual used cloth separately weighed and transferred as waste with a documented receiver. Report net mass in its transfer condition. Keep cloth held for reuse, returned for laundering or already included in a weighed mixed waste shipment on its observed disposition. Adhesive and liquid retained on the cloth stay with the measured waste and its constituent ledger."
+          amount:
+            expression: "Attributable independently measured net waste mass at actual handoff divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: chair_cleanup_and_outlet
+              source_ids:
+                - veritas-chair-joint-cleanup
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: pva_joint_cleanup_wastewater_to_treatment
+          role: "PVAc joint cleanup wastewater transferred for treatment"
+          name: "PVAc chair joint cleanup wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use only for measured wastewater actually leaving the workshop for a verified treatment route after eligible wet cleanup. Identify actual composition, discharge or collection point, conduit or separate dispatch, and first treatment recipient. Keep water retained in wipes, internal reuse and directly evidenced releases to the environment separate. A damp cloth alone establishes no liquid discharge."
+          amount:
+            expression: "Independently measured or reconciled attributable m3 actually transferred for treatment divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: chair_cleanup_and_outlet
+              source_ids:
+                - veritas-chair-joint-cleanup
+                - ghgp-product-allocation
+            ranges: []
+      elementary:
+        - row_id: joint_prep_filterable_pm10_air
+          role: "Filterable PM10 from verified joint wood preparation released outdoors"
+          name: "Filterable PM10 from hardwood chair joint preparation to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for measured final outdoor filterable PM10 attributed to actual permitted bare-hardwood joint or dowel preparation. Match the operation and sampled portion to the declared repair and its ventilation and capture state. Distinguish any independently evidenced adhesive-bearing dust in the source record. Captured dust, indoor samples and a missing wood-balance quantity do not measure this release. Record a named volatile constituent or direct water release only when identity, attributable release quantity and actual receiving environment are verified for this operation. Adhesive product information may establish the substance but does not measure its release. Report capture-only, no-liquid and unmeasured cases using their observed evidence."
+          amount:
+            expression: "Verified attributable final outdoor filterable PM10 mass divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: chair_cleanup_and_outlet
+              source_ids:
+                - osha-wood-dust-supplement
+                - epa-method-201a
+            ranges: []
+allocation_rules:
+  - rule_id: direct_before_shared
+    applies_to: "chair_joint_repair"
+    rule: "Subdivide separate upholstery, refinishing, carriage or other services before making allocations. Assign directly measured resources to their episode and operation. For shared electricity use a measured physical basis appropriate to the load, such as submetered circuit readings or measured electrical draw times attributable activity hours. Allocate only the residual load after direct assignment, using all competing uses of the same pool and interval. For shared water apply a separately evidenced physical driver, such as measured cleanup volume."
+    source_ids:
+      - fizz-repair-terms
+      - ghgp-product-allocation
+  - rule_id: comparable_job_grouping
+    applies_to: "chair_joint_repair"
+    rule: "Stratify by chair construction, joint family and count band, extent of intervention and use of new joint pieces. Allocate common setup and waiting loads by their demonstrated physical drivers. Include retry and unsuccessful burdens for the eligible closed intake cohort before normalization. Where a material shared load has no defensible physical basis, disclose the unassigned load and report incomplete coverage."
+    source_ids:
+      - chair-repair-shop
+      - ghgp-product-allocation
+  - rule_id: single_service_no_credit
+    applies_to: "accepted_joint_repair"
+    rule: "Report one service output. Treat retained and returned chair materials as owner custody and actual discards by verified waste route. Assign no co-product to these custody events and no avoided-furniture-production or recovery credit within the foreground repair gate."
+    source_ids:
+      - unsd-cpc3-87240
+      - fizz-chair-cases
+      - ghgp-product-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: chair_job_ledger
+      process_id: "chair_joint_repair"
+      flow_role: "Custody, acceptance and cohort evidence"
+      record_type: "Work order, inspection and collection record"
+      raw_fields: "Anonymized episode/chair IDs, ownership, intake date, construction, original member condition, affected joints and defect, approved repair, charge and payment evidence, attempt IDs, test method and observations, acceptance and collection dates, authorized recipient, disposition and follow-up link"
+      collection_method: "Match intake identifiers and photographs or tags to work authorization and the actual handback record. Close unsuccessful orders with a reason and retain open statuses."
+      unit: "Item(s), days, timestamps"
+      frequency: "Each intake, attempt, release and handback"
+      temporal_coverage: "Declare intake cohort and follow through closure cut-off"
+      site_scope: "Same workshop and eligible chair stratum"
+      aggregation_rule: "Count distinct qualifying episodes at successful first handback and distinguish closed failures and open orders"
+      quality_evidence: "Matched record IDs, dated photos or tags, itemized charge and payment evidence, signed or digital acceptance and receipt"
+    - protocol_id: chair_supply_ledger
+      process_id: "chair_joint_repair"
+      flow_role: "Incremental material evidence"
+      record_type: "Stock issue, returns and net-weighing record"
+      raw_fields: "Episode, attempt, material identity and formulation or wood species if known, lot, container tare, gross mass, issue and reusable return, measurement condition"
+      collection_method: "Weigh net supply issues and unused returns or measure attributable stock depletion using matched tared container readings. Check wood-piece counts and verified lot mass where used."
+      unit: "kg, pieces"
+      frequency: "Each material lot, issue, return or episode weigh-back"
+      temporal_coverage: "Include supply events for all included closed-cohort attempts"
+      site_scope: "Eligible operations at declared workshop"
+      aggregation_rule: "Independently sum net usage by lot and flow. Exclude intact returns and include discards already removed from stock as consumed material."
+      quality_evidence: "Purchase identity, formulation/specification, stock receipts, scale checks and conservation records"
+    - protocol_id: chair_utility_ledger
+      process_id: "chair_joint_repair"
+      flow_role: "Measured or attributed electricity and supplied water"
+      record_type: "Meter, activity and workshop occupancy record"
+      raw_fields: "Meter ID, interval, before/after or logged load, job minutes, correction attempts, concurrent noncohort activities, shared load basis and meter coverage"
+      collection_method: "Measure direct attributable electricity and water independently. Use actual readings and log each competing use of the shared pool. Record scale and uncertainty for measured proxies."
+      unit: "kWh, m3, hours"
+      frequency: "Each attributable event or shared meter interval"
+      temporal_coverage: "Cover all applicable activities through each included episode closure and align shared pool periods"
+      site_scope: "Defined benches and shared circuits or water supplies"
+      aggregation_rule: "Assign direct loads once and split only remaining justified pools across their actual users. Reconcile attributed amounts to metered totals and mark gaps."
+      quality_evidence: "Meter boundary and coverage, calibrated readings, job times and reconciliation records"
+    - protocol_id: chair_residual_ledger
+      process_id: "chair_joint_repair"
+      flow_role: "Waste, owner return and evidenced release"
+      record_type: "Segregation, weighing and custody record"
+      raw_fields: "Episode or interval, origin, composition, measured condition, tare and mass, retained or returned status, tag, receiver and receipt or closing stock, any substance and compartment evidence"
+      collection_method: "Weigh separately identified residues and link to custody or destination evidence. Keep captured material separate from release records. Record unknown or mixed streams without guessing composition or destination."
+      unit: "kg"
+      frequency: "Each waste transfer or stock movement and each relevant measurement interval"
+      temporal_coverage: "Same closed-cohort activities with subsequent retained stock or receiver reconciliation"
+      site_scope: "Shop segregation and documented first receiving point"
+      aggregation_rule: "Sum independent physical streams and reconcile stock and transfers. Separate old and newly supplied materials on available evidence."
+      quality_evidence: "Scales and resolution, dated receiver receipt or stock tag, owner return record and direct release evidence where applicable"
+    - protocol_id: chair_cleanup_and_outlet
+      process_id: "chair_joint_repair"
+      flow_role: "Wet adhesive cleanup supplies, actual waste and independently measured dust release"
+      record_type: "Issue, cleaning, transfer, capture and outlet record"
+      raw_fields: "Episode, joint and attempt, approved product and lot, cloth condition and dry supply mass, reuse/disposition, actual cleanup water intake and measured volume out, stream identity, tare or density basis, first treatment party or environmental outlet, capture/recirculation and operating state, sampled fraction and concentration/mass, discharge volume, interval and detection limits"
+      collection_method: "Link actual use and measured receiving fates to the same eligible preparation or cleanup. Identify separate cloth/liquid fates, and distinguish outdoor sampling from captured or room dust. Keep shared or uncertain coverage documented."
+      unit: "kg, L or m3, mg/m3 and compatible m3"
+      frequency: "Each separate issue or use, transfer and monitored interval"
+      temporal_coverage: "Same closed eligible episodes and corresponding cleanup, waste and outlet periods"
+      site_scope: "Declared workshop and documented treatment or outdoor receiving point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified item and adhesive records, measured amount, receiver or outlet evidence, time and source reconciliation"
+  calculation_rules:
+    - id: calc_accepted_outputs
+      applies_to: "accepted_joint_repair"
+      rule: "Within the declared intake cohort and cut-off, let A be the distinct eligible original chair episodes with a matched paid repair order and settlement record, passed release check and documented first workshop handback. Join attempts by episode and chair identifiers. Closed failed or open episodes add no outputs. Require A greater than zero."
+      inputs:
+        - chair_job_ledger
+        - "matched fee"
+        - defect
+        - "acceptance and handback"
+      output: "A Item(s)"
+      source_ids:
+        - fizz-repair-terms
+        - chair-repair-shop
+    - id: calc_net_material
+      applies_to: "chair_joint_repair"
+      rule: "Use issued net kg less reusable returned net kg, or equivalent measured net depletion, for each material line. Keep actual adhesive as supplied, count rejected new materials in issues, and avoid adding measured discarded masses again as purchases. Track old and newly supplied components separately."
+      inputs:
+        - chair_supply_ledger
+        - chair_residual_ledger
+        - "net issue and return records"
+      output: "Consumed kg by supplied flow, before normalization"
+      source_ids:
+        - chair-repair-shop
+        - ghgp-product-allocation
+    - id: calc_attributed_utilities
+      applies_to: "chair_joint_repair"
+      rule: "Assign direct readings, subtract portions already assigned from a shared pool, then for each interval add the remainder times the supported episode driver divided by total driver across all users in that interval. Treat electricity and water independently. Require a positive applicable driver total and preserve separate electricity and water units."
+      inputs:
+        - chair_utility_ledger
+        - "meter quantities"
+        - "site-specific allocation evidence"
+      output: "Attributed kWh and m3 per episode before normalization and disclosed unattributed quantities"
+      source_ids:
+        - ghgp-product-allocation
+    - id: calc_joint_cleanup_fates
+      applies_to: "Separate cloth supply and discard, PVAc cleanup wastewater and actual outdoor PM10"
+      rule: "Keep cloth issues and usable returns on a net dry basis; allocate a reusable article's attributable input once over evidenced uses. Record each separate waste transfer as measured net mass or gross less matched tare. For wastewater to treatment sum measured actual discharge volumes or divide matched net mass by verified density and convert to m3 once. Reconcile supplied water and water in adhesive, reuse, liquid held or removed with cloth and documented losses on a consistent water basis without setting discharge equal to intake. For PM10 use independently measured outdoor mass or compatible concentration times actual discharged volume and convert mg to kg. Keep captured masses separate and leave any unsupported difference, composition or interval unresolved. Normalize the distinct cohort quantities once by A."
+      inputs:
+        - chair_cleanup_and_outlet
+        - chair_supply_ledger
+        - chair_utility_ledger
+        - chair_residual_ledger
+      output: "Separated kg and m3 amounts and unresolved fates before cohort normalization"
+      source_ids:
+        - veritas-chair-joint-cleanup
+        - osha-wood-dust-supplement
+        - epa-method-201a
+        - ghgp-product-allocation
+    - id: calc_cohort_inventory
+      applies_to: "chair_joint_repair"
+      rule: "For each flow, divide the summed burdens for all eligible closed episodes in the same intake cohort and cut-off, including failed jobs and pre-handoff retries, by A. Account separately for open episodes and their burdens through the cut-off and withhold their quantities from this calculation. Recalculate after closure or disclose any partial coverage. Never estimate zero from a missing record."
+      inputs:
+        - A
+        - chair_job_ledger
+        - chair_supply_ledger
+        - chair_utility_ledger
+        - chair_residual_ledger
+        - calc_joint_cleanup_fates
+      output: "Each applicable resource or residual amount per Item(s) with cohort coverage"
+      source_ids:
+        - ghgp-product-allocation
+  data_quality_requirements:
+    - id: dq_identity_and_scope
+      applies_to: "accepted_joint_repair"
+      requirement: "Retain evidence of actual ownership, authorized charge and fee settlement, the confirmed defect and original frame retention. Match each reported service with dated check and handback records and keep attempts on the same episode."
+      evidence: "Work order, custody identifiers, workshop check method and results, fee evidence and collection receipt"
+    - id: dq_site_coverage
+      applies_to: "chair_joint_repair"
+      requirement: "Declare job population, dates, closure cut-off, scope strata, failure and open counts, and missing records or quantities. Retain actual coverage, scale and meter resolution and conditions, and allocation sensitivity for shared material loads."
+      evidence: "chair_job_ledger, chair_supply_ledger, chair_utility_ledger, calibration and attribution records"
+    - id: dq_fate_and_no_default
+      applies_to: "chair_joint_repair"
+      requirement: "Disclose unresolved flow identities, suppliers, receivers, measurement coverage and material of unknown fate. The public service examples establish task scope but supply no representative quantities of materials, electricity, water, waste, releases or rework. Report measured absence, unavailable quantities and unsupported representation separately."
+      evidence: "chair_residual_ledger, supplier and receiver evidence, measured release or documented applicability evidence"
+validation_rules:
+  - rule_id: validate_original_chair_release
+    applies_to: "accepted_joint_repair"
+    rule: "Require eligible same owned chair identity, confirmed loose joint, retainable original members, actual paid repair scope, pass observations at repaired joints and documented first workshop handback. Interpret 1 Item(s) as one service episode. Flag a substituted chair, reproduced principal members, separability gaps or missing acceptance."
+    source_ids:
+      - unsd-cpc3-87240
+      - fizz-chair-cases
+      - fizz-repair-terms
+      - chair-repair-shop
+  - rule_id: validate_matched_cohort
+    applies_to: "chair_joint_repair"
+    rule: "Reconcile all enrolled intake records to accepted, closed failed and open dispositions. Require a positive accepted denominator and include the burdens of retries and closed failures once. Check date boundaries, any reopened work order or warranty repeat, and open-episode isolation."
+    source_ids:
+      - chair-repair-shop
+      - ghgp-product-allocation
+  - rule_id: validate_resources_and_fates
+    applies_to: "chair_joint_repair"
+    rule: "Verify net issues and returns, measured units, utility totals and physical allocation, and evidenced product and waste links for modelled coverage. Check residual separation, stock or receiver reconciliation, separately documented direct releases and absence of duplicated supply or waste stages. Mark incomplete data when any material coverage or identity remains unsupported."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: validate_use_limit
+    applies_to: "chair_joint_repair"
+    rule: "Verify comparability scope and disclose the condition at handback, method limitations and unavailable values. Exclude implied design compliance, universal durability, quantified life extension and avoided production claims."
+    source_ids:
+      - unsd-cpc3-87240
+      - fizz-chair-cases
+      - chair-repair-shop
+      - ghgp-product-allocation
+published_dataset_profile:
+  dataset_role: "Workshop-specific foreground unit process for the repair of loose structural joints on an eligible original solid-wood dining chair"
+  downstream_use: "Use as a service input to a separately evidenced maintenance scenario with comparable chairs, observed joint defects, repair scope and the same handback criterion. Obtain frequency, later performance and transport independently."
+  allowed_use: "Scope-matched, disclosed workshop operating inventory per first qualified chair handback within the same documented cohort and stratum"
+  excluded_use: "Generic furniture repair, chair manufacture or resale, material transfer, upholstery and refinishing, certification of strength or safety, durability or avoided production claims"
+  required_metadata: "Required reference qualifiers, supported material identities and providers, records for resources, attempts, failed and open episodes and actual receiver or closing stock"
+  required_quality_disclosure: "Record boundaries and eligibility, inventory and destination coverage, measured condition and uncertainty, attribution sensitivity and completeness of product and waste identity"
+  update_trigger: "Change in construction or relevant joint type, intervention depth, acceptance gate, materials, site, cohort mix, attribution or receiving route"
+data_sources:
+  - id: "unsd-cpc3-87240"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, Central Product Classification version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 470, 473 and 485. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Furniture repair and restoration under 87240 and separation from new furniture manufacture under 88901 and Division 88"
+  - id: "fizz-chair-cases"
+    type: "handbook"
+    reference: "Fizz Repair Works, completed works, Dining Chair A and Fanett Chair examples. https://www.fizz-r.com/example/#article-2419-6-0-1 and https://www.fizz-r.com/example/#article-2419-1-0-151"
+    used_for: "Existing chairs with loose frame or leg joints, identified repair work, indicative reference fees and custody durations"
+  - id: "fizz-repair-terms"
+    type: "handbook"
+    reference: "Fizz Repair Works, Price List, Repair & Restoration and Delivery Area. https://www.fizz-r.com/price-list/"
+    used_for: "Separate chair joint re-tightening, fabrication, upholstery and carriage prices and provider payment arrangements"
+  - id: "chair-repair-shop"
+    type: "handbook"
+    reference: "The Chair Repair Shop, Repairs, Re-glue Chairs and Dining room chairs. https://peacefultimes.org/repairs"
+    used_for: "Dining-chair re-gluing as a distinct charged service, replacement of internal dowels if needed and policy for repeat work"
+  - id: "veritas-chair-joint-cleanup"
+    type: "handbook"
+    reference: "[Veritas Chair Doctor Glue, material specifications and care/use](https://www.veritastools.ca/en-ca/shop/tools/supplies/adhesives/glue/30261-chair-doctor-glue)"
+    used_for: "Primary example of a PVA product for loose chair joints, damp-cloth excess removal and water cleaning of applicators. The actual product and fate require local evidence."
+  - id: "osha-wood-dust-supplement"
+    type: "official_guidance"
+    reference: "[OSHA, Wood Dust, Engineering Controls](https://www.osha.gov/etools/woodworking/production/wood-dust)"
+    used_for: "Demonstrates the distinction between generation and local capture during woodworking. It supplies no environmental release mass for chair repair."
+  - id: "epa-method-201a"
+    type: "official_guidance"
+    reference: "[US EPA, Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1)"
+    used_for: "§§1–3 describe source and filterable aerodynamic PM10 measurement basis. No rate is supplied for this route."
+  - id: "ghgp-product-allocation"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 8 and 9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Site data quality, subdivision, transparent causal allocation and consistent system boundaries"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4dbc8cab13a2699dd3bb55b3b68b803df28a0b0eb32438b2c2c1be342a28c11f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7688"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7688
+          line: 60
+          column: 1
+        end:
+          offset: 11136
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One identified customer-owned, single-seat, used solid-wood household chair arrives at the workshop with an observed loose structural wood joint and retainable principal frame members. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Paid workshop structural restoration of loose joints on an eligible original chair through first qualified workshop handback. |\n| recursive_input_rule | Track the received chair and original removable components as continuing customer property. Link only attributable incremental product inputs, utilities and separately evidenced treatment providers. |\n| upstream_dataset_requirement | Link actual incremental adhesive and wood production and attributable supplies and inbound supply transport once, along with the local utility supply. Check the provider's included stages before adding separate transport or packaging. |\n| disclosure | Disclose site, intake cohort and closure cut-off, eligible chair constructions and joint mix, same-chair handback evidence, attempts and failures, shared utility basis, excluded operations and residual destination coverage. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `shop_gate` | chair_joint_repair | Include intake diagnosis and authorization, necessary handling and preparation, joint restoration and attendant waiting loads, inspection, correction, attributable cleanup and first workshop handback. Include burdens of enrolled eligible jobs closed without acceptance. Prior chair manufacture and use, separate pickup and delivery, separately attributable ancillary work, fixed workshop capital, and post-handoff use and eventual disposal are outside this operating profile. | unsd-cpc3-87240; fizz-chair-cases; fizz-repair-terms; ghgp-product-allocation |\n| `title_and_handoff` | chair_joint_repair | Verify continuity of the chair and ownership through intake and workshop handback. Require recorded release after the agreed stability and fit check passes and documented receipt by the owner or authorized representative at the workshop. Use the matched fee settlement, release and receipt records to substantiate the completed service. Hold uncollected chairs open. | fizz-chair-cases; fizz-repair-terms; chair-repair-shop |\n| `incremental_exchanges` | chair_joint_repair | Inventory actual added materials, attributable supply items and utilities. Split each physically identified input into its own exchange. Report only separately evidenced elementary releases by substance and compartment, where applicable. Retain used chair and reused components in the custody records and record quantified discards by their actual physically identified residual stream. | fizz-chair-cases; chair-repair-shop; ghgp-product-allocation |\n| `fate_boundary` | chair_joint_repair | Distinguish retained original pieces, owner returns, captured dust, discarded adhesive and other observed streams. Follow waste through tagged stock or the documented first receiving point. If separately evidenced, record cleanup wastewater by its measured discharged volume and actual receiving route, independently of mains water purchases. Add further treatment only where it is explicitly in scope and the receiving route is verified. Disclose pending destinations and unmeasured releases. | ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 62
+          text: "# Workshop repair of loose joints in solid-wood dining chairs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7688
+              line: 60
+              column: 1
+            end:
+              offset: 7709
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24170"
+      family: "allocation"
+      span:
+        start:
+          offset: 24170
+          line: 306
+          column: 1
+        end:
+          offset: 25830
+          line: 314
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | chair_joint_repair | Subdivide separate upholstery, refinishing, carriage or other services before making allocations. Assign directly measured resources to their episode and operation. For shared electricity use a measured physical basis appropriate to the load, such as submetered circuit readings or measured electrical draw times attributable activity hours. Allocate only the residual load after direct assignment, using all competing uses of the same pool and interval. For shared water apply a separately evidenced physical driver, such as measured cleanup volume. | fizz-repair-terms; ghgp-product-allocation |\n| `comparable_job_grouping` | chair_joint_repair | Stratify by chair construction, joint family and count band, extent of intervention and use of new joint pieces. Allocate common setup and waiting loads by their demonstrated physical drivers. Include retry and unsuccessful burdens for the eligible closed intake cohort before normalization. Where a material shared load has no defensible physical basis, disclose the unassigned load and report incomplete coverage. | chair-repair-shop; ghgp-product-allocation |\n| `single_service_no_credit` | accepted_joint_repair | Report one service output. Treat retained and returned chair materials as owner custody and actual discards by verified waste route. Assign no co-product to these custody events and no avoided-furniture-production or recovery credit within the foreground repair gate. | unsd-cpc3-87240; fizz-chair-cases; ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 62
+          text: "# Workshop repair of loose joints in solid-wood dining chairs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24170
+              line: 306
+              column: 1
+            end:
+              offset: 24210
+              line: 306
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36323"
+      family: "validation"
+      span:
+        start:
+          offset: 36323
+          line: 344
+          column: 1
+        end:
+          offset: 38093
+          line: 353
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_original_chair_release` | accepted_joint_repair | Require eligible same owned chair identity, confirmed loose joint, retainable original members, actual paid repair scope, pass observations at repaired joints and documented first workshop handback. Interpret 1 Item(s) as one service episode. Flag a substituted chair, reproduced principal members, separability gaps or missing acceptance. | unsd-cpc3-87240; fizz-chair-cases; fizz-repair-terms; chair-repair-shop |\n| `validate_matched_cohort` | chair_joint_repair | Reconcile all enrolled intake records to accepted, closed failed and open dispositions. Require a positive accepted denominator and include the burdens of retries and closed failures once. Check date boundaries, any reopened work order or warranty repeat, and open-episode isolation. | chair-repair-shop; ghgp-product-allocation |\n| `validate_resources_and_fates` | chair_joint_repair | Verify net issues and returns, measured units, utility totals and physical allocation, and evidenced product and waste links for modelled coverage. Check residual separation, stock or receiver reconciliation, separately documented direct releases and absence of duplicated supply or waste stages. Mark incomplete data when any material coverage or identity remains unsupported. | ghgp-product-allocation |\n| `validate_use_limit` | chair_joint_repair | Verify comparability scope and disclose the condition at handback, method limitations and unavailable values. Exclude implied design compliance, universal durability, quantified life extension and avoided production claims. | unsd-cpc3-87240; fizz-chair-cases; chair-repair-shop; ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 206
+              line: 8
+              column: 1
+            end:
+              offset: 267
+              line: 8
+              column: 62
+          text: "# Workshop repair of loose joints in solid-wood dining chairs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36323
+              line: 344
+              column: 1
+            end:
+              offset: 36345
+              line: 344
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "shop_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7688"
+      source_span:
+        start:
+          offset: 9005
+          line: 75
+          column: 1
+        end:
+          offset: 9599
+          line: 75
+          column: 595
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "title_and_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7688"
+      source_span:
+        start:
+          offset: 9600
+          line: 76
+          column: 1
+        end:
+          offset: 10070
+          line: 76
+          column: 471
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "incremental_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_7688"
+      source_span:
+        start:
+          offset: 10071
+          line: 77
+          column: 1
+        end:
+          offset: 10571
+          line: 77
+          column: 501
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "fate_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7688"
+      source_span:
+        start:
+          offset: 10572
+          line: 78
+          column: 1
+        end:
+          offset: 11134
+          line: 78
+          column: 563
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_before_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_24170"
+      source_span:
+        start:
+          offset: 24283
+          line: 310
+          column: 1
+        end:
+          offset: 24928
+          line: 310
+          column: 646
+    - pointer: "/allocation_rules/1"
+      rule_id: "comparable_job_grouping"
+      identity_kind: "explicit"
+      unit_id: "normative_24170"
+      source_span:
+        start:
+          offset: 24929
+          line: 311
+          column: 1
+        end:
+          offset: 25442
+          line: 311
+          column: 514
+    - pointer: "/allocation_rules/2"
+      rule_id: "single_service_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_24170"
+      source_span:
+        start:
+          offset: 25443
+          line: 312
+          column: 1
+        end:
+          offset: 25828
+          line: 312
+          column: 386
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_original_chair_release"
+      identity_kind: "explicit"
+      unit_id: "normative_36323"
+      source_span:
+        start:
+          offset: 36418
+          line: 348
+          column: 1
+        end:
+          offset: 36895
+          line: 348
+          column: 478
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_matched_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_36323"
+      source_span:
+        start:
+          offset: 36896
+          line: 349
+          column: 1
+        end:
+          offset: 37277
+          line: 349
+          column: 382
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_resources_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_36323"
+      source_span:
+        start:
+          offset: 37278
+          line: 350
+          column: 1
+        end:
+          offset: 37739
+          line: 350
+          column: 462
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_use_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_36323"
+      source_span:
+        start:
+          offset: 37740
+          line: 351
+          column: 1
+        end:
+          offset: 38091
+          line: 351
+          column: 352
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7688"
+      source_span:
+        start:
+          offset: 7688
+          line: 60
+          column: 1
+        end:
+          offset: 7709
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7688"
+      source_span:
+        start:
+          offset: 7737
+          line: 64
+          column: 1
+        end:
+          offset: 8932
+          line: 71
+          column: 241
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24170"
+      source_span:
+        start:
+          offset: 24170
+          line: 306
+          column: 1
+        end:
+          offset: 24210
+          line: 306
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36323"
+      source_span:
+        start:
+          offset: 36323
+          line: 344
+          column: 1
+        end:
+          offset: 36345
+          line: 344
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4dbc8cab13a2699dd3bb55b3b68b803df28a0b0eb32438b2c2c1be342a28c11f"
+  generated_content_sha256: "sha256:518759ef1eabe1be94e341124a0bc4de68ec06a5172275dfc6e36b5483c662e2"

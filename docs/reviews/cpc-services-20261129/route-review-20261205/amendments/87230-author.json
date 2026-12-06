@@ -1,0 +1,57 @@
+{
+  "code": "87230",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "4a75f55206c32e903c3d4dfc97418f36b81362fc",
+  "directory": "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/repair-services-of-garments-and-household-textiles",
+  "sha256": {
+    "manifest.yaml": "46bcf0689d0b967863d4cd6a370d3a855c6488aae5c50fec2b83b1eca0a7e1f3",
+    "pcr.en-US.md": "6d831cece2d9981c527791f3d93269d9e73bee4379ce8c9b58697d3618b8e058",
+    "pcr.zh-CN.md": "6a68686276d18f75cbd0a5d41efbe2f4c4d26a37f96dfd95681d42fc12a294a7",
+    "structured.yaml": "f917fbf38d7341948cbc719942169908c0af4b1e1812dc44500605f03090c06a"
+  },
+  "changes": [
+    "Add conditional JUKI New Defrix Oil No. 1 operational net issue to actual matching assets and usage periods, with reconciled stock, returns and all-user supported attribution.",
+    "Record only verified, physically separate spent named lubricant actually received, or document its real stock/fate separately. Treat cleanup capture, unresolved loss and independently supported environmental releases separately.",
+    "Preserve original 10–100 mm straight cotton seam, specified 301 repair, thread measurement and accepted handback denominator."
+  ],
+  "sources": [
+    {
+      "id": "juki-lockstitch-lubricant",
+      "url": "https://juki.com/pub/media/wysiwyg/products/DDL-8700-7_SC920C_M92_manual.pdf#page=43",
+      "locator": "Specifications, physical PDF p. 43, Lubricating oil row",
+      "judgment": "Official JUKI manufacturer document identifies the actual article as an option for named suitable lockstitch machine models. It provides neither public workshop use nor any transferable quantity or fate. The Japanese-host mirror was temporarily unavailable, so the official JUKI America manual was used."
+    },
+    {
+      "id": "patagonia-open-seam",
+      "url": "https://documents.cdn.ifixit.com/pdf/ifixit/guide_19464_en.pdf",
+      "locator": "Steps 5–6 (existing public procedure for the original seam scope)",
+      "judgment": "Supports baseline route, without setting lubricant material or operating parameters."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 20,
+      "performed": 35,
+      "skipped": 0
+    },
+    "warningCount": 7,
+    "warnings": [
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/repair-services-of-garments-and-household-textiles/pcr.en-US.md: process seam_repair flow \"Workshop electricity\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/repair-services-of-garments-and-household-textiles/pcr.en-US.md: process seam_repair flow \"JUKI New Defrix Oil No. 1 sewing-machine lubricant\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/repair-services-of-garments-and-household-textiles/pcr.en-US.md: process seam_repair flow \"Accepted seam repair\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/repair-services-of-garments-and-household-textiles/pcr.en-US.md: process seam_repair flow \"Discarded polyester sewing thread\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/repair-services-of-garments-and-household-textiles/pcr.en-US.md: process seam_repair flow \"Discarded steel sewing-machine needle\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/repair-services-of-garments-and-household-textiles/pcr.en-US.md: process seam_repair flow \"Discarded paperboard sewing-thread tube\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/maintenance-repair-and-installation-except-construction-services/repair-services-of-garments-and-household-textiles/pcr.en-US.md: process seam_repair flow \"Separately collected spent JUKI New Defrix Oil No. 1 lubricant\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "New oil use and spent-oil fate lack a matched actual accepted cohort and amount/range. No composition, operating rate or direct release assumed.",
+    "Authenticated native UUID search returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ]
+}

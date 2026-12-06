@@ -1,10 +1,1077 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88906"
-  title: "Game and toy manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.game-and-toy-manufacturing-services"
+  classification_refs: "CPC 3.0 Game and toy manufacturing services, narrower scope. The manifest records the classification reference."
+  covered_products: "The separately paid first complete workshop assembly of one conventional hobby-scale, nonautonomous electric toy car from the owner's new unassembled kit and new principal parts."
+  excluded_products: "Own-account or ready-to-run goods sales, incomplete chassis or subcontracted component production, previously completed car repair or upgrade, aircraft, drones, watercraft, ride-on and full-size vehicles, autonomous or networked products, and separately provided programming, configuration, performance tuning, and delivery."
+  representative_product: "A complete electric toy car first assembled from a new customer-owned kit and all required new owner-supplied principal parts, with documented first independent inspection, acceptance and handback."
+  production_route: "Documented workshop receipt and staging, complete physical assembly, independent production checks and attributable pre-release rework, then acceptance and handback of the complete toy to the owner or authorized recipient."
+  market_state: "A complete first-accepted car returned under continuous owner title and a separately settled physical assembly fee."
+functional_unit:
+  what: "First paid workshop assembly of the complete conventional electric toy car from the owner's previously unassembled new kit and newly supplied principal parts."
+  how_much: "One delivered assembly service for one uniquely identified complete toy car first accepted and handed back to the owner or authorized recipient."
+  how_well: "The complete toy conforms to the agreed physical build specification. A person independent of assembly signs the completeness and basic functional check record, verifies closure of any holds, and links the result to the owner's or authorized recipient's acceptance and handback."
+  how_long_or_cycle: "From documented workshop custody of the unassembled kit and parts to the first independently inspected, accepted handback. Include attributable retries and pre-release inspection. Verify fee settlement against the same job and retain the original qualifying gate date."
+  reference_flow_link: "toy_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: b_intake_title
+      applies_to: "toy_assembly"
+      rule: "Match actual title and receipt for the new kit and separately supplied principal parts to the signed order and separately billed physical assembly service. Include receiving, verification, staging and handling attributable to that job. Verify continuing title to the complete car and identify the custodian at each boundary movement. Exclude mixed title or bundled goods and service where the eligible job cannot be demonstrated."
+      source_ids:
+        - unsd-cpc3-2025
+        - res-new-build
+        - mindock-builds
+        - sho-room-builds
+    - rule_id: b_first_handoff
+      applies_to: "toy_assembly_service"
+      rule: "Include physical assembly, recorded supplies and electricity, independent physical completeness and basic functional review, and attributable correction before first release. A checker independent of the assembly records the outcomes and closes each hold. Count only the complete car with dated owner or authorized acceptance and actual handback at the workshop boundary. For separately arranged outbound transport, documented transfer into the authorized recipient's custody may be the handback. Hold conditional dispatch or unverified acceptance outside the denominator."
+      source_ids:
+        - unsd-cpc3-2025
+        - sho-room-builds
+        - wpl-build-check
+    - rule_id: b_battery_boundary
+      applies_to: "toy_assembly"
+      rule: "Record identities and disposition for any incorporated owner battery and for any separately returned test battery. Assign measured attributable production and check electricity to the job. Track physical battery custody and test electricity independently. Document evidence of zero or missing measurement and record any external supply at its actual boundary. Keep subsequent recreational use outside the gate."
+      source_ids:
+        - wpl-build-check
+        - ghg-protocol-product-2011
+    - rule_id: b_residual_disposition
+      applies_to: "toy_assembly"
+      rule: "Distinguish unused stock and owner returns, incomplete or failed work, confirmed reuse, waste and directly released substances. Close with the first verified physical disposition or keep it open with measured or outstanding stock. Include attributable on-site handling and assigned treatment once. Exclude outbound carriage and post-handoff activity."
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "A workshop receives a new, previously unassembled toy car kit and all required new principal components from their documented owner under an eligible separate physical assembly order."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "A narrower games and toys manufacturing service performed on a customer's new physical inputs. The completed electric toy car remains in the owner's title."
+  recursive_input_rule: "Keep internal moves, checks, retries and replacement parts within the original job until release or documented reassignment. Carry the related quantity and burden once to the receiving job. A separately completed car cannot be accepted as an input under this PCR."
+  upstream_dataset_requirement: "Use the owner kit, separately supplied parts, and finished car quantities as a custody schedule in the fee service. Link owner materials and associated losses once in the full toy model and add the matching workshop service. Include upstream burdens for operator supplies actually consumed and assign verified treatment once across the linked models."
+  disclosure: "Report custody, title and fee evidence, shop and period, configuration and battery status, first independent inspection, acceptance and handback, exceptions and attribution, and measurement coverage and actual residual fates."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee-based assembly service for one first-accepted new electric toy car"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Order and car IDs"
+    - "workshop and reporting period"
+    - "declared hobby-scale nonautonomous electric configuration and new unassembled intake"
+    - "owner title to all principal inputs and the finished car"
+    - "separately stated and settled fee"
+    - "documented incorporated battery status and separate test battery custody"
+    - "independent checker and release evidence"
+    - "first acceptance and handback"
+    - "materials and energy coverage"
+    - "pre-release rework and residual disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "toy_assembly_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one qualifying service for each unique car that passes independent inspection and has first documented acceptance and handback under the same eligible work order. Join the separately settled fee to that order. Repeat checks, deposits, invoices without settlement, and incomplete cars cannot add items."
+  - id: net_mass
+    applies_to: "Physical custody movements, consumables and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use net mass and direct or traceable verified tare. State whether the finished mass includes a documented incorporated battery. Account separately for any test battery and transport packaging. Keep a constituent entry and its containing kit total from both entering the same mass balance."
+  - id: energy_units
+    applies_to: "grid_electricity_in and measured test-energy account"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Preserve actual measurement, source and coverage for each interval. Convert 1 kWh to 3.6 MJ once if needed. Report the test-energy reading separately and reconcile overlaps with metered supply before any supply inventory is totalled."
+  - id: matched_units
+    applies_to: "Attributable inventory"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Sum each matched cohort numerator on its own measured basis then divide by the positive qualified service count. Parts counts, fee, labour hours and car mass cannot replace that count."
+process_map:
+  - id: toy_assembly
+    name: "Customer-owned toy car assembly and first accepted handback"
+    inclusion: "required"
+    inclusion_condition: "At the declared workshop, with matched intake, physical assembly, independently inspected acceptance, exceptions, custody and release evidence for the same cohort."
+    role: "foreground"
+    quantitative_reference: "toy_assembly_service"
+process_inventory:
+  - id: toy_assembly
+    label: "Customer-owned toy car assembly and first accepted handback"
+    inputs:
+      product:
+        - row_id: owner_new_kit_in
+          role: "New unassembled electric toy car kit"
+          name: "New unassembled electric toy car kit"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the owner's new unassembled kit at intake, identifying model, lot and net mass independent of transport packaging. Preserve its constituent list and disregard separately listed constituent mass when the kit total already includes it."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - res-new-build
+                - mindock-builds
+                - sho-room-builds
+            ranges: []
+        - row_id: owner_motor_in
+          role: "Separately received electric toy car drive motor"
+          name: "Separately received electric toy car drive motor"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If separately supplied by the owner, identify and weigh the new drive motor. Keep a motor contained in the measured kit solely on its constituent ledger."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mindock-builds
+                - sho-room-builds
+            ranges: []
+        - row_id: owner_control_module_in
+          role: "Separately received electric toy car drive control module"
+          name: "Separately received electric toy car drive control module"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If separately supplied by the owner, identify and weigh the new drive control module as physical material. Record only its identity and custody status for this model."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mindock-builds
+                - sho-room-builds
+            ranges: []
+        - row_id: owner_incorporated_battery_in
+          role: "Separately received owner battery pack for incorporation"
+          name: "Separately received owner battery pack for incorporation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If the owner separately supplies a new battery for incorporation into the accepted configuration, record its ID, documented chemistry where available, mass and disposition. Retain an in-kit battery in the constituent account when its mass is covered by the kit total."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mindock-builds
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: owner_test_battery_in
+          role: "Owner's temporary test battery pack"
+          name: "Owner's temporary test battery pack"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the owner supplies a separately identifiable temporary battery for pre-release checking. Record its custody and mass independently of the car and of any test-energy reading."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: owner_inbound_box_in
+          role: "Incoming corrugated fibreboard box"
+          name: "Incoming corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If documented, weigh the receiving box separately from the kit and identify the owner. Determine separately whether it is returned, retained for reuse or discarded."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the actual supply and attributable workshop electricity. Reconcile bench and check intervals, direct readings and shared remainder, and any included test charging before computing the exchange."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: tamiya_53042_ball_diff_grease_in
+          role: "Tamiya 53042 ball differential grease"
+          name: "Tamiya 53042 ball differential grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply when the workshop issues verified Tamiya item 53042 for a compatible ball differential specified in a qualifying complete first build. Measure attributable net grease consumed, including application and separately documented losses on matched attempts. Keep owner kit grease in the kit custody and coverage account. Account for replacement stock or reissued grease only once."
+          amount:
+            expression: "Attributable mass A_i / Q for the matched acceptance cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_ball_diff_grease
+              source_ids:
+                - tamiya-ball-diff-grease-53042
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: new_corrugated_box_in
+          role: "New corrugated fibreboard box"
+          name: "New corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a documented workshop packaging box used to protect the released car before accepted handback. Measure net box mass and distinguish it from any owner box used again."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: toy_assembly_service
+          role: "Fee-based assembly service for one first-accepted new electric toy car"
+          name: "Fee-based assembly service for one first-accepted new electric toy car"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Register the one delivered service only when the first independently inspected complete toy is accepted and handed back under the qualifying separately paid order."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - res-new-build
+                - mindock-builds
+                - sho-room-builds
+            ranges: []
+        - row_id: accepted_car_transfer
+          role: "Accepted complete conventional electric toy car"
+          name: "Accepted complete conventional electric toy car"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the complete car at handback without transport packaging or any separate test battery. Include a documented incorporated battery in the finished mass and record its ID within the custody ledger."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - unsd-isic4-3240
+            ranges: []
+        - row_id: owner_test_battery_return
+          role: "Returned owner test battery pack"
+          name: "Returned owner test battery pack"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match a separately handed-back test pack to its intake ID and weighed outbound mass. Record reuse or other fate only with evidence if the battery is not returned."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: unused_owner_motor_return
+          role: "Unused returned electric toy car drive motor"
+          name: "Unused returned electric toy car drive motor"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When an unused owner motor is returned, confirm its ID, net mass and return receipt. Record other items and conditions on their identified rows."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: rejected_incomplete_car_return
+          role: "Rejected incomplete electric toy car returned to owner"
+          name: "Rejected incomplete electric toy car returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If an incomplete rejected car is physically returned, record its ID, net mass and recipient without creating an accepted service output. Retain the documented cause and disposition."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        - row_id: discarded_corrugated_box
+          role: "Discarded corrugated fibreboard box"
+          name: "Discarded corrugated fibreboard box"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When this packaging is discarded, record the identified material, net mass and actual recipient or treatment. Keep on-site pending stock and returned or reused packaging in their distinct accounts."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - wpl-build-check
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: discarded_tamiya_53042_ball_diff_grease
+          role: "Separately discarded Tamiya 53042 grease"
+          name: "Separately discarded Tamiya 53042 grease"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply to identifiable item 53042 excess or rework residue segregated as grease waste from matched work. Record measured mass, holding inventory and documented receiving route. Attribute grease in mixed waste to the actual mixed stream with evidence, without recording that grease mass again in this row."
+          amount:
+            expression: "Attributable mass A_i / Q for the matched acceptance cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_ball_diff_grease
+              source_ids:
+                - tamiya-ball-diff-grease-53042
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: discarded_owner_test_battery
+          role: "Discarded owner test battery pack"
+          name: "Discarded owner test battery pack"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When the temporary pack actually exits as waste, document the battery identity, net mass, authorization, observing receiver and actual destination. Use the waste record only for the disposed pack."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_shared
+    applies_to: "Electricity, supplies and shared operations"
+    rule: "Use direct job measurements and subdivide the workshop account first. For the residual shared meter in each matched interval, allocate only the attributable share using an observed physical demand driver such as metered loads and linked occupation intervals. Document setup, shared lighting and idle use as attributable, unrelated or unassigned. Reconcile those shares with the supply total. Disclose any material unresolved remainder and the sensitivity to defensible alternative assignments."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: a_custody
+    applies_to: "Completed toy, returns, reuse and wastes"
+    rule: "Assign attributable conversion burdens to the fee service. Treat the complete toy, incorporated owner material and usable returns as custody records. Apply no co-product allocation or substitution credit to a custody transfer, reissued part or assumed future recovery. Track actual ownership and fate. If a distinct saleable co-product is demonstrated, first subdivide its process and justify any remaining allocation in a separate documented case."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-protocol-product-2011
+  - rule_id: a_failures
+    applies_to: "Acceptance cohort and unsuccessful production"
+    rule: "Include all attempts and pre-release checks of ultimately accepted cars once. Link attributable failed work and consumed amounts to causal work orders or a documented homogeneous loss pool. Track open work in progress to its own eventual cohort, carrying previously measured burdens only once. Keep cancellations, unrelated jobs and failures that cannot be assigned in separate disclosed accounts. Exclude their counts from Q and disclose material unattributed burdens before publishing a result."
+    source_ids:
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "toy_assembly"
+      flow_role: "Scope, title, fee and custody"
+      record_type: "Signed order, billing and material movement ledger"
+      raw_fields: "Order, car, kit and part IDs, actual title, custodian, receipt condition and newness, fee line and settlement reference, lot, mass and tare, stock changes and movement IDs"
+      collection_method: "Join the order, itemized assembly invoice and settlement record to job and receipt IDs. Verify new unassembled intake, continuing title through handback, and primary part provenance. Weigh the actual material and record its movement."
+      unit: "item, kg"
+      frequency: "Each job, receipt, transfer and stock closure"
+      temporal_coverage: "Linked intake, processing, earlier work in progress and handback"
+      site_scope: "Declared workshop reception, storage and production area"
+      aggregation_rule: "Reconcile each lot, article, title and custodian by work order. Count overlapping kit constituents once."
+      quality_evidence: "Signed title or equivalent ownership evidence, itemized settled fee, traceable scale reading and custody reconciliation"
+    - protocol_id: cp_release
+      process_id: "toy_assembly"
+      flow_role: "Independent check, first acceptance, finished custody and exceptions"
+      record_type: "Inspection, release, rework and handback register"
+      raw_fields: "Order and car IDs, specification revision, specification match, complete physical configuration, basic functional outcome, checker identity and independence, inspection and handback timestamps, owner acceptance and authorization, battery dispositions, mass, holds, rework and closure"
+      collection_method: "Match the independent signed check and any reinspection with first unconditional acceptance and actual handback to the owner or authorized recipient. Weigh the unpackaged finished car and verify the battery account. Preserve every failed or superseded check and its job link."
+      unit: "item, kg"
+      frequency: "Every check, hold, retry, handback and cohort close"
+      temporal_coverage: "From first attempt through first accepted handback, including earlier linked work"
+      site_scope: "Independent workshop check and handback gate"
+      aggregation_rule: "Deduplicate first eligible accepted handbacks by car ID. Sum custody mass separately from accepted count and retain held, failed and cancelled records."
+      quality_evidence: "Signed check and actual release, proof of independence and recipient authority, exception history, verified scale evidence"
+    - protocol_id: cp_electricity
+      process_id: "toy_assembly"
+      flow_role: "Bench, shared and inspection electricity"
+      record_type: "Meter, load and job activity record"
+      raw_fields: "Supply and meter IDs, meter hierarchy and verification, readings and periods, job or activity, occupied interval, included check charging, excluded or unidentified loads"
+      collection_method: "Meter direct use or read justified branch intervals, then reconcile and assign the shared remainder using measured physical demand. Mark the extent to which any electricity measured for testing is in the supply meter."
+      unit: "kWh, h"
+      frequency: "Each matched meter or job interval including pre-release rework"
+      temporal_coverage: "Matched processing and checks, including earlier attributable intervals"
+      site_scope: "Workshop benches, release area and documented supply branches"
+      aggregation_rule: "Sum direct and defensibly attributed supply. Separate unrelated and unresolved quantities and preserve the supply total."
+      quality_evidence: "Traceable meter verification, coordinated logs, nonoverlap check and reconciliation"
+    - protocol_id: cp_test
+      process_id: "toy_assembly"
+      flow_role: "Independently measured inspection energy and temporary battery custody"
+      record_type: "Inspection energy and battery movement log"
+      raw_fields: "Job, test event and meter IDs, observation boundary, timestamps, energy reading, supply source, charging already in supply, incorporated battery ID, separate battery ID, inlet and return mass, charge state accounting basis if relevant, disposition"
+      collection_method: "Use a distinct reading for the check or documented metered attributable recharge under matched conditions. Record which boundary was measured. Link any overlapping charge to the workshop meter or document pre-supplied or otherwise external attributable energy separately. Record battery mass and fate in the custody ledger."
+      unit: "kWh, kg"
+      frequency: "Each initial check or retry and each battery movement"
+      temporal_coverage: "Matched acceptance checks and attributable recharge, with external intervals separately identified"
+      site_scope: "Workshop check and metering points, and any documented external electricity source"
+      aggregation_rule: "Sum each measured check event once in the check-energy account. Reconcile attributable supply separately and reconcile physical battery receipts and dispositions."
+      quality_evidence: "Timestamped check meter and source evidence, reconciliation to workshop electricity, matching battery custody records"
+    - protocol_id: cp_consumables
+      process_id: "toy_assembly"
+      flow_role: "Actual workshop consumables and packaging"
+      record_type: "Supplier and stock ledger"
+      raw_fields: "Material identity, job and batch, actual measured issue and return, opening and closing stock, net quantity and tare, retained quantity, packaging and owner"
+      collection_method: "Identify each actual consumed formulation and packaging article against supplier and job records. Weigh or reconcile traceable stock issues, retained amounts and usable returns."
+      unit: "kg"
+      frequency: "Each issue, movement, return and stock closure"
+      temporal_coverage: "Matched checkout, use, return and carryover"
+      site_scope: "Workshop stores, benches and in-boundary packing"
+      aggregation_rule: "Sum each material by article, job and actual disposition. Count only the amount attributable to the cohort."
+      quality_evidence: "Supplier evidence, traceable weights or stock records, documented source and disposition"
+    - protocol_id: cp_ball_diff_grease
+      process_id: "toy_assembly"
+      flow_role: "Compatible manufacturer-specified Tamiya 53042 grease"
+      record_type: "Build specification, supplier and issue ledger, tared weighing and residue register"
+      raw_fields: "Work order, compatible differential and specification revision, supplier item and lot, owner or workshop source, tared mass issued and usable returns, grease retained on the car, remaining stock or work in progress, segregated residue, other documented fate and receiver"
+      collection_method: "Verify item 53042 against the actual issue and accepted build. Use tared issue or before-and-after weighing and follow the retained and residual amounts. Distinguish shop issue from grease supplied with the owner kit. Link actual waste to the first documented disposition."
+      unit: "kg"
+      frequency: "Each issue, application, usable return, residue transfer and stock reconciliation"
+      temporal_coverage: "Matched first assembly and attributable rework through each verified fate"
+      site_scope: "Workshop stores, assembly bench and identified waste handling points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Manufacturer specification, job-linked lot and issue evidence, suitable verified scale and tare, stock and confirmed disposition records"
+    - protocol_id: cp_fates
+      process_id: "toy_assembly"
+      flow_role: "Unused returns, failed goods, wastes and observed releases"
+      record_type: "Custody return and waste/discharge register"
+      raw_fields: "Job, object, material and lot IDs, owner, mass and tare, pending stock, recipient, fate, treatment records, sampling result and compartment where applicable"
+      collection_method: "Join actual generation and storage to receipt by the owner, receiver or treatment operation. Distinguish reuse or held stock from managed waste. Identify and independently measure attributable direct releases where present."
+      unit: "item, kg"
+      frequency: "Each movement, disposition and cohort close, plus sampling if evidenced"
+      temporal_coverage: "Matched generation, any storage and first verified disposition"
+      site_scope: "Workshop stock and waste points and evidenced receiving destinations"
+      aggregation_rule: "Reconcile each material and fate, including stock change. Preserve unknown receivers or treatments as coverage gaps."
+      quality_evidence: "Scale and sampling coverage, transfer receipt, treatment or owner confirmation, and material balance"
+  calculation_rules:
+    - id: accepted_jobs
+      applies_to: "toy_assembly_service"
+      rule: "Q is the count of distinct toy cars with a first qualifying independent pass, unconditional acceptance, actual handback, continuing title and a settled separate assembly fee for the same eligible job. Later settlement confirms the original qualifying gate date. If Q is zero, retain reported burdens and exceptions without a per-service result."
+      inputs:
+        - cp_custody
+        - cp_release
+      output: "Q in item and identified first handbacks"
+      source_ids:
+        - unsd-cpc3-2025
+        - res-new-build
+        - mindock-builds
+        - sho-room-builds
+    - id: custody_balance
+      applies_to: "Physical material accounts"
+      rule: "For each actual material reconcile opening stock and work in progress plus external receipts to completed transfers, unused or rejected returns, actual disposed or released quantities, and closing stock and work in progress. Count internal movements and reissues once, include retained consumables, account separately for packaging and temporary batteries, and disclose the difference and measurement uncertainty."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_test
+        - cp_consumables
+        - cp_fates
+      output: "Net kg by physical fate and balance difference"
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+    - id: shared_electricity
+      applies_to: "grid_electricity_in"
+      rule: "For the same meter scope and intervals, use attributable direct supply plus defensibly assigned shares of the measured shared remainder. Reconcile direct, shared, unrelated and unidentified amounts to total measured supply. A separate inner check meter or already metered charge cannot be added to that supply again."
+      inputs:
+        - cp_electricity
+        - cp_test
+      output: "Attributable workshop supply in kWh and unresolved remainder"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: test_electricity
+      applies_to: "Pre-release test-energy account"
+      rule: "Report independently measured check energy and its measured boundary by event, including attributable retests. For the supply inventory, use measured source-side energy once, including charge already in workshop supply only there. Track separately documented external supply or battery energy issued across the boundary in its own source account without adding both discharge and replenishment. A capacity label, unverified change of charge state or observed test duration cannot substitute for missing energy."
+      inputs:
+        - cp_test
+        - cp_electricity
+        - cp_release
+      output: "Measured check energy and its coverage, with identifiable nonoverlapping supply quantities by source"
+      source_ids:
+        - wpl-build-check
+        - ghg-protocol-product-2011
+    - id: ball_diff_grease_balance
+      applies_to: "tamiya_53042_ball_diff_grease_in, discarded_tamiya_53042_ball_diff_grease"
+      rule: "For the matched cohort subtract usable returns and unused closing stock from attributable shop issue, including any associated issue carried into the cohort. Reconcile net consumed grease to retained grease, separately discarded grease and other documented fates. Track pending work separately through its eventual cohort and report unexplained differences. Use the reconciled input and measured separately discarded output in A_i / Q."
+      inputs:
+        - cp_ball_diff_grease
+        - cp_fates
+        - accepted_jobs
+      output: "Attributable input and separate waste in kg per reference flow"
+      source_ids:
+        - tamiya-ball-diff-grease-53042
+        - ghg-protocol-product-2011
+    - id: normalize_exchange
+      applies_to: "All non-reference inventory rows"
+      rule: "For each atomic exchange, reconcile the attributable amount A_i in its original numerator unit for the selected workshop, route and release cohort. Report A_i / Q once when Q is positive. Include matched rework and defensibly assigned failures, and preserve open jobs and incompletely attributed amounts in their separate accounts."
+      inputs:
+        - accepted_jobs
+        - custody_balance
+        - shared_electricity
+        - test_electricity
+        - cp_consumables
+        - cp_fates
+      output: "Quantity of each exchange per accepted service item"
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "Fee, continuing title and first accepted handback"
+      requirement: "Tie the owner, actual fee settlement, unassembled new intake, complete first assembly and an independent check to a unique accepted car. Investigate repeated IDs, missing terms, unclosed holds, and unmatched or conditional receipt."
+      evidence: "Joined signed terms, itemized invoice and settlement, receipt and custody log, independent check and recipient acceptance"
+    - id: dq_physical
+      applies_to: "Materials, failures and fates"
+      requirement: "Reconcile scale and tare verification, opening and closing stock, custody, retained mass, parts consumed in rework, dispositions and included batteries within the measured coverage. Declare mass measurement uncertainty, missing destinations and uncertainty in any assigned loss pool."
+      evidence: "Scale, stock, rework, custody, authorization and receiver evidence and reconciled balance"
+    - id: dq_energy
+      applies_to: "Workshop supply, first checks and repeat checks"
+      requirement: "Verify the relevant period and meter coverage, independently measured check values, any overlapping recharge and justified attribution drivers. Mark unsourced or unsplit energy and separate it from evidenced zero."
+      evidence: "Verified meter and readings, test-event record, matched time window and energy reconciliation"
+    - id: dq_native
+      applies_to: "Native identities and use of results"
+      requirement: "Resolve actual native service and material exchange identities and their property and unit support before definitive machine-linked reporting. Disclose incomplete measurements, justified exclusions and material uncertainty."
+      evidence: "Native verification, source evidence and complete coverage account per inventory row"
+validation_rules:
+  - rule_id: v_eligibility
+    applies_to: "Work order, ownership and fee"
+    rule: "Require a new unassembled customer-owned kit, the same owner's principal components and completed article, an actual separate manufacturing fee, and an eligible conventional electric toy configuration. Check every link against the same job evidence and exclude unsupported jobs."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-3240
+      - res-new-build
+      - mindock-builds
+      - sho-room-builds
+  - rule_id: v_gate_count
+    applies_to: "toy_assembly_service"
+    rule: "Reproduce the count from unique car IDs, the independent pass, closed exceptions and actual owner or authorized acceptance and handback. Verify the payment link and original gate date. Require positive Q and a 1 item service reference. Retain a separate physical custody register."
+    source_ids:
+      - unsd-cpc3-2025
+      - sho-room-builds
+      - wpl-build-check
+  - rule_id: v_inventory
+    applies_to: "Matched quantities and batteries"
+    rule: "Recalculate selected normalized rows, reconcile electricity once, and trace incorporated battery, returned test battery and check-energy accounts separately. Reconcile custody, work in progress, failures and actual first disposition. Material unknown masses, statuses, identities, unresolved attribution or treatment require an incomplete result."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: v_ball_diff_grease
+    applies_to: "tamiya_53042_ball_diff_grease_in, discarded_tamiya_53042_ball_diff_grease"
+    rule: "For an applicable job verify compatibility, actual issue, ownership and the measured balance. Confirm the waste is separately segregated and trace pending stock. Count kit coverage and mixed waste only on their documented bases. Identify any material unexplained difference as incomplete evidence."
+    source_ids:
+      - tamiya-ball-diff-grease-53042
+      - ghg-protocol-product-2011
+  - rule_id: v_claim
+    applies_to: "Downstream interpretation"
+    rule: "Limit interpretation to measured assembly and associated checks through handback. Keep full toy LCA, operating use, regulatory product certification and numerical estimates for unmeasured jobs outside the dataset claim."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "Gate-to-gate foreground inventory for a separately paid complete new toy car assembly under continuing customer title, from workshop receipt through first independent inspection and accepted handback."
+  downstream_use: "Link the service item to matched physical car and owner-material records for a complete product model. Link owner materials and recorded disposition burdens once."
+  allowed_use: "The same first physical assembly route, declared conventional electric configuration, eligible ownership and fee, independently checked complete output, and documented site and period."
+  excluded_use: "Retail, transport beyond the gate, full toy LCA, incomplete or previously assembled inputs, repair and upgrades, installation at the owner's site, software and network functions, operating instructions, and safety or performance certification."
+  required_metadata: "Site, period, order and toy IDs, title and payment evidence, configuration and battery accounts, independent check and acceptance, handback and exceptions, valid service denominator and measured exchange bases, material fates and energy attribution."
+  required_quality_disclosure: "Intake and handback coverage, unverified identities, treatment and energy coverage, metering and weighing uncertainty, unresolved measurements and quantities, and allocated or unattributed shared burdens and failed work."
+  update_trigger: "Change in ownership, billing, incoming or accepted state, battery disposition or supply, gate, workshop measurement, waste route, or exchange identity."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 193, 466–471, 473 and 485](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Incoming goods context for scale-model assembly kits, Division 88 physical inputs, ownership and separate fee, and 88906 reference to the general manufacturing services note."
+  - id: "unsd-isic4-3240"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4 class 3240](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/3240)"
+    used_for: "Recognizes manufacture of scale and recreational models and distinguishes software activity from toy manufacturing."
+  - id: "res-new-build"
+    type: "literature"
+    reference: "[RES Concepts, Uncle Jerry's Speed Shop, New Kit Build Service](https://www.resconcepts.us/uncle-jerrys-speedshop-new-kit-build)"
+    used_for: "Distinct paid new-kit assembly and customer shipment of the new kit. The offer also permits additional parts and custom work."
+  - id: "mindock-builds"
+    type: "literature"
+    reference: "[J-Mindock IT Geek, RC Car Custom Builds & Repairs](https://mindock-it-geeks.netlify.app/rc-builds)"
+    used_for: "Independent ground-up assembly with the customer's full kit and required components. Uses individualized quotes for work and provides broader services outside this profile."
+  - id: "sho-room-builds"
+    type: "literature"
+    reference: "[SHO-Room, RC car assembly service, 15 July 2025](https://note.com/enjoy_rc_life/n/n46c8ca52938e)"
+    used_for: "Independently published charges and owner-supplied kit and parts, contracted fee, physical supply workflow, and payment after completion followed by delivery. Includes work beyond this profile."
+  - id: "wpl-build-check"
+    type: "literature"
+    reference: "[WPL RC Official Store, Build For You Service](https://www.wpl-rc.com/products/build-for-you-service)"
+    used_for: "Separate per-car service charge and production checks before packing within a combined purchase offer. Supports physical checking context only."
+  - id: "tamiya-ball-diff-grease-53042"
+    type: "literature"
+    reference: "[Tamiya, Ball Diff Grease, item 53042 and compatibility list](https://www.tamiya.com/english/products/53042/index.html)"
+    used_for: "Manufacturer product identity, purpose and chassis compatibility, including F103GT. Use the actual full build specification to establish applicability and workshop measurements for quantities."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Boundary, site data quality, subdivision, causal allocation and uncertainty principles adapted to the workshop service."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:84e768b5250e7f2994b65710fa76310745c5c64f12a4bec5b9c40402466e2cab"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8195"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8195
+          line: 63
+          column: 1
+        end:
+          offset: 11863
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A workshop receives a new, previously unassembled toy car kit and all required new principal components from their documented owner under an eligible separate physical assembly order. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | A narrower games and toys manufacturing service performed on a customer's new physical inputs. The completed electric toy car remains in the owner's title. |\n| recursive_input_rule | Keep internal moves, checks, retries and replacement parts within the original job until release or documented reassignment. Carry the related quantity and burden once to the receiving job. A separately completed car cannot be accepted as an input under this PCR. |\n| upstream_dataset_requirement | Use the owner kit, separately supplied parts, and finished car quantities as a custody schedule in the fee service. Link owner materials and associated losses once in the full toy model and add the matching workshop service. Include upstream burdens for operator supplies actually consumed and assign verified treatment once across the linked models. |\n| disclosure | Report custody, title and fee evidence, shop and period, configuration and battery status, first independent inspection, acceptance and handback, exceptions and attribution, and measurement coverage and actual residual fates. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake_title | toy_assembly | Match actual title and receipt for the new kit and separately supplied principal parts to the signed order and separately billed physical assembly service. Include receiving, verification, staging and handling attributable to that job. Verify continuing title to the complete car and identify the custodian at each boundary movement. Exclude mixed title or bundled goods and service where the eligible job cannot be demonstrated. | unsd-cpc3-2025, res-new-build, mindock-builds, sho-room-builds |\n| b_first_handoff | toy_assembly_service | Include physical assembly, recorded supplies and electricity, independent physical completeness and basic functional review, and attributable correction before first release. A checker independent of the assembly records the outcomes and closes each hold. Count only the complete car with dated owner or authorized acceptance and actual handback at the workshop boundary. For separately arranged outbound transport, documented transfer into the authorized recipient's custody may be the handback. Hold conditional dispatch or unverified acceptance outside the denominator. | unsd-cpc3-2025, sho-room-builds, wpl-build-check |\n| b_battery_boundary | toy_assembly | Record identities and disposition for any incorporated owner battery and for any separately returned test battery. Assign measured attributable production and check electricity to the job. Track physical battery custody and test electricity independently. Document evidence of zero or missing measurement and record any external supply at its actual boundary. Keep subsequent recreational use outside the gate. | wpl-build-check, ghg-protocol-product-2011 |\n| b_residual_disposition | toy_assembly | Distinguish unused stock and owner returns, incomplete or failed work, confirmed reuse, waste and directly released substances. Close with the first verified physical disposition or keep it open with measured or outstanding stock. Include attributable on-site handling and assigned treatment once. Exclude outbound carriage and post-handoff activity. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 77
+          text: "# Fee-based first assembly of new electric toy cars from customer-owned kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8195
+              line: 63
+              column: 1
+            end:
+              offset: 8216
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26206"
+      family: "allocation"
+      span:
+        start:
+          offset: 26206
+          line: 345
+          column: 1
+        end:
+          offset: 28052
+          line: 353
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Electricity, supplies and shared operations | Use direct job measurements and subdivide the workshop account first. For the residual shared meter in each matched interval, allocate only the attributable share using an observed physical demand driver such as metered loads and linked occupation intervals. Document setup, shared lighting and idle use as attributable, unrelated or unassigned. Reconcile those shares with the supply total. Disclose any material unresolved remainder and the sensitivity to defensible alternative assignments. | ghg-protocol-product-2011 |\n| a_custody | Completed toy, returns, reuse and wastes | Assign attributable conversion burdens to the fee service. Treat the complete toy, incorporated owner material and usable returns as custody records. Apply no co-product allocation or substitution credit to a custody transfer, reissued part or assumed future recovery. Track actual ownership and fate. If a distinct saleable co-product is demonstrated, first subdivide its process and justify any remaining allocation in a separate documented case. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_failures | Acceptance cohort and unsuccessful production | Include all attempts and pre-release checks of ultimately accepted cars once. Link attributable failed work and consumed amounts to causal work orders or a documented homogeneous loss pool. Track open work in progress to its own eventual cohort, carrying previously measured burdens only once. Keep cancellations, unrelated jobs and failures that cannot be assigned in separate disclosed accounts. Exclude their counts from Q and disclose material unattributed burdens before publishing a result. | ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 77
+          text: "# Fee-based first assembly of new electric toy cars from customer-owned kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26206
+              line: 345
+              column: 1
+            end:
+              offset: 26246
+              line: 345
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_41122"
+      family: "validation"
+      span:
+        start:
+          offset: 41122
+          line: 387
+          column: 1
+        end:
+          offset: 43197
+          line: 397
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligibility | Work order, ownership and fee | Require a new unassembled customer-owned kit, the same owner's principal components and completed article, an actual separate manufacturing fee, and an eligible conventional electric toy configuration. Check every link against the same job evidence and exclude unsupported jobs. | unsd-cpc3-2025, unsd-isic4-3240, res-new-build, mindock-builds, sho-room-builds |\n| v_gate_count | toy_assembly_service | Reproduce the count from unique car IDs, the independent pass, closed exceptions and actual owner or authorized acceptance and handback. Verify the payment link and original gate date. Require positive Q and a 1 item service reference. Retain a separate physical custody register. | unsd-cpc3-2025, sho-room-builds, wpl-build-check |\n| v_inventory | Matched quantities and batteries | Recalculate selected normalized rows, reconcile electricity once, and trace incorporated battery, returned test battery and check-energy accounts separately. Reconcile custody, work in progress, failures and actual first disposition. Material unknown masses, statuses, identities, unresolved attribution or treatment require an incomplete result. | ghg-protocol-product-2011 |\n| v_ball_diff_grease | tamiya_53042_ball_diff_grease_in, discarded_tamiya_53042_ball_diff_grease | For an applicable job verify compatibility, actual issue, ownership and the measured balance. Confirm the waste is separately segregated and trace pending stock. Count kit coverage and mixed waste only on their documented bases. Identify any material unexplained difference as incomplete evidence. | tamiya-ball-diff-grease-53042, ghg-protocol-product-2011 |\n| v_claim | Downstream interpretation | Limit interpretation to measured assembly and associated checks through handback. Keep full toy LCA, operating use, regulatory product certification and numerical estimates for unmeasured jobs outside the dataset claim. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 245
+              line: 9
+              column: 1
+            end:
+              offset: 321
+              line: 9
+              column: 77
+          text: "# Fee-based first assembly of new electric toy cars from customer-owned kits"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 41122
+              line: 387
+              column: 1
+            end:
+              offset: 41144
+              line: 387
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake_title"
+      identity_kind: "explicit"
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 9727
+          line: 78
+          column: 1
+        end:
+          offset: 10257
+          line: 78
+          column: 531
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_first_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 10258
+          line: 79
+          column: 1
+        end:
+          offset: 10926
+          line: 79
+          column: 669
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_battery_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 10927
+          line: 80
+          column: 1
+        end:
+          offset: 11422
+          line: 80
+          column: 496
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_residual_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 11423
+          line: 81
+          column: 1
+        end:
+          offset: 11861
+          line: 81
+          column: 439
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_26206"
+      source_span:
+        start:
+          offset: 26319
+          line: 349
+          column: 1
+        end:
+          offset: 26908
+          line: 349
+          column: 590
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_26206"
+      source_span:
+        start:
+          offset: 26909
+          line: 350
+          column: 1
+        end:
+          offset: 27460
+          line: 350
+          column: 552
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_failures"
+      identity_kind: "explicit"
+      unit_id: "normative_26206"
+      source_span:
+        start:
+          offset: 27461
+          line: 351
+          column: 1
+        end:
+          offset: 28050
+          line: 351
+          column: 590
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_41122"
+      source_span:
+        start:
+          offset: 41217
+          line: 391
+          column: 1
+        end:
+          offset: 41629
+          line: 391
+          column: 413
+    - pointer: "/validation_rules/1"
+      rule_id: "v_gate_count"
+      identity_kind: "explicit"
+      unit_id: "normative_41122"
+      source_span:
+        start:
+          offset: 41630
+          line: 392
+          column: 1
+        end:
+          offset: 42003
+          line: 392
+          column: 374
+    - pointer: "/validation_rules/2"
+      rule_id: "v_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_41122"
+      source_span:
+        start:
+          offset: 42004
+          line: 393
+          column: 1
+        end:
+          offset: 42431
+          line: 393
+          column: 428
+    - pointer: "/validation_rules/3"
+      rule_id: "v_ball_diff_grease"
+      identity_kind: "explicit"
+      unit_id: "normative_41122"
+      source_span:
+        start:
+          offset: 42432
+          line: 394
+          column: 1
+        end:
+          offset: 42889
+          line: 394
+          column: 458
+    - pointer: "/validation_rules/4"
+      rule_id: "v_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_41122"
+      source_span:
+        start:
+          offset: 42890
+          line: 395
+          column: 1
+        end:
+          offset: 43195
+          line: 395
+          column: 306
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 8195
+          line: 63
+          column: 1
+        end:
+          offset: 8216
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8195"
+      source_span:
+        start:
+          offset: 8244
+          line: 67
+          column: 1
+        end:
+          offset: 9654
+          line: 74
+          column: 243
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26206"
+      source_span:
+        start:
+          offset: 26206
+          line: 345
+          column: 1
+        end:
+          offset: 26246
+          line: 345
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_41122"
+      source_span:
+        start:
+          offset: 41122
+          line: 387
+          column: 1
+        end:
+          offset: 41144
+          line: 387
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:84e768b5250e7f2994b65710fa76310745c5c64f12a4bec5b9c40402466e2cab"
+  generated_content_sha256: "sha256:18e64ed56e9548aa22055f7a19d786a6f17d5632661a75b3125471f46793eff0"

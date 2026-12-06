@@ -1,10 +1,1038 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86154"
-  title: "Support services to aquaculture"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-aquaculture"
+  classification_refs: "CPC 3.0 Support services to aquaculture, narrower scope. See the manifest and unsd-cpc3-2025."
+  covered_products: "Separately contracted mechanical cleaning of an identified section of an existing non-biocidal net while attached to its farm enclosure."
+  excluded_products: "Full aquaculture operation, capture fisheries support, detached land-based washing, new net supply or installation, asset repair or replacement, independent inspections, chemical treatment, disinfection and biological treatment."
+  representative_product: "The accepted environmental inventory basis for an in-place cleaning service on a measured net section under one farm work order."
+  production_route: "Service order and asset identification, attributable mobilization and work, verification of covered area, and the first customer acceptance."
+  market_state: "The net stays attached and in the customer's control. The service is delivered at first recorded acceptance at the named facility."
+functional_unit:
+  what: "Complete separately contracted in-place mechanical cleaning of an identified section of a non-biocidal aquaculture net."
+  how_much: "Service for 1 m2 of verified, uniquely covered and first accepted net surface area."
+  how_well: "Meet the work order's section, coverage and completion criteria, with linked pre-work and acceptance records for that section."
+  how_long_or_cycle: "From attributable work-order mobilization to the first documented customer acceptance, including linked pre-acceptance rework."
+  reference_flow_link: "net_cleaning_service"
+system_boundary:
+  rules:
+    - rule_id: b_order_gate
+      applies_to: "net_cleaning_job"
+      rule: "Include attributable mobilization, setup, contracted on-site work, activity for checking and documenting acceptance, and pre-acceptance rework. Attach related demobilization and documented residual handoff and downstream treatment burdens to the order when attributable. The service output gate is first documented customer acceptance."
+      source_ids:
+        - unsd-cpc3-2025
+        - ssf-dunstaffnage-eiar
+    - rule_id: b_customer_asset
+      applies_to: "existing net and fish farm"
+      rule: "Record customer asset identity and granted access as context and keep the net attached and customer-controlled. Exclude existing enclosure and net mass as service input or output exchanges. Separate unrelated farm work and subsequent maintenance orders from the measured cleaning job."
+      source_ids:
+        - unsd-cpc3-2025
+        - ssf-dunstaffnage-eiar
+        - scot-net-washing-2024
+    - rule_id: b_residual_fates
+      applies_to: "ordinary residuals"
+      rule: "Trace separately collected ordinary wet solids and separately retained washwater to their actual custody and receiving record. Record direct releases only with supported quantity, constituent identity and receiving compartment. Document an unresolved route or quantity explicitly. Neither standing surface material nor the difference between two condition observations quantifies a release."
+      source_ids:
+        - scot-net-washing-2024
+        - ec-netwash
+        - sintef-net-condition-2012
+boundary_abstraction:
+  declared_starting_condition: "A separately identifiable work order and mapped area on an existing non-biocidal net attached to an enclosure at the named farm, with asset and pre-work condition records."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower scope within CPC 3.0 support services to aquaculture. The contractor delivers a particular net-cleaning job."
+  recursive_input_rule: "Keep the existing net, enclosure and earlier maintenance history as starting-condition evidence. Reference each actual subcontracted component once and check overlaps with its measured foreground inputs."
+  upstream_dataset_requirement: "Link attributable purchased utilities, actual consumables, attributable transport and evidenced residual transport and treatment. Keep original net production and the farm's general operations in their own product system."
+  disclosure: "Record site, enclosure, section, order, net status and asset control, route, observation interval, geometry, linked coverage and acceptance, attributable travel and utilities, rework, residual custody and the inventory gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract mechanical cleaning of in-place aquaculture net sections"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-19da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-18da-a746-0800200c9a66"
+  reference_unit: "m2"
+  required_qualifiers:
+    - "Work order and contractor role"
+    - "farm and enclosure IDs"
+    - "net and section IDs"
+    - "existing attached non-biocidal net evidence"
+    - "as-installed net-surface geometry and area convention"
+    - "pre-work condition"
+    - "dated coverage evidence"
+    - "acceptance criteria and first accepted area and record"
+    - "observation period"
+    - "work and rework coverage"
+    - "shared-resource attribution"
+    - "ordinary residual custody and fate"
+    - "evidence gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_area
+    applies_to: "net_cleaning_service"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "m2"
+    rule: "For each first accepted section determine its single-face surface area along the installed net. Use measured boundaries or an as-installed measured geometry confirmed against the completion record. The area is the panel envelope including mesh openings. Exclude gaps outside the panel, unworked or rejected areas, and duplicate or overlapping coverage within the same job. Count a physical section once even where work is verified from both sides. [ssf-dunstaffnage-eiar; sintef-net-condition-2012]"
+  - id: area_traceability
+    applies_to: "section geometry and coverage"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "m2"
+    rule: "Keep the measured dimensions or area, original units, shape and calculation, section boundary revision, coverage record, uncertainty and approval. If only a nominal enclosure area, machine run time or unverified track is available, withhold the area-normalized result."
+  - id: site_quantities
+    applies_to: "attributable resource inputs and actual residuals"
+    required_property_ref:
+      name: "Native exchange property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Keep original readings and convert once. Where needed convert kWh to MJ by multiplying by 3.6, and L to m3 by dividing by 1000. Use documented density at the applicable basis for volume-to-mass conversion. For wet solids use measured gross mass less measured container tare."
+  - id: matched_service_basis
+    applies_to: "all inventory"
+    required_property_ref:
+      name: "Native exchange property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Normalize each attributable native-unit quantity A_i to the same positive first accepted area Q in m2. Keep open jobs, failed attempts, repeated work and confirmed zero quantities identifiable."
+process_map:
+  - id: net_cleaning_job
+    name: "Contract in-place net cleaning and acceptance"
+    inclusion: "required"
+    inclusion_condition: "Separately contracted mechanical work order at the declared farm with a mapped existing attached non-biocidal net section and verifiable first accepted area."
+    role: "foreground"
+    quantitative_reference: "net_cleaning_service"
+process_inventory:
+  - id: net_cleaning_job
+    label: "Contract in-place net cleaning and acceptance"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use synchronized job-period readings for identifiable grid supply. Assign shared use by supported demand data and record self-generated power separately in the activity ledger."
+          amount:
+            expression: "Attributable measured use A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-primary-data
+            ranges: []
+        - row_id: marine_diesel
+          role: "Marine diesel supplied for dedicated or shared assets"
+          name: "Marine diesel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use attributable upstream fuel supply for evidenced service travel and work, including actual burned mass and independently evidenced attributable unburned loss once. Record actual burn and loss fate separately. Separate equipment and vessel entries in the ledger. When an external carrier's dataset already includes fuel, inventory the carrier service once."
+          amount:
+            expression: "Attributed actual marine diesel burned and independently evidenced attributable unburned losses in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-primary-data
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: tap_water
+          role: "Supplied tap water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include documented tap water consumed for in-scope work when supplied. Account separately for any actual water abstraction whose source and volume are documented. Preserve the distinction between supply, retained washwater and unmeasured circulation."
+          amount:
+            expression: "Attributable measured supply A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-primary-data
+            ranges: []
+        - row_id: synthetic_ester_hydraulic_fluid_in
+          role: "Synthetic ester hydraulic fluid for included cleaning equipment"
+          name: "Synthetic ester hydraulic fluid for included cleaning equipment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only actual documented synthetic ester hydraulic fluid used in a separately identified cleaning or supporting hydraulic circuit, attributable to the original job. Verify actual grade and issue records. Other verified formulations need their own identity. Exclude unused carryover and duplicate supply already in equipment-service data."
+          amount:
+            expression: "Attributed supplied hydraulic fluid kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_job_hydraulic
+              source_ids:
+                - ssf-dunstaffnage-eiar
+                - epa-hydraulic-fluid-types
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: withdrawn_seawater
+          role: "Actual seawater abstraction"
+          name: "Seawater abstracted from a marine water body"
+          flow_type: "elementary"
+          property_unit: "Volume / m3"
+          description: "Account for seawater abstraction when the source, withdrawal record and measured external withdrawal volume are evidenced. Distinguish the measured external withdrawal from internal recirculation, ambient water and unmeasured amounts."
+          amount:
+            expression: "Attributable measured withdrawal A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ssf-dunstaffnage-eiar
+                - ec-pef-primary-data
+            ranges: []
+    outputs:
+      product:
+        - row_id: net_cleaning_service
+          role: "Accepted in-place net cleaning service"
+          name: "Contract mechanical cleaning of in-place aquaculture net sections"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Use the first verified acceptance of unique service coverage on the existing attached net. The work record is evidence of the service."
+          amount:
+            expression: "1 m2"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - ssf-dunstaffnage-eiar
+            ranges: []
+      waste:
+        - row_id: wet_net_residue
+          role: "Separately retained wet net-cleaning solids"
+          name: "Wet aquaculture net-cleaning solids sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only ordinary wet solids physically retained and delivered to a documented receiver. Record wet condition, tare, lot and recipient. Keep temporary stock visible until the handoff is evidenced."
+          amount:
+            expression: "Attested wet net solids mass A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-netwash
+                - scot-net-washing-2024
+            ranges: []
+        - row_id: retained_washwater
+          role: "Separately retained net-cleaning wastewater"
+          name: "Aquaculture net-cleaning wastewater sent for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use evidenced volume of separately retained liquid consigned to treatment. Exclude liquid already counted within the wet solids mass and reconcile the transfer with the receiver."
+          amount:
+            expression: "Attested transferred volume A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - scot-net-washing-2024
+            ranges: []
+        - row_id: spent_synthetic_ester_hydraulic_fluid
+          role: "Spent synthetic ester hydraulic fluid transferred to a receiver"
+          name: "Spent synthetic ester hydraulic fluid transferred to a receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include actual separately collected used fluid withdrawn from attributable equipment in service scope and delivered to a verified receiver. Keep retained fluid, recovered stock, mixed washwater, and any separately demonstrated environmental loss disjoint. Use only the actual mass and verified formulation."
+          amount:
+            expression: "Attributed terminal spent hydraulic fluid kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_job_hydraulic
+              source_ids:
+                - ssf-dunstaffnage-eiar
+                - epa-hydraulic-fluid-types
+            ranges: []
+      elementary:
+        - row_id: carbon_dioxide_fossil_air
+          role: "Fossil carbon dioxide from included net-cleaning fuel combustion"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Where in-boundary fossil fuel combustion is evidenced, use a supported job-attributable measurement or a reviewed fuel-specific emission factor with the same quantity basis. Keep combustion distinct from the upstream fuel supply dataset and exclude emissions already included in a modeled subcontracted service."
+          amount:
+            expression: "Evidenced attributable fossil carbon dioxide mass A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: carbon_dioxide_biogenic_air
+          role: "Biogenic carbon dioxide from included net-cleaning fuel combustion"
+          name: "Biogenic carbon dioxide from included net-cleaning fuel combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only documented biogenic carbon in the actual fuel combusted and matched component factors or origin-resolved measurement. Keep fossil, measured combined and separately included parts disjoint. Unverified composition or origin is unresolved."
+          amount:
+            expression: "Attributed kg of direct biogenic fuel CO2 / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_flows
+              source_ids:
+                - ipcc-mobile-combustion
+                - epa-net-cleaning-mobile
+            ranges: []
+        - row_id: combustion_methane_air
+          role: "Methane from included net-cleaning combustion sources"
+          name: "Methane from included net-cleaning combustion sources"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual engine class, grade and controls with an applicable activity factor or measured mass. Distinguish propulsion from separate equipment. Preserve documented carbon-origin coverage and do not assign a blend methane origin from volume ratios. Keep biological sources separate."
+          amount:
+            expression: "Attributed direct combustion CH4 kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_flows
+              source_ids:
+                - ipcc-mobile-combustion
+                - epa-net-cleaning-mobile
+                - ipcc-net-cleaning-stationary
+            ranges: []
+        - row_id: combustion_nitrous_oxide_air
+          role: "Nitrous oxide from included net-cleaning combustion sources"
+          name: "Nitrous oxide from included net-cleaning combustion sources"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use supported emission measurements or applicable fuel, equipment, controls and duty-dependent factors. Keep air mass and actual engine source separate from water or biological processes."
+          amount:
+            expression: "Attributed direct combustion N2O kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_flows
+              source_ids:
+                - ipcc-mobile-combustion
+                - epa-net-cleaning-mobile
+                - ipcc-net-cleaning-stationary
+            ranges: []
+        - row_id: net_cleaning_suspended_solids_to_sea
+          role: "Attributable suspended solids released directly to marine water"
+          name: "Attributable suspended solids released directly to marine water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only separately evidenced dry suspended solids mass directly released from the covered job, with compatible marine compartment and measured source load. Keep captured solids, retained liquids and open-water background distinct. Net condition observations or ambient particle-volume readings cannot establish a released dry mass."
+          amount:
+            expression: "Attributed measured direct suspended solids dry kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_flows
+              source_ids:
+                - ec-netwash
+                - elsheshtawy-net-cleaning-particles
+            ranges: []
+allocation_rules:
+  - rule_id: a_exclusive_job
+    applies_to: "net_cleaning_job"
+    rule: "Assign directly attributable transport, utilities, materials, verification and linked rework to the work order. Keep the existing net and fish out of the service's output and allocation basis."
+    source_ids:
+      - unsd-cpc3-2025
+      - ssf-dunstaffnage-eiar
+  - rule_id: a_shared_use
+    applies_to: "shared travel, equipment and metering"
+    rule: "Subdivide by job, leg, meter or operating interval where records allow. For a shared total use a measured causal driver, such as actual fuel by trip leg or metered electrical demand by job. Use operating time only where comparable loads are evidenced and test the effect of that assumption. Reconcile shares to the shared total and disclose remaining gaps."
+    source_ids:
+      - ssf-dunstaffnage-eiar
+  - rule_id: a_residual_custody
+    applies_to: "ordinary residual handoff"
+    rule: "Treat retained ordinary materials as waste when transferred for waste management. Use actual custody and treatment receipts. Any claimed co-product or downstream substitution requires separate verified use, market and burden accounting and an independently reviewed scope before use."
+    source_ids:
+      - scot-net-washing-2024
+      - ec-netwash
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_geometry
+      process_id: "net_cleaning_job"
+      flow_role: "work-order scope and measured geometry"
+      record_type: "Order, net asset record and section map"
+      raw_fields: "Farm, contractor and work order, enclosure and net IDs, non-biocidal status document, attached state, section boundary and revision, as-installed dimensions and shape, original unit, limitations and pre-work condition"
+      collection_method: "Join the work order and asset record. Confirm the section envelope against observed geometry or a measured as-installed plan and preserve an auditable area calculation."
+      unit: "m, m2, date/time"
+      frequency: "Each order and section geometry revision"
+      temporal_coverage: "Pre-work geometry through the final relevant coverage revision"
+      site_scope: "Identified farm, enclosure and attached net section"
+      aggregation_rule: "Register each section once per geometry revision and retain the version used to verify first accepted coverage."
+      quality_evidence: "Work order, procurement or asset record, measured dimensions or plan, geometry method and uncertainty"
+    - protocol_id: cp_acceptance
+      process_id: "net_cleaning_job"
+      flow_role: "delivered service area and rework"
+      record_type: "Coverage, exception and acceptance ledger"
+      raw_fields: "Job, event and section IDs, map revision, date, covered area, uncovered or rejected parts, rework link, criteria and approver, first acceptance record"
+      collection_method: "Reconcile recorded work with the exact mapped section, confirm covered and accepted geometry, and join any retry to its original work order."
+      unit: "m2, date/time"
+      frequency: "Each attempt, recheck and first acceptance"
+      temporal_coverage: "All work attempts for the declared cohort, including unfinished work and separate dated future orders"
+      site_scope: "Same farm and net section as work order"
+      aggregation_rule: "Sum the union of accepted areas within each job and then sum eligible jobs. Retain failed and duplicate events only in the work and cost records."
+      quality_evidence: "Versioned map, work and incident logs, signed or traceable electronic acceptance, exception notes"
+    - protocol_id: cp_power_water
+      process_id: "net_cleaning_job"
+      flow_role: "purchased electricity, supplied water and measured seawater abstraction"
+      record_type: "Meter and service resource ledger"
+      raw_fields: "Work-order and branch IDs, source records, start and end readings and timestamps, interval coverage, water source and withdrawal type, shared total and attribution driver"
+      collection_method: "Join attributable meters to work intervals, reconcile branch and supply totals and relate shared demand to evidenced job activity."
+      unit: "kWh, m3, h"
+      frequency: "Each attributable meter interval and source change"
+      temporal_coverage: "Setup, work, verification and linked rework for the matched cohort"
+      site_scope: "Farm equipment and attributable support assets"
+      aggregation_rule: "Sum direct measurements and supported shared allocations by resource. Keep supplied water separate from any actual abstraction and from internal circulation."
+      quality_evidence: "Meter check, raw readings and times, invoices, activity and allocation logs"
+    - protocol_id: cp_travel_fuel
+      process_id: "net_cleaning_job"
+      flow_role: "fuel use and service travel"
+      record_type: "Fuel issue, transport and work logs"
+      raw_fields: "Work order, asset and leg IDs, mode, origin and destination, distance, trip and operating time, actual engine/install class and duty, grade and blend, supplied and burned quantities, unused returns, documented unburned loss/fate and stocks, carrier invoice and burdens covered"
+      collection_method: "Reconcile fuel use to delivery and stock records or dedicated meters. Trace mobilization, demobilization and shared legs with their measured drivers and verify what purchased transport already includes."
+      unit: "kg, L, km, h"
+      frequency: "Each leg, fuel issue and shared-work interval"
+      temporal_coverage: "Attributable travel and service events including linked retries"
+      site_scope: "Declared farm, mobilization point and evidenced travel boundary"
+      aggregation_rule: "Assign each leg and fuel quantity once. Reconcile allocated portions to measured totals and keep separate transport purchases identifiable."
+      quality_evidence: "Trip logs, fuel and stock records, measured allocation basis and carrier invoice"
+    - protocol_id: cp_residual_custody
+      process_id: "net_cleaning_job"
+      flow_role: "ordinary retained solid and liquid waste"
+      record_type: "Waste custody, stock and receiving ledger"
+      raw_fields: "Job and load ID, waste identity, wet gross mass and actual tare or metered volume, stock status, handoff date, receiver and destination, treatment confirmation"
+      collection_method: "Measure each distinct ordinary waste stream on its own basis, join the handoff record to treatment evidence, and investigate discrepancies between retained stock and received quantities."
+      unit: "kg, m3, date/time"
+      frequency: "Each weigh or metering event, stock count and handoff"
+      temporal_coverage: "Each service-origin load through its actual receiving record or outstanding stock status"
+      site_scope: "Identified farm, temporary custody and documented receiver"
+      aggregation_rule: "Sum actual transferred wet net solids and separately retained liquid independently. Carry unresolved stock or custody as open."
+      quality_evidence: "Scale or meter check, measured tare, dispatch, manifest or receipt, receiver confirmation"
+    - protocol_id: cp_direct_flows
+      process_id: "net_cleaning_job"
+      flow_role: "Actual direct air and marine water exchanges"
+      record_type: "Source-specific measurement, fate and factor records"
+      raw_fields: "Job, asset/outlet, engine and installation class or actual recipient, interval and duty, fuel grade and blend, actual activity, available control and technology, substance, compartment, method and uncertainty, direct or captured status"
+      collection_method: "Match each emission or direct water interval to actual qualified job records and a compatible source, unit and technique. Measure actual discharged concentrations and matched volume when a distinct attributable outlet exists or use independently defensible measured load."
+      unit: "kg, m3, dates and source-specific activity units"
+      frequency: "Each documented credible source and interval"
+      temporal_coverage: "Same closed eligible net-cleaning cohort"
+      site_scope: "Actual declared assets and verified receiving compartments"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verify mode, captured vs direct fate, petroleum and biogenic origin and method basis. Preserve missing or inconsistent intervals as unresolved."
+    - protocol_id: cp_job_hydraulic
+      process_id: "net_cleaning_job"
+      flow_role: "Actual hydraulic supply and contained waste"
+      record_type: "Device, product, use and waste handoff records"
+      raw_fields: "Order, equipment and hydraulic circuit, actual fluid grade and formulation, stock, issues and returns, filled and drained mass, recovered amount, handoff and receiver, actual leak and reached compartment, supplier coverage"
+      collection_method: "Link receipts and device records to actual included duty. Reconcile independently observed additions, captures and terminal fates"
+      unit: "kg or volume with verified density"
+      frequency: "Each incident, issue and handling interval"
+      temporal_coverage: "Matched accepted area cohort and attributable demobilization"
+      site_scope: "Actual included equipment and separate receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Avoid spent stock and handoff duplicate, and do not infer ambient receipt from unbalanced fluid stock."
+  calculation_rules:
+    - id: c_first_accepted_area
+      applies_to: "net_cleaning_service"
+      rule: "Determine the union of all uniquely mapped, first accepted single-face net sections within each job. Sum those areas across eligible jobs to obtain Q. Require Q greater than zero."
+      inputs:
+        - "Measured geometry"
+        - "accepted coverage overlay"
+        - "first acceptance and exception ledger"
+      output: "Cohort Q in m2"
+      source_ids:
+        - ssf-dunstaffnage-eiar
+        - sintef-net-condition-2012
+    - id: c_reconcile_jobs
+      applies_to: "matched cohort and rework"
+      rule: "Lock the work orders and first acceptances in the cohort. Accumulate inputs for attempts and later accepted rework on these orders once. Carry open jobs and retain separately closed zero-output attempts. Disclose their burden assignment and include evidenced attributable failures in the service cohort's numerator when they serve it."
+      inputs:
+        - Order
+        - "attempt and acceptance IDs"
+        - "open-work and resource ledgers"
+      output: "Traceable project-period numerator and denominator membership"
+      source_ids:
+        - ssf-dunstaffnage-eiar
+    - id: c_shared
+      applies_to: "shared fuel, travel and utilities"
+      rule: "Add exclusive use and the measured shared total times the job's fraction of a documented causal driver. Check that all assigned and unassigned shares reconcile to the total."
+      inputs:
+        - "Direct readings"
+        - "measured shared totals"
+        - "job and total driver values"
+        - "stated interval"
+      output: "Attributable resource or transport quantity A_i for each actual exchange"
+      source_ids:
+        - ssf-dunstaffnage-eiar
+    - id: c_net_job_fuel
+      applies_to: "marine_diesel and independently evidenced engine fuel"
+      rule: "For each grade reconcile opening stock and receipts against closing stock, unused returns or transfers, fuel actually burned and separately evidenced loss. For upstream fuel supply count attributed burn and attributed unburned loss once. Track actual loss fate separately, and keep unrelated duty, carryover and unassigned residuals explicit. Link purchased full-service coverage only to matching duties and exchanges."
+      inputs:
+        - cp_travel_fuel
+        - "dedicated and shared logs"
+        - "actual loss and purchased scope"
+      output: "Raw kg of supplied and actually burned fuel by grade and duty"
+      source_ids:
+        - ipcc-mobile-combustion
+        - epa-net-cleaning-mobile
+    - id: c_net_job_exhaust
+      applies_to: "each attributable combustion species"
+      rule: "Use measured raw species mass or actual matched activity times a source-specific factor, summed over disjoint engines and duty periods. For CO2 isolate actual burned fuel and verified carbon origin. Match propulsion and auxiliary engines, independent stationary generation or pumping, mobile equipment and road travel where observed to the applicable technology and activity units. Do not assume marine gas oil matches heavy-fuel-oil CH4 or N2O defaults. Verify load, burn, controls and engine duty, and use source-specific petroleum or biogenic coverage. Report missing species and unsupported source cases with no default zero."
+      inputs:
+        - cp_travel_fuel
+        - "cp_direct_flows and documented directly measured or matched combustion basis"
+      output: "Attributable raw emitted species kg before normalization by Q"
+      source_ids:
+        - ipcc-mobile-combustion
+        - epa-net-cleaning-mobile
+        - ipcc-net-cleaning-stationary
+    - id: c_job_hydraulic_fates
+      applies_to: "synthetic_ester_hydraulic_fluid_in and spent_synthetic_ester_hydraulic_fluid"
+      rule: "Reconcile store and equipment opening masses plus receipts to closing mass, returns, separate terminal waste and documented releases/losses. Internal transfer and retained recovery remain internal. Assign actual eligible sourced and issued fluid or attributable maintenance share once, and weigh verified separately sent waste on its own basis. Match actual material grade, recovered stock, distinct external services and actual loss fate."
+      inputs:
+        - cp_job_hydraulic
+        - "item/fill stock ledger and destination evidence"
+      output: "Independent attributable fluid supply and terminal waste kg before normalization by Q"
+      source_ids:
+        - ssf-dunstaffnage-eiar
+        - epa-hydraulic-fluid-types
+    - id: c_normalize
+      applies_to: "quantified exchanges"
+      rule: "Convert the original quantity to the recorded native unit and divide A_i by positive Q once. The service output is 1 m2. Calculations for a missing numerator or unverified denominator remain unavailable."
+      inputs:
+        - "Matched A_i"
+        - "Q and verified conversion"
+      output: "Native exchange unit per 1 m2 of accepted service"
+      source_ids:
+        - ssf-dunstaffnage-eiar
+    - id: c_residual_and_release
+      applies_to: "documented noncombustion waste and direct water flows"
+      rule: "Compute wet solids as gross less measured tare and track independently measured transferred liquid volume. For separately verified source directly entering marine water, use attributable directly measured dry constituent mass, or released m3 × matched representative mg/L × 0.001 for each analyte and interval with compatible basis. Subtract only independently evidenced included ambient contribution where the same measured basis supports it. Keep captured material, retained stock, other inflows and actual open release disjoint. Do not use ambient sediment volume or condition change as loss mass or infer a discharge fraction from a test protocol."
+      inputs:
+        - Tare
+        - weights
+        - "measured flows and source analyte samples or separately verified mass"
+        - "receiver and capture evidence"
+      output: "Raw attributable handoff quantities and actual direct constituent loads before Q, separate unresolved components"
+      source_ids:
+        - scot-net-washing-2024
+        - ec-netwash
+        - sintef-net-condition-2012
+        - elsheshtawy-net-cleaning-particles
+  data_quality_requirements:
+    - id: q_service_scope
+      applies_to: "applicability and acceptance"
+      requirement: "Verify separately contracted scope, the identified existing attached non-biocidal section, observed pre-work state and the first acceptance of the contracted work."
+      evidence: "Order and invoice or contract, farm register and net asset evidence, controlled map, work report and signed or electronically traceable acceptance"
+    - id: q_geometry
+      applies_to: "accepted net area"
+      requirement: "Verify area geometry, original unit and convention, match revision to the accepted area, and independently recompute at least the work-order total with overlap and rejected regions excluded."
+      evidence: "Measured dimensions or verified plan, section-to-acceptance crosswalk, area worksheet and documented error limits"
+    - id: q_matched
+      applies_to: "resources and rework"
+      requirement: "Account for attempted, accepted, rejected and open work. Match resource intervals and allocation drivers to cohort membership and disclose significant data gaps."
+      evidence: "Reconciled meter, work and fuel logs, allocation basis, linked exceptions and unmatched records"
+    - id: q_residual
+      applies_to: "waste custody and direct releases"
+      requirement: "Require site evidence for quantity, custody and receiving fate and constituent-specific evidence for direct releases. Document an unmeasured quantity or unconfirmed route as unresolved."
+      evidence: "Tare and meter records, stock and receiving documents, validated direct measurement or applicable factor, route and evidence register"
+    - id: q_native
+      applies_to: "native model and downstream comparisons"
+      requirement: "Confirm that each native flow, property, unit and direction matches the evidenced exchange. For comparisons match area convention, service acceptance, starting condition, route and inventory coverage."
+      evidence: "Native flow identity records, matched property and unit group, declared route and acceptance metadata and completeness review"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "each work order"
+    rule: "Reject the scope if the contract is full farm operation, the section or non-biocidal status is unverified, nets are detached for land-based work, or excluded treatment is combined without independent separation. Check for an identifiable site, assigned net section and first acceptance."
+    source_ids:
+      - unsd-cpc3-2025
+      - scot-net-washing-2024
+      - ssf-dunstaffnage-eiar
+  - rule_id: v_area
+    applies_to: "reference flow and cohort"
+    rule: "Recompute positive Q from unique, measured, first accepted single-face area. Flag nominal dimensions, unsupported area and duplicate coverage. Withhold an area-normalized result when Q or the first acceptance cannot be verified."
+    source_ids:
+      - ssf-dunstaffnage-eiar
+      - sintef-net-condition-2012
+  - rule_id: v_quantity
+    applies_to: "inputs, outputs and pending work"
+    rule: "Confirm quantities are finite, nonnegative, matched to the cohort and converted once. Reconcile power and fuel, ensure rework resources remain accounted for, and prevent duplicate transport or combustion across subcontract boundaries."
+    source_ids:
+      - ssf-dunstaffnage-eiar
+  - rule_id: v_residual
+    applies_to: "ordinary residuals and direct exchanges"
+    rule: "Reconcile stream identity, unit, stocks, handoff and receiving fate. Flag missing measurements, unspecified discharge constituents or unresolved native identities. Keep unmeasured and not applicable distinct and require evidence for either a measured zero or an absent route."
+    source_ids:
+      - scot-net-washing-2024
+      - ec-netwash
+      - sintef-net-condition-2012
+  - rule_id: v_native
+    applies_to: "dataset qualification"
+    rule: "Require verified service and exchange UUIDs and compatible properties and units for a complete native dataset. Disclose each unsupported inventory entry and its scope consequence. Route records may support methodology review while native dataset qualification is pending."
+    source_ids:
+      - unsd-cpc3-2025
+published_dataset_profile:
+  dataset_role: "Site-specific aquaculture maintenance service dataset after verification of measurement, exchange identity and applicable scientific review."
+  downstream_use: "Apply to a documented matching maintenance order in the customer farm model by its accepted net area in m2. Join shared utilities, transport and treatment once at their established boundaries."
+  allowed_use: "Environmental accounting for separately contracted in-place mechanical cleaning with matched existing net state, area convention, site route and customer acceptance."
+  excluded_use: "Full farm operating inventory, net manufacture or repair, land-based washing, treatment performance, permit compliance, biological effects, avoided emissions and extrapolation to unrecorded net areas or routes."
+  required_metadata: "Site, order and asset identifiers, section geometry and area convention, area and extent of first acceptance, net status, work and rework coverage, resource allocation, travel and residual custody."
+  required_quality_disclosure: "Measurement and attribution coverage, meter and geometry uncertainty, missed intervals, unresolved quantities or identities, method and data boundaries, and separate treatment and transport links where evidenced."
+  update_trigger: "Change in contract scope, net or area convention, acceptance method, site, resource and travel attribution, material custody or evidence of releases."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 464–465](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=465)"
+    used_for: "Aquaculture support subclass and distinction from operation of a hatchery or farm and support to capture fishing."
+  - id: "scot-net-washing-2024"
+    type: "official_guidance"
+    reference: "[Scottish Government, Salmon farming net washing, EIR/202400398306](https://www.gov.scot/publications/eir-202400398306/)"
+    used_for: "On-farm attached-net work versus land-based facilities and the site-specific nature of material flows and effluent."
+  - id: "ssf-dunstaffnage-eiar"
+    type: "literature"
+    reference: "[Scottish Sea Farms, Dunstaffnage Fish Farm Environmental Impact Assessment Report, §§2.3.2 and 2.5.5](https://scottishseafarms.com/app/uploads/2021/11/Download-3-Dunstaffnage-EIA-Report.pdf)"
+    used_for: "Operator evidence for independently contracted in-place work, enclosure and net identity, and separate per-net maintenance logs."
+  - id: "ec-netwash"
+    type: "literature"
+    reference: "[European Commission CORDIS, NETWASH final reporting, grant 32788](https://cordis.europa.eu/project/id/32788/reporting)"
+    used_for: "Evidence that retention of separately collected material can occur on a documented route. Supplies no default retention or discharge quantity."
+  - id: "sintef-net-condition-2012"
+    type: "literature"
+    reference: "[SINTEF, Biofouling and cleaning on EcoNet, Steigen preliminary field report](https://www.sintef.no/en/publications/publication/1268551/)"
+    used_for: "Field distinction between recorded before and after net conditions. Condition observations do not establish material recovery or release."
+  - id: "ec-pef-primary-data"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, Product Environmental Footprint method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELLAR%3A867f763f-01d7-11ed-acce-01aa75ed71a1)"
+    used_for: "Traceable meter, purchasing and supply records as a basis for site-specific utility and transport activity."
+  - id: "ipcc-mobile-combustion"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines for National Greenhouse Gas Inventories, volume 2 chapter 3, §3.5](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Basis for matching an applicable direct navigation combustion factor to evidenced fuel type and activity. This PCR supplies no default factor."
+  - id: "epa-hydraulic-fluid-types"
+    type: "handbook"
+    reference: "[U.S. EPA, Environmentally Acceptable Lubricants, EPA 800-R-11-002, §§2 and 5](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100DCJI.TXT)"
+    used_for: "Identifies synthetic ester and other distinct hydraulic-fluid formulations and pathways. Actual label, device and fate evidence govern the job inventory."
+  - id: "ipcc-net-cleaning-stationary"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 2, §§2.2.1–2.2.2, stationary combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf)"
+    used_for: "Use only for an evidenced stationary generator or engine with compatible fuel and operating basis, independently from navigation or mobile equipment."
+  - id: "epa-net-cleaning-mobile"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §3 and §4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Distinguishes verified road and non-road fuel use, activity and applicable greenhouse gas factors and separately reported blend carbon origins."
+  - id: "elsheshtawy-net-cleaning-particles"
+    type: "literature"
+    reference: "[Elsheshtawy et al., Net cleaning impacts Atlantic salmon gill health, 2023, Water quality and current measurement and Fig. 5](https://www.frontiersin.org/journals/aquaculture/articles/10.3389/faquc.2023.1125595/full)"
+    used_for: "Primary field sampling supports the presence of a time-varying waterborne particulate path. Measured sedimented-volume fractions and ambient observations are not attributable mineral or dry suspended solids mass."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:a971502bef6d2e17a9c0d61a1b9378cafab1450c23c599d6307499314dde7969"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6747"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6747
+          line: 61
+          column: 1
+        end:
+          offset: 9352
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A separately identifiable work order and mapped area on an existing non-biocidal net attached to an enclosure at the named farm, with asset and pre-work condition records. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower scope within CPC 3.0 support services to aquaculture. The contractor delivers a particular net-cleaning job. |\n| recursive_input_rule | Keep the existing net, enclosure and earlier maintenance history as starting-condition evidence. Reference each actual subcontracted component once and check overlaps with its measured foreground inputs. |\n| upstream_dataset_requirement | Link attributable purchased utilities, actual consumables, attributable transport and evidenced residual transport and treatment. Keep original net production and the farm's general operations in their own product system. |\n| disclosure | Record site, enclosure, section, order, net status and asset control, route, observation interval, geometry, linked coverage and acceptance, attributable travel and utilities, rework, residual custody and the inventory gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order_gate | net_cleaning_job | Include attributable mobilization, setup, contracted on-site work, activity for checking and documenting acceptance, and pre-acceptance rework. Attach related demobilization and documented residual handoff and downstream treatment burdens to the order when attributable. The service output gate is first documented customer acceptance. | unsd-cpc3-2025; ssf-dunstaffnage-eiar |\n| b_customer_asset | existing net and fish farm | Record customer asset identity and granted access as context and keep the net attached and customer-controlled. Exclude existing enclosure and net mass as service input or output exchanges. Separate unrelated farm work and subsequent maintenance orders from the measured cleaning job. | unsd-cpc3-2025; ssf-dunstaffnage-eiar; scot-net-washing-2024 |\n| b_residual_fates | ordinary residuals | Trace separately collected ordinary wet solids and separately retained washwater to their actual custody and receiving record. Record direct releases only with supported quantity, constituent identity and receiving compartment. Document an unresolved route or quantity explicitly. Neither standing surface material nor the difference between two condition observations quantifies a release. | scot-net-washing-2024; ec-netwash; sintef-net-condition-2012 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 9
+              column: 1
+            end:
+              offset: 330
+              line: 9
+              column: 68
+          text: "# Contract mechanical cleaning of in-place aquaculture net sections"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6747
+              line: 61
+              column: 1
+            end:
+              offset: 6768
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22073"
+      family: "allocation"
+      span:
+        start:
+          offset: 22073
+          line: 316
+          column: 1
+        end:
+          offset: 23274
+          line: 324
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_exclusive_job | net_cleaning_job | Assign directly attributable transport, utilities, materials, verification and linked rework to the work order. Keep the existing net and fish out of the service's output and allocation basis. | unsd-cpc3-2025; ssf-dunstaffnage-eiar |\n| a_shared_use | shared travel, equipment and metering | Subdivide by job, leg, meter or operating interval where records allow. For a shared total use a measured causal driver, such as actual fuel by trip leg or metered electrical demand by job. Use operating time only where comparable loads are evidenced and test the effect of that assumption. Reconcile shares to the shared total and disclose remaining gaps. | ssf-dunstaffnage-eiar |\n| a_residual_custody | ordinary residual handoff | Treat retained ordinary materials as waste when transferred for waste management. Use actual custody and treatment receipts. Any claimed co-product or downstream substitution requires separate verified use, market and burden accounting and an independently reviewed scope before use. | scot-net-washing-2024; ec-netwash |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 9
+              column: 1
+            end:
+              offset: 330
+              line: 9
+              column: 68
+          text: "# Contract mechanical cleaning of in-place aquaculture net sections"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22073
+              line: 316
+              column: 1
+            end:
+              offset: 22113
+              line: 316
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37493"
+      family: "validation"
+      span:
+        start:
+          offset: 37493
+          line: 363
+          column: 1
+        end:
+          offset: 39329
+          line: 373
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | each work order | Reject the scope if the contract is full farm operation, the section or non-biocidal status is unverified, nets are detached for land-based work, or excluded treatment is combined without independent separation. Check for an identifiable site, assigned net section and first acceptance. | unsd-cpc3-2025; scot-net-washing-2024; ssf-dunstaffnage-eiar |\n| v_area | reference flow and cohort | Recompute positive Q from unique, measured, first accepted single-face area. Flag nominal dimensions, unsupported area and duplicate coverage. Withhold an area-normalized result when Q or the first acceptance cannot be verified. | ssf-dunstaffnage-eiar; sintef-net-condition-2012 |\n| v_quantity | inputs, outputs and pending work | Confirm quantities are finite, nonnegative, matched to the cohort and converted once. Reconcile power and fuel, ensure rework resources remain accounted for, and prevent duplicate transport or combustion across subcontract boundaries. | ssf-dunstaffnage-eiar |\n| v_residual | ordinary residuals and direct exchanges | Reconcile stream identity, unit, stocks, handoff and receiving fate. Flag missing measurements, unspecified discharge constituents or unresolved native identities. Keep unmeasured and not applicable distinct and require evidence for either a measured zero or an absent route. | scot-net-washing-2024; ec-netwash; sintef-net-condition-2012 |\n| v_native | dataset qualification | Require verified service and exchange UUIDs and compatible properties and units for a complete native dataset. Disclose each unsupported inventory entry and its scope consequence. Route records may support methodology review while native dataset qualification is pending. | unsd-cpc3-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 9
+              column: 1
+            end:
+              offset: 330
+              line: 9
+              column: 68
+          text: "# Contract mechanical cleaning of in-place aquaculture net sections"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37493
+              line: 363
+              column: 1
+            end:
+              offset: 37515
+              line: 363
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_order_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6747"
+      source_span:
+        start:
+          offset: 8039
+          line: 76
+          column: 1
+        end:
+          offset: 8452
+          line: 76
+          column: 414
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_customer_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_6747"
+      source_span:
+        start:
+          offset: 8453
+          line: 77
+          column: 1
+        end:
+          offset: 8852
+          line: 77
+          column: 400
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_residual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_6747"
+      source_span:
+        start:
+          offset: 8853
+          line: 78
+          column: 1
+        end:
+          offset: 9350
+          line: 78
+          column: 498
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_exclusive_job"
+      identity_kind: "explicit"
+      unit_id: "normative_22073"
+      source_span:
+        start:
+          offset: 22186
+          line: 320
+          column: 1
+        end:
+          offset: 22459
+          line: 320
+          column: 274
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared_use"
+      identity_kind: "explicit"
+      unit_id: "normative_22073"
+      source_span:
+        start:
+          offset: 22460
+          line: 321
+          column: 1
+        end:
+          offset: 22899
+          line: 321
+          column: 440
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_residual_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_22073"
+      source_span:
+        start:
+          offset: 22900
+          line: 322
+          column: 1
+        end:
+          offset: 23272
+          line: 322
+          column: 373
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_37493"
+      source_span:
+        start:
+          offset: 37588
+          line: 367
+          column: 1
+        end:
+          offset: 37969
+          line: 367
+          column: 382
+    - pointer: "/validation_rules/1"
+      rule_id: "v_area"
+      identity_kind: "explicit"
+      unit_id: "normative_37493"
+      source_span:
+        start:
+          offset: 37970
+          line: 368
+          column: 1
+        end:
+          offset: 38290
+          line: 368
+          column: 321
+    - pointer: "/validation_rules/2"
+      rule_id: "v_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_37493"
+      source_span:
+        start:
+          offset: 38291
+          line: 369
+          column: 1
+        end:
+          offset: 38601
+          line: 369
+          column: 311
+    - pointer: "/validation_rules/3"
+      rule_id: "v_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_37493"
+      source_span:
+        start:
+          offset: 38602
+          line: 370
+          column: 1
+        end:
+          offset: 38999
+          line: 370
+          column: 398
+    - pointer: "/validation_rules/4"
+      rule_id: "v_native"
+      identity_kind: "explicit"
+      unit_id: "normative_37493"
+      source_span:
+        start:
+          offset: 39000
+          line: 371
+          column: 1
+        end:
+          offset: 39327
+          line: 371
+          column: 328
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6747"
+      source_span:
+        start:
+          offset: 6747
+          line: 61
+          column: 1
+        end:
+          offset: 6768
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6747"
+      source_span:
+        start:
+          offset: 6796
+          line: 65
+          column: 1
+        end:
+          offset: 7966
+          line: 72
+          column: 242
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22073"
+      source_span:
+        start:
+          offset: 22073
+          line: 316
+          column: 1
+        end:
+          offset: 22113
+          line: 316
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37493"
+      source_span:
+        start:
+          offset: 37493
+          line: 363
+          column: 1
+        end:
+          offset: 37515
+          line: 363
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:a971502bef6d2e17a9c0d61a1b9378cafab1450c23c599d6307499314dde7969"
+  generated_content_sha256: "sha256:e7d7dccdc8416a97c0fd8f5b4a1b085c8a329e6b0e8aecad890a13aedb895691"

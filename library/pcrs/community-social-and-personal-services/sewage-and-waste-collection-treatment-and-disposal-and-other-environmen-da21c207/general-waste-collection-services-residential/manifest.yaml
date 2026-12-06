@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.general-waste-collection-services-residential
 title:
-  en-US: "General waste collection services, residential"
-  zh-CN: null
-status: scaffold
+  en-US: Scheduled curbside collection of residential residual refuse
+  zh-CN: 定期路边收集住宅剩余垃圾服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,119 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94231"
-    title: "General waste collection services, residential"
-    mapping_type: exact
+    title: General waste collection services, residential
+    mapping_type: narrower
+version: "0.1.0"
+review_metadata:
+  classification_scope: >-
+    Limited to scheduled curbside pickup of ordinary residential residual refuse
+    by a dedicated diesel compactor, through accepted net weighing and unloading
+    at the first authorized transfer facility. The canonical mapping records any
+    accepted edge and its decision reference.
+  scientific_review:
+    status: pending
+    pending_evidence: >-
+      Field-test the closure and allocation rules with linked representative
+      residential route, stock, vehicle duty, gate acceptance and reject records.
+      Review pollutant coverage by vehicle duty and local factor fit before reuse.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: >-
+      No native product flow was verified for scheduled residential residual
+      refuse collection measured by accepted net kilograms as received. Physical
+      refuse, tonne-kilometres and facility operation have separate identities.
+      Verified native Mass and kg support does not establish service-flow linkage.
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    evidence_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    verified_chain: Mass refers to Units of mass and reference slot 0 is kg at factor 1.0.
+    inventory_numerator_support:
+      volume:
+        flow_property_uuid: 93a60a56-a3c8-22da-a746-0800200c9a66
+        unit_group_uuid: 93a60a57-a3c8-12da-a746-0800200c9a66
+        verified_chain: Reference slot 0 is m3 and l has a conversion factor of 0.0010 to m3.
+  unresolved_range_evidence:
+    - "route_diesel needs closed stock and delivery records, actual grade and blend, attributable burned quantity and evidenced noncombustion loss and fate."
+    - "exhaust_urea_solution needs actual grade and formulation, consumption, unused losses and fate, and attributable stock and supply records."
+    - "carbon_dioxide_fossil needs attributable burn and verified fossil fuel carbon or separated direct measurement."
+    - "methane_fossil needs site truck, fuel, control and mode data plus fossil origin evidence where a blend burns."
+    - "vehicle_wash_water_supply needs measured external supply type, actual attributable wash quantity and stock or reuse coverage."
+    - "truck_sump_liquid_transfer needs actual sump recovery, reconciled mass, stock, separate terminal recipient and parcel basis."
+    - "vehicle_wash_wastewater_transfer needs actual route-attributed washing, measured water and wastewater quantity, separate liquid fate or measured split."
+    - "exhaust_carbon_monoxide needs actual engine/control and compatible CO duty-cycle measurement or rates including sampled compactor coverage."
+    - "exhaust_sulfur_dioxide needs actual sulfur and burned fuel plus supported sulfate partition or gaseous SO2 measurement."
+    - "exhaust_carbon_dioxide_biogenic needs actual burned blend, verified carbon origin and matched carbon factors or resolved measurement."
+    - "exhaust_urea_carbon_dioxide needs actual solution consumption, density on compatible temperature basis, urea fraction, carbon origin and no overlapping total CO2."
+    - "exhaust_ammonia needs actual SCR/controls and mode-specific measured or method-matched NH3."
+  unresolved_flow_identities:
+    - row_id: route_diesel
+      name: Road diesel for the collection truck
+      reason: Native product identity for the reported road diesel grade and its volume linkage is unverified.
+    - row_id: exhaust_urea_solution
+      name: Aqueous urea solution for diesel exhaust treatment
+      reason: Native product identity for the supplied aqueous urea concentration and volume linkage is unverified.
+    - row_id: curbside_residual_refuse
+      name: Mixed residential residual refuse at curbside loading
+      reason: Native waste identity for the modeled ordinary residential mixed residual stream at first pickup is unverified.
+    - row_id: residential_refuse_service
+      name: Scheduled curbside collection of residential residual refuse
+      reason: Native service product identity and accepted net mass linkage are pending.
+    - row_id: accepted_residual_refuse
+      name: Mixed residential residual refuse accepted at first transfer
+      reason: Native waste identity for mixed residential residual refuse accepted at transfer is unverified.
+    - row_id: externally_released_refuse_reject
+      name: Rejected mixed residential residual refuse at external handoff
+      reason: Native waste identity for mixed residential residual refuse rejected and separately transferred is unverified.
+    - row_id: carbon_dioxide_fossil
+      name: Fossil carbon dioxide to air
+      reason: Native elementary identity and applicable air compartment for fossil carbon dioxide are unverified.
+    - row_id: methane_fossil
+      name: Fossil methane to air
+      reason: Native elementary identity and applicable air compartment for fossil methane are unverified.
+    - row_id: nitrous_oxide
+      name: Nitrous oxide to air
+      reason: Native elementary identity and applicable air compartment for nitrous oxide are unverified.
+    - row_id: nitrogen_oxides
+      name: Nitrogen oxides to air as nitrogen dioxide equivalent
+      reason: Native elementary identity, mass convention and air compartment for aggregated NOx are unverified.
+    - row_id: exhaust_pm25
+      name: Exhaust particulate matter smaller than 2.5 µm to air
+      reason: Native elementary identity for the PM2.5 size fraction and applicable air compartment are unverified.
+    - row_id: "vehicle_wash_water_supply"
+      name: "Water supplied for carrier vehicle washing"
+      reason: "Native identity and supplier boundary of verified service water are unverified."
+    - row_id: "truck_sump_liquid_transfer"
+      name: "Separately handed-off refuse-truck sump liquid"
+      reason: "Native waste exchange matching actual separately collected liquid and terminal receiver is unverified."
+    - row_id: "vehicle_wash_wastewater_transfer"
+      name: "Separately handed-off carrier vehicle washwater"
+      reason: "Native wastewater transfer matching actual captured wash stream and receiver is unverified."
+    - row_id: "exhaust_carbon_monoxide"
+      name: "Carbon monoxide from refuse-truck exhaust"
+      reason: "Native elementary flow and air compartment for carbon monoxide are unverified."
+    - row_id: "exhaust_sulfur_dioxide"
+      name: "Sulfur dioxide from refuse-truck exhaust"
+      reason: "Native elementary flow and air compartment for gaseous sulfur dioxide are unverified."
+    - row_id: "exhaust_carbon_dioxide_biogenic"
+      name: "Biogenic carbon dioxide from blended diesel combustion"
+      reason: "Native elementary flow and air compartment for verified biogenic fuel CO2 are unverified."
+    - row_id: "exhaust_urea_carbon_dioxide"
+      name: "Carbon dioxide from exhaust reagent consumption"
+      reason: "Native elementary identity and air compartment of reagent CO2 with verified carbon origin are unverified."
+    - row_id: "exhaust_ammonia"
+      name: "Ammonia from refuse-truck exhaust"
+      reason: "Native elementary ammonia identity and applicable air compartment are unverified."
+updated_at_utc: "2026-12-04T19:36:59Z"

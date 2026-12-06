@@ -1,37 +1,77 @@
 schema_version: 1
-id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-computers-and-peripheral-equipment
+id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-computers-and-peripheral-equipment"
 title:
-  en-US: "Maintenance and repair services of computers and peripheral equipment"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Workshop power-supply replacement for OptiPlex Tower 7020 desktops"
+  zh-CN: "OptiPlex Tower 7020 台式机车间电源模块更换服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "87130"
     title: "Maintenance and repair services of computers and peripheral equipment"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  scope_note: "Workshop exchange of a verified failed internal power-supply module in a customer-owned Dell OptiPlex Tower 7020 with a new compatible complete module, documented hardware acceptance and same-unit handback. Consult classifications/mappings/cpc-3.0-to-pcr.yaml for the authoritative classification decision."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  identity_evidence:
+    evidence_kind: "historical_authenticated_direct_read"
+    evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/flowproperties/3"
+    unit_group_evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/unitgroups/3"
+    fresh_remote_verification: false
+    semantic_basis: "The output counts one accepted and handed-back service event. Native Number of items links to Units of items with Item(s) at reference slot 0. Exact service flow identity and compatibility remain unverified."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "replacement_psu"
+        reason_code: "manual_review_required"
+        explanation: "Confirm an inventory flow and provider for the new complete module compatible with the actual desktop configuration."
+      - row_id: "workshop_electricity"
+        reason_code: "manual_review_required"
+        explanation: "Confirm the low-voltage electricity identity and provider that match the workshop supply and geography."
+      - row_id: "replacement_carton"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a corrugated fibreboard carton supply flow if supplied for the event and excluded from the linked part dataset."
+      - row_id: "completed_psu_repair"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a completed workshop PSU replacement service flow with native Item(s) support."
+      - row_id: "discarded_psu"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a waste flow for the discarded whole module with the supported receiving route."
+      - row_id: "discarded_carton"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a waste corrugated fibreboard carton flow and receiving route where the exchange applies."
+    evidence:
+      - "Matched workshop repair, part, meter and disposition records are required to establish quantities and actual suppliers and receivers."
+      - "Performance and lifetime after handback, generic test electricity, failure frequencies and representative quantitative ranges are unverified."
+updated_at_utc: "2026-11-29T08:58:34.398Z"

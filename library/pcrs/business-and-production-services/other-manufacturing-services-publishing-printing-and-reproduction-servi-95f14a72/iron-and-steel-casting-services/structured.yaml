@@ -1,10 +1,1320 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "89310"
-  title: "Iron and steel casting services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.iron-and-steel-casting-services"
+  classification_refs: "CPC 3.0:89310, narrower relation based on the grey iron service and the intermediate blank condition"
+  covered_products: "Contract casting service for customer-owned grey iron charge converted into uncored, unmachined intermediate grey iron blanks"
+  excluded_products: "Sale of cast goods, end-use-identifiable pieces, basic metal production, independent recovery or finishing services, steel and other iron families, nonferrous castings and other casting routes"
+  representative_product: "Electric-induction green-sand casting service for grey iron blanks"
+  production_route: "Verify and weigh charge → coreless electric induction melting and slag removal → mould making with conditioned green sand → pour and cool → shake out, remove gates and risers and clean → inspect and accept once for handover"
+  market_state: "Cleaned, unmachined intermediate blank in custody for handover at the foundry, with recorded net mass and contracted acceptance"
+functional_unit:
+  what: "Provide the contracted casting service for an accepted customer-owned grey iron blank"
+  how_much: "1 kg of net accepted blank mass as the measure of service delivered"
+  how_well: "The blank passes the contract's grade, geometry, defect and cleanliness acceptance criteria and remains an unmachined intermediate without a classifiable future-use identity"
+  how_long_or_cycle: "From documented receipt of the charge to first accepted handover readiness at the foundry. Use a declared period that tracks the matched acceptance cohort and its actual processing history"
+  reference_flow_link: "casting_service"
+system_boundary:
+  rules:
+    - rule_id: sb_service
+      applies_to: "applicability"
+      rule: "Verify charge ownership, casting contract, actual mould and furnace, blank physical state and the absence of an identifiable future-use article at the gate. Use the service as reference and retain the physical handover record without a second service output. Identify and exclude unrelated work, including standalone finishing, sales of goods and standalone recovery services."
+      source_ids:
+        - unsd-cpc3-2025
+        - jrc-foundries-2024
+    - rule_id: sb_route
+      applies_to: "complete foundry route"
+      rule: "Include receipt/preparation, melting, actual holding or ladle preparation, slag removal, evidenced chemistry adjustment, mould-sand make-up and conditioning, moulding, pouring, cooling, shake-out, gate/riser removal, basic mechanical cleaning, inspection and first acceptance. Include actual utility supply to the defined operations, cooling, extraction, sand returns, residue handling, maintenance of the shared route and burdens of set-up, idle time and failures. End at accepted readiness for handover, before storage for subsequent dispatch, outward transport, machining, heat treatment or coating."
+      source_ids:
+        - jrc-foundries-2024
+        - eu-foundries-bat-2024
+    - rule_id: sb_material
+      applies_to: "metal transfers"
+      rule: "Track external customer charge and physical blank return as distinct custody transfers. Use these records to attach actual customer charge supply once in a connected blank model, including the attributable external charge lost to rejects and residues. The service-only inventory carries actual conversion, service-added material and attributable residue handling burdens; disclose the separately represented inherited charge and its stock and lost quantities. Never count an internal return as another external receipt or a sale."
+      source_ids:
+        - jrc-foundries-2024
+        - jrc-ilcd-2010
+    - rule_id: sb_emissions
+      applies_to: "on-site controls and discharges"
+      rule: "Attribute emissions after control to the actual releasing source and medium with channelled and fugitive coverage reported separately. Keep caught material in its physical residue stream and record its actual fate. Link subsequent treatment or disposal of service-generated wastes where required by the study, with clear handoff so the treatment burden is counted once."
+      source_ids:
+        - jrc-foundries-2024
+        - eu-foundries-bat-2024
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Custody receipt of segregated customer-owned grey iron charge with contract ownership, material provenance, grade and incoming mass; actual service supplies enter at their site receipt points"
+  starting_condition_role: "Starting point for casting-service activity and custody tracking; inherited burden of the customer charge joins through the customer material model"
+  product_classification_scope: "Fee-based coreless electric-induction and uncored green-sand casting of customer-owned grey iron as unmachined intermediate blanks, first accepted after basic cleaning"
+  recursive_input_rule: "Tie recirculated metal and sand to the source heat or sand ledger; cancel matched internal issues and returns at the integrated gate. Link a truly external material or service once to its actual upstream provider"
+  upstream_dataset_requirement: "Use compatible site, time, material grade and supply data for service inputs. For a connected blank inventory, link the original customer charge and its upstream burden once at actual consumed or lost quantities, with evidenced source and custody"
+  disclosure: "Report start and acceptance gates, customer and provider ownership, processing and logistics inside the gate, linkage of physical and service accounts, covered site and cohort, distinct residual destinations, excluded stages and data gaps"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Electric-induction green-sand grey iron casting service, measured by accepted blank mass"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "contract and charge ownership"
+    - "traceable customer lot plus furnace heat and mould batch"
+    - "grey iron grade evidence"
+    - "coreless electric induction furnace and uncored green-sand mould route"
+    - "blank state and future-use identification evidence"
+    - "declared acceptance specification and inspection result and foundry handover gate"
+    - "unique net accepted blank mass excluding detachable sand and gates and risers and packaging"
+    - "site and period including set-up and failed or repeated work"
+    - "material custody and upstream handoff"
+    - "matched stock and return history"
+    - "meter and emissions and residue coverage"
+    - "allocation basis and excluded downstream work"
+reference_flows:
+  []
+measurement_rules:
+  - id: ref_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh accepted dry, cleaned blanks with a calibrated scale after removal of loose sand, gates and risers and before packaging. Use the sum of first accepted net masses for the matched cohort as the denominator. The service reference row is 1 kg."
+  - id: electricity_units
+    applies_to: "purchased electricity"
+    required_property_ref:
+      name: "metered electrical energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Retain raw meter units and convert an observed kWh value to MJ once using 1 kWh = 3.6 MJ. Integrate logged power only across the actual measured interval. Verify the selected provider's native flow property, unit and supply geography independently."
+  - id: solids_basis
+    applies_to: "sand and residue accounting"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Keep dry mineral and additive solids distinct from water. Record weighed wet mass and sampled moisture where needed, and identify whether the reported fraction is wet-basis or dry-basis before converting. Keep iron removed from mould sand and the sand fraction separate using actual separation evidence."
+  - id: air_basis
+    applies_to: "emissions to air"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Preserve pollutant identity, fraction, sampling basis and gas conditions. Match concentration and volumetric flow on the same dry or wet reference basis and use corresponding operating time."
+  - id: single_normalization
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "stated exchange property"
+      uuid: ""
+    required_unit: "per reference flow"
+    rule: "Retain raw readings, assign each exchange to an eligible cohort, then divide once by the same cohort's accepted kg. A zero-acceptance collection period has retained burdens but no unit result."
+process_map:
+  - id: casting_route
+    name: "Grey iron casting service from receipt to first accepted handover readiness"
+    inclusion: "required"
+    inclusion_condition: "Verified charge custody, electric coreless induction, uncored green sand and qualifying unmachined blank"
+    role: "Integrated foreground with separate heat, moulding, acceptance and control subledgers"
+    quantitative_reference: "casting_service; 1 kg"
+process_inventory:
+  - id: casting_route
+    label: "Grey iron casting service from receipt to first accepted handover readiness"
+    inputs:
+      product:
+        - row_id: customer_charge
+          role: "Customer-owned grey iron furnace charge"
+          name: "Customer-owned grey iron furnace charge"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the externally supplied, source-segregated grey iron charge once on actual receipt. Record lot, owner, grade and mass. Link its historical supply in the connected customer material model and preserve withdrawals and stock outside the accepted cohort."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: electricity
+          role: "Grid-supplied alternating current electricity"
+          name: "Grid-supplied alternating current electricity"
+          flow_type: "product"
+          property_unit: "Metered electrical energy / MJ"
+          description: "Record the electricity supplied to the actual site and equipment. Reconcile metered melting, holding, sand conditioning, shake-out, cleaning, controls, cooling, idle loads and shared auxiliary supply. Preserve voltage and provider and confirm the native property before binding."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: natural_gas
+          role: "Natural gas"
+          name: "Natural gas"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only when a distinct actual ancillary operation such as ladle preheating uses natural gas. Reconcile burn, documented attributable nonburn losses, returns and retained stock under calc_ancillary_gas_balance, preserving metering basis, composition and mass conversion. Melting uses electric induction."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+            ranges: []
+        - row_id: silica_sand
+          role: "Virgin silica moulding sand"
+          name: "Virgin silica moulding sand"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only fresh silica sand makeup on its declared dry basis and match it to the actual sand lot and moulding line. Internal circulating sand is a tracked process transfer."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: bentonite
+          role: "Bentonite binder"
+          name: "Bentonite binder"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual weighed make-up of bentonite and the mass basis of the supplied material. Quantify the moisture correction from evidence when the sand balance uses a dry basis."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: coal_dust
+          role: "Pulverized coal moulding additive"
+          name: "Pulverized coal moulding additive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only if the buyer or supplier documents actual pulverized coal in the charge to the sand system. Account for an alternative additive according to its own identity and measured amount."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: mould_water
+          role: "Supplied process water for conditioning moulding sand"
+          name: "Supplied process water for conditioning moulding sand"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record separately metered net fresh water to sand mixing and measure the moisture of returned sand. Use measured density or independently justified site conversion for volume measurements."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: cooling_water
+          role: "Supplied process water for furnace cooling makeup"
+          name: "Supplied process water for furnace cooling makeup"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual external makeup water for the cooling circuit. Reconcile recirculated water by the utility ledger, including measured discharge and concentration or evaporation where applicable."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+            ranges: []
+        - row_id: ferrosilicon
+          role: "Ferrosilicon inoculant"
+          name: "Ferrosilicon inoculant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only when used and document actual received specification and weighed additions by heat. Keep compatible native product identity and upstream provider linked to the actual supply."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+            ranges: []
+        - row_id: steel_shot
+          role: "Steel cleaning shot"
+          name: "Steel cleaning shot"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only if steel shot is the actual cleaning medium. Record new shot entering the line, inventory and any discarded shot by actual fate. Use a separate named row if an alternative medium is used."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: silica_refractory
+          role: "Silica furnace lining refractory"
+          name: "Silica furnace lining refractory"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only where the furnace maintenance record establishes silica lining. Record actual input and shared maintenance attribution, and document other lining materials using separate rows."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: casting_service
+          role: "Electric-induction green-sand grey iron casting service, measured by accepted blank mass"
+          name: "Electric-induction green-sand grey iron casting service, measured by accepted blank mass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Sole quantitative service output. Count the first acceptance of an eligible, unique, dry, cleaned blank. Use the accepted net mass on the same traced cohort as the input and release records."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - jrc-foundries-2024
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: accepted_blank
+          role: "Accepted customer-owned grey iron casting blank"
+          name: "Accepted customer-owned grey iron casting blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Physical custody handover measured on the same net accepted mass as the service. Record the customer lot and custody return in the metal ledger and preserve the link to the separately modelled customer material. This row belongs to the physical material account."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: unused_charge_return
+          role: "Unused customer-owned grey iron furnace charge"
+          name: "Unused customer-owned grey iron furnace charge"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when unused, usable charge physically returns to its owner. Identify original stock and actual return. Distinguish physical return from foundry waste and from delivery of an accepted blank."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        - row_id: furnace_slag
+          role: "Grey iron induction furnace slag"
+          name: "Grey iron induction furnace slag"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the actual furnace slag transferred and assay the metallic content needed by the metal balance. Distinguish internal recovery of metal from the remaining residue and document the final receiver."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+            ranges: []
+        - row_id: purged_sand
+          role: "Spent green moulding sand"
+          name: "Spent green moulding sand"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only the actual spent sand crossing the foundry boundary. Report weighing, moisture and dry solids and identify disposal or external treatment. Keep unconverted sand stock and internal returns in the sand ledger."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: captured_dust
+          role: "Captured green-sand shake-out filter dust"
+          name: "Captured green-sand shake-out filter dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include this captured solid when evidenced. Identify the collector, the physical stock and the actual destination. Record other distinct collector residues separately when assayed or sent to another fate."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: externally_discarded_cast
+          role: "Rejected grey iron casting sent off-site as waste"
+          name: "Rejected grey iron casting sent off-site as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only irrecoverable or unaccepted blanks actually moved off-site in a waste transfer. Track internal remelt, separate recovered metal products and customer custody separately with the corresponding measured transfer status."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: cooling_blowdown
+          role: "Furnace cooling circuit blowdown wastewater"
+          name: "Furnace cooling circuit blowdown wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only if liquid is discharged to treatment from the cooling circuit. Record actual water mass, transfer and treatment path. Direct releases to receiving water require applicable elementary species and actual monitoring conditions."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+      elementary:
+        - row_id: carbon_monoxide
+          role: "Carbon monoxide to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify measured, representative carbon monoxide from actual pouring, cooling, shake-out or ancillary combustion sources, separating monitored outlets and fugitive estimates. Count carbon monoxide captured in a measured common-outlet total once."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Assign only measured or otherwise evidence-supported carbon dioxide whose fossil origin is established for the actual casting and ancillary combustion. Apply calc_ancillary_gas_release to actual firing with evidenced fossil origin and reconcile with casting sources and common-outlet readings. Disclose separate source and accounting basis for other carbon fractions."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: gas_combustion_methane
+          role: "Methane from actual ancillary gas firing"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for actual gas-fired ancillary equipment when representative firing exhaust or a compatible combustion factor supports methane. Track evidenced unburned gas losses and their actual fate separately."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_ancillary_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_combustion_nitrous_oxide
+          role: "Nitrous oxide from actual ancillary gas firing"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for actual ancillary gas firing when measured or supported on the actual equipment, firing duty and control basis. Keep the substance distinct from nitrogen oxides as NO2."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_ancillary_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_combustion_nox
+          role: "Nitrogen oxides from actual ancillary gas firing"
+          name: "Nitrogen oxides as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for evidenced ancillary gas firing and a source result reported or compatibly converted as NO2. Keep casting-source records and combustion-source records distinct before aggregation by compatible basis."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_ancillary_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: green_sand_formaldehyde
+          role: "Formaldehyde measured from green-sand operations"
+          name: "Formaldehyde to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use when site records identify formaldehyde in an attributable outdoor release from uncored green-sand pouring, cooling or shake-out. Use representative species-specific measurements for the actual outlet or source."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_green_sand_species
+              source_ids:
+                - epa-iron-foundry-pcs-2012
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: green_sand_phenol
+          role: "Phenol measured from green-sand operations"
+          name: "Phenol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use when site records specifically identify phenol at an attributable outdoor release from the uncored green-sand operations. Preserve detection limits and avoid inferring phenolic binder or borrowing its BAT values."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_green_sand_species
+              source_ids:
+                - epa-iron-foundry-pcs-2012
+            ranges: []
+        - row_id: benzene
+          role: "Benzene to air"
+          name: "Benzene to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify benzene conditionally from representative sampling or a separately supported site method for the actual mould additives and controls. Keep any below-quantification result with its method limit."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: toluene
+          role: "Toluene to air"
+          name: "Toluene to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when actual mould additives or measurements make this species relevant. Maintain the measured speciation, and disclose whether an aggregate VOC test already includes the constituent."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: pm10
+          role: "Airborne particulate matter at or below 10 μm aerodynamic diameter"
+          name: "Airborne particulate matter at or below 10 μm aerodynamic diameter"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only with compatible size-fraction measurement or documented inference with uncertainty. Where only filterable total dust is monitored, retain the observed metric in the ledger until a compatible exchange is justified. Exclude captured solids and avoid adding overlapping particulate fractions."
+          amount:
+            expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-foundries-2024
+                - eu-foundries-bat-2024
+            ranges: []
+allocation_rules:
+  - rule_id: al_subdivide
+    applies_to: "processing and shared equipment"
+    rule: "Directly trace each heat, job, sand lot, return and cleaning operation where feasible. Submeter electricity and controls. For indivisible shared loads, use a measured driver that tracks the exchange, such as measured power multiplied by operating duration or a demonstrated proportional load. Compare assigned totals to the site meter and disclose driver, alternatives and uncertainty. Accepted mass may allocate a physically comparable shared load only when its proportionality is demonstrated."
+    source_ids:
+      - jrc-ilcd-2010
+      - jrc-foundries-2024
+  - rule_id: al_rework
+    applies_to: "remelt, rejects and idle work"
+    rule: "Carry first-pass rejects, rework, idle, startup and shutdown through their material and burden ledgers. Retain original heat and return links and attribute each remelt's incremental load to the receiving operation once. Transfer documented inherited burdens with stocks crossing the period and record first acceptance only once. Assign terminal rejects and dedicated failed runs to the responsible contract or comparable service cohort. If a period has no accepted output, retain the burdens with the identified cohort or disclose the failed job separately; calculate no unit result for that period."
+    source_ids:
+      - jrc-foundries-2024
+      - jrc-ilcd-2010
+  - rule_id: al_residues
+    applies_to: "external metal, slag, dust and sand"
+    rule: "Establish legal transfer status, owner, mass, receiving fate and any distinct co-function. Internal metal or sand returns create no sale or credit. Waste sent off-site retains attributable handling and treatment duties. An actual secondary output or recovery co-function requires an explicit allocation or recycling approach consistent with the intended study and transfer condition. A positive scrap price alone does not establish avoided virgin metal or a zero-burden input."
+    source_ids:
+      - jrc-foundries-2024
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: site_acceptance
+      process_id: "casting_route"
+      flow_role: "Service acceptance and customer-material handover"
+      record_type: "Contract, inspection, weighing and custody records"
+      raw_fields: "Contract and owner, blank drawing and physical state, inspection specification and results, scale ID, net mass, first acceptance and custody handover, customer lot, heat, mould batch and rejection or rework disposition"
+      collection_method: "Link recorded inspection, weighing, acceptance and handover to each customer lot, heat and mould batch."
+      unit: "kg net accepted blank"
+      frequency: "Each lot"
+      temporal_coverage: "Matched acceptance cohort through first acceptance, with delivery releases and subsequent returns retained in the trace"
+      site_scope: "Same foundry"
+      aggregation_rule: "Sum unique accepted net masses. Track delivery releases and subsequent returns without counting past service again."
+      quality_evidence: "Contract and ownership evidence, drawing and physical-state evidence, inspection results, scale calibration and custody handover record"
+    - protocol_id: site_metal
+      process_id: "casting_route"
+      flow_role: "Metal stock, processing and transfer"
+      record_type: "Stock, weighing, chemistry and transfer records"
+      raw_fields: "Opening and closing customer charge, furnace heel, work in process and internal return stock by owner and lot, external receipt and withdrawal weights, tapped and poured weights, rejects, gates, risers, spill, slag and captured metal-bearing dust"
+      collection_method: "Record stock by owner and lot, weigh receipts, withdrawals, tapped and poured metal, and preserve chemistry reports and assays where needed."
+      unit: "kg for metal weights and recorded assay units"
+      frequency: "Each receipt, heat, return and transfer"
+      temporal_coverage: "Opening and closing stock and the receipt, heat, return and transfer histories matched to acceptance"
+      site_scope: "Foundry casting route and associated stocks and transfers"
+      aggregation_rule: "Match customer lots and acceptance history. Cancel internal transfers only after reconciling age, custody and amounts."
+      quality_evidence: "Chemistry reports, assays where needed, and external transfer documents"
+    - protocol_id: site_sand
+      process_id: "casting_route"
+      flow_role: "Sand stocks, make-up, reuse and discard"
+      record_type: "Batch, stock and waste-transfer records"
+      raw_fields: "Opening and closing conditioned sand and mould stock, weighed silica and bentonite additions, actual additive identities, water, batch moisture or dry solids, shake-out return, sand purge, adhering sand and captured dust"
+      collection_method: "Weigh silica and bentonite additions. Record stock changes, actual additives and water, batch moisture or dry solids, and return and discard quantities."
+      unit: "kg on stated wet or dry mass basis, with actual water and moisture units recorded"
+      frequency: "Each sand make-up batch and stock or transfer interval"
+      temporal_coverage: "Opening and closing stock, make-up batches and matched stock and transfer intervals"
+      site_scope: "Same casting line"
+      aggregation_rule: "Separate wet and dry values, return sand and separated iron."
+      quality_evidence: "Batch and stock readings, moisture or dry-solids evidence and actual waste manifests"
+    - protocol_id: site_energy
+      process_id: "casting_route"
+      flow_role: "Metered electricity and any auxiliary fuel"
+      record_type: "Incomer, submeter and fuel records"
+      raw_fields: "Meter IDs, coverage, reading times and raw kWh or kW time series, heat or product IDs, operating state and coverage of holding, cooling, sand plant, shake-out, cleaning, extraction and set-up or downtime, and metered quantity and reference conditions for any actual auxiliary fuel"
+      collection_method: "Keep timed incomer and submeter readings and link coverage to heats or operations. Preserve actual auxiliary fuel readings and reference conditions."
+      unit: "kWh or kW for raw electricity records and the metered unit for actual auxiliary fuel"
+      frequency: "Each heat or interval supported by the instrument"
+      temporal_coverage: "Timed readings covering the documented operating states and operations, including set-up or downtime"
+      site_scope: "Casting-line submeters and the site incomer"
+      aggregation_rule: "Reconcile line submeters to the site total, separating other routes and isolating estimated allocations."
+      quality_evidence: "Meter IDs, stated coverage, reading times, calibration and any fuel reference conditions"
+    - protocol_id: site_consumables
+      process_id: "casting_route"
+      flow_role: "Alloy additions, cleaning media and linings"
+      record_type: "Supplier, receipt, consumption and stock records"
+      raw_fields: "Supplier and specification, receipts, actual usage or stock changes, as-received and relevant dry mass of alloy additions, cleaning media and furnace or ladle lining"
+      collection_method: "Record actual usage or stock change from receipt, material and usage records."
+      unit: "kg as received and on the applicable dry basis"
+      frequency: "Direct additions by heat and other usage by documented maintenance batch or campaign, with no fixed interval specified"
+      temporal_coverage: "Matched heats or documented maintenance and production periods"
+      site_scope: "Casting operations served by the recorded consumables"
+      aggregation_rule: "Match direct additions to heats and allocate documented maintenance batches or campaigns to the operations served. Avoid counting assay fractions as separate purchases."
+      quality_evidence: "Supplier and material specification, receipt and usage or stock records"
+    - protocol_id: site_air_waste
+      process_id: "casting_route"
+      flow_role: "Air releases and captured residues"
+      record_type: "Sampling, monitoring, residue weighing and treatment records"
+      raw_fields: "Sampling location, phase and load, controls, dates and method, analyte and fraction, detection limits, paired flow and concentration, wet or dry and volume reference state, corresponding runtime, fugitive basis and captured-residue weights"
+      collection_method: "Sample representative operations stratified by phase or control state. Pair flow and concentration and retain actual runtime, fugitive estimation basis and captured-residue weights."
+      unit: "Recorded concentration, flow and operating-time units and kg residue mass"
+      frequency: "Representative operations by phase or control state, with no fixed sampling interval specified"
+      temporal_coverage: "Corresponding monitored operating times within the same period, with coverage gaps disclosed"
+      site_scope: "Same casting line and recorded sampling locations and controls"
+      aggregation_rule: "Reconcile net releases and captured residues separately. State gaps for unmonitored sources and nonrepresentative sampling."
+      quality_evidence: "Sampling dates and method, detection limits, reference state, fugitive estimation basis and treatment receipts"
+    - protocol_id: site_ancillary_gas
+      process_id: "casting_route"
+      flow_role: "Ancillary supply, fuel burned and release"
+      record_type: "Supply and burner meter, operating and monitoring logs and applicable factor documentation"
+      raw_fields: "supply, equipment, outlet and heat IDs, grade and composition, metering window, standard-volume temperature and pressure or heating-value basis, firing times and load, controls, nonburn fates, measured release or factor and source category"
+      collection_method: "Align gas supply, active firing and heat records and reconcile downstream purge, bypass, return and losses. Verify emissions measurement and coverage or the factor's fit to operation."
+      unit: "kg or convertible standard m³ or MJ, and kg emission"
+      frequency: "Each traceable operation interval"
+      temporal_coverage: "Firing, rework and carryover matched to acceptance cohort"
+      site_scope: "Actual gas-fired ancillary device and associated outlet"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter checks, gas supply and composition records and operating and release coverage evidence"
+    - protocol_id: site_green_sand_species
+      process_id: "casting_route"
+      flow_role: "Formaldehyde and phenol from uncored green sand"
+      record_type: "Mould batch and site air sampling records"
+      raw_fields: "mould recipe and batch, heat and stage, source, capture and control state, analyte, method, detection limit, concentration, paired gas volume or flow, wet or dry and reference conditions, runtime"
+      collection_method: "Match speciated measurements to the actual mould route, release point, operating state and compatible air volume. Record fugitive coverage and monitoring gaps."
+      unit: "Documented concentration, gas volume and time, or measured kg released"
+      frequency: "Each representative operating interval and outlet"
+      temporal_coverage: "Corresponding pouring, cooling and shake-out and matched acceptance cohort"
+      site_scope: "Declared line and actual outdoor outlet or verified fugitive source"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Speciation method and detection limits, paired gas flow, and attribution evidence"
+  calculation_rules:
+    - id: calc_cohort
+      applies_to: "accepted cohort and shared loads"
+      rule: "Match charge IDs, heats and mould batches to unique first acceptances and apply rework/stock carryover before normalization. Compare observed and assigned period load by exchange, including the vectors assigned to opening/closing work and separate jobs."
+      inputs:
+        - site_acceptance
+        - site_metal
+        - site_sand
+        - site_energy
+        - site_consumables
+        - site_air_waste
+      output: "Accepted kg and once-attributed exchange numerators"
+      source_ids:
+        - jrc-foundries-2024
+        - jrc-ilcd-2010
+    - id: calc_metal
+      applies_to: "metal ledger"
+      rule: "Compare external metal inflow plus opening metal stocks with closing metal stocks, net accepted blank mass, externally returned unused charge/rejects and metallic or elemental contents of measured losses and residues. Reconcile the tracked metal basis and record the residual and uncertainty. Use assays for relevant elemental closure where oxidation, carbon loss or slag mineral content would otherwise distort a gross-mass comparison. For diagnostics, report accepted net kg divided by measured poured kg on the same tracked cohort. Keep the actual tapped and poured masses visible and identify all repeated melts or pours included in the diagnostic denominator."
+      inputs:
+        - site_metal
+        - site_acceptance
+        - site_air_waste
+      output: "Metal closure and observed accepted-to-poured mass ratio"
+      source_ids:
+        - jrc-foundries-2024
+    - id: calc_sand
+      applies_to: "moulding sand ledger"
+      rule: "On a common dry basis compare opening sand solids plus fresh solids with closing sand solids, actual purge, weighed/assayed captured solids and adhering material. Track measured binder degradation and other supported losses where material. Report unresolved balance and moisture separately."
+      inputs:
+        - site_sand
+        - site_air_waste
+      output: "Sand closure, makeup and discard by route with remaining gaps"
+      source_ids:
+        - jrc-foundries-2024
+        - eu-foundries-bat-2024
+    - id: calc_electricity
+      applies_to: "electrical work"
+      rule: "Use meter differences or observed power integrated over the same interval. Reconcile non-overlapping submeter totals plus demonstrated shared and unassigned loads with the incomer difference. Assign substantiated shares to eligible heats/operations and transfer the matched burden with work in process. Quantify observed meter residual and uncertainty. Preserve MJ and the original readings in kWh when applicable."
+      inputs:
+        - site_energy
+        - site_acceptance
+      output: "Matched site electricity and unassigned residual"
+      source_ids:
+        - jrc-foundries-2024
+        - eu-foundries-bat-2024
+    - id: calc_emission
+      applies_to: "measured channelled air emissions"
+      rule: "Multiply paired concentration in mg per reference cubic metre by gas flow in equivalent reference cubic metres per hour and matched operating hours, then multiply by 0.000001 to obtain kg. Sum compatible intervals. Apply a separately justified estimate and uncertainty for fugitive releases. Do not add nested particulate fractions or species already represented by an aggregate."
+      inputs:
+        - site_air_waste
+        - site_energy
+      output: "Attributable kg released by analyte, outlet and interval"
+      source_ids:
+        - jrc-foundries-2024
+        - eu-foundries-bat-2024
+    - id: calc_service
+      applies_to: "inventory exchanges"
+      rule: "Divide the attributed exchange quantity by accepted net blank kg of the same cohort exactly once. Preserve the raw quantity and separate physical customer-transfer view. Do not divide by charged, poured, shipped or gross casting mass. With zero accepted kg retain the load and withhold a normalized result."
+      inputs:
+        - "Accepted cohort and attributed numerators from calc_cohort"
+      output: "Exchange per 1 kg reference flow"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: calc_ancillary_gas_balance
+      applies_to: "natural_gas"
+      rule: "Reconcile opening stock and supply against fuel burned, other uses, documented nonburn losses, returns and ending stock on a common basis. Use burner readings as burn only during evidenced active firing with downstream nonburn fates resolved. Assign fuel burned and documented attributable losses to supply and trace loss fate separately."
+      inputs:
+        - site_ancillary_gas
+        - site_acceptance
+      output: "Attributed kg of supply and actual burn by equipment and interval"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-ilcd-2010
+    - id: calc_ancillary_gas_release
+      applies_to: "Air releases from gas firing"
+      rule: "Use representative measured mass for the same outlet, species and interval, or derive it under calc_emission. For gaps, multiply actual fuel burned by a factor matched to equipment, fuel, load and controls after converting to its standard volume or higher/lower heating-value basis. Count the combustion fraction already covered by a measured common outlet once and trace it separately from casting sources and gas controls. Use supply-only background when compiling direct firing releases separately. Track nonburn loss fate separately and leave missing evidence unresolved. Normalize under calc_service."
+      inputs:
+        - site_ancillary_gas
+        - site_air_waste
+        - calc_ancillary_gas_balance
+      output: "Attributed kg released by species, outlet and operating state"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-ilcd-2010
+    - id: calc_green_sand_species
+      applies_to: "green_sand_formaldehyde; green_sand_phenol"
+      rule: "Attribute measured species mass or mass calculated under calc_emission with compatible wet or dry, reference temperature and pressure and, where relevant, oxygen reporting bases. Record detection limits and coverage gaps separately. Exclude estimates based on BAT limits, total VOC or other mould profiles. Normalize under calc_service."
+      inputs:
+        - site_green_sand_species
+        - site_acceptance
+        - calc_emission
+      output: "Outdoor release by species in kg"
+      source_ids:
+        - epa-iron-foundry-pcs-2012
+        - eu-foundries-bat-2024
+  data_quality_requirements:
+    - id: dq_trace
+      applies_to: "custody and gate"
+      requirement: "Verify lot-to-heat-to-mould-to-acceptance trace and identify shared heats and partial acceptance. Record independent grade and dimensional/visual evidence dated to the acceptance cohort."
+      evidence: "Signed contract, inspection record, scale log and handover document"
+    - id: dq_close
+      applies_to: "physical balances"
+      requirement: "Compare mass and energy residuals with site measurement uncertainty and disclose causes and unresolved coverage. Never infer a missing destination, yield or emission from a residual alone."
+      evidence: "Stock takes, calibration and assay reports, assigned vs. metered load and variance explanation"
+    - id: dq_modes
+      applies_to: "representative collection"
+      requirement: "Characterize operations and emissions during startup, shutdown, normal production, line stops and rework. Document sampling coverage, site supply and emission uncertainty, and partition mixed-route data using demonstrable drivers."
+      evidence: "Time logs, meter and monitoring records, performance and waste receipts"
+    - id: dq_native
+      applies_to: "concrete dataset exchanges"
+      requirement: "Verify native identity, state, medium and reference property/unit before binding any row and confirm material and electricity provider consistency. Quantify supported site values and keep identity or measurement gaps explicit."
+      evidence: "Direct native records plus site and provider evidence"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "reference and gate"
+    rule: "Require contract/customer material ownership, verified route, grey iron grade, matching gate acceptance and physical intermediate classification evidence. Check one service reference and a separate, non-reference material handover. Reject downstream finished-goods or end-use-identifiable blank equivalence."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-foundries-2024
+  - rule_id: val_mass
+    applies_to: "all inventory rows"
+    rule: "Check accepted clean net kg with the correct lot and scope. Recompute the common denominator from unique first acceptances; verify the original scale records and the application of one normalization per row. Check positive accepted kg before reporting a unit result."
+    source_ids:
+      - jrc-ilcd-2010
+      - jrc-foundries-2024
+  - rule_id: val_reconcile
+    applies_to: "ledger integrity"
+    rule: "Reconcile charge, returns, accepted blanks and documented exits without double counting stock or gates/risers. Check that internal sand is not purchased anew, caught dust is not also emitted, and energy assignment accounts for losses, idle loads and failed work with matching periods. Verify treatment and inherited metal are each joined once in their applicable model."
+    source_ids:
+      - jrc-foundries-2024
+      - eu-foundries-bat-2024
+      - jrc-ilcd-2010
+  - rule_id: val_no_defaults
+    applies_to: "unresolved and conditional coverage"
+    rule: "Require actual values, documented absence or explicit limitations by flow and mode. Keep non-detects with their coverage and quantification limit, and disclose missing measurements. Reject unsupported yields, recipes, generic energy intensity, emission factors derived from BAT limits and avoided-material credit. Require compatible native binding before producing a concrete native dataset."
+    source_ids:
+      - jrc-foundries-2024
+      - eu-foundries-bat-2024
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "Foreground casting service; once verified, a secondary dataset for comparable contract foundry work"
+  downstream_use: "Add to a connected blank model with the customer material supply represented once and actual subsequent operations modelled separately"
+  allowed_use: "Same service, material class, furnace/mould route, clean unmachined gate and comparable site, period and allocation context"
+  excluded_use: "Product cradle-to-gate surrogate, cross-grade or cross-route proxy, service-plus-metal result with the customer material added again, impact comparison against finished machined or coated products"
+  required_metadata: "Contract function and ownership, retained material link, casting grade, site/time, route and gate, unique accepted kg, utility suppliers, measured exchange coverage, physical balance and allocation evidence"
+  required_quality_disclosure: "Representativeness, measured vs. estimated data, unknown native identities, missing periods/outlets, source and method limits, allocation uncertainties and treatment handoffs"
+  update_trigger: "Ownership or gate change, process or charge-grade change, change to site, mix, emission controls, waste destination, measurement coverage or allocation basis"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes (30 June 2025)](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=487), pp. 480, 487–488"
+    used_for: "Grey iron casting inclusion and typical inability to identify the intermediate casting by future use under HS; scope distinction from basic metal manufacture, nonferrous casting, forming and standalone recovery"
+  - id: "jrc-foundries-2024"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Smitheries and Foundries BREF (2024), JRC140209](https://publications.jrc.ec.europa.eu/repository/handle/JRC140209), Fig. 2.5, Table 2.15 and §§ 2.2.4.3.1, 2.2.5.3.1, 2.2.5.5, 2.2.6.1, 2.2.7.1–2.2.7.2, 2.3.1.2, 2.3.2.9, 2.3.8.2, 3.2.1.4.2.1"
+    used_for: "Supports unit operations, condition-specific material and energy tracking, sand reuse, measured emissions and yield evidence. Report values have different plant and process bases and are not matched defaults for this service"
+  - id: "eu-foundries-bat-2024"
+    type: "official_guidance"
+    reference: "[Commission Implementing Decision (EU) 2024/2974, Annex](https://eur-lex.europa.eu/eli/dec_impl/2024/2974/oj/eng), BAT 2, 6, 12, 18, 25, 27 and 30"
+    used_for: "Input/output inventory, monitored channelled releases from lost moulds and cleaning, applicable dust capture and green-sand controls. Use process and monitoring distinctions; concentration limits are not per-kg emission factors"
+  - id: "epa-ap42-natural-gas-combustion"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.3, 1.4.5 and Tables 1.4-1 and 1.4-2"
+    used_for: "Actual gas combustion species, influencing conditions and factor bases. Apply factors only when equipment, fuel, operation and controls match."
+  - id: "epa-iron-foundry-pcs-2012"
+    type: "official_guidance"
+    reference: "[US EPA draft Emission Estimation Protocol for Iron and Steel Foundries, §5.3.1 and Table 5-3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101H8DZ.TXT)"
+    used_for: "Screens formaldehyde and phenol in green-sand pouring, cooling and shake-out. Actual species release requires site data and uses no tabulated profile values."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, General Guide for LCA, detailed guidance (2010)](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157), §§ 6.4 and 7.9"
+    used_for: "Functional unit and matching reference flow, subdivision and justified treatment of multifunctional exchanges"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:bf18efc04908ca7ac5ffbb343ce7ea43e18fc52b227c019eb0b6b351b41f1b7b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6962"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6962
+          line: 61
+          column: 1
+        end:
+          offset: 10745
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Custody receipt of segregated customer-owned grey iron charge with contract ownership, material provenance, grade and incoming mass; actual service supplies enter at their site receipt points |\n| starting_condition_role | Starting point for casting-service activity and custody tracking; inherited burden of the customer charge joins through the customer material model |\n| product_classification_scope | Fee-based coreless electric-induction and uncored green-sand casting of customer-owned grey iron as unmachined intermediate blanks, first accepted after basic cleaning |\n| recursive_input_rule | Tie recirculated metal and sand to the source heat or sand ledger; cancel matched internal issues and returns at the integrated gate. Link a truly external material or service once to its actual upstream provider |\n| upstream_dataset_requirement | Use compatible site, time, material grade and supply data for service inputs. For a connected blank inventory, link the original customer charge and its upstream burden once at actual consumed or lost quantities, with evidenced source and custody |\n| disclosure | Report start and acceptance gates, customer and provider ownership, processing and logistics inside the gate, linkage of physical and service accounts, covered site and cohort, distinct residual destinations, excluded stages and data gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_service` | applicability | Verify charge ownership, casting contract, actual mould and furnace, blank physical state and the absence of an identifiable future-use article at the gate. Use the service as reference and retain the physical handover record without a second service output. Identify and exclude unrelated work, including standalone finishing, sales of goods and standalone recovery services. | `unsd-cpc3-2025`; `jrc-foundries-2024` |\n| `sb_route` | complete foundry route | Include receipt/preparation, melting, actual holding or ladle preparation, slag removal, evidenced chemistry adjustment, mould-sand make-up and conditioning, moulding, pouring, cooling, shake-out, gate/riser removal, basic mechanical cleaning, inspection and first acceptance. Include actual utility supply to the defined operations, cooling, extraction, sand returns, residue handling, maintenance of the shared route and burdens of set-up, idle time and failures. End at accepted readiness for handover, before storage for subsequent dispatch, outward transport, machining, heat treatment or coating. | `jrc-foundries-2024`; `eu-foundries-bat-2024` |\n| `sb_material` | metal transfers | Track external customer charge and physical blank return as distinct custody transfers. Use these records to attach actual customer charge supply once in a connected blank model, including the attributable external charge lost to rejects and residues. The service-only inventory carries actual conversion, service-added material and attributable residue handling burdens; disclose the separately represented inherited charge and its stock and lost quantities. Never count an internal return as another external receipt or a sale. | `jrc-foundries-2024`; `jrc-ilcd-2010` |\n| `sb_emissions` | on-site controls and discharges | Attribute emissions after control to the actual releasing source and medium with channelled and fugitive coverage reported separately. Keep caught material in its physical residue stream and record its actual fate. Link subsequent treatment or disposal of service-generated wastes where required by the study, with clear handoff so the treatment burden is counted once. | `jrc-foundries-2024`; `eu-foundries-bat-2024`; `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 294
+              line: 10
+              column: 1
+            end:
+              offset: 363
+              line: 10
+              column: 70
+          text: "# Electric-induction green-sand casting services for grey iron blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6962
+              line: 61
+              column: 1
+            end:
+              offset: 6983
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34050"
+      family: "allocation"
+      span:
+        start:
+          offset: 34050
+          line: 518
+          column: 1
+        end:
+          offset: 36020
+          line: 526
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide` | processing and shared equipment | Directly trace each heat, job, sand lot, return and cleaning operation where feasible. Submeter electricity and controls. For indivisible shared loads, use a measured driver that tracks the exchange, such as measured power multiplied by operating duration or a demonstrated proportional load. Compare assigned totals to the site meter and disclose driver, alternatives and uncertainty. Accepted mass may allocate a physically comparable shared load only when its proportionality is demonstrated. | `jrc-ilcd-2010`; `jrc-foundries-2024` |\n| `al_rework` | remelt, rejects and idle work | Carry first-pass rejects, rework, idle, startup and shutdown through their material and burden ledgers. Retain original heat and return links and attribute each remelt's incremental load to the receiving operation once. Transfer documented inherited burdens with stocks crossing the period and record first acceptance only once. Assign terminal rejects and dedicated failed runs to the responsible contract or comparable service cohort. If a period has no accepted output, retain the burdens with the identified cohort or disclose the failed job separately; calculate no unit result for that period. | `jrc-foundries-2024`; `jrc-ilcd-2010` |\n| `al_residues` | external metal, slag, dust and sand | Establish legal transfer status, owner, mass, receiving fate and any distinct co-function. Internal metal or sand returns create no sale or credit. Waste sent off-site retains attributable handling and treatment duties. An actual secondary output or recovery co-function requires an explicit allocation or recycling approach consistent with the intended study and transfer condition. A positive scrap price alone does not establish avoided virgin metal or a zero-burden input. | `jrc-foundries-2024`; `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 294
+              line: 10
+              column: 1
+            end:
+              offset: 363
+              line: 10
+              column: 70
+          text: "# Electric-induction green-sand casting services for grey iron blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34050
+              line: 518
+              column: 1
+            end:
+              offset: 34090
+              line: 518
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_51154"
+      family: "validation"
+      span:
+        start:
+          offset: 51154
+          line: 566
+          column: 1
+        end:
+          offset: 52978
+          line: 575
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | reference and gate | Require contract/customer material ownership, verified route, grey iron grade, matching gate acceptance and physical intermediate classification evidence. Check one service reference and a separate, non-reference material handover. Reject downstream finished-goods or end-use-identifiable blank equivalence. | `unsd-cpc3-2025`; `jrc-foundries-2024` |\n| `val_mass` | all inventory rows | Check accepted clean net kg with the correct lot and scope. Recompute the common denominator from unique first acceptances; verify the original scale records and the application of one normalization per row. Check positive accepted kg before reporting a unit result. | `jrc-ilcd-2010`; `jrc-foundries-2024` |\n| `val_reconcile` | ledger integrity | Reconcile charge, returns, accepted blanks and documented exits without double counting stock or gates/risers. Check that internal sand is not purchased anew, caught dust is not also emitted, and energy assignment accounts for losses, idle loads and failed work with matching periods. Verify treatment and inherited metal are each joined once in their applicable model. | `jrc-foundries-2024`; `eu-foundries-bat-2024`; `jrc-ilcd-2010` |\n| `val_no_defaults` | unresolved and conditional coverage | Require actual values, documented absence or explicit limitations by flow and mode. Keep non-detects with their coverage and quantification limit, and disclose missing measurements. Reject unsupported yields, recipes, generic energy intensity, emission factors derived from BAT limits and avoided-material credit. Require compatible native binding before producing a concrete native dataset. | `jrc-foundries-2024`; `eu-foundries-bat-2024`; `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 294
+              line: 10
+              column: 1
+            end:
+              offset: 363
+              line: 10
+              column: 70
+          text: "# Electric-induction green-sand casting services for grey iron blanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 51154
+              line: 566
+              column: 1
+            end:
+              offset: 51176
+              line: 566
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "sb_service"
+      identity_kind: "explicit"
+      unit_id: "normative_6962"
+      source_span:
+        start:
+          offset: 8500
+          line: 76
+          column: 1
+        end:
+          offset: 8952
+          line: 76
+          column: 453
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "sb_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6962"
+      source_span:
+        start:
+          offset: 8953
+          line: 77
+          column: 1
+        end:
+          offset: 9645
+          line: 77
+          column: 693
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "sb_material"
+      identity_kind: "explicit"
+      unit_id: "normative_6962"
+      source_span:
+        start:
+          offset: 9646
+          line: 78
+          column: 1
+        end:
+          offset: 10253
+          line: 78
+          column: 608
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "sb_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_6962"
+      source_span:
+        start:
+          offset: 10254
+          line: 79
+          column: 1
+        end:
+          offset: 10743
+          line: 79
+          column: 490
+    - pointer: "/allocation_rules/0"
+      rule_id: "al_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_34050"
+      source_span:
+        start:
+          offset: 34163
+          line: 522
+          column: 1
+        end:
+          offset: 34753
+          line: 522
+          column: 591
+    - pointer: "/allocation_rules/1"
+      rule_id: "al_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_34050"
+      source_span:
+        start:
+          offset: 34754
+          line: 523
+          column: 1
+        end:
+          offset: 35443
+          line: 523
+          column: 690
+    - pointer: "/allocation_rules/2"
+      rule_id: "al_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_34050"
+      source_span:
+        start:
+          offset: 35444
+          line: 524
+          column: 1
+        end:
+          offset: 36018
+          line: 524
+          column: 575
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_51154"
+      source_span:
+        start:
+          offset: 51249
+          line: 570
+          column: 1
+        end:
+          offset: 51636
+          line: 570
+          column: 388
+    - pointer: "/validation_rules/1"
+      rule_id: "val_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_51154"
+      source_span:
+        start:
+          offset: 51637
+          line: 571
+          column: 1
+        end:
+          offset: 51981
+          line: 571
+          column: 345
+    - pointer: "/validation_rules/2"
+      rule_id: "val_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_51154"
+      source_span:
+        start:
+          offset: 51982
+          line: 572
+          column: 1
+        end:
+          offset: 52457
+          line: 572
+          column: 476
+    - pointer: "/validation_rules/3"
+      rule_id: "val_no_defaults"
+      identity_kind: "explicit"
+      unit_id: "normative_51154"
+      source_span:
+        start:
+          offset: 52458
+          line: 573
+          column: 1
+        end:
+          offset: 52976
+          line: 573
+          column: 519
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6962"
+      source_span:
+        start:
+          offset: 6962
+          line: 61
+          column: 1
+        end:
+          offset: 6983
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6962"
+      source_span:
+        start:
+          offset: 7011
+          line: 65
+          column: 1
+        end:
+          offset: 8427
+          line: 72
+          column: 256
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34050"
+      source_span:
+        start:
+          offset: 34050
+          line: 518
+          column: 1
+        end:
+          offset: 34090
+          line: 518
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_51154"
+      source_span:
+        start:
+          offset: 51154
+          line: 566
+          column: 1
+        end:
+          offset: 51176
+          line: 566
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:bf18efc04908ca7ac5ffbb343ce7ea43e18fc52b227c019eb0b6b351b41f1b7b"
+  generated_content_sha256: "sha256:17aa24f76a11e8bb78b50c31d6d55c251a7c684314003a4f9a8e5eff216ecdf7"

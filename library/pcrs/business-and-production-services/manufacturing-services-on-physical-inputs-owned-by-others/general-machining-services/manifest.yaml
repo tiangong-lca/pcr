@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.general-machining-services
 title:
-  en-US: "General machining services"
-  zh-CN: null
-status: scaffold
+  en-US: "Job-shop milling of customer-owned aluminum blanks"
+  zh-CN: "客户所有铝合金毛坯的固定工场铣削服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,60 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88732"
     title: "General machining services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: blank_in
+        reason_code: lookup_unavailable
+        explanation: The native candidates are generic metal or steel blanks. The selected new uncoated aluminum-alloy machining blank is unverified.
+      - row_id: grid_power
+        reason_code: lookup_unavailable
+        explanation: Country-specific supply and synthetic candidates do not establish a site-independent identity. Confirm actual supply and property compatibility.
+      - row_id: fluid_concentrate
+        reason_code: lookup_unavailable
+        explanation: No compatible native identity has been confirmed for the actual water-miscible concentrate before dilution.
+      - row_id: milling_service
+        reason_code: lookup_unavailable
+        explanation: Native search returned machined articles and work in process without a verified separately paid, first-accepted item service.
+      - row_id: intermediate_return
+        reason_code: lookup_unavailable
+        explanation: Native search returned generic machined products or work in process without a verified accepted uncoated aluminum-alloy custody return.
+      - row_id: unused_return
+        reason_code: lookup_unavailable
+        explanation: No compatible native identity has been confirmed for the unused uncoated aluminum-alloy blank returned to the owner.
+      - row_id: reject_return
+        reason_code: lookup_unavailable
+        explanation: No compatible native identity has been confirmed for the nonconforming aluminum-alloy intermediate returned as customer property.
+      - row_id: chips_waste
+        reason_code: lookup_unavailable
+        explanation: Generic machining scrap and ferrous-chip candidates do not establish the alloy-specific chip waste identity.
+      - row_id: reject_scrap
+        reason_code: lookup_unavailable
+        explanation: No compatible native identity has been confirmed for rejected aluminum-alloy workpieces actually discarded as waste.
+      - row_id: oily_water_transfer
+        reason_code: lookup_unavailable
+        explanation: No compatible native identity has been confirmed for oily machining wastewater sent for external treatment.
+      - row_id: captured_mist_residue
+        reason_code: lookup_unavailable
+        explanation: No compatible native identity has been confirmed for separately discarded captured cutting-fluid mist condensate.
+      - row_id: aluminum_air
+        reason_code: lookup_unavailable
+        explanation: Direct-read aluminium candidates for indoor or long-term unspecified air do not represent the observed outdoor release compartment.
+      - row_id: mineral_oil_air
+        reason_code: lookup_unavailable
+        explanation: No compatible native elementary flow identity has been confirmed for mineral-oil aerosol and the outdoor receiving compartment.

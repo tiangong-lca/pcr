@@ -1,10 +1,988 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88531"
-  title: "Glass manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.glass-manufacturing-services"
+  classification_refs: "See the manifest for the narrower classification relation and the canonical mapping for any acceptance decision."
+  covered_products: "Separately charged straight cutting and four flat-ground matte edges on new rectangular panes from customer-owned unworked annealed float stock."
+  excluded_products: "Merchant glass sales, unworked cut blanks, resurfacing or repair, other edge profiles, specialty glass processing, glazing and installation."
+  representative_product: "New unframed clear rectangular annealed float glass pane of the single accepted order drawing, with four flat-ground matte edges."
+  production_route: "Intake of identified owner stock, straight cutting and edge grinding, applicable in-gate cleaning and residue handling, inspection, and first accepted workshop release."
+  market_state: "Completed workshop conversion service, with a gate release record for the conforming pane and a separate physical custody record."
+functional_unit:
+  what: "Completion of the paid workshop conversion to the declared rectangular pane with four flat-ground matte edges."
+  how_much: "Service for 1 m2 of net accepted pane face area."
+  how_well: "Meet the order drawing revision, measured dimensional and thickness tolerances, specified edge finish on all four edges and agreed condition criteria."
+  how_long_or_cycle: "One matched order and site cohort through first accepted workshop gate release of its counted panes."
+  reference_flow_link: "grinding_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_title_fee
+      applies_to: "Order and release"
+      rule: "Match stock title, title through work in progress and output, and a distinctly priced manufacture or conversion line to the same order. Verify acceptance through measured drawing and edge checks plus signed or otherwise authorized gate release tied to the recipient. An invoiced failed cut or a pane still on the rack without release adds no accepted area."
+      source_ids:
+        - unsd-cpc30-glass
+        - waveglass-customer-edgework
+        - krysztal-customer-edgework
+    - rule_id: boundary_site_gate
+      applies_to: "Workshop foreground"
+      rule: "Include attributable intake handling, setup, cutting, edge grinding, applicable cleaning, inspection, authorized pre-release rework, failed attempts, occupied idle time, cleanup, segregation and any packing required by the gate agreement. Retain disposition records for residuals from that work and link external treatment separately. Exclude pre-intake transport and glass manufacture, work after first gate release, installation and use."
+      source_ids:
+        - krysztal-customer-edgework
+        - envites-flat-glass-water
+        - jrc-ef-method-2022
+    - rule_id: boundary_material_link
+      applies_to: "Owner stock and pane"
+      rule: "Keep physical receipt, stock and outputs in a custody ledger and keep the service as the only quantitative reference. Attributable material supply and treatment in a combined study are linked once. A custody transfer supplies no second manufacture of the pane."
+      source_ids:
+        - unsd-cpc30-glass
+        - jrc-ef-method-2022
+    - rule_id: boundary_water_route
+      applies_to: "Conditional water and particles"
+      rule: "Record actual makeup crossing the gate and attributable water support. Keep internal circulation inside the process. Distinguish water sent to treatment, contained sludge, separately captured dry fines and any direct release. Record an actual elementary release individually by verified substance or particle class and receiving compartment. A sewer or hauled wastewater transfer is a treatment link."
+      source_ids:
+        - envites-flat-glass-water
+        - euroglas-flat-edge-2020
+boundary_abstraction:
+  declared_starting_condition: "At gate intake, unused unworked clear uncoated monolithic annealed float sheet with stock ID, lot, condition, quantities and owner title linked to a separately priced order for one new pane specification."
+  starting_condition_role: "Customer-owned physical input and starting inventory for service-only foreground accounting."
+  product_classification_scope: "One worked-pane manufacturing service on another unit's glass. The physical incoming stock and the worked pane have separate goods identities."
+  recursive_input_rule: "Do not call this same service to supply incoming stock. Underlying sheet production uses the physical glass supply dataset; a previously finished or installed pane is ineligible as input."
+  upstream_dataset_requirement: "For a linked pane study, use a compatible physical float-stock dataset for the net stock requirement including losses and adjusted for stock and returns. Record whether that burden is already present and link it once."
+  disclosure: "State the stock supplier and grade when known, owner and fee evidence, custody and gate cutoff, metered site support, conditional exchanges, waste recipients and treatment, and unresolved data."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll cutting and flat edge grinding service for annealed float glass"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-19da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-18da-a746-0800200c9a66"
+  reference_unit: "m2"
+  required_qualifiers:
+    - "workshop location and period"
+    - "order and cohort ID"
+    - "stock identity"
+    - "lot and material condition"
+    - "continuous title and separate fee"
+    - "drawing revision"
+    - thickness
+    - "measured length and width"
+    - "four-edge finish and acceptance criteria"
+    - "accepted pane IDs"
+    - "inspection and first release date and recipient"
+    - "area measurement basis"
+    - "actual water and residual routes"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_service_area
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Area"
+      uuid: "93a60a56-a3c8-19da-a746-0800200c9a66"
+    required_unit: "m2"
+    rule: "Use the single measured planar face area of each accepted bare pane. Multiply the as-released external length and width in metres. Sum only unique panes of the same drawing, thickness and finish in the matched release cohort."
+  - id: retain_order_dimensions
+    applies_to: "Release geometry"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "m"
+    rule: "Keep measured length, width and the order specification including actual thickness and edge finish. Preserve original units and conversions. Edge length or two-face area cannot stand for one-face area."
+  - id: measure_custody_mass
+    applies_to: "Glass custody and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Reconcile separate net dry-glass masses using measured or traceable mass records, regardless of the service's area basis. Document taring, moisture and the glass fraction of mixed solids separately. No default density or conversion from area supplies the custody masses."
+process_map:
+  - id: pane_order
+    name: "Single-site rectangular pane conversion"
+    inclusion: "required"
+    inclusion_condition: "An eligible order with linked stock intake and first accepted release"
+    role: "Service production with parallel physical custody accounting"
+    quantitative_reference: "Service for 1 m2 net accepted pane face area"
+process_inventory:
+  - id: pane_order
+    label: "Single-site rectangular pane conversion"
+    inputs:
+      product:
+        - row_id: owner_sheet
+          role: "Customer stock receipt"
+          name: "Float glass and surface ground or polished glass, in sheets"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1b43024e-16ea-42d2-830d-329c4a2abc3d"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record net dry unworked float sheet at intake with the glass grade, lot and title. The native flow also covers other sheet states, so restrict this usage to the documented unworked stock."
+          amount:
+            expression: "Normalize the gross stock receipt from the custody ledger. Use net consumed material, adjusted for stock and returns, when linking supply burdens."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_glass_ledger
+              source_ids:
+                - unsd-cpc30-glass
+            ranges: []
+        - row_id: grid_power
+          role: "Workshop grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record measured order cutting and edging load plus qualifying nonoverlapping shared support. Record the supplier, grid region, voltage and reporting period."
+          amount:
+            expression: "Normalize direct and attributable shared kWh after meter reconciliation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ef-method-2022
+            ranges: []
+        - row_id: tap_makeup
+          role: "Tap water makeup"
+          name: "Water, tap"
+          flow_type: "product"
+          flow_ref:
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include externally supplied tap water actually used for this cohort where it applies. Identify any other external water supply separately and keep reused in-loop water internal."
+          amount:
+            expression: "Normalize measured attributable makeup mass. Document the conversion for a volumetric reading before using a mass-based exchange."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water_solids
+              source_ids:
+                - envites-flat-glass-water
+            ranges: []
+        - row_id: abrasive_wheel
+          role: "Diamond grinding wheel consumption"
+          name: "Diamond grinding wheel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card if the documented grinding consumable is a diamond wheel. Distinguish its recorded consumption from the glass transported with spent abrasive and from capital equipment."
+          amount:
+            expression: "Normalize documented attributable net consumption or verified wear. Record distinct consumable types separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - euroglas-flat-edge-2020
+            ranges: []
+        - row_id: corrugated_box
+          role: "Corrugated carton for gate handoff"
+          name: "Corrugated fibreboard carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only actual corrugated cartons used for first in-gate handoff. Treat other packing components individually and keep any tare outside glass mass."
+          amount:
+            expression: "Normalize order-attributable carton net mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ef-method-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: grinding_service
+          role: "Accepted workshop service"
+          name: "Toll cutting and flat edge grinding service for annealed float glass"
+          flow_type: "product"
+          property_unit: "Area 93a60a56-a3c8-19da-a746-0800200c9a66 / m2"
+          description: "Report the paid conversion service and measure its output by the first accepted workshop release of the new owner-held pane. The physical pane transfer is a separate custody record."
+          amount:
+            expression: "1 m2"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-glass
+                - waveglass-customer-edgework
+            ranges: []
+        - row_id: worked_pane_custody
+          role: "Accepted pane custody transfer"
+          name: "Unframed flat-ground rectangular annealed float glass pane"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Retain the net physical mass and release ID in the custody ledger for the recipient handoff. This record is a linked physical movement from owner stock."
+          amount:
+            expression: "Normalize accepted dry glass mass of uniquely released panes for custody accounting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-glass
+            ranges: []
+        - row_id: owner_sheet_return
+          role: "Unused stock returned"
+          name: "Float glass and surface ground or polished glass, in sheets"
+          flow_type: "product"
+          flow_ref:
+            uuid: "1b43024e-16ea-42d2-830d-329c4a2abc3d"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record usable unworked stock physically returned to the owner and identify it in the ledger. Stock remaining in the shop stays in closing stock."
+          amount:
+            expression: "Normalize verified net dry return mass separately from discarded offcuts."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_glass_ledger
+              source_ids:
+                - unsd-cpc30-glass
+            ranges: []
+      waste:
+        - row_id: glass_offcuts
+          role: "Discarded clean glass offcuts"
+          name: "Segregated annealed float glass offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for discarded offcuts only. Verify whether they were separately returned for treatment, recycled or disposed of. Record useful retained stock in the stock ledger."
+          amount:
+            expression: "Normalize net dry glass mass by actual route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ef-method-2022
+            ranges: []
+        - row_id: glass_rejects
+          role: "Discarded failed or rejected panes"
+          name: "Segregated rejected annealed float glass pane fragments"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Retain original failed or rejected piece ID and fates in the site ledger. Use this exchange for rejected-pane glass fragments segregated as their own stream. Where combined with offcuts in one physical shipment, preserve prior measured causes in the ledger and map the shipment once."
+          amount:
+            expression: "Normalize verified mass of the separated fragments. Register whole rejected panes as their own exchange if handled separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - waveglass-customer-edgework
+                - jrc-ef-method-2022
+            ranges: []
+        - row_id: wet_sludge
+          role: "Captured wet grinding sludge"
+          name: "Glass-grinding sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track measured wet sludge when separated from water. For glass closure use the verified contained glass fraction, excluding water and nonglass abrasive solids."
+          amount:
+            expression: "Normalize wet mass by actual external route and retain dry glass mass separately for closure."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - envites-flat-glass-water
+            ranges: []
+        - row_id: dry_fines
+          role: "Captured dry grinding fines"
+          name: "Captured glass-grinding fines"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately captured dry particulate solids when generated, with any other abrasive fraction identified for the physical glass balance."
+          amount:
+            expression: "Normalize measured captured waste mass and retain the glass fraction for closure."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - euroglas-flat-edge-2020
+            ranges: []
+        - row_id: grinding_effluent
+          role: "Wastewater transferred to treatment"
+          name: "Glass-grinding wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use where glass-grinding wastewater leaves for treatment by a documented sewer or external receiver. Keep separately removed solids and internal reuse outside this flow. For direct environmental releases use individually substantiated elementary flows."
+          amount:
+            expression: "Normalize actual transferred wastewater volume and retain measured carried solids and destination evidence."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - envites-flat-glass-water
+            ranges: []
+      elementary:
+        - row_id: soda_lime_glass_particulate_air
+          role: "Soda-lime float-glass particulate to ambient air"
+          name: "Soda-lime float-glass particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use if an actual outlet from the eligible dry edge-grinding operation releases particulate independently identified as soda-lime glass. Measure at the actual environmental outlet after any controls in use. Record the measured particle-size fraction and separate verified abrasive content. Keep captured dry fines, wet sludge, indoor recirculation and off-site treatment separate."
+          amount:
+            expression: "Attributed measured glass particulate mass actually released to ambient air divided by accepted pane area A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grinding_air
+              source_ids:
+                - euroglas-flat-edge-2020
+                - jrc-ef-method-2022
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_subdivide_energy
+    applies_to: "Electricity and shared support"
+    rule: "Prefer dedicated meter intervals for order cutting and grinding, including related setup, rework and shutdown. Attribute wash, pump, extraction, lighting or other relevant support only if outside that meter boundary. Where support is shared, subtract separately recorded service loads from the parent meter, then allocate only a demonstrably relevant remainder by observed driver such as equipment-state duration multiplied by measured state load. Reconcile assignment to the same parent energy total and period across all users. Unsupported load shares remain unresolved."
+    source_ids:
+      - jrc-ef-method-2022
+      - envites-flat-glass-water
+  - rule_id: allocation_rework_stock
+    applies_to: "Releases and attempts"
+    rule: "Link failed cuts, breakage and rework to the order cohort. Retain their measured burdens even if separately billed. Count each conforming pane once on first gate release. An entirely unsuccessful cohort has no service quantity for normalization. Unused stock returned to the owner or carried to a later cohort is tracked as stock, with no service quantity."
+    source_ids:
+      - waveglass-customer-edgework
+      - jrc-ef-method-2022
+  - rule_id: allocation_residues
+    applies_to: "Glass residuals"
+    rule: "Segregate reusable stock, discarded offcuts, rejected panes, captured solids and wastewater by actual disposition. For material sent away, record stream, recipient, evidence and downstream route. Attribute management of discarded material to the service, and apply no automatic scrap credit. If a genuine separately specified useful output falls outside this single-output case, obtain an explicit multifunctionality decision before using this PCR."
+    source_ids:
+      - unsd-cpc30-glass
+      - envites-flat-glass-water
+      - jrc-ef-method-2022
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_release
+      process_id: "pane_order"
+      flow_role: "Eligibility and reference output"
+      record_type: "Order, stock receipt, inspection and release"
+      raw_fields: "Order, site, title clauses, conversion fee line, stock lot, pane and release IDs, drawing revision, as-built length, width, thickness, finish, condition, status, release date and recipient"
+      collection_method: "Link signed records and verified measuring-instrument readings by stock lot and unique pane ID"
+      unit: "m, m2"
+      frequency: "Every intake, attempt, inspection and release"
+      temporal_coverage: "Matched order cohort from first receipt to first accepted gate release of counted panes"
+      site_scope: "One workshop and one drawing, thickness and finish"
+      aggregation_rule: "Sum one-face areas of unique first-released conforming panes"
+      quality_evidence: "Signed order and evidence of title, traceable measurement checks, inspection signoff, gate release with recipient"
+    - protocol_id: cp_glass_ledger
+      process_id: "pane_order"
+      flow_role: "Owner glass custody and loss"
+      record_type: "Stock ledger, weigh records and disposition tickets"
+      raw_fields: "Receipt and opening and closing stock IDs and masses, unused returns, accepted pane net mass, offcuts, rejects, glass fraction in each captured medium, destinations, associated attempt and rework IDs"
+      collection_method: "Weigh net glass with checkable tare or use verified matched weigh records, and reconcile stock and events. Keep stock and each mutually exclusive fate separate and calculate glass balance before normalization"
+      unit: "kg"
+      frequency: "Each custody or residue event and cohort closeout"
+      temporal_coverage: "Same cohort as the reference, with linked disposition evidence"
+      site_scope: "Stock lots and work areas assigned to this order"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Scale checks, net and tare tickets, residual composition evidence, stock reconciliation, recipient and route documentation"
+    - protocol_id: cp_electricity
+      process_id: "pane_order"
+      flow_role: "Direct and shared electricity"
+      record_type: "Interval meter records and machine and support event logs"
+      raw_fields: "Meter ID, boundary, timestamped readings, equipment, event and order ID, interval, machine state, shared users, measured state load, grid supply"
+      collection_method: "Match meter intervals to order work and use a documented parent/submeter map to isolate shared services"
+      unit: "kWh"
+      frequency: "Each attributable activity or matched meter interval"
+      temporal_coverage: "Same inventory cohort and supporting meter period"
+      site_scope: "Workshop meter boundary and attributable auxiliaries"
+      aggregation_rule: "Sum dedicated energy and only nonoverlapping causal shares of shared load"
+      quality_evidence: "Meter checks, event log, complete user denominator and reconciliation to parent meter"
+    - protocol_id: cp_water_solids
+      process_id: "pane_order"
+      flow_role: "Water and particle balance"
+      record_type: "Utility, waste, sample and discharge records"
+      raw_fields: "Makeup source, metered water, opening and closing tank quantities, external wastewater route and quantity, wet mass, water and glass fractions of captured solids, captured dry particles, other documented losses, discharge analytes and recipient"
+      collection_method: "Match meters, sampled solids and receiver records by route and period. Document a mass conversion where volumetric metering is used. Keep internal reuse and stock changes visible. Count external makeup, outward flows and glass mass in each mutually exclusive fate once"
+      unit: "kg, m3"
+      frequency: "Each metered period and each material transfer, with representative composition sampling"
+      temporal_coverage: "Same cohort or verified shared water and solids accounting interval"
+      site_scope: "Attributable wash, grinding, capture and treatment support"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter checks, balance, moisture and sampled composition, recipient and discharge evidence, documented absence where applicable"
+    - protocol_id: cp_grinding_air
+      process_id: "pane_order"
+      flow_role: "Identified dry edge-grinding glass particulate"
+      record_type: "Operation, exhaust and capture records"
+      raw_fields: "Job and stock glass, activity, outlet and control state, matched sample time, particle-size basis, identified glass and abrasive components, measured mass or concentration and discharged volume, detection limit and uncertainty"
+      collection_method: "Link actual dry-grinding intervals to the documented environmental outlet and collection route. Use a representative sampling window and preserve the original size and composition basis."
+      unit: "kg or mg/m3 and m3"
+      frequency: "By matched outlet interval and material transfer"
+      temporal_coverage: "Eligible operation with separately distinguished capture and emission"
+      site_scope: "Dry grinding source and actual outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Material identification, calibration, operation and control logs and sampling coverage"
+    - protocol_id: cp_consumables
+      process_id: "pane_order"
+      flow_role: "Consumables and gate packing"
+      record_type: "Issue, stock and packing records"
+      raw_fields: "Article ID, material, quantity, tare, counts, stock, replacement or use event, affected cohort and recipient"
+      collection_method: "Match recorded consumption or measured wear for identifiable articles and net packing mass to associated order events"
+      unit: "kg, item"
+      frequency: "Each issue, use and gate closeout"
+      temporal_coverage: "Matched order and documented shared service period"
+      site_scope: "Actual attributable shop use and gate packing"
+      aggregation_rule: "Reconcile each article and material separately with stocks and assigned use"
+      quality_evidence: "Item specification, issue records, scales, packing list and documented allocation for supported shared use"
+  calculation_rules:
+    - id: calc_area
+      applies_to: "grinding_service"
+      rule: "A is the sum of measured length times measured width, both in metres, over unique conforming panes first released for the scoped order cohort. Require A greater than zero."
+      inputs:
+        - cp_order_release
+      output: "A in m2"
+      source_ids:
+        - unsd-cpc30-glass
+    - id: calc_normalize
+      applies_to: "All inventory rows"
+      rule: "Divide each attributable cohort quantity by A to express it per 1 m2 reference flow. The service output is 1 m2 per reference flow. Retain original numerator units and record only one normalization."
+      inputs:
+        - A
+        - "attributable cohort quantity"
+      output: "Exchange per reference flow"
+      source_ids:
+        - jrc-ef-method-2022
+    - id: calc_glass_closure
+      applies_to: "Owner glass physical ledger"
+      rule: "Compute received mass plus opening stock minus closing stock, minus unused returns, minus accepted panes, minus attributed discarded glass. Discarded glass includes mutually exclusive offcuts, rejected panes, measured glass in contained dry or wet solids and glass mass exported with wastewater or verified release. Count wet retained material once and use its measured glass fraction. Keep the residual and propagate measurement uncertainty. For the net upstream stock requirement, use received mass plus opening stock minus closing stock and unused returns."
+      inputs:
+        - cp_glass_ledger
+        - cp_water_solids
+      output: "Glass mass discrepancy in kg and supported tolerance"
+      source_ids:
+        - envites-flat-glass-water
+        - jrc-ef-method-2022
+    - id: calc_grinding_air
+      applies_to: "soda_lime_glass_particulate_air"
+      rule: "Use validated emitted glass particulate mass or identified glass particulate concentration times discharged air volume for the same interval and measurement conditions. Convert mg to kg. Allocate a genuine shared outlet by evidenced matched activity and mass coverage. Keep nested size fractions or added abrasive measurements disjoint. Use only independently supported glass mass in owner-glass closure and pass the unnormalized mass to calc_normalize. Never infer emissions from mass balance difference, captured waste mass or a workplace concentration."
+      inputs:
+        - cp_grinding_air
+        - cp_glass_ledger
+      output: "Attributable kg of identified emitted glass particulate before normalization"
+      source_ids:
+        - euroglas-flat-edge-2020
+        - jrc-ef-method-2022
+    - id: calc_water_closure
+      applies_to: "Conditional workshop water ledger"
+      rule: "Compare opening water stock plus external water inputs with closing water stock, wastewater exported, water sent away in captured sludge, and other supported external water losses. Use a common mass basis with traceable volume-to-mass conversions where needed. Keep unmeasured differences unresolved and exclude internal recirculation from both sides."
+      inputs:
+        - cp_water_solids
+      output: "Water mass discrepancy in kg and supported tolerance"
+      source_ids:
+        - envites-flat-glass-water
+        - jrc-ef-method-2022
+    - id: calc_support
+      applies_to: "Shared electricity and water"
+      rule: "For each disjoint shared load with supported causality, multiply the measured shared quantity by the cohort driver divided by the same-period driver total for all users. Reconcile the allocation against measurements, including standby and any unassigned remainder, before normalizing."
+      inputs:
+        - cp_electricity
+        - cp_water_solids
+        - "meter boundaries and observed driver"
+      output: "Order share in measured units with reconciliation"
+      source_ids:
+        - jrc-ef-method-2022
+  data_quality_requirements:
+    - id: quality_case_matching
+      applies_to: "Qualification and denominator"
+      requirement: "Match order, thickness, drawing, acceptance and first release to actual meters, stock, attempts and residues. Unallocated measurements from other drawings, sites or periods cannot cover the cohort."
+      evidence: "Traceable timestamps, linked IDs and reconciled event list"
+    - id: quality_mass_tolerance
+      applies_to: "Glass and water accounting"
+      requirement: "Set the closure tolerance from scale, tare, meter and relevant composition uncertainty before assessing closure. Preserve signed errors and disclose unresolved discrepancy without a balancing plug."
+      evidence: "Uncertainty basis, mass and water balance and correction log"
+    - id: quality_currency
+      applies_to: "Utilities, residues and cutoffs"
+      requirement: "Record applicable quantities, site geography, time period and treatment recipient. Screen additional crossing flows and declare documented absence or incomplete evidence. No source in this PCR supplies transferable default yield, energy, water, loading or waste intensity."
+      evidence: "Meter and site records, treatment tickets, samples, source metadata and exceptions"
+validation_rules:
+  - rule_id: validate_eligibility
+    applies_to: "Order scope"
+    rule: "Verify one site, untreated identified stock, continuous customer title, separately documented fee, agreed rectangular geometry and edge acceptance, and first workshop release. Hold incomplete cases. Reject other routes, merchant goods and installation."
+    source_ids:
+      - unsd-cpc30-glass
+      - unsd-isic4-glass
+      - waveglass-customer-edgework
+      - krysztal-customer-edgework
+  - rule_id: validate_quantity
+    applies_to: "Service and release ledger"
+    rule: "Check that the reference links exactly one service output. Recompute positive A and each normalized exchange from the same cohort. Exclude failed, repeat-inspected, unaccepted and unreleased pieces from A. Validate thickness and the drawing against release records."
+    source_ids:
+      - unsd-cpc30-glass
+      - jrc-ef-method-2022
+  - rule_id: validate_inventory
+    applies_to: "Electricity, water and glass balance"
+    rule: "Reconcile disjoint direct and shared energy, water and particle routes, stock and dry-glass closure. Check recipient evidence and that the same solids or wastewater have not entered more than one fate. Record checks performed, skipped and incomplete, with reasons and unknown quantities."
+    source_ids:
+      - envites-flat-glass-water
+      - euroglas-flat-edge-2020
+      - jrc-ef-method-2022
+  - rule_id: validate_grinding_air
+    applies_to: "Verified environmental exit"
+    rule: "Reconcile the sampled source, material and particle size with actual dry edge work. Separate emitted, retained and captured amounts. Record non-detect, verified absence and missing evidence distinctly. Do not select a native aggregate particle flow unless its measured coverage and role are compatible."
+    source_ids:
+      - euroglas-flat-edge-2020
+      - jrc-ef-method-2022
+  - rule_id: validate_linkage
+    applies_to: "Downstream model and native binding"
+    rule: "Show that service, stock supply and waste treatment are represented once each where applicable, with physical custody distinct from service output. Require a verified native service flow with area support before native use and preserve unresolved exchange identities for review."
+    source_ids:
+      - unsd-cpc30-glass
+      - jrc-ef-method-2022
+published_dataset_profile:
+  dataset_role: "secondary_dataset for the verified gate-to-gate service when eligibility, coverage and native compatibility are established"
+  downstream_use: "Link conversion to an owner's worked-pane study with applicable stock supply and treatment counted once."
+  allowed_use: "The declared site, order specification, one thickness and edge finish, meter period and verified first release and residue routes."
+  excluded_use: "General glass production, provider-owned glass sales, other fabrication routes or glass states, glazing, whole-pane supply footprint, safety, suitability or conformity assertions."
+  required_metadata: "Site, time, order and title evidence, fee, stock lot and material, geometry, edge acceptance, pane and gate release IDs, recipient, inventory and upstream links."
+  required_quality_disclosure: "Area metrology, dry glass closure, source and coverage for conditional flows, meter isolation and shared load drivers, unresolved identities, material and treatment destinations, omitted activities and uncertainty."
+  update_trigger: "Change in stock or title, drawing, thickness or finish, site or shared loads, acceptance or release, utility and waste route, or native flow compatibility."
+data_sources:
+  - id: "unsd-cpc30-glass"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 180, 296, 473 and 479"
+    used_for: "Stock and worked glass goods, separate building glazing service and Division 88 manufacturing fee and title boundary."
+  - id: "unsd-isic4-glass"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4, class 2310](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2310)"
+    used_for: "Flat glass and glass articles within manufacture, with a separate classification for optically worked elements."
+  - id: "waveglass-customer-edgework"
+    type: "extension_guidance"
+    reference: "[WaveGlass, Pricing Guide](https://waveglass.ca/pricing), glass cutting and edgework and customer-supplied glass terms"
+    used_for: "Customer-stock straight cutting, flat grind fee evidence and paid failed attempts. No default fee, equipment capacity or yield is adopted."
+  - id: "krysztal-customer-edgework"
+    type: "extension_guidance"
+    reference: "[PPUH Kryształ, Glass processing](https://krysztal-szczecinek.pl/en/offer/glass-processing/), edge grinding and customer-supplied glass"
+    used_for: "Independent commercial offer covering customer-supplied glass cutting and grinding. Matte grinding is distinguished from other finishes, and glazing and repair are listed separately."
+  - id: "envites-flat-glass-water"
+    type: "extension_guidance"
+    reference: "[ENVITES, Wastewater treatment from grinding and cutting of plate glass](https://envites.cz/en/pripadove-studie/wastewater-treatment-from-grinding-and-cutting-of-plate-glass)"
+    used_for: "Technical case showing internal water reuse, glass particles and separate sludge and wastewater accounting. No process conditions or performance rates are adopted."
+  - id: "euroglas-flat-edge-2020"
+    type: "handbook"
+    reference: "[EUROGLAS Polska, Processing Guidelines for Float, 2020](https://www.euroglas.com/fileadmin/user_upload/Euroglas/Service/Nachweise_und_Zertifikate/Verarbeitungsrichtlinien/EN/Processing_guidlines_float_PL_20200116-01_ANG.pdf), sections 7 and 8"
+    used_for: "Qualitative distinction between dry and wet edgework and associated fine particles and washing. No processing settings or conformity claims are adopted."
+  - id: "jrc-ef-method-2022"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Understanding Product Environmental Footprint and Organisation Environmental Footprint Methods, 2022](https://publications.jrc.ec.europa.eu/repository/handle/JRC129907)"
+    used_for: "Exchange-specific attribution, preference for subdivision and documented physical relationships, and data quality context."
+  - id: "sulak-flat-edge-wheel"
+    type: "handbook"
+    reference: "[SULAK, Flat-glass edging machine description](https://www.sulak.cz/en/products/vertical-edgers/bts-02-gamma/)"
+    used_for: "Technical evidence that a diamond grinding wheel can be a distinct consumable for flat edge grinding. No equipment specification or operating parameter is adopted."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b252e07321ed3b0415a2c2f9725e99d8248adb96486e186b73e592c55ba2d867"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6466"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6466
+          line: 59
+          column: 1
+        end:
+          offset: 9773
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | At gate intake, unused unworked clear uncoated monolithic annealed float sheet with stock ID, lot, condition, quantities and owner title linked to a separately priced order for one new pane specification. |\n| starting_condition_role | Customer-owned physical input and starting inventory for service-only foreground accounting. |\n| product_classification_scope | One worked-pane manufacturing service on another unit's glass. The physical incoming stock and the worked pane have separate goods identities. |\n| recursive_input_rule | Do not call this same service to supply incoming stock. Underlying sheet production uses the physical glass supply dataset; a previously finished or installed pane is ineligible as input. |\n| upstream_dataset_requirement | For a linked pane study, use a compatible physical float-stock dataset for the net stock requirement including losses and adjusted for stock and returns. Record whether that burden is already present and link it once. |\n| disclosure | State the stock supplier and grade when known, owner and fee evidence, custody and gate cutoff, metered site support, conditional exchanges, waste recipients and treatment, and unresolved data. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_title_fee` | Order and release | Match stock title, title through work in progress and output, and a distinctly priced manufacture or conversion line to the same order. Verify acceptance through measured drawing and edge checks plus signed or otherwise authorized gate release tied to the recipient. An invoiced failed cut or a pane still on the rack without release adds no accepted area. | `unsd-cpc30-glass`; `waveglass-customer-edgework`; `krysztal-customer-edgework` |\n| `boundary_site_gate` | Workshop foreground | Include attributable intake handling, setup, cutting, edge grinding, applicable cleaning, inspection, authorized pre-release rework, failed attempts, occupied idle time, cleanup, segregation and any packing required by the gate agreement. Retain disposition records for residuals from that work and link external treatment separately. Exclude pre-intake transport and glass manufacture, work after first gate release, installation and use. | `krysztal-customer-edgework`; `envites-flat-glass-water`; `jrc-ef-method-2022` |\n| `boundary_material_link` | Owner stock and pane | Keep physical receipt, stock and outputs in a custody ledger and keep the service as the only quantitative reference. Attributable material supply and treatment in a combined study are linked once. A custody transfer supplies no second manufacture of the pane. | `unsd-cpc30-glass`; `jrc-ef-method-2022` |\n| `boundary_water_route` | Conditional water and particles | Record actual makeup crossing the gate and attributable water support. Keep internal circulation inside the process. Distinguish water sent to treatment, contained sludge, separately captured dry fines and any direct release. Record an actual elementary release individually by verified substance or particle class and receiving compartment. A sewer or hauled wastewater transfer is a treatment link. | `envites-flat-glass-water`; `euroglas-flat-edge-2020` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 62
+          text: "# Toll cutting and flat edge grinding of annealed float glass"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6466
+              line: 59
+              column: 1
+            end:
+              offset: 6487
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21454"
+      family: "allocation"
+      span:
+        start:
+          offset: 21454
+          line: 303
+          column: 1
+        end:
+          offset: 23294
+          line: 311
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_energy` | Electricity and shared support | Prefer dedicated meter intervals for order cutting and grinding, including related setup, rework and shutdown. Attribute wash, pump, extraction, lighting or other relevant support only if outside that meter boundary. Where support is shared, subtract separately recorded service loads from the parent meter, then allocate only a demonstrably relevant remainder by observed driver such as equipment-state duration multiplied by measured state load. Reconcile assignment to the same parent energy total and period across all users. Unsupported load shares remain unresolved. | `jrc-ef-method-2022`; `envites-flat-glass-water` |\n| `allocation_rework_stock` | Releases and attempts | Link failed cuts, breakage and rework to the order cohort. Retain their measured burdens even if separately billed. Count each conforming pane once on first gate release. An entirely unsuccessful cohort has no service quantity for normalization. Unused stock returned to the owner or carried to a later cohort is tracked as stock, with no service quantity. | `waveglass-customer-edgework`; `jrc-ef-method-2022` |\n| `allocation_residues` | Glass residuals | Segregate reusable stock, discarded offcuts, rejected panes, captured solids and wastewater by actual disposition. For material sent away, record stream, recipient, evidence and downstream route. Attribute management of discarded material to the service, and apply no automatic scrap credit. If a genuine separately specified useful output falls outside this single-output case, obtain an explicit multifunctionality decision before using this PCR. | `unsd-cpc30-glass`; `envites-flat-glass-water`; `jrc-ef-method-2022` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 62
+          text: "# Toll cutting and flat edge grinding of annealed float glass"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21454
+              line: 303
+              column: 1
+            end:
+              offset: 21494
+              line: 303
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32980"
+      family: "validation"
+      span:
+        start:
+          offset: 32980
+          line: 343
+          column: 1
+        end:
+          offset: 35068
+          line: 353
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | Order scope | Verify one site, untreated identified stock, continuous customer title, separately documented fee, agreed rectangular geometry and edge acceptance, and first workshop release. Hold incomplete cases. Reject other routes, merchant goods and installation. | `unsd-cpc30-glass`; `unsd-isic4-glass`; `waveglass-customer-edgework`; `krysztal-customer-edgework` |\n| `validate_quantity` | Service and release ledger | Check that the reference links exactly one service output. Recompute positive A and each normalized exchange from the same cohort. Exclude failed, repeat-inspected, unaccepted and unreleased pieces from A. Validate thickness and the drawing against release records. | `unsd-cpc30-glass`; `jrc-ef-method-2022` |\n| `validate_inventory` | Electricity, water and glass balance | Reconcile disjoint direct and shared energy, water and particle routes, stock and dry-glass closure. Check recipient evidence and that the same solids or wastewater have not entered more than one fate. Record checks performed, skipped and incomplete, with reasons and unknown quantities. | `envites-flat-glass-water`; `euroglas-flat-edge-2020`; `jrc-ef-method-2022` |\n| `validate_grinding_air` | Verified environmental exit | Reconcile the sampled source, material and particle size with actual dry edge work. Separate emitted, retained and captured amounts. Record non-detect, verified absence and missing evidence distinctly. Do not select a native aggregate particle flow unless its measured coverage and role are compatible. | `euroglas-flat-edge-2020`; `jrc-ef-method-2022` |\n| `validate_linkage` | Downstream model and native binding | Show that service, stock supply and waste treatment are represented once each where applicable, with physical custody distinct from service output. Require a verified native service flow with area support before native use and preserve unresolved exchange identities for review. | `unsd-cpc30-glass`; `jrc-ef-method-2022` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 199
+              line: 8
+              column: 1
+            end:
+              offset: 260
+              line: 8
+              column: 62
+          text: "# Toll cutting and flat edge grinding of annealed float glass"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32980
+              line: 343
+              column: 1
+            end:
+              offset: 33002
+              line: 343
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_title_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_6466"
+      source_span:
+        start:
+          offset: 7838
+          line: 74
+          column: 1
+        end:
+          offset: 8323
+          line: 74
+          column: 486
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_site_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6466"
+      source_span:
+        start:
+          offset: 8324
+          line: 75
+          column: 1
+        end:
+          offset: 8893
+          line: 75
+          column: 570
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_material_link"
+      identity_kind: "explicit"
+      unit_id: "normative_6466"
+      source_span:
+        start:
+          offset: 8894
+          line: 76
+          column: 1
+        end:
+          offset: 9251
+          line: 76
+          column: 358
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_water_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6466"
+      source_span:
+        start:
+          offset: 9252
+          line: 77
+          column: 1
+        end:
+          offset: 9771
+          line: 77
+          column: 520
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_subdivide_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_21454"
+      source_span:
+        start:
+          offset: 21567
+          line: 307
+          column: 1
+        end:
+          offset: 22259
+          line: 307
+          column: 693
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rework_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_21454"
+      source_span:
+        start:
+          offset: 22260
+          line: 308
+          column: 1
+        end:
+          offset: 22726
+          line: 308
+          column: 467
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_21454"
+      source_span:
+        start:
+          offset: 22727
+          line: 309
+          column: 1
+        end:
+          offset: 23292
+          line: 309
+          column: 566
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_32980"
+      source_span:
+        start:
+          offset: 33075
+          line: 347
+          column: 1
+        end:
+          offset: 33472
+          line: 347
+          column: 398
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_32980"
+      source_span:
+        start:
+          offset: 33473
+          line: 348
+          column: 1
+        end:
+          offset: 33836
+          line: 348
+          column: 364
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_32980"
+      source_span:
+        start:
+          offset: 33837
+          line: 349
+          column: 1
+        end:
+          offset: 34268
+          line: 349
+          column: 432
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_grinding_air"
+      identity_kind: "explicit"
+      unit_id: "normative_32980"
+      source_span:
+        start:
+          offset: 34269
+          line: 350
+          column: 1
+        end:
+          offset: 34681
+          line: 350
+          column: 413
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_32980"
+      source_span:
+        start:
+          offset: 34682
+          line: 351
+          column: 1
+        end:
+          offset: 35066
+          line: 351
+          column: 385
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6466"
+      source_span:
+        start:
+          offset: 6466
+          line: 59
+          column: 1
+        end:
+          offset: 6487
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6466"
+      source_span:
+        start:
+          offset: 6515
+          line: 63
+          column: 1
+        end:
+          offset: 7765
+          line: 70
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21454"
+      source_span:
+        start:
+          offset: 21454
+          line: 303
+          column: 1
+        end:
+          offset: 21494
+          line: 303
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32980"
+      source_span:
+        start:
+          offset: 32980
+          line: 343
+          column: 1
+        end:
+          offset: 33002
+          line: 343
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b252e07321ed3b0415a2c2f9725e99d8248adb96486e186b73e592c55ba2d867"
+  generated_content_sha256: "sha256:0267d235dc13c1659f1e0893987c30410d0c16f4980c00743c15b6b21594dded"

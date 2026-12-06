@@ -1,10 +1,886 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88765"
-  title: "Oven, furnace and furnace burner manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.oven-furnace-and-furnace-burner-manufacturing-services"
+  classification_refs: "CPC 3.0 Oven, furnace and furnace burner manufacturing services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Separate contract dry factory final assembly service through first accepted physical handback of a new dedicated industrial furnace pilot burner assembly made from its owner's principal components."
+  excluded_products: "Goods sales, generic appliance pilots, standalone controls or valves, kits, main burners, whole furnaces, repairs, independent tests and field services."
+  representative_product: "Final assembly service for one customer-owned pilot burner assembly dedicated to a named conventional industrial metals heat-treatment furnace main burner."
+  production_route: "Documented owner-component receipt, onsite dry final assembly, documentary conformance checks, rework if applicable, and first accepted physical handback."
+  market_state: "Completed and separately billable service with a new complete customer-owned assembly physically handed back at the factory."
+functional_unit:
+  what: "Complete contract dry final assembly and first accepted factory handback of an owner-supplied industrial furnace pilot burner assembly."
+  how_much: "One service for one uniquely identified complete accepted assembly handed back once."
+  how_well: "Match the article, revision and declared industrial furnace dedication to the order and final conformance disposition. Retain contract-authorized acceptance and evidence of physical handback. This gate records article completeness and custody. [baso-catalog; honeywell-zmi]"
+  how_long_or_cycle: "One receipt-to-first-accepted-handback history, including attributable pre-gate rework and the interval between acceptance and physical handback if separate."
+  reference_flow_link: "pilot_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: b_order
+      applies_to: "qualifying order"
+      rule: "Require linked title terms, owner stock issue and receipt, order specifying the complete dedicated article and dry route, separately stated service fee and invoiced service line, authorized first acceptance and the physical factory handback. A provider sale of a finished good, mixed principal ownership or an unverified end application makes the order ineligible."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-2815
+        - baso-offer
+        - honeywell-zmi
+    - rule_id: b_gate
+      applies_to: "onsite assembly"
+      rule: "Include site receipt, custody staging, recorded dry assembly activity, attributable support and documentary conformance work, included handling and packing up to first accepted factory handback. Exclude component production, external freight, post-gate activity, field work, live operation and independent tests."
+      source_ids:
+        - baso-catalog
+        - honeywell-zmi
+        - epa-lci
+    - rule_id: b_cohort
+      applies_to: "custody and release"
+      rule: "Match histories by site, part family and revision, dry route and handback window. Include earlier attributable work for accepted items and terminal rejects explicitly attributable to the same closed cohort. Carry open work forward with its own burden and keep unresolved or unrelated failed jobs separate."
+      source_ids:
+        - epa-lci
+    - rule_id: b_residuals
+      applies_to: "releases and disposition"
+      rule: "Distinguish usable owner returns, stock, discarded rejects, separately collected waste and actual environmental releases. Retain the owner and receiver for each and link actual treatment once. Record an applicable unmeasured release as a gap."
+      source_ids:
+        - epa-lci
+boundary_abstraction:
+  declared_starting_condition: "New customer-owned principal components in site custody with an eligible separately priced order, identified lots and a specified complete dedicated article."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Dry workshop final assembly of a customer-owned pilot burner dedicated to a named conventional civilian industrial furnace main burner."
+  recursive_input_rule: "Track earlier manufacture of incoming parts through owner-supplied records. Keep internal custody moves and pre-gate rework within the original item history. Link any separately commissioned upstream service at its own boundary once."
+  upstream_dataset_requirement: "Preserve traceable owner component production and separate transportation links for the broader study. Link actual contractor consumables, energy and external treatment to their recorded interfaces and document where each burden is accounted for."
+  disclosure: "Declare the charge and title basis, named article dedication, completed state, receipt and gate locations, site and matched cohort, excluded operations, meters, net mass evidence, disposition and coverage gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract final assembly service for a first-accepted customer-owned industrial furnace pilot burner assembly"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Contractor site and period"
+    - "original order and distinct assembly fee evidence"
+    - "owner title and custody chain"
+    - "article family and revision"
+    - "named industrial furnace and main burner dedication"
+    - "declaration of dry route"
+    - "traceable first acceptance and handback"
+    - "matched stock and rejection disposition"
+    - "metering and net mass coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one complete item per distinct traceable assembly when both first authorized acceptance and physical factory handback are evidenced. Deduplicate reissued records and reconcile sublots to accepted item identifiers."
+  - id: m_mass
+    applies_to: "physical articles and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh incoming components, outgoing assemblies and residuals on a common net dry mass basis, excluding transport packaging and fixtures. Retain gross and tare where applicable, scale evidence, uncertainty and separate packaging measurements."
+  - id: m_energy
+    applies_to: "lv_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Retain source electricity in kWh. Apply 1 kWh = 3.6 MJ after reconciling meters and attribution."
+  - id: m_normalize
+    applies_to: "all attributable exchanges"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit per reference flow"
+    rule: "Divide each attributable measured cohort exchange by the same positive count of unique first-accepted handbacks. Preserve kg and item separately."
+process_map:
+  - id: pilot_final_assembly
+    name: "Industrial furnace pilot burner dry final assembly and handback"
+    inclusion: "required"
+    inclusion_condition: "Traceable order meeting ownership, fee, dedication, completion and factory handback gates."
+    role: "foreground"
+    quantitative_reference: "pilot_assembly_service"
+process_inventory:
+  - id: pilot_final_assembly
+    label: "Industrial furnace pilot burner dry final assembly and handback"
+    inputs:
+      product:
+        - row_id: owner_housing
+          role: "Owner-furnished pilot burner housing"
+          name: "Industrial furnace pilot burner housing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Capture each externally received pilot burner housing with part identity, owner, lot and net mass. Use the row when the order stock list identifies this article."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - baso-catalog
+                - honeywell-zmi
+            ranges: []
+        - row_id: owner_steel_tube
+          role: "Owner-furnished steel pilot burner tube"
+          name: "Industrial furnace pilot burner steel tube"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this part only when the owner issue record identifies a steel pilot burner tube. Record an actually received distinct article or material in its own row."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - baso-catalog
+                - honeywell-zmi
+            ranges: []
+        - row_id: lv_electricity
+          role: "Matched low-voltage electricity"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value / MJ"
+          description: "Apply the selected flow to attributable purchased low-voltage end-use electricity that matches the native supply definition. Use a distinct verified identity for another measured supply."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - epa-lci
+            ranges: []
+        - row_id: carton_input
+          role: "New corrugated carton"
+          name: "Corrugated cardboard carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net mass of new corrugated cartons actually issued to the service before the factory gate. Track reused containers by custody in separate records."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - baso-catalog
+                - epa-lci
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: pilot_assembly_service
+          role: "Completed assembly service"
+          name: "Contract final assembly service for a first-accepted customer-owned industrial furnace pilot burner assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record one distinct first-accepted handback per qualifying complete customer assembly. A returned reject or unused part contributes no service count."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - baso-offer
+            ranges: []
+        - row_id: accepted_pilot
+          role: "Accepted physical pilot burner assembly"
+          name: "First-accepted dedicated industrial furnace pilot burner assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the measured net mass of the accepted dry owner article as a separate custody handback. Transfer the linked assembly inventory once when building the owner's larger study."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - honeywell-zmi
+            ranges: []
+        - row_id: returned_housing
+          role: "Unused owner housing returned"
+          name: "Unused industrial furnace pilot burner housing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a housing separately when returned unused to its owner. Keep other returned component identities in their own rows."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-lci
+            ranges: []
+        - row_id: returned_reject
+          role: "Nonconforming pilot assembly returned"
+          name: "Nonconforming industrial furnace pilot burner assembly returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When an intact rejected assembly is returned for owner disposition, record it separately as a custody return. An actual waste consignment uses the applicable waste exchange."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-lci
+            ranges: []
+        - row_id: carton_return
+          role: "Corrugated carton handed back"
+          name: "Corrugated cardboard carton handed back"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the corrugated carton physically handed back with the article, outside the article's net mass. Link the associated packaging burden once."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - baso-catalog
+                - epa-lci
+            ranges: []
+      waste:
+        - row_id: discarded_pilot
+          role: "Discarded whole pilot assembly"
+          name: "Discarded industrial furnace pilot burner assembly"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record a whole rejected assembly here only when documented as discarded. Keep separately segregated material fractions in their individual rows and record the actual receiver."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-lci
+            ranges: []
+        - row_id: carton_waste
+          role: "Discarded corrugated cardboard"
+          name: "Waste corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record corrugated cardboard that leaves the site as waste, with separately verified quantity, treatment destination and any contamination information needed to select its waste flow. For a real dataset, add one individual row for each additional recorded part, consumable, packaging material, waste or direct elementary exchange. Use the measured substance and receiving compartment for a direct release. Keep supply-chain emissions in the linked datasets. Verify absent exchanges from the activity and site records, and disclose unmeasured applicable exchanges as gaps. Published route sources provide no transferable electricity, net item mass, yield or waste ranges for this service. [epa-lci]"
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-lci
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "shared workshop load"
+    rule: "Assign direct measurements first. Separate parent and subordinate meter readings into disjoint intervals and loads. Allocate only the remaining shared load with a documented physical driver that reflects measured demand, such as occupied equipment time within comparable measured load states. Include all jobs using that shared load in the driver total and reconcile allocations and unassigned load to the measured pool. Hold unexplained or unsupported portions open."
+    source_ids:
+      - epa-lci
+  - rule_id: a_attempts
+    applies_to: "rework, rejects and open work"
+    rule: "Accumulate all attributable attempts and inspections against the same article or traced sublot. Include terminal rejects only when linked to the same closed cohort and carry open jobs and their burdens into the eventual eligible cohort. Exclude an unlinked failed job from the normalized numerator and disclose its separate burden."
+    source_ids:
+      - epa-lci
+  - rule_id: a_owner
+    applies_to: "physical returns and residues"
+    rule: "Keep the billed service as sole quantitative reference. Track the owner article, usable returns and discarded items through their separate disposition. Reconcile ownership, supply and waste treatment across linked models to avoid duplicate burdens. Document independent product use evidence before assessing any multifunctionality. Disclose sales or recoveries separately from the measured inventory and leave substitution outside this inventory."
+    source_ids:
+      - unsd-cpc3-2025
+      - epa-lci
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "pilot_final_assembly"
+      flow_role: "Eligibility and count"
+      record_type: "Order, invoice, acceptance and custody records"
+      raw_fields: "Order and fee line, ownership terms, site, named furnace and main burner, article and revision, customer issue lot, item or sublot ID, dry route record, acceptance signature and time, authorized recipient and custody handback time"
+      collection_method: "Join each receipt and item history to the order, separate invoice line and the first acceptance and handback pair. Verify customer title and reconcile identity and released quantity."
+      unit: "item"
+      frequency: "Every custody and disposition event"
+      temporal_coverage: "Receipt through first accepted handback or terminal disposition, including earlier contributing periods"
+      site_scope: "Contracted factory and its collection point"
+      aggregation_rule: "Count unique complete items after both gate events and use the later gate time."
+      quality_evidence: "Signed acceptance, custody receipt and handback, and traceable separately priced order and invoice"
+    - protocol_id: cp_owner_mass
+      process_id: "pilot_final_assembly"
+      flow_role: "Dry article mass and stock"
+      record_type: "Owner-part and workshop stock ledger"
+      raw_fields: "Part identity, owner, lot, accepted item ID, opening and closing stock and work, net receipt and handback masses, incorporated minor additions, unused and rejected returns, discarded item mass, gross and tare, scale and uncertainty"
+      collection_method: "Trace each lot through stock, work, receipts and disposition. Measure dry unpackaged items and record added material separately. Use calibrated or verified scales and reconcile measured totals before normalization."
+      unit: "kg"
+      frequency: "Each receipt, stock boundary and disposition"
+      temporal_coverage: "Full matched cohort histories including opening and closing stock intervals"
+      site_scope: "Contractor receiving, assembly, staging and handback points"
+      aggregation_rule: "Sum disjoint events for each exchange and reconcile component and assembly mass on the same basis."
+      quality_evidence: "Scale verification, tare support, observed data coverage and inventory reconciliation"
+    - protocol_id: cp_electricity
+      process_id: "pilot_final_assembly"
+      flow_role: "Attributable workshop electricity"
+      record_type: "Electricity meter and equipment records"
+      raw_fields: "Supply type, meter ID and hierarchy, time intervals, raw readings, work and support activities, shared-load driver values for all jobs, attributed and unassigned electricity"
+      collection_method: "Align nonoverlapping meter intervals with custody and work records including repeats. Verify end-use supply and reconcile allocation to the measured parent meter."
+      unit: "kWh converted to MJ"
+      frequency: "Each meter interval"
+      temporal_coverage: "Full histories contributing to the same cohort and separately tagged open work"
+      site_scope: "Measured site equipment and support loads"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "Verified meters, raw readings, activity links and allocation reconciliation"
+    - protocol_id: cp_pack_disposition
+      process_id: "pilot_final_assembly"
+      flow_role: "Packaging and residual disposition"
+      record_type: "Scale, dispatch and receiver records"
+      raw_fields: "Item or lot, packaging type, dry net mass, reused stock, disposition, owner, receiver, destination and transfer time"
+      collection_method: "Weigh each packaging and waste type separately. Link its custody, reuse or actual waste route to the cohort and avoid duplicate entry of a whole article and its separated fractions."
+      unit: "kg"
+      frequency: "Each issue, return or disposal"
+      temporal_coverage: "All linked site intervals through the first accepted handbacks or terminal closures"
+      site_scope: "Contractor packing and authorized collection points"
+      aggregation_rule: "Sum by distinct exchange and disposition before division by Q."
+      quality_evidence: "Calibrated weights, receiver evidence and independently reviewed site totals"
+  calculation_rules:
+    - id: c_count
+      applies_to: "pilot_assembly_service"
+      rule: "Q is the positive sum of distinct complete accepted factory handbacks in the matched cohort. Count once at the later of authorized first acceptance and physical handback."
+      inputs:
+        - "Order and item IDs"
+        - timestamps
+        - "completeness and accepted dispositions"
+      output: "Cohort Q in item"
+      source_ids:
+        - unsd-cpc3-2025
+        - baso-catalog
+    - id: c_balance
+      applies_to: "dry physical article mass"
+      rule: "Reconcile opening dry stock and work plus received principal components plus separately measured incorporated additions against closing stock and work, accepted handbacks, usable returns, rejected returns and discards. Treat internal transfers and reversals consistently and count each terminal movement once. Assess any difference against documented combined scale and stock uncertainty."
+      inputs:
+        - "Cohort custody movements"
+        - "calibrated net kg"
+        - "stock boundary readings"
+        - "residual disposition"
+      output: "Net kg closure and explained difference before normalization"
+      source_ids:
+        - epa-lci
+    - id: c_energy
+      applies_to: "lv_electricity"
+      rule: "Convert disjoint attributable meter readings using 1 kWh = 3.6 MJ after direct assignments and documented shared-load allocation reconcile to the meter."
+      inputs:
+        - "Verified source kWh and timed physical allocation evidence"
+      output: "Attributable cohort MJ"
+      source_ids:
+        - epa-lci
+    - id: c_norm
+      applies_to: "eligible cohort exchanges"
+      rule: "Divide each attributable exchange amount by Q after stock and load reconciliation. Preserve the article's measured mass per accepted item as a reported physical attribute."
+      inputs:
+        - "Cohort quantity by row and positive Q"
+      output: "Declared exchange unit per reference flow"
+      source_ids:
+        - epa-lci
+  data_quality_requirements:
+    - id: d_title
+      applies_to: "each accepted item"
+      requirement: "Require traceable order, title, separate assembly fee, named furnace dedication, finished article state and both gate events."
+      evidence: "Joined custody records, signed acceptance, handback acknowledgement and invoice"
+    - id: d_mass
+      applies_to: "material balance"
+      requirement: "Document scale checks, tare, stock boundaries and uncertainty. Investigate discrepancies exceeding the supported combined uncertainty and leave the measured gap visible."
+      evidence: "Weighing records, stock reconciliation and corrections with evidence"
+    - id: d_power
+      applies_to: "electricity coverage"
+      requirement: "Disclose the share of measured and allocated electricity, any gaps, data uncertainty and whether the selected supply matches the site."
+      evidence: "Meter verification, interval coverage and allocation reconciliation"
+    - id: d_limits
+      applies_to: "cohort representation"
+      requirement: "Record site, date, revision, work states and observed exceptions. Separate supported zeros, unavailable values, and inapplicable exchanges."
+      evidence: "Matched cohort, exception record and site coverage review"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "contract and article"
+    rule: "Reject absent or conflicting title, price basis, dedicated furnace identity, dry scope or evidence of complete accepted physical handback. Reject provider-owned goods and unrelated appliance, standalone valve or generic work orders."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2815
+      - baso-offer
+      - honeywell-zmi
+  - rule_id: v_count
+    applies_to: "reference flow"
+    rule: "Require a positive deduplicated Q, a complete linked acceptance and handback for each denominator item and one item per service reference. Flag mismatched lot, gate dates or release quantities."
+    source_ids:
+      - unsd-cpc3-2025
+      - baso-catalog
+  - rule_id: v_balances
+    applies_to: "mass and electricity"
+    rule: "Reperform the dry mass closure and meter reconciliation with the exact matching cohort, including open stock, rejected items and shared loads. Resolve unsupported differences and prevent double counting accepted items, residuals, packaging, power and linked transfers."
+    source_ids:
+      - epa-lci
+  - rule_id: v_identity
+    applies_to: "inventory and evidence"
+    rule: "Flag incorrect flow identity, missing unit evidence and unsupported zero, range or estimate. Require verified native identity and property compatibility for an exchange represented as native. Report missing evidence and incomplete required checks."
+    source_ids:
+      - epa-lci
+  - rule_id: v_reuse
+    applies_to: "downstream model"
+    rule: "Require gate and route comparability plus explicit ownership and burden linkage. Exclude operating, installation and performance estimates from this service result."
+    source_ids:
+      - unsd-cpc3-2025
+      - honeywell-zmi
+      - epa-lci
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Retrospective input for the separately paid dry final assembly stage of a matching owner-owned industrial furnace pilot burner assembly."
+  allowed_use: "Same article dedication, dry route, custody gate and compatible site conditions with traceable linkage of owner component production and contractor burdens."
+  excluded_use: "Complete physical assembly production, other appliance pilots, full burner or furnace manufacture, repair, operation, safety performance, installation and an unqualified provider goods purchase."
+  required_metadata: "Article and revision, industrial furnace dedication, title and distinct fee evidence, site and period, first gate and Q, stock and load allocation, linked waste treatment and upstream burden ownership."
+  required_quality_disclosure: "Matched coverage and uncertainty for handbacks, net masses, stock, electricity, residuals and conditional exchange identities, with explicit treatment of missing evidence and excluded operations."
+  update_trigger: "Changed principal title or billing basis, furnace dedication or article state, route or gate, site supply or allocation, residual fall-out or changed supporting evidence."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, pp. 225, 236, 241, 473, 482–483](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Service ownership and fee, subclass and neighboring equipment services, and the corresponding dedicated physical parts family."
+  - id: "unsd-isic4-2815"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Revision 4 class 2815, Manufacture of ovens, furnaces and furnace burners](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/27/2815)"
+    used_for: "Manufacturing activity and relevant equipment boundaries."
+  - id: "baso-offer"
+    type: "literature"
+    reference: "[BASO Gas Products, 2022 Product Catalog and Value Added Assemblies offer](https://www.baso.com/2022-baso-product-catalog)"
+    used_for: "Actual offer for completed custom assembly and customer-supplied items as an available commercial option."
+  - id: "baso-catalog"
+    type: "handbook"
+    reference: "[BASO Gas Products, 2022 Product Catalog, Value Added Assemblies, PDF p. 2](https://www.baso.com/wp-content/uploads/2022/02/BASO-CATALOG-02102022.pdf)"
+    used_for: "Physical pilot assembly example and offered assembly and packing scope."
+  - id: "honeywell-zmi"
+    type: "handbook"
+    reference: "[Honeywell Kromschröder, Pilot burners ZMI, ZMIC, ed. 10.19, pp. 3–4, application examples](https://docuthek.kromschroeder.com/download.php?doc=63049&lang=en)"
+    used_for: "Dedicated integrated industrial furnace pilot assembly as an actual physical article."
+  - id: "honeywell-ipg"
+    type: "handbook"
+    reference: "[Honeywell Hauck, Ignition Gas Pilots IPG](https://process.honeywell.com/us/en/products/thermal-solutions/burners-and-heat-exchangers/pilot-burners/ignition-gas-pilots-ipg)"
+    used_for: "Factory-assembled article example independent of BASO."
+  - id: "epa-lci"
+    type: "official_guidance"
+    reference: "[US EPA, Life Cycle Assessment Principles and Practice, 2006, Chapter 3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1000L86.TXT)"
+    used_for: "Inventory measurement, system tracing, physical allocation and data quality."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0e26697a4b1f2a7967fe51d6e709bc4bdae2a90616ad34d2df8a03496d6f3de0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8023"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8023
+          line: 63
+          column: 1
+        end:
+          offset: 10854
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | New customer-owned principal components in site custody with an eligible separately priced order, identified lots and a specified complete dedicated article. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Dry workshop final assembly of a customer-owned pilot burner dedicated to a named conventional civilian industrial furnace main burner. |\n| recursive_input_rule | Track earlier manufacture of incoming parts through owner-supplied records. Keep internal custody moves and pre-gate rework within the original item history. Link any separately commissioned upstream service at its own boundary once. |\n| upstream_dataset_requirement | Preserve traceable owner component production and separate transportation links for the broader study. Link actual contractor consumables, energy and external treatment to their recorded interfaces and document where each burden is accounted for. |\n| disclosure | Declare the charge and title basis, named article dedication, completed state, receipt and gate locations, site and matched cohort, excluded operations, meters, net mass evidence, disposition and coverage gaps. |\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order | qualifying order | Require linked title terms, owner stock issue and receipt, order specifying the complete dedicated article and dry route, separately stated service fee and invoiced service line, authorized first acceptance and the physical factory handback. A provider sale of a finished good, mixed principal ownership or an unverified end application makes the order ineligible. | unsd-cpc3-2025; unsd-isic4-2815; baso-offer; honeywell-zmi |\n| b_gate | onsite assembly | Include site receipt, custody staging, recorded dry assembly activity, attributable support and documentary conformance work, included handling and packing up to first accepted factory handback. Exclude component production, external freight, post-gate activity, field work, live operation and independent tests. | baso-catalog; honeywell-zmi; epa-lci |\n| b_cohort | custody and release | Match histories by site, part family and revision, dry route and handback window. Include earlier attributable work for accepted items and terminal rejects explicitly attributable to the same closed cohort. Carry open work forward with its own burden and keep unresolved or unrelated failed jobs separate. | epa-lci |\n| b_residuals | releases and disposition | Distinguish usable owner returns, stock, discarded rejects, separately collected waste and actual environmental releases. Retain the owner and receiver for each and link actual treatment once. Record an applicable unmeasured release as a gap. | epa-lci |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 340
+              line: 9
+              column: 77
+          text: "# Contract final assembly of customer-owned industrial furnace pilot burners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8023
+              line: 63
+              column: 1
+            end:
+              offset: 8044
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19340"
+      family: "allocation"
+      span:
+        start:
+          offset: 19340
+          line: 260
+          column: 1
+        end:
+          offset: 20880
+          line: 268
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shared workshop load | Assign direct measurements first. Separate parent and subordinate meter readings into disjoint intervals and loads. Allocate only the remaining shared load with a documented physical driver that reflects measured demand, such as occupied equipment time within comparable measured load states. Include all jobs using that shared load in the driver total and reconcile allocations and unassigned load to the measured pool. Hold unexplained or unsupported portions open. | epa-lci |\n| a_attempts | rework, rejects and open work | Accumulate all attributable attempts and inspections against the same article or traced sublot. Include terminal rejects only when linked to the same closed cohort and carry open jobs and their burdens into the eventual eligible cohort. Exclude an unlinked failed job from the normalized numerator and disclose its separate burden. | epa-lci |\n| a_owner | physical returns and residues | Keep the billed service as sole quantitative reference. Track the owner article, usable returns and discarded items through their separate disposition. Reconcile ownership, supply and waste treatment across linked models to avoid duplicate burdens. Document independent product use evidence before assessing any multifunctionality. Disclose sales or recoveries separately from the measured inventory and leave substitution outside this inventory. | unsd-cpc3-2025; epa-lci |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 340
+              line: 9
+              column: 77
+          text: "# Contract final assembly of customer-owned industrial furnace pilot burners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19340
+              line: 260
+              column: 1
+            end:
+              offset: 19380
+              line: 260
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27323"
+      family: "validation"
+      span:
+        start:
+          offset: 27323
+          line: 297
+          column: 1
+        end:
+          offset: 28864
+          line: 307
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | contract and article | Reject absent or conflicting title, price basis, dedicated furnace identity, dry scope or evidence of complete accepted physical handback. Reject provider-owned goods and unrelated appliance, standalone valve or generic work orders. | unsd-cpc3-2025; unsd-isic4-2815; baso-offer; honeywell-zmi |\n| v_count | reference flow | Require a positive deduplicated Q, a complete linked acceptance and handback for each denominator item and one item per service reference. Flag mismatched lot, gate dates or release quantities. | unsd-cpc3-2025; baso-catalog |\n| v_balances | mass and electricity | Reperform the dry mass closure and meter reconciliation with the exact matching cohort, including open stock, rejected items and shared loads. Resolve unsupported differences and prevent double counting accepted items, residuals, packaging, power and linked transfers. | epa-lci |\n| v_identity | inventory and evidence | Flag incorrect flow identity, missing unit evidence and unsupported zero, range or estimate. Require verified native identity and property compatibility for an exchange represented as native. Report missing evidence and incomplete required checks. | epa-lci |\n| v_reuse | downstream model | Require gate and route comparability plus explicit ownership and burden linkage. Exclude operating, installation and performance estimates from this service result. | unsd-cpc3-2025; honeywell-zmi; epa-lci |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 340
+              line: 9
+              column: 77
+          text: "# Contract final assembly of customer-owned industrial furnace pilot burners"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27323
+              line: 297
+              column: 1
+            end:
+              offset: 27345
+              line: 297
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_order"
+      identity_kind: "explicit"
+      unit_id: "normative_8023"
+      source_span:
+        start:
+          offset: 9360
+          line: 78
+          column: 1
+        end:
+          offset: 9818
+          line: 78
+          column: 459
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8023"
+      source_span:
+        start:
+          offset: 9819
+          line: 79
+          column: 1
+        end:
+          offset: 10201
+          line: 79
+          column: 383
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_8023"
+      source_span:
+        start:
+          offset: 10202
+          line: 80
+          column: 1
+        end:
+          offset: 10554
+          line: 80
+          column: 353
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_8023"
+      source_span:
+        start:
+          offset: 10555
+          line: 81
+          column: 1
+        end:
+          offset: 10852
+          line: 81
+          column: 298
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_19340"
+      source_span:
+        start:
+          offset: 19453
+          line: 264
+          column: 1
+        end:
+          offset: 19968
+          line: 264
+          column: 516
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_19340"
+      source_span:
+        start:
+          offset: 19969
+          line: 265
+          column: 1
+        end:
+          offset: 20359
+          line: 265
+          column: 391
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_owner"
+      identity_kind: "explicit"
+      unit_id: "normative_19340"
+      source_span:
+        start:
+          offset: 20360
+          line: 266
+          column: 1
+        end:
+          offset: 20878
+          line: 266
+          column: 519
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_27323"
+      source_span:
+        start:
+          offset: 27418
+          line: 301
+          column: 1
+        end:
+          offset: 27748
+          line: 301
+          column: 331
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_27323"
+      source_span:
+        start:
+          offset: 27749
+          line: 302
+          column: 1
+        end:
+          offset: 28004
+          line: 302
+          column: 256
+    - pointer: "/validation_rules/2"
+      rule_id: "v_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_27323"
+      source_span:
+        start:
+          offset: 28005
+          line: 303
+          column: 1
+        end:
+          offset: 28323
+          line: 303
+          column: 319
+    - pointer: "/validation_rules/3"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_27323"
+      source_span:
+        start:
+          offset: 28324
+          line: 304
+          column: 1
+        end:
+          offset: 28623
+          line: 304
+          column: 300
+    - pointer: "/validation_rules/4"
+      rule_id: "v_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_27323"
+      source_span:
+        start:
+          offset: 28624
+          line: 305
+          column: 1
+        end:
+          offset: 28862
+          line: 305
+          column: 239
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8023"
+      source_span:
+        start:
+          offset: 8023
+          line: 63
+          column: 1
+        end:
+          offset: 8044
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8023"
+      source_span:
+        start:
+          offset: 8072
+          line: 67
+          column: 1
+        end:
+          offset: 9287
+          line: 74
+          column: 228
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19340"
+      source_span:
+        start:
+          offset: 19340
+          line: 260
+          column: 1
+        end:
+          offset: 19380
+          line: 260
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27323"
+      source_span:
+        start:
+          offset: 27323
+          line: 297
+          column: 1
+        end:
+          offset: 27345
+          line: 297
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0e26697a4b1f2a7967fe51d6e709bc4bdae2a90616ad34d2df8a03496d6f3de0"
+  generated_content_sha256: "sha256:e7a16ca1431f127f58a72e5c207b1828a51b8633c667b0997de47ce1d9ca08a9"

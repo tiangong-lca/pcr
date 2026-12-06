@@ -1,37 +1,109 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.malt-and-malt-liquor-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.malt-and-malt-liquor-manufacturing-services"
 title:
-  en-US: "Malt and malt liquor manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Toll malting of customer-owned barley into dry brewing malt"
+  zh-CN: "客户自有大麦的干燥啤酒麦芽委托加工服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88183"
     title: "Malt and malt liquor manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  unresolved_quantity_evidence:
+    - "Obtain actual raw screenings recipient, grade, measured quantity and feed use, and actual firing, gas quantity, equipment controls, emissions and nonburn fate. No transferable amount ranges were identified."
+  unresolved_inventory_flows:
+    - row_id: "raw_barley"
+      candidate: "Customer-owned raw malting barley"
+      rejection_reason: "A native raw barley flow compatible with the documented malting-barley custody and mass basis has not been verified."
+    - row_id: "grid_electricity"
+      candidate: "Grid electricity delivered to the malting site"
+      rejection_reason: "Native flow and relevant grid voltage and geographic compatibility remain unverified."
+    - row_id: "natural_gas"
+      candidate: "Pipeline natural gas delivered for on-site thermal use"
+      rejection_reason: "Native flow and compatibility with the stated gas supply and heating-value basis remain unverified."
+    - row_id: "purchased_steam"
+      candidate: "Purchased process steam delivered to the malting site"
+      rejection_reason: "Native steam identity and an energy-compatible delivered steam basis have not been verified."
+    - row_id: "municipal_water"
+      candidate: "Municipal supply water delivered to the malting site"
+      rejection_reason: "Native identity and reference volume compatibility for supplied municipal water remain unverified."
+    - row_id: "malting_service"
+      candidate: "Toll malting service for customer-owned barley into dry brewing malt"
+      rejection_reason: "No native toll malting product flow has been verified for this exact service and its mass property."
+    - row_id: "returned_brewing_malt"
+      candidate: "Customer-owned dry unmilled brewing barley malt"
+      rejection_reason: "The qualified physical malt identity and compatible mass property have not been verified by a native direct read."
+    - row_id: "useful_malt_rootlets"
+      candidate: "Malt rootlets accepted for feed use"
+      rejection_reason: "Native rootlet product identity for verified useful feed fate and mass compatibility remain unverified."
+    - row_id: "useful_barley_screenings"
+      candidate: "Raw malting barley screenings accepted for feed use"
+      rejection_reason: "Verify segregation, owner, recipient feed acceptance, measured mass and native product basis."
+    - row_id: "discarded_malt_rootlets"
+      candidate: "Discarded malt rootlets"
+      rejection_reason: "Native waste identity and compatibility for discarded rootlets remain unverified."
+    - row_id: "discarded_barley_screenings"
+      candidate: "Discarded raw barley screenings"
+      rejection_reason: "Native mass flow for this site-specific waste material has not been directly verified."
+    - row_id: "discarded_offgrade_malt"
+      candidate: "Discarded nonconforming brewing barley malt"
+      rejection_reason: "Native waste identity and compatible mass basis have not been verified."
+    - row_id: "malting_wastewater_transfer"
+      candidate: "Malting-site process wastewater transferred for external treatment"
+      rejection_reason: "Native waste identity and compatible volume basis for the documented effluent and treatment route are not verified."
+    - row_id: "fossil_carbon_dioxide"
+      candidate: "Fossil carbon dioxide released to air"
+      rejection_reason: "Native fossil carbon dioxide identity and the applicable air compartment have not been directly verified."
+    - row_id: "gas_methane_air"
+      candidate: "Methane to air"
+      rejection_reason: "Verify actual combustion source and the native methane origin and air compartment."
+    - row_id: "gas_nitrous_oxide_air"
+      candidate: "Nitrous oxide to air"
+      rejection_reason: "Verify actual combustion source, compatible N2O species and air compartment."
+    - row_id: "biogenic_carbon_dioxide"
+      candidate: "Biogenic carbon dioxide released to air"
+      rejection_reason: "Native biogenic carbon dioxide identity and the applicable air compartment have not been directly verified."
+    - row_id: "nitrogen_oxides_air"
+      candidate: "Nitrogen oxides as nitrogen dioxide released to air"
+      rejection_reason: "Native air inventory identity and expressed nitrogen-dioxide basis for this pollutant have not been directly verified."
+    - row_id: "particulates_pm10_air"
+      candidate: "Particulate matter of aerodynamic diameter at most 10 micrometres released to air"
+      rejection_reason: "Native flow identity, PM10 size class and applicable air compartment have not been directly verified."
+    - row_id: "ammonium_to_freshwater"
+      candidate: "Ammonium ions discharged directly to freshwater"
+      rejection_reason: "Native ammonium identity, freshwater compartment and compatible substance mass basis remain unverified."

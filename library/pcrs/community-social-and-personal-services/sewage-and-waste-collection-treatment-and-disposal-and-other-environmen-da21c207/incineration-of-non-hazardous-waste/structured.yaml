@@ -1,10 +1,1449 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94333"
-  title: "Incineration of non-hazardous waste"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.incineration-of-non-hazardous-waste"
+  classification_refs: "CPC 3.0 94333, narrower"
+  covered_products: "Permitted fixed-facility grate incineration service for non-hazardous municipal residual solid waste with dry gas cleaning and metered electricity sold to the grid"
+  excluded_products: "Collection, off-site transport, standalone preparation and transfer, hazardous or clinical waste, sewage sludge, other non-municipal feed, other thermal routes, external heat or steam supply, standalone residue processing and downstream recovery or disposal"
+  representative_product: "Completed incineration service quantified by net as-received mass accepted and actually incinerated"
+  production_route: "Permitted gate acceptance → intake and bunker → grate incineration and dry flue-gas cleaning → stack monitoring, residue handoff and grid electricity delivery"
+  market_state: "Paid treatment completed at the facility, with independently documented residue transfers and metered electricity sales"
+functional_unit:
+  what: "Completed fixed-facility incineration of eligible municipal residual solid waste under the declared permitted route"
+  how_much: "1 kg of net waste as received, accepted and actually incinerated"
+  how_well: "Permit and acceptance records identify the waste, line and facility, and operating, stack, residue and meter records substantiate the completed treatment and outputs"
+  how_long_or_cycle: "A defined accounting period with eligible acceptance lots matched to feed and combustion, reconciled opening and closing stock, and linked stack, energy and residue intervals"
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: permit_and_custody
+      applies_to: "intake and waste eligibility"
+      rule: "Record load ID, generator or collector, declared stream, inspection, permit and transfer evidence. A load refused before custody is a gate exception with zero accepted mass. Weigh partly accepted fractions separately or derive them from traceable weighed rejected fractions on the same basis. Track accepted diversions, holdovers and subsequent custody in the site ledger. Include attributable facility-side checks and handling for the defined service."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - jrc-waste-incineration-bref-2019
+    - rule_id: site_line_boundary
+      applies_to: "facility operations"
+      rule: "Include applicable receiving, unloading, storage, feeding, incineration, energy conversion, dry gas treatment, residue handling and attributable start-up, shutdown and idle support. Bind each activity to the declared plant and line or evidence-based shared assignment. Preserve other operations in distinct records. Exclude carrier transport and external preparation, ash upgrading and downstream treatment."
+      source_ids:
+        - jrc-waste-incineration-bref-2019
+    - rule_id: stack_and_outlets
+      applies_to: "direct releases and transfer points"
+      rule: "Include stack releases and any evidenced diffuse air release from attributable operations, with separate compartments and coverage. Track bottom ash separately from dry flue-gas cleaning residue, including their classification, processor and dispatch or storage status. If wastewater is transferred to a sewer service, record it at the custody boundary. A direct water discharge requires a separately characterized route."
+      source_ids:
+        - jrc-waste-incineration-bref-2019
+        - ipcc-waste-incineration-2019
+    - rule_id: power_delivery_gate
+      applies_to: "imported and exported electricity"
+      rule: "Record separately the electricity delivered across each direction of the plant interconnection meter. Track gross generation, internal demand and internal heat and power use in the operational ledger. Require evidence that there is no external useful steam or heat delivery."
+      source_ids:
+        - jrc-waste-incineration-bref-2019
+boundary_abstraction:
+  declared_starting_condition: "Non-hazardous municipal residual solid waste delivered at the fixed plant and accepted under the declared permit and service agreement"
+  starting_condition_role: "Weighed eligible waste enters site custody at acceptance. Completion requires evidence of actual incineration of the attributable accepted mass."
+  product_classification_scope: "Facility incineration service from intake acceptance through controlled treatment, direct releases, residue custody transfer and electricity export meter"
+  recursive_input_rule: "Preserve identity through bunker mixing, feed, holdovers and any internal return of eligible matter. Record internal movements in the ledger and count each accepted kilogram once upon completed incineration."
+  upstream_dataset_requirement: "Match collection and preparation, if modelled separately, to the same waste handoff, mass basis and responsibility. Use supply datasets representative of delivered fuel, electricity, water and reagents. Include attributable support with declared infrastructure and maintenance coverage."
+  disclosure: "Record eligible waste and treatment authorization, inlet and outlet custody changes, site and line configurations, all period and meter boundaries, stock adjustments, emissions coverage, downstream destinations and allocation inputs."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fixed-facility incineration service for non-hazardous municipal residual waste with electricity export"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "site and line and permit identifiers"
+    - "waste origin and legal status and acceptance specification"
+    - "weighbridge and tare and as-received mass basis"
+    - "lot and feed linkage with stock and refusals and diversion"
+    - "dry gas cleaning and stack points"
+    - "release monitoring and carbon-origin coverage"
+    - "residue status and mass basis and custody and recipient"
+    - "grid boundary and directional registers and electricity-only external delivery"
+    - "direct attribution and joint inventory split and settlement evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: treated_mass
+    applies_to: "reference product and eligible feed"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh gross and matched vehicle and removable-container tare with calibrated equipment, or weigh the accepted portion directly. Record the retained moisture and eligible material on the as-received basis. Convert metric tonnes by multiplying by 1,000. Reconcile accepted net mass to weighed feed, separately measured diversions and stock changes. Where feed or bunker readings use another moisture basis, use matched observations to reconcile back to the acceptance basis and report uncertainty."
+  - id: electrical_units
+    applies_to: "grid import and grid export"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Keep both directional boundary-meter registers and reconcile with gross generation, site loads and documented losses. Record kWh or convert to the native energy unit with 1 kWh = 3.6 MJ."
+  - id: stack_mass_basis
+    applies_to: "air release rows"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Pair concentrations and measured gas volumes over the same intervals using compatible moisture, temperature and pressure bases. Undo reference-oxygen normalization before multiplying by a volume on the actual measured oxygen basis. Preserve reported species conventions and lab quantitation limits. Report TEQ as such in monitoring evidence. Use compatible species-specific physical mass for elementary flows."
+  - id: residue_mass_basis
+    applies_to: "residue storage and dispatch"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record net consignment mass with vehicle and container tare removed. Declare wet or dry basis, quench water where applicable, and measured moisture for any conversion. Reconcile dispatch, internal returns and stock on compatible bases."
+process_map:
+  - id: municipal_residual_incineration
+    name: "Permitted grate incineration with dry gas cleaning and electricity export"
+    inclusion: "required"
+    inclusion_condition: "Attribute operations to the accepted eligible waste actually incinerated in the same site and reporting window"
+    role: "foreground"
+    quantitative_reference: "reference_product"
+process_inventory:
+  - id: municipal_residual_incineration
+    label: "Permitted grate incineration with dry gas cleaning and electricity export"
+    inputs:
+      product:
+        - row_id: purchased_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record delivered supply at the grid boundary, including verified import during start-up or outages. Identify the interconnection voltage and provider."
+          amount:
+            expression: "Directional import meter kWh attributable to the process / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: auxiliary_natural_gas
+          role: "Supplied natural gas"
+          name: "Supplied natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Attribute the metered fossil fuel for the declared plant operations, including start-up and shutdown when present."
+          amount:
+            expression: "Metered gas converted with measured or supplier-documented lower heating value to net MJ for attributable demand / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: supplied_water
+          role: "Supplied potable water"
+          name: "Supplied potable water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record externally supplied potable water where used by the process, including relevant boiler makeup, cleaning and ash handling. Record other supplied water on its own flow."
+          amount:
+            expression: "Attributable supplied water from the verified site meter in cubic metres / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: sodium_bicarbonate
+          role: "Sodium bicarbonate"
+          name: "Sodium bicarbonate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For the site using this reagent, reconcile the dry gas-cleaning consumption to actual supply and use at the declared line."
+          amount:
+            expression: "Actual as-supplied sodium bicarbonate used for cleaning, based on issues reconciled to stocks in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: activated_carbon
+          role: "Powdered activated carbon"
+          name: "Powdered activated carbon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used, identify the supplied sorbent and match store or dosing records to the declared line and period."
+          amount:
+            expression: "Actual as-supplied powdered activated carbon used for cleaning, based on issues reconciled to stocks in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: urea_solution
+          role: "Aqueous urea solution"
+          name: "Aqueous urea solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used for nitrogen oxide abatement, retain actual supplied concentration and reagent issue evidence."
+          amount:
+            expression: "Actual solution issued, reconciled by stock in kg / Q. Declare the supplied concentration."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: dry_hydrated_lime
+          role: "Powdered hydrated lime for dry flue-gas cleaning"
+          name: "Powdered hydrated lime for dry flue-gas cleaning"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for supplied dry calcium hydroxide powder actually consumed in the covered dry sorbent system. Record as-supplied mass, grade, active fraction and moisture. Meter any separately added water independently. Keep dry powder distinct from quicklime, milk of lime and aqueous suspensions."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: site_reagent_spec
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+                - eu-wi-bat-2019-2010
+            ranges: []
+        - row_id: aqueous_ammonia_reagent
+          role: "Aqueous ammonia for nitrogen oxide control"
+          name: "Aqueous ammonia for nitrogen oxide control"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for an identified aqueous ammonia solution actually dosed for nitrogen oxide control in the covered line. Record solution mass as supplied and its NH3 mass fraction. Use either a compatible solution basis or a documented conversion to the active fraction, without counting both. Distinguish urea solution, anhydrous ammonia, any site dilution water and measured ammonia slip."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: site_reagent_spec
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+                - eu-wi-bat-2019-2010
+            ranges: []
+      waste:
+        - row_id: accepted_waste
+          role: "Accepted non-hazardous municipal residual solid waste"
+          name: "Accepted non-hazardous municipal residual solid waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this physical waste input at the treatment gate. Preserve distinct records for any site-held diversions and stock changes."
+          amount:
+            expression: "Eligible net as-received facility intake attributed to the matched period, including eligible opening stock drawn down and excluding stock held over at close, in kg / Q. Retain the accepted mass later diverted in the physical intake and its separately recorded output. Preserve actual intake identifiers and dates through stock reconciliation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Fixed-facility incineration service for non-hazardous municipal residual waste with electricity export"
+          name: "Fixed-facility incineration service for non-hazardous municipal residual waste with electricity export"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Issue this service output only for treatment completed by the permitted line and verified against its eligible intake and feed records."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: exported_electricity
+          role: "Electricity delivered to the grid"
+          name: "Electricity delivered to the grid"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record the power delivered across the grid interconnection as the electricity coproduct. The gross generator register supports the site power balance."
+          amount:
+            expression: "Metered electricity delivered at the interconnection in kWh / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+      waste:
+        - row_id: bottom_ash
+          role: "Incinerator bottom ash"
+          name: "Incinerator bottom ash"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Keep ash discharged from the grate separate from flue-gas cleaning material and confirm each dispatch recipient and intended treatment."
+          amount:
+            expression: "Net dispatched bottom ash in kg / Q. Reconcile residual stock, dispatch and recorded moisture phase."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: dry_cleaning_residue
+          role: "Dry flue-gas cleaning residue"
+          name: "Dry flue-gas cleaning residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the captured residue returned by dry gas cleaning and characterize it under the site's applicable waste rules before handoff."
+          amount:
+            expression: "Net dispatched residue from the dry gas-cleaning system in kg / Q. Include captured fly ash only if actually collected in the same identified residue stream."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: segregated_boiler_fly_ash
+          role: "Separately collected boiler fly ash"
+          name: "Separately collected boiler fly ash"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If this collected stream is held and dispatched separately, document its classification and custody independently of dry cleaning residue."
+          amount:
+            expression: "Net dispatched separately collected boiler fly ash in kg / Q where separately handled. Verify the collection point and segregation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: diverted_residual_waste
+          role: "Accepted non-hazardous municipal residual solid waste diverted without incineration"
+          name: "Accepted non-hazardous municipal residual solid waste diverted without incineration"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Account for eligible material that was accepted into custody but departed without treatment, with separately recorded recipient and handling evidence."
+          amount:
+            expression: "Net attributed diverted waste in kg / Q where it left facility custody. Track load and destination independently of treated mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: sewered_process_wastewater
+          role: "Process wastewater transferred to a sewer service"
+          name: "Process wastewater transferred to a sewer service"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "If non-scrubber process effluent is sent to a sewer receiver, measure custody transfer and retain its wastewater service record."
+          amount:
+            expression: "Metered wastewater transferred to the documented sewer receiver in cubic metres / Q when present. Identify discharge point and link the downstream wastewater service."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+      elementary:
+        - row_id: carbon_dioxide_fossil
+          role: "Fossil-derived carbon dioxide to air"
+          name: "Fossil-derived carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Partition the measured stack load against paired origin samples. Confirm the coverage of auxiliary fossil fuel and non-biogenic process carbon in the evidence."
+          amount:
+            expression: "Matched measured fossil-origin fraction of total released carbon dioxide mass in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+                - ipcc-waste-incineration-2019
+                - iso-13833-radiocarbon
+            ranges: []
+        - row_id: carbon_dioxide_biogenic
+          role: "Biogenic carbon dioxide to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Preserve the biogenic fraction of the same monitored stack load as an elementary release for the declared LCA method."
+          amount:
+            expression: "Matched measured biogenic-origin fraction of total released carbon dioxide mass in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+                - ipcc-waste-incineration-2019
+                - iso-13833-radiocarbon
+            ranges: []
+        - row_id: methane
+          role: "Methane to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Track site-specific measured methane coverage, with any origin distinction carried only where measured evidence supports it."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+                - ipcc-waste-incineration-2019
+            ranges: []
+        - row_id: nitrous_oxide
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the nitrous oxide monitoring or campaign report and distinguish this greenhouse gas from nitrogen oxides reported for acidification."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+                - ipcc-waste-incineration-2019
+            ranges: []
+        - row_id: nitrogen_oxides
+          role: "Nitrogen oxides to air expressed as nitrogen dioxide"
+          name: "Nitrogen oxides to air expressed as nitrogen dioxide"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Retain the monitored NO₂-equivalent convention for combined nitrogen oxides and verify compatibility before linking a flow."
+          amount:
+            expression: "Matched measured kg as nitrogen dioxide, using this reporting exchange where compatible / Q. Avoid duplicating it with component nitrogen oxide rows."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: carbon_monoxide
+          role: "Carbon monoxide to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for measured carbon monoxide as its own species across the applicable operating intervals."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: sulfur_dioxide
+          role: "Sulfur dioxide to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the measured sulfur dioxide record at the characterized release point and match it to the operating period."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: hydrogen_chloride
+          role: "Hydrogen chloride to air"
+          name: "Hydrogen chloride to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the measured hydrogen chloride record on the same stack gas basis as the volume used for integration."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: hydrogen_fluoride
+          role: "Hydrogen fluoride to air"
+          name: "Hydrogen fluoride to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the applicable hydrogen fluoride sampling evidence with plant-specific reporting and quantitation limits."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: ammonia
+          role: "Ammonia to air"
+          name: "Ammonia to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Where relevant, use ammonia measured at the stack to quantify release, including monitored residual ammonia from abatement."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: mercury
+          role: "Mercury to air"
+          name: "Mercury to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Identify the chemical form represented in the monitor or lab result and use a compatible elementary exchange basis."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+        - row_id: cadmium
+          role: "Cadmium to air reported as Cd mass"
+          name: "Cadmium to air reported as Cd mass"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use an individually quantified post-control stack release on the mass-of-Cd reporting basis. Preserve the sampled gas and particulate phase coverage. Do not infer a compound identity from an elemental assay or assign this quantity from a summed metal result."
+          amount:
+            expression: "Attributable emitted physical mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: site_stack_species
+              source_ids:
+                - eu-wi-bat-2019-2010
+                - epa-method29-metals-2017
+            ranges: []
+        - row_id: thallium
+          role: "Thallium to air reported as Tl mass"
+          name: "Thallium to air reported as Tl mass"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use an individually quantified post-control stack release on the mass-of-Tl reporting basis. Preserve the sampled gas and particulate phase coverage. Do not infer a compound identity from an elemental assay or assign this quantity from a summed metal result."
+          amount:
+            expression: "Attributable emitted physical mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: site_stack_species
+              source_ids:
+                - eu-wi-bat-2019-2010
+                - epa-method29-metals-2017
+            ranges: []
+        - row_id: lead
+          role: "Lead to air reported as Pb mass"
+          name: "Lead to air reported as Pb mass"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use an individually quantified post-control stack release on the mass-of-Pb reporting basis. Preserve the sampled gas and particulate phase coverage. Do not infer a compound identity from an elemental assay or assign this quantity from a summed metal result."
+          amount:
+            expression: "Attributable emitted physical mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: site_stack_species
+              source_ids:
+                - eu-wi-bat-2019-2010
+                - epa-method29-metals-2017
+            ranges: []
+        - row_id: tcdd_2378
+          role: "2,3,7,8-Tetrachlorodibenzo-p-dioxin to air"
+          name: "2,3,7,8-Tetrachlorodibenzo-p-dioxin to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only an independently quantified physical mass of this exact congener at the actual post-control outlet. Keep sampling duration, limits, phase coverage and compatible gas volume with the result. Neither a congener-group result nor a toxicity equivalent establishes its physical mass."
+          amount:
+            expression: "Attributable emitted physical mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: site_stack_species
+              source_ids:
+                - eu-wi-bat-2019-2010
+                - epa-method23-congeners-2023
+            ranges: []
+        - row_id: pecdf_23478
+          role: "2,3,4,7,8-Pentachlorodibenzofuran to air"
+          name: "2,3,4,7,8-Pentachlorodibenzofuran to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only an independently quantified physical mass of this exact congener at the actual post-control outlet. Keep sampling duration, limits, phase coverage and compatible gas volume with the result. Neither a congener-group result nor a toxicity equivalent establishes its physical mass."
+          amount:
+            expression: "Attributable emitted physical mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: site_stack_species
+              source_ids:
+                - eu-wi-bat-2019-2010
+                - epa-method23-congeners-2023
+            ranges: []
+        - row_id: pcb_126
+          role: "PCB-126 to air"
+          name: "PCB-126 to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only an independently quantified physical mass of this exact congener at the actual post-control outlet. Keep sampling duration, limits, phase coverage and compatible gas volume with the result. Neither a congener-group result nor a toxicity equivalent establishes its physical mass."
+          amount:
+            expression: "Attributable emitted physical mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: site_stack_species
+              source_ids:
+                - eu-wi-bat-2019-2010
+                - epa-method23-congeners-2023
+            ranges: []
+        - row_id: stack_particulate
+          role: "Total stack particulate matter to air"
+          name: "Total stack particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Declare monitored particle-size coverage. Use nonoverlapping classes if measured evidence supports a disaggregated inventory."
+          amount:
+            expression: "Matched measured release mass in kg / Q. Document sampled intervals, coverage and any extrapolation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-incineration-bref-2019
+            ranges: []
+allocation_rules:
+  - rule_id: attributional_profile
+    applies_to: "whole process and its two functions"
+    rule: "Use an attributional inventory for the paid treatment service and exported electricity. The physical ledger covers the whole process. Allocate attributable environmental burdens after verifying quantities and identifying the two functions. The electricity function ends at the delivery meter. The reported service dataset uses its assigned burdens per kg, and the matched electricity dataset uses its assigned burdens per delivered kWh. Preserve the complete physical inventory so the two allocations can be audited together."
+    source_ids:
+      - jrc-waste-incineration-bref-2019
+      - ghg-protocol-product-standard-2011
+  - rule_id: direct_assignment
+    applies_to: "function-specific activities and other plant lines"
+    rule: "Subdivide using attributable meters, supplies or workload records. Assign inbound eligibility checks and residue management to treatment. Assign equipment and losses demonstrably dedicated to grid export to electricity. Treat shared boiler, combustion, abatement and on-site generation burdens as joint where measurements do not substantiate a direct split. Substantiate attribution to the selected cohort before allocating between its functions."
+    source_ids:
+      - jrc-waste-incineration-bref-2019
+      - ghg-protocol-product-standard-2011
+  - rule_id: joint_economic_split
+    applies_to: "indivisible jointly attributable flows"
+    rule: "Use the economic split in Section 8 for the remaining joint inventory, where a causal physical partition cannot be demonstrated between treatment mass and electricity energy. Match positive treatment receipts and positive electricity sales to the same treated cohort, output window and facility gate. Use comparable pre-tax monetary values, excluding separately billed transport or preparation, subsidies and unrelated services. If representative prices or positive receipts are unavailable, withhold the allocated profile and disclose the unresolved joint inventory."
+    source_ids:
+      - ghg-protocol-product-standard-2011
+  - rule_id: no_substitution
+    applies_to: "electricity sale and residue custody"
+    rule: "Record directional electricity actually delivered as the other product output. Use the allocation above with no avoided-grid, heat, virgin-material or disposal credit. Treat ash, gas-cleaning residues and diverted waste as documented waste transfers. Where a material stream earns independent product revenue or the site exports useful heat, assess a different allocation and applicability profile."
+    source_ids:
+      - jrc-waste-incineration-bref-2019
+      - ghg-protocol-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: site_mass_ledger
+      process_id: "municipal_residual_incineration"
+      flow_role: "Acceptance, stock and treatment reconciliation"
+      record_type: "Weigh tickets, feed and stock records"
+      raw_fields: "Load and lot ID, origin, permit check, gross, tare, acceptance, stock position, feed and treatment interval, diversion"
+      collection_method: "Join calibrated weighbridge records to eligible bunker, feed and line logs. Identify ordinary moisture, scope exclusions and stock measurement basis."
+      unit: "kg"
+      frequency: "Per load and feed interval with stock at each period boundary"
+      temporal_coverage: "Same matched acceptance and incineration cohort, including opening and closing carryover"
+      site_scope: "Declared gate, bunker and line"
+      aggregation_rule: "Reconcile actual incineration against accepted as-received mass, diversions and stock. Record period feed against treatment completion."
+      quality_evidence: "Calibration and tare records, acceptance evidence, line history, stock reconciliation and mass-basis uncertainty"
+    - protocol_id: site_supply_ledger
+      process_id: "municipal_residual_incineration"
+      flow_role: "Fuel, water and reagent use"
+      record_type: "Meters, invoices, stock and issue records"
+      raw_fields: "Meter and period IDs, actual quantities, LHV, solution or reagent grade, stock opening, receipts, issues and closing, meter assignments"
+      collection_method: "Compare submeters and verified invoices. Trace reagent consumption to stores and line issues. Document any shared allocation from measured demand."
+      unit: "kWh, MJ, m3 or kg by individual supply"
+      frequency: "Meter interval and per issue or delivery"
+      temporal_coverage: "Same treatment period including attributable start-up, shutdown and idle intervals"
+      site_scope: "Site and declared line, with traces to attributable shared supplies"
+      aggregation_rule: "Aggregate each input separately after matching actual demand and movements. Reconcile against site totals."
+      quality_evidence: "Meter certificates, supplier specifications, stock closure and shared-utility attribution"
+    - protocol_id: site_stack_ledger
+      process_id: "municipal_residual_incineration"
+      flow_role: "Stack and additional direct air releases"
+      record_type: "Continuous monitor data and lab or sampling reports"
+      raw_fields: "Stack, line, constituent, concentration, flow, timestamp, sampling duration, reference conditions, oxygen, uncertainty, validity and quantitation limits"
+      collection_method: "Align records on compatible bases and intervals. Cover start-up, shutdown, bypass or upset releases with actual evidence and flag uncovered intervals. Record diffuse releases separately where relevant."
+      unit: "mg/m3 or compatible concentration, m3, kg and elapsed time"
+      frequency: "Permit monitoring intervals and documented sampling campaigns"
+      temporal_coverage: "Same treatment window, including non-routine periods and explicit missing coverage"
+      site_scope: "Declared stack and attributable release points"
+      aggregation_rule: "Integrate validated intervals for each constituent and disclose sampling extrapolation and gaps."
+      quality_evidence: "Monitor validation and calibration, laboratory reports, sampling representativeness and interval coverage"
+    - protocol_id: site_reagent_spec
+      process_id: "municipal_residual_incineration"
+      flow_role: "Dry sorbent and nitrogen oxide reagent identity"
+      record_type: "Goods receipt, stock and dosing ledger"
+      raw_fields: "Supplier, grade, as-supplied form, active mass fraction, moisture, receipt, returns, beginning and ending stock, system and line, time and feed"
+      collection_method: "Link dated receipts and actual net issues to the installed process and covered line. Verify independent additions and keep internal recirculation out of new supply."
+      unit: "kg of as-supplied material and active mass fraction"
+      frequency: "Per delivery, issue and stock cut"
+      temporal_coverage: "Same period as actual line use"
+      site_scope: "Named dry sorbent and nitrogen oxide control equipment"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Delivery, analysis, calibrated issue and verified stock records"
+    - protocol_id: site_stack_species
+      process_id: "municipal_residual_incineration"
+      flow_role: "Individual metal and organic congener emissions"
+      record_type: "Post-control stack tests, assay and monitoring coverage register"
+      raw_fields: "Line, outlet, sample and operating interval, instrument and method, species or congener, phase, sample and gas volume basis, oxygen and moisture, measured mass or concentration, detection and quantitation limits, equivalence scheme, control and nonroutine state"
+      collection_method: "Establish physical constituent result and pair with actual matched post-control gas volume where needed. Record legal aggregates, equivalent concentrations and original units as monitoring evidence."
+      unit: "Original concentration and volume units and kg physical mass"
+      frequency: "Each valid test and coverage interval"
+      temporal_coverage: "Matched operating modes and treatment cohort, with uncertainty, nonroutine and uncovered periods identified"
+      site_scope: "Actual post-control outlet of the covered line"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Lab certificate, method and analytical reporting basis, coverage and control records"
+    - protocol_id: site_carbon_ledger
+      process_id: "municipal_residual_incineration"
+      flow_role: "Origin of stack carbon dioxide"
+      record_type: "Matched CO₂ measurements and radiocarbon laboratory reports"
+      raw_fields: "Stack and line, monitored total CO₂, sampling interval, fossil and biogenic fractions, auxiliary fuel and carbon-containing reagent records, uncertainty"
+      collection_method: "Use representative paired stack CO₂ and ISO 13833 radiocarbon evidence. Evaluate coverage and check all non-biogenic sources against the site ledger."
+      unit: "kg CO₂ and fractions"
+      frequency: "By representative sampling campaign matched to the stack record"
+      temporal_coverage: "Same covered release intervals, with uncovered intervals disclosed"
+      site_scope: "Same stack and line allocation as total CO₂"
+      aggregation_rule: "Weight by matched emitted CO₂, with no pooling across nonrepresentative sources or campaigns."
+      quality_evidence: "Sample identity and chain of custody, lab results and uncertainty, source check and split reconciliation"
+    - protocol_id: site_outlet_ledger
+      process_id: "municipal_residual_incineration"
+      flow_role: "Residue and sewer custody"
+      record_type: "Residue stock, weigh tickets, manifests and outlet meters"
+      raw_fields: "Residue point, ID, legal classification, net mass, wet or dry basis, stock, dispatch, carrier, consignee and treatment destination, sewer transfer meter"
+      collection_method: "Reconcile segregated residue batches, dispatch and stock, and verify destination receipts. Reconcile any wastewater transfer to the sewer service contract."
+      unit: "kg by residue and m3 of transferred wastewater"
+      frequency: "Per consignment, stock boundary and outlet meter interval"
+      temporal_coverage: "Same treatment window with explicit opening and closing quantities"
+      site_scope: "Declared residue storage and transfer gates and sewer point"
+      aggregation_rule: "Sum each custody stream separately and reconcile dispatch and on-site stock."
+      quality_evidence: "Verified weight and moisture method, manifests and receiver confirmations, sewer-service records"
+    - protocol_id: site_power_and_value_ledger
+      process_id: "municipal_residual_incineration"
+      flow_role: "Delivered electricity, site demand and gate values"
+      record_type: "Directional meter records, generation log, sales and treatment settlements"
+      raw_fields: "Grid connection and register IDs, imports, exports, gross generation, plant use and losses, delivery boundary, service and electricity revenues, currency and value basis"
+      collection_method: "Reconcile direction-specific meter data and gross generation. Join actual charge and sales data to the same facility and matched cohort. Check external energy delivery configuration."
+      unit: "kWh and declared currency"
+      frequency: "Meter interval and settlement period"
+      temporal_coverage: "Same treatment and output window, with any period adjustments reconciled"
+      site_scope: "Facility lines, plant interconnection and declared treatment service"
+      aggregation_rule: "Keep import and export separate. Match positive receipts for each function and segregate excluded charges."
+      quality_evidence: "Meter checks, site energy balance, service and grid contracts, reconciled statements and traceable receipts"
+  calculation_rules:
+    - id: verified_treated_cohort
+      applies_to: "eligible treatment denominator"
+      rule: "Q equals eligible net as-received mass actually incinerated during the period. Reconcile it to accepted intake plus opening accepted stock minus closing accepted stock and separately weighed diversions or other non-incinerated withdrawals. Use stock values on the same mass basis and confirm with independently recorded feed and actual incineration. Resolve material discrepancies before calculating the normalized inventory."
+      inputs:
+        - Acceptance
+        - feed
+        - operation
+        - "stock and diversion ledgers with compatible mass basis"
+      output: "Positive verified treated mass Q in kg"
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - jrc-waste-incineration-bref-2019
+    - id: interval_air_load
+      applies_to: "direct air releases"
+      rule: "For each constituent, sum measured mass or concentration times monitored gas volume on a compatible basis for matched intervals. Convert to kg. Treat measurements below quantitation limits according to a documented procedure with uncertainty. Preserve episodic releases and unresolved gaps."
+      inputs:
+        - "Verified emission concentrations or mass"
+        - "stack volumes"
+        - "time intervals"
+        - validity
+        - "conversion and sampling evidence"
+      output: "Unallocated mass released by constituent and compartment"
+      source_ids:
+        - jrc-waste-incineration-bref-2019
+    - id: reconcile_dosed_reagents
+      applies_to: "Dry hydrated lime and aqueous ammonia"
+      rule: "Reconcile opening stock plus receipts with closing stock, usable returns and other evidenced exits. Attribute actual fresh net use to the line by calibrated dosing or measured demand. Document separately added water and carry internal reuse in the ledger. If converting solution or powder mass to active mass, multiply by its measured mass fraction and use one compatible supply basis. Confirm separately attributed reagent carbon or burner carbon is not added to measured carbon dioxide already covering it."
+      inputs:
+        - site_reagent_spec
+        - site_supply_ledger
+        - site_carbon_ledger
+      output: "Attributable quantities for each actual reagent form"
+      source_ids:
+        - jrc-waste-incineration-bref-2019
+        - eu-wi-bat-2019-2010
+    - id: quantify_stack_constituents
+      applies_to: "Individual metals and exact PCDD/F or dioxin-like PCB congeners"
+      rule: "Use validated constituent-specific mass, or concentration times matched discharged volume with consistent oxygen, temperature, pressure and moisture basis, then convert physical mass to kg. Use a compatible direct constituent method and documented state coverage, including nonroutine modes where observed. Record each other evidenced metal or congener as its own identified exchange when applicable. Keep summed metals, grouped congeners, TVOC as carbon and I-TEQ or WHO-TEQ as monitoring results. Never derive individual masses from those results. Retain censored and uncovered amounts separately and keep captured materials out of atmospheric mass. Use total stack particles once. Mark any overlapping particulate-bound constituents in the ledger, do not add them to the measured particulate mass, and do not report nested totals as independent mass. Subtract a constituent from bulk particles only on independent, phase-matched evidence of its included amount."
+      inputs:
+        - site_stack_species
+        - site_stack_ledger
+        - interval_air_load
+      output: "Unallocated physical constituent mass, observed coverage and monitoring-only aggregates"
+      source_ids:
+        - eu-wi-bat-2019-2010
+        - epa-method23-congeners-2023
+        - epa-method29-metals-2017
+    - id: measured_co2_partition
+      applies_to: "fossil and biogenic carbon dioxide"
+      rule: "Multiply matched total CO₂ by the measured origin fractions for each covered interval. Include auxiliary fuel and non-biogenic reagent carbon in the measurement coverage. Preserve any distinct non-biogenic process-carbon attribution in the evidence without counting it again. Reconcile fossil and biogenic quantities to monitored total CO₂ and disclose uncovered mass."
+      inputs:
+        - "Total CO₂"
+        - "matched fractions and uncertainty from radiocarbon evidence"
+        - "fuel and reagent records"
+      output: "Separate measured-origin CO₂ loads in kg and documented unresolved coverage"
+      source_ids:
+        - ipcc-waste-incineration-2019
+        - iso-13833-radiocarbon
+    - id: directional_power_balance
+      applies_to: "generator, import and delivery meters"
+      rule: "Reconcile gross generation plus imported electricity to on-site demand plus delivered electricity and documented losses, using consistent meter boundaries. Carry the directional imports and deliveries as separate amounts."
+      inputs:
+        - "Time-matched gross generation"
+        - "directional boundary readings"
+        - "on-site meters and documented losses"
+      output: "Site import and export in kWh with residual balance discrepancy"
+      source_ids:
+        - jrc-waste-incineration-bref-2019
+    - id: match_joint_values
+      applies_to: "shared environmental inventory"
+      rule: "Divide treatment receipts by combined treatment and electricity receipts for the treatment share. Assign the complement to electricity. Multiply the unallocated joint burdens by the respective shares and add directly assigned burdens. Preserve the pre-allocation physical quantities. Retain the actual receipts, shares and sensitivity to evidenced variation."
+      inputs:
+        - "Positive comparable service and electricity receipts"
+        - "joint inventory and directly assigned burden records"
+      output: "Two reconciled, function-specific allocated inventories"
+      source_ids:
+        - ghg-protocol-product-standard-2011
+    - id: normalize_treatment
+      applies_to: "physical inventory and allocated service dataset"
+      rule: "Divide each attributable physical quantity by Q for the physical ledger per 1 kg reference flow. For the service dataset, divide its assigned burden by the same Q. Divide electricity-function burdens by the matched measured delivered kWh for a separate electricity dataset."
+      inputs:
+        - Q
+        - "attributable inventory"
+        - "reconciled allocated burden records and measured delivered electricity"
+      output: "Per-reference physical ledger and allocated service inventory, with an electricity intensity on its own output basis"
+      source_ids:
+        - jrc-waste-incineration-bref-2019
+        - ghg-protocol-product-standard-2011
+  data_quality_requirements:
+    - id: cohort_traceability
+      applies_to: "treatment amount and all numerators"
+      requirement: "Match location, line, eligible feed and the stock-adjusted operating window. Segregate any out-of-scope feed in data or withhold this profile. Justify allocation across shared lines with measured use or workload tied to the process."
+      evidence: "Permit and load controls, calibrated scales, feed and stock logs, matched meter timestamps and attribution records"
+    - id: chemical_and_temporal_coverage
+      applies_to: "air releases and CO₂ split"
+      requirement: "Preserve measurement methods, reference conditions, all major periods, cutoffs, missing analytes and uncertainty. Verify the paired carbon-origin evidence. Identify CO₂ origins and other covered gas or particulate exchanges separately. Disclose any partial chemical or temporal coverage."
+      evidence: "Lab certificates, instrument QA, continuous-monitor validity and coverage, and documented matching of release and carbon evidence"
+    - id: custody_and_energy_reconciliation
+      applies_to: "residues, sewer and electricity"
+      requirement: "Verify actual destinations, net quantities, legal status and opening/closing inventory. Match meter directions and electrical balance. Reconcile directly assigned and jointly split burdens to the full inventory."
+      evidence: "Signed transfer and receipt records, residue weight and moisture records, meter readings, site electricity balance and financial reconciliation"
+validation_rules:
+  - rule_id: validate_service_reference
+    applies_to: "reference flow and service applicability"
+    rule: "Require exactly one positive reference of 1 kg in the completed treatment product row. Verify the declared permit, line, eligibility, custody, accepted weigh records and evidence of actual incineration. Reject denominators based solely on delivered, invoiced, dry or rated capacity mass. Require coherent mass reconciliation, positive Q and no duplicate contributions from holdovers, returns or diverted loads."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - jrc-waste-incineration-bref-2019
+  - rule_id: validate_air_measurement
+    applies_to: "air and carbon-origin inventory"
+    rule: "Require valid monitoring or attributable measurements with comparable concentration and volume reference conditions. Confirm total CO₂ is reconciled to its origin components on matched coverage and is not also counted as another emitted flow. Check species, compartments and recorded units, including the distinction between physical mass and TEQ. Require review for uncovered non-routine periods, uncontrolled extrapolation and unidentified material exchanges."
+    source_ids:
+      - jrc-waste-incineration-bref-2019
+      - ipcc-waste-incineration-2019
+      - iso-13833-radiocarbon
+  - rule_id: validate_transfer_evidence
+    applies_to: "residuals and other custody transfers"
+    rule: "Reconcile accepted intake and stock handling along with ash and residue dispatch and stocks using documented measurement uncertainty, known water and material inputs, and compatible bases. Verify the manifest and recipient for each transfer. Do not infer an environmental release from an unexplained balance difference."
+    source_ids:
+      - jrc-waste-incineration-bref-2019
+  - rule_id: validate_individual_stack_and_reagents
+    applies_to: "Actual reagent form and physical emitted constituents"
+    rule: "Verify measured grade, net issue and active-strength basis for any supported dry sorbent or aqueous reducer. Verify that individual stack loads are physical masses of the named analyte at an actual outlet. Retain lawful monitoring aggregates and TEQ only as evidence. Check for overlaps among measured particulate, constituent totals, captured solids and separate compartments. Disclose missing line, outlet, operating-mode or assay evidence."
+    source_ids:
+      - jrc-waste-incineration-bref-2019
+      - eu-wi-bat-2019-2010
+      - epa-method23-congeners-2023
+      - epa-method29-metals-2017
+  - rule_id: validate_power_and_allocation
+    applies_to: "site power and allocated burdens"
+    rule: "Verify electricity-only external supply, distinct import and export readings and positive documented sales. Check direct assignments, credible matched values, share closure to unity and a retained physical ledger. Reject netting or duplicate avoided burdens and verify both output datasets against the same shared inventory."
+    source_ids:
+      - jrc-waste-incineration-bref-2019
+      - ghg-protocol-product-standard-2011
+  - rule_id: validate_identity_and_completeness
+    applies_to: "dataset publication and downstream reuse"
+    rule: "Verify native flow identity, direction, property, unit and provider or receiving compartment for each carried exchange. Report unverified identities, materially missing measurements and unsupported assumptions as completeness gaps. Record review scope and refrain from treating this profile as confirmation of legal compliance or operation quality."
+    source_ids:
+      - jrc-waste-incineration-bref-2019
+      - ghg-protocol-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Gate-to-gate foreground treatment service with a separate electricity coproduct and a reconciled unallocated physical inventory"
+  downstream_use: "Link collection or preparation at matched custody and as-received mass, downstream residue or wastewater treatment at documented recipients, and electricity at matched grid delivery"
+  allowed_use: "Model this site-specific permitted non-hazardous municipal residual waste treatment service with dry gas cleaning and electricity-only external delivery for the verified period"
+  excluded_use: "Waste collection, external preparation, hazardous or clinical treatment, other thermal routes, external heat, downstream ash processing or disposal, regulatory certification and avoided-burden claims"
+  required_metadata: "Eligibility qualifiers, stock-adjusted verified Q, process and meter boundaries, site and cohort records, transfer identity and destinations, native references, allocation inputs and calculations"
+  required_quality_disclosure: "Sampling and temporal coverage, carbon split support, mass and power reconciliation uncertainty, review of outliers, source limitations, material missing measurements and transfer completeness"
+  update_trigger: "Change in acceptance, waste mix, permit, site route, gas treatment, residual custody or destination, electricity delivery, useful heat supply, monitored carbon split or allocation evidence"
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 514–516](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Scope of permitted non-hazardous incineration (heading on p. 515, explanatory sentence on p. 516) and separate collection, preparation and hazardous treatment boundaries"
+  - id: "jrc-waste-incineration-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Waste Incineration BREF, JRC118637, §§2.3.1, 2.4.3, 2.5.4.3, 3.2, 3.4–3.5 and 4.2.1, Chapter 5](https://publications.jrc.ec.europa.eu/repository/handle/JRC118637)"
+    used_for: "Plant accounting, reception and monitoring, residues and energy. Process and measurement evidence without transferring regulatory thresholds or site values."
+  - id: "ipcc-waste-incineration-2019"
+    type: "method_factor"
+    reference: "[IPCC 2019 Refinement, Volume 5, Chapter 5, §§5.1 and 5.2.1](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_5_Ch05_IOB.pdf)"
+    used_for: "Origin-specific greenhouse-gas reporting context for incineration. Retain both carbon dioxide categories for the LCA inventory and use locally matched measured evidence."
+  - id: "eu-wi-bat-2019-2010"
+    type: "official_guidance"
+    reference: "[EU Implementing Decision (EU) 2019/2010, Waste Incineration BAT conclusions, BAT 4, 25 and 30, Tables 3 and 7](https://eur-lex.europa.eu/legal-content/EN/TXT/?qid=1746492721546&uri=CELEX%3A32019D2010)"
+    used_for: "Measurement definitions for metals, aggregate and TEQ results. No permit limits or mandatory methods are imported."
+  - id: "epa-method29-metals-2017"
+    type: "official_guidance"
+    reference: "[US EPA Method 29, Determination of Metals Emissions from Stationary Sources, 2017, §§1–2](https://www.epa.gov/sites/default/files/2017-08/documents/method_29.pdf#page=1)"
+    used_for: "Source method lists separately measured Cd, Tl and Pb and phase collection. Use equipment- and site-compatible evidence."
+  - id: "epa-method23-congeners-2023"
+    type: "official_guidance"
+    reference: "[US EPA Method 23, 2023, Tables 23-1 and 23-3](https://www.epa.gov/system/files/documents/2023-03/2023%20Method%2023%20Revision%20Final.pdf#page=55)"
+    used_for: "Source method identifies congener-specific physical analyses for PCDD/F and PCB. Distinguish physical mass from weighted equivalents."
+  - id: "iso-13833-radiocarbon"
+    type: "standard"
+    reference: "[ISO 13833:2013, Stationary source emissions, ratio of biogenic and fossil-derived carbon dioxide by radiocarbon](https://www.iso.org/standard/54332.html)"
+    used_for: "Evidence method for paired stack samples and source fractions"
+  - id: "ghg-protocol-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, Chapter 9](https://ghgprotocol.org/product-standard)"
+    used_for: "Subdivision and economic allocation where the remaining joint inventory lacks a defensible physical relationship"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:485daf9a495b2ad34a56ae8307297f8e6712d75beeac9843bd5eb8fdb19bb336"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7330"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7330
+          line: 61
+          column: 1
+        end:
+          offset: 10822
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Non-hazardous municipal residual solid waste delivered at the fixed plant and accepted under the declared permit and service agreement |\n| starting_condition_role | Weighed eligible waste enters site custody at acceptance. Completion requires evidence of actual incineration of the attributable accepted mass. |\n| product_classification_scope | Facility incineration service from intake acceptance through controlled treatment, direct releases, residue custody transfer and electricity export meter |\n| recursive_input_rule | Preserve identity through bunker mixing, feed, holdovers and any internal return of eligible matter. Record internal movements in the ledger and count each accepted kilogram once upon completed incineration. |\n| upstream_dataset_requirement | Match collection and preparation, if modelled separately, to the same waste handoff, mass basis and responsibility. Use supply datasets representative of delivered fuel, electricity, water and reagents. Include attributable support with declared infrastructure and maintenance coverage. |\n| disclosure | Record eligible waste and treatment authorization, inlet and outlet custody changes, site and line configurations, all period and meter boundaries, stock adjustments, emissions coverage, downstream destinations and allocation inputs. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `permit_and_custody` | intake and waste eligibility | Record load ID, generator or collector, declared stream, inspection, permit and transfer evidence. A load refused before custody is a gate exception with zero accepted mass. Weigh partly accepted fractions separately or derive them from traceable weighed rejected fractions on the same basis. Track accepted diversions, holdovers and subsequent custody in the site ledger. Include attributable facility-side checks and handling for the defined service. | `unsd-cpc3-notes-2025`; `jrc-waste-incineration-bref-2019` |\n| `site_line_boundary` | facility operations | Include applicable receiving, unloading, storage, feeding, incineration, energy conversion, dry gas treatment, residue handling and attributable start-up, shutdown and idle support. Bind each activity to the declared plant and line or evidence-based shared assignment. Preserve other operations in distinct records. Exclude carrier transport and external preparation, ash upgrading and downstream treatment. | `jrc-waste-incineration-bref-2019` |\n| `stack_and_outlets` | direct releases and transfer points | Include stack releases and any evidenced diffuse air release from attributable operations, with separate compartments and coverage. Track bottom ash separately from dry flue-gas cleaning residue, including their classification, processor and dispatch or storage status. If wastewater is transferred to a sewer service, record it at the custody boundary. A direct water discharge requires a separately characterized route. | `jrc-waste-incineration-bref-2019`; `ipcc-waste-incineration-2019` |\n| `power_delivery_gate` | imported and exported electricity | Record separately the electricity delivered across each direction of the plant interconnection meter. Track gross generation, internal demand and internal heat and power use in the operational ledger. Require evidence that there is no external useful steam or heat delivery. | `jrc-waste-incineration-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 9
+              column: 1
+            end:
+              offset: 369
+              line: 9
+              column: 96
+          text: "# Fixed-facility incineration of non-hazardous municipal residual waste with electricity export"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7330
+              line: 61
+              column: 1
+            end:
+              offset: 7351
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37313"
+      family: "allocation"
+      span:
+        start:
+          offset: 37313
+          line: 592
+          column: 1
+        end:
+          offset: 39911
+          line: 601
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `attributional_profile` | whole process and its two functions | Use an attributional inventory for the paid treatment service and exported electricity. The physical ledger covers the whole process. Allocate attributable environmental burdens after verifying quantities and identifying the two functions. The electricity function ends at the delivery meter. The reported service dataset uses its assigned burdens per kg, and the matched electricity dataset uses its assigned burdens per delivered kWh. Preserve the complete physical inventory so the two allocations can be audited together. | `jrc-waste-incineration-bref-2019`; `ghg-protocol-product-standard-2011` |\n| `direct_assignment` | function-specific activities and other plant lines | Subdivide using attributable meters, supplies or workload records. Assign inbound eligibility checks and residue management to treatment. Assign equipment and losses demonstrably dedicated to grid export to electricity. Treat shared boiler, combustion, abatement and on-site generation burdens as joint where measurements do not substantiate a direct split. Substantiate attribution to the selected cohort before allocating between its functions. | `jrc-waste-incineration-bref-2019`; `ghg-protocol-product-standard-2011` |\n| `joint_economic_split` | indivisible jointly attributable flows | Use the economic split in Section 8 for the remaining joint inventory, where a causal physical partition cannot be demonstrated between treatment mass and electricity energy. Match positive treatment receipts and positive electricity sales to the same treated cohort, output window and facility gate. Use comparable pre-tax monetary values, excluding separately billed transport or preparation, subsidies and unrelated services. If representative prices or positive receipts are unavailable, withhold the allocated profile and disclose the unresolved joint inventory. | `ghg-protocol-product-standard-2011` |\n| `no_substitution` | electricity sale and residue custody | Record directional electricity actually delivered as the other product output. Use the allocation above with no avoided-grid, heat, virgin-material or disposal credit. Treat ash, gas-cleaning residues and diverted waste as documented waste transfers. Where a material stream earns independent product revenue or the site exports useful heat, assess a different allocation and applicability profile. | `jrc-waste-incineration-bref-2019`; `ghg-protocol-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 9
+              column: 1
+            end:
+              offset: 369
+              line: 9
+              column: 96
+          text: "# Fixed-facility incineration of non-hazardous municipal residual waste with electricity export"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37313
+              line: 592
+              column: 1
+            end:
+              offset: 37353
+              line: 592
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_54786"
+      family: "validation"
+      span:
+        start:
+          offset: 54786
+          line: 637
+          column: 1
+        end:
+          offset: 58135
+          line: 648
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_reference` | reference flow and service applicability | Require exactly one positive reference of 1 kg in the completed treatment product row. Verify the declared permit, line, eligibility, custody, accepted weigh records and evidence of actual incineration. Reject denominators based solely on delivered, invoiced, dry or rated capacity mass. Require coherent mass reconciliation, positive Q and no duplicate contributions from holdovers, returns or diverted loads. | `unsd-cpc3-notes-2025`; `jrc-waste-incineration-bref-2019` |\n| `validate_air_measurement` | air and carbon-origin inventory | Require valid monitoring or attributable measurements with comparable concentration and volume reference conditions. Confirm total CO₂ is reconciled to its origin components on matched coverage and is not also counted as another emitted flow. Check species, compartments and recorded units, including the distinction between physical mass and TEQ. Require review for uncovered non-routine periods, uncontrolled extrapolation and unidentified material exchanges. | `jrc-waste-incineration-bref-2019`; `ipcc-waste-incineration-2019`; `iso-13833-radiocarbon` |\n| `validate_transfer_evidence` | residuals and other custody transfers | Reconcile accepted intake and stock handling along with ash and residue dispatch and stocks using documented measurement uncertainty, known water and material inputs, and compatible bases. Verify the manifest and recipient for each transfer. Do not infer an environmental release from an unexplained balance difference. | `jrc-waste-incineration-bref-2019` |\n| `validate_individual_stack_and_reagents` | Actual reagent form and physical emitted constituents | Verify measured grade, net issue and active-strength basis for any supported dry sorbent or aqueous reducer. Verify that individual stack loads are physical masses of the named analyte at an actual outlet. Retain lawful monitoring aggregates and TEQ only as evidence. Check for overlaps among measured particulate, constituent totals, captured solids and separate compartments. Disclose missing line, outlet, operating-mode or assay evidence. | `jrc-waste-incineration-bref-2019`; `eu-wi-bat-2019-2010`; `epa-method23-congeners-2023`; `epa-method29-metals-2017` |\n| `validate_power_and_allocation` | site power and allocated burdens | Verify electricity-only external supply, distinct import and export readings and positive documented sales. Check direct assignments, credible matched values, share closure to unity and a retained physical ledger. Reject netting or duplicate avoided burdens and verify both output datasets against the same shared inventory. | `jrc-waste-incineration-bref-2019`; `ghg-protocol-product-standard-2011` |\n| `validate_identity_and_completeness` | dataset publication and downstream reuse | Verify native flow identity, direction, property, unit and provider or receiving compartment for each carried exchange. Report unverified identities, materially missing measurements and unsupported assumptions as completeness gaps. Record review scope and refrain from treating this profile as confirmation of legal compliance or operation quality. | `jrc-waste-incineration-bref-2019`; `ghg-protocol-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 274
+              line: 9
+              column: 1
+            end:
+              offset: 369
+              line: 9
+              column: 96
+          text: "# Fixed-facility incineration of non-hazardous municipal residual waste with electricity export"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 54786
+              line: 637
+              column: 1
+            end:
+              offset: 54808
+              line: 637
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "permit_and_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7330"
+      source_span:
+        start:
+          offset: 8824
+          line: 76
+          column: 1
+        end:
+          offset: 9395
+          line: 76
+          column: 572
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "site_line_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7330"
+      source_span:
+        start:
+          offset: 9396
+          line: 77
+          column: 1
+        end:
+          offset: 9889
+          line: 77
+          column: 494
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "stack_and_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_7330"
+      source_span:
+        start:
+          offset: 9890
+          line: 78
+          column: 1
+        end:
+          offset: 10444
+          line: 78
+          column: 555
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "power_delivery_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7330"
+      source_span:
+        start:
+          offset: 10445
+          line: 79
+          column: 1
+        end:
+          offset: 10820
+          line: 79
+          column: 376
+    - pointer: "/allocation_rules/0"
+      rule_id: "attributional_profile"
+      identity_kind: "explicit"
+      unit_id: "normative_37313"
+      source_span:
+        start:
+          offset: 37426
+          line: 596
+          column: 1
+        end:
+          offset: 38094
+          line: 596
+          column: 669
+    - pointer: "/allocation_rules/1"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_37313"
+      source_span:
+        start:
+          offset: 38095
+          line: 597
+          column: 1
+        end:
+          offset: 38695
+          line: 597
+          column: 601
+    - pointer: "/allocation_rules/2"
+      rule_id: "joint_economic_split"
+      identity_kind: "explicit"
+      unit_id: "normative_37313"
+      source_span:
+        start:
+          offset: 38696
+          line: 598
+          column: 1
+        end:
+          offset: 39372
+          line: 598
+          column: 677
+    - pointer: "/allocation_rules/3"
+      rule_id: "no_substitution"
+      identity_kind: "explicit"
+      unit_id: "normative_37313"
+      source_span:
+        start:
+          offset: 39373
+          line: 599
+          column: 1
+        end:
+          offset: 39909
+          line: 599
+          column: 537
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_54786"
+      source_span:
+        start:
+          offset: 54881
+          line: 641
+          column: 1
+        end:
+          offset: 55430
+          line: 641
+          column: 550
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_air_measurement"
+      identity_kind: "explicit"
+      unit_id: "normative_54786"
+      source_span:
+        start:
+          offset: 55431
+          line: 642
+          column: 1
+        end:
+          offset: 56053
+          line: 642
+          column: 623
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_transfer_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_54786"
+      source_span:
+        start:
+          offset: 56054
+          line: 643
+          column: 1
+        end:
+          offset: 56485
+          line: 643
+          column: 432
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_individual_stack_and_reagents"
+      identity_kind: "explicit"
+      unit_id: "normative_54786"
+      source_span:
+        start:
+          offset: 56486
+          line: 644
+          column: 1
+        end:
+          offset: 57150
+          line: 644
+          column: 665
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_power_and_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_54786"
+      source_span:
+        start:
+          offset: 57151
+          line: 645
+          column: 1
+        end:
+          offset: 57623
+          line: 645
+          column: 473
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_identity_and_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_54786"
+      source_span:
+        start:
+          offset: 57624
+          line: 646
+          column: 1
+        end:
+          offset: 58133
+          line: 646
+          column: 510
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7330"
+      source_span:
+        start:
+          offset: 7330
+          line: 61
+          column: 1
+        end:
+          offset: 7351
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7330"
+      source_span:
+        start:
+          offset: 7379
+          line: 65
+          column: 1
+        end:
+          offset: 8751
+          line: 72
+          column: 251
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37313"
+      source_span:
+        start:
+          offset: 37313
+          line: 592
+          column: 1
+        end:
+          offset: 37353
+          line: 592
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_54786"
+      source_span:
+        start:
+          offset: 54786
+          line: 637
+          column: 1
+        end:
+          offset: 54808
+          line: 637
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:485daf9a495b2ad34a56ae8307297f8e6712d75beeac9843bd5eb8fdb19bb336"
+  generated_content_sha256: "sha256:7f2407f6704ab1a0db8c9911b69fb70bb02ad90fd19dabf36c7d3811ff50c039"

@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.plastics-and-rubber-manufacturing-services
 title:
-  en-US: "Plastics and rubber manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll compounding of polypropylene into primary-form pellets
+  zh-CN: 聚丙烯初级形态粒料委托配混服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,76 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88423"
     title: "Plastics and rubber manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: Verify the native toll PP compounding service flow and its link to the retained native mass property and unit group.
+  unresolved_quantity_evidence:
+    - Matched site records are required for release mass, resin and additive issues, stock changes, utilities, rework, material loss and residual fates. Supplier accounts establish route context without transferable ranges.
+    - "Calcium carbonate and PP particulate use actual composition and outlet measurements. Obtain matched operating, capture and gas-phase speciation data where relevant. Published material and experimental evidence provides no transferable outlet amount range."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: pp_resin_in
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Virgin PP resin pellets.
+      - row_id: calcium_carbonate_in
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Calcium carbonate mineral filler.
+      - row_id: colour_masterbatch_in
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for PP-carrier colour masterbatch.
+      - row_id: grid_electricity
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Grid electricity.
+      - row_id: mains_cooling_water
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Mains water used for pellet cooling.
+      - row_id: pp_compounding_service
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Toll compounding service for accepted primary-form polypropylene compound pellets.
+      - row_id: accepted_pellets_return
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Accepted primary-form polypropylene compound pellets.
+      - row_id: unused_resin_return
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Unused virgin PP resin pellets.
+      - row_id: offspec_pellets_return
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Nonconforming PP compound pellets returned as customer material.
+      - row_id: offspec_pellet_waste
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Rejected PP compound pellet waste.
+      - row_id: purge_waste
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for PP compound changeover purge waste.
+      - row_id: captured_fines_waste
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Captured PP compound fines waste.
+      - row_id: collected_spill_waste
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Collected PP compound pellet spill waste.
+      - row_id: cooling_blowdown_wastewater
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for Pellet cooling blowdown wastewater sent to treatment.
+      - row_id: pellets_to_freshwater
+        reason_code: lookup_unavailable
+        explanation: Verify the compatible native flow, property and exchange type for PP compound pellets emitted to freshwater.
+      - row_id: calcium_carbonate_particulate_to_air
+        reason_code: lookup_unavailable
+        explanation: "Confirm emitted calcium carbonate chemistry, fraction, receiving air compartment and native mass support."
+      - row_id: pp_polymer_particulate_to_air
+        reason_code: lookup_unavailable
+        explanation: "Confirm measured solid PP polymer fraction, receiving air compartment and native mass support."

@@ -1,10 +1,969 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87332"
-  title: "Installation services of personal computers and peripheral equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-personal-computers-and-peripheral-equipment"
+  classification_refs: "The official personal computer and peripheral installation leaf in the manifest encompasses this narrower physical onsite route. See the canonical mapping for the acceptance decision."
+  covered_products: "Paid physical installation and local functional acceptance of one identified customer-owned desktop and its attached monitor, wired keyboard and wired mouse."
+  excluded_products: "Hardware sale, other equipment installation, new wiring, hardware repair or upgrades, unrelated setup, software, network and data services, separately commissioned removal, and post-acceptance use."
+  representative_product: "One onsite desktop and wired peripheral installation service, with customer acceptance of the same identified set."
+  production_route: "Receive assets at the designated onsite staging point, move and unpack them as necessary, install at an existing powered station, confirm local functionality and hand back the installed set."
+  market_state: "Paid installation service completed at the customer location, with recorded first functional acceptance and asset custody handoff."
+functional_unit:
+  what: "Onsite physical installation of one customer-owned desktop PC and its directly attached monitor, wired keyboard and wired mouse."
+  how_much: "One complete installation accepted for one identified asset set at one designated station."
+  how_well: "A qualified technician records local startup, display output and response from both input devices against the actual agreed acceptance checklist. An authorized customer representative signs or electronically accepts the same set at the agreed location."
+  how_long_or_cycle: "One installation work order from first attributable mobilization and onsite receipt through first accepted handoff, including related attempt and revisit burdens and attributable closeout. Record actual timing."
+  reference_flow_link: "accepted_installation"
+system_boundary:
+  rules:
+    - rule_id: order_and_custody
+      applies_to: "order eligibility and scope"
+      rule: "Verify the agreed service and customer title. Match the desktop, monitor, keyboard and mouse at intake and handoff by serial number or controlled local ID where a serial is unavailable. Record site and indoor station and the existing powered outlet condition. Keep customer equipment and its leads as custody records outside service supply exchanges."
+      source_ids:
+        - unsd-cpc3-pc-installation-2025
+        - dell-prodeploy-client-2026
+        - dell-onsite-hardware-2007
+    - rule_id: install_and_gate
+      applies_to: "staging, installation and service completion"
+      rule: "Include attributable onsite movement, unpacking and inspection, physical placement and connections, and measured energy used for bench handling, first local operation and repeat checks. Record the qualified technician’s results for startup, display, keyboard and mouse against the contract checklist. End output counting at first authorized acceptance of the complete set. Include attributable closeout and trip resources even where they occur after signoff."
+      source_ids:
+        - dell-prodeploy-client-2026
+        - dell-onsite-hardware-2007
+    - rule_id: mobilization_boundary
+      applies_to: "dedicated and shared dispatch"
+      rule: "Account for installer travel and transport within the agreed service, including attributable departure, return and revisit legs. Keep contractually separate customer hardware delivery, unrelated stops and routine commuting outside the modelled service. Retain carrier evidence and physical coverage if a purchased trip represents an included leg."
+      source_ids:
+        - dell-prodeploy-client-2026
+        - ghgp-product-standard-2011
+    - rule_id: residual_custody
+      applies_to: "packing and failed items"
+      rule: "Document each packing material as reused on the job, returned in custody, retained or transferred as waste. Keep applicable cleanup and handling in the service and connect treatment where responsibility and route are documented. A failed or damaged customer asset remains in custody or is returned with evidence. Separately commissioned removal and downstream device use remain outside the service."
+      source_ids:
+        - dell-prodeploy-client-2026
+        - dell-onsite-hardware-2007
+boundary_abstraction:
+  declared_starting_condition: "Identifiable customer-owned hardware and standard leads available at the customer site's designated staging point, a documented paid work order, and an existing suitable powered indoor station. The travel ledger starts at the first attributable mobilization leg."
+  starting_condition_role: "Establish asset custody and qualifying site readiness. Service resources enter the foreground when used for the agreed installation."
+  product_classification_scope: "Paid onsite physical desktop computer and direct wired peripheral installation through the first accepted local function and handoff."
+  recursive_input_rule: "Treat failed checks, return visits and work in progress as part of the original job. Where equivalent work is subcontracted, use either its verified stage inventory or the attributable supplier service dataset for that stage, with matched scope and coverage."
+  upstream_dataset_requirement: "Link actual attributable electricity, travel resources, installation supplies and waste treatment once. Link customer hardware, its supply and its inbound delivery in the customer product system with traceable custody identifiers."
+  disclosure: "State the geography, site and existing infrastructure, fee and title, attributable travel and energy, work and acceptance endpoints, treatment responsibility, inventory coverage, missing and excluded burdens, and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Onsite physical desktop PC and wired peripheral installation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "paid scope and continuity of customer title"
+    - "site geography and protected station ID"
+    - "work order and asset identifiers for all four devices"
+    - "existing power and staging conditions"
+    - "acceptance specification and results with timestamp and responsible signoff"
+    - "cohort and attempt history"
+    - "travel and energy coverage with packaging disposition evidence"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_installation_count
+    applies_to: "reference flow"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count the first accepted completion of a unique authorized installation for the same site, station and declared asset set. Reconcile order revisions and revisits before summing."
+  - id: metered_electricity
+    applies_to: "handling, checks and service vehicle charging"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Derive the energy from attributable meter readings net of unrelated load using the same measurement boundary. Preserve raw kWh and convert once using 1 kWh = 3.6 MJ when the linked inventory is expressed in MJ."
+  - id: recorded_waste_net_mass
+    applies_to: "packaging waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Measure net mass by material and fate using traceable weighing records. Reconcile tare, segregation and storage changes."
+  - id: matched_reference_cohort
+    applies_to: "all exchanges"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Normalize each amount to the accepted installation count in the same closed site and service cohort. Retain positive work and resources from failed and cancelled attempts with work already performed."
+process_map:
+  - id: service_mobilization
+    name: "Service mobilization and travel"
+    inclusion: "conditional"
+    inclusion_condition: "Installer or subcontract transport is attributable to covered work. Use the actual travel mode and trip boundary."
+    role: "Account for dedicated and attributed shared travel legs."
+    quantitative_reference: "Attributed travel activity per reference flow"
+  - id: onsite_installation
+    name: "Onsite handling, installation and local verification"
+    inclusion: "required"
+    inclusion_condition: "The declared customer set and an existing powered indoor station are available for the physical service."
+    role: "Track same-asset custody and quantify service inputs and first accepted output."
+    quantitative_reference: "accepted_installation"
+  - id: installation_closeout
+    name: "Packaging handling and cleanup"
+    inclusion: "conditional"
+    inclusion_condition: "The service handles packaging or generates cleanup materials."
+    role: "Reconcile custody, storage and identified waste transfers and treatment responsibility."
+    quantitative_reference: "Net transfers per reference flow"
+process_inventory:
+  - id: service_mobilization
+    label: "Service mobilization and travel"
+    inputs:
+      product:
+        - row_id: travel_gasoline
+          role: "Gasoline for contractor-operated travel"
+          name: "Motor gasoline"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use where a contractor-operated gasoline vehicle performs an attributable trip leg. Reconcile onboard trip readings and fuel issuance or receipts to the study period."
+          amount:
+            expression: "Observed attributable gasoline consumption across eligible trip legs, divided by the accepted cohort count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: travel_diesel
+          role: "Diesel for contractor-operated travel"
+          name: "Road diesel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Apply only to the attributable legs driven in a diesel vehicle operated by the contractor. Reconcile metered trip use and fuel records."
+          amount:
+            expression: "Observed attributable road diesel consumption across eligible trip legs, divided by the accepted cohort count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: travel_charging_electricity
+          role: "Electricity for contractor-operated travel"
+          name: "Electricity supplied at the road vehicle charging point"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use traceable charging-meter or session records attributed to the applicable vehicle and travel legs. Reconcile the charging point and attribution basis to avoid duplicate energy provision."
+          amount:
+            expression: "Attributable charging meter energy for eligible travel, divided by the accepted cohort count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: travel_car_service
+          role: "Purchased road passenger transport by car"
+          name: "Contracted passenger transport by road passenger car"
+          flow_type: "product"
+          property_unit: "Length / vehicle-km"
+          description: "Use only when verified records support a purchased car service and its linked life-cycle boundary covers the attributable trip. Account separately for other verified modes where used."
+          amount:
+            expression: "Verified vehicle distance for purchased in-scope car travel attributed to the cohort, divided by the accepted cohort count. Verify dataset unit compatibility before linking."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dell-prodeploy-client-2026
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: travel_fossil_co2
+          role: "Direct fossil carbon dioxide from contractor-operated travel"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use when the contractor-operated travel model accounts for direct road combustion separately. A selected integrated transport process can already include the release."
+          amount:
+            expression: "Measured or factor-derived fossil carbon dioxide for the evidenced fuel, vehicle and travel scope, divided by the accepted cohort count. Retain the applicable source, carbon basis and compartment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+  - id: onsite_installation
+    label: "Onsite handling, installation and local verification"
+    inputs:
+      product:
+        - row_id: onsite_bench_electricity
+          role: "Electricity for powered onsite handling and bench activity"
+          name: "Low-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record attributable electricity for service-specific powered handling or bench activity at the location, separately from the electricity used in the workstation's functional checks. Manual handling is recorded in the activity ledger."
+          amount:
+            expression: "Observed energy from a dedicated meter or a traceable reallocation of the shared reading for the applicable handling and bench activity, divided by the accepted cohort count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dell-prodeploy-client-2026
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: onsite_acceptance_electricity
+          role: "Electricity for local acceptance and repeat checks"
+          name: "Low-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Capture energy actually drawn by the installed desktop and monitor and attributable metered test equipment during the local check window, including failed and repeated checks. Account for the installed set on one metered boundary without adding its own peripherals again."
+          amount:
+            expression: "Attributable metered energy for local checks through the recorded acceptance or failed attempt, divided by the accepted cohort count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dell-onsite-hardware-2007
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: onsite_nylon_tie
+          role: "Provider-supplied nylon cable tie"
+          name: "Nylon cable tie"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual ties used or discarded in delivering the contracted physical installation. Trace any installed ties on the custody record and any discarded ties to their own segregated waste flow."
+          amount:
+            expression: "Net measured mass assigned from controlled stock withdrawals by material, divided by the accepted cohort count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dell-prodeploy-client-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_installation
+          role: "Accepted physical installation service"
+          name: "Onsite physical desktop PC and wired peripheral installation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The first documented local functional acceptance and handoff of the contracted desktop set yields one service unit. Keep the hardware in customer ownership throughout."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-pc-installation-2025
+                - dell-onsite-hardware-2007
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: installation_closeout
+    label: "Packaging handling and cleanup"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: closeout_corrugated_board
+          role: "Discarded corrugated board"
+          name: "Corrugated paperboard packaging waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this specific packaging waste at a documented transfer point only when discarded. Maintain the segregated mass and receiving route or hold it as closing stock until transfer."
+          amount:
+            expression: "Net measured transfer of discarded corrugated board attributable to the job cohort, divided by its accepted installation count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dell-prodeploy-client-2026
+            ranges: []
+        - row_id: closeout_molded_pulp_cushion
+          role: "Discarded molded paper pulp cushion"
+          name: "Molded paper pulp packaging cushion waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for identified molded paper pulp cushions removed from monitor packaging during the job and actually handed over for waste management. Record cushions retained by the customer, returned, reused or held in storage by their actual fate. Cushions arriving with customer equipment are custody material."
+          amount:
+            expression: "Sum net cushion mass from verified transfers attributable to the closed job cohort and divide by its accepted installation count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_molded_pulp_transfer
+              source_ids:
+                - dell-monitor-s2721dgf-unpacking
+                - dell-prodeploy-client-2026
+            ranges: []
+        - row_id: closeout_ldpe_film
+          role: "Discarded low-density polyethylene film"
+          name: "Low-density polyethylene packaging film waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Verify the material where this film is present and discarded. Track separated material deposited for pickup, retained, or accepted by the receiver with its own fate evidence. Use these atomic exchanges only where actual supply, energy or material matches. Record other consumed supplies, modes, materials, and direct releases as separate evidenced exchanges. A measured activity with unverified native identity stays in a standalone ledger until identity and unit compatibility are resolved. Record confirmed absence with evidence and unavailable activity as a coverage gap. Keep site-specific ranges and tolerances dependent on the verified cohort data."
+          amount:
+            expression: "Net measured transfer of discarded identified low-density polyethylene film attributable to the job cohort, divided by its accepted installation count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dell-prodeploy-client-2026
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: split_service_resources
+    applies_to: "shared meters, bundled activities and consumables"
+    rule: "Subdivide by work-order time window, a dedicated meter or separately tracked stock first. For a remaining causal shared load use validated measured consumption or observed activity duration with representative measured draw, reconcile all shares to the common total and disclose residual and uncertainty. An invoice price or the building's full meter total cannot justify allocation to the installed set."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: share_route_by_cause
+    applies_to: "service travel"
+    rule: "Directly assign a dedicated trip and any leg demonstrably caused by one order. For inseparable shared route segments, document a causal allocation using observed attributable distances or time on comparable legs, match vehicle, stops, return and empty legs, and reconcile allocated and unallocated shares to the logged route total. Equal allocation requires evidence of comparable demand. If allocation cannot be supported, report incomplete coverage."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: retain_failed_attempts
+    applies_to: "cohort and retry accounting"
+    rule: "Link previously failed or cancelled attempts, rework, and follow-up visits to their order and activity records. Include eligible consumed resources once in the appropriate closed cohort. Unaccepted orders generate zero reference units. Carry open jobs and their resource records into the cohort upon closure, without counting them in more than one denominator. A cohort with zero acceptances cannot produce a per-unit result."
+    source_ids:
+      - ghgp-product-standard-2011
+      - dell-onsite-hardware-2007
+  - rule_id: separate_custody_and_waste
+    applies_to: "retained hardware, returns and recycling"
+    rule: "Physical assets, retained and returned packing and waste transfers do not represent service coproducts. Reconcile each custody change and link the accountable treatment process once. No avoided device production, extended useful life, substituted operation or assumed recycling credit enters this service inventory."
+    source_ids:
+      - dell-prodeploy-client-2026
+      - dell-onsite-hardware-2007
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_installation_jobs
+      process_id: "onsite_installation"
+      flow_role: "Job, custody and acceptance evidence"
+      record_type: "Work order, asset movement ledger and signed acceptance checklist"
+      raw_fields: "order and attempt IDs, customer asset IDs by component, protected station ID, staging point and movement, power readiness, agreed checklist and local test results, gate timestamp, qualified checker and accepting party, outcome and failure reason"
+      collection_method: "Match intake and movement logs to the same asset IDs at acceptance or return. Record first passing acceptance, repeats, cancelled or failed work and all handoffs."
+      unit: "item, event"
+      frequency: "Each attempt and custody or acceptance event"
+      temporal_coverage: "Full closed-order cohort, with original visits retained and open jobs reconciled separately"
+      site_scope: "One declared customer site and workstation class"
+      aggregation_rule: "Count unique accepted complete sets after deduplicating order revisions and linked attempts. Preserve zero-count closures."
+      quality_evidence: "Contract extract, stage and timestamp record, asset match, qualified tester record and authorized signoff"
+    - protocol_id: cp_metered_activity
+      process_id: "onsite_installation"
+      flow_role: "Electricity for onsite handling and acceptance"
+      record_type: "Meter or submeter readings and time-tagged job log"
+      raw_fields: "meter identification and precision, cumulative start and end or interval readings, kWh, concurrent and idle loads, supply type and location, process and test windows, attempt ID"
+      collection_method: "Read calibrated meters for isolated activity windows. Where shared, isolate attributable intervals or reconcile substantiated activity shares to the meter and record residual."
+      unit: "kWh"
+      frequency: "Each applicable handling or test interval, including failures and revisits"
+      temporal_coverage: "Attributable in-scope job intervals before, during and after check, within the reporting cohort"
+      site_scope: "Outlets of the declared workstation, attributable bench or onsite handling supply"
+      aggregation_rule: "Sum attributable distinct energy windows by activity and convert to energy per reference flow after reconciling duplicates and exclusions."
+      quality_evidence: "Meter checks, timestamp alignment, grid and voltage record, interval log and shared-load reconciliation"
+    - protocol_id: cp_service_trips
+      process_id: "service_mobilization"
+      flow_role: "Attributable travel energy or transport service"
+      record_type: "Trip log, vehicle or charging record and carrier statement"
+      raw_fields: "route and leg IDs, purpose, order and stop IDs, mode, fuel or charging, date, distance, parked or deadhead legs, provider, dataset boundary and allocation evidence"
+      collection_method: "Reconcile odometer or telemetry with dispatch records and observed fuel or electricity. Use verified carrier activity and scope for purchased travel."
+      unit: "km, L, kWh"
+      frequency: "Every attributable dedicated or shared trip leg"
+      temporal_coverage: "All eligible outbound, return and revisit legs of the cohort"
+      site_scope: "Dispatch origin, customer site and recorded intermediate stops"
+      aggregation_rule: "Attribute legs with direct assignment or supported sharing. Reconcile the original legs to allocated and excluded distance and energy by mode."
+      quality_evidence: "Driver or carrier records, verified fuel or charging source, trip reconciliation and documented system boundaries"
+    - protocol_id: cp_materials
+      process_id: "installation_closeout"
+      flow_role: "Supplies, packaging custody and waste"
+      record_type: "Stock ledger, weighed material register and receiving ticket"
+      raw_fields: "order ID, installed and consumed supply, packaging material, gross and tare mass, unit, custody party, reuse or waste status, storage change, recipient and receipt date"
+      collection_method: "Reconcile signed asset and packaging movements, weigh segregated material, and obtain receipts to verify fate and responsibility."
+      unit: "kg, custody event"
+      frequency: "Each relevant issue, return, placement into storage or handoff"
+      temporal_coverage: "Full service through attributable closeout, with opening and closing stock carried across periods"
+      site_scope: "Declared customer site staging, installation point and waste or custody transfer point"
+      aggregation_rule: "Sum net quantities by material and fate using the same cohort, keeping returns, retention and waste transfer separate."
+      quality_evidence: "Stock records, scale checks, material identification and receiving or treatment record"
+    - protocol_id: cp_molded_pulp_transfer
+      process_id: "installation_closeout"
+      flow_role: "Molded paper pulp cushion identity and fate"
+      record_type: "Job record, packaging specification or marking, scale record and receiving ticket"
+      raw_fields: "job and monitor or package IDs, cushion material, lot, gross and tare or direct net mass, custody status, reuse or return, opening and closing retention, transfer date and recipient"
+      collection_method: "Match cushions to the monitor actually unpacked. Identify and weigh molded pulp separately from cartons and film and verify the transfer and responsibility from records."
+      unit: "kg"
+      frequency: "Each actual transfer or stock change"
+      temporal_coverage: "Attributable closeout and retention across periods"
+      site_scope: "Customer unpacking, staging and handoff points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual packaging material, traceable net weight and signed receiving record"
+  calculation_rules:
+    - id: calc_accepted_count
+      applies_to: "accepted_installation"
+      rule: "N is the number of unique first accepted complete configurations in the closed cohort, keyed by order, station and identified set. A failed or cancelled closure contributes zero."
+      inputs:
+        - "Eligible job log"
+        - "linked attempts and signed first acceptance"
+      output: "N in item"
+      source_ids:
+        - dell-onsite-hardware-2007
+    - id: calc_reference_inventory
+      applies_to: "onsite activity, mobilization and closeout"
+      rule: "For each exchange, sum directly assigned amounts and attributable shares across all closed orders in the matched cohort and divide by N when N is positive. Keep exchange types, native units and counts distinct. Document carryover of open orders."
+      inputs:
+        - "Exchange measurements and linkage"
+        - "allocation and closed cohort ledger"
+        - N
+      output: "Exchange amount per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_meter_difference
+      applies_to: "recorded electricity"
+      rule: "Use distinct kWh differences or interval readings, with documented subtractive readings or supported attribution of shared loads. Multiply attributable kWh by 3.6 once for MJ representation."
+      inputs:
+        - "Meter intervals or opening and closing values"
+        - "measured baselines"
+        - "share records"
+      output: "Attributable MJ by site and stage"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_travel_share
+      applies_to: "route coverage"
+      rule: "Assign dedicated legs and sum supported fractions of jointly used legs by mode. Each segment reconciles to the whole across eligible, other and excluded demand. Apply compliant energy basis and validated compatible factor only if modelling direct combustion separately from fuel supply and transport service."
+      inputs:
+        - Distances
+        - "fuel quantities"
+        - charging
+        - "carrier evidence"
+        - "valid factors"
+        - "share records"
+      output: "Trip activity by mode and any independently supported direct emissions"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_packaging_balance
+      applies_to: "material and custody"
+      rule: "Reconcile opening stock and packaging receipts with reuse, customer return, closing stock and transfer by material. Count internal movement once in job activity and do not add it as a boundary transfer. Derive waste mass from gross minus tare or independently traced net records."
+      inputs:
+        - "Identified packaging custody"
+        - "weighed records"
+        - "waste tickets and opening and closing storage logs"
+      output: "Reconciled net packaging quantities by fate"
+      source_ids:
+        - dell-prodeploy-client-2026
+        - ghgp-product-standard-2011
+    - id: calc_molded_pulp_waste
+      applies_to: "closeout_molded_pulp_cushion"
+      rule: "Reconcile identified cushions by net mass across receipts, opening stock, returns, reuse, closing stock and verified external waste transfers. Attribute each cushion once, separately from corrugated board and film. Normalize net actual waste transfers using positive N for the same cohort under calc_reference_inventory."
+      inputs:
+        - cp_molded_pulp_transfer
+        - "job attribution"
+        - N
+      output: "kg of molded paper pulp cushion waste per reference flow"
+      source_ids:
+        - dell-monitor-s2721dgf-unpacking
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: dq_service_gate
+      applies_to: "qualification and output"
+      requirement: "Trace the order, station and all asset identifiers to the signed acceptance or retained failure record. Accept only the actual qualified checklist outcome, without collecting customer content or credentials."
+      evidence: "Contract, intake and handoff records, checker authorization and customer signoff or failure disposition"
+    - id: dq_meter_attribution
+      applies_to: "geographic and temporal energy coverage"
+      requirement: "Require meter provenance, time-aligned attempts, actual regional supply and a documented share for non-isolated loads. If material activity cannot be separated, report the missing energy or uncertainty."
+      evidence: "Raw readings, calibration or meter accuracy, activity windows, site supply proof and reconciliation"
+    - id: dq_coverage
+      applies_to: "cohort, travel and materials"
+      requirement: "Disclose records with activity omitted or aggregated, actual count and closure period, newly introduced travel or site mode, uncertain material identification, receiver evidence and allocation gaps. Distinguish measured zero, confirmed absence and missing evidence."
+      evidence: "Reconciliation of issued orders, onsite logs, measured travel and custody and waste balance"
+    - id: dq_exchange_links
+      applies_to: "Native dataset identity"
+      requirement: "Verify the dedicated service flow and count compatibility and the independently selected atomic exchanges against Tiangong before linking any native data package. Capture process and transport boundaries and quantity units as audited metadata."
+      evidence: "Direct flow, property and unit-group records and verified supply or treatment coverage"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "service eligibility"
+    rule: "Flag work outside the desktop, monitor, wired keyboard and wired mouse scope, loss of ownership evidence, a different asset set at handoff, or unresolved separation of separately supplied work. Require documented existing power and identified customer location."
+    source_ids:
+      - unsd-cpc3-pc-installation-2025
+      - dell-prodeploy-client-2026
+  - rule_id: validate_acceptance_count
+    applies_to: "reference integrity"
+    rule: "Require exactly one product service reference of 1 item per unique first accepted installation. Reconcile failed and cancelled attempts, all repeats and open jobs. A payment, visit completion or check of one peripheral alone cannot support acceptance."
+    source_ids:
+      - dell-onsite-hardware-2007
+  - rule_id: validate_matched_cohort
+    applies_to: "physical completeness"
+    rule: "Verify that metered onsite intervals, all attributable route legs, material and packaging records, failure and rework activity, and transfers use the same closed cohort and allocation basis. Flag unknown material data as incomplete and reject normalization when the accepted cohort count is zero."
+    source_ids:
+      - dell-prodeploy-client-2026
+      - ghgp-product-standard-2011
+  - rule_id: validate_units_and_links
+    applies_to: "source linkage and coverage"
+    rule: "Confirm the native reference property, unit group and service flow support exactly the declared unit. Check additive shares, energy conversion, material tare, recorded treatment and compatible outputs, without adding fuel or direct release already in a purchased transport process. Report missing or unverified links and avoid claiming a completed native dataset."
+    source_ids:
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the separately modelled physical installation service after inventory, native flow and review requirements are met"
+  downstream_use: "Attach one service unit to one equivalent accepted desktop installation at the installation stage of the customer product system. Link the hardware and separately provided stages once in their appropriate system."
+  allowed_use: "Matching documented paid contract, asset set, already powered indoor station, local acceptance coverage, comparable location and travel assumptions, and evidence for attributable resources."
+  excluded_use: "Representing hardware supply, building infrastructure, other equipment installations, software or network administration, data migration, old-device removal or subsequent device operation."
+  required_metadata: "Declared cohort and closure period, identifiers and custody, location and staging, actual station readiness and acceptance, travel and attribution, meter and unit basis, applicable background links, residual treatment responsibility and supported exchange identities."
+  required_quality_disclosure: "Report accounting boundaries, sample and acceptance coverage, unresolved data and excluded burdens, balancing and allocation choices, meter and route quality, data period and geographical representativeness, evidence gaps and uncertainty. No generic usage rates or acceptance thresholds apply."
+  update_trigger: "Changes to the installed configuration, physical scope, acceptance conditions, site electricity, mobilization mode, work practice or packaging and treatment routes."
+data_sources:
+  - id: "unsd-cpc3-pc-installation-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Ver. 3.0 Explanatory Notes, p. 472](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=472)"
+    used_for: "Hardware and peripheral installation within the broader parent classification, and distinct wiring, mainframe, and office or accounting machinery boundaries."
+  - id: "dell-prodeploy-client-2026"
+    type: "literature"
+    reference: "[Dell ProDeploy Essentials for Client v1.2, Attachments C–F](https://i.dell.com/sites/csdocuments/Legal_Docs/en/us/dell-prodeploy-essentials-for-client-sd-en.pdf#page=20)"
+    used_for: "Observed commercial task split for unpacking, inspection, placement, existing site power, attached peripherals, packing handling, and separately identified service elements."
+  - id: "dell-onsite-hardware-2007"
+    type: "literature"
+    reference: "[Dell On-site Hardware Installation Service v2.3, service overview and project closeout](https://i.dell.com/sites/content/shared-content/services/de/Documents/onsite-hardware-installation_de.pdf)"
+    used_for: "Evidence for labour-only service, readiness and functional verification of peripherals, packing handoff, customer checklist and acceptance."
+  - id: "dell-monitor-s2721dgf-unpacking"
+    type: "literature"
+    reference: "[Dell, S2721DGF monitor disassembly instructions, p. 1 steps S1–S4](https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitor/dell-s2721dgfa-monitor_Users-Guide3_en-us.pdf#page=1)"
+    used_for: "Example of monitor packaging with a molded pulp cushion identified at S3 and a separate EPE bag at S4. Use the actual job for material and fate."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Traceable activity and site records, subdivision before allocating common resources, and consistent inventory accounting."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:856d04f53657693ed24be9bff1c0cafe599c2c81d284e77a0504f6f606035ed6"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6529"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6529
+          line: 58
+          column: 1
+        end:
+          offset: 10192
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identifiable customer-owned hardware and standard leads available at the customer site's designated staging point, a documented paid work order, and an existing suitable powered indoor station. The travel ledger starts at the first attributable mobilization leg. |\n| starting_condition_role | Establish asset custody and qualifying site readiness. Service resources enter the foreground when used for the agreed installation. |\n| product_classification_scope | Paid onsite physical desktop computer and direct wired peripheral installation through the first accepted local function and handoff. |\n| recursive_input_rule | Treat failed checks, return visits and work in progress as part of the original job. Where equivalent work is subcontracted, use either its verified stage inventory or the attributable supplier service dataset for that stage, with matched scope and coverage. |\n| upstream_dataset_requirement | Link actual attributable electricity, travel resources, installation supplies and waste treatment once. Link customer hardware, its supply and its inbound delivery in the customer product system with traceable custody identifiers. |\n| disclosure | State the geography, site and existing infrastructure, fee and title, attributable travel and energy, work and acceptance endpoints, treatment responsibility, inventory coverage, missing and excluded burdens, and uncertainty. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| order_and_custody | order eligibility and scope | Verify the agreed service and customer title. Match the desktop, monitor, keyboard and mouse at intake and handoff by serial number or controlled local ID where a serial is unavailable. Record site and indoor station and the existing powered outlet condition. Keep customer equipment and its leads as custody records outside service supply exchanges. | `unsd-cpc3-pc-installation-2025`, `dell-prodeploy-client-2026`, `dell-onsite-hardware-2007` |\n| install_and_gate | staging, installation and service completion | Include attributable onsite movement, unpacking and inspection, physical placement and connections, and measured energy used for bench handling, first local operation and repeat checks. Record the qualified technician’s results for startup, display, keyboard and mouse against the contract checklist. End output counting at first authorized acceptance of the complete set. Include attributable closeout and trip resources even where they occur after signoff. | `dell-prodeploy-client-2026`, `dell-onsite-hardware-2007` |\n| mobilization_boundary | dedicated and shared dispatch | Account for installer travel and transport within the agreed service, including attributable departure, return and revisit legs. Keep contractually separate customer hardware delivery, unrelated stops and routine commuting outside the modelled service. Retain carrier evidence and physical coverage if a purchased trip represents an included leg. | `dell-prodeploy-client-2026`, `ghgp-product-standard-2011` |\n| residual_custody | packing and failed items | Document each packing material as reused on the job, returned in custody, retained or transferred as waste. Keep applicable cleanup and handling in the service and connect treatment where responsibility and route are documented. A failed or damaged customer asset remains in custody or is returned with evidence. Separately commissioned removal and downstream device use remain outside the service. | `dell-prodeploy-client-2026`, `dell-onsite-hardware-2007` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 75
+          text: "# Onsite installation of a customer-owned desktop PC and wired peripherals"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6529
+              line: 58
+              column: 1
+            end:
+              offset: 6550
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21993"
+      family: "allocation"
+      span:
+        start:
+          offset: 21993
+          line: 298
+          column: 1
+        end:
+          offset: 24179
+          line: 307
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| split_service_resources | shared meters, bundled activities and consumables | Subdivide by work-order time window, a dedicated meter or separately tracked stock first. For a remaining causal shared load use validated measured consumption or observed activity duration with representative measured draw, reconcile all shares to the common total and disclose residual and uncertainty. An invoice price or the building's full meter total cannot justify allocation to the installed set. | `ghgp-product-standard-2011` |\n| share_route_by_cause | service travel | Directly assign a dedicated trip and any leg demonstrably caused by one order. For inseparable shared route segments, document a causal allocation using observed attributable distances or time on comparable legs, match vehicle, stops, return and empty legs, and reconcile allocated and unallocated shares to the logged route total. Equal allocation requires evidence of comparable demand. If allocation cannot be supported, report incomplete coverage. | `ghgp-product-standard-2011` |\n| retain_failed_attempts | cohort and retry accounting | Link previously failed or cancelled attempts, rework, and follow-up visits to their order and activity records. Include eligible consumed resources once in the appropriate closed cohort. Unaccepted orders generate zero reference units. Carry open jobs and their resource records into the cohort upon closure, without counting them in more than one denominator. A cohort with zero acceptances cannot produce a per-unit result. | `ghgp-product-standard-2011`, `dell-onsite-hardware-2007` |\n| separate_custody_and_waste | retained hardware, returns and recycling | Physical assets, retained and returned packing and waste transfers do not represent service coproducts. Reconcile each custody change and link the accountable treatment process once. No avoided device production, extended useful life, substituted operation or assumed recycling credit enters this service inventory. | `dell-prodeploy-client-2026`, `dell-onsite-hardware-2007`, `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 75
+          text: "# Onsite installation of a customer-owned desktop PC and wired peripherals"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21993
+              line: 298
+              column: 1
+            end:
+              offset: 22033
+              line: 298
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33801"
+      family: "validation"
+      span:
+        start:
+          offset: 33801
+          line: 339
+          column: 1
+        end:
+          offset: 35471
+          line: 348
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | service eligibility | Flag work outside the desktop, monitor, wired keyboard and wired mouse scope, loss of ownership evidence, a different asset set at handoff, or unresolved separation of separately supplied work. Require documented existing power and identified customer location. | `unsd-cpc3-pc-installation-2025`, `dell-prodeploy-client-2026` |\n| validate_acceptance_count | reference integrity | Require exactly one product service reference of 1 item per unique first accepted installation. Reconcile failed and cancelled attempts, all repeats and open jobs. A payment, visit completion or check of one peripheral alone cannot support acceptance. | `dell-onsite-hardware-2007` |\n| validate_matched_cohort | physical completeness | Verify that metered onsite intervals, all attributable route legs, material and packaging records, failure and rework activity, and transfers use the same closed cohort and allocation basis. Flag unknown material data as incomplete and reject normalization when the accepted cohort count is zero. | `dell-prodeploy-client-2026`, `ghgp-product-standard-2011` |\n| validate_units_and_links | source linkage and coverage | Confirm the native reference property, unit group and service flow support exactly the declared unit. Check additive shares, energy conversion, material tare, recorded treatment and compatible outputs, without adding fuel or direct release already in a purchased transport process. Report missing or unverified links and avoid claiming a completed native dataset. | `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 75
+          text: "# Onsite installation of a customer-owned desktop PC and wired peripherals"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33801
+              line: 339
+              column: 1
+            end:
+              offset: 33823
+              line: 339
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "order_and_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6529"
+      source_span:
+        start:
+          offset: 8126
+          line: 75
+          column: 1
+        end:
+          offset: 8624
+          line: 75
+          column: 499
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "install_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6529"
+      source_span:
+        start:
+          offset: 8625
+          line: 76
+          column: 1
+        end:
+          offset: 9213
+          line: 76
+          column: 589
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "mobilization_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6529"
+      source_span:
+        start:
+          offset: 9214
+          line: 77
+          column: 1
+        end:
+          offset: 9681
+          line: 77
+          column: 468
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6529"
+      source_span:
+        start:
+          offset: 9682
+          line: 78
+          column: 1
+        end:
+          offset: 10190
+          line: 78
+          column: 509
+    - pointer: "/allocation_rules/0"
+      rule_id: "split_service_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_21993"
+      source_span:
+        start:
+          offset: 22106
+          line: 302
+          column: 1
+        end:
+          offset: 22623
+          line: 302
+          column: 518
+    - pointer: "/allocation_rules/1"
+      rule_id: "share_route_by_cause"
+      identity_kind: "explicit"
+      unit_id: "normative_21993"
+      source_span:
+        start:
+          offset: 22624
+          line: 303
+          column: 1
+        end:
+          offset: 23150
+          line: 303
+          column: 527
+    - pointer: "/allocation_rules/2"
+      rule_id: "retain_failed_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_21993"
+      source_span:
+        start:
+          offset: 23151
+          line: 304
+          column: 1
+        end:
+          offset: 23695
+          line: 304
+          column: 545
+    - pointer: "/allocation_rules/3"
+      rule_id: "separate_custody_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_21993"
+      source_span:
+        start:
+          offset: 23696
+          line: 305
+          column: 1
+        end:
+          offset: 24177
+          line: 305
+          column: 482
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_33801"
+      source_span:
+        start:
+          offset: 33896
+          line: 343
+          column: 1
+        end:
+          offset: 34265
+          line: 343
+          column: 370
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_acceptance_count"
+      identity_kind: "explicit"
+      unit_id: "normative_33801"
+      source_span:
+        start:
+          offset: 34266
+          line: 344
+          column: 1
+        end:
+          offset: 34601
+          line: 344
+          column: 336
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_matched_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_33801"
+      source_span:
+        start:
+          offset: 34602
+          line: 345
+          column: 1
+        end:
+          offset: 35013
+          line: 345
+          column: 412
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_units_and_links"
+      identity_kind: "explicit"
+      unit_id: "normative_33801"
+      source_span:
+        start:
+          offset: 35014
+          line: 346
+          column: 1
+        end:
+          offset: 35469
+          line: 346
+          column: 456
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6529"
+      source_span:
+        start:
+          offset: 6529
+          line: 58
+          column: 1
+        end:
+          offset: 6550
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6529"
+      source_span:
+        start:
+          offset: 6578
+          line: 62
+          column: 1
+        end:
+          offset: 8033
+          line: 69
+          column: 243
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21993"
+      source_span:
+        start:
+          offset: 21993
+          line: 298
+          column: 1
+        end:
+          offset: 22033
+          line: 298
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33801"
+      source_span:
+        start:
+          offset: 33801
+          line: 339
+          column: 1
+        end:
+          offset: 33823
+          line: 339
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:856d04f53657693ed24be9bff1c0cafe599c2c81d284e77a0504f6f606035ed6"
+  generated_content_sha256: "sha256:3cded00312805c26d5964a88b7cf30b9b9c048832229533963871d85bec707a9"

@@ -1,10 +1,1516 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86113"
-  title: "Crop production services on inputs owned by others"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.crop-production-services-on-inputs-owned-by-others"
+  classification_refs: "CPC 3.0 86113, narrower route within Crop production services on inputs owned by others"
+  covered_products: "Full-cycle paid operation of one identified rain-fed winter feed barley production unit on existing mineral arable land using farmer-owned production inputs"
+  excluded_products: "Independent field support; primary-market conditioning; propagation seed processing; own-account crop goods; other barley routes and crops; drying, storage, off-farm transport and feed processing beyond the gate"
+  representative_product: "Contractor-operated winter feed barley cycle from field handover through accepted farm-gate handoff on the farmer's account"
+  production_route: "Field intake and establishment; overwintering and crop management; combine harvest and on-farm transfer to accepted handoff"
+  market_state: "Documented completion of the contracted crop operation at the first physical transfer of accepted bulk grain at the farm gate. The grain remains farmer-owned through that point."
+functional_unit:
+  what: "Contract operation of the identified farmer-owned winter feed barley production unit for one full crop cycle through accepted farm-gate handoff"
+  how_much: "Service represented by 1 kg of accepted net winter feed barley grain measured as received at that gate on the recorded wet-basis moisture"
+  how_well: "Complete the agreed field programme and document bulk feed grain acceptance against the actual contract and the farmer's or designated receiver's handoff record"
+  how_long_or_cycle: "One identified crop season from the agreed starting field condition through first accepted physical handoff of the eligible lots"
+  reference_flow_link: "barley_operation_service"
+system_boundary:
+  rules:
+    - rule_id: season_gate
+      applies_to: "All eligible contracts"
+      rule: "Include attributable mobilization, field survey, any seedbed operations, drilling, overwintering and in-season management, actual crop-protection and nutrient operations, harvest and farm transfer, including repeat work before accepted handoff. Assign each journey and work log once. End at the first physical transfer of eligible accepted grain before subsequent drying, storage, off-farm haul or processing."
+      source_ids:
+        - un-cpc-86113
+        - ahdb-contract-farming
+        - fas-contract-farming
+        - ahdb-barley-growth
+    - rule_id: input_custody
+      applies_to: "Customer-supplied production inputs"
+      rule: "Trace issued and applied seed, fertilizer and crop-protection products by actual identity, quantity and field; reconcile stock changes and transfers. Include attributable supply burdens irrespective of payer. Treat grain and any released straw as physical custody; the verified service is the only quantitative reference."
+      source_ids:
+        - un-cpc-86113
+        - fas-contract-farming
+    - rule_id: field_release
+      applies_to: "Managed soil, input application and machinery"
+      rule: "Include material direct soil emissions and each attributable indirect N2O pathway in a declared upstream, site or downstream modelling location with one accounting owner. Use applicable evidence for volatilization, runoff, leaching and individual pesticide substances by receiving compartment; use supported carbon stock methods where material and retain residue-affected time and attribution across seasons. Separate engine exhaust, field releases and manufacture of inputs."
+      source_ids:
+        - ipcc-soils-2019
+        - ipcc-mobile-2006
+    - rule_id: water_and_land
+      applies_to: "Documented site conditions"
+      rule: "Record occupation, soil and previous crop, harvest year and weather evidence. Record rainfall as growing context and any consumed operational water as a separate source-specific input. If routine or rescue irrigation occurs or field history contradicts scope, evaluate the cohort separately outside this rain-fed route."
+      source_ids:
+        - ahdb-barley-growth
+        - ipcc-soils-2019
+    - rule_id: terminal_fates
+      applies_to: "Harvest and closing compliance"
+      rule: "Log pre-gate losses, rejected grain, retained residues, actual removed straw, held-over grain and waste destinations with identities, quantities, timing and transfer evidence. A partial acceptance at the gate qualifies only its accepted grain for the denominator while remaining in-scope burden stays in the season numerator as applicable."
+      source_ids:
+        - ahdb-barley-growth
+        - ipcc-soils-2019
+boundary_abstraction:
+  declared_starting_condition: "Existing identified rain-fed mineral arable land at handover for the contracted winter feed barley season, with field history, opening stocks and initial condition documented before the first attributable operation"
+  starting_condition_role: "Farmer provides the agricultural means of production. Trace the field, land occupation, opening stocks and actual issues; do not count a finished crop as a starting input."
+  product_classification_scope: "CPC 3.0 86113, contracted full-season operation of the declared winter feed barley production unit through accepted farm-gate handoff"
+  recursive_input_rule: "Assign subcontracted in-scope work by actual operation and field-season. Use either its disaggregated service evidence or its compatible complete inventory once. Detect overlaps with recorded operation, input and emission ledgers, including recurring services under this PCR."
+  upstream_dataset_requirement: "Link compatible supply for actual seed, individual agricultural products, fuels and other attributable inputs, and equipment where material; declare transport and maintenance coverage. Preserve farmer-provided input burdens by documented links. An integrated crop-goods model must reuse the matched field inventory once."
+  disclosure: "Declare field and site identifiers, ownership and work split, gate location and acceptance, production year, crop and land history, soil and rainfall context, machinery, supplied inputs, off-site links, residue fate, emission coverage and data gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract operation of a rain-fed winter feed barley production unit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "contract scope and remuneration basis"
+    - "farmer and contractor economic roles"
+    - "ownership and custody of inputs"
+    - "grain and straw"
+    - "unit and field identifiers"
+    - "region and season"
+    - "winter feed variety and starting land and soil condition"
+    - "rain-fed status and crop history"
+    - "unique planted"
+    - "harvested and failed area"
+    - "acceptance criteria and results"
+    - "gate and receiver identity"
+    - "accepted as-received net mass and measured wet-basis moisture"
+    - "rejected or pending lots and straw fate"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_mass_basis
+    applies_to: "Reference service and all inventory rows"
+    required_property_ref:
+      name: "Accepted net grain mass as received"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use per 1 kg reference flow. Subtract measured tare and separately evidenced non-grain mass where still included in the scale weight for an accepted grain portion. Count each eligible accepted portion once, with corresponding wet-basis moisture. Keep rejection, samples, spill and unresolved stocks out of the denominator and account for their burden."
+  - id: wet_basis
+    applies_to: "Grain handoff, stocks and losses"
+    required_property_ref:
+      name: "Ratio of water mass to wet grain sample mass"
+      uuid: ""
+    required_unit: "kg/kg"
+    rule: "Preserve each reading, representative lot sample, calibrated method and timing. Divide wet-basis percent by 100 for a fraction. Use dry matter only to reconcile mass across differing moisture states. The declared service denominator remains measured as-received net mass."
+  - id: nutrient_basis
+    applies_to: "Applied nutrient products and soil emissions"
+    required_property_ref:
+      name: "Product mass and nutrient mass"
+      uuid: ""
+    required_unit: "kg product and kg N"
+    rule: "Derive component mass from actual product mass and documented composition on a compatible basis. Retain material, form, lot and dry or wet basis, and distinguish applied nutrient mass from emissions and plant uptake."
+  - id: carrier_basis
+    applies_to: "Equipment fuel"
+    required_property_ref:
+      name: "Fuel mass and energy"
+      uuid: ""
+    required_unit: "kg and MJ"
+    rule: "Preserve measured fuel mass or volume and the documented density and temperature used to convert it. Use lower heating value only when needed for a factor expressed per unit energy, and retain the carrier-specific source and basis."
+  - id: area_basis
+    applies_to: "Occupation, operation coverage and activity"
+    required_property_ref:
+      name: "Unique area and duration"
+      uuid: ""
+    required_unit: "ha and days"
+    rule: "Reconcile disjoint field area by physical disposition. Repeated passes increase activity quantities. Occupation uses actual area and time, with any unit conversion visible."
+process_map:
+  - id: establishment
+    name: "Field takeover and crop establishment"
+    inclusion: "required"
+    inclusion_condition: "Identified suitable rain-fed fields enter a whole-season paid contract"
+    role: "Check field and input custody, prepare actual seedbed and establish winter crop"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: growing
+    name: "Overwintering, field management and soil accounting"
+    inclusion: "required"
+    inclusion_condition: "Follow the identified cohort and include conditional exchanges only with applicable route evidence"
+    role: "Record growth, actual nutrient and crop protection inputs, site emissions and residue attribution"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: machinery
+    name: "Attributable equipment operation and support"
+    inclusion: "required"
+    inclusion_condition: "Log and attribute actual equipment use from mobilization through gate; retain physical substage key"
+    role: "Consolidate machinery supply inputs and direct combustion separately from soil emissions"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: harvest_handoff
+    name: "Harvest, residue handling and first accepted grain handoff"
+    inclusion: "required"
+    inclusion_condition: "Trace crop and co-materials to mutually exclusive fates and verify eligible lots at farm gate"
+    role: "Keep sole completed service reference and physical custody evidence distinct"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: establishment
+    label: "Field takeover and crop establishment"
+    inputs:
+      product:
+        - row_id: barley_seed_sown
+          role: "Winter feed barley seed for sowing"
+          name: "Winter feed barley seed for sowing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Farmer-owned sowing seed enters the crop establishment process when actually drilled."
+          amount:
+            expression: "Reconcile sown seed from actual cultivar lot issues, unused returns and repeated sowing. Keep any treatment on seed explicit without duplicating supply."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ahdb-barley-growth
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: arable_occupation
+          role: "Occupation, arable land"
+          name: "Occupation, arable land"
+          flow_type: "elementary"
+          property_unit: "Area × time / m2·yr"
+          description: "Represent only the contracted crop's attributable share of occupation on existing arable land."
+          amount:
+            expression: "Calculate distinct contracted field area over the attributable period from area and dated land records. Match background land-use coverage and preserve the prior land condition."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ahdb-barley-growth
+            ranges: []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: growing
+    label: "Overwintering, field management and soil accounting"
+    inputs:
+      product:
+        - row_id: ammonium_nitrate_input
+          role: "Granular ammonium nitrate fertilizer"
+          name: "Granular ammonium nitrate fertilizer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This card represents one mineral nitrogen fertilizer product crossing into the field operation."
+          amount:
+            expression: "Use only for this documented product. Record applied formulated mass and actual nutrient fraction; retain other grades and fertilizers as distinct exchanges."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: urea_input
+          role: "Granular urea fertilizer"
+          name: "Granular urea fertilizer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Urea is a separate field input from ammonium nitrate and produces its own field carbon accounting record."
+          amount:
+            expression: "Use only when this product is actually applied. Preserve its composition, applied mass, field and time for nitrogen and carbon accounting."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: calcitic_lime_input
+          role: "Ground calcitic limestone for agricultural liming"
+          name: "Ground calcitic limestone for agricultural liming"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A calcitic mineral amendment enters when justified by a recorded operation within the attributed season."
+          amount:
+            expression: "Record actual applied product and carbonate composition, with traceable time and field shares if the application serves several crop cycles."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: operational_mains_water
+          role: "Mains water for field spraying"
+          name: "Mains water for field spraying"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Water drawn from the mains for actual spraying has a separate supply boundary from rainfall."
+          amount:
+            expression: "Use for actual mains water mixed into field sprays, from fill records and dilution or verified meter readings. Record other water sources and uses separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ahdb-barley-growth
+            ranges: []
+        - row_id: farmyard_manure_input
+          role: "Cattle farmyard manure"
+          name: "Cattle farmyard manure"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The field receives this documented organic nutrient source when applied under the contract."
+          amount:
+            expression: "Record actually spread as-received mass and representative moisture and N assay of the matching lot. Distinguish the supply or management boundary in the source dataset."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: prothioconazole_formulation
+          role: "Single-active prothioconazole suspension concentrate"
+          name: "Single-active prothioconazole suspension concentrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This candidate card applies only when an actual product matches the stated formulation."
+          amount:
+            expression: "Account for the mass of the actual formulated product from issue and application records with its label and lot. Document the concentration and amount applied; track other formulations in their own cards."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: pesticide_hdpe_waste
+          role: "Discarded HDPE pesticide container"
+          name: "Discarded HDPE pesticide container"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "The discarded container leaves the field operation through its documented treatment or recovery route."
+          amount:
+            expression: "If generated in scope, record the container mass, contamination status and documented receiving treatment. Account for rinsate and other material separately if generated."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ahdb-barley-growth
+            ranges: []
+      elementary:
+        - row_id: soil_n2o_direct
+          role: "Nitrous oxide from managed soil to air"
+          name: "Nitrous oxide from managed soil to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This emission arises in the managed field soil and crosses to the atmosphere."
+          amount:
+            expression: "Model or measure direct soil N2O with actual documented mineral and organic N, returned residue N, soil setting and applicable method. Track equipment N2O separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: soil_n2o_deposition
+          role: "Nitrous oxide to air from nitrogen deposition"
+          name: "Nitrous oxide to air from nitrogen deposition"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This atmospheric output represents N2O formed after deposition of attributable volatilized nitrogen."
+          amount:
+            expression: "Account for attributable indirect N2O from deposition of volatilized nitrogen once, at the modelling location stated in the coverage ledger. State the supporting atmospheric loss method."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: soil_n2o_leaching
+          role: "Nitrous oxide to air from aquatic nitrogen losses"
+          name: "Nitrous oxide to air from aquatic nitrogen losses"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This atmospheric output represents N2O formed after attributable aqueous nitrogen losses."
+          amount:
+            expression: "Account for attributable indirect N2O from supported nitrogen leaching or runoff once. Preserve pathway applicability, intake basis and the assigned downstream location."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: soil_ammonia_air
+          role: "Ammonia from field application to air"
+          name: "Ammonia from field application to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Field volatilization can transfer ammonia to air, with source and quantity governed by site evidence."
+          amount:
+            expression: "Retain an ammonia-specific estimate or measurement, source form and air release. Bulk volatilized N including NOx cannot establish this ammonia quantity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: soil_nitrate_groundwater
+          role: "Nitrate released to groundwater"
+          name: "Nitrate released to groundwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include a groundwater exchange for nitrate only when that receiving compartment is supported."
+          amount:
+            expression: "Use applicable nitrate-specific leaching evidence and a documented groundwater destination. Report compound mass and retain any nitrogen-to-compound conversion. Bulk loss of N cannot establish nitrate speciation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: soil_orthophosphate_freshwater
+          role: "Orthophosphate released to surface freshwater"
+          name: "Orthophosphate released to surface freshwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This is one measured or modelled dissolved phosphorus species at a documented freshwater boundary."
+          amount:
+            expression: "Quantify only this dissolved species with supported runoff, receiving-water and speciation evidence. Capture separately evidenced particulate phosphorus or other species as their own exchanges."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: field_prothioconazole_soil
+          role: "Prothioconazole released to agricultural soil"
+          name: "Prothioconazole released to agricultural soil"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "This is one active ingredient crossing to soil under the selected fate model or direct evidence."
+          amount:
+            expression: "If an actual formulation contains this active ingredient, quantify its supported release to agricultural soil using explicit fate evidence for the substance and conditions. Keep product application and any release to other compartments distinct."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids: []
+            ranges: []
+        - row_id: liming_carbon_dioxide
+          role: "Carbon dioxide from agricultural liming to air"
+          name: "Carbon dioxide from agricultural liming to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Carbon dioxide is released through the applicable inorganic carbon pathway of liming."
+          amount:
+            expression: "Calculate only when the actual carbonate input and applicable method warrant. Keep this origin separate from urea, engine combustion and soil carbon stock change."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+        - row_id: urea_carbon_dioxide
+          role: "Carbon dioxide from field-applied urea to air"
+          name: "Carbon dioxide from field-applied urea to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Field release of CO2 from applied urea is accounted for at its own source."
+          amount:
+            expression: "Calculate attributable CO2 from actual urea application on the compatible method basis. Avoid overlap with upstream fertilizer production."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-soils-2019
+            ranges: []
+  - id: machinery
+    label: "Attributable equipment operation and support"
+    inputs:
+      product:
+        - row_id: diesel_input
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual diesel supplied for attributable equipment work. Match the stock ledger to actual in-scope engine combustion and documented attributable handling losses. Keep unused returns and available closing stock separate."
+          amount:
+            expression: "Use attributed burned fuel plus documented attributable pre-combustion losses, without charging unused returns, carryover or out-of-scope fuel. Calculate combustion emissions on fuel actually used by the engine or the matching engine-work basis."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-mobile-2006
+            ranges: []
+        - row_id: diesel_def_input
+          role: "Aqueous urea solution for field-machinery SCR"
+          name: "Aqueous urea solution for field-machinery SCR"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where identified contracted equipment actually consumes aqueous urea solution in SCR inside the barley service. Verify the grade, measured dose and actual issue or stock. Keep undosed losses and unused returns on their actual ledgers."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_machine_activity
+              source_ids:
+                - ipcc-mobile-2006
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: diesel_fossil_co2
+          role: "Fossil carbon dioxide from diesel equipment to air"
+          name: "Fossil carbon dioxide from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Attribute fossil CO2 from combusted fuel to the equipment stage."
+          amount:
+            expression: "Use actual nonroad engine fuel consumption or representative measured exhaust for the verified fossil carbon share. Separately account for any biogenic fuel or SCR contribution if supported and reconcile against total tailpipe coverage."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-mobile-2006
+            ranges: []
+        - row_id: diesel_methane
+          role: "Methane from diesel equipment to air"
+          name: "Methane from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Methane that reaches air from equipment combustion is a distinct exhaust exchange."
+          amount:
+            expression: "Use methane-specific measurement or a method matched to actual equipment, duty and fuel. Record which source categories are covered."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-mobile-2006
+            ranges: []
+        - row_id: diesel_n2o
+          role: "Nitrous oxide from diesel equipment to air"
+          name: "Nitrous oxide from diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Engine combustion N2O is recorded as an exhaust emission with independent activity support."
+          amount:
+            expression: "Use an exhaust-specific measurement or matched factor on the compatible fuel or duty basis. Distinguish this source from managed-soil pathways."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ipcc-mobile-2006
+            ranges: []
+        - row_id: diesel_carbon_monoxide
+          role: "Carbon monoxide from field diesel equipment to air"
+          name: "Carbon monoxide from field diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use supported emitted CO from matching eligible field engines and actual working state or compatible source measurement. Exclude separate road-carrier exhaust."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_machine_activity
+              source_ids:
+                - epa-nonroad-field-ci
+            ranges: []
+        - row_id: diesel_nitrogen_oxides
+          role: "Nitrogen oxides as NO2 from field diesel equipment to air"
+          name: "Nitrogen oxides as NO2 from field diesel equipment to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply a measured or matched engine- and aftertreatment-specific NOx result on its documented NO2 mass basis. Retain the relationship to any separately measured species without modeling the same fraction twice."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_machine_activity
+              source_ids:
+                - epa-nonroad-field-ci
+            ranges: []
+        - row_id: diesel_exhaust_pm25
+          role: "Fine diesel exhaust particulate matter from field machinery to air"
+          name: "Fine diesel exhaust particulate matter from field machinery to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for the actual supported exhaust PM2.5 fraction, matching engine, duty and aftertreatment or equivalent measured basis. Keep soil and crop dust, whole particulate and overlapping fractions separate as identified observations."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_machine_activity
+              source_ids:
+                - epa-nonroad-field-ci
+            ranges: []
+        - row_id: diesel_sulfur_dioxide
+          role: "Sulfur dioxide from field diesel combustion to air"
+          name: "Sulfur dioxide from field diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a justified nonroad method using the actual combusted fuel and verified sulfur content and exhaust partition. Do not assign sulfate particulate or pre-use handling loss to gaseous SO2."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_machine_activity
+              source_ids:
+                - epa-nonroad-field-ci
+            ranges: []
+        - row_id: diesel_biogenic_co2
+          role: "Biogenic carbon dioxide from field machinery fuel combustion to air"
+          name: "Biogenic carbon dioxide from field machinery fuel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for the verified biogenic carbon actually combusted from the documented blend. Use a supported carbon mass and oxidation basis and reconcile separately counted fossil fuel and reagent carbon."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_machine_activity
+              source_ids:
+                - ipcc-mobile-2006
+            ranges: []
+        - row_id: diesel_scr_urea_co2
+          role: "Carbon dioxide from field-machinery SCR urea to air"
+          name: "Carbon dioxide from field-machinery SCR urea to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use where SCR actually consumes documented urea and the reagent-derived CO2 quantity is supported. Preserve a separate record from fuel carbon and field-applied fertilizer urea, and reconcile with any total tailpipe coverage."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_machine_activity
+              source_ids:
+                - ipcc-mobile-2006
+            ranges: []
+  - id: harvest_handoff
+    label: "Harvest, residue handling and first accepted grain handoff"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: barley_operation_service
+          role: "Contract operation of a rain-fed winter feed barley production unit"
+          name: "Contract operation of a rain-fed winter feed barley production unit"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The completed contract operation is the sole quantitative reference, expressed on the accepted net grain basis. Physical grain and straw transfers have separate records."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-86113
+            ranges: []
+        - row_id: barley_grain_custody
+          role: "Customer-owned freshly harvested winter feed barley grain"
+          name: "Customer-owned freshly harvested winter feed barley grain"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the farmer-owned material physically transferred and accepted at the agreed gate."
+          amount:
+            expression: "Keep actual accepted net bulk grain as a traceable physical transfer measured as received at the first handoff, separate from the operation service. Resolve lot shares before linking an integrated material system."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ahdb-barley-growth
+            ranges: []
+        - row_id: barley_straw_removed
+          role: "Removed winter barley straw released for use"
+          name: "Removed winter barley straw released for use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A separately identified usable straw stream may leave the farm operation before the terminal grain gate."
+          amount:
+            expression: "Use when straw is collected within this agreement before the grain gate and is transferred for a documented use. Record separate weight, moisture, destination and ownership; record retained straw in the field ledger."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - fas-contract-farming
+            ranges: []
+      waste:
+        - row_id: rejected_barley
+          role: "Rejected barley grain sent to waste treatment"
+          name: "Rejected barley grain sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Treat actual transfer to a waste handler separately from crop custody data."
+          amount:
+            expression: "Use this waste exchange only for documented waste treatment. Trace the withheld or rejected lot and its actual mass and receiver. Rejected grain accepted in another specification or still held remains a distinct custody disposition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ahdb-barley-growth
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_and_shared
+    applies_to: "Shared equipment, mobilization, utilities and support"
+    rule: "Segregate field and operation data first. Use measured fuel or matched work logs where direct attribution is possible. Allocate genuinely shared burden on a documented driver tied to the resource, such as calibrated fuel consumption, or loaded time under comparable duties. Reconcile all receiving activities to the recorded total and test sensitivity if the driver is material. Fee, value and acreage alone do not establish a causal driver."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: failure_and_rework
+    applies_to: "Reseeding, missed operation, failed area and rejected or held crop"
+    rule: "Keep normal failures, rework and residual treatment in the attributable full-cycle numerator, including fields in the contracted unit with failed output. Assign carried stocks and liabilities consistently and avoid counting them again when a record closes. A wholly failed or unresolved cohort with zero eligible mass stays a documented failure and has no per-kg result. Valid pooled results require a predeclared compatible cohort rule and inclusion of failures."
+    source_ids:
+      - ahdb-barley-growth
+      - ec-pef-2021
+  - rule_id: grain_and_straw
+    applies_to: "Physical transfers, residues and joint functions"
+    rule: "Keep farmer-owned grain custody separate from the service. Distinguish uncollected field residues, removed straw released for a documented use and actual waste. Assign separable straw-only jobs to their documented recipient function before any joint allocation. For an integrated grain-and-straw study, partition the remaining joint cultivation burdens once under the declared and justified causal/co-product method, with quantities, values if required and sensitivity disclosed. Service and goods views must reconcile to the same physical system."
+    source_ids:
+      - fas-contract-farming
+      - ipcc-soils-2019
+      - ec-pef-2021
+  - rule_id: residual_no_credit
+    applies_to: "Waste, retained residues and potential reuse"
+    rule: "Follow actual custody, treatment and transport responsibilities. Retained residues contribute to field processes under the selected method. Do not apply routine avoided-product, storage or sequestration credits."
+    source_ids:
+      - ipcc-soils-2019
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_contract_fields
+      process_id: "establishment"
+      flow_role: "Contract eligibility and season cohort"
+      record_type: "Contract and field register"
+      raw_fields: "Contract and party IDs; scope; fee basis; ownership by input and output; operator and responsibility; field polygon; prior land use and crop; soil class; start date; planted, harvested and failed area"
+      collection_method: "Cross-check signed scope and title with crop and machine work records; map unique field area and verify rain-fed status with site records"
+      unit: "ha, date"
+      frequency: "At receipt and each scope, stock or disposition change"
+      temporal_coverage: "From field handover to cohort close"
+      site_scope: "Declared farm and identified agreement fields"
+      aggregation_rule: "Join each field and unique area to one field-season; retain field area and overlap/disposition reconciliation"
+      quality_evidence: "Contract extracts, maps, crop log and party confirmation"
+    - protocol_id: cp_field_activity
+      process_id: "growing"
+      flow_role: "Crop operations and inputs"
+      record_type: "Timed work order, inventory issue and application ledger"
+      raw_fields: "Field and duty IDs; growth stage; time; product and lot; quantity, unit and formulation; moisture and nutrient basis; applicator; water source; stocks, returns and spill"
+      collection_method: "Reconcile actual applicator and stock records with invoices and product specifications; confirm weather, repeated operations and opening-to-closing stocks"
+      unit: "kg, L, m3, ha, date"
+      frequency: "Each input issue and work pass"
+      temporal_coverage: "First attributable field operation through gate, including failed area"
+      site_scope: "Each field, parcel stage and actual application point"
+      aggregation_rule: "Distinguish amount applied and spent from issued, stored, transferred or spilled; save carrier and nutrient revisions"
+      quality_evidence: "Calibration, field record, stock rollforward, weather, stockholder and supplier evidence"
+    - protocol_id: cp_machine_activity
+      process_id: "machinery"
+      flow_role: "Actual equipment, field combustion, SCR and separate road legs"
+      record_type: "Trip, telemetry, refuelling and stock records, engine and exhaust records"
+      raw_fields: "Equipment and engine ID, mobility and actual duty, tier, rated power and controls, fuel grade or blend and supplier certificates, carbon and sulfur basis, density, heating value, opening and closing stock, measured fills, returns and handling loss, actual fuel burned or engine work, SCR use, trip leg and contract coverage"
+      collection_method: "Trace each included shift and trip to actual field work or documented mobilization. Reconcile fuel burned and documented unburned loss with measured stock and returns. Keep engine use, workload, emissions and aftertreatment on separate disjoint source records. For a vehicle carrying machinery on road use the separate actual carrier activity and road basis for each covered leg."
+      unit: "kg, L, MJ, engine work, h, km"
+      frequency: "Each matched shift, refill, trip or control interval"
+      temporal_coverage: "Attributable mobilization and operations up to accepted first grain handoff"
+      site_scope: "Actual field equipment and each evidenced contracted mobilization leg"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Equipment and trip logs, tank and meter reconciliation, fuel grade and composition, actual controls and assay or compatible factor evidence"
+    - protocol_id: cp_soil_and_fate
+      process_id: "growing"
+      flow_role: "Soil and field emissions"
+      record_type: "Field activity inputs and model or monitoring ledger"
+      raw_fields: "Field-season ID; soil, climate and weather; fertilizer N and form, organic additions, crop-residue N and disposition; liming and urea; individual substances; water pathways; model or source, version, tier, units, compartments and uncertainty"
+      collection_method: "Combine field observations and records with evidence of pathway applicability; select factors and speciation by local conditions or use a documented measured/modelled result"
+      unit: "kg N, kg compound, kg C, ha, date"
+      frequency: "Each input or fate event and each factor run"
+      temporal_coverage: "Full field-season with explicitly attributed delayed and legacy effects"
+      site_scope: "Eligible fields, air and identified receiving waters/soils and declared indirect location"
+      aggregation_rule: "Keep compound, compartment and source distinct, reconcile each modeled source and avoid duplicate indirect coverage"
+      quality_evidence: "Event-level trace, raw values or model provenance, coefficients, site applicability and uncertainty"
+    - protocol_id: cp_grain_acceptance
+      process_id: "harvest_handoff"
+      flow_role: "Accepted grain and reference mass"
+      record_type: "Net weighing, moisture and release ledger"
+      raw_fields: "Field and lot IDs; split and parent IDs; gross, tare and evidenced deductions; calibrated wet-basis moisture; gate; date; disposition; accepted amount and receiving signature"
+      collection_method: "Calibrated weighing and representative lot moisture sampling against matched acceptance and custody records; reconcile split or revised loads before normalization"
+      unit: "kg, fraction, date"
+      frequency: "Each first physical handoff, resample or disposition change"
+      temporal_coverage: "Harvest to first accepted handoff and settlement of the season ledger"
+      site_scope: "Farm gate on the included route"
+      aggregation_rule: "Count only eligible accepted net portions once per reference cohort and retain moisture weighted by accepted wet mass"
+      quality_evidence: "Scale and moisture verification, samples, unique ticket and receiver acknowledgement"
+    - protocol_id: cp_residual_fate
+      process_id: "harvest_handoff"
+      flow_role: "Grain balances, straw and other residuals"
+      record_type: "Lot, mass, material fate and transfer ledger"
+      raw_fields: "Subparcel and batch IDs; sampled crop loss; removed and retained straw mass and moisture; rejected grain; waste type; mass, stock date and receiver or treatment"
+      collection_method: "Check stocks, weigh transfers, sample field losses and retained residues defensibly, and verify fate and custody with receiving or treatment records"
+      unit: "kg, fraction, ha, date"
+      frequency: "Each harvest parcel, transfer or disposition change"
+      temporal_coverage: "Within season through handoff, with attributable downstream waste links and open balances disclosed"
+      site_scope: "Included fields, on-farm route and first recipient"
+      aggregation_rule: "Reconcile branches and opening-to-closing inventory; compare storable components on a matched moisture basis"
+      quality_evidence: "Field sample plan, weigh ticket, receiver record, waste docket and residual uncertainty"
+  calculation_rules:
+    - id: accepted_cohort_mass
+      applies_to: "barley_operation_service"
+      rule: "For each accepted portion use gross minus tare and any separately evidenced included non-grain mass, or directly measured net accepted grain. If a mixed load is partly accepted use measured or traceably partitioned accepted net grain. Sum once by unique accepted lot portion into A. Preserve measured wet-basis moisture by lot and derive its weighted mean using each accepted wet net mass divided by A."
+      inputs:
+        - "gross mass"
+        - tare
+        - "included non-grain mass"
+        - "partial acceptance evidence"
+        - "lot moisture"
+        - cp_grain_acceptance
+      output: "A in kg of accepted net grain as received and weighted wet-basis moisture"
+      source_ids:
+        - ahdb-barley-growth
+    - id: season_normalization
+      applies_to: "all inventory rows"
+      rule: "For each exchange sum its attributed full-season amount in its declared unit, including applicable repeat work and failures, and divide by A only when A is positive and matched. The accepted grain custody quantity remains in the grain ledger and the service reference is exactly 1 kg served."
+      inputs:
+        - "included activity and emission quantities"
+        - "allocation shares"
+        - A
+        - "matching field-season and lot keys"
+      output: "Attributed inventory per 1 kg reference flow"
+      source_ids:
+        - un-cpc-86113
+        - ec-pef-2021
+    - id: grain_dry_matter_check
+      applies_to: "barley_grain_custody, rejected_barley, barley_straw_removed"
+      rule: "For each fraction multiply its as-received mass by one minus the measured wet-basis moisture fraction. Close grain and straw balances separately for the actual harvest and stock boundaries with time, losses and unresolved difference disclosed. Use dry matter totals for reconciliation."
+      inputs:
+        - "wet net masses"
+        - "wet-basis sample fractions"
+        - "stocks and dispositions"
+        - "measured or documented losses"
+      output: "Dry matter reconciliation and uncertainty by physical stream"
+      source_ids:
+        - ahdb-barley-growth
+    - id: recorded_n_components
+      applies_to: "growing"
+      rule: "For every applied product multiply matched product mass by documented nutrient mass fraction; for dry-basis assays on wet material first convert to dry mass. Inventory fertilizer inputs by formulated product. Assign crop-residue N with actual returned biomass and supported N composition by component and season."
+      inputs:
+        - "input specifications"
+        - "field activity"
+        - "residue disposition"
+        - "dry matter and N concentration"
+      output: "kg N by actual source and kg formulated product"
+      source_ids:
+        - ipcc-soils-2019
+    - id: soil_n2o_accounting
+      applies_to: "soil_n2o_direct, soil_n2o_deposition, soil_n2o_leaching, liming_carbon_dioxide, urea_carbon_dioxide"
+      rule: "Use the applicable documented method with actual source activity, intake and local conditions. For the selected IPCC mass-basis method, apply each method-specific factor to matching activity or volatilized/leached N as required. Convert a result expressed as kg N2O-N to kg N2O by multiplying by 44/28 once. Apply liming and urea carbon releases separately on actual activity using applicable composition and method."
+      inputs:
+        - "kg N per actual source and pathway"
+        - "applicable tier and factors"
+        - "field coverage"
+        - "liming and urea material"
+      output: "kg N2O by pathway and kg CO2 by lime or urea pathway"
+      source_ids:
+        - ipcc-soils-2019
+    - id: fuel_and_exhaust
+      applies_to: "Actual field equipment fuel supply and exhaust"
+      rule: "Use measured stock and flows to reconcile attributable receipts and opening fuel against closing stock, unused returns and transfers, actual engine burn and documented handling loss. Include the matched burn plus attributable documented unburned fuel losses once in supply. Exclude those losses and unused stock from engine activity and follow their actual fates. Use measured exhaust or a documented factor matched to equipment, power, engine age, duty, fuel and active controls. Convert to factor units with verified density or lower heating value where applicable. Use upstream-only fuel with separate exhaust or verified full-use background coverage with disjoint direct inventory. For actual road carrier mobilization keep each leg and appropriate road method separate, using compatible supplier coverage once. Normalize eligible totals by positive A."
+      inputs:
+        - cp_machine_activity
+        - accepted_cohort_mass
+      output: "Attributable fuel supply, burned activity and mass by separately identified pollutant"
+      source_ids:
+        - ipcc-mobile-2006
+        - epa-nonroad-field-ci
+    - id: field_engine_chemical_basis
+      applies_to: "Actual diesel and SCR emission species"
+      rule: "Report CO, NOx and particulate by measured or verified factor basis. Use the documented NO2 mass basis for NOx and actual exhaust size fractions for PM. For modeled sulfur dioxide use actual burned fuel sulfur and evidenced gas, particulate and retained sulfur partition before converting sulfur in SO2 by M(SO2)/M(S), or match a verified SO2-specific nonroad method. Split fossil and biogenic CO2 by verified fuel carbon basis and oxidation. For SCR use actual consumed urea solution and verified urea mass fraction with an applicable conversion M(CO2)/M(urea), or measured reagent CO2. Do not add a measured exhaust total to its already included sources, or use a soil or field-applied urea source for engine emissions."
+      inputs:
+        - cp_machine_activity
+        - fuel_and_exhaust
+      output: "Each actual mass, reporting basis and verified source before season normalization"
+      source_ids:
+        - ipcc-mobile-2006
+        - epa-nonroad-field-ci
+    - id: site_fate_compound_basis
+      applies_to: "soil_ammonia_air, soil_nitrate_groundwater, soil_orthophosphate_freshwater, field_prothioconazole_soil"
+      rule: "Apply a measured or modelled loss rate only to the source activity, species and receiving compartment that its method covers. Where evidence reports elemental mass for an identified compound, multiply by the compound-to-constituent molar mass ratio. Preserve the formulation-to-active mass conversion and supported compartment split for a crop-protection release. Flag bulk loss without species or receiving medium as unresolved."
+      inputs:
+        - "Actual activity"
+        - "documented chemical identity and mass basis"
+        - "release fractions or measurements"
+        - compartment
+        - cp_soil_and_fate
+      output: "Attributable kg of each verified compound by receiving compartment"
+      source_ids:
+        - ipcc-soils-2019
+    - id: land_occupation_area_time
+      applies_to: "arable_occupation"
+      rule: "Multiply each disjoint occupied area by the observed attributable duration, convert to the declared area-time unit and sum. With shared rotation activities reconcile the sum of allocated durations and areas with the land records."
+      inputs:
+        - "Unique plot area"
+        - "occupation dates"
+        - "attributable duration or fraction"
+        - cp_contract_fields
+      output: "Attributable occupation in m2·yr before cohort normalization"
+      source_ids:
+        - ahdb-barley-growth
+        - ec-pef-2021
+    - id: shared_activity_check
+      applies_to: "Shared activities"
+      rule: "Multiply a measured shared total by each recipient's causal driver divided by the sum of compatible drivers across all recipients. Verify the shares sum to the measured total within justified measurement uncertainty."
+      inputs:
+        - "total amount"
+        - "disjoint matched driver records for each recipient"
+        - uncertainty
+      output: "Attributed activity and residual report"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_cohort_gate
+      applies_to: "Contract scope and accepted reference"
+      requirement: "Show paid whole-unit operation, farmer retention of land, inputs, crop and risk, one declared rain-fed crop season and one terminal farm handoff. Reconcile every accepted portion to a unique eligible lot."
+      evidence: "Signed scope and independent ownership confirmation, field maps, gate tickets and final register"
+    - id: dq_measured_basis
+      applies_to: "Mass and moisture"
+      requirement: "Preserve original measurements, tare and actual non-grain deductions with calibrated and representative moisture on the same lot, date and state. Disclose missing measures and do not use a default moisture or yield to establish acceptance."
+      evidence: "Scale calibration and raw tickets, sampling and meter verification, reconciled lot ledger"
+    - id: dq_operation_coverage
+      applies_to: "Operations and direct attribution"
+      requirement: "Reconcile season and failed-area coverage, every operation or documented absence, linkages to input inventory and actual use, including subcontracted or shared work."
+      evidence: "Staged field records, supplier records, equipment meters, assignment ledger and interval reconciliation"
+    - id: dq_emission_coverage
+      applies_to: "Soil and equipment exchanges"
+      requirement: "Cite each release method and unit, evidence site applicability, distinguish compartments and distinguish measured, modelled, evidenced absent and unresolved exchanges. Flag unresolved material emissions."
+      evidence: "Activity logs, measured data or method derivations with versioned factors, location-specific conditions and sensitivity"
+    - id: dq_fate_and_linking
+      applies_to: "Foreground linkage and crop co-materials"
+      requirement: "Retain accepted, failed, rejected or held grain and each straw/residual disposition; audit link duplication across service, crop and downstream disposal. Document unresolved native identities before background integration."
+      evidence: "Receipts, physical ledger, treatment evidence, upstream link map and coverage statement"
+validation_rules:
+  - rule_id: verify_contract
+    applies_to: "Eligibility"
+    rule: "Require evidence of the commissioning farmer's operation on their own account, retention of agricultural inputs and crop, contractor remuneration and operation through the whole eligible barley cycle. Reject unsupported scope or a contract limited to an isolated field service."
+    source_ids:
+      - un-cpc-86113
+      - ahdb-contract-farming
+      - fas-contract-farming
+  - rule_id: verify_net_mass
+    applies_to: "Reference and grain"
+    rule: "Require a positive accepted as-received net mass A, matching field-season, gate and wet-basis moisture evidence. Reject duplicate split portions, unverified mass or undisclosed moisture adjustments. Keep payments and reference amount tied to their own records."
+    source_ids:
+      - un-cpc-86113
+      - ahdb-barley-growth
+  - rule_id: verify_coverage
+    applies_to: "Processes, failed fields and exclusions"
+    rule: "Require season and site coverage, actual operations, causal shares and all fates. Investigate discrepancies and quantify material unresolved differences before claiming complete coverage. A failed season without accepted grain remains explicitly unnormalizable."
+    source_ids:
+      - ahdb-barley-growth
+      - ec-pef-2021
+  - rule_id: verify_emissions
+    applies_to: "Atomic emission and upstream inventory"
+    rule: "Check units and occurrence of each material pathway, with separate process and compartment attribution and a traceable method. Reject duplicate supply and field emissions among bound inventories; missing evidence remains explicitly unresolved."
+    source_ids:
+      - ipcc-soils-2019
+      - ipcc-mobile-2006
+  - rule_id: verify_machinery_coverage
+    applies_to: "Actual machinery, fuel and emissions"
+    rule: "Verify separate field-engine and actual road carrier activity, opening and closing fuel reconciliation and actual loss fate, fuel burned, engine and duty coverage, aftertreatment and sulfur or carbon reporting evidence. Screen any materially applicable additional emission using its actual source, mode and supported substance identity. Preserve non-detections and unresolved emissions, and verify fuel supply does not repeat tailpipe coverage."
+    source_ids:
+      - ipcc-mobile-2006
+      - epa-nonroad-field-ci
+      - ec-pef-2021
+  - rule_id: verify_compatibility
+    applies_to: "Dataset link and use"
+    rule: "Confirm reference service identity and mass support before native exchange linkage. Require equivalent service, scope, measured moisture, crop condition and gate for pooling or comparison; reject transfer of default site figures or the use of the service as a mass exchange of grain."
+    source_ids:
+      - un-cpc-86113
+      - fas-contract-farming
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the paid, complete winter feed barley operation under a matching crop-unit contract"
+  downstream_use: "Unit process in a matched farm inventory or a contracted service comparison with compatible measured moisture, actual gate and joint-cultivation boundaries. Integrate only once with the material crop inventory."
+  allowed_use: "Match documented site and season or demonstrate compatible rain-fed mineral-soil regime, crop cycle, commercial role, supplied inputs, handoff and moisture evidence with review of applicability and uncertainty."
+  excluded_use: "Own-account barley goods as a substitute for the service, independent harvesting, externally dried or stored grain, other seasons or crop routes without comparability, and benchmarks without actual site data"
+  required_metadata: "Contract and ownership, unit scope and crop year, area and field conditions, gate, acceptance and moisture, activities and fates, native reference links, co-product and upstream boundary, model and unit versions"
+  required_quality_disclosure: "Scope and inventory completeness, field and custody reconciliation, data and model uncertainty, measured or inferred values, background substitutions and unresolved identities or material pathways. This PCR supplies no transferable mass, rate or yield ranges."
+  update_trigger: "Change in ownership, crop unit, accepted feed grade or gate, water regime, moisture measurement or field practice, material background supplier, field emissions method or significant independently reviewed evidence"
+data_sources:
+  - id: "un-cpc-86113"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 462–463](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Full-unit fee or contract operation and distinctions from crop support, seed treatment and primary-market preparation"
+  - id: "ahdb-contract-farming"
+    type: "official_guidance"
+    reference: "[AHDB, Contract farming](https://ahdb.org.uk/knowledge-library/contract-farming)"
+    used_for: "Commercial roles and retention of farmer risk for an enterprise that can be managed by a contractor"
+  - id: "fas-contract-farming"
+    type: "official_guidance"
+    reference: "[Scottish Farm Advisory Service, Contract Farming Agreements Explained, 8 July 2024](https://www.fas.scot/article/contract-farming-agreements-explained/)"
+    used_for: "Entire agronomic operation, service fee, crop proceeds and arable contract accounts"
+  - id: "ahdb-barley-growth"
+    type: "official_guidance"
+    reference: "[AHDB, Key development phases and growth stages in barley](https://ahdb.org.uk/knowledge-library/key-development-phases-and-growth-stages-in-barley)"
+    used_for: "Full crop-season process context; no site values, grade thresholds or agronomic prescriptions transferred"
+  - id: "ipcc-soils-2019"
+    type: "method_factor"
+    reference: "[IPCC 2019 Refinement, Vol. 4, Ch. 11, §§ 11.2–11.4](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch11_Soils_N2O_CO2.pdf)"
+    used_for: "Pathways, applicable factors, activity and reporting bases for managed-soil N2O, liming and urea CO2"
+  - id: "epa-nonroad-field-ci"
+    type: "method_factor"
+    reference: "[US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§ 2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Nonroad engine CO, NOx, PM and SO2 source and technology basis, including actual operating conditions and fuel sulfur adjustment."
+  - id: "ipcc-mobile-2006"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Vol. 2, Ch. 3, §3.2.1.1, §3.3.1 and Equation 3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Distinct road and nonroad methods, verified fuel carbon origin and separately estimated aftertreatment reagent CO2 based on actual consumption."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, §§ 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
+    used_for: "Subdivision, causal attribution, multifunctionality and declared modelling choices"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3755625dc4d4233287840da1734a6ffec9b369f64c3a5dba1498b09a5b77c275"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7633"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7633
+          line: 61
+          column: 1
+        end:
+          offset: 11703
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing identified rain-fed mineral arable land at handover for the contracted winter feed barley season, with field history, opening stocks and initial condition documented before the first attributable operation |\n| starting_condition_role | Farmer provides the agricultural means of production. Trace the field, land occupation, opening stocks and actual issues; do not count a finished crop as a starting input. |\n| product_classification_scope | CPC 3.0 86113, contracted full-season operation of the declared winter feed barley production unit through accepted farm-gate handoff |\n| recursive_input_rule | Assign subcontracted in-scope work by actual operation and field-season. Use either its disaggregated service evidence or its compatible complete inventory once. Detect overlaps with recorded operation, input and emission ledgers, including recurring services under this PCR. |\n| upstream_dataset_requirement | Link compatible supply for actual seed, individual agricultural products, fuels and other attributable inputs, and equipment where material; declare transport and maintenance coverage. Preserve farmer-provided input burdens by documented links. An integrated crop-goods model must reuse the matched field inventory once. |\n| disclosure | Declare field and site identifiers, ownership and work split, gate location and acceptance, production year, crop and land history, soil and rainfall context, machinery, supplied inputs, off-site links, residue fate, emission coverage and data gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| season_gate | All eligible contracts | Include attributable mobilization, field survey, any seedbed operations, drilling, overwintering and in-season management, actual crop-protection and nutrient operations, harvest and farm transfer, including repeat work before accepted handoff. Assign each journey and work log once. End at the first physical transfer of eligible accepted grain before subsequent drying, storage, off-farm haul or processing. | un-cpc-86113, ahdb-contract-farming, fas-contract-farming, ahdb-barley-growth |\n| input_custody | Customer-supplied production inputs | Trace issued and applied seed, fertilizer and crop-protection products by actual identity, quantity and field; reconcile stock changes and transfers. Include attributable supply burdens irrespective of payer. Treat grain and any released straw as physical custody; the verified service is the only quantitative reference. | un-cpc-86113, fas-contract-farming |\n| field_release | Managed soil, input application and machinery | Include material direct soil emissions and each attributable indirect N2O pathway in a declared upstream, site or downstream modelling location with one accounting owner. Use applicable evidence for volatilization, runoff, leaching and individual pesticide substances by receiving compartment; use supported carbon stock methods where material and retain residue-affected time and attribution across seasons. Separate engine exhaust, field releases and manufacture of inputs. | ipcc-soils-2019, ipcc-mobile-2006 |\n| water_and_land | Documented site conditions | Record occupation, soil and previous crop, harvest year and weather evidence. Record rainfall as growing context and any consumed operational water as a separate source-specific input. If routine or rescue irrigation occurs or field history contradicts scope, evaluate the cohort separately outside this rain-fed route. | ahdb-barley-growth, ipcc-soils-2019 |\n| terminal_fates | Harvest and closing compliance | Log pre-gate losses, rejected grain, retained residues, actual removed straw, held-over grain and waste destinations with identities, quantities, timing and transfer evidence. A partial acceptance at the gate qualifies only its accepted grain for the denominator while remaining in-scope burden stays in the season numerator as applicable. | ahdb-barley-growth, ipcc-soils-2019 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 70
+          text: "# Contract operation of a rain-fed winter feed barley production unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7633
+              line: 61
+              column: 1
+            end:
+              offset: 7654
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38581"
+      family: "allocation"
+      span:
+        start:
+          offset: 38581
+          line: 599
+          column: 1
+        end:
+          offset: 40812
+          line: 608
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_and_shared | Shared equipment, mobilization, utilities and support | Segregate field and operation data first. Use measured fuel or matched work logs where direct attribution is possible. Allocate genuinely shared burden on a documented driver tied to the resource, such as calibrated fuel consumption, or loaded time under comparable duties. Reconcile all receiving activities to the recorded total and test sensitivity if the driver is material. Fee, value and acreage alone do not establish a causal driver. | ec-pef-2021 |\n| failure_and_rework | Reseeding, missed operation, failed area and rejected or held crop | Keep normal failures, rework and residual treatment in the attributable full-cycle numerator, including fields in the contracted unit with failed output. Assign carried stocks and liabilities consistently and avoid counting them again when a record closes. A wholly failed or unresolved cohort with zero eligible mass stays a documented failure and has no per-kg result. Valid pooled results require a predeclared compatible cohort rule and inclusion of failures. | ahdb-barley-growth, ec-pef-2021 |\n| grain_and_straw | Physical transfers, residues and joint functions | Keep farmer-owned grain custody separate from the service. Distinguish uncollected field residues, removed straw released for a documented use and actual waste. Assign separable straw-only jobs to their documented recipient function before any joint allocation. For an integrated grain-and-straw study, partition the remaining joint cultivation burdens once under the declared and justified causal/co-product method, with quantities, values if required and sensitivity disclosed. Service and goods views must reconcile to the same physical system. | fas-contract-farming, ipcc-soils-2019, ec-pef-2021 |\n| residual_no_credit | Waste, retained residues and potential reuse | Follow actual custody, treatment and transport responsibilities. Retained residues contribute to field processes under the selected method. Do not apply routine avoided-product, storage or sequestration credits. | ipcc-soils-2019, ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 70
+          text: "# Contract operation of a rain-fed winter feed barley production unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38581
+              line: 599
+              column: 1
+            end:
+              offset: 38621
+              line: 599
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_55599"
+      family: "validation"
+      span:
+        start:
+          offset: 55599
+          line: 646
+          column: 1
+        end:
+          offset: 58054
+          line: 657
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| verify_contract | Eligibility | Require evidence of the commissioning farmer's operation on their own account, retention of agricultural inputs and crop, contractor remuneration and operation through the whole eligible barley cycle. Reject unsupported scope or a contract limited to an isolated field service. | un-cpc-86113, ahdb-contract-farming, fas-contract-farming |\n| verify_net_mass | Reference and grain | Require a positive accepted as-received net mass A, matching field-season, gate and wet-basis moisture evidence. Reject duplicate split portions, unverified mass or undisclosed moisture adjustments. Keep payments and reference amount tied to their own records. | un-cpc-86113, ahdb-barley-growth |\n| verify_coverage | Processes, failed fields and exclusions | Require season and site coverage, actual operations, causal shares and all fates. Investigate discrepancies and quantify material unresolved differences before claiming complete coverage. A failed season without accepted grain remains explicitly unnormalizable. | ahdb-barley-growth, ec-pef-2021 |\n| verify_emissions | Atomic emission and upstream inventory | Check units and occurrence of each material pathway, with separate process and compartment attribution and a traceable method. Reject duplicate supply and field emissions among bound inventories; missing evidence remains explicitly unresolved. | ipcc-soils-2019, ipcc-mobile-2006 |\n| verify_machinery_coverage | Actual machinery, fuel and emissions | Verify separate field-engine and actual road carrier activity, opening and closing fuel reconciliation and actual loss fate, fuel burned, engine and duty coverage, aftertreatment and sulfur or carbon reporting evidence. Screen any materially applicable additional emission using its actual source, mode and supported substance identity. Preserve non-detections and unresolved emissions, and verify fuel supply does not repeat tailpipe coverage. | ipcc-mobile-2006, epa-nonroad-field-ci, ec-pef-2021 |\n| verify_compatibility | Dataset link and use | Confirm reference service identity and mass support before native exchange linkage. Require equivalent service, scope, measured moisture, crop condition and gate for pooling or comparison; reject transfer of default site figures or the use of the service as a mass exchange of grain. | un-cpc-86113, fas-contract-farming |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 243
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 70
+          text: "# Contract operation of a rain-fed winter feed barley production unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 55599
+              line: 646
+              column: 1
+            end:
+              offset: 55621
+              line: 646
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "season_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7633"
+      source_span:
+        start:
+          offset: 9332
+          line: 76
+          column: 1
+        end:
+          offset: 9864
+          line: 76
+          column: 533
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "input_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7633"
+      source_span:
+        start:
+          offset: 9865
+          line: 77
+          column: 1
+        end:
+          offset: 10281
+          line: 77
+          column: 417
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "field_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7633"
+      source_span:
+        start:
+          offset: 10282
+          line: 78
+          column: 1
+        end:
+          offset: 10861
+          line: 78
+          column: 580
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "water_and_land"
+      identity_kind: "explicit"
+      unit_id: "normative_7633"
+      source_span:
+        start:
+          offset: 10862
+          line: 79
+          column: 1
+        end:
+          offset: 11269
+          line: 79
+          column: 408
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "terminal_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7633"
+      source_span:
+        start:
+          offset: 11270
+          line: 80
+          column: 1
+        end:
+          offset: 11701
+          line: 80
+          column: 432
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_and_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_38581"
+      source_span:
+        start:
+          offset: 38694
+          line: 603
+          column: 1
+        end:
+          offset: 39229
+          line: 603
+          column: 536
+    - pointer: "/allocation_rules/1"
+      rule_id: "failure_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_38581"
+      source_span:
+        start:
+          offset: 39230
+          line: 604
+          column: 1
+        end:
+          offset: 39821
+          line: 604
+          column: 592
+    - pointer: "/allocation_rules/2"
+      rule_id: "grain_and_straw"
+      identity_kind: "explicit"
+      unit_id: "normative_38581"
+      source_span:
+        start:
+          offset: 39822
+          line: 605
+          column: 1
+        end:
+          offset: 40495
+          line: 605
+          column: 674
+    - pointer: "/allocation_rules/3"
+      rule_id: "residual_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_38581"
+      source_span:
+        start:
+          offset: 40496
+          line: 606
+          column: 1
+        end:
+          offset: 40810
+          line: 606
+          column: 315
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_contract"
+      identity_kind: "explicit"
+      unit_id: "normative_55599"
+      source_span:
+        start:
+          offset: 55694
+          line: 650
+          column: 1
+        end:
+          offset: 56067
+          line: 650
+          column: 374
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_net_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_55599"
+      source_span:
+        start:
+          offset: 56068
+          line: 651
+          column: 1
+        end:
+          offset: 56407
+          line: 651
+          column: 340
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_55599"
+      source_span:
+        start:
+          offset: 56408
+          line: 652
+          column: 1
+        end:
+          offset: 56767
+          line: 652
+          column: 360
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_55599"
+      source_span:
+        start:
+          offset: 56768
+          line: 653
+          column: 1
+        end:
+          offset: 57111
+          line: 653
+          column: 344
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_machinery_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_55599"
+      source_span:
+        start:
+          offset: 57112
+          line: 654
+          column: 1
+        end:
+          offset: 57681
+          line: 654
+          column: 570
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_compatibility"
+      identity_kind: "explicit"
+      unit_id: "normative_55599"
+      source_span:
+        start:
+          offset: 57682
+          line: 655
+          column: 1
+        end:
+          offset: 58052
+          line: 655
+          column: 371
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7633"
+      source_span:
+        start:
+          offset: 7633
+          line: 61
+          column: 1
+        end:
+          offset: 7654
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7633"
+      source_span:
+        start:
+          offset: 7682
+          line: 65
+          column: 1
+        end:
+          offset: 9259
+          line: 72
+          column: 267
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38581"
+      source_span:
+        start:
+          offset: 38581
+          line: 599
+          column: 1
+        end:
+          offset: 38621
+          line: 599
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_55599"
+      source_span:
+        start:
+          offset: 55599
+          line: 646
+          column: 1
+        end:
+          offset: 55621
+          line: 646
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3755625dc4d4233287840da1734a6ffec9b369f64c3a5dba1498b09a5b77c275"
+  generated_content_sha256: "sha256:05671c76a3f8659b1b66e282f8f1111f2dd90369a314295ce7cb8a324cf019bb"

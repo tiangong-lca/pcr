@@ -1,10 +1,961 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88763"
-  title: "Other pump, compressor, tap and valve manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-pump-compressor-tap-and-valve-manufacturing-services"
+  classification_refs: "CPC 3.0 subclass 88763, Other pump, compressor, tap and valve manufacturing services. Division 88 establishes the physical-input ownership, output ownership and fee conditions. ISIC Rev.4 class 2813 includes industrial taps and valves and excludes hydraulic transmission equipment. The stated assembly service is narrower than the subclass."
+  covered_products: "Paid first factory assembly of one declared construction of new non-networked electric butterfly valve for ordinary civil process water, starting with a customer-owned new bare butterfly base valve and ending at first documented owner acceptance."
+  excluded_products: "Converter-owned complete valve goods, loose actuator sales, other pumps and valves in the broader class, fluid-power equipment manufacturing services under subclass 88762, used-valve service, factory inspection sold alone and downstream installation."
+  representative_product: "First accepted contract assembly service for one finished civil process-water electric butterfly valve package."
+  production_route: "Issue an eligible base valve, issue separately tracked components, assemble in the converter workshop, record factory functional inspection, and release at first owner acceptance."
+  market_state: "Newly finished standalone assembly accepted at the factory gate and released for owner collection or held under owner custody."
+functional_unit:
+  what: "Contract first factory assembly of the customer's new bare butterfly base valve into a standalone non-networked electric package for civil process-water duty."
+  how_much: "1 item of accepted assembly service, counted from one uniquely identified finished valve package."
+  how_well: "The declared finished construction matches the order and has the factory functional inspection and first owner acceptance linked to its finished identifier."
+  how_long_or_cycle: "One conversion cycle from documented issue through first owner acceptance. Include attributed pre-release rework and retesting."
+  reference_flow_link: "accepted_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: bound_order
+      applies_to: "job eligibility"
+      rule: "Join the signed order and attributable fee record to custody issue, work in progress and first owner acceptance for the same package. Confirm formal owner title to the base valve and package throughout the service. Hold the job outside the qualifying cohort if title, fee or gate evidence is unresolved."
+      source_ids:
+        - unsd-cpc3-division88-88763
+        - actuation-valve-owner-service
+    - rule_id: bound_gate
+      applies_to: "factory foreground"
+      rule: "Include internal handling, assembly and associated inspection, pre-release rework and repeat inspection, and account for pre-gate site utilities, consumables and onsite residual handling to transfer. End at first owner acceptance and availability for return. Record external transport, packaging applied after the gate, site commissioning, use and end-of-life outside the service boundary."
+      source_ids:
+        - actuation-valve-owner-service
+        - actuation-valve-butterfly
+    - rule_id: bound_owner_interface
+      applies_to: "material linking"
+      rule: "Show owner-issued and returned physical pieces gross, by status and title. In the service footprint expose customer-issued inputs as interfaces without upstream goods burdens. For a complete valve footprint replace those interfaces with the appropriate upstream inventories, including lost inputs, without duplicating the conversion or its provider-purchased inputs."
+      source_ids:
+        - unsd-cpc3-division88-88763
+        - actuation-valve-owner-service
+        - cbeplus-valve-component-custody
+    - rule_id: bound_actual_exchanges
+      applies_to: "actual foreground releases and resources"
+      rule: "Screen actual purchases, utilities, individual consumables and fates. Record separately each crossing of the site boundary, including additional specific fuels, gases, detergents, packing materials and emissions where evidenced. Record absence, positive evidence and unknown separately. Identify any direct releases by substance and receiving medium rather than deriving emissions from a waste shipment or recirculated water."
+      source_ids:
+        - actuation-valve-butterfly
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned new unactuated butterfly base valve issued to the factory job with its identity and title recorded and the required newly issued components tracked separately."
+  starting_condition_role: "Starting physical input and related custody interface to conversion. Receipt and unissued owner stock remain outside production quantities."
+  product_classification_scope: "First contract workshop assembly and documented functional inspection through first owner acceptance for one ordinary civil process-water construction with non-networked electric actuation."
+  recursive_input_rule: "Stop at the as-issued bare base valve and separately acquired inputs. Keep all attributable pre-acceptance attempts and internal bench water circulation inside the converter boundary and preserve the parent IDs."
+  upstream_dataset_requirement: "Connect actual provider inputs and utilities at their delivered state and actual waste handling once. In the complete valve product model, link upstream production of the as-issued base valve and other customer-issued parts once, including any consumed or lost shares. Record any excluded inbound or outbound logistics separately in the complete valve model."
+  disclosure: "State the service and material interfaces, title and fee basis, matched cohort and acceptance gate, metering and allocation, outside-gate movements, water balance by destination, actual residual fates, coverage and unknowns."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee-based first assembly service for an accepted customer-owned electric process-water butterfly valve"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Work order and distinct conversion fee record"
+    - "owner of base valve and in-process and finished packages"
+    - "converter site and cohort dates"
+    - "new base-valve ID and lot and finished package ID"
+    - "declared valve construction and ordinary civil process-water duty"
+    - "actuator type and non-networked status"
+    - "factory inspection evidence and unique first owner acceptance ID"
+    - "custody release or hold"
+    - "utility allocation and test-media fates"
+    - "upstream physical transfer interfaces"
+reference_flows:
+  []
+measurement_rules:
+  - id: meas_accept_count
+    applies_to: "first accepted service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count the distinct finished package ID once at first owner acceptance within the cohort. Reconcile one base-valve ID to the package, all attempts and one acceptance ID. Exclude unaccepted tests, rejects, duplicate inspection or dispatch events, and inventory entries for unissued stock or work in progress from the accepted count."
+  - id: meas_electricity
+    applies_to: "purchased assembly and inspection electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Preserve original meter units and record the conversion 1 kWh = 3.6 MJ. Disclose metered increments, interval and any allocation before normalization."
+  - id: meas_water
+    applies_to: "actual factory test-water transfers and stock"
+    required_property_ref:
+      name: "Volume"
+      uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+    required_unit: "m3"
+    rule: "Record opening and closing inventory, makeup and actual water leaving the boundary on the same volume basis. Convert measured L by dividing by 1000 L/m3. Internal circulation throughput is recorded separately."
+  - id: meas_residual_mass
+    applies_to: "actual solids entering waste handling"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Record traceable tare and net weight on the actual waste stream, with site weighing evidence and attributable job scope. Keep count reconciliation separate from mass measurement."
+process_map:
+  - id: first_butterfly_assembly
+    name: "First factory assembly and acceptance of an electric butterfly valve"
+    inclusion: "required"
+    inclusion_condition: "Documented paid qualifying route at one converter site and configuration"
+    role: "Issued stock through first owner acceptance, including attributable rework and test resources"
+    quantitative_reference: "1 item accepted assembly service"
+process_inventory:
+  - id: first_butterfly_assembly
+    label: "First factory assembly and acceptance of an electric butterfly valve"
+    inputs:
+      product:
+        - row_id: issued_bare_butterfly_valve
+          role: "Customer-issued new bare butterfly valve"
+          name: "Customer-issued new bare butterfly valve"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link each issue and its owner to the stock and job identifier. Track unused returns separately."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-owner-service
+            ranges: []
+        - row_id: issued_electric_actuator
+          role: "New non-networked electric valve actuator"
+          name: "New non-networked electric valve actuator"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record each actuator identity and issuer, including replacements. Distinguish converter-purchased and owner-issued parts for upstream accounting."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-butterfly
+            ranges: []
+        - row_id: issued_mounting_bracket
+          role: "Valve actuator mounting bracket"
+          name: "Valve actuator mounting bracket"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the separately issued bracket when the job uses one. Screen individually issued fasteners as distinct flows."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-butterfly
+            ranges: []
+        - row_id: issued_drive_coupling
+          role: "Valve actuator drive coupling"
+          name: "Valve actuator drive coupling"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record a separately issued coupling by lot. Exclude a coupling already counted inside another issued assembly."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-butterfly
+            ranges: []
+        - row_id: purchased_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Net calorific value / MJ"
+          description: "Attribute actual electricity for assembly and inspection including eligible repeat sessions. Retain grid region, meter source and interval."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-butterfly
+            ranges: []
+        - row_id: fresh_test_water
+          role: "Utility-supplied freshwater for factory inspection"
+          name: "Utility-supplied freshwater for factory inspection"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "When water is actually used, use the supply meter or corroborated tank log for external makeup only. Identify any additional water source separately."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-butterfly
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_assembly_service
+          role: "Fee-based first assembly service for an accepted customer-owned electric process-water butterfly valve"
+          name: "Fee-based first assembly service for an accepted customer-owned electric process-water butterfly valve"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count at first owner acceptance of one complete qualifying unit. Further inspections and custody movements create no additional count."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-division88-88763
+                - actuation-valve-owner-service
+                - actuation-valve-butterfly
+            ranges: []
+        - row_id: accepted_valve_transfer
+          role: "Accepted electric process-water butterfly valve package"
+          name: "Accepted electric process-water butterfly valve package"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the accepted package released to the owner or held under recorded owner custody. Link to first acceptance and record the material transfer only once."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-owner-service
+                - actuation-valve-butterfly
+            ranges: []
+        - row_id: returned_unused_base_valve
+          role: "Returned unused new bare butterfly valve"
+          name: "Returned unused new bare butterfly valve"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record issued stock returned unused. Report other unused components separately, and keep uninvolved stock outside the cohort."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-owner-service
+            ranges: []
+        - row_id: returned_rejected_valve_package
+          role: "Rejected electric butterfly valve package returned to owner"
+          name: "Rejected electric butterfly valve package returned to owner"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count rejected, identifiable packages returned to the owner. Quarantined units remain stock to disposition. A rejected return does not create a service count."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-owner-service
+            ranges: []
+      waste:
+        - row_id: discarded_bare_butterfly_valve
+          role: "Discarded bare butterfly valve"
+          name: "Discarded bare butterfly valve"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record net measured mass and actual treatment. Exclude held or returnable stock. Record each other discarded component and discarded complete packages separately."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-owner-service
+                - cbeplus-valve-component-custody
+            ranges: []
+        - row_id: inspection_wastewater_sewer
+          role: "Spent valve inspection water to sewer treatment"
+          name: "Spent valve inspection water to sewer treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "When the documented destination is sewer treatment, report the actual transferred volume. A treatment transfer is not a direct release."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-butterfly
+            ranges: []
+        - row_id: inspection_wastewater_offsite
+          role: "Spent valve inspection water collected for offsite treatment"
+          name: "Spent valve inspection water collected for offsite treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use the manifested collected volume and retain actual destination evidence. Assign no part of that transfer to the sewer output."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-butterfly
+            ranges: []
+      elementary:
+        - row_id: test_water_vapor_air
+          role: "Test-water vapor emitted to air"
+          name: "Test-water vapor emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record only evidenced air loss and retain the measurement or estimation method and uncertainty. Use documented source-water density to express it as liquid-equivalent volume for balance. A balance gap alone does not demonstrate evaporation."
+          amount:
+            expression: "Attributable exchange total divided by N for the matched closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - actuation-valve-butterfly
+            ranges: []
+allocation_rules:
+  - rule_id: alloc_direct
+    applies_to: "job-specific lots and utility readings"
+    rule: "Subdivide by job and assign metered electricity, issued parts and identifiable test sessions and residuals directly. The conversion fee establishes service eligibility. It is not an allocation key for shared environmental quantities."
+    source_ids:
+      - unsd-cpc3-division88-88763
+      - actuation-valve-owner-service
+  - rule_id: alloc_shared
+    applies_to: "shared bench or workshop quantities"
+    rule: "Use documented equipment active time weighted by metered or measured average demand for shared electricity, and metered withdrawal or a justified session-level measured water demand for shared fresh test water. The pool includes all consuming sessions in the same meter interval, including other work. Merely passing water repeatedly through a bench does not allocate intake water. Reconcile assigned quantities to actual pooled readings and disclose inability to isolate a material share."
+    source_ids:
+      - actuation-valve-butterfly
+  - rule_id: alloc_rework
+    applies_to: "failed attempts, stock and returns"
+    rule: "Include pre-acceptance failed attempts and replacement components attributable to opened jobs in the eligible closed cohort, including finally rejected jobs from that same route and reporting scope. Their jobs contribute no accepted item unless subsequently accepted, once. Hold open stock and its quantities in a separate ledger until closure. Keep unused returns, rejected returns and discarded residuals distinct."
+    source_ids:
+      - actuation-valve-owner-service
+      - cbeplus-valve-component-custody
+  - rule_id: alloc_transfer
+    applies_to: "owner package and waste"
+    rule: "Treat owner material returns as custody transfers with no co-product share. Track discard and actual recovery or disposal separately. Disclose the study's approach to any evidenced exported recovery and avoid a default recycling credit. Account for treatment only once."
+    source_ids:
+      - unsd-cpc3-division88-88763
+      - cbeplus-valve-component-custody
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_accept
+      process_id: "first_butterfly_assembly"
+      flow_role: "count and qualification"
+      record_type: "Order with acceptance register"
+      raw_fields: "order and fee reference; title parties at issue and release; base ID; finished ID; test and attempt IDs; result; acceptance ID, time and signatory; release or hold state"
+      collection_method: "Join signed order, invoice or fee record, receipt/issue, factory inspection and owner's or authorized delegate's acceptance. Verify new state and non-networked civil water duty from order and stock record."
+      unit: "item"
+      frequency: "Each job, test and release"
+      temporal_coverage: "Issue through closure for jobs in the declared first-acceptance cohort and closed rejects of that cohort"
+      site_scope: "One conversion facility and declared configuration"
+      aggregation_rule: "One first eligible release per finished ID. Count only unique accepted packages in N."
+      quality_evidence: "Signed authorization, agreement and inspection report tied to the same serial or serial/lot chain"
+    - protocol_id: cp_custody
+      process_id: "first_butterfly_assembly"
+      flow_role: "physical items, stock and residuals"
+      record_type: "Issue, stock and transfer register"
+      raw_fields: "lot; component and owner; issued quantity; attempt ID; added or replaced item; acceptance or rejection; opening/closing work in progress; returned or discarded amount and recipient; tare and net kg when weighed"
+      collection_method: "Join issue slips and discrete bill-of-material items to job ID. Record accepted, unopened/unused, held, rejected and discarded states separately. Tie transfers to receipts or treatment records."
+      unit: "item and kg in separate ledgers"
+      frequency: "Each movement and period close"
+      temporal_coverage: "Same closed cohort and separately reconciled open balances"
+      site_scope: "Same workshop and physical transfer points"
+      aggregation_rule: "Reconcile by item and owner and allocate cohort totals over N. Retain original quantities and different units."
+      quality_evidence: "Component identifiers, calibrated scale evidence used for residual mass, matched custody receipts and destinations"
+    - protocol_id: cp_electricity
+      process_id: "first_butterfly_assembly"
+      flow_role: "assembly and inspection electricity"
+      record_type: "Meter log and equipment activity ledger"
+      raw_fields: "meter ID and interval; readings and units; equipment and job/session; active times; measured demand; all users in pool"
+      collection_method: "Submeter when possible. Where shared, read actual site meter and equipment load and join to activity records."
+      unit: "kWh and MJ"
+      frequency: "Each job/session or shared meter interval"
+      temporal_coverage: "Intervals attributable to matched cohort, including repeated tests"
+      site_scope: "Same facility and declared metered perimeter"
+      aggregation_rule: "Sum direct and allocated product-specific increments, convert to MJ and divide by N."
+      quality_evidence: "Calibration, meter boundary and total assigned share reconciliation"
+    - protocol_id: cp_media
+      process_id: "first_butterfly_assembly"
+      flow_role: "inspection freshwater, returns and losses"
+      record_type: "Test-media log and treatment record"
+      raw_fields: "medium; source; test/session; opening and closing inventory; makeup; recirculated volume; actual sewer and other transfer volumes; recorded evaporation or retention; recipient and date"
+      collection_method: "Read meters or traceable vessel records for actual media. Measure or otherwise justify each fate and reconcile volume balance. Record no-water inspection separately and identify any additional medium as its own flow."
+      unit: "m3"
+      frequency: "Per test session and tank/meter interval"
+      temporal_coverage: "Attributable test sessions and paired tank balances for the cohort"
+      site_scope: "Actual bench tanks and onsite external transfer points"
+      aggregation_rule: "Aggregate distinct makeup and fate quantities over the same cohort and divide each by N. Keep internal recirculation separate."
+      quality_evidence: "Meter calibration or vessel log, water balance, transfer record and discharge or pickup evidence"
+    - protocol_id: cp_fates
+      process_id: "first_butterfly_assembly"
+      flow_role: "supplemental flows and residuals"
+      record_type: "Consumable, waste and release ledger"
+      raw_fields: "flow identity; lot or emission method; job or shared pool; quantity and unit; medium or treatment destination; ownership and evidence status"
+      collection_method: "Reconcile actual supplies and facility records; quantify each applicable additional material, release or residual independently."
+      unit: "Native measured unit per flow"
+      frequency: "Each material issue or residual transfer; per reporting interval for direct releases"
+      temporal_coverage: "Same cohort, with time-matched shares for shared records"
+      site_scope: "Workshop, onsite media routing and external treatment interface"
+      aggregation_rule: "Sum attributable quantity separately by flow and destination and divide by N."
+      quality_evidence: "Matched receipts or measurements, recipient, release medium and explicit missing evidence"
+  calculation_rules:
+    - id: calc_first_accept
+      applies_to: "accepted_assembly_service"
+      rule: "N = count of distinct finished IDs with first accepted release for the matched cohort. Assign 1 item per reference flow. Block normalization if N is zero."
+      inputs:
+        - order
+        - "issued base ID"
+        - "finished ID"
+        - "all attempt IDs"
+        - "first acceptance register"
+        - "cohort cut and closure"
+      output: "N and unique first acceptance trail"
+      source_ids:
+        - unsd-cpc3-division88-88763
+        - actuation-valve-owner-service
+        - actuation-valve-butterfly
+    - id: calc_normalize
+      applies_to: "non-reference inventory exchanges"
+      rule: "For each exchange, divide its attributable total for the matched closed jobs by N. Include actual failed attempts and closed rejects assigned to this cohort plus accepted jobs. No numerator may contain unrelated production or open-job stock carried forward."
+      inputs:
+        - "Gross issue and physical transfer totals"
+        - "utility shares"
+        - "actual treatment and release quantities"
+        - N
+      output: "Separate native-unit exchange quantities per 1 item reference flow"
+      source_ids:
+        - actuation-valve-owner-service
+    - id: calc_shared
+      applies_to: "shared electricity or makeup water"
+      rule: "Assigned quantity = recorded pool quantity multiplied by job activity weight divided by the sum of weights for all pool users in the matching interval. Use measured demand-weighted time for electricity and metered withdrawal or corroborated water demand per session for makeup water. Sum shares across intervals before dividing by N."
+      inputs:
+        - "Meter readings"
+        - "all job and non-cohort users"
+        - "corresponding weights and recorded intervals"
+        - N
+      output: "Attributed measured electricity or makeup water per 1 item"
+      source_ids:
+        - actuation-valve-butterfly
+    - id: calc_water_balance
+      applies_to: "test-water reconciliation"
+      rule: "Opening water inventory plus outside makeup equals closing water inventory plus sewer transfer, offsite treatment transfer, measured or estimated air loss, retained water on outgoing material and any other separately evidenced fate. Compare the signed residual with meter and estimation uncertainty. Recirculation stays internal. A material unexplained residual blocks a complete water inventory."
+      inputs:
+        - "Matched tank readings"
+        - "metered makeup"
+        - "separately evidenced transfer and loss by destination"
+        - uncertainty
+      output: "Net makeup, actual fate totals, unresolved balance and residual status"
+      source_ids:
+        - actuation-valve-butterfly
+    - id: calc_custody_balance
+      applies_to: "component issues, accepted package and residuals"
+      rule: "For each component and owner reconcile opening stock plus new receipts to components accounted for in accepted, returned, discarded or closing stock. Count issued replacements independently of replaced items, and record carried work in progress separately."
+      inputs:
+        - "Owner and component IDs"
+        - "stock/issue records"
+        - "first acceptance and rejects"
+        - "replacement and waste records"
+      output: "Component-specific reconciliation and linked output counts"
+      source_ids:
+        - actuation-valve-owner-service
+        - cbeplus-valve-component-custody
+  data_quality_requirements:
+    - id: dq_gate
+      applies_to: "qualifying orders"
+      requirement: "Check the same identifiers from principal-input issue to first owner acceptance. Prove new state, stated civil process-water duty and standalone electric assembly, title and separate fee."
+      evidence: "Signed order and fee line; receiving and issue records; factory inspection; owner's authorized acceptance record"
+    - id: dq_cohort
+      applies_to: "counted outputs and exchange numerators"
+      requirement: "Record dates, site, one declared construction, count, rework and rejects, actual carryover and matching utilities. Show original and reconciled readings plus measured, estimated, evidenced absent or unknown status."
+      evidence: "Job register, device and source units, allocation ledger, and opening and closing stock"
+    - id: dq_fates
+      applies_to: "test media, discarded items and direct releases"
+      requirement: "Identify recipient and receiving medium for each applicable fate and reconcile water and custody. Distinguish externally sent waste treatment, direct elementary emission and net external water supply."
+      evidence: "Meter and tank logs, waste transfer records, recorded or derived direct releases with uncertainty and corroborated destinations"
+    - id: dq_ranges
+      applies_to: "interpretation and representativeness"
+      requirement: "Publish the observed coverage and uncertainty if a study supplies those values. The route evidence is insufficient for numerical defaults or representative ranges for electricity, water, reject rates or other quantities; use site records and distinguish gaps from zeros."
+      evidence: "Matched job-level measurements, sample dates and size, production scope and uncertainty assessment"
+validation_rules:
+  - rule_id: val_scope
+    applies_to: "service applicability"
+    rule: "Reject a claimed qualifying service where ownership, separate fee, new state, finished product or first owner acceptance cannot be evidenced, or where the valve falls outside the stated civil water scope."
+    source_ids:
+      - unsd-cpc3-division88-88763
+      - unsd-isic4-2813
+      - actuation-valve-butterfly
+  - rule_id: val_reference
+    applies_to: "service output"
+    rule: "Check the linked service row is 1 item, with N positive and deduplicated by the first acceptance trail. Reject duplicates and keep the physical transfer separately linked."
+    source_ids:
+      - actuation-valve-owner-service
+      - actuation-valve-butterfly
+  - rule_id: val_balances
+    applies_to: "measured inventory"
+    rule: "Compare electricity allocations to pooled meters, reconcile custody by owner and component, and reconcile test-water transfers and stock within declared uncertainty. Investigate unresolved material gaps and do not assert inventory completeness while they remain."
+    source_ids:
+      - actuation-valve-butterfly
+      - cbeplus-valve-component-custody
+  - rule_id: val_downstream
+    applies_to: "dataset re-use"
+    rule: "Confirm receipt and output state, one-site coverage and compatibility of references and units. Verify each exchange identity and its property and unit before emitting a linked dataset. Check any complete valve model for duplicated provider inputs, treatment and owner-issued upstream production."
+    source_ids:
+      - unsd-cpc3-division88-88763
+      - actuation-valve-owner-service
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Foreground service contribution for a complete eligible valve model, or secondary service inventory within disclosed site, configuration and time coverage."
+  allowed_use: "Retrospective inventory for the matched newly assembled standalone non-networked electric civil process-water butterfly valve, linked to its material interfaces and first acceptance."
+  excluded_use: "Complete valve supply by itself, compliance or safety certification, operational design, other valve types or duties, field use, and unverified native dataset linkage."
+  required_metadata: "Site, period, cohort, order and fee reference, ownership chain, configuration and duty, issued and finished identities, first acceptance and accepted count, test-media fate and upstream/treatment boundaries."
+  required_quality_disclosure: "Source units, meter and site coverage, direct and shared attribution, uncertainty, excluded shifts or activities, stock and rework, applicable and absent flows, unresolved identities and unsupported ranges."
+  update_trigger: "Material change in base valve, actuation class, utility or test-media profile, disposal route, ownership or fee terms, acceptance gate or site."
+data_sources:
+  - id: "unsd-cpc3-division88-88763"
+    type: "official_guidance"
+    reference: "[UNSD CPC Ver. 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), printed pp. 473 and 482"
+    used_for: "Division 88 physical input and output ownership and service fee basis; subclass 88763 and distinction from 88762."
+  - id: "unsd-isic4-2813"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 2813 explanatory note](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2813)"
+    used_for: "Industrial taps and valves, excluding hydraulic transmission equipment and engine inlet and exhaust valves."
+  - id: "actuation-valve-owner-service"
+    type: "extension_guidance"
+    reference: "[Actuation Valve, Free Issue Valve Service](https://www.actuation.co.uk/send-us-your-valve-we-will-actuate-it-for-you/)"
+    used_for: "First-party commercial custody of the already-owned bare valve, quoted fixed price, workshop assembly and documented inspection, return of the completed unit."
+  - id: "actuation-valve-butterfly"
+    type: "extension_guidance"
+    reference: "[Actuation Valve, Free Issue Butterfly Valves](https://www.actuation.co.uk/free-issue-butterfly-valves/)"
+    used_for: "First-party matching product route with new supply, electric actuation and completed package inspection; no site exchange quantities or water-test assumption."
+  - id: "cbeplus-valve-component-custody"
+    type: "extension_guidance"
+    reference: "[CBE+, Manufacturing Shut-Off Components for the Valve Industry](https://cbeplus.com/projects/case-study-manufacturing-shut-off-components-for-the-valve-industry/)"
+    used_for: "Completed processing from buyer-issued casting, corroborating custody and component traceability; component scope only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:945f3181492eb6f2bec2ab729fe82f5912660072e622b121843b1d9656b8c54a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7548"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7548
+          line: 60
+          column: 1
+        end:
+          offset: 11125
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned new unactuated butterfly base valve issued to the factory job with its identity and title recorded and the required newly issued components tracked separately. |\n| starting_condition_role | Starting physical input and related custody interface to conversion. Receipt and unissued owner stock remain outside production quantities. |\n| product_classification_scope | First contract workshop assembly and documented functional inspection through first owner acceptance for one ordinary civil process-water construction with non-networked electric actuation. |\n| recursive_input_rule | Stop at the as-issued bare base valve and separately acquired inputs. Keep all attributable pre-acceptance attempts and internal bench water circulation inside the converter boundary and preserve the parent IDs. |\n| upstream_dataset_requirement | Connect actual provider inputs and utilities at their delivered state and actual waste handling once. In the complete valve product model, link upstream production of the as-issued base valve and other customer-issued parts once, including any consumed or lost shares. Record any excluded inbound or outbound logistics separately in the complete valve model. |\n| disclosure | State the service and material interfaces, title and fee basis, matched cohort and acceptance gate, metering and allocation, outside-gate movements, water balance by destination, actual residual fates, coverage and unknowns. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_order` | job eligibility | Join the signed order and attributable fee record to custody issue, work in progress and first owner acceptance for the same package. Confirm formal owner title to the base valve and package throughout the service. Hold the job outside the qualifying cohort if title, fee or gate evidence is unresolved. | `unsd-cpc3-division88-88763`, `actuation-valve-owner-service` |\n| `bound_gate` | factory foreground | Include internal handling, assembly and associated inspection, pre-release rework and repeat inspection, and account for pre-gate site utilities, consumables and onsite residual handling to transfer. End at first owner acceptance and availability for return. Record external transport, packaging applied after the gate, site commissioning, use and end-of-life outside the service boundary. | `actuation-valve-owner-service`, `actuation-valve-butterfly` |\n| `bound_owner_interface` | material linking | Show owner-issued and returned physical pieces gross, by status and title. In the service footprint expose customer-issued inputs as interfaces without upstream goods burdens. For a complete valve footprint replace those interfaces with the appropriate upstream inventories, including lost inputs, without duplicating the conversion or its provider-purchased inputs. | `unsd-cpc3-division88-88763`, `actuation-valve-owner-service`, `cbeplus-valve-component-custody` |\n| `bound_actual_exchanges` | actual foreground releases and resources | Screen actual purchases, utilities, individual consumables and fates. Record separately each crossing of the site boundary, including additional specific fuels, gases, detergents, packing materials and emissions where evidenced. Record absence, positive evidence and unknown separately. Identify any direct releases by substance and receiving medium rather than deriving emissions from a waste shipment or recirculated water. | `actuation-valve-butterfly` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 84
+          text: "# Contract first assembly of customer-owned electric process-water butterfly valves"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7548
+              line: 60
+              column: 1
+            end:
+              offset: 7569
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22294"
+      family: "allocation"
+      span:
+        start:
+          offset: 22294
+          line: 305
+          column: 1
+        end:
+          offset: 24276
+          line: 314
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct` | job-specific lots and utility readings | Subdivide by job and assign metered electricity, issued parts and identifiable test sessions and residuals directly. The conversion fee establishes service eligibility. It is not an allocation key for shared environmental quantities. | `unsd-cpc3-division88-88763`, `actuation-valve-owner-service` |\n| `alloc_shared` | shared bench or workshop quantities | Use documented equipment active time weighted by metered or measured average demand for shared electricity, and metered withdrawal or a justified session-level measured water demand for shared fresh test water. The pool includes all consuming sessions in the same meter interval, including other work. Merely passing water repeatedly through a bench does not allocate intake water. Reconcile assigned quantities to actual pooled readings and disclose inability to isolate a material share. | `actuation-valve-butterfly` |\n| `alloc_rework` | failed attempts, stock and returns | Include pre-acceptance failed attempts and replacement components attributable to opened jobs in the eligible closed cohort, including finally rejected jobs from that same route and reporting scope. Their jobs contribute no accepted item unless subsequently accepted, once. Hold open stock and its quantities in a separate ledger until closure. Keep unused returns, rejected returns and discarded residuals distinct. | `actuation-valve-owner-service`, `cbeplus-valve-component-custody` |\n| `alloc_transfer` | owner package and waste | Treat owner material returns as custody transfers with no co-product share. Track discard and actual recovery or disposal separately. Disclose the study's approach to any evidenced exported recovery and avoid a default recycling credit. Account for treatment only once. | `unsd-cpc3-division88-88763`, `cbeplus-valve-component-custody` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 84
+          text: "# Contract first assembly of customer-owned electric process-water butterfly valves"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22294
+              line: 305
+              column: 1
+            end:
+              offset: 22334
+              line: 305
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33437"
+      family: "validation"
+      span:
+        start:
+          offset: 33437
+          line: 345
+          column: 1
+        end:
+          offset: 34903
+          line: 354
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | service applicability | Reject a claimed qualifying service where ownership, separate fee, new state, finished product or first owner acceptance cannot be evidenced, or where the valve falls outside the stated civil water scope. | `unsd-cpc3-division88-88763`, `unsd-isic4-2813`, `actuation-valve-butterfly` |\n| `val_reference` | service output | Check the linked service row is 1 item, with N positive and deduplicated by the first acceptance trail. Reject duplicates and keep the physical transfer separately linked. | `actuation-valve-owner-service`, `actuation-valve-butterfly` |\n| `val_balances` | measured inventory | Compare electricity allocations to pooled meters, reconcile custody by owner and component, and reconcile test-water transfers and stock within declared uncertainty. Investigate unresolved material gaps and do not assert inventory completeness while they remain. | `actuation-valve-butterfly`, `cbeplus-valve-component-custody` |\n| `val_downstream` | dataset re-use | Confirm receipt and output state, one-site coverage and compatibility of references and units. Verify each exchange identity and its property and unit before emitting a linked dataset. Check any complete valve model for duplicated provider inputs, treatment and owner-issued upstream production. | `unsd-cpc3-division88-88763`, `actuation-valve-owner-service` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 312
+              line: 8
+              column: 84
+          text: "# Contract first assembly of customer-owned electric process-water butterfly valves"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33437
+              line: 345
+              column: 1
+            end:
+              offset: 33459
+              line: 345
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7548"
+      source_span:
+        start:
+          offset: 9180
+          line: 75
+          column: 1
+        end:
+          offset: 9585
+          line: 75
+          column: 406
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7548"
+      source_span:
+        start:
+          offset: 9586
+          line: 76
+          column: 1
+        end:
+          offset: 10078
+          line: 76
+          column: 493
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_owner_interface"
+      identity_kind: "explicit"
+      unit_id: "normative_7548"
+      source_span:
+        start:
+          offset: 10079
+          line: 77
+          column: 1
+        end:
+          offset: 10593
+          line: 77
+          column: 515
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bound_actual_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_7548"
+      source_span:
+        start:
+          offset: 10594
+          line: 78
+          column: 1
+        end:
+          offset: 11123
+          line: 78
+          column: 530
+    - pointer: "/allocation_rules/0"
+      rule_id: "alloc_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_22294"
+      source_span:
+        start:
+          offset: 22407
+          line: 309
+          column: 1
+        end:
+          offset: 22766
+          line: 309
+          column: 360
+    - pointer: "/allocation_rules/1"
+      rule_id: "alloc_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_22294"
+      source_span:
+        start:
+          offset: 22767
+          line: 310
+          column: 1
+        end:
+          offset: 23345
+          line: 310
+          column: 579
+    - pointer: "/allocation_rules/2"
+      rule_id: "alloc_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_22294"
+      source_span:
+        start:
+          offset: 23346
+          line: 311
+          column: 1
+        end:
+          offset: 23889
+          line: 311
+          column: 544
+    - pointer: "/allocation_rules/3"
+      rule_id: "alloc_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_22294"
+      source_span:
+        start:
+          offset: 23890
+          line: 312
+          column: 1
+        end:
+          offset: 24274
+          line: 312
+          column: 385
+    - pointer: "/validation_rules/0"
+      rule_id: "val_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_33437"
+      source_span:
+        start:
+          offset: 33532
+          line: 349
+          column: 1
+        end:
+          offset: 33857
+          line: 349
+          column: 326
+    - pointer: "/validation_rules/1"
+      rule_id: "val_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_33437"
+      source_span:
+        start:
+          offset: 33858
+          line: 350
+          column: 1
+        end:
+          offset: 34131
+          line: 350
+          column: 274
+    - pointer: "/validation_rules/2"
+      rule_id: "val_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_33437"
+      source_span:
+        start:
+          offset: 34132
+          line: 351
+          column: 1
+        end:
+          offset: 34501
+          line: 351
+          column: 370
+    - pointer: "/validation_rules/3"
+      rule_id: "val_downstream"
+      identity_kind: "explicit"
+      unit_id: "normative_33437"
+      source_span:
+        start:
+          offset: 34502
+          line: 352
+          column: 1
+        end:
+          offset: 34901
+          line: 352
+          column: 400
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7548"
+      source_span:
+        start:
+          offset: 7548
+          line: 60
+          column: 1
+        end:
+          offset: 7569
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7548"
+      source_span:
+        start:
+          offset: 7597
+          line: 64
+          column: 1
+        end:
+          offset: 9107
+          line: 71
+          column: 242
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22294"
+      source_span:
+        start:
+          offset: 22294
+          line: 305
+          column: 1
+        end:
+          offset: 22334
+          line: 305
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33437"
+      source_span:
+        start:
+          offset: 33437
+          line: 345
+          column: 1
+        end:
+          offset: 33459
+          line: 345
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:945f3181492eb6f2bec2ab729fe82f5912660072e622b121843b1d9656b8c54a"
+  generated_content_sha256: "sha256:d10050154f015a9bc5d37a6f21a55b95f675d7e6d99a7ad6580ba1c52a4347df"

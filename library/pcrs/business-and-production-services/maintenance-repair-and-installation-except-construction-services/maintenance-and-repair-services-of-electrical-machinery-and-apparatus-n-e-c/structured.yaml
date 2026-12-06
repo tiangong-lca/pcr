@@ -1,10 +1,1007 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87152"
-  title: "Maintenance and repair services of electrical machinery and apparatus n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-electrical-machinery-and-apparatus-n-e-c"
+  classification_refs: "CPC 3.0 87152 (narrower)"
+  covered_products: "Paid workshop restoration of an identified failed customer-owned conventional industrial AC motor by rewinding its retained stator core, with first successful agreed verification and authorized same-asset handback"
+  excluded_products: "Preventive or unrelated maintenance, standalone testing, specialty certified equipment, rotor rewind, replacement core or motor, performance upgrade, manufacturing, installation, operation, and independent recycling"
+  representative_product: "One accepted paid workshop repair of a conventional industrial AC induction motor with a diagnosed failed stator winding and retained original core"
+  production_route: "Provider custody at pickup or workshop intake → confirmed repair scope and attributable material and utility use → documented successful verification → authorized same-asset handback"
+  market_state: "Accepted paid workshop repair service with continuing customer ownership of the motor"
+functional_unit:
+  what: "Restore the existing duty of one identified customer-owned conventional industrial AC motor after stator winding failure, by rewinding its retained stator core"
+  how_much: "One accepted paid repair service for one identified motor"
+  how_well: "Match the original asset serial or traceable asset key and confirmation of the retained core. Require documented completed repair, first passing verification under the agreed basis, authorized handback and actual payment evidence."
+  how_long_or_cycle: "One root job from first provider custody through accepted handback. Include all linked attempts up to acceptance; observe attributable residues through first documented transfer, even when later."
+  reference_flow_link: "accepted_motor_rewind"
+system_boundary:
+  rules:
+    - rule_id: custody_and_terminal_gate
+      applies_to: "motor_rewind"
+      rule: "Include provider-arranged road legs where responsibility is documented, intake, repair-linked inspection, actual fault correction and ancillary resource use, agreed verification, handback packaging and authorized acceptance. Where customer transport is independent, use workshop receipt and collection as the respective custody boundaries and disclose the excluded legs."
+      source_ids:
+        - lakeland-motor-itb
+        - portland-motor-rfp
+        - mandc-stator-repair
+    - rule_id: same_job_and_subcontract
+      applies_to: "motor_rewind"
+      rule: "Include repeat work, parts, verification and transport before successful handback under the same root job. Map each subcontracted event to a distinct site and record span. When a linked process already covers its materials, utility, waste or transit, use that process once and remove the overlapping direct quantities from the foreground."
+      source_ids:
+        - lakeland-motor-itb
+        - sulzer-motor-repair
+        - ghgp-product-allocation
+    - rule_id: physical_fates
+      applies_to: "motor_rewind"
+      rule: "Include on-site sorting, storage and management of attributable materials to first evidenced transfer. Use distinct linked activities for downstream waste transport and treatment. Track owner-returned residuals as custody transfers, disclosing destination and evidence coverage. Classify discarded streams by actual composition and transfer record. Record an unresolved quantity or destination as a gap."
+      source_ids:
+        - ghgp-product-allocation
+    - rule_id: separate_service_and_use
+      applies_to: "motor_rewind"
+      rule: "Exclude the motor's prior manufacture, prior and subsequent use, driven equipment, site removal or installation, and independent certification. Classify a separately documented replacement, upgrade or standalone activity outside this profile. A repair and its integral verification remain one service."
+      source_ids:
+        - unsd-cpc3-87152
+        - lakeland-motor-itb
+        - flint-motor-itb
+boundary_abstraction:
+  declared_starting_condition: "An identified failed customer-owned conventional industrial AC motor enters provider custody under a qualifying paid repair order or an intake record subsequently linked to that order."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Same-core restoration by workshop stator rewinding, with integral documented verification and accepted return of the original motor"
+  recursive_input_rule: "Record motor custody and its original configuration without recursing into its manufacture or prior use. Link new replacement materials on actual consumed amounts regardless of who supplied them. Record each subcontracted stage once through a complete linked dataset or through attributable direct activity records."
+  upstream_dataset_requirement: "Use compatible providers for the evidenced metered power supply, consumed materials and packaging, covered freight, and waste carriage and treatment following first custody transfer. Disclose incompatible or missing links and the receiving point for each waste."
+  disclosure: "Declare gate locations and periods, service and asset eligibility, cohort and acceptance rule, included offsite work and transit, allocation drivers, unresolved meter shares, departures from the route, and the treatment boundary and evidenced fate of each residue."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted paid workshop stator rewind of one failed industrial AC motor"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Pseudonymized serial and root order key"
+    - "conventional AC motor family and declared duty class"
+    - "incoming failure type and documented retention of the original stator core and duty"
+    - "intake and return custody gates"
+    - "dates and sites"
+    - "agreed verification basis identifier"
+    - "outcome and authority"
+    - "accepted handback and paid service evidence"
+    - "repeat activity"
+    - "logistics and subcontractor scope"
+    - "comparison cohort"
+    - "observation period"
+    - "attributable utilities"
+    - materials
+    - "waste destinations and data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_motor_service
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each qualifying asset and root order combination once at accepted handback after the first qualifying passing verification. Multiple installed coils, invoices, attempts or verifications on that root order add no output. Use the accepted count as the foreground denominator."
+  - id: meters_by_phase
+    applies_to: "repair_electricity, verification_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered electricity or allocated metered totals for the corresponding job phases. Preserve meter identity and interval. Divide recorded MJ by 3.6 for kWh; a motor nameplate value or elapsed time alone is insufficient to infer electricity."
+  - id: weighed_net_material
+    applies_to: "winding_copper_wire, polyester_resin, removed_insulated_copper, copper_wire_offcuts, cured_polyester_residue"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use net mass with packaging and container tare removed. Distinguish supplied material, net unused returns, installed amount, returned owner material and waste. Report insulated scrap on the mass basis actually weighed; a metal-only mass needs an evidenced composition or separated weighing."
+  - id: carrier_mass_distance
+    applies_to: "inbound_road_freight, outbound_road_freight"
+    required_property_ref:
+      name: "Mass-distance"
+      uuid: ""
+    required_unit: "tkm"
+    rule: "Multiply attributed loaded tonnes by evidenced road kilometres per included leg. Include transported packaging in the gross consignment mass and reconcile the carrier reference basis."
+process_map:
+  - id: motor_rewind
+    name: "Industrial AC motor rewind and accepted handback"
+    inclusion: "required"
+    inclusion_condition: "Qualifying paid workshop repair with evidenced same-core restoration, passing verification and accepted same-asset handback"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: motor_rewind
+    label: "Industrial AC motor rewind and accepted handback"
+    inputs:
+      product:
+        - row_id: inbound_road_freight
+          role: "Inbound road freight"
+          name: "Provider-contracted road freight of the identified failed motor"
+          flow_type: "product"
+          property_unit: "Mass-distance / tkm"
+          description: "This freight input records road collection of the failed customer asset within the provider's custody boundary."
+          amount:
+            expression: "Use manifested gross consignment mass and evidenced distance for provider-custody inbound and intermediate road legs. Assign each leg once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lakeland-motor-itb
+            ranges: []
+        - row_id: repair_electricity
+          role: "Workshop repair electricity"
+          name: "Grid electricity supplied to the repair workshop"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "This input covers measured and attributable grid electricity for work completed at the repair site."
+          amount:
+            expression: "Use submetered electricity plus attributable metered shares for intake, fault correction and workshop overhead, excluding verification-only channels."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: verification_electricity
+          role: "Agreed verification electricity"
+          name: "Grid electricity supplied at the verification site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "This input accounts for metered electricity consumed during the agreed verification, at the site where that verification occurred."
+          amount:
+            expression: "Use actual interval electricity attributable to within-scope verification, including retries. Reconcile cross-phase and subcontractor overlap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lakeland-motor-itb
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: winding_copper_wire
+          role: "Replacement winding copper wire"
+          name: "Enamel-insulated copper winding wire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This input is previously unused insulated copper wire consumed by the covered job when documented in its material issue ledger."
+          amount:
+            expression: "Use net issued mass less measured unused returns, including attributable rework. If supplied as a finished replacement coil, record that coil as a separate input and avoid duplicating its contained wire."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lakeland-motor-itb
+                - sulzer-motor-repair
+            ranges: []
+        - row_id: polyester_resin
+          role: "Winding insulation resin"
+          name: "Polyester electrical insulation resin"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this input where the work order consumed the indicated insulation resin and the supporting stock record identifies the formulation."
+          amount:
+            expression: "Use net dispensed mass for the verified polyester formulation. Separate stock returns, retained resin and evidenced residue; use separate rows for other formulations."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lakeland-motor-itb
+            ranges: []
+        - row_id: nomex_410_slot_liner
+          role: "Slot liner made of Nomex Type 410 aramid paper"
+          name: "Slot liner made of Nomex Type 410 aramid paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only if the actual rewind installs a separately issued single-material Nomex Type 410 slot liner. Match the retained stator job, liner drawing or preparation record, article thickness, supplier grade, batch and stock evidence. Keep laminates and different grades separate. Exclude liner already included in a received coil assembly. Reconcile the whole issued article to installed mass, separately identified cuttings and unused stock or returns."
+          amount:
+            expression: "Documented eligible issued mass net of unused returns and carryover divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dupont-nomex-rotating-equipment
+            ranges: []
+        - row_id: outbound_road_freight
+          role: "Return road freight"
+          name: "Provider-contracted road freight of the original repaired motor"
+          flow_type: "product"
+          property_unit: "Mass-distance / tkm"
+          description: "This freight input records the verified and accepted original motor's transport leg for the service provider's contractual return."
+          amount:
+            expression: "Sum gross consignment tonne-kilometres for return legs and repeats under provider responsibility. Retain same-asset handback evidence."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lakeland-motor-itb
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_motor_rewind
+          role: "Accepted paid repair"
+          name: "Accepted paid workshop stator rewind of one failed industrial AC motor"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The reference output is the same-asset fault restoration service counted at authorized handback once a corresponding paid fee is evidenced."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-87152
+                - lakeland-motor-itb
+                - lakeland-motor-award
+            ranges: []
+      waste:
+        - row_id: removed_insulated_copper
+          role: "Discarded removed winding"
+          name: "Discarded insulated copper motor winding"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This waste output is the original insulated copper winding discarded under a documented waste transfer route."
+          amount:
+            expression: "Use net weighed mass of discarded insulated winding by transfer and receiving route. Record recovered metal grade only when evidenced; keep owner returns and independently identified non-waste material output out of this row."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: copper_wire_offcuts
+          role: "Discarded new winding wire offcuts"
+          name: "Discarded enamel-insulated copper winding wire offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This waste output is the discarded new wire fraction generated from issued winding material under the repair order."
+          amount:
+            expression: "Use separately weighed discarded new wire offcuts with matched issue and receiving records. Keep removed original winding and intact stock returns separate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: cured_polyester_residue
+          role: "Discarded cured insulation resin"
+          name: "Discarded cured polyester electrical insulation resin"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this waste output for cured polyester residue identified and weighed independently from other discarded materials."
+          amount:
+            expression: "Use net measured mass of separately identifiable cured polyester residue, where discarded. Keep uncured liquid and resin on mixed materials as separate streams where evidenced."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - lakeland-motor-itb
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_nomex_410_slot_liner
+          role: "Discarded Nomex Type 410 aramid paper slot liner"
+          name: "Discarded Nomex Type 410 aramid paper slot liner"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for actually discarded, separately identified Type 410 liner. Record original removed liner and fresh cuttings separately in the ledger. An old liner requires specific identity evidence for that motor. Keep combined winding scrap, adhered resin or composite liner material in its own documented stream. Collect tare and the actual waste receiver record. Owner returns and held stock are recorded in their actual custody."
+          amount:
+            expression: "Verified separate discarded net mass actually transferred, divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dupont-nomex-rotating-equipment
+                - easa-aemt-retained-core-2021
+                - ghgp-product-allocation
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_before_shared
+    applies_to: "motor_rewind"
+    rule: "Assign direct readings and job-specific quantities first. For the remaining metered pool use an interval-matched physical driver such as measured load multiplied by observed active time. Include every recipient of the shared pool, including failed, open and out-of-scope jobs. Reconcile measured totals with direct, allocated, outside-scope and unresolved shares. Disclose the treatment of evidenced idle loads."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: failed_orders
+    applies_to: "motor_rewind"
+    rule: "Attach pre-handback retries to their root repair. Keep terminal rejects, cancellations, unaccepted returns and open orders in a separate attempt account with quantities and disposition. Their direct burdens stay there. Report rates and burdens beside accepted-job results so that the acceptance selection is visible. A later repeat service needs an independently qualified new fault and root order to add an item; track same-fault returns after the first handback separately as warranty follow-up without a second item."
+    source_ids:
+      - lakeland-motor-itb
+      - ghgp-product-allocation
+  - rule_id: residual_fate_and_credit
+    applies_to: "removed_insulated_copper, copper_wire_offcuts, cured_polyester_residue"
+    rule: "Assign each fraction once to evidenced customer return, recovery, treatment or unresolved storage/fate. Receipts and ownership determine the physical classification; scrap proceeds alone do not establish a non-waste co-product. When evidence identifies a separate non-waste material output, disclose its grade, owner, market handoff and any method for partitioning a shared burden as a separately identified scenario under the study's allocation rules. Keep measured foreground quantities and report any revenue, avoided new motor or displaced primary copper scenario separately."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: consolidated_transit
+    applies_to: "inbound_road_freight, outbound_road_freight"
+    rule: "Prefer carrier activity for the consignment. For shared trips, reconcile each consignment mass and distance basis with the manifest and use a measured or evidenced capacity driver for allocating any remaining vehicle activity exactly once. Include empty running only when evidenced and absent from the linked provider factor."
+    source_ids:
+      - lakeland-motor-itb
+      - ghgp-product-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job
+      process_id: "motor_rewind"
+      flow_role: "Service count and custody"
+      record_type: "Work order, finance and custody ledger"
+      raw_fields: "Asset key, original serial, customer title, class and duty, fault record, original core confirmation, contracted scope, verifications with dates and agreed basis identifier, disposition, handback authorization, settled fee evidence"
+      collection_method: "Match signed or traceable equivalent work order, intake and return records, verification report reference, acceptance and reconciled payment. Share pseudonymized keys and outcome fields."
+      unit: "item"
+      frequency: "At each intake, attempt, verification and handback; update at payment and cohort close"
+      temporal_coverage: "Select by accepted handback date within the reporting interval; follow linked earlier events and reconcile open, rejected and post-handback warranty records"
+      site_scope: "Workshop, verification site, original owner and authorized custody endpoints"
+      aggregation_rule: "One item per eligible asset and root order matched through acceptance and payment. Separate out-of-scope, open and unsuccessful outcomes."
+      quality_evidence: "Signed or equivalent receipts and held evidence of asset, scope, accepted verification, custody and payment"
+    - protocol_id: cp_meter
+      process_id: "motor_rewind"
+      flow_role: "Workshop and verification electricity"
+      record_type: "Submeter and utility ledger"
+      raw_fields: "Site, meter, interval, phase, job, readings, units, equipment active time, measured load, measured pool and missing shares"
+      collection_method: "Join interval readings to logged job activity. Use direct submeter data where available and reconcile remaining shared quantities to the parent meter without overlap. Join the actual included removal, cleanup, impregnation and cure intervals to the correct equipment and meter. Record the actual electrical versus fuel-fired power source and any supplier operation coverage."
+      unit: "kWh"
+      frequency: "Each metered interval, job phase and verification attempt"
+      temporal_coverage: "All linked accepted-cohort activity and all users of its shared meter intervals"
+      site_scope: "Repair and verification sites, including an included contractor with separated data"
+      aggregation_rule: "Sum direct and allocated quantities by site and phase and retain unassigned amounts and utility context."
+      quality_evidence: "Calibrated meter or utility record, load and activity provenance, control totals and reconciliation"
+    - protocol_id: cp_material
+      process_id: "motor_rewind"
+      flow_role: "Replacement materials and stock"
+      record_type: "Material issue and mass ledger"
+      raw_fields: "Root order, stock ID, formulation, supplier or owner source, unit, net issued, returned, retained, segregated offcut and other loss quantities"
+      collection_method: "Reconcile stock issue and unused return against actual job use, with calibrated weights or traceable item-specific source weights. Distinguish vendor-assembled coils from their composition. For a separately issued slot liner retain actual grade, laminate or single-material form, dimensions or thickness, batch, net issue and stock return. Link retained liner and documented fresh cuttings to the job. Confirm any separately issued impregnant or cleaner by its actual product and formulation record."
+      unit: "kg or item by exchange"
+      frequency: "Each issue, consumption, reuse and stock return"
+      temporal_coverage: "All linked workshop events including repeated work before acceptance"
+      site_scope: "Workshop and included subcontractors"
+      aggregation_rule: "Net same-material use is issued quantity less unused returns. Track installed and consumed-on-rework fractions, with material-specific balance differences."
+      quality_evidence: "Source stock data, weight/tare evidence, job and material records and reconciliation signed or equivalent"
+    - protocol_id: cp_freight
+      process_id: "motor_rewind"
+      flow_role: "Custody freight"
+      record_type: "Leg register"
+      raw_fields: "Route key, phase, origin and destination, custody responsibility, gross consignment mass, evidenced road distance, carrier coverage and allocation driver"
+      collection_method: "Match weigh or carrier data to waybills and custody handoffs. Deduplicate included carriers and record excluded customer-managed legs separately."
+      unit: "tkm"
+      frequency: "Each road movement and repeat"
+      temporal_coverage: "First covered custody movement through accepted handback, including intermediate covered legs"
+      site_scope: "Provider-controlled road legs, receiving and dispatch points"
+      aggregation_rule: "Sum included attributed mass-distance by direction using disjoint legs."
+      quality_evidence: "Matched consignment record, route basis, documented provider responsibility and shared-load reconciliation"
+    - protocol_id: cp_residue
+      process_id: "motor_rewind"
+      flow_role: "Removed mass, waste and emissions"
+      record_type: "Weighing, stock, dispatch and release ledger"
+      raw_fields: "Job key, material or named emitted substance and compartment, tare, net quantity, phase, storage state, waste status, receiver and fate, transfer date, method and uncertainty"
+      collection_method: "Pair equipment removal and material issue with segregation, weigh tickets and documented owner return, stock reuse or receiver acceptance. Use attributable monitoring or a substantiated material balance for releases; retain unresolved losses. Trace separately identified existing slot liner, clean cuttings, any spent media, and captured residue to independently verified custody or disposal. For potential direct releases retain the actual equipment or outlet, job and phase, substance, monitoring basis and actual receiving compartment. Document the measured or supported fuel-fired contribution where relevant. Record controls and capture or other fates distinctly from residual release."
+      unit: "kg by material or substance"
+      frequency: "At removal, transfer or monitoring interval"
+      temporal_coverage: "Through first documented transfer for each stream, including after handback"
+      site_scope: "Repair and verification sites and first receiver"
+      aggregation_rule: "Close the accounting per actual stream, separating new wire offcuts from original windings and recovered copper; distinguish transfer mass from any subsequent composition-based reporting."
+      quality_evidence: "Job-level records or reconciled pooled waste records, weigh tickets, receiver or owner receipt, measured or substantiated release evidence"
+  calculation_rules:
+    - id: accepted_count
+      applies_to: "accepted_motor_rewind"
+      rule: "N = count of unique asset and root-order pairs with documented qualifying fault and original core, first passing verification, accepted same-asset handback and paid fee. Require N greater than zero."
+      inputs:
+        - cp_job
+      output: "N accepted service items"
+      source_ids:
+        - unsd-cpc3-87152
+        - lakeland-motor-itb
+    - id: job_energy
+      applies_to: "repair_electricity, verification_electricity"
+      rule: "In each interval add the job's direct kWh to the assignable unduplicated shared kWh multiplied by the job driver divided by the total driver. With no defensible positive driver, keep the share unresolved. Reconcile direct, allocated, excluded and unresolved kWh to the meter total."
+      inputs:
+        - cp_meter
+        - cp_job
+      output: "Attributable kWh by job and phase"
+      source_ids:
+        - ghgp-product-allocation
+    - id: material_reconciliation
+      applies_to: "motor_rewind"
+      rule: "For each issued material, reconcile net issued less unused return against the retained amount, documented transferred material and evidenced loss or release on the same basis. Balance original removed windings separately from new material. Preserve differences and measurement uncertainty."
+      inputs:
+        - cp_material
+        - cp_residue
+        - cp_job
+      output: "Net quantities by material and documented fate"
+      source_ids:
+        - ghgp-product-allocation
+    - id: freight_work
+      applies_to: "inbound_road_freight, outbound_road_freight"
+      rule: "Sum attributed gross consignment tonnes multiplied by evidenced road kilometres for the included legs. Reconcile counted legs against custody and carrier provider coverage."
+      inputs:
+        - cp_freight
+        - cp_job
+      output: "Attributed tonne-kilometres by direction"
+      source_ids:
+        - lakeland-motor-itb
+        - ghgp-product-allocation
+    - id: measure_rewind_phase_releases
+      applies_to: "Actual rewind-phase releases by substance and receiving compartment"
+      rule: "For an observed process release from included stripping, cleaning, impregnation or curing, use compatible measured emitted mass or an applicable species-specific factor multiplied by matched actual activity. An applicable outlet method may integrate pollutant mass concentration multiplied by volumetric flow and active time on the same temperature, pressure and moisture basis. Use material balance only with substantiated constituent mass, transformation and fate coverage. Keep captured media or liquid in the material-fate ledger. Where equipment is demonstrably fuel-fired, its combustion estimate uses actual burn and a source-specific factor or measured mass. Use measured combined-outlet quantities once and resolve contributions only with evidence. Distinguish fumes generated by the work from fuel combustion and from linked carriers. Retain unresolved quantity and identity as gaps, including any unidentified loss from resin, old winding or liner."
+      inputs:
+        - cp_meter
+        - cp_material
+        - cp_residue
+        - "identified operation"
+        - species
+        - "compartment and receiving path"
+      output: "Attributable kg released by identified substance before division by N"
+      source_ids:
+        - easa-aemt-retained-core-2021
+        - epa-stationary-sampling-2023
+        - ipcc-stationary-combustion
+        - ghgp-product-allocation
+    - id: per_service_quantity
+      applies_to: "motor_rewind"
+      rule: "For each exchange sum direct and allocated foreground quantity for the accepted cohort, retaining linked pre-acceptance attempts and attributable first residue transfers. Divide the quantity by N in that exchange's own unit. Keep attempts that produce no accepted service in the disclosed attempt account."
+      inputs:
+        - accepted_count
+        - cp_job
+        - cp_meter
+        - cp_material
+        - cp_freight
+        - cp_residue
+      output: "Quantity per reference flow"
+      source_ids:
+        - ghgp-product-allocation
+  data_quality_requirements:
+    - id: dq_same_asset
+      applies_to: "cp_job"
+      requirement: "Retain linked proof of failure, customer title, unchanged asset identity and core, completed paid repair, agreed verification result and signed or equivalent authorized same-asset handback. A quoted or invoiced fee without reconciled payment does not qualify."
+      evidence: "Work order, serial or mapped asset key, verification record identifier, handback and finance records"
+    - id: dq_cohort
+      applies_to: "motor_rewind"
+      requirement: "Report start and closing dates, accepted, failed, open and excluded counts, pre-period linked activity, follow-up exposure, declared duty/configuration class and separately reported nonaccepted burdens. Stratify materially different motor classes, service boundaries or site routes."
+      evidence: "Outcome bridge, job-event keys and qualifying scope"
+    - id: dq_environment
+      applies_to: "cp_meter, cp_material, cp_freight, cp_residue"
+      requirement: "Report geography, measured, allocated and missing coverage, materially different supplier and carrier conditions, and uncertainty. Public records do not support a quantitative site-intensity range. Treat only documented absence as zero."
+      evidence: "Site and carrier ledgers, weight and meter verification and proof of fate"
+    - id: dq_source_integrity
+      applies_to: "motor_rewind"
+      requirement: "Show direct versus background-linked stages, compatible basis for each link and which same-scope burdens the provider already covers. Use restricted identifiers for contracts and serials in shared data."
+      evidence: "Source and provider coverage map, pseudonymized linkage and record traceability"
+validation_rules:
+  - rule_id: validate_route
+    applies_to: "motor_rewind"
+    rule: "Reject eligibility if the motor, initial documented fault, retained core, original duty, or paid repair cannot be established. Flag inseparable higher-scope work and independent testing."
+    source_ids:
+      - unsd-cpc3-87152
+      - lakeland-motor-itb
+      - portland-motor-rfp
+  - rule_id: validate_accepted_service
+    applies_to: "accepted_motor_rewind"
+    rule: "Require the unique linked product output with 1 item and compatible reference support. Match asset and root order from intake to acceptance, successful verification and settled fee. Unaccepted and duplicate records contribute zero accepted count."
+    source_ids:
+      - lakeland-motor-itb
+      - lakeland-motor-award
+      - flint-motor-itb
+  - rule_id: validate_metrology
+    applies_to: "motor_rewind"
+    rule: "Require finite nonnegative quantities, coherent own units and a positive accepted denominator. Reconcile phases, all shared pool recipients, measured totals and one occurrence of each covered road or subcontract event. Record missing evidence and uncertainty without substituting zero or nameplate energy."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: validate_residuals
+    applies_to: "motor_rewind"
+    rule: "Reconcile issued and removed material on their own bases, with declared tolerance supported by weighing uncertainty. Verify one evidenced fate per fraction, treatment coverage, compositional claims and any separate non-waste output. Flag unsupported copper credits or treating owner returns as both scrap and custody."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: validate_liner_and_releases
+    applies_to: "Specific insulation, disposition and phase emissions"
+    rule: "Require actual grade and form, verified issue or receipt and first documented fate for each separately reported liner mass. Match any emitted amount to actual job phase, species, control boundary and receiving compartment. Reconcile any shared release interval or contracted module to count each exchange once. Treat unsupported formulations, emissions and destinations as missing evidence."
+    source_ids:
+      - dupont-nomex-rotating-equipment
+      - easa-aemt-retained-core-2021
+      - ghgp-product-allocation
+  - rule_id: validate_dataset_linkage
+    applies_to: "motor_rewind"
+    rule: "Flag absent service flow identity, unidentified material or incompatible provider units for dataset linking. A review or comparison based on incomplete coverage must disclose that limitation and the exchange affected."
+    source_ids:
+      - ghgp-product-allocation
+published_dataset_profile:
+  dataset_role: "Foreground unit process per accepted paid same-core workshop stator rewind"
+  downstream_use: "Repair-stage input in a separately defined motor life-cycle study or comparison within matched workshop repair cohorts"
+  allowed_use: "Attributional environmental inventory for the stated motor class, duty, boundary, sites and observed paid-and-accepted cohort"
+  excluded_use: "New motor or upgrade proxy, generic maintenance, technical performance certification, service-life prediction, or claim of avoided motor manufacture or copper production"
+  required_metadata: "Required reference qualifiers, observation dates and sites, event linkage, workshop and subcontractor accounting, utility and material units, freight gates and residual receiver coverage"
+  required_quality_disclosure: "Direct versus allocated burden, matched-job and linked-stage coverage, out-of-scope and unmatched records, nonaccepted and warranty outcomes, mass uncertainty and missing quantities, provider or fate gaps, status of dataset identities"
+  update_trigger: "Changes in supported motor class, paid acceptance or custody route, covered verification and workshop boundary, actual utility and material data, residue destination or flow identity"
+data_sources:
+  - id: "unsd-cpc3-87152"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, p. 468](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=468)"
+    used_for: "Electric motor rewind is explicitly included in subclass 87152. This PCR observes a narrower retained-core service."
+  - id: "lakeland-motor-award"
+    type: "official_guidance"
+    reference: "[City of Lakeland commission minutes, 16 January 2024, pp. 17–19](https://www.lakelandgov.net/portals/CityClerk/City%20Commission/Agendas/2024/02-05-24/Minutes%20-%20Commission%20Jan%2012-16%202024.pdf)"
+    used_for: "Commission approved separately priced rewind and reconditioning procurement for utility motors. Evidence of contracting. Completed job and payment records are required separately."
+  - id: "lakeland-motor-itb"
+    type: "official_guidance"
+    reference: "[City of Lakeland agenda item VIII-C-4, ITB 2023-ITB-176, sections 3.1–3.4 and 3.6–3.7](https://www.lakelandgov.net/portals/CityClerk/City%20Commission/Agendas/2024/01-16-24/VIII-C-4%20-%20JohnMaderAgmtMemo.pdf)"
+    used_for: "Separate rewind price and scope, owner motor pickup and serial-linked receipt and return, contractor materials and recorded outcomes."
+  - id: "portland-motor-rfp"
+    type: "official_guidance"
+    reference: "[City of Portland, Tennessee, Wastewater Pump/Motor Maintenance Services RFP, April 2024, p. 14](https://cityofportlandtn.gov/DocumentCenter/View/896)"
+    used_for: "Primary procurement model for invoiced parts, labour and equipment identifiers; evidence of record requirements."
+  - id: "flint-motor-itb"
+    type: "official_guidance"
+    reference: "[City of Flint P26-543 Electric Motor PM, May 2026, PDF pp. 22–23, 27](https://www.cityofflint.com/wp-content/uploads/2026/05/P26-543-Electrical-Motor-PM.pdf)"
+    used_for: "Bid specification distinguishes reports and separate rewind, cleaning and purchasing price categories; corroborates records only."
+  - id: "mandc-stator-repair"
+    type: "literature"
+    reference: "[Marthinusen & Coutts, completed pump-motor stator repair cases, 2021](https://www.mandc.co.za/mc-breaks-new-ground-rewinding-large-submersible-pump-motor-stators/)"
+    used_for: "First-party fault, workshop material issue and actual same-motor return evidence in broader repair work. Its specialty configurations and quantities are outside the declared cohort."
+  - id: "sulzer-motor-repair"
+    type: "literature"
+    reference: "[Sulzer, completed workshop motor repair case](https://www.sulzer.com/en/shared/case-studies/mitigating-deadly-mining-risks)"
+    used_for: "First-party evidence for customer-furnished materials, performed workshop work, documented verification before repackaging and delivery; specialty-case data do not transfer to the declared cohort."
+  - id: "ghgp-product-allocation"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 8–9](https://ghgprotocol.org/product-standard)"
+    used_for: "Data quality, subdivision, physical burden allocation and disclosure of recycling approaches."
+  - id: "dupont-nomex-rotating-equipment"
+    type: "handbook"
+    reference: "[DuPont, Nomex papers and pressboards, printed pp. 12–13 (PDF p. 13 for rotating equipment)](https://www.dupont.com/content/dam/dupont/amer/us/en/safety/public/documents/en/NA_ES_K17461-1_Setting_the_Standard.pdf#page=13)"
+    used_for: "Identifies Type 410 aromatic polyamide insulating paper and its use as a motor slot liner. Conditioned on actual verified material and issue records."
+  - id: "easa-aemt-retained-core-2021"
+    type: "handbook"
+    reference: "[EASA and AEMT, Good Practice Guide to Maintain Motor Efficiency, 2021, §§3.3–3.4 and 4.6](https://www.theaemt.com/static/7e1eebd2-b565-49d7-912e2d2722eee4c5/Good-Practice-Gd-v1021-UK.pdf#page=21)"
+    used_for: "Evidence of retained-core removal and cleanup, residual slot insulation and impregnation or cure as documented stages. No formulation, release factor or operating settings are transferred."
+  - id: "epa-stationary-sampling-2023"
+    type: "method_factor"
+    reference: "[US EPA, Method 1, Sample and Velocity Traverses for Stationary Sources, §§1–2](https://www.epa.gov/system/files/documents/2023-09/2023%20Final%20MS%20%20Method%201_0.pdf#page=1)"
+    used_for: "Supports checking applicability and representative flow and pollutant observations at an actual duct or stack."
+  - id: "ipcc-stationary-combustion"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Vol. 2, Ch. 2, §2.3](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf)"
+    used_for: "Conditional source-matched stationary fuel combustion methods where the actual installed equipment qualifies."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:62370fa7ee86119d5e7f14981aac92d1a3a3fc65c03fcd1cc0b0d3816c21a55f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7784"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7784
+          line: 60
+          column: 1
+        end:
+          offset: 11102
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified failed customer-owned conventional industrial AC motor enters provider custody under a qualifying paid repair order or an intake record subsequently linked to that order. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Same-core restoration by workshop stator rewinding, with integral documented verification and accepted return of the original motor |\n| recursive_input_rule | Record motor custody and its original configuration without recursing into its manufacture or prior use. Link new replacement materials on actual consumed amounts regardless of who supplied them. Record each subcontracted stage once through a complete linked dataset or through attributable direct activity records. |\n| upstream_dataset_requirement | Use compatible providers for the evidenced metered power supply, consumed materials and packaging, covered freight, and waste carriage and treatment following first custody transfer. Disclose incompatible or missing links and the receiving point for each waste. |\n| disclosure | Declare gate locations and periods, service and asset eligibility, cohort and acceptance rule, included offsite work and transit, allocation drivers, unresolved meter shares, departures from the route, and the treatment boundary and evidenced fate of each residue. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `custody_and_terminal_gate` | motor_rewind | Include provider-arranged road legs where responsibility is documented, intake, repair-linked inspection, actual fault correction and ancillary resource use, agreed verification, handback packaging and authorized acceptance. Where customer transport is independent, use workshop receipt and collection as the respective custody boundaries and disclose the excluded legs. | lakeland-motor-itb; portland-motor-rfp; mandc-stator-repair |\n| `same_job_and_subcontract` | motor_rewind | Include repeat work, parts, verification and transport before successful handback under the same root job. Map each subcontracted event to a distinct site and record span. When a linked process already covers its materials, utility, waste or transit, use that process once and remove the overlapping direct quantities from the foreground. | lakeland-motor-itb; sulzer-motor-repair; ghgp-product-allocation |\n| `physical_fates` | motor_rewind | Include on-site sorting, storage and management of attributable materials to first evidenced transfer. Use distinct linked activities for downstream waste transport and treatment. Track owner-returned residuals as custody transfers, disclosing destination and evidence coverage. Classify discarded streams by actual composition and transfer record. Record an unresolved quantity or destination as a gap. | ghgp-product-allocation |\n| `separate_service_and_use` | motor_rewind | Exclude the motor's prior manufacture, prior and subsequent use, driven equipment, site removal or installation, and independent certification. Classify a separately documented replacement, upgrade or standalone activity outside this profile. A repair and its integral verification remain one service. | unsd-cpc3-87152; lakeland-motor-itb; flint-motor-itb |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 8
+              column: 1
+            end:
+              offset: 311
+              line: 8
+              column: 59
+          text: "# Workshop stator rewinding of failed industrial AC motors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7784
+              line: 60
+              column: 1
+            end:
+              offset: 7805
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21746"
+      family: "allocation"
+      span:
+        start:
+          offset: 21746
+          line: 270
+          column: 1
+        end:
+          offset: 24104
+          line: 279
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | motor_rewind | Assign direct readings and job-specific quantities first. For the remaining metered pool use an interval-matched physical driver such as measured load multiplied by observed active time. Include every recipient of the shared pool, including failed, open and out-of-scope jobs. Reconcile measured totals with direct, allocated, outside-scope and unresolved shares. Disclose the treatment of evidenced idle loads. | ghgp-product-allocation |\n| `failed_orders` | motor_rewind | Attach pre-handback retries to their root repair. Keep terminal rejects, cancellations, unaccepted returns and open orders in a separate attempt account with quantities and disposition. Their direct burdens stay there. Report rates and burdens beside accepted-job results so that the acceptance selection is visible. A later repeat service needs an independently qualified new fault and root order to add an item; track same-fault returns after the first handback separately as warranty follow-up without a second item. | lakeland-motor-itb; ghgp-product-allocation |\n| `residual_fate_and_credit` | removed_insulated_copper, copper_wire_offcuts, cured_polyester_residue | Assign each fraction once to evidenced customer return, recovery, treatment or unresolved storage/fate. Receipts and ownership determine the physical classification; scrap proceeds alone do not establish a non-waste co-product. When evidence identifies a separate non-waste material output, disclose its grade, owner, market handoff and any method for partitioning a shared burden as a separately identified scenario under the study's allocation rules. Keep measured foreground quantities and report any revenue, avoided new motor or displaced primary copper scenario separately. | ghgp-product-allocation |\n| `consolidated_transit` | inbound_road_freight, outbound_road_freight | Prefer carrier activity for the consignment. For shared trips, reconcile each consignment mass and distance basis with the manifest and use a measured or evidenced capacity driver for allocating any remaining vehicle activity exactly once. Include empty running only when evidenced and absent from the linked provider factor. | lakeland-motor-itb; ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 8
+              column: 1
+            end:
+              offset: 311
+              line: 8
+              column: 59
+          text: "# Workshop stator rewinding of failed industrial AC motors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21746
+              line: 270
+              column: 1
+            end:
+              offset: 21786
+              line: 270
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35138"
+      family: "validation"
+      span:
+        start:
+          offset: 35138
+          line: 311
+          column: 1
+        end:
+          offset: 37505
+          line: 322
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | motor_rewind | Reject eligibility if the motor, initial documented fault, retained core, original duty, or paid repair cannot be established. Flag inseparable higher-scope work and independent testing. | unsd-cpc3-87152; lakeland-motor-itb; portland-motor-rfp |\n| `validate_accepted_service` | accepted_motor_rewind | Require the unique linked product output with 1 item and compatible reference support. Match asset and root order from intake to acceptance, successful verification and settled fee. Unaccepted and duplicate records contribute zero accepted count. | lakeland-motor-itb; lakeland-motor-award; flint-motor-itb |\n| `validate_metrology` | motor_rewind | Require finite nonnegative quantities, coherent own units and a positive accepted denominator. Reconcile phases, all shared pool recipients, measured totals and one occurrence of each covered road or subcontract event. Record missing evidence and uncertainty without substituting zero or nameplate energy. | ghgp-product-allocation |\n| `validate_residuals` | motor_rewind | Reconcile issued and removed material on their own bases, with declared tolerance supported by weighing uncertainty. Verify one evidenced fate per fraction, treatment coverage, compositional claims and any separate non-waste output. Flag unsupported copper credits or treating owner returns as both scrap and custody. | ghgp-product-allocation |\n| `validate_liner_and_releases` | Specific insulation, disposition and phase emissions | Require actual grade and form, verified issue or receipt and first documented fate for each separately reported liner mass. Match any emitted amount to actual job phase, species, control boundary and receiving compartment. Reconcile any shared release interval or contracted module to count each exchange once. Treat unsupported formulations, emissions and destinations as missing evidence. | dupont-nomex-rotating-equipment; easa-aemt-retained-core-2021; ghgp-product-allocation |\n| `validate_dataset_linkage` | motor_rewind | Flag absent service flow identity, unidentified material or incompatible provider units for dataset linking. A review or comparison based on incomplete coverage must disclose that limitation and the exchange affected. | ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 253
+              line: 8
+              column: 1
+            end:
+              offset: 311
+              line: 8
+              column: 59
+          text: "# Workshop stator rewinding of failed industrial AC motors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35138
+              line: 311
+              column: 1
+            end:
+              offset: 35160
+              line: 311
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "custody_and_terminal_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7784"
+      source_span:
+        start:
+          offset: 9292
+          line: 75
+          column: 1
+        end:
+          offset: 9773
+          line: 75
+          column: 482
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "same_job_and_subcontract"
+      identity_kind: "explicit"
+      unit_id: "normative_7784"
+      source_span:
+        start:
+          offset: 9774
+          line: 76
+          column: 1
+        end:
+          offset: 10227
+          line: 76
+          column: 454
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "physical_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7784"
+      source_span:
+        start:
+          offset: 10228
+          line: 77
+          column: 1
+        end:
+          offset: 10695
+          line: 77
+          column: 468
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "separate_service_and_use"
+      identity_kind: "explicit"
+      unit_id: "normative_7784"
+      source_span:
+        start:
+          offset: 10696
+          line: 78
+          column: 1
+        end:
+          offset: 11100
+          line: 78
+          column: 405
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_before_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_21746"
+      source_span:
+        start:
+          offset: 21859
+          line: 274
+          column: 1
+        end:
+          offset: 22340
+          line: 274
+          column: 482
+    - pointer: "/allocation_rules/1"
+      rule_id: "failed_orders"
+      identity_kind: "explicit"
+      unit_id: "normative_21746"
+      source_span:
+        start:
+          offset: 22341
+          line: 275
+          column: 1
+        end:
+          offset: 22943
+          line: 275
+          column: 603
+    - pointer: "/allocation_rules/2"
+      rule_id: "residual_fate_and_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_21746"
+      source_span:
+        start:
+          offset: 22944
+          line: 276
+          column: 1
+        end:
+          offset: 23655
+          line: 276
+          column: 712
+    - pointer: "/allocation_rules/3"
+      rule_id: "consolidated_transit"
+      identity_kind: "explicit"
+      unit_id: "normative_21746"
+      source_span:
+        start:
+          offset: 23656
+          line: 277
+          column: 1
+        end:
+          offset: 24102
+          line: 277
+          column: 447
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route"
+      identity_kind: "explicit"
+      unit_id: "normative_35138"
+      source_span:
+        start:
+          offset: 35233
+          line: 315
+          column: 1
+        end:
+          offset: 35515
+          line: 315
+          column: 283
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_accepted_service"
+      identity_kind: "explicit"
+      unit_id: "normative_35138"
+      source_span:
+        start:
+          offset: 35516
+          line: 316
+          column: 1
+        end:
+          offset: 35880
+          line: 316
+          column: 365
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_metrology"
+      identity_kind: "explicit"
+      unit_id: "normative_35138"
+      source_span:
+        start:
+          offset: 35881
+          line: 317
+          column: 1
+        end:
+          offset: 36254
+          line: 317
+          column: 374
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_35138"
+      source_span:
+        start:
+          offset: 36255
+          line: 318
+          column: 1
+        end:
+          offset: 36640
+          line: 318
+          column: 386
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_liner_and_releases"
+      identity_kind: "explicit"
+      unit_id: "normative_35138"
+      source_span:
+        start:
+          offset: 36641
+          line: 319
+          column: 1
+        end:
+          offset: 37211
+          line: 319
+          column: 571
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_dataset_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_35138"
+      source_span:
+        start:
+          offset: 37212
+          line: 320
+          column: 1
+        end:
+          offset: 37503
+          line: 320
+          column: 292
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7784"
+      source_span:
+        start:
+          offset: 7784
+          line: 60
+          column: 1
+        end:
+          offset: 7805
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7784"
+      source_span:
+        start:
+          offset: 7833
+          line: 64
+          column: 1
+        end:
+          offset: 9219
+          line: 71
+          column: 282
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21746"
+      source_span:
+        start:
+          offset: 21746
+          line: 270
+          column: 1
+        end:
+          offset: 21786
+          line: 270
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35138"
+      source_span:
+        start:
+          offset: 35138
+          line: 311
+          column: 1
+        end:
+          offset: 35160
+          line: 311
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:62370fa7ee86119d5e7f14981aac92d1a3a3fc65c03fcd1cc0b0d3816c21a55f"
+  generated_content_sha256: "sha256:9022b9c0c62590f877f0ce39394f1bc5fa357f194a0373a85baa4fd7a8bb5c2b"

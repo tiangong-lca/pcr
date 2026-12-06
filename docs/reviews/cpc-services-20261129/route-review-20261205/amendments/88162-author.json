@@ -1,0 +1,77 @@
+{
+  "code": "88162",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/starch-and-starch-product-manufacturing-services",
+  "authorCommit": "af00bbeac6118aec3a9d609b52c962f8806189e5",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "fileSha256": {
+    "manifest.yaml": "b16c1521da39b07db40cee60ac0df0925f956996d273c42172b6ac3609b05167",
+    "pcr.en-US.md": "7dd6316b9a8e1ed6617075b8380119b6c5f90c7304473a9205c9658b1f638cc4",
+    "pcr.zh-CN.md": "6ae6ec19cf89c4b3d3234297b693b35750e66fed71a8bc80907ac18e042945fa",
+    "structured.yaml": "5eece19f1241ec2ec61b17b1373d25d8fc84630be67dbcb85fcf0f183cd021fe"
+  },
+  "sources": [
+    {
+      "id": "jrc-fdm-bref-2019",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf#page=623",
+      "locator": "§14.2.2 and Fig. 14.6, pp. 574–575; §§14.3.5.1–2 and Table 14.2, pp. 581–582",
+      "judgment": "Distinguishes starch dryer release monitoring from raw material preparation. The latter covers mixed source types, so no default flour emissions or transfer of values."
+    },
+    {
+      "id": "hb-wheat-flour-silo-filtration",
+      "url": "https://www.hb-technik.at/en/products/silo-systems/indoor-silo-angular-fluidized-bed",
+      "locator": "Technical data: storage content and filter type; Construction: silo cover",
+      "judgment": "First-party equipment supplier confirms wheat flour storage and optional air separation filters. No assumed arrangement, atmospheric transfer or facility emission quantity."
+    },
+    {
+      "id": "epa-ap42-natural-gas-combustion",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+      "locator": "AP-42 §1.4.3, §1.4.5 and Tables 1.4-1 and 1.4-2",
+      "judgment": "Identifies natural gas CH4, N2O, NOx, CO and CO2, and shows distinct equipment, load and control categories as well as standard volume factor units. Boiler/furnace factors need source matching and are not assigned by default to a foundry burner."
+    }
+  ],
+  "projection": {
+    "calculationRules": [
+      "flour_intake_dust_fate",
+      "onsite_gas_supply_balance",
+      "onsite_gas_release_load"
+    ],
+    "collectionProtocols": [
+      "record_flour_intake_dust",
+      "record_onsite_gas"
+    ],
+    "inventoryRows": [
+      "flour_intake_dust_to_air",
+      "captured_flour_dust_to_treatment",
+      "onsite_natural_gas",
+      "onsite_gas_fossil_co2",
+      "onsite_gas_methane",
+      "onsite_gas_nitrous_oxide"
+    ]
+  },
+  "evidenceGaps": [
+    "No qualifying site records for handling release or collector waste grade, resulting dust fraction and captured fate, actual onsite equipment and fuel composition, corresponding fuel or exhaust amounts, or quantity ranges.",
+    "Native flow search returned SUPABASE_OAUTH_LOGIN_REQUIRED for six candidate concepts."
+  ],
+  "reviewNotes": [
+    "JRC starch BREF and HB first-party equipment source support separate dry-intake handling sources and possible controls, without assigning outdoor emissions by default. Capture, waste, rework and shared dryer/loading stack independently reconciled.",
+    "The documented onsite heat alternative now accounts for actual gas supply vs burn and conditional fossil CO2, CH4 and N2O. Compatible basis actual factors only, no use of burner meter as burn before nonburn routes reconcile. Steam hierarchy and positive first-accepted as-released powder A preserve the scope."
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "88162-author-check.json",
+    "checkReceiptSha256": "d476f68b2fb2dfca97967c87e88d6cf435375753a68f4368f847406edf119333",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 44,
+      "performed": 83,
+      "skipped": 0
+    },
+    "warnings": 20,
+    "amountRangeWarnings": 20
+  }
+}

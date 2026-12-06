@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.wine-manufacturing-services
 title:
-  en-US: "Wine manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll winemaking from fresh white wine grapes to first bulk tank release"
+  zh-CN: "从鲜白葡萄到罐内首次放行的委托酿造服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,103 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88182"
     title: "Wine manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "CPC 3.0 88182 narrower subset for fee-based white wine conversion of customer-owned fresh white wine grapes into customer-owned still bulk white wine through first accepted tank release. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and decision references."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "The native Volume property and Units of volume group support the declared m3 basis. The service flow identity and its native compatibility require independent confirmation."
+  unresolved_quantity_evidence:
+    - "Collect matched actual site and lot records for net first-release volume and temperature, title and genealogy, energy, water, materials, stock, reject and residual fates, destination-specific wastewater and biogenic CO2 and ethanol emissions. No transferable consumption, loss, yield, emissions or recovery ranges are established for this service."
+    - "Actual covered burner, firing, fuel origin and measurements/factors, separately evidenced unburned-gas releases and native flow identity require matched site records; no site-specific intensity or range is retained. Actual in-boundary pre-fermentation sulfiting outlet, control and chemistry require site evidence. Historic EPA route description provides no transfer-ready release rate."
+  unresolved_inventory_flow_candidates:
+    - row_id: "white_grapes_in"
+      candidate: "Fresh white wine grapes"
+      rejection_reason: "Verify the fresh white wine grape input state and compatible net-mass property."
+    - row_id: "grid_electricity_in"
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the grid geography, supply voltage, origin and energy property used for this site."
+    - row_id: "municipal_wash_water_in"
+      candidate: "Municipal potable wash water"
+      rejection_reason: "Verify supplied municipal potable water by actual provider, geography and volume support."
+    - row_id: "natural_gas_in"
+      candidate: "Pipeline natural gas"
+      rejection_reason: "Verify pipeline gas at the actual geography and its heating-value energy basis."
+    - row_id: "dry_wine_yeast_in"
+      candidate: "Active dry wine yeast"
+      rejection_reason: "Verify the supplied dry wine-yeast preparation and mass property."
+    - row_id: "sodium_hydroxide_solution_in"
+      candidate: "Aqueous sodium hydroxide cleaning solution"
+      rejection_reason: "Verify aqueous sodium hydroxide concentration, product form, and supplied-solution mass support."
+    - row_id: "sulfur_dioxide_in"
+      candidate: "Food-grade sulfur dioxide"
+      rejection_reason: "Verify the actual supplied form of food-grade sulfur dioxide and compatible mass property."
+    - row_id: "completed_white_wine_service"
+      candidate: "Toll winemaking service for first accepted still bulk white wine"
+      rejection_reason: "Verify a dedicated toll service flow compatible with net accepted output volume independently of the wine material."
+    - row_id: "accepted_white_wine_custody_out"
+      candidate: "Accepted still bulk white wine"
+      rejection_reason: "Verify unpackaged still white wine material and support for the declared release volume basis."
+    - row_id: "offspec_white_wine_custody_out"
+      candidate: "Returned off-specification still bulk white wine"
+      rejection_reason: "Verify off-specification wine state, compatible volume and actual non-waste return."
+    - row_id: "pomace_coproduct_out"
+      candidate: "Accepted wet white grape pomace coproduct"
+      rejection_reason: "Verify the actual accepted wet pomace state, receiver specification and applicable mass property."
+    - row_id: "lees_coproduct_out"
+      candidate: "Accepted wet white wine fermentation lees coproduct"
+      rejection_reason: "Verify actual wet white-wine first-release racking lees, separate from sludge or other lees states."
+    - row_id: "pomace_waste_out"
+      candidate: "Discarded wet white grape pomace"
+      rejection_reason: "Verify segregated wet white grape pomace waste and the applicable mass and treatment route."
+    - row_id: "lees_waste_out"
+      candidate: "Discarded wet white wine fermentation lees"
+      rejection_reason: "Verify separately removed wet white fermentation lees waste, including its actual residual state and destination."
+    - row_id: "wine_reject_waste_out"
+      candidate: "Discarded off-specification bulk white wine"
+      rejection_reason: "Verify separately managed rejected wine waste, release state, liquid volume and recipient."
+    - row_id: "winery_wastewater_out"
+      candidate: "Untreated winery process wastewater to treatment"
+      rejection_reason: "Verify actual untreated wastewater composition, treatment transfer and compatible volume property."
+    - row_id: "fermentation_biogenic_co2_air"
+      candidate: "Biogenic carbon dioxide to air"
+      rejection_reason: "Verify a biogenic carbon dioxide emission to the actual air compartment with compatible mass support."
+    - row_id: "fermentation_ethanol_air"
+      candidate: "Ethanol to air"
+      rejection_reason: "Verify ethanol emissions to the actual air compartment with compatible mass support."
+    - row_id: "gas_combustion_fossil_co2_air"
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_biogenic_co2_air"
+      candidate: "Biogenic combustion carbon dioxide to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_ch4_air"
+      candidate: "Combustion methane to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_n2o_air"
+      candidate: "Combustion nitrous oxide to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_co_air"
+      candidate: "Combustion carbon monoxide to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_combustion_nox_air"
+      candidate: "Combustion nitrogen oxides as NO₂ to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "gas_unburned_ch4_air"
+      candidate: "Unburned gas methane to air"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."
+    - row_id: "sulfiting_so2_air"
+      candidate: "Sulfur dioxide to air from pre-fermentation addition"
+      rejection_reason: "Verify exact species, actual environmental air compartment, compatible mass basis and native identity on the evidenced source. No verified UUID is retained."

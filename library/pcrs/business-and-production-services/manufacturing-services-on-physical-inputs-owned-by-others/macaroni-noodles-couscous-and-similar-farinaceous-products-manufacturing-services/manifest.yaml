@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.macaroni-noodles-couscous-and-similar-farinaceous-products-manufacturing-services
 title:
-  en-US: "Macaroni, noodles, couscous and similar farinaceous products manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll extrusion and drying of bulk durum-semolina pasta"
+  zh-CN: "硬粒小麦粗粒粉散装干意面的挤压与干燥代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,64 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88166"
     title: "Macaroni, noodles, couscous and similar farinaceous products manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 88166 narrower subset for fee-based fixed-line extrusion and electrically heated drying of one plain, uncooked, unfilled bulk durum-semolina pasta format, under retained customer title through documented acceptance. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and their decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Confirm the native service output supports kg of accepted bulk pasta at measured release moisture and is distinct from the physical pasta product."
+  unresolved_quantity_evidence:
+    - "The classification and process sources provide no transferable service-cohort values or ranges for release moisture, material yield, energy, water, residue or emissions. Obtain site contract and lot evidence, measurements, responsibility and reconcile them before preparing a study dataset."
+    - "No plant records for escaped dry semolina dust, actual outdoor paths, post-control particle fractions or defensible emission range were supplied."
+  unresolved_inventory_flow_candidates:
+    - row_id: accepted_semolina
+      candidate: "Food-grade durum wheat semolina"
+      rejection_reason: "Confirm the mass-based product for the actual milled semolina grade, with the customer's ownership recorded separately."
+    - row_id: unchanged_semolina_return
+      candidate: "Unprocessed durum wheat semolina"
+      rejection_reason: "Confirm the returned semolina retains the intake grade and state before reusing any verified intake identity."
+    - row_id: kneading_water
+      candidate: "Supplied potable water"
+      rejection_reason: "Confirm the supplied potable water identity and the valid mass or volume support for the actual provider."
+    - row_id: discarded_wet_dough
+      candidate: "Durum-semolina dough waste"
+      rejection_reason: "Confirm wet durum dough waste for the actual treatment route, distinct from dry pasta rejects and authorized rework."
+    - row_id: dryer_water_vapor
+      candidate: "Water vapor to air"
+      rejection_reason: "Confirm the water-to-air elementary flow, actual compartment and relevance under the study method."
+    - row_id: discarded_dry_pasta
+      candidate: "Dried durum-semolina pasta waste"
+      rejection_reason: "Confirm dry pasta waste and actual treatment; separately verify any documented beneficial outlet."
+    - row_id: pasta_conversion_service_out
+      candidate: "Toll extrusion and drying service for bulk durum-semolina pasta"
+      rejection_reason: "Confirm a service-class flow that supports kg of accepted dried pasta at actual release moisture, distinct from goods custody."
+    - row_id: accepted_bulk_pasta
+      candidate: "Bulk dried durum-semolina pasta"
+      rejection_reason: "Confirm the plain, unfilled, uncooked, dried bulk product for the selected extruded shape and its mass property."
+    - row_id: grid_electricity
+      candidate: "Grid electricity"
+      rejection_reason: "Confirm the electricity used at the site and its geography, voltage and compatible energy support."
+    - row_id: cleanup_water
+      candidate: "Supplied potable water"
+      rejection_reason: "Confirm the supplied water identity and quantity support for the documented provider and use."
+    - row_id: discarded_semolina_dust
+      candidate: "Captured durum-semolina dust waste"
+      rejection_reason: "Confirm waste identity and receiver for captured semolina dust, excluding actual particulate released to air."
+    - row_id: semolina_particulate_to_air
+      candidate: "Filterable particulate matter to outdoor air"
+      rejection_reason: "Verify the source, actual release, particle fraction and matching native receiving-air flow and mass basis."
+    - row_id: cleanup_wastewater
+      candidate: "Pasta-line cleaning wastewater"
+      rejection_reason: "Confirm the site cleaning wastewater identity for the documented treatment and the compatible reported mass or volume."

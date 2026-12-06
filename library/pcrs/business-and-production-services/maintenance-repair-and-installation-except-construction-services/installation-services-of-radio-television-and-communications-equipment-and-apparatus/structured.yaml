@@ -1,10 +1,1090 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87340"
-  title: "Installation services of radio, television and communications equipment and apparatus"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-radio-television-and-communications-equipment-and-apparatus"
+  classification_refs: "CPC 3.0 87340 (narrower)"
+  covered_products: "Separately charged onsite physical installation and accepted local recording readiness of one previously procured customer-owned professional recording console in a prepared radio studio"
+  excluded_products: "Equipment supply, domestic playback, sound reinforcement, broadcast transmission and telephone installation, independently installed peripherals, permanent infrastructure or furniture provision, settings or software, network work, content production, training, operation, repair and subsequent removal"
+  representative_product: "One accepted service placing a customer-owned professional recording console at a prepared radio studio position and demonstrating local sound capture and playback"
+  production_route: "Documented service dispatch and staged asset → onsite placement and attachment at prepared interfaces → local sound capture and playback acceptance → custody handoff and residual disposition"
+  market_state: "One invoiced installation scope, with continued customer equipment ownership and a signed local acceptance record"
+functional_unit:
+  what: "Deliver one physically installed professional recording console ready for local sound recording at its prepared position in an existing radio studio"
+  how_much: "One accepted installation service for one uniquely identified customer-owned console"
+  how_well: "Customer or designated witness signs the physical placement and attachment result and a pass for capture through the console and playback of the resulting local test recording against agreed site criteria. The test asset and installed asset must match."
+  how_long_or_cycle: "One job from its service mobilization and staged-asset handover through signed acceptance of the same console. Record attributable return trips, pre-acceptance corrections and first documented handover of residuals even when their records close after acceptance."
+  reference_flow_link: "accepted_installation"
+system_boundary:
+  rules:
+    - rule_id: paid_installation_gate
+      applies_to: "console_installation"
+      rule: "Require a work order and invoice or equivalent documents proving a separately chargeable paid installation scope along with evidence of the customer's earlier procurement. Cross-reference that scope to the staged console and signed handoff. An equipment-sale bundle without a separable eligible service line or equivalent commercial record is outside the route."
+      source_ids:
+        - cloudland-console-installation
+        - noiz-installation-terms
+        - mcclure-tarleton-radio-2017
+        - ptni-studio-audio-tender-2018
+    - rule_id: staged_asset_custody
+      applies_to: "console_installation"
+      rule: "Record console and original kit custody at handover and acceptance by the same asset identity. Keep customer ownership throughout. Include incremental fixtures and device-side leads physically attributable to the job regardless of payer, including documented losses. Existing console production, equipment freight to staging, original kit manufacture, reusable tools and prepared supports stay outside this service."
+      source_ids:
+        - mcclure-tarleton-radio-2017
+        - ghg-product-standard
+    - rule_id: physical_work_and_acceptance
+      applies_to: "console_installation"
+      rule: "Include job-specific handling, any opening of the staged package, site movement, physical placement, device-side physical attachment at prepared interfaces, the witnessed local capture and playback check, pre-acceptance corrections on that console and cleanup. Record the test outcome and date as evidence. Separate routine use and all adjacent activities excluded in section 1."
+      source_ids:
+        - unsd-cpc3-87340
+        - tascam-model12-recording-console
+        - cd-consult-mtn-studio
+        - ptni-studio-audio-tender-2018
+    - rule_id: travel_and_power
+      applies_to: "console_installation"
+      rule: "Include job-attributable mobilization, revisit and return travel, and the direct or measured shared portion of onsite electricity used during handling, physical installation and the acceptance check. Keep general commuting, existing studio baseline operation and freight that brought the console to staging outside. Distinguish electricity paid by the customer from electricity already attributed in a provider record."
+      source_ids:
+        - noiz-installation-terms
+        - ghg-product-standard
+    - rule_id: residual_gate
+      applies_to: "console_installation"
+      rule: "Record only actual materials released by the service and their first documented transfer by stream. Record retained or returned items in custody, with no waste exchange. Link verified onward transport and actual treatment once, using transfer receipts and provider boundaries. Keep discarded original packaging waste from onsite opening distinguishable from manufacture of the original package."
+      source_ids:
+        - ghg-product-standard
+    - rule_id: provider_exclusivity
+      applies_to: "console_installation"
+      rule: "For a subcontracted stage, choose the direct activity inventory or one compatible provider dataset for the same boundary. For each trip similarly choose the activity-backed transport dataset or an explicit carrier inventory. Remove duplicate fuel, distance, utilities and treatment coverage, regardless of which party pays."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "A previously procured console is staged and identified by the customer. The existing radio recording studio has a prepared support position and usable local power and sound-recording interfaces. Covered service transport starts at attributable dispatch to perform this job."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Physical placement and accepted local recording readiness of one previously procured, customer-owned professional console at prepared interfaces under a distinguishable paid installation scope"
+  recursive_input_rule: "Apply provider_exclusivity to outsourced covered steps. Stop recursive service linking when it would import the same installation, trip or resource again."
+  upstream_dataset_requirement: "Link attributable service transport, incremental fixtures and device-side leads, measured electricity and the evidenced residual route. Record the staged customer's asset and original kit as custody facts. A broader model can link their production and delivery separately."
+  disclosure: "Declare ownership, fee and boundary evidence, prepared interfaces, recording mode and witnessed gate, attributable visits and utilities, fixture use, residual handovers, provider boundaries, closure period and gaps. Public records may use anonymized IDs and summarized test results."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted on-site installation of a radio studio recording console"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Site and job identifier"
+    - "console model"
+    - "asset identifier and recording function"
+    - "prepared support and existing local interfaces"
+    - "dated proof of prior customer ownership and separate installation charge"
+    - "stage handover and acceptance dates"
+    - "witnessed placement"
+    - "local recording and playback pass for the same asset"
+    - "treatment of shared resources"
+    - "rework and exclusions"
+    - "period and matched cohort counts"
+    - "residual destinations and unresolved data gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one service for the unique accepted job and console pair. Consolidate visits, attempts and retests. An unfinished or rejected job contributes no accepted service."
+  - id: measured_electricity
+    applies_to: "site_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Meter the attributable work and test window or integrate measured input power over actual operation. Keep original readings and the applicable electricity supply. Use 1 kWh = 3.6 MJ when required by the provider unit."
+  - id: net_mass
+    applies_to: "steel_mounting_screw, shielded_audio_lead, corrugated_cardboard_residual, steel_screw_residual, insulated_audio_lead_residual"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Record tared masses by physical stream. Where pieces are counted, convert using traceable measured net mass per piece of the same component or residual condition."
+  - id: vehicle_distance
+    applies_to: "diesel_service_van"
+    required_property_ref:
+      name: "Vehicle distance"
+      uuid: ""
+    required_unit: "vehicle-km"
+    rule: "Record each actual outward, intermediate and attributable return leg once. Convert a directly recorded total to the selected provider basis only with the required route or load evidence."
+process_map:
+  - id: console_installation
+    name: "Physical installation and local recording acceptance"
+    inclusion: "required"
+    inclusion_condition: "Separate paid installation scope, staged owner asset, prepared radio recording studio and signed same-console acceptance"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: console_installation
+    label: "Physical installation and local recording acceptance"
+    inputs:
+      product:
+        - row_id: site_electricity
+          role: "Site electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity attributable to the installer and local check, including electricity supplied by the customer."
+          amount:
+            expression: "Use the measured attributable energy for the covered activity window."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: steel_mounting_screw
+          role: "Incremental mounting screw"
+          name: "Steel mounting screw"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record steel mounting screws acquired for this job and installed or lost to the job. Record returned unused stock separately."
+          amount:
+            expression: "Measure net issued mass less undamaged returns and transfers to other jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: shielded_audio_lead
+          role: "Incremental console-side lead"
+          name: "Shielded copper audio lead"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include a new shielded copper audio lead when physically attributable at the console and supplied incrementally for the job."
+          amount:
+            expression: "Measure net issued lead mass less undamaged returns and transfers to other jobs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: diesel_service_van
+          role: "Diesel service van travel"
+          name: "Diesel light van road transport"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Use recorded attributable diesel service van distance only where a complete verified vehicle-operation dataset covers that leg's fuel supply, use and applicable direct exhaust. For a separately represented compatible diesel leg use the observed primary fuel and source-specific direct exchanges."
+          amount:
+            expression: "Use documented trip distance and the eligible share, with outward, intermediate and return legs assessed once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: diesel_service_van_fuel
+          role: "Road diesel for separately represented service van"
+          name: "Road diesel for separately represented service van"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use actual road diesel recorded for the separate activity path of the covered service van. Verify grade and blend at supply and reconcile actual burn, evidenced attributable unburned losses and unused returns. A verified full-activity dataset represents its matching covered fuel and emissions."
+          amount:
+            expression: "Attributable litres actually burned plus verified attributable unburned losses, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_installation
+          role: "Accepted installation service"
+          name: "Accepted on-site installation of a radio studio recording console"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "An accepted installation on the same customer console delivers one service and leaves the physical asset in the customer's ownership."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-87340
+                - cloudland-console-installation
+                - ptni-studio-audio-tender-2018
+            ranges: []
+      waste:
+        - row_id: corrugated_cardboard_residual
+          role: "Discarded corrugated packaging"
+          name: "Waste corrugated cardboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only corrugated cardboard discarded during this installation. Reusable packaging returned to its owner remains in the custody record."
+          amount:
+            expression: "Record tared net mass for the evidenced receiving route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: steel_screw_residual
+          role: "Discarded steel screws"
+          name: "Waste steel mounting screw"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only screws lost from useful stock and physically transferred as waste after covered work or rework."
+          amount:
+            expression: "Measure net discarded screw mass and reconcile it to the fixture ledger."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: insulated_audio_lead_residual
+          role: "Discarded insulated lead"
+          name: "Waste insulated copper audio lead"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only insulated copper audio lead discarded as a consequence of covered work or rework. Keep it as a composite stream where the receiving party accepts it intact."
+          amount:
+            expression: "Measure tared net mass and reconcile the documented receiving route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        - row_id: van_fossil_co2
+          role: "Fossil carbon dioxide from road tailpipe to air"
+          name: "Fossil carbon dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the fossil share of the actual fuel carbon or a compatible origin-resolved measurement. Preserve supported total CO2 and disclose any unresolved origin split."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: van_methane
+          role: "Methane from road tailpipe to air"
+          name: "Methane from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: van_nitrous_oxide
+          role: "Nitrous oxide from road tailpipe to air"
+          name: "Nitrous oxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: van_biogenic_co2
+          role: "Biogenic carbon dioxide from road tailpipe to air"
+          name: "Biogenic carbon dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the documented biogenic carbon content of the actual burned fuel blend, such as biodiesel in the verified diesel blend, or a compatible origin-resolved measurement. Keep the fossil share separate."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: van_carbon_monoxide
+          role: "Carbon monoxide from road tailpipe to air"
+          name: "Carbon monoxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured or calculated CO mass matched to the attributable vehicle and operating phases."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: van_nox
+          role: "Nitrogen oxides from road tailpipe to air"
+          name: "Nitrogen oxides from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: van_exhaust_pm25
+          role: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+          name: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: van_sulfur_dioxide
+          role: "Sulfur dioxide from road tailpipe to air"
+          name: "Sulfur dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-road-fuel-sulfur
+            ranges: []
+allocation_rules:
+  - rule_id: one_service_output
+    applies_to: "console_installation"
+    rule: "The accepted installation is the only service output. Continued customer ownership and return or handoff of the physical console and its kit are custody facts. Do not allocate by console price, mass, number of channels or contract amount. Account for waste treatment under the named route and disclose the recycling convention. Do not add a default avoided-production credit."
+    source_ids:
+      - mcclure-tarleton-radio-2017
+      - ghg-product-standard
+  - rule_id: trace_shared_activity
+    applies_to: "console_installation"
+    rule: "Use direct measurement or subdivide jobs first. For unavoidable shared electricity use measured equipment energy or logged operation intervals with measured comparable power; preserve the baseline and reconcile the driver across all users of the meter. For shared travel attribute dedicated legs directly and allocate an indivisible common leg by documented job-caused travel, or by onsite job hours where jobs jointly caused the leg and no distance distinction is supportable. Include excluded jobs in the shared driver population. Omit a shared-resource estimate from a completed dataset when the causality or denominator cannot be verified, and carry that resource as an incomplete item."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: cohort_and_rework
+    applies_to: "console_installation"
+    rule: "Assign failed attempts before acceptance, replaced fixtures and repeat visits to the original eligible job when that job ultimately passes. Keep open jobs and standalone later work outside the closed cohort. In a representative service dataset, include the attributable burdens of comparable terminally unsuccessful jobs within the same closed cohort and give them zero accepted output; disclose their counts and run a sensitivity with those burdens shown separately. A single-job dataset must account for the accepted job's full history and keeps unmatched failures outside its claim."
+    source_ids:
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job_gate
+      process_id: "console_installation"
+      flow_role: "Paid scope, custody and accepted output count"
+      record_type: "Work order, invoice, asset register and signed acceptance"
+      raw_fields: "Job and asset IDs, prior purchase date, paid line and scope, support/interface state, recording function, placement and capture/playback pass, handoff date and status"
+      collection_method: "Reconcile commercial, custody and witness records for the same console. Record dates and result without retaining recordings or technical settings in the dataset."
+      unit: "item"
+      frequency: "Every job and attempt"
+      temporal_coverage: "Service dispatch to final accepted or terminal disposition date"
+      site_scope: "Defined provider and eligible studio sites"
+      aggregation_rule: "Count each unique accepted job and console once. Keep outcomes for other closed jobs separately."
+      quality_evidence: "Linked order, prior purchase or ownership evidence and witness sign-off"
+    - protocol_id: cp_visits
+      process_id: "console_installation"
+      flow_role: "Service transport activity"
+      record_type: "Dispatch and trip register"
+      raw_fields: "Job, visit, date, vehicle class, leg ID, distance, stop attribution, work hours and provider coverage"
+      collection_method: "Cross-check route log or odometer and visit record for each installer trip. Record measurable activity even where transport is outsourced. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed."
+      unit: "vehicle-km, fuel L and released mass kg"
+      frequency: "Each leg"
+      temporal_coverage: "Attributable dispatch through attributable returns"
+      site_scope: "Routes servicing the covered sites"
+      aggregation_rule: "Subdivide direct legs and apply the supported common-leg share to each leg once."
+      quality_evidence: "Trip or provider record and complete attribution ledger"
+    - protocol_id: cp_site_energy
+      process_id: "console_installation"
+      flow_role: "Job and test electricity"
+      record_type: "Meter and activity interval ledger"
+      raw_fields: "Job and meter IDs, supply and payer, start/end readings, attributable runtime, measured power, shared allocation driver and standby baseline"
+      collection_method: "Match meter readings or integrate measured input power over logged installation and test intervals. Separate unrelated metered loads. Match installation handling and tools and the witnessed local capture and playback check to their own observed electricity intervals. Include measured external recorder draw only for the covered check and once within the actual meter hierarchy. Keep existing recording media in custody and later studio use outside the check window."
+      unit: "kWh"
+      frequency: "Each covered work or test interval"
+      temporal_coverage: "Physical work and local check including attributable rework"
+      site_scope: "Included workstation and shared meters"
+      aggregation_rule: "Sum attributable intervals over the matched jobs and reconcile all shares to the measured total less excluded baseline."
+      quality_evidence: "Calibrated or verified meter and time record"
+    - protocol_id: cp_fittings
+      process_id: "console_installation"
+      flow_role: "Consumed device-side materials"
+      record_type: "Issue, return and actual mass ledger"
+      raw_fields: "Job and material IDs, supply origin, issue count and mass, installed mass, discarded mass, returns, transfers and measured net mass per piece"
+      collection_method: "Weigh net streams or match counted pieces to measured net unit mass of the same component. Reconcile job-issued material to actual dispositions."
+      unit: "kg"
+      frequency: "Each issue, replacement or return"
+      temporal_coverage: "Job issue to custody closure"
+      site_scope: "Covered job stock and prepared console position"
+      aggregation_rule: "Total net affected material by actual physical stream after excluding returns and unrelated transfers."
+      quality_evidence: "Quantity worksheets, issue slips, tared mass and handback records"
+    - protocol_id: cp_residuals
+      process_id: "console_installation"
+      flow_role: "Actual residual and treatment evidence"
+      record_type: "Waste transfer and custody ledger"
+      raw_fields: "Job, stream, tared mass, initial custodian and transfer date, onward transport, receiving destination, treatment and provider overlap"
+      collection_method: "Match onsite weighing and custody entries to receipts and treatment evidence. Distinguish reused or returned material."
+      unit: "kg"
+      frequency: "Every transfer"
+      temporal_coverage: "Job generation through verified first handover and linked downstream fate"
+      site_scope: "Site, hauler and receiving facility"
+      aggregation_rule: "Sum net residual by stream and matched job, with one receiving route per mass fraction."
+      quality_evidence: "Net weigh record, receiving receipt and fate document"
+    - protocol_id: cp_cohort
+      process_id: "console_installation"
+      flow_role: "Matched population and rework completeness"
+      record_type: "Site job register and closure reconciliation"
+      raw_fields: "Site and period, eligibility, job and asset IDs, status, attempt IDs, allocation totals and closure dates"
+      collection_method: "Link every included amount to a closed eligible job or documented shared ledger. Reconcile unfinished jobs and terminal failures separately."
+      unit: "item"
+      frequency: "Once per dataset and after corrections"
+      temporal_coverage: "Declared closure period and full linked job history"
+      site_scope: "Defined comparable console class, work scope, provider and site domain"
+      aggregation_rule: "Match accepted counts and attributed resource totals to the same closed population."
+      quality_evidence: "Dated population extract and reconciliation sign-off"
+  calculation_rules:
+    - id: count_accepted
+      applies_to: "accepted_installation"
+      rule: "N is the distinct count of accepted job and console pairs supported by the recorded paid and physical gates. One successful job has N = 1. A closed unsuccessful job contributes zero outputs."
+      inputs:
+        - cp_job_gate
+        - cp_cohort
+      output: "N accepted items"
+      source_ids:
+        - unsd-cpc3-87340
+        - ptni-studio-audio-tender-2018
+    - id: share_resources
+      applies_to: "site_electricity, diesel_service_van"
+      rule: "Directly measured attributable amounts are assigned once. For a truly shared remainder, multiply the compatible total by the job driver divided by the measured sum over all participating jobs. Keep missing or zero driver totals unresolved and disclose the cause."
+      inputs:
+        - cp_visits
+        - cp_site_energy
+        - cp_cohort
+      output: "Attributed energy and travel by job and stream"
+      source_ids:
+        - ghg-product-standard
+    - id: reconcile_fittings
+      applies_to: "steel_mounting_screw, shielded_audio_lead, steel_screw_residual, insulated_audio_lead_residual"
+      rule: "For each incremental fitting stream, issued mass equals retained installed mass plus recoverable returns or transfers plus discarded mass and any explained discrepancy. Subtract undamaged returns and unrelated transfers from issued mass to obtain job-attributable material use. Track original kit dispositions separately."
+      inputs:
+        - cp_fittings
+        - cp_residuals
+      output: "Net material input, discarded mass and documented discrepancy"
+      source_ids:
+        - ghg-product-standard
+    - id: calculate_explicit_van_exhaust
+      applies_to: "van_fossil_co2, van_methane, van_nitrous_oxide, van_biogenic_co2, van_carbon_monoxide, van_nox, van_exhaust_pm25, van_sulfur_dioxide"
+      rule: "For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence."
+      inputs:
+        - cp_visits
+        - "actual attributable named diesel and road duty"
+        - "measured release or matched species factor"
+        - "verified coverage"
+      output: "Attributable kg by species and actual air compartment before one division by N"
+      source_ids:
+        - epa-mobile-combustion-2023
+        - epa-moves6-road
+        - epa-road-fuel-sulfur
+    - id: normalize_service
+      applies_to: "all inventory rows"
+      rule: "For each compatible stream, sum all attributable amounts over the declared closed cohort including linked rework and eligible terminal failures. Divide the stream total by N for one accepted reference flow. For a single accepted job N = 1 and the stream total covers the full history of that job. A missing or zero N leaves a data gap and produces no normalized dataset."
+      inputs:
+        - cp_cohort
+        - cp_job_gate
+        - cp_visits
+        - cp_site_energy
+        - cp_fittings
+        - cp_residuals
+        - N
+      output: "Amount per reference flow"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_job_identity
+      applies_to: "accepted_installation"
+      requirement: "Match earlier customer ownership, separable paid scope, the asset handed over and the physically installed console accepted after a local recording and playback check."
+      evidence: "Linked asset register, order and invoice, dated acceptance record and matched IDs"
+    - id: dq_matched_population
+      applies_to: "console_installation"
+      requirement: "Match numerators and accepted denominator by the declared eligibility, site, period and closure status. Reconcile rework to its original job, even where activity occurred outside the closure period."
+      evidence: "Job register, issue and visit IDs, accepted and terminally unsuccessful counts"
+    - id: dq_activity_and_fate
+      applies_to: "console_installation"
+      requirement: "Use primary job data for materials, energy, trips and residues. Cite meter checks, method, mass and first receipt. Mark provider fallback or missing fate, disclose sensitivity to shared-resource allocation and avoid duplicate linked coverage."
+      evidence: "Meter, route and mass records, transfer receipts and provider coverage reconciliation"
+    - id: dq_positive_claim
+      applies_to: "console_installation"
+      requirement: "Keep demonstrated absence, unmeasured activity and quantified use distinct. Declare site and time representativeness and any missing quantities, identities or provider links. These sources supply no transferable foreground quantity ranges."
+      evidence: "Stream completeness matrix, sampling documentation and gap register"
+validation_rules:
+  - rule_id: validate_eligible_gate
+    applies_to: "accepted_installation"
+    rule: "Reject the reference claim when evidence does not establish the same pre-owned console, distinct charged scope, prepared studio, witnessed physical placement and local capture/playback acceptance. A supply invoice, powered-on check, playback-only check or whole-studio commissioning certificate without a matched local gate is insufficient."
+    source_ids:
+      - unsd-cpc3-87340
+      - mcclure-tarleton-radio-2017
+      - noiz-installation-terms
+      - ptni-studio-audio-tender-2018
+  - rule_id: validate_denominator
+    applies_to: "console_installation"
+    rule: "Reproduce N from unique accepted pairs and reconcile each numerator, all repeat visits, the shared-driver population and closure record. Reject duplication of jobs or tests in N and normalization by invoice count, device mass or worker hours. For zero accepted jobs withhold a reference-based dataset."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: validate_exchanges
+    applies_to: "console_installation"
+    rule: "Reconcile net issued, returned, installed and discarded fitting amounts with custody records. Trace each electricity interval, trip and residual leg or treatment to one direct or linked inventory. Record unmeasured material or missing provider/UUID identity as incomplete, and substantiate actual absence before using zero."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: validate_van_and_check_sources
+    applies_to: "Explicit diesel travel and local check"
+    rule: "Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Match actual transport representation to the same allocated trip legs. Keep the measured tool or recorder activity within the observed same-console local check. A device's rated power or recording specification supplies no measured resource or new media use."
+    source_ids:
+      - epa-mobile-combustion-2023
+      - epa-moves6-road
+      - epa-road-fuel-sulfur
+      - tascam-model12-recording-console
+  - rule_id: validate_use
+    applies_to: "console_installation"
+    rule: "Verify site and time coverage, matched local gate, paid scope, transport, electricity, rework, and known residual destinations before downstream comparison. Flag unresolved material gaps or differences in scope and representativeness for review and withhold a comparable result until resolved."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Installation-service input in a broader professional studio equipment or facility study"
+  allowed_use: "Represent one comparable separately paid, accepted physical installation of a previously procured, customer-owned professional recording console at an already prepared radio studio using the same recording and handoff boundary"
+  excluded_use: "Complete console manufacture and use, original equipment delivery, whole-studio refurbishment, broadcasting transmission, content production, software or networking, repair and installation routes that cannot separate the local console scope"
+  required_metadata: "Site or representative studio class and region, reporting period, recording-function basis, prepared interfaces, ownership and charge evidence, handoff criteria and status, included visits, units, provider boundaries, cohort and reference-flow status"
+  required_quality_disclosure: "Primary or proxy coverage, accepted and failed population, rework, meter method and shared driver, travel modes and attribution, material reconciliation, residual routes, unresolved exchanges and comparative limitations"
+  update_trigger: "Changed device recording role, installation or acceptance scope, asset ownership terms, usual travel or utility model, material/residual route, or stronger site evidence"
+data_sources:
+  - id: "unsd-cpc3-87340"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, pp. 470–472](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=472)"
+    used_for: "Distinguishes physical non-construction installation and defines the sound-recording apparatus inclusion."
+  - id: "tascam-model12-recording-console"
+    type: "handbook"
+    reference: "[TASCAM Model 12 Multitrack Recording Console, product specification](https://cf.tascam.com/wp-content/uploads/downloads/products/tascam/model_12/model-12_e-spec_om_vd.pdf)"
+    used_for: "Manufacturer example of a console with actual local recording and playback functions, not a fixture or utility quantity source."
+  - id: "cloudland-console-installation"
+    type: "literature"
+    reference: "[Cloudland Music and Audio, Technical Services](https://www.cloudlandrecordingstudio.com/technicalservices)"
+    used_for: "Direct offered and quoted recording-console installation, distinguished from wider studio integration and console repair."
+  - id: "noiz-installation-costing"
+    type: "literature"
+    reference: "[Noiz Electronics, Project Planning, Installation and Refurbishment](https://www.noiz-electronics.com/installation.html)"
+    used_for: "Provider describes project-specific installation costing and recording studio work."
+  - id: "noiz-installation-terms"
+    type: "literature"
+    reference: "[Noiz Electronics, Terms and Conditions, Installations and Procurement](https://www.noiz-electronics.com/terms.html)"
+    used_for: "Commercial terms link installation charges, satisfactory completion and handover evidence, with charges also possible for equipment supplied."
+  - id: "mcclure-tarleton-radio-2017"
+    type: "literature"
+    reference: "[Justin McClure, Logitek Launches University Into Digital Age, Radio World, July 5, 2017, p. 22](https://www.worldradiohistory.com/Archive-All-BC-Engineering/Radio-World-Modern/2017/Radio-World-2017-07-05.pdf)"
+    used_for: "Installer firsthand account of completed radio console installation on separately pre-purchased university equipment within a larger project."
+  - id: "cd-consult-mtn-studio"
+    type: "literature"
+    reference: "[CD Consult Africa, MTN Yellow Studio project](https://www.cdconsultafrica.com/case-studies/mtn-yellow-studio)"
+    used_for: "Contractor identifies physical console installation as a completed activity in a wider turnkey studio delivery."
+  - id: "ptni-studio-audio-tender-2018"
+    type: "official_guidance"
+    reference: "[People's Television Network, ITB 2018-0044, Mindanao Hub studio Part A and Part C, schedule items 63–64](https://ptni.gov.ph/wp-content/uploads/2018/11/BID-DOCUMENT-ITB-NO.-2018-0044-TWO-STUDIO-AUDIO-SYSTEM.pdf)"
+    used_for: "Public tender distinguishes equipment and wider installation/integration and commissioning lots, includes reuse of an existing system, and specifies purchaser test and acceptance. Its bundled scope gives no paid fee for a qualifying single-console job."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI/WBCSD GHG Protocol Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6, 8, 9 and 13](https://ghgprotocol.org/product-standard)"
+    used_for: "Service boundary discipline, primary activity data, allocation, data quality and transparent reporting."
+  - id: "epa-mobile-combustion-2023"
+    type: "method_factor"
+    reference: "[US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O."
+  - id: "epa-moves6-road"
+    type: "method_factor"
+    reference: "[US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear."
+  - id: "epa-road-fuel-sulfur"
+    type: "method_factor"
+    reference: "[US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112)"
+    used_for: "On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:97dd094cd25698ed4ef872fa93d6686a753172d87cb431d1caa78994562275e9"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7939"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7939
+          line: 60
+          column: 1
+        end:
+          offset: 12444
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A previously procured console is staged and identified by the customer. The existing radio recording studio has a prepared support position and usable local power and sound-recording interfaces. Covered service transport starts at attributable dispatch to perform this job. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Physical placement and accepted local recording readiness of one previously procured, customer-owned professional console at prepared interfaces under a distinguishable paid installation scope |\n| recursive_input_rule | Apply `provider_exclusivity` to outsourced covered steps. Stop recursive service linking when it would import the same installation, trip or resource again. |\n| upstream_dataset_requirement | Link attributable service transport, incremental fixtures and device-side leads, measured electricity and the evidenced residual route. Record the staged customer's asset and original kit as custody facts. A broader model can link their production and delivery separately. |\n| disclosure | Declare ownership, fee and boundary evidence, prepared interfaces, recording mode and witnessed gate, attributable visits and utilities, fixture use, residual handovers, provider boundaries, closure period and gaps. Public records may use anonymized IDs and summarized test results. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `paid_installation_gate` | console_installation | Require a work order and invoice or equivalent documents proving a separately chargeable paid installation scope along with evidence of the customer's earlier procurement. Cross-reference that scope to the staged console and signed handoff. An equipment-sale bundle without a separable eligible service line or equivalent commercial record is outside the route. | cloudland-console-installation; noiz-installation-terms; mcclure-tarleton-radio-2017; ptni-studio-audio-tender-2018 |\n| `staged_asset_custody` | console_installation | Record console and original kit custody at handover and acceptance by the same asset identity. Keep customer ownership throughout. Include incremental fixtures and device-side leads physically attributable to the job regardless of payer, including documented losses. Existing console production, equipment freight to staging, original kit manufacture, reusable tools and prepared supports stay outside this service. | mcclure-tarleton-radio-2017; ghg-product-standard |\n| `physical_work_and_acceptance` | console_installation | Include job-specific handling, any opening of the staged package, site movement, physical placement, device-side physical attachment at prepared interfaces, the witnessed local capture and playback check, pre-acceptance corrections on that console and cleanup. Record the test outcome and date as evidence. Separate routine use and all adjacent activities excluded in section 1. | unsd-cpc3-87340; tascam-model12-recording-console; cd-consult-mtn-studio; ptni-studio-audio-tender-2018 |\n| `travel_and_power` | console_installation | Include job-attributable mobilization, revisit and return travel, and the direct or measured shared portion of onsite electricity used during handling, physical installation and the acceptance check. Keep general commuting, existing studio baseline operation and freight that brought the console to staging outside. Distinguish electricity paid by the customer from electricity already attributed in a provider record. | noiz-installation-terms; ghg-product-standard |\n| `residual_gate` | console_installation | Record only actual materials released by the service and their first documented transfer by stream. Record retained or returned items in custody, with no waste exchange. Link verified onward transport and actual treatment once, using transfer receipts and provider boundaries. Keep discarded original packaging waste from onsite opening distinguishable from manufacture of the original package. | ghg-product-standard |\n| `provider_exclusivity` | console_installation | For a subcontracted stage, choose the direct activity inventory or one compatible provider dataset for the same boundary. For each trip similarly choose the activity-backed transport dataset or an explicit carrier inventory. Remove duplicate fuel, distance, utilities and treatment coverage, regardless of which party pays. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 59
+          text: "# On-site installation of a radio studio recording console"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7939
+              line: 60
+              column: 1
+            end:
+              offset: 7960
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24892"
+      family: "allocation"
+      span:
+        start:
+          offset: 24892
+          line: 344
+          column: 1
+        end:
+          offset: 26909
+          line: 352
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `one_service_output` | console_installation | The accepted installation is the only service output. Continued customer ownership and return or handoff of the physical console and its kit are custody facts. Do not allocate by console price, mass, number of channels or contract amount. Account for waste treatment under the named route and disclose the recycling convention. Do not add a default avoided-production credit. | mcclure-tarleton-radio-2017; ghg-product-standard |\n| `trace_shared_activity` | console_installation | Use direct measurement or subdivide jobs first. For unavoidable shared electricity use measured equipment energy or logged operation intervals with measured comparable power; preserve the baseline and reconcile the driver across all users of the meter. For shared travel attribute dedicated legs directly and allocate an indivisible common leg by documented job-caused travel, or by onsite job hours where jobs jointly caused the leg and no distance distinction is supportable. Include excluded jobs in the shared driver population. Omit a shared-resource estimate from a completed dataset when the causality or denominator cannot be verified, and carry that resource as an incomplete item. | ghg-product-standard |\n| `cohort_and_rework` | console_installation | Assign failed attempts before acceptance, replaced fixtures and repeat visits to the original eligible job when that job ultimately passes. Keep open jobs and standalone later work outside the closed cohort. In a representative service dataset, include the attributable burdens of comparable terminally unsuccessful jobs within the same closed cohort and give them zero accepted output; disclose their counts and run a sensitivity with those burdens shown separately. A single-job dataset must account for the accepted job's full history and keeps unmatched failures outside its claim. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 59
+          text: "# On-site installation of a radio studio recording console"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24892
+              line: 344
+              column: 1
+            end:
+              offset: 24932
+              line: 344
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37021"
+      family: "validation"
+      span:
+        start:
+          offset: 37021
+          line: 386
+          column: 1
+        end:
+          offset: 39461
+          line: 396
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_gate` | accepted_installation | Reject the reference claim when evidence does not establish the same pre-owned console, distinct charged scope, prepared studio, witnessed physical placement and local capture/playback acceptance. A supply invoice, powered-on check, playback-only check or whole-studio commissioning certificate without a matched local gate is insufficient. | unsd-cpc3-87340; mcclure-tarleton-radio-2017; noiz-installation-terms; ptni-studio-audio-tender-2018 |\n| `validate_denominator` | console_installation | Reproduce N from unique accepted pairs and reconcile each numerator, all repeat visits, the shared-driver population and closure record. Reject duplication of jobs or tests in N and normalization by invoice count, device mass or worker hours. For zero accepted jobs withhold a reference-based dataset. | ghg-product-standard |\n| `validate_exchanges` | console_installation | Reconcile net issued, returned, installed and discarded fitting amounts with custody records. Trace each electricity interval, trip and residual leg or treatment to one direct or linked inventory. Record unmeasured material or missing provider/UUID identity as incomplete, and substantiate actual absence before using zero. | ghg-product-standard |\n| `validate_van_and_check_sources` | Explicit diesel travel and local check | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Match actual transport representation to the same allocated trip legs. Keep the measured tool or recorder activity within the observed same-console local check. A device's rated power or recording specification supplies no measured resource or new media use. | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur; tascam-model12-recording-console |\n| `validate_use` | console_installation | Verify site and time coverage, matched local gate, paid scope, transport, electricity, rework, and known residual destinations before downstream comparison. Flag unresolved material gaps or differences in scope and representativeness for review and withhold a comparable result until resolved. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 8
+              column: 1
+            end:
+              offset: 320
+              line: 8
+              column: 59
+          text: "# On-site installation of a radio studio recording console"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37021
+              line: 386
+              column: 1
+            end:
+              offset: 37043
+              line: 386
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "paid_installation_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7939"
+      source_span:
+        start:
+          offset: 9467
+          line: 75
+          column: 1
+        end:
+          offset: 10000
+          line: 75
+          column: 534
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "staged_asset_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7939"
+      source_span:
+        start:
+          offset: 10001
+          line: 76
+          column: 1
+        end:
+          offset: 10520
+          line: 76
+          column: 520
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "physical_work_and_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_7939"
+      source_span:
+        start:
+          offset: 10521
+          line: 77
+          column: 1
+        end:
+          offset: 11065
+          line: 77
+          column: 545
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "travel_and_power"
+      identity_kind: "explicit"
+      unit_id: "normative_7939"
+      source_span:
+        start:
+          offset: 11066
+          line: 78
+          column: 1
+        end:
+          offset: 11580
+          line: 78
+          column: 515
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "residual_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7939"
+      source_span:
+        start:
+          offset: 11581
+          line: 79
+          column: 1
+        end:
+          offset: 12043
+          line: 79
+          column: 463
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "provider_exclusivity"
+      identity_kind: "explicit"
+      unit_id: "normative_7939"
+      source_span:
+        start:
+          offset: 12044
+          line: 80
+          column: 1
+        end:
+          offset: 12442
+          line: 80
+          column: 399
+    - pointer: "/allocation_rules/0"
+      rule_id: "one_service_output"
+      identity_kind: "explicit"
+      unit_id: "normative_24892"
+      source_span:
+        start:
+          offset: 25005
+          line: 348
+          column: 1
+        end:
+          offset: 25482
+          line: 348
+          column: 478
+    - pointer: "/allocation_rules/1"
+      rule_id: "trace_shared_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_24892"
+      source_span:
+        start:
+          offset: 25483
+          line: 349
+          column: 1
+        end:
+          offset: 26249
+          line: 349
+          column: 767
+    - pointer: "/allocation_rules/2"
+      rule_id: "cohort_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_24892"
+      source_span:
+        start:
+          offset: 26250
+          line: 350
+          column: 1
+        end:
+          offset: 26907
+          line: 350
+          column: 658
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_37021"
+      source_span:
+        start:
+          offset: 37116
+          line: 390
+          column: 1
+        end:
+          offset: 37614
+          line: 390
+          column: 499
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_37021"
+      source_span:
+        start:
+          offset: 37615
+          line: 391
+          column: 1
+        end:
+          offset: 37991
+          line: 391
+          column: 377
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_37021"
+      source_span:
+        start:
+          offset: 37992
+          line: 392
+          column: 1
+        end:
+          offset: 38388
+          line: 392
+          column: 397
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_van_and_check_sources"
+      identity_kind: "explicit"
+      unit_id: "normative_37021"
+      source_span:
+        start:
+          offset: 38389
+          line: 393
+          column: 1
+        end:
+          offset: 39098
+          line: 393
+          column: 710
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_use"
+      identity_kind: "explicit"
+      unit_id: "normative_37021"
+      source_span:
+        start:
+          offset: 39099
+          line: 394
+          column: 1
+        end:
+          offset: 39459
+          line: 394
+          column: 361
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7939"
+      source_span:
+        start:
+          offset: 7939
+          line: 60
+          column: 1
+        end:
+          offset: 7960
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7939"
+      source_span:
+        start:
+          offset: 7988
+          line: 64
+          column: 1
+        end:
+          offset: 9394
+          line: 71
+          column: 300
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24892"
+      source_span:
+        start:
+          offset: 24892
+          line: 344
+          column: 1
+        end:
+          offset: 24932
+          line: 344
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37021"
+      source_span:
+        start:
+          offset: 37021
+          line: 386
+          column: 1
+        end:
+          offset: 37043
+          line: 386
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:97dd094cd25698ed4ef872fa93d6686a753172d87cb431d1caa78994562275e9"
+  generated_content_sha256: "sha256:d22c43e1d39dd6f3e895c8ae9fd7d799a2d91aec2a143d0800e0730947a7b6bc"

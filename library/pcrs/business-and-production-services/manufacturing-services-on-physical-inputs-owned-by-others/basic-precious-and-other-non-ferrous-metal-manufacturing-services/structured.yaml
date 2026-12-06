@@ -1,10 +1,1495 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88602"
-  title: "Basic precious and other non-ferrous metal manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.basic-precious-and-other-non-ferrous-metal-manufacturing-services"
+  classification_refs: "Narrower scope within CPC 3.0 88602. See the canonical classification mapping for any accepted edge."
+  covered_products: "Fee-based integrated conversion of customer-owned conventional sulfidic copper concentrate to the first accepted customer-owned copper cathode at one site."
+  excluded_products: "Processor-owned metal, trading, upstream ore and concentrate production, separate smelting or refining services, secondary-only or oxide-leach routes, refined products of associated metals and downstream copper goods."
+  representative_product: "One documented integrated concentrate-to-electrolytic-cathode toll service with named customer, site, grade and acceptance gate."
+  production_route: "Concentrate custody and stock accounting, integrated smelting and electrorefining, attributable environmental controls and rework, cathode inspection and first acceptance."
+  market_state: "Completed paid conversion at the agreed first conforming cathode handoff, before off-site dispatch."
+functional_unit:
+  what: "Provide the contracted conversion of customer-owned conventional sulfidic copper concentrate into qualified electrolytic copper cathode."
+  how_much: "Service for 1 kg net accepted cathode of the declared grade at the first conforming site handoff."
+  how_well: "Meet the contract's cathode grade, specification and revision, physical form and applicable impurity and assay limits. Link the measured results and authorized acceptance of each counted portion. For an LME Grade A claim, verify the applicable allowed composition standard and, if exchange deliverability is claimed, current brand eligibility."
+  how_long_or_cycle: "Matched intake-to-acceptance campaign, or a reconciled operating interval with traced carry-in and carry-out."
+  reference_flow_link: "copper_toll_service"
+system_boundary:
+  rules:
+    - rule_id: b_custody
+      applies_to: "Toll contract and cohort"
+      rule: "Reconcile signed order and customer title clauses with paid settlement, intake, internal moves and first handoff. A toll fee, physical custody movement and later customer goods sale are distinct ledger events. Exclude periods or streams with an unproven title path, undocumented blending or processor purchases of the feed."
+      source_ids:
+        - unsd-cpc3-copper-service
+        - fcx-10k-2023
+    - rule_id: b_integrated
+      applies_to: "In-scope site"
+      rule: "Include concentrate intake, pre-release storage and handling, smelting and refining, testing and handoff preparation, internal rework, shared utilities, pollution control, and in-scope residual handling attributable to the cohort. Include startup, shutdown, outage and incident burdens that belong to the cohort and use actual permits and monitoring points. End cathode operations at first accepted handoff and track residual responsibility to its documented outlet or transfer."
+      source_ids:
+        - id-klh-pt-smelting-2022
+        - id-esdm-gresik-2024
+        - ptsmelting-process
+        - jrc-nfm-bref-2017
+    - rule_id: b_stock_cohort
+      applies_to: "Concentrate and intermediate inventory"
+      rule: "Prefer traceable lots or auditable segregated campaigns. Recognize a contract-permitted fungible blend only with matched dry mass and assay by qualified lot, customer share and ownership register, documented dispatch entitlement, and reconciled period opening and closing stocks by material state. Exclude mixed merchant, scrap-only or untraceable external feed from the study cohort unless the qualifying service and its burdens can be independently separated."
+      source_ids:
+        - fcx-10k-2023
+        - unsd-cpc3-copper-service
+        - jrc-ilcd-lci
+    - rule_id: b_residual_gate
+      applies_to: "Co-outputs, residues and releases"
+      rule: "Start from actual lot status and receiving records. Track a captured stream to in-plant recirculation, qualified transfer, external treatment or final discharge. Classify an elemental release only for the fraction entering the environment, with receiving medium and evidence. Assign treatment responsibility once and retain uncertain destination or loss as a gap."
+      source_ids:
+        - ptsmelting-products
+        - jrc-nfm-bref-2017
+        - eu-nfm-bat-2016
+boundary_abstraction:
+  declared_starting_condition: "Declared conventional sulfidic copper concentrate at documented customer-to-provider custody intake, with named owner, lot, origin, measured net as-received mass, moisture and assays."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower CPC 3.0 88602 paid integrated non-ferrous conversion of customer-owned copper concentrate to customer-owned accepted cathode."
+  recursive_input_rule: "Track internally returned anode material, rejected cathode, dust, slag and other recirculation within the foreground stock ledger when present. Carry prior attributable burdens once through opening stock and allocate closing stock to its later cohort. Reject untraceable external copper-bearing substitutes from the applicable cohort."
+  upstream_dataset_requirement: "Link concentrate production and upstream transport once in the customer's goods model. Link actual purchased supplies and off-site waste treatment attributable to the conversion once, using separately identified datasets and compatible exchanges. Exclude cathode datasets that already include the same conversion."
+  disclosure: "Record the site, applicable decision and permit/outlet limits, intake and release gates, fee and title evidence, feed route and grade, date and inventory cutoff, shared assets and attribution, co-output and residue fates, monitoring coverage, uncertainty and unresolved links."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll conversion service for accepted copper cathode"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "order and actual fee settlement"
+    - "feed and product owner and custody gates"
+    - "site and permit coverage"
+    - "concentrate origin and lots with moisture and copper and sulfur assay basis"
+    - "route and permitted blending basis"
+    - "matched cohort and inventory cutoffs"
+    - "cathode grade and revision"
+    - "quality methods and limits with results"
+    - "first-acceptance ID and date with calibrated net mass"
+    - "co-output and residue title and destination with allocation"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_mass
+    applies_to: "copper_toll_service; accepted_cathode_return"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Sum Q from positive, unique portions approved at first handoff. Use calibrated direct net weights or gross minus the matched measured tare. Exclude straps, carriers, free water, rejected or held material and repeat releases. Use actual net cathode mass for Q and its measured Cu fraction only for the elemental balance."
+  - id: concentrate_bases
+    applies_to: "copper_concentrate_in; concentrate_return; stock"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Keep physical as-received mass, dry-solids mass and contained copper distinct. Record whether moisture is wet-basis and assay is dry-basis. Convert like with like per lot and carry basis and uncertainty through blended and carried-over inventory."
+  - id: purchased_energy
+    applies_to: "grid_electricity; natural_gas"
+    required_property_ref:
+      name: "Declared energy or physical gas property"
+      uuid: ""
+    required_unit: "kWh, MJ, m3"
+    rule: "Preserve observed meter units and interval. Convert 1 kWh to 3.6 MJ once when needed. For gas-based energy conversion use matched supplier calorific value and document net or gross basis and normal conditions."
+  - id: observed_release
+    applies_to: "source-specific air or water pollutant"
+    required_property_ref:
+      name: "Mass and measured concentration/volume basis"
+      uuid: ""
+    required_unit: "kg, mg/Nm3, mg/L"
+    rule: "Aggregate only compatible concentration and volume observations for the same outlet and interval. Preserve detection limits, standard conditions, dry or wet basis and reference oxygen basis where applicable, and distinguish missing coverage from measured zero."
+process_map:
+  - id: copper_conversion
+    name: "Integrated concentrate-to-cathode toll service"
+    inclusion: "required"
+    inclusion_condition: "One eligible operating site and attributable order cohort, with the intake, permit, stock, release and outlet evidence in Sections 5 and 8."
+    role: "foreground"
+    quantitative_reference: "copper_toll_service"
+process_inventory:
+  - id: copper_conversion
+    label: "Integrated concentrate-to-cathode toll service"
+    inputs:
+      product:
+        - row_id: copper_concentrate_in
+          role: "Customer-owned sulfidic copper concentrate"
+          name: "Customer-owned sulfidic copper concentrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record each custody receipt at the as-received net mass. Carry separate dry mass, Cu and S assays and qualifying inventory into the balance. Keep this material transfer paired with the customer ledger."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-copper-service
+                - fcx-10k-2023
+                - ptsmelting-process
+            ranges: []
+        - row_id: grid_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use site import meters and matched submeter intervals for conversion, refining, controls and attributable standby. Record grid location and voltage level."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: natural_gas
+          role: "Purchased natural gas"
+          name: "Purchased natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record net attributable natural gas crossing the gate, including verified in-gate nonburn losses after returns, retransfers and unused stock. Reconcile actual combustion separately and retain measured gas quantity, reference conditions and calorific basis."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: industrial_oxygen
+          role: "Purchased industrial oxygen"
+          name: "Purchased industrial oxygen"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record purchased oxygen withdrawn for the cohort using meter or supply and stock records. If produced on site, account for the actual external inputs to that supply."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: piped_industrial_water
+          role: "Piped industrial water"
+          name: "Piped industrial water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use measured external industrial-water intake attributable to the cohort. Track reused volumes inside the site ledger and identify other actual water origins separately."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: refining_acid_purchase
+          role: "Purchased sulfuric acid solution"
+          name: "Purchased sulfuric acid solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the site consumes externally purchased acid solution. Record actual issued solution and its concentration. Keep on-site recirculated acid in the internal ledger."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: silica_flux
+          role: "Silica flux"
+          name: "Silica flux"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual lot and issued mass if the site uses purchased silica flux. Declare its assay and stock correction."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: lime_purchase
+          role: "Calcium hydroxide"
+          name: "Calcium hydroxide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual issued calcium hydroxide where used for site water treatment. Preserve the supplied form and solids fraction for any slurry."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: steel_strapping
+          role: "Steel strapping"
+          name: "Steel strapping"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record steel strapping if applied by the provider before acceptance. Use consumed strapping mass and exclude it from cathode mass."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - lme-copper-physical
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: copper_toll_service
+          role: "Toll conversion service for accepted copper cathode"
+          name: "Toll conversion service for accepted copper cathode"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Deliver the paid processing service expressed by first accepted net cathode mass. Verify the settlement against the same qualified releases. This reference exchange carries no material in the elemental balance."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-copper-service
+                - fcx-10k-2023
+                - ptsmelting-quality
+            ranges: []
+        - row_id: accepted_cathode_return
+          role: "Accepted customer-owned electrolytic copper cathode"
+          name: "Accepted customer-owned electrolytic copper cathode"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the physical return at first authorized acceptance for the customer using the same positive Q as the service. Match mass, assay, grade and release ID."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fcx-10k-2023
+                - ptsmelting-quality
+                - lme-copper-physical
+            ranges: []
+        - row_id: concentrate_return
+          role: "Unprocessed customer-owned sulfidic copper concentrate"
+          name: "Unprocessed customer-owned sulfidic copper concentrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net mass and associated moisture and assays when usable feed is returned to customer custody. Link it to its incoming lot and keep it out of Q."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-copper-service
+                - fcx-10k-2023
+            ranges: []
+        - row_id: acid_transfer
+          role: "Qualified sulfuric acid solution"
+          name: "Qualified sulfuric acid solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only a qualified, accepted outgoing solution as product. Record solution mass and assay and trace title, destination and customer or receiver acceptance."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ptsmelting-products
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: gypsum_transfer
+          role: "Qualified gypsum"
+          name: "Qualified gypsum"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record outgoing gypsum as product where its specification, assay, lawful status and recipient acceptance are documented. Track water and sulfur bases."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ptsmelting-products
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: slag_product
+          role: "Qualified copper smelter slag"
+          name: "Qualified copper smelter slag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a product transfer only for a qualified slag lot with lawful status, specified use and evidenced receipt. Record net mass, assay and owner by lot."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ptsmelting-products
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: anode_slime_transfer
+          role: "Qualified copper-refinery anode slime"
+          name: "Qualified copper-refinery anode slime"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the accepted outbound metal-bearing slime at the actual receiving gate. Verify title, physical condition and Cu and other relevant assays. Leave subsequent precious-metal refining outside this service."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fcx-10k-2023
+                - ptsmelting-products
+            ranges: []
+        - row_id: copper_telluride_transfer
+          role: "Qualified copper telluride"
+          name: "Qualified copper telluride"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record separately where qualified copper telluride is actually transferred. Keep measured mass, assay, title and destination."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ptsmelting-products
+            ranges: []
+      waste:
+        - row_id: slag_waste
+          role: "Copper smelter slag sent to treatment"
+          name: "Copper smelter slag sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use the actual weighed waste lot, water basis, composition, documented waste status and receiving treatment. Reconcile with slag sold or returned internally so each portion has one fate."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ptsmelting-products
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: filter_dust_waste
+          role: "Captured copper smelter filter dust sent to treatment"
+          name: "Captured copper smelter filter dust sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record captured dust exported as waste by measured mass, assay and receiving treatment. Preserve internally returned dust in the stock ledger and track emitted particulate separately."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: wwtp_sludge
+          role: "Copper-site wastewater treatment sludge"
+          name: "Copper-site wastewater treatment sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use outbound sludge mass, moisture, measured composition and verified destination. Keep retained on-site sludge in inventory."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: industrial_wastewater
+          role: "Industrial wastewater transferred to external treatment"
+          name: "Industrial wastewater transferred to external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use measured transfer volume and receiver records. Track its pollutant load for treatment linkage and reconcile with any direct discharge."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: rejected_cathode_waste
+          role: "Rejected copper cathode waste sent to treatment"
+          name: "Rejected copper cathode waste sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use if a rejected cathode lot actually leaves as waste. Retain its measured mass, assay and treatment evidence. Record in-plant rework internally and exclude unaccepted mass from Q."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - ptsmelting-quality
+            ranges: []
+      elementary:
+        - row_id: so2_air
+          role: "Sulfur dioxide to outdoor air"
+          name: "Sulfur dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Sum substantiated stacks and separately released fugitive contributions. Keep captured sulfur and sulfur in transferred co-products on the material ledger."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: nox_air
+          role: "Nitrogen oxides as nitrogen dioxide to outdoor air"
+          name: "Nitrogen oxides as nitrogen dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use outlet observations on the declared NO2-equivalent mass basis and retain the original reporting basis."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: particulate_air
+          role: "Total suspended particulate matter to outdoor air"
+          name: "Total suspended particulate matter to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report observed total particulate as its measured category. Keep the size and speciation convention and avoid adding overlapping size fractions or species to the total."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: copper_air
+          role: "Copper to outdoor air"
+          name: "Copper to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use speciated copper measurements and paired gas volume for releases. Keep the link to any measured total particulate series."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: arsenic_air
+          role: "Arsenic to outdoor air"
+          name: "Arsenic to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use speciated arsenic measurements and compatible volume and detection-limit records for the actual outlets."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: acid_mist_air
+          role: "Sulfuric acid mist to outdoor air"
+          name: "Sulfuric acid mist to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual acid-mist emission observations where applicable. Keep this series distinct from sulfur dioxide and record the declared concentration basis."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: fossil_co2_air
+          role: "Fossil carbon dioxide to outdoor air"
+          name: "Fossil carbon dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use verified actual fossil CO₂. Identify combustion, process or mixed outlet coverage as supported and count the verified fossil CO₂ at that outlet and interval once."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: combustion_methane_air
+          role: "Fossil methane to outdoor air"
+          name: "Fossil methane to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a verified fossil methane mass from an actual in-gate fired source. Quantify any independently evidenced nonburn gas methane separately by source and final air outlet and reconcile overlaps."
+          amount:
+            expression: "Attributable released mass A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - ipcc-stationary-fuel-2006
+            ranges: []
+        - row_id: combustion_nitrous_oxide_air
+          role: "Nitrous oxide from combustion to outdoor air"
+          name: "Nitrous oxide from combustion to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include only for an actual evidenced in-gate fuel-fired unit with applicable chemical measurement or factor and matching operating and abatement data."
+          amount:
+            expression: "Attributable released mass A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - ipcc-stationary-fuel-2006
+            ranges: []
+        - row_id: combustion_carbon_monoxide_air
+          role: "Carbon monoxide to outdoor air"
+          name: "Carbon monoxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material CO for an evidenced in-gate fired source using actual source data. For a mixed outlet use the covered measured pollutant mass once and allocate source shares only when independently supported."
+          amount:
+            expression: "Attributable released mass A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - jrc-nfm-bref-2017
+            ranges: []
+        - row_id: copper_water
+          role: "Copper to surface water"
+          name: "Copper to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the declared total or dissolved copper basis consistently with the measured final direct-discharge volume and actual receiving water."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: arsenic_water
+          role: "Arsenic to surface water"
+          name: "Arsenic to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible arsenic results and measured final direct-discharge volume. Preserve the actual recipient and limit of quantification."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-nfm-bat-2016
+            ranges: []
+        - row_id: sulfate_water
+          role: "Sulfate to surface water"
+          name: "Sulfate to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the sulfate basis and final direct-discharge volume for the same outlet and interval. Convert to elemental sulfur only in the separate sulfur balance."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-nfm-bat-2016
+            ranges: []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "Shared site and utilities"
+    rule: "Use metered or documentable subdivision first. Assign identifiable acceptance, handling, control and recovery burdens to the operation that causes them, including co-product-specific finishing when in scope. Attribute shared flow separately by a measured causal driver such as submetered duty, treatment load or verified active interval. Reconcile shares to site totals with outage and idle coverage."
+    source_ids:
+      - jrc-ilcd-lci
+      - jrc-nfm-bref-2017
+  - rule_id: a_material_fates
+    applies_to: "Acid, gypsum, slag, anode slime and copper telluride"
+    rule: "Record separate customer-property transfers or other co-products only where title, specification, legal status, quantity and actual accepted destination are evidenced. An operator's product catalogue supplies candidate identities and does not classify each lot. Keep one fate per portion. Slag and captured solids returned to the plant are internal, qualifying accepted portions are product transfers, and quantities sent for treatment are managed waste. Waste treatment burdens stay with the attributable operation and contractually responsible system, counted once."
+    source_ids:
+      - fcx-10k-2023
+      - ptsmelting-products
+      - jrc-nfm-bref-2017
+      - jrc-ilcd-lci
+  - rule_id: a_residual_joint
+    applies_to: "Remaining jointly incurred burdens"
+    rule: "State the functions of the delivered service and any verified co-functions. For unseparated burdens use a defensible quantitative physical relationship. Use a documented alternative only when the study method permits it and physical causation cannot be supported. Preserve fee and commodity values as separate facts. Use comparable bases if an economic alternative is justified, including fee adjustments, point of valuation and period, and assess sensitivity. Site-wide sales, contained metal, and gross mass of acid solution alone do not establish causation. Reconcile fractions to one across modeled functions and retain gross numerators and the service's assigned share."
+    source_ids:
+      - unsd-cpc3-copper-service
+      - jrc-ilcd-lci
+  - rule_id: a_no_double_count
+    applies_to: "Customer product model and treatment"
+    rule: "Keep the cathode custody ledger distinct from the service exchange. Attach the conversion burdens once in a linked customer product model. Use attributional inventory without avoided-product credits. Any separate consequential analysis must disclose its claims and eliminate overlap between co-function allocation, substitution and recycling or treatment credits."
+    source_ids:
+      - unsd-cpc3-copper-service
+      - fcx-10k-2023
+      - jrc-ilcd-lci
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_toll_title
+      process_id: "copper_conversion"
+      flow_role: "Toll fee, ownership and gates"
+      record_type: "Contract, settlement and custody ledger"
+      raw_fields: "Processor, customer, owner, site, order, fee basis and settlement ID, effective dates, product ownership, mixing and return terms, receipt and handoff IDs"
+      collection_method: "Cross-check signed contract and redacted actual payment, fee invoice plus settlement entry, or equivalent completed fee reconciliation against the movement ledger"
+      unit: "Record"
+      frequency: "Per order, settlement and amendment"
+      temporal_coverage: "Effective terms at receipt, intervening inventory and acceptance"
+      site_scope: "Named site and customer orders"
+      aggregation_rule: "Join order, lot, release and settlement IDs. Separate any merchant period or stream."
+      quality_evidence: "Contract terms, recognized invoice and settlement record, custody signatures and auditable customer ledger"
+    - protocol_id: cp_concentrate_stock
+      process_id: "copper_conversion"
+      flow_role: "Feed, intermediate stocks, blends and rework"
+      record_type: "Weighbridge, assay and inventory ledger"
+      raw_fields: "Lot, owner, origin, timestamp, gross and tare or net, water and assay method/basis/result, blend components, Cu, S and relevant metal assays, movement type, stock state, source and destination IDs"
+      collection_method: "Match calibrated weights and representative laboratory samples by lot or documented homogeneous group, then verify physical stocktake or supported estimates"
+      unit: "kg and mass fraction"
+      frequency: "Each receipt, movement and assay series, with opening and closing stocktake"
+      temporal_coverage: "Same cohort including carry-in and closing inventory cutoffs"
+      site_scope: "Customer stock and integrated facility stock, work in progress and rework"
+      aggregation_rule: "Reconcile lots and owner-specific dry mass and element masses by state. Cancel internal moves against their matched entry and preserve earlier attributable burdens."
+      quality_evidence: "Scale calibration, sample chain, laboratory and duplicate records, stocktake, customer entitlement and stock reconciliation"
+    - protocol_id: cp_first_acceptance
+      process_id: "copper_conversion"
+      flow_role: "First accepted net cathode mass Q"
+      record_type: "Weighing, inspection and release register"
+      raw_fields: "Release and portion IDs, parent and child lot links, sample method and results, grade and revision, physical condition, authorization, timestamp, net mass or gross and tare, holds and retests"
+      collection_method: "Reconcile calibrated scales and matching tare to certificate or equivalent inspection and the first approved site handoff, before dispatch"
+      unit: "kg"
+      frequency: "Each portion, retest and handoff"
+      temporal_coverage: "First conforming releases of the matched cohort, including traceable earlier work"
+      site_scope: "Declared integrated site, grade and gate"
+      aggregation_rule: "Sum each accepted physical portion once and exclude holds, unaccepted rejects or repeated releases."
+      quality_evidence: "Scale evidence, certificate of analysis or equivalent inspection, signed release and customer receipt or acceptance"
+    - protocol_id: cp_supplies
+      process_id: "copper_conversion"
+      flow_role: "Purchased energy, water and other supplies"
+      record_type: "Supply, meter and consumption ledger"
+      raw_fields: "Meter or item IDs, supply source and voltage or fuel basis, interval, opening and closing readings and inventory, amount issued, calibration, recipients and driver, gaps and outages"
+      collection_method: "Reconcile boundary bills and receipts with submeter data, consumption and stock adjustments. Verify shared-meter attribution against measured driver and run-state log."
+      unit: "kWh, MJ, m3 or kg by item"
+      frequency: "Each meter interval, delivery, issue and stock cutoff"
+      temporal_coverage: "All applicable states in the matched cohort, including controls and attributable rework"
+      site_scope: "Integrated site's metered branches and external supply points"
+      aggregation_rule: "Sum direct and supported shared quantities by distinct supply and reconcile to total available meters or supplies."
+      quality_evidence: "Calibration, meter group reconciliation, delivery evidence, issue records and uncertainty estimate"
+    - protocol_id: cp_coproducts_fates
+      process_id: "copper_conversion"
+      flow_role: "Co-output, waste and uncertain destinations"
+      record_type: "Residual, assay and handoff ledger"
+      raw_fields: "Portion ID, originating lot, physical form, measured net mass or volume and basis, composition, legal status, ownership, receiving party, date, fate and treatment"
+      collection_method: "Trace each weighed outgoing stream to acceptance or waste manifest and treatment receipt. Link recirculated quantities to stock moves and document any incident."
+      unit: "kg or m3 and mass fraction"
+      frequency: "Each lot or transfer and stock cutoff"
+      temporal_coverage: "Same attributable period including later evidence for earlier residue handling"
+      site_scope: "Site recovery, waste inventories and first documented destination"
+      aggregation_rule: "Allocate each portion to one fate with consistent element basis. Keep unresolved evidence outstanding."
+      quality_evidence: "Assay, sale or transfer and licensed waste record, receipt, incident record and stock reconciliation"
+    - protocol_id: cp_air
+      process_id: "copper_conversion"
+      flow_role: "Direct stack and fugitive air releases"
+      record_type: "Monitoring interval and incident ledger"
+      raw_fields: "Outlet and source, pollutant, concentration or mass rate, gas volume or rate, sampling duration, dry or wet and standard conditions, oxygen basis, detection limit, coverage, uptime, fugitive and bypass status"
+      collection_method: "Match concentration and usable volume for each interval, or verified direct rates. Track startup, shutdown, abnormal release, and justified time-weighted estimates for gaps separately."
+      unit: "mg/Nm3, Nm3, kg/h or kg"
+      frequency: "Valid meter intervals and representative tests or events"
+      temporal_coverage: "Matched operating window including outages and controlled or bypass periods"
+      site_scope: "In-scope actual stacks and fugitive sources, including acid and refining controls"
+      aggregation_rule: "Integrate each pollutant over compatible measurements and distinct sources. Exclude duplicate stack, captured and fugitive entries."
+      quality_evidence: "Applicable monitoring plan, instrument and laboratory QA, gap log and provenance of any supported estimates"
+    - protocol_id: cp_device_firing
+      process_id: "copper_conversion"
+      flow_role: "Actual fuel-fired devices and air outlet coverage"
+      record_type: "Calibrated supply and branch meters, flow map, operating and emission records"
+      raw_fields: "smelter, refinery or auxiliary unit and outlet IDs, actual technology and material or heat function, fuel grade, reference state and calorific basis, active firing interval and load, starts/stops, returns, bypass and purge, nonburn fate, recovered heat, pollutant monitoring and control coverage"
+      collection_method: "Match actual unit, supply and operating evidence to burned activity and external supply. Record process gas, internal recirculation, recovered or purchased heat, and evidenced mixed outlets separately. Reconcile shared equipment and beneficiaries."
+      unit: "reference m3, kg, MJ and kg per species"
+      frequency: "Each actual firing and outlet interval or state change"
+      temporal_coverage: "Matched cohort including attributable starts, idle and treatment periods"
+      site_scope: "Actual in-gate fuel-burning units and connected air outlets"
+      aggregation_rule: "Net supply, actual burn, nonburn fates and disjoint pollutant mass by unit and outlet"
+      quality_evidence: "Meter, fuel specification, operating and control records, coverage and attribution evidence"
+    - protocol_id: cp_water
+      process_id: "copper_conversion"
+      flow_role: "Direct effluent and wastewater transfers"
+      record_type: "Discharge, sampling and destination ledger"
+      raw_fields: "Intake, outlet ID and recipient, time and measured volume, pollutant and analytical fraction, concentration, detection limit, separate transfers, recirculation or storage change"
+      collection_method: "Match monitored concentration and measured final effluent volume by outlet and time. Verify off-site transfers against recipient records separately."
+      unit: "m3, mg/L or kg"
+      frequency: "Meter interval, sample and each distinct transfer"
+      temporal_coverage: "Same cohort including runoff or incident discharges attributable to operations"
+      site_scope: "Site water boundary and actual environmental recipient or external treatment intake"
+      aggregation_rule: "Sum each direct pollutant mass and each managed transfer separately after reconciling coverage."
+      quality_evidence: "Sample chain, discharge measurement, QA and calibrated meter, incident or transfer evidence"
+    - protocol_id: cp_shared_load
+      process_id: "copper_conversion"
+      flow_role: "Subdivision, attribution and joint burdens"
+      record_type: "Operations and assessment register"
+      raw_fields: "Direct and shared meters, operation, recipient and operating state, driver observations and shares, product or service functions, valuation if used, uncertainty"
+      collection_method: "Match interval drivers to measured balances and documented co-functions and review all remaining allocations with actual fates."
+      unit: "Native quantity, fraction or documented currency basis"
+      frequency: "Each assignment period and co-output event"
+      temporal_coverage: "Same cohort and same market period for any comparable values"
+      site_scope: "Meter group or unit operations and assigned functions"
+      aggregation_rule: "Reconcile fractions and totals across recipients. Preserve the unallocated gross inventory."
+      quality_evidence: "Meter and denominator proof, calculation review and sensitivity evidence"
+  calculation_rules:
+    - id: c_first_acceptance
+      applies_to: "copper_toll_service; accepted_cathode_return"
+      rule: "Q is the sum of unique first accepted portions in kg net according to Section 4. Require Q greater than zero. The service amount is 1 kg reference flow and the companion physical return is Q / Q and remains unallocated. Keep both ledger entries and count physical mass once."
+      inputs:
+        - cp_toll_title
+        - cp_first_acceptance
+      output: "Q, reference service and matched physical cathode transfer"
+      source_ids:
+        - fcx-10k-2023
+        - ptsmelting-quality
+        - lme-copper-physical
+    - id: c_dry_assay
+      applies_to: "Feed, returns, stocks and co-output assays"
+      rule: "For each wet-basis lot, dry mass equals as-received net mass times (1 − wet-basis moisture fraction). Contained Cu, S or another element equals physical mass on the same assay basis times its mass fraction. Convert assay percentages to fractions before multiplying. Carry independently measured moisture and uncertainty for each stock state or approved blend."
+      inputs:
+        - cp_concentrate_stock
+        - cp_coproducts_fates
+        - cp_first_acceptance
+      output: "Separate physical, dry-solids and element-mass values"
+      source_ids:
+        - ptsmelting-process
+        - jrc-ilcd-lci
+    - id: c_balance
+      applies_to: "Copper and sulfur cohort balances"
+      rule: "For Cu and S separately, reconcile external inputs plus opening stock against accepted cathode, unused feed returns, shipped co-products, managed wastes, observed releases and closing stock on an elemental-mass basis. Convert measured compound concentrations or assay to contained element using the documented composition and corresponding factors. Cancel internal movement and exclude the service entry. Retain the unexplained difference and measured uncertainty, without assigning it to air or water."
+      inputs:
+        - cp_concentrate_stock
+        - cp_first_acceptance
+        - cp_coproducts_fates
+        - cp_supplies
+        - cp_air
+        - cp_water
+      output: "Element-specific residual and test against stated measurement and stock uncertainty"
+      source_ids:
+        - jrc-nfm-bref-2017
+        - eu-nfm-bat-2016
+        - jrc-ilcd-lci
+    - id: c_fuel_burn
+      applies_to: "Actual in-gate smelter, refinery or auxiliary devices"
+      rule: "Reconcile net supply and actual burned fuel by unit and active firing interval. Use device fuel readings for actual burn only during verified firing and after reconciling meter-downstream bypass, purge, returns, leakage and stock or other nonburn paths. Trace nonburn loss to its actual final fate. Use matched final release measurement or multiply actual fired activity by a species factor compatible with fuel, unit, duty and controls. Verify reference state, heating-value and factor bases. Quantify emitted fossil CO₂ from supported actual fuel or process carbon and verified fate. Trace heat from sulfide oxidation, process sulfur and metal-bearing fume through the process ledger and recovered heat to its source. Link external fuel supply and purchased heat upstream once each."
+      inputs:
+        - cp_device_firing
+        - cp_supplies
+        - cp_air
+        - cp_shared_load
+      output: "Reconciled actual combustion, nonburn fates and direct releases by unit"
+      source_ids:
+        - jrc-nfm-bref-2017
+        - epa-ap42-natural-gas-combustion-supplement
+        - ipcc-stationary-fuel-2006
+    - id: c_outlet_mass
+      applies_to: "Direct air and water emissions"
+      rule: "Sum matched concentration times integrated volume over observed intervals. Divide mg/Nm3 times Nm3 by 10^6 for kg, or mg/L times m3 by 10^3 for kg. Use matching flow and concentration conditions and compatible oxygen reporting bases, or direct kg rates integrated over measured time. Retain estimated and unmeasured coverage. Use the measured combined process and combustion amount once per pollutant, outlet and interval, or use independently evidenced disjoint components. Use only the verified fossil share for fossil CO₂ when carbon origins are mixed. Track acid-plant routing, bypass and dust or metal capture to their actual final destinations and reconcile other measured or estimated release coverage."
+      inputs:
+        - cp_air
+        - cp_water
+        - c_fuel_burn
+      output: "Pollutant mass by source, compartment and coverage"
+      source_ids:
+        - jrc-nfm-bref-2017
+        - eu-nfm-bat-2016
+    - id: c_shared_assignment
+      applies_to: "Supplies, releases and co-functions"
+      rule: "Assign direct quantities first. Multiply each remaining shared interval quantity by its supported recipient fraction and sum with the direct amounts. For inventory subject to co-function allocation, apply the supported function share to the remaining joint burden once. Preserve unallocated custody and fate quantities for material reconciliation."
+      inputs:
+        - cp_supplies
+        - cp_shared_load
+        - cp_air
+        - cp_water
+        - cp_coproducts_fates
+      output: "Attributable numerator A_i and reconciled gross amount for each exchange"
+      source_ids:
+        - jrc-ilcd-lci
+        - jrc-nfm-bref-2017
+    - id: c_exchange_basis
+      applies_to: "All inventory rows"
+      rule: "Normalize each attributable A_i by the same positive accepted Q in kg. Carry traceable opening-stock burdens once, defer closing stock to the later cohort, and preserve unallocated physical custody and fate records per kg alongside allocated conversion burdens."
+      inputs:
+        - cp_first_acceptance
+        - cp_concentrate_stock
+        - cp_supplies
+        - cp_coproducts_fates
+        - cp_air
+        - cp_water
+        - cp_shared_load
+        - cp_device_firing
+        - c_fuel_burn
+      output: "Exchange quantity per 1 kg reference flow plus auditable custody, stock and fate reconciliation"
+      source_ids:
+        - unsd-cpc3-copper-service
+        - fcx-10k-2023
+        - jrc-ilcd-lci
+  data_quality_requirements:
+    - id: dq_site_title
+      applies_to: "Route, site and orders"
+      requirement: "Verify the actual service settlement, continuing title, integrated site coverage and applicable permit for the modeled period. Match contemporaneous material and order evidence to the release."
+      evidence: "Contract and settlement, permit documents, custody and release records"
+    - id: dq_cathode_release
+      applies_to: "Reference mass and grade"
+      requirement: "Check the approved grade specification and measured assay, accepted physical form and any other contract limits. Link each first acceptance, calibrated net weight and matched tare. Reconcile duplicate, split, merged and retested portions before summing Q."
+      evidence: "Specification and revision, certificate or inspection, signed acceptance, mass and cross-check"
+    - id: dq_stock_metals
+      applies_to: "Cohort continuity and balance"
+      requirement: "Compare wet, dry and elemental results on like bases, including S and Cu across period cutoffs. Document stock and assay uncertainty, explain significant residuals, and retain unknowns with their nature and potential significance for review."
+      evidence: "Reconciled inventory and assay ledger, uncertainty and signed stock handoff"
+    - id: dq_monitoring
+      applies_to: "Metering and site emissions"
+      requirement: "Reconcile supplier, use, meter and discharge coverage. Report observation completeness and separately identify estimated or uncovered intervals, detection limits, gas normalizations, fugitive sources and direct or managed water endpoints."
+      evidence: "Monitoring and receipt records, calibration, quantity reconciliation and documented gap treatment"
+    - id: dq_fate_and_links
+      applies_to: "Co-output, waste, assignment and native data"
+      requirement: "Check mutually exclusive actual fates and defensible allocations. Use one verified exchange identity and compatible unit support for each native data-package row and reference. Keep missing site data or native identities explicit. Public sources provide no transferable inventory ranges or default fees or yields."
+      evidence: "Proof of acceptance, waste and release records, allocation sensitivity, verified identities and data gap register"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "Feed, ownership and fee"
+    rule: "Require eligible concentrate and integrated permitted site, qualifying order, actual fee and continuous customer title. Flag undocumented blending or merchant streams and out-of-boundary upstream, downstream or independent conversion."
+    source_ids:
+      - unsd-cpc3-copper-service
+      - unsd-isic4-2420
+      - fcx-10k-2023
+      - id-klh-pt-smelting-2022
+  - rule_id: v_reference
+    applies_to: "copper_toll_service; accepted_cathode_return"
+    rule: "Check one positive matched Q, 1 kg service reference, and matched actual physical acceptance. Match the release and test proof, remove tare, holds and duplicates and verify the service and custody entries have distinct semantic roles and native identities when claimed."
+    source_ids:
+      - fcx-10k-2023
+      - ptsmelting-quality
+      - lme-copper-physical
+  - rule_id: v_stock_balance
+    applies_to: "Inventory, residues and release"
+    rule: "Compare receipts and carry-in with outputs, releases and carry-out using compatible element masses and documented uncertainty. Flag impossible quantities, duplicated returns or stock burdens and ambiguous fate. Report residuals as unresolved where the observations do not establish fate."
+    source_ids:
+      - jrc-nfm-bref-2017
+      - eu-nfm-bat-2016
+      - ptsmelting-products
+  - rule_id: v_coverage
+    applies_to: "Quantities, monitoring and allocation"
+    rule: "Check numerators and Q for the same interval and inventory cohort, sensor and sampling coverage, actual destination, gap handling, allocations and valid data/flow links. Distinguish completed and skipped checks, report findings and remaining uncertainty, and reject a complete dataset claim with material missing records, incompatible measures or double-counted co-product credits."
+    source_ids:
+      - jrc-nfm-bref-2017
+      - eu-nfm-bat-2016
+      - jrc-ilcd-lci
+published_dataset_profile:
+  dataset_role: "Site-specific gate-to-gate unit process for paid concentrate-to-cathode conversion per kg of first accepted cathode, eligible for secondary use once supporting evidence and identities are verified."
+  downstream_use: "Add the conversion service once in the matching customer concentrate-to-cathode goods model. Retain separate custody accounting, co-output and waste destinations and link the customer's upstream concentrate chain once."
+  allowed_use: "Declared operator, site, fee and title terms, feed route, grade, acceptance gate, reporting period, attribution and monitoring coverage."
+  excluded_use: "Merchant cathode, upstream mining or beneficiation, secondary-only conversion, independent smelting or refining, downstream goods, plant-average defaults or claims of grade, environmental permit or LCA verification beyond documented scope."
+  required_metadata: "Site and permit timing, customer title and settlement evidence, lot identity and measured mass bases, blend and stock method, quality grade and release, Q, linked exchanges, actual fates, records and allocation method."
+  required_quality_disclosure: "Sampling, meter and weighbridge coverage, gaps and estimated share, uncertainty and balance residuals, data and flow identity gaps, legal status and documented endpoints for residuals, and confidentiality conditions for verifiable records."
+  update_trigger: "Change to commercial ownership, site or permit perimeter, feed route or blend eligibility, grade or acceptance method, source or destination, measured boundary, shared load methods or native mapping."
+data_sources:
+  - id: "unsd-cpc3-copper-service"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473 and 480](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 physical-input ownership and service fee, and exact subclass 88602."
+  - id: "unsd-isic4-2420"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4 class 2420](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2420)"
+    used_for: "Copper from ores within the broader basic non-ferrous manufacturing activity."
+  - id: "fcx-10k-2023"
+    type: "literature"
+    reference: "[Freeport-McMoRan, SEC Form 10-K for 2023, Smelting Facilities and Note 3](https://www.sec.gov/Archives/edgar/data/831259/000083125924000011/fcx-20231231.htm)"
+    used_for: "Actual switch on 1 January 2023 to an integrated paid PT Smelting service, PT-FI retained title, and historical site and cathode output context."
+  - id: "id-esdm-gresik-2024"
+    type: "official_guidance"
+    reference: "[Indonesian Ministry of Energy and Mineral Resources, May 2024 smelter visit](https://www.esdm.go.id/id/media-center/arsip-berita/mei-2024-wapres-ri-optimis-smelter-pt-freeport-mulai-beroperasi)"
+    used_for: "Independent corroboration of PT Smelting's Gresik concentrate-to-cathode route, the distinct JIIPE facility in Manyar and anode slime disposition at the time."
+  - id: "id-presidency-pt-smelting-2023"
+    type: "official_guidance"
+    reference: "[Indonesian Presidential Secretariat, PT Smelting expansion, 14 December 2023](https://presidenri.go.id/siaran-pers/resmikan-ekspansi-pt-smelting-presiden-jokowi-tingkatkan-kapasitas-produksi-dan-nilai-tambah/amp/)"
+    used_for: "Date and location of the existing site's expansion inauguration."
+  - id: "id-klh-pt-smelting-2022"
+    type: "official_guidance"
+    reference: "[Indonesian environment ministry approval register, entry 445, SK.792/MENLHK/SETJEN/PLA.4/7/2022, 28 July 2022](https://statistik.kemenlh.go.id/dataset/eyJpdiI6ImxIV1RRdVhDb3YwMWRPKzhuZGpDSmc9PSIsInZhbHVlIjoiTHRCL21TVVJKL0daUmxSb0VsWUdOcFkrajdWZlk1TThITVNNZkQyc29Zbz0iLCJtYWMiOiJkMDdiMTFhNjIxOTMzMDM0ZWZlMDQxMWJlZjBhNmQ5ZjY2ZTJhMDViOGI0OTBmNGU4M2YzZjAyZTQyMjVkMWE3IiwidGFnIjoiIn0%3D?type=priority)"
+    used_for: "Historical environmental approval addendum for the Roomo, Manyar, Gresik integrated smelting and refining site."
+  - id: "ptsmelting-process"
+    type: "literature"
+    reference: "[PT Smelting, Gresik Smelter and Refinery process overview](https://www.ptsmelting.com/process)"
+    used_for: "Operator evidence of the site's integrated scope and environmental control interfaces."
+  - id: "ptsmelting-products"
+    type: "literature"
+    reference: "[PT Smelting, Product list](https://www.ptsmelting.com/daftar-produk)"
+    used_for: "Site-specific product and co-output examples for identity and fate questions."
+  - id: "ptsmelting-quality"
+    type: "literature"
+    reference: "[PT Smelting, Quality Assurance](https://www.ptsmelting.com/quality-assurance)"
+    used_for: "Gresik cathode Grade A context and operator quality evidence."
+  - id: "lme-copper-physical"
+    type: "standard"
+    reference: "[London Metal Exchange, Copper contract specifications, Physical](https://www.lme.com/en/metals/non-ferrous/lme-copper/contract-specifications)"
+    used_for: "Cathode form and accepted composition standards for any applicable Grade A claim."
+  - id: "epa-ap42-natural-gas-combustion-supplement"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2"
+    used_for: "Conditional species and control evidence for matching actual fuel, equipment and operating mode. Verify metallurgical process gas separately."
+  - id: "ipcc-stationary-fuel-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2 Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Eq. 2.3"
+    used_for: "Actual combustion and matched technology greenhouse gas accounting."
+  - id: "jrc-nfm-bref-2017"
+    type: "official_guidance"
+    reference: "[European Commission Joint Research Centre, Non-Ferrous Metals Industries BREF, 2017, §§3.1.1.1.1, 3.2 and Chapter 11](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=247)"
+    used_for: "Environmental measurement context for copper sector utilities, air emissions, wastewater and residues."
+  - id: "eu-nfm-bat-2016"
+    type: "official_guidance"
+    reference: "[Commission Implementing Decision (EU) 2016/1032, BAT 10, 12, 16 and copper section](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016D1032)"
+    used_for: "Environmental monitoring context for air and water, captured sulfur and actual emissions. Use the modeled site's permit and measurements."
+  - id: "jrc-ilcd-lci"
+    type: "method_factor"
+    reference: "[European Commission Joint Research Centre, ILCD General guide for LCA, 2010, sections 6.5 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
+    used_for: "General attributional inventory, subdivision, allocation, data quality and reconciliation principles."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b21302fdc9afa0f6af5dc17de17248a00117c90833914cf4153ef5c60c622925"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8061"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8061
+          line: 61
+          column: 1
+        end:
+          offset: 11763
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Declared conventional sulfidic copper concentrate at documented customer-to-provider custody intake, with named owner, lot, origin, measured net as-received mass, moisture and assays. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower CPC 3.0 88602 paid integrated non-ferrous conversion of customer-owned copper concentrate to customer-owned accepted cathode. |\n| recursive_input_rule | Track internally returned anode material, rejected cathode, dust, slag and other recirculation within the foreground stock ledger when present. Carry prior attributable burdens once through opening stock and allocate closing stock to its later cohort. Reject untraceable external copper-bearing substitutes from the applicable cohort. |\n| upstream_dataset_requirement | Link concentrate production and upstream transport once in the customer's goods model. Link actual purchased supplies and off-site waste treatment attributable to the conversion once, using separately identified datasets and compatible exchanges. Exclude cathode datasets that already include the same conversion. |\n| disclosure | Record the site, applicable decision and permit/outlet limits, intake and release gates, fee and title evidence, feed route and grade, date and inventory cutoff, shared assets and attribution, co-output and residue fates, monitoring coverage, uncertainty and unresolved links. |\n\n### Custody, operations and releases\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_custody | Toll contract and cohort | Reconcile signed order and customer title clauses with paid settlement, intake, internal moves and first handoff. A toll fee, physical custody movement and later customer goods sale are distinct ledger events. Exclude periods or streams with an unproven title path, undocumented blending or processor purchases of the feed. | unsd-cpc3-copper-service; fcx-10k-2023 |\n| b_integrated | In-scope site | Include concentrate intake, pre-release storage and handling, smelting and refining, testing and handoff preparation, internal rework, shared utilities, pollution control, and in-scope residual handling attributable to the cohort. Include startup, shutdown, outage and incident burdens that belong to the cohort and use actual permits and monitoring points. End cathode operations at first accepted handoff and track residual responsibility to its documented outlet or transfer. | id-klh-pt-smelting-2022; id-esdm-gresik-2024; ptsmelting-process; jrc-nfm-bref-2017 |\n| b_stock_cohort | Concentrate and intermediate inventory | Prefer traceable lots or auditable segregated campaigns. Recognize a contract-permitted fungible blend only with matched dry mass and assay by qualified lot, customer share and ownership register, documented dispatch entitlement, and reconciled period opening and closing stocks by material state. Exclude mixed merchant, scrap-only or untraceable external feed from the study cohort unless the qualifying service and its burdens can be independently separated. | fcx-10k-2023; unsd-cpc3-copper-service; jrc-ilcd-lci |\n| b_residual_gate | Co-outputs, residues and releases | Start from actual lot status and receiving records. Track a captured stream to in-plant recirculation, qualified transfer, external treatment or final discharge. Classify an elemental release only for the fraction entering the environment, with receiving medium and evidence. Assign treatment responsibility once and retain uncertain destination or loss as a gap. | ptsmelting-products; jrc-nfm-bref-2017; eu-nfm-bat-2016 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 275
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 67
+          text: "# Toll conversion of copper concentrate to accepted copper cathode"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8061
+              line: 61
+              column: 1
+            end:
+              offset: 8082
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36659"
+      family: "allocation"
+      span:
+        start:
+          offset: 36659
+          line: 597
+          column: 1
+        end:
+          offset: 39227
+          line: 606
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | Shared site and utilities | Use metered or documentable subdivision first. Assign identifiable acceptance, handling, control and recovery burdens to the operation that causes them, including co-product-specific finishing when in scope. Attribute shared flow separately by a measured causal driver such as submetered duty, treatment load or verified active interval. Reconcile shares to site totals with outage and idle coverage. | jrc-ilcd-lci; jrc-nfm-bref-2017 |\n| a_material_fates | Acid, gypsum, slag, anode slime and copper telluride | Record separate customer-property transfers or other co-products only where title, specification, legal status, quantity and actual accepted destination are evidenced. An operator's product catalogue supplies candidate identities and does not classify each lot. Keep one fate per portion. Slag and captured solids returned to the plant are internal, qualifying accepted portions are product transfers, and quantities sent for treatment are managed waste. Waste treatment burdens stay with the attributable operation and contractually responsible system, counted once. | fcx-10k-2023; ptsmelting-products; jrc-nfm-bref-2017; jrc-ilcd-lci |\n| a_residual_joint | Remaining jointly incurred burdens | State the functions of the delivered service and any verified co-functions. For unseparated burdens use a defensible quantitative physical relationship. Use a documented alternative only when the study method permits it and physical causation cannot be supported. Preserve fee and commodity values as separate facts. Use comparable bases if an economic alternative is justified, including fee adjustments, point of valuation and period, and assess sensitivity. Site-wide sales, contained metal, and gross mass of acid solution alone do not establish causation. Reconcile fractions to one across modeled functions and retain gross numerators and the service's assigned share. | unsd-cpc3-copper-service; jrc-ilcd-lci |\n| a_no_double_count | Customer product model and treatment | Keep the cathode custody ledger distinct from the service exchange. Attach the conversion burdens once in a linked customer product model. Use attributional inventory without avoided-product credits. Any separate consequential analysis must disclose its claims and eliminate overlap between co-function allocation, substitution and recycling or treatment credits. | unsd-cpc3-copper-service; fcx-10k-2023; jrc-ilcd-lci |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 275
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 67
+          text: "# Toll conversion of copper concentrate to accepted copper cathode"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36659
+              line: 597
+              column: 1
+            end:
+              offset: 36699
+              line: 597
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_55118"
+      family: "validation"
+      span:
+        start:
+          offset: 55118
+          line: 644
+          column: 1
+        end:
+          offset: 56855
+          line: 653
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Feed, ownership and fee | Require eligible concentrate and integrated permitted site, qualifying order, actual fee and continuous customer title. Flag undocumented blending or merchant streams and out-of-boundary upstream, downstream or independent conversion. | unsd-cpc3-copper-service; unsd-isic4-2420; fcx-10k-2023; id-klh-pt-smelting-2022 |\n| v_reference | copper_toll_service; accepted_cathode_return | Check one positive matched Q, 1 kg service reference, and matched actual physical acceptance. Match the release and test proof, remove tare, holds and duplicates and verify the service and custody entries have distinct semantic roles and native identities when claimed. | fcx-10k-2023; ptsmelting-quality; lme-copper-physical |\n| v_stock_balance | Inventory, residues and release | Compare receipts and carry-in with outputs, releases and carry-out using compatible element masses and documented uncertainty. Flag impossible quantities, duplicated returns or stock burdens and ambiguous fate. Report residuals as unresolved where the observations do not establish fate. | jrc-nfm-bref-2017; eu-nfm-bat-2016; ptsmelting-products |\n| v_coverage | Quantities, monitoring and allocation | Check numerators and Q for the same interval and inventory cohort, sensor and sampling coverage, actual destination, gap handling, allocations and valid data/flow links. Distinguish completed and skipped checks, report findings and remaining uncertainty, and reject a complete dataset claim with material missing records, incompatible measures or double-counted co-product credits. | jrc-nfm-bref-2017; eu-nfm-bat-2016; jrc-ilcd-lci |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 275
+              line: 9
+              column: 1
+            end:
+              offset: 341
+              line: 9
+              column: 67
+          text: "# Toll conversion of copper concentrate to accepted copper cathode"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 55118
+              line: 644
+              column: 1
+            end:
+              offset: 55140
+              line: 644
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_8061"
+      source_span:
+        start:
+          offset: 9695
+          line: 78
+          column: 1
+        end:
+          offset: 10102
+          line: 78
+          column: 408
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_integrated"
+      identity_kind: "explicit"
+      unit_id: "normative_8061"
+      source_span:
+        start:
+          offset: 10103
+          line: 79
+          column: 1
+        end:
+          offset: 10702
+          line: 79
+          column: 600
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_stock_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_8061"
+      source_span:
+        start:
+          offset: 10703
+          line: 80
+          column: 1
+        end:
+          offset: 11281
+          line: 80
+          column: 579
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_residual_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_8061"
+      source_span:
+        start:
+          offset: 11282
+          line: 81
+          column: 1
+        end:
+          offset: 11761
+          line: 81
+          column: 480
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_36659"
+      source_span:
+        start:
+          offset: 36772
+          line: 601
+          column: 1
+        end:
+          offset: 37252
+          line: 601
+          column: 481
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_material_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_36659"
+      source_span:
+        start:
+          offset: 37253
+          line: 602
+          column: 1
+        end:
+          offset: 37967
+          line: 602
+          column: 715
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_residual_joint"
+      identity_kind: "explicit"
+      unit_id: "normative_36659"
+      source_span:
+        start:
+          offset: 37968
+          line: 603
+          column: 1
+        end:
+          offset: 38743
+          line: 603
+          column: 776
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_no_double_count"
+      identity_kind: "explicit"
+      unit_id: "normative_36659"
+      source_span:
+        start:
+          offset: 38744
+          line: 604
+          column: 1
+        end:
+          offset: 39225
+          line: 604
+          column: 482
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_55118"
+      source_span:
+        start:
+          offset: 55213
+          line: 648
+          column: 1
+        end:
+          offset: 55570
+          line: 648
+          column: 358
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_55118"
+      source_span:
+        start:
+          offset: 55571
+          line: 649
+          column: 1
+        end:
+          offset: 55961
+          line: 649
+          column: 391
+    - pointer: "/validation_rules/2"
+      rule_id: "v_stock_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_55118"
+      source_span:
+        start:
+          offset: 55962
+          line: 650
+          column: 1
+        end:
+          offset: 56363
+          line: 650
+          column: 402
+    - pointer: "/validation_rules/3"
+      rule_id: "v_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_55118"
+      source_span:
+        start:
+          offset: 56364
+          line: 651
+          column: 1
+        end:
+          offset: 56853
+          line: 651
+          column: 490
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8061"
+      source_span:
+        start:
+          offset: 8061
+          line: 61
+          column: 1
+        end:
+          offset: 8082
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8061"
+      source_span:
+        start:
+          offset: 8110
+          line: 65
+          column: 1
+        end:
+          offset: 9584
+          line: 72
+          column: 294
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36659"
+      source_span:
+        start:
+          offset: 36659
+          line: 597
+          column: 1
+        end:
+          offset: 36699
+          line: 597
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_55118"
+      source_span:
+        start:
+          offset: 55118
+          line: 644
+          column: 1
+        end:
+          offset: 55140
+          line: 644
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b21302fdc9afa0f6af5dc17de17248a00117c90833914cf4153ef5c60c622925"
+  generated_content_sha256: "sha256:7354bb79f7496c3fbd240436c612ad1172ce0e0eb650b95f94d45130b6a982fc"

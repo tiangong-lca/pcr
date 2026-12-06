@@ -1,10 +1,705 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "89123"
-  title: "Reproduction services of recorded media, on a fee or contract basis"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.reproduction-services-of-recorded-media-on-a-fee-or-contract-basis"
+  classification_refs: "CPC 3.0 89123, narrower scope limited to the customer-authorized data duplication route in section 1 (unsd-cpc3-recorded-media-2025)"
+  covered_products: "Fee-based duplication of one customer-authorized non-executable data master onto premanufactured multi-speed CD-R blanks of one documented type and specification per cohort"
+  excluded_products: "Pressed replication, alternate media, executable and bootable masters, audio and video content, content creation, publishing, standalone printing or labelling, blank media manufacture, own-account production and retail, off-site shipment and subsequent use or disposal"
+  representative_product: "One uniquely identified, readable, content-matched recorded CD-R accepted and handed over under the contract"
+  production_route: "Rights and master intake, blank issue, recording, independent read-back and content comparison, on-site handover and residual reconciliation"
+  market_state: "Completed fee-based duplication service at documented acceptance and customer handover"
+functional_unit:
+  what: "Completed contract duplication of an authorized non-executable data master onto one documented type of premanufactured CD-R"
+  how_much: "1 verified CD-R copy accepted and physically handed over"
+  how_well: "The designated reader reads the actual recorded disc, and the read-back file set, sizes and contents match the approved master manifest. Meet the contracted layout, capacity and acceptance requirements where applicable."
+  how_long_or_cycle: "One completed duplication cycle within a closed order or traceable sublot, from authorized master intake through handover, including attributable failed attempts and repeat checks."
+  reference_flow_link: "completed_cdr_duplication_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_order_rights
+      applies_to: "master intake and release"
+      rule: "Verify the customer's authorization and the rights holder's retained rights using the order record. Restrict the covered activity to the commissioned duplication and documented handover within the authorized scope. Keep content origination, editing, publishing, distribution rights, access circumvention and copying outside the authorization outside the route."
+      source_ids:
+        - unsd-cpc3-recorded-media-2025
+        - unsd-isic4-recorded-media
+    - rule_id: boundary_cdr_operations
+      applies_to: "site operations"
+      rule: "Include authorized master intake and staging, blank issue, setup, recording, full read-back checks, rework and failed attempts, attributable packing, handling and residual segregation up to the handover gate. Segregate pressed CD-ROM, blank-disc production, unrelated activity and later customer use."
+      source_ids:
+        - ecma-cdr-multispeed-2010
+        - ecma-cdrom-1996
+    - rule_id: boundary_residual_custody
+      applies_to: "releases and rejects"
+      rule: "Maintain separate records for accepted copies, readable copies pending handover, never-recorded stock, unrecorded damage, and fully or partly recorded rejects or proof discs. Record actual authorized recipient or treatment evidence and timing for each exit. Keep retained or unsettled units in custody stock and disclose their planned fate separately from observed treatment."
+      source_ids:
+        - ecma-cdr-multispeed-2010
+        - eu-pef-method-2021
+boundary_abstraction:
+  declared_starting_condition: "A fee order with documented authorization, an approved versioned non-executable master manifest and one specification of premanufactured CD-R blank available at the site"
+  starting_condition_role: "The master and permission are service prerequisites. Blank discs enter as supplied product inputs."
+  product_classification_scope: "Contract data duplication through documented acceptance and physical handoff at the service site"
+  recursive_input_rule: "Keep staged content, work in progress, retries and internal custody movements within the same foreground order. Count actual external disc and waste exchanges once."
+  upstream_dataset_requirement: "Link purchased blank CD-R production, electricity supply and attributable packaging once. Apply the declared study treatment to documented residual routing, and distinguish upstream blank production from on-site recording."
+  disclosure: "State site, cohort and meter coverage, stock cutoffs, roles and rights, master identity and declared format, blank specification and lot, check and acceptance evidence, packaging, residual responsibilities and material gaps. Keep restricted content out of published datasets."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract duplication service for an accepted non-executable data CD-R"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "fee order and authorization reference"
+    - "retained content rights"
+    - "site and cohort with observation dates"
+    - "approved master version and content identity reference"
+    - "payload byte count and declared file layout"
+    - "blank CD-R type with supplier specification and nominal capacity and lot"
+    - "designated reader and copy validation evidence"
+    - "accepted count and handover record"
+    - "stock and reject fates"
+    - "energy meter and allocation scope"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_unique_accepted_copies
+    applies_to: "completed service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Count distinct CD-Rs with a matching record for passing read-back, final acceptance and physical handover. Use per-disc identifiers or auditable nonoverlapping sublot counts with one-to-one verification evidence. Rechecks count once. Exclude failures, retained proofs, pending units and unhanded stock."
+  - id: close_disc_counts
+    applies_to: "CD-R stock and fates"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "Item(s)"
+    rule: "Use one disc per item and reconcile the cohort by blank type and lot. Distinguish clean unused stock from physical rejects and from accepted copies. A partial write is a used disc. A reread or repeated verification of the same disc consumes no additional blank."
+  - id: measure_job_electricity
+    applies_to: "reception workstation, recorder, reader and attributable support"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Integrate measured kWh over the matched activity intervals for all attributable stages, including setup, failed recording, rechecks and essential shared support. Convert using 1 kWh = 3.6 MJ when reporting in MJ. Retain source readings and units. A device rating or advertised recording speed does not quantify consumption."
+process_map:
+  - id: cdr_record_verify
+    name: "Authorized intake, CD-R recording and read-back"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Master and order intake, blank stock, site electricity, read-back and attempt dispositions"
+    quantitative_reference: "1 Item(s) reference flow"
+  - id: cdr_handover
+    name: "Physical handover and residual routing"
+    inclusion: "required"
+    inclusion_condition: "Every covered order"
+    role: "Accepted service count, packing and separate residual exits"
+    quantitative_reference: "1 Item(s) reference flow"
+process_inventory:
+  - id: cdr_record_verify
+    label: "Authorized intake, CD-R recording and read-back"
+    inputs:
+      product:
+        - row_id: cdr_blank_input
+          role: "Premanufactured CD-R blank"
+          name: "Blank write-once multi-speed CD-R disc"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the one documented multi-speed CD-R blank type by stock code and supplier lot. Net consumption includes blanks embodied in accepted copies and attributable spent or damaged blanks. Reconcile stock returned unused or carried over."
+          amount:
+            expression: "Attributable net consumption per reference flow after stock reconciliation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ecma-cdr-multispeed-2010
+            ranges: []
+        - row_id: cdr_site_electricity
+          role: "Site electricity"
+          name: "Low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure low-voltage electricity for the declared site supply. Include the attributable share used for intake, recording, read-back, rejected attempts, repeat checks, handover and essential support."
+          amount:
+            expression: "Attributable metered electricity per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: cdr_handover
+    label: "Physical handover and residual routing"
+    inputs:
+      product:
+        - row_id: cdr_paper_sleeve
+          role: "Paper CD sleeve"
+          name: "Paper CD sleeve"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record paper sleeves only where supplied for the same covered handover. Reconcile issued sleeves and unused returns. Describe any other actual packaging articles separately."
+          amount:
+            expression: "Attributable measured net sleeve mass per reference flow when used."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_cdr_duplication_service
+          role: "Completed CD-R duplication service"
+          name: "Contract duplication service for an accepted non-executable data CD-R"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count only readable content-matched discs with documented final acceptance and physical handover. Track the physical disc in the matched custody record."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-recorded-media-2025
+                - ecma-cdr-multispeed-2010
+            ranges: []
+      waste:
+        - row_id: cdr_unrecorded_waste
+          role: "Unrecorded CD-R waste"
+          name: "Discarded unrecorded CD-R disc"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "Record damaged or unusable blanks confirmed unrecorded and transferred as waste. Track clean unused blanks returned to available stock separately as inventory movements."
+          amount:
+            expression: "Documented discarded unrecorded CD-R count per reference flow, with actual routing."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ecma-cdr-multispeed-2010
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: cdr_recorded_waste
+          role: "Recorded CD-R waste"
+          name: "Discarded recorded CD-R disc"
+          flow_type: "waste"
+          property_unit: "Number of items / Item(s)"
+          description: "Record failed, partly written, rejected or proof discs that contain recorded data and are transferred as waste. Document the actual authorized route or custody pending transfer."
+          amount:
+            expression: "Documented discarded recorded CD-R count per reference flow, with actual routing."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ecma-cdr-multispeed-2010
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_measured_load
+    applies_to: "direct and shared electricity"
+    rule: "Subdivide by job and measured equipment or circuit whenever practicable. Allocate indivisible electricity only using an observed causal driver, such as measured equipment-occupied minutes for comparable load states, retaining the full shared interval, all covered and unrelated activities, the driver total and the remaining unexplained amount. Disclose any material unresolved share and sensitivity. Prevent parent-meter and submeter overlap."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: allocate_failed_attempts
+    applies_to: "failed runs, repeated checks, proof copies and packaging"
+    rule: "Attribute failures, setup and approved same-order repeat work to the commissioning cohort even when they yield no released copy. A failed written CD-R consumes a blank and replacement uses another. The same disc read twice still represents a single physical disc. Treat routine residuals through their evidenced fate. The physical handover associated with the fee completes the reference service and supplies no separate co-product credit."
+    source_ids:
+      - ecma-cdr-multispeed-2010
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cdr_order
+      process_id: "cdr_record_verify"
+      flow_role: "Order authorization and master identity"
+      record_type: "Signed order and controlled intake record"
+      raw_fields: "order, authorized customer and rights holder, permitted copy count and recipient, master version, payload bytes, data layout, approved manifest reference and reader specification"
+      collection_method: "Compare the approved manifest and order at receipt. Record the audit reference under controlled access."
+      unit: "order"
+      frequency: "every order and approved revision"
+      temporal_coverage: "intake through matched handover"
+      site_scope: "specific service site and order"
+      aggregation_rule: "Preserve one authorized version and specification per matched cohort"
+      quality_evidence: "signed authorization and traceable version history"
+    - protocol_id: cp_cdr_disc
+      process_id: "cdr_record_verify"
+      flow_role: "Blank stock and copy verification"
+      record_type: "Stock, attempt and read-back log"
+      raw_fields: "lot, type, stock code, opening and closing balances, issues, reversals, disc identifier, recording attempt, reader/configuration, test time, read-back result, manifest match and latest state"
+      collection_method: "Track each physical disc through stock, attempts and verification. Read all agreed content back from the actual recorded copy and compare the file set, sizes and content digests with the approved manifest."
+      unit: "Item(s)"
+      frequency: "each issue, attempt, read-back and stock movement"
+      temporal_coverage: "opening cut through closing cut"
+      site_scope: "specific order, site and disc type"
+      aggregation_rule: "Reconcile unique physical discs at the cohort level and normalize consumptions by accepted handover count"
+      quality_evidence: "stock movement history, supplier technical specification and linked read-back results"
+    - protocol_id: cp_cdr_power
+      process_id: "cdr_record_verify"
+      flow_role: "Direct and shared electricity"
+      record_type: "Meter readings and equipment activity log"
+      raw_fields: "meter IDs and hierarchy, accuracy, timestamps, running and idle states, job and apparatus IDs, kWh, reading gaps and measured allocation drivers"
+      collection_method: "Meter the workstation, recorder and reader circuit or validated equivalent power logger over matched intervals. Reconcile electrical support loads and prevent overlaps between directly metered and shared energy."
+      unit: "kWh"
+      frequency: "each matched interval"
+      temporal_coverage: "all attributable operation including setup, failures and handover support"
+      site_scope: "recorded site meter boundary"
+      aggregation_rule: "Sum direct and allocated shared kWh and divide by accepted handover count"
+      quality_evidence: "traceable meter data, mapping of devices and uncertainty assessment"
+    - protocol_id: cp_cdr_release
+      process_id: "cdr_handover"
+      flow_role: "Acceptances and actual exit fates"
+      record_type: "Signed handover and residual ledger"
+      raw_fields: "date, order, sublot or disc ID, read-back status, accepted count, held and reject count, recorded status, authorized recipient, residual custody or transfer and sleeve quantity"
+      collection_method: "Match release to read-back records and close dispositions against the stock ledger. Retain measured sleeve mass where used and evidence of actual waste transfers."
+      unit: "Item(s), kg for sleeve mass"
+      frequency: "each handover or disposition change"
+      temporal_coverage: "cohort closure with unresolved fates identified"
+      site_scope: "service site gate"
+      aggregation_rule: "Count unique handed-over and accepted copies once. Keep residual exits and held stock distinct."
+      quality_evidence: "acceptance evidence, stock reconciliation, scales and treatment receipt when available"
+  calculation_rules:
+    - id: normalize_cdr_order
+      applies_to: "service denominator and attributable exchanges"
+      rule: "N is the unique number of passing copies accepted and physically handed over in the matched cohort. Require N greater than zero. Divide each matched attributable exchange total by N. Finalize the cohort after all attributable attempts and exits are settled. If an auditable sublot closes while other copies remain on hold, carry their separately identified blank and energy burdens forward and disclose the split. Failed orders with no accepted output provide failure evidence without a per-copy result."
+      inputs:
+        - "cohort acceptance"
+        - stock
+        - "meter and disposition totals"
+      output: "attributable electricity, material inputs and residuals per reference flow"
+      source_ids:
+        - eu-pef-method-2021
+    - id: reconcile_cdr_cohort
+      applies_to: "disc balance per blank specification"
+      rule: "Opening custody plus receipts must equal closing custody plus accepted handovers, actual waste exits, unused external returns and any other evidenced physical exit. Include unsent recorded stock in custody. Count a disc only once in its physical state at each cutoff, distinguish internal returns from external exits, and attribute only cohort consumption and losses. Record and resolve discrepancies before issuing the coverage result."
+      inputs:
+        - "disc IDs"
+        - "stock ledger"
+        - "signed handover and exit evidence"
+      output: "signed count balance and net blank consumption"
+      source_ids:
+        - ecma-cdr-multispeed-2010
+        - eu-pef-method-2021
+  data_quality_requirements:
+    - id: dq_cdr_rights_identity
+      applies_to: "customer authorization and read-back"
+      requirement: "Require separate proof of right to copy, master identity and successful read-back of the actual media. Verify the complete agreed file set, sizes and content digests. SHA-256 under FIPS 180-4 is one evidence method for byte equality. Keep the raw master, payload and restricted logs in authorized custody and expose traceable audit references only."
+      evidence: "controlled approval, approved master manifest, reader configuration and matched per-copy read-back and releases (nist-secure-hash-2015)"
+    - id: dq_cdr_energy_fate
+      applies_to: "amount coverage and receipt evidence"
+      requirement: "Report observation windows, coverage and meter uncertainty, direct and allocated energy, material capture, observed residual fates, and gaps. Any observed interval for energy, rejects or consumption must identify the meter and stock boundary, copy denominator, payload, batch size, medium and device configuration. Such intervals apply to the measured cohort. The cited sources supply no transferable energy, yield, waste or packaging ranges."
+      evidence: "metering evidence, allocation reconciliation and matched material ledger (eu-pef-method-2021)"
+validation_rules:
+  - rule_id: validate_cdr_scope
+    applies_to: "applicability and claimed route"
+    rule: "Require a matching fee order and authorization, retained intangible rights, approved non-executable master, premanufactured multi-speed CD-R specification, and a named handover point. Treat other media, press replication and separately ordered production, publishing or labelling as out of scope. Check the actual configured file layout where contractually specified."
+    source_ids:
+      - unsd-cpc3-recorded-media-2025
+      - ecma-cdr-multispeed-2010
+      - ecma-cdrom-1996
+      - ecma-cdrom-file-2025
+  - rule_id: validate_cdr_output
+    applies_to: "accepted output"
+    rule: "Require greater than zero accepted copies and trace each count to actual read-back of the designated content and accepted handover. Check the agreed complete file set and content comparison, verify identity against the specific master version, and exclude pending, rejected and duplicate observations. A recording-success flag or matching file names alone is insufficient."
+    source_ids:
+      - ecma-cdr-multispeed-2010
+      - nist-secure-hash-2015
+  - rule_id: validate_cdr_balance
+    applies_to: "accountable quantities"
+    rule: "Verify count reconciliation on a matched physical cohort, one blank embodied per accepted copy, separately tracked used and unused disc fates, and consistent kWh and packaging quantities. Quantify shared energy on the same cohort and check that child meters, repeat reads and stock returns do not inflate totals. Missing authorization, a material unresolved balance, unverified release or materially incomplete energy coverage prevents a complete foreground result."
+    source_ids:
+      - ecma-cdr-multispeed-2010
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "Site-specific foreground service process quantified per verified, accepted and handed-over CD-R"
+  downstream_use: "Service activity for a study with a compatible CD-R route, cohort and handover boundary"
+  allowed_use: "Link a documented service order to matching background supplies and evidenced residual treatment within the declared study scope"
+  excluded_use: "Pressed CD-ROM or other media equivalence, general recording benchmarks, assurance of publication rights, lifetime claims, retail or downstream media-use modelling"
+  required_metadata: "Reference qualifiers, order and cohort identifiers, stock and acceptance dates, meter coverage, actual sources of supply and outlet routing, and versioned authorized evidence references"
+  required_quality_disclosure: "Observation coverage, exclusions, allocation drivers, held or missing quantities, any uncertainty intervals with their conditions, and evidence-access limitations"
+  update_trigger: "Changed master class or payload configuration, blank type, reader or acceptance criteria, allocation driver, order size regime, outlet routing or gate"
+data_sources:
+  - id: "unsd-cpc3-recorded-media-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 485–486, group 891 and subclass 89123](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Retained intangible rights, fee-based master duplication scope and exclusions"
+  - id: "unsd-isic4-recorded-media"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 1820, Reproduction of recorded media](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1820)"
+    used_for: "Independent activity cross-check for reproduction from existing data masters and separation from publishing and creation"
+  - id: "ecma-cdr-multispeed-2010"
+    type: "standard"
+    reference: "[Ecma International, ECMA-394, 1st edition, December 2010, Chapter I §§ 1.1–1.2](https://ecma-international.org/publications-and-standards/standards/ecma-394/)"
+    used_for: "Physical write-once multi-speed CD-R and supported data recording scope"
+  - id: "ecma-cdrom-1996"
+    type: "standard"
+    reference: "[Ecma International, ECMA-130, 2nd edition, June 1996](https://ecma-international.org/publications-and-standards/standards/ecma-130/)"
+    used_for: "Physical CD-ROM scope for distinguishing the separate read-only pressed route"
+  - id: "ecma-cdrom-file-2025"
+    type: "standard"
+    reference: "[Ecma International, ECMA-119, 6th edition, December 2025, §§ 1–2](https://ecma-international.org/publications-and-standards/standards/ecma-119/)"
+    used_for: "Conditional file-layout evidence and scope of a formal CD-ROM conformity claim"
+  - id: "nist-secure-hash-2015"
+    type: "standard"
+    reference: "[NIST, FIPS 180-4, Secure Hash Standard, August 2015](https://doi.org/10.6028/NIST.FIPS.180-4)"
+    used_for: "SHA-256 content-integrity evidence for full read-back comparison"
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I, §§ 3.2.1, 4.4.2, 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Declared reference basis, electricity subdivision, physical allocation and data-quality framework"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:564230fc5428086f553648c080e764f683735fed1fda7b8eb8c956025a365e41"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7083"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7083
+          line: 57
+          column: 1
+        end:
+          offset: 9810
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A fee order with documented authorization, an approved versioned non-executable master manifest and one specification of premanufactured CD-R blank available at the site |\n| starting_condition_role | The master and permission are service prerequisites. Blank discs enter as supplied product inputs. |\n| product_classification_scope | Contract data duplication through documented acceptance and physical handoff at the service site |\n| recursive_input_rule | Keep staged content, work in progress, retries and internal custody movements within the same foreground order. Count actual external disc and waste exchanges once. |\n| upstream_dataset_requirement | Link purchased blank CD-R production, electricity supply and attributable packaging once. Apply the declared study treatment to documented residual routing, and distinguish upstream blank production from on-site recording. |\n| disclosure | State site, cohort and meter coverage, stock cutoffs, roles and rights, master identity and declared format, blank specification and lot, check and acceptance evidence, packaging, residual responsibilities and material gaps. Keep restricted content out of published datasets. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_order_rights` | master intake and release | Verify the customer's authorization and the rights holder's retained rights using the order record. Restrict the covered activity to the commissioned duplication and documented handover within the authorized scope. Keep content origination, editing, publishing, distribution rights, access circumvention and copying outside the authorization outside the route. | `unsd-cpc3-recorded-media-2025`, `unsd-isic4-recorded-media` |\n| `boundary_cdr_operations` | site operations | Include authorized master intake and staging, blank issue, setup, recording, full read-back checks, rework and failed attempts, attributable packing, handling and residual segregation up to the handover gate. Segregate pressed CD-ROM, blank-disc production, unrelated activity and later customer use. | `ecma-cdr-multispeed-2010`, `ecma-cdrom-1996` |\n| `boundary_residual_custody` | releases and rejects | Maintain separate records for accepted copies, readable copies pending handover, never-recorded stock, unrecorded damage, and fully or partly recorded rejects or proof discs. Record actual authorized recipient or treatment evidence and timing for each exit. Keep retained or unsettled units in custody stock and disclose their planned fate separately from observed treatment. | `ecma-cdr-multispeed-2010`, `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 260
+              line: 8
+              column: 1
+            end:
+              offset: 315
+              line: 8
+              column: 56
+          text: "# Contract duplication of non-executable data onto CD-R"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7083
+              line: 57
+              column: 1
+            end:
+              offset: 7104
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15365"
+      family: "allocation"
+      span:
+        start:
+          offset: 15365
+          line: 189
+          column: 1
+        end:
+          offset: 16592
+          line: 196
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_measured_load` | direct and shared electricity | Subdivide by job and measured equipment or circuit whenever practicable. Allocate indivisible electricity only using an observed causal driver, such as measured equipment-occupied minutes for comparable load states, retaining the full shared interval, all covered and unrelated activities, the driver total and the remaining unexplained amount. Disclose any material unresolved share and sensitivity. Prevent parent-meter and submeter overlap. | `eu-pef-method-2021` |\n| `allocate_failed_attempts` | failed runs, repeated checks, proof copies and packaging | Attribute failures, setup and approved same-order repeat work to the commissioning cohort even when they yield no released copy. A failed written CD-R consumes a blank and replacement uses another. The same disc read twice still represents a single physical disc. Treat routine residuals through their evidenced fate. The physical handover associated with the fee completes the reference service and supplies no separate co-product credit. | `ecma-cdr-multispeed-2010`, `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 260
+              line: 8
+              column: 1
+            end:
+              offset: 315
+              line: 8
+              column: 56
+          text: "# Contract duplication of non-executable data onto CD-R"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15365
+              line: 189
+              column: 1
+            end:
+              offset: 15405
+              line: 189
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22795"
+      family: "validation"
+      span:
+        start:
+          offset: 22795
+          line: 221
+          column: 1
+        end:
+          offset: 24469
+          line: 229
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_cdr_scope` | applicability and claimed route | Require a matching fee order and authorization, retained intangible rights, approved non-executable master, premanufactured multi-speed CD-R specification, and a named handover point. Treat other media, press replication and separately ordered production, publishing or labelling as out of scope. Check the actual configured file layout where contractually specified. | `unsd-cpc3-recorded-media-2025`, `ecma-cdr-multispeed-2010`, `ecma-cdrom-1996`, `ecma-cdrom-file-2025` |\n| `validate_cdr_output` | accepted output | Require greater than zero accepted copies and trace each count to actual read-back of the designated content and accepted handover. Check the agreed complete file set and content comparison, verify identity against the specific master version, and exclude pending, rejected and duplicate observations. A recording-success flag or matching file names alone is insufficient. | `ecma-cdr-multispeed-2010`, `nist-secure-hash-2015` |\n| `validate_cdr_balance` | accountable quantities | Verify count reconciliation on a matched physical cohort, one blank embodied per accepted copy, separately tracked used and unused disc fates, and consistent kWh and packaging quantities. Quantify shared energy on the same cohort and check that child meters, repeat reads and stock returns do not inflate totals. Missing authorization, a material unresolved balance, unverified release or materially incomplete energy coverage prevents a complete foreground result. | `ecma-cdr-multispeed-2010`, `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 260
+              line: 8
+              column: 1
+            end:
+              offset: 315
+              line: 8
+              column: 56
+          text: "# Contract duplication of non-executable data onto CD-R"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22795
+              line: 221
+              column: 1
+            end:
+              offset: 22817
+              line: 221
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_order_rights"
+      identity_kind: "explicit"
+      unit_id: "normative_7083"
+      source_span:
+        start:
+          offset: 8444
+          line: 72
+          column: 1
+        end:
+          offset: 8925
+          line: 72
+          column: 482
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_cdr_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_7083"
+      source_span:
+        start:
+          offset: 8926
+          line: 73
+          column: 1
+        end:
+          offset: 9324
+          line: 73
+          column: 399
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_residual_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7083"
+      source_span:
+        start:
+          offset: 9325
+          line: 74
+          column: 1
+        end:
+          offset: 9808
+          line: 74
+          column: 484
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_measured_load"
+      identity_kind: "explicit"
+      unit_id: "normative_15365"
+      source_span:
+        start:
+          offset: 15478
+          line: 193
+          column: 1
+        end:
+          offset: 16007
+          line: 193
+          column: 530
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_failed_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_15365"
+      source_span:
+        start:
+          offset: 16008
+          line: 194
+          column: 1
+        end:
+          offset: 16590
+          line: 194
+          column: 583
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_cdr_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 22890
+          line: 225
+          column: 1
+        end:
+          offset: 23423
+          line: 225
+          column: 534
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_cdr_output"
+      identity_kind: "explicit"
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 23424
+          line: 226
+          column: 1
+        end:
+          offset: 23896
+          line: 226
+          column: 473
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_cdr_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 23897
+          line: 227
+          column: 1
+        end:
+          offset: 24467
+          line: 227
+          column: 571
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7083"
+      source_span:
+        start:
+          offset: 7083
+          line: 57
+          column: 1
+        end:
+          offset: 7104
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7083"
+      source_span:
+        start:
+          offset: 7132
+          line: 61
+          column: 1
+        end:
+          offset: 8371
+          line: 68
+          column: 293
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15365"
+      source_span:
+        start:
+          offset: 15365
+          line: 189
+          column: 1
+        end:
+          offset: 15405
+          line: 189
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 22795
+          line: 221
+          column: 1
+        end:
+          offset: 22817
+          line: 221
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:564230fc5428086f553648c080e764f683735fed1fda7b8eb8c956025a365e41"
+  generated_content_sha256: "sha256:4287dfc6ab505e7e4dfadc51cf81c9b497d0f3c1cd5d95969873895f22d5d258"

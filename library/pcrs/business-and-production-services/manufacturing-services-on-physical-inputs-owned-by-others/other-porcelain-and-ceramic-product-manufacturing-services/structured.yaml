@@ -1,10 +1,984 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88534"
-  title: "Other porcelain and ceramic product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-porcelain-and-ceramic-product-manufacturing-services"
+  classification_refs: "The manifest records the narrower relationship. The canonical classification mapping governs acceptance."
+  covered_products: "Paid first electric bisque firing of independently owned, formed, completely dry and unglazed non-toy stoneware ornaments of one declared commercial body."
+  excluded_products: "Provider-owned goods, kiln access and tuition, separately performed forming or drying, glaze or repeat firing, other body families and non-ornamental or specialist ceramics."
+  representative_product: "One pattern of customer-owned stoneware statuette, first fired and handed back as accepted, cooled, bare bisque ware."
+  production_route: "Documented dry receipt, electric first firing, actual cooling, inspection and first accepted workshop handback."
+  market_state: "Completed separately paid conversion service with continuous customer title and a workshop handback record for the accepted bare bisque ornaments."
+functional_unit:
+  what: "Completion of the paid first electric bisque firing of customer-owned, dry formed stoneware ornaments."
+  how_much: "Service for 1 kg net of accepted, cooled, unglazed ornament bisque at first workshop handback."
+  how_well: "Verify identified original pieces and the agreed bisque state, intactness and other documented order acceptance criteria at handback."
+  how_long_or_cycle: "The matched single-site order cohort from dry receipt through first accepted handback, with failed attempts and inventory at closeout reconciled."
+  reference_flow_link: "bisque_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_title_and_fee
+      applies_to: "Order eligibility"
+      rule: "Match ownership before receipt and through work in progress and output, authorized workshop custody and a paid, separately identified first-bisque fee to the same order. Intake forms, published price lists and payment records document different facts. Obtain actual evidence of each required fact."
+      source_ids:
+        - unsd-cpc30-ceramic
+        - georgies-bisque-intake
+        - georgies-custom-firing
+        - yuniku-stoneware-firing
+    - rule_id: boundary_workshop_gate
+      applies_to: "Foreground and completion"
+      rule: "Include eligible in-gate receipt and handling, attributable loaded-run setup, first firing, cooling and associated support, inspection, storage through handback, gate packing if supplied, failed attempts attributable to the order, cleanup and segregation. Count a result only at first documented accepted handback to the owner or authorized recipient. A ready-to-collect notice leaves the goods in custody. Unclaimed pieces remain stock or follow a verified authorized disposition, with no addition to accepted output. Identify external treatment with its own link."
+      source_ids:
+        - georgies-custom-firing
+        - yuniku-stoneware-firing
+        - jrc-ef-bisque
+    - rule_id: boundary_owner_link
+      applies_to: "Physical custody and service output"
+      rule: "Record greenware receipts, physical accepted bisque handback, returns and stocks separately. Use the service as the sole quantitative reference. Link ownership-study material supply and external treatment once. A physical custody transfer confers no coproduct credit or second production burden."
+      source_ids:
+        - unsd-cpc30-ceramic
+        - jrc-ef-bisque
+    - rule_id: boundary_release_evidence
+      applies_to: "Residues and direct releases"
+      rule: "Separate material stored or returned as usable from discarded material, captured solids and each verified elementary substance and compartment. Screen direct firing releases even for an electric kiln. Disclose unknown direct releases and unexplained changes in mass with their uncertainty."
+      source_ids:
+        - jrc-ceramic-bref
+        - jrc-ef-bisque
+boundary_abstraction:
+  declared_starting_condition: "At the workshop intake, the other owner delivers traceable, fully dry, previously formed, unglazed, unfired ornaments of one documented commercial stoneware clay body under a separately priced conversion order."
+  starting_condition_role: "Customer-owned physical input crossing the service gate under custody as the beginning inventory for the conversion service."
+  product_classification_scope: "One externally paid first electric firing service through accepted bisque handback. The raw formed greenware and fired ornament have separately recorded physical identities."
+  recursive_input_rule: "Supply the formed dry greenware from the owner's upstream materials and forming inventory or another compatible physical dataset. Keep the incoming greenware outside this firing service's own reference loop."
+  upstream_dataset_requirement: "In the workshop-only service keep the consigned material as physical custody. In a linked product study attach raw material, forming and drying supply burdens once to the actual attributable greenware requirement, accounting for unused returns, stock changes and consumed rejects."
+  disclosure: "Declare period, site and service gate, dry intake, identity and title, fee and handback records, linked upstream burden, shared utility boundaries, acceptance, conditional releases, destinations and any gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "First electric bisque firing service for customer-owned stoneware ornaments"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "workshop and period"
+    - "owner and continuous title evidence"
+    - "actual order and separate fee receipt"
+    - "clay body designation and lot"
+    - "piece IDs and ornament configuration"
+    - "dry formed unglazed intake and first electric bisque event"
+    - "agreed acceptance criteria"
+    - "accepted net cooled mass and separate piece count"
+    - "handback date and authorized recipient"
+    - "shared batch attribution"
+    - "reject and residual disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_bisque_mass
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh only the unique accepted cooled ornaments handed back in the matched cohort, using a checked scale and recorded tare. Remove packing, supports, rejected pieces, stock and later-glazed mass from the denominator."
+  - id: matched_state_mass
+    applies_to: "Intake, firing and disposition"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Preserve separate net dry receipt, net dry loaded, cooled accepted, cooled rejected, returned and closing stock masses with a common piece or segregated lot identity. Record the measurement state and tare at each event."
+  - id: trace_piece_count
+    applies_to: "Custody and acceptance records"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Keep an independent count for receipt, loading, first handback, breakage and remaining pieces. Carry fragment parent identifiers and collect masses where pieces break. Piece counts and any billed weight stay separate from directly measured accepted kilograms."
+  - id: kiln_meter_basis
+    applies_to: "Site electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Retain measured meter boundaries and original kWh. Where the chosen native energy unit requires MJ, use 1 kWh = 3.6 MJ. Apply the conversion after reconciling nonoverlapping intervals."
+process_map:
+  - id: bisque_order
+    name: "Single-site ornamental stoneware first firing"
+    inclusion: "required"
+    inclusion_condition: "Separately paid eligible order, with dry receipt, linked electric run and actual first accepted workshop handback"
+    role: "Manufacturing service with parallel owner-custody accounting"
+    quantitative_reference: "Service for 1 kg net accepted cooled bisque ornaments"
+process_inventory:
+  - id: bisque_order
+    label: "Single-site ornamental stoneware first firing"
+    inputs:
+      product:
+        - row_id: owner_greenware
+          role: "Owner consignment received"
+          name: "Dry unglazed stoneware ornament greenware"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "At eligible intake record already formed, completely dry, unglazed greenware with owner, order, body designation and lot. Preserve gross receipts in the custody ledger and establish attributable greenware use separately for a linked product study."
+          amount:
+            expression: "Divide the documented net dry receipts for this cohort by the accepted cooled mass. Preserve opening, closing and returned dry stock separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-ceramic
+                - embassy-ornament-firing
+            ranges: []
+        - row_id: grid_electricity
+          role: "Metered grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for documented grid-supplied electricity. Capture the meter boundary, supply region and voltage and distinguish separately metered on-site generation where applicable."
+          amount:
+            expression: "Divide reconciled attributable net grid electricity for kiln and qualifying in-gate support by the accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - viva-electric-bisque
+                - jrc-ef-bisque
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: bisque_service
+          role: "Completed first electric bisque firing service"
+          name: "First electric bisque firing service for customer-owned stoneware ornaments"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Reference output at the first documented accepted handback. The quantity is represented by net cooled bisque mass, and the customer's physical property is reconciled separately."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-ceramic
+                - yuniku-stoneware-firing
+            ranges: []
+        - row_id: accepted_bisque_custody
+          role: "Accepted bisque ware in the owner's custody record"
+          name: "Cooled unglazed stoneware ornament bisque"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Log this physical handback in the custody ledger with the acceptance event and captured release signature or equivalent authorization. Use the custody transfer when linking a physical product study."
+          amount:
+            expression: "Reconcile measured net cooled handback mass with the service denominator. Preserve this as the physical custody quantity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-ceramic
+                - yuniku-stoneware-firing
+            ranges: []
+        - row_id: unfired_return
+          role: "Unfired work returned to the owner"
+          name: "Returned dry unglazed stoneware ornament greenware"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for unused dry greenware returned for retention or further use. Materials returned for discard are recorded with their actual waste route."
+          amount:
+            expression: "Divide measured net unfired return mass by accepted cooled mass and retain order and recipient details."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-ceramic
+                - jrc-ef-bisque
+            ranges: []
+        - row_id: bisque_reject_return
+          role: "Rejected bisque returned for owner retention"
+          name: "Returned nonconforming stoneware ornament bisque"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for nonconforming fired pieces or fragments returned for documented retention by the owner. Assign the related burdens to the service and keep their mass outside the acceptance denominator."
+          amount:
+            expression: "Divide measured net rejected bisque mass returned for retention by accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - georgies-custom-firing
+                - jrc-ef-bisque
+            ranges: []
+      waste:
+        - row_id: unfired_clay_waste
+          role: "Discarded unfired stock"
+          name: "Discarded dry stoneware ornament greenware"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for a segregated dry unfired ornament stream actually discarded, including authorised owner-directed transfer for treatment. Record the recipient and route."
+          amount:
+            expression: "Divide the measured net dry mass disposed of or sent to treatment by accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ef-bisque
+            ranges: []
+        - row_id: bisque_waste
+          role: "Discarded fired rejects"
+          name: "Discarded stoneware ornament bisque"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for the separately identified fired reject stream that leaves for treatment, recycling or disposal. Record the position in the custody ledger and use the actual transfer route. For a combined waste shipment preserve separate measured amounts in the ledger and count the shipment once."
+          amount:
+            expression: "Divide documented net discarded cooled bisque mass by accepted cooled mass. Report stored material pending receipt as stock until the actual transfer."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - georgies-custom-firing
+                - jrc-ef-bisque
+            ranges: []
+      elementary:
+        - row_id: mineral_co2_air
+          role: "Verified mineral carbon dioxide to air"
+          name: "Carbon dioxide, mineral origin, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional on substantiated carbonate-derived release from the declared clay body. Use measured emissions or compatible material-specific evidence for the identified event and receiving compartment. Preserve separate evidence for other substances, carbon origins or compartments. An unassigned mass difference alone supplies no substance quantity."
+          amount:
+            expression: "Divide the substantiated attributable net mineral carbon dioxide released to air by accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+            ranges: []
+        - row_id: body_hydrogen_fluoride_air
+          role: "Clay-body hydrogen fluoride to air"
+          name: "Clay-body hydrogen fluoride to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this HF-specific row only for a material atmospheric release supported by the declared body and the actual electric firing and identified outlet. Aggregate fluoride or fluorine in the clay alone does not establish HF mass."
+          amount:
+            expression: "Divide the verified attributable atmospheric mass by the matched net accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+                - monfort-electric-firing-fluorine-2008
+            ranges: []
+        - row_id: body_sulfur_dioxide_air
+          role: "Clay-body sulfur dioxide to air"
+          name: "Clay-body sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material SO₂ where the sulfur-bearing body, firing evidence and identified species at the actual outlet support it. Preserve aggregate SOₓ reporting as evidence if the SO₂ share is unresolved."
+          amount:
+            expression: "Divide the verified attributable atmospheric mass by the matched net accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+            ranges: []
+        - row_id: body_carbon_monoxide_air
+          role: "Clay-body carbon monoxide to air"
+          name: "Clay-body carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material CO where the body chemistry or organic constituents actually produce an independently supported outlet load during the electric bisque cycle."
+          amount:
+            expression: "Divide the verified attributable atmospheric mass by the matched net accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+            ranges: []
+        - row_id: body_hydrogen_chloride_air
+          role: "Clay-body hydrogen chloride to air"
+          name: "Clay-body hydrogen chloride to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material HCl only when the actual chloride-bearing body, firing and outlet evidence support a species-specific atmospheric release."
+          amount:
+            expression: "Divide the verified attributable atmospheric mass by the matched net accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_direct_loads
+    applies_to: "Dedicated energy and support"
+    rule: "Use nonoverlapping measured intervals for attributable kiln and support and distinguish kiln, active ventilation and other in-scope support meter boundaries. Assign job-specific setup, restart, cleanup, attributable idle intervals and failed loads directly when isolated. Reconcile other workshop activity and leave general standby or an unassigned remainder explicitly outside the service or unresolved according to evidence."
+    source_ids:
+      - viva-electric-bisque
+      - jrc-ef-bisque
+  - rule_id: allocate_shared_kiln
+    applies_to: "Compatible mixed-customer electric bisque loads"
+    rule: "Assign every loaded job to a compatible measured run with a single documented load and energy-accounting interval. Use the job's net dry loaded mass relative to all jobs, including provider and failed pieces, only where body behavior, article geometry and loading are sufficiently comparable for mass to explain load share. For different geometry use a measured occupied load-space or another physical driver only if its relationship to the measured load is demonstrated. If no defensible share exists, separate the runs or report allocation as unresolved. Reconcile assigned shares to the measured shared load including attributable setup, cooling support and empty capacity. Keep fee units, nominal capacity and unfired returns outside the physical loaded-job shares."
+    source_ids:
+      - viva-electric-bisque
+      - jrc-ef-bisque
+  - rule_id: allocate_failed_attempts
+    applies_to: "Replacements, damage and stock"
+    rule: "Tie failed work, controlled restarts before acceptance and any eligible new dry replacement piece to their responsible order and record the actual event. Keep their relevant energy, material loss and treatment burden even if they earn no accepted mass. Count a unique article once, at accepted first handback. A physically re-fired article falls outside this scope. Keep fully unsuccessful orders visible and allocate no fictitious service quantity to them."
+    source_ids:
+      - georgies-custom-firing
+      - jrc-ef-bisque
+  - rule_id: allocate_residual_fates
+    applies_to: "Ownership and treatment"
+    rule: "Keep each documented material outcome in one fate, including retained stock, usable owner return, rejects handed back for retention and rejects sent to actual treatment. Separate an owner return for use from an owner-directed treatment transfer. Keep physically retained material until destination is documented. Use no automatic avoided-production credit. An intentionally produced second useful output requires separate review of multifunctionality."
+    source_ids:
+      - unsd-cpc30-ceramic
+      - jrc-ef-bisque
+      - jrc-ceramic-bref
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_handoff
+      process_id: "bisque_order"
+      flow_role: "Eligibility, paid service and net acceptance denominator"
+      record_type: "Contract, fee receipt, intake, inspection and handback"
+      raw_fields: "Order and cohort IDs, customer title through output, fee and payment ID, body and lot, dry condition and geometry, piece IDs or count, accepted appearance and integrity, net cooled acceptance mass and tare, first release date and recipient"
+      collection_method: "Join the actual order, continuous-title evidence, fee receipt, checked net scale records, signed or equivalently authenticated inspection and authorized receipt"
+      unit: "kg, item"
+      frequency: "Each intake, inspection and actual handback"
+      temporal_coverage: "One matched order from first receipt through first accepted releases and cohort closeout"
+      site_scope: "Same workshop, declared body and ornament configuration"
+      aggregation_rule: "Sum unique net accepted cooled handbacks and record counts separately"
+      quality_evidence: "Order and payment receipts, traceable scale checks, authenticated release and recipient"
+    - protocol_id: cp_clay_ledger
+      process_id: "bisque_order"
+      flow_role: "Dry and fired custody, stock and fates"
+      record_type: "Scale records, kiln manifest, disposition ledger and receiver receipts"
+      raw_fields: "Dry receipt and loaded masses, piece IDs, cooled accepted and rejected masses, return, transfer and retained masses by state, tare, observed damage, incomplete or unexplained changes, destination and receipt ID"
+      collection_method: "Reconcile checked scale tickets and piece or segregated lot IDs at each event. Tie fragments to parent pieces and preserve actual measured physical states, stock changes and exclusive fates"
+      unit: "kg, item"
+      frequency: "Each receipt, load, unload, return and treatment transfer and at closeout"
+      temporal_coverage: "Same order cohort and separately identified later movements of retained stock"
+      site_scope: "In-gate owner work and traceable external destinations"
+      aggregation_rule: "Keep sums by state, event and fate before normalization, including opening and closing stock"
+      quality_evidence: "Dated scale checks, lot and piece trace, recipient evidence and reconciliation"
+    - protocol_id: cp_kiln_energy
+      process_id: "bisque_order"
+      flow_role: "Electricity and shared load attribution"
+      record_type: "Interval meter records, appliance boundary and batch logs"
+      raw_fields: "Meter and site IDs, start and end readings, equipment and interval, supply region and voltage, run and order IDs, all job masses and occupied load space if used, support circuits, setup and failed or empty intervals, meter overlap"
+      collection_method: "Match event intervals to checked watt-hour readings and the parent/submeter map. Collect a complete physical load roster and evidence linking the chosen driver to the shared measured burden"
+      unit: "kWh, kg, m3 where occupied volume is used"
+      frequency: "Each kiln run and applicable support interval"
+      temporal_coverage: "Entire matched cohort with related electricity intervals"
+      site_scope: "One kiln and attributable workshop support boundaries for each recorded run"
+      aggregation_rule: "Sum dedicated and nonoverlapping shared shares with meter-total reconciliation"
+      quality_evidence: "Meter checks, complete event and user roster, causal share evidence and allocation sensitivity"
+    - protocol_id: cp_release_and_support
+      process_id: "bisque_order"
+      flow_role: "Conditional site exchanges, treatment and direct releases"
+      record_type: "Issue, stock, disposal, sampling and analytical records"
+      raw_fields: "Item identity, mass or native unit, actual consumption, captured and direct release quantities by substance, origin and compartment, body grade and lot chemistry, loaded mass and kiln position, firing curve and atmosphere, sampling and vent coverage, control and final outlet, species concentration and matched exhaust volume and bases, downstream receiver, uncertainty and detection limits"
+      collection_method: "Match body lot, measured or demonstrably comparable run, and discharge interval to species and control. Distinguish retention in the body, captured waste, direct air releases and upstream power emissions"
+      unit: "kg or recorded compatible unit"
+      frequency: "Each material issue and disposition, and representative verified measurements for relevant releases"
+      temporal_coverage: "The same cohort or a demonstrably comparable documented sampling interval"
+      site_scope: "Attributable in-gate activities and documented outgoing route"
+      aggregation_rule: "Keep actual atomic exchanges and evidence gaps distinct and aggregate by compatible identity and route"
+      quality_evidence: "Issue and receiver records, sampling and composition evidence, source representativeness and uncertainty"
+  calculation_rules:
+    - id: calc_accepted_mass
+      applies_to: "bisque_service; accepted_bisque_custody"
+      rule: "Sum measured net cooled mass of unique pieces meeting the documented order criteria and handed back for the first time. Keep count as a separate field. A positive sum is required for normalization."
+      inputs:
+        - cp_order_handoff
+        - cp_clay_ledger
+      output: "Accepted cooled net kg and separately traced accepted piece count"
+      source_ids:
+        - georgies-bisque-intake
+        - yuniku-stoneware-firing
+    - id: calc_meter_share
+      applies_to: "grid_electricity"
+      rule: "Sum dedicated measured loads and the attributable share of each reconciled shared load. Multiply each shared measured load by the verified physical driver for the job divided by the same driver summed over all users. Verify the total shared assignment against the same interval and retain failed batches and separately attributed support."
+      inputs:
+        - cp_kiln_energy
+        - cp_clay_ledger
+      output: "Reconciled attributable grid kWh"
+      source_ids:
+        - viva-electric-bisque
+        - jrc-ef-bisque
+    - id: calc_clay_reconcile
+      applies_to: "Physical clay custody and firing-state change"
+      rule: "First reconcile dry receipts and opening stock to dry loaded mass, returns, disposal and closing dry stock. For fired material reconcile cooled mass with accepted handback, rejected returns, waste transfer and retained fired stock. Compare measured dry loaded mass with the cooled mass of the same loaded pieces, with captured solids separately identified. Quantify the remaining difference and measurement uncertainty. Use verified composition and release evidence for any assignment to emissions."
+      inputs:
+        - cp_clay_ledger
+        - cp_release_and_support
+      output: "Dry and fired ledgers, measured firing-state difference, recorded destinations and any unresolved residual"
+      source_ids:
+        - jrc-ceramic-bref
+        - jrc-ef-bisque
+    - id: calc_kiln_body_release
+      applies_to: "Clay-body releases during actual electric bisque"
+      rule: "Use a representative species mass from the final air outlet, or multiply concentration by net discharged volume for the same outlet and interval on matching reference conditions and convert to kg. Use a comparable event factor times measured dry loaded mass or its documented activity only where body composition, loading, firing curve, kiln atmosphere and outlet control match. Deduct evidenced retention or capture only from a gross estimate on a matching species and interval basis, and avoid a second deduction from monitored net mass. Reconcile shared runs using a supported species-specific physical driver and retain unresolved shares. Convert the confirmed HF fraction of a fluorine mass using the molecular mass ratio only when chemical evidence establishes its HF form and fraction. Keep other evidenced material releases by actual species and air outlet. Retain unresolved aggregate fluoride, total VOC and below-detection results as evidence. Trace dehydroxylation water, other moisture, mineral CO₂, organic carbon release and solid residues separately. No species quantity follows from the unexplained firing mass difference."
+      inputs:
+        - cp_release_and_support
+        - cp_clay_ledger
+        - cp_kiln_energy
+      output: "Attributable verified atmospheric species masses for the cohort"
+      source_ids:
+        - jrc-ceramic-bref
+        - monfort-electric-firing-fluorine-2008
+    - id: calc_reference_intensity
+      applies_to: "Attributable inventory of the same cohort"
+      rule: "Divide each attributable exchange total by the matched positive net accepted cooled kg. Carry the original numerator unit, any verified conversion, the accepted mass and covered period with the result."
+      inputs:
+        - cp_order_handoff
+        - cp_clay_ledger
+        - cp_kiln_energy
+        - cp_release_and_support
+        - calc_kiln_body_release
+      output: "Separately normalized exchanges per 1 kg reference flow"
+      source_ids:
+        - unsd-cpc30-ceramic
+        - jrc-ef-bisque
+  data_quality_requirements:
+    - id: dq_identity_and_release
+      applies_to: "Order and each counted piece"
+      requirement: "Same owner and single declared clay body, eligible first electric run, actual separate fee and authentic first accepted handback through a joined audit trail."
+      evidence: "Contract, payment receipt, dry intake log, batch record, checked net scale readings and authorized handback"
+    - id: dq_matched_energy
+      applies_to: "All energy and any shared denominator"
+      requirement: "Require meter coverage, common calendar and site boundaries, correct parent/submeter nesting, complete physical load denominator and reasoned sensitivity to driver choice when shared."
+      evidence: "Meter and calibration logs, supported load roster, result reconciliation and sensitivity evidence"
+    - id: dq_clay_destinations
+      applies_to: "Physical custody, rejects and releases"
+      requirement: "Reconcile piece identity and mutually exclusive material fates within documented uncertainty. Determine every material outgoing route or mark it unresolved. Screen direct substances and distinguish evidence-supported absence, a measured quantity and missing coverage."
+      evidence: "Traceable scale and tare records, owner and receiver records, sampled identity and destination evidence"
+    - id: dq_transfer_limits
+      applies_to: "Downstream reuse"
+      requirement: "Preserve source dates and representativeness for site, electric supply, load geometry and clay body. Verified workshops establish applicability context and do not supply a transferable energy, yield, reject or emission range."
+      evidence: "Site inventory and allocation disclosures, rated coverage and unresolved flow identity list"
+validation_rules:
+  - rule_id: validate_eligible_service
+    applies_to: "Job admission"
+    rule: "Require dry shaped unglazed ornaments of one declared commercial stoneware body, continuous external title, proof of separately paid workshop service, first electric firing and an accepted actual handback. Exclude any job missing one of these required facts from quantified applicable coverage."
+    source_ids:
+      - unsd-cpc30-ceramic
+      - georgies-bisque-intake
+      - viva-electric-bisque
+      - yuniku-stoneware-firing
+      - embassy-ornament-firing
+  - rule_id: validate_mass_and_cohort
+    applies_to: "Reference and raw observation"
+    rule: "Check the positive net cooled accepted mass against unique piece identities, taring and handback evidence. Check that load and stock identities and original mass states are preserved. The kg service basis and separate count must agree with the underlying records."
+    source_ids:
+      - georgies-bisque-intake
+      - jrc-ef-bisque
+  - rule_id: validate_meter_and_allocation
+    applies_to: "Reported energy and other shared burdens"
+    rule: "Check meter boundary, site and matching intervals, physical driver and complete shared denominator. Reconcile all assigned and unassigned quantities to the measured totals. Unresolved significant shared use prevents complete qualification."
+    source_ids:
+      - viva-electric-bisque
+      - jrc-ef-bisque
+  - rule_id: validate_disposition_and_release
+    applies_to: "Material and elementary flows"
+    rule: "Check closing stocks, segregated transfers, actual recipients and treatment routes. Check that uncovered sources and any unassigned mass difference remain explicit. Substantiated releases require compatible material evidence, atomic identity and receiving compartment."
+    source_ids:
+      - jrc-ceramic-bref
+      - jrc-ef-bisque
+  - rule_id: validate_output_link
+    applies_to: "Native dataset or owner's study"
+    rule: "Verify the reference and conditional atomic exchange identities before native use. Keep customer goods and the service distinct, with the upstream and off-site treatment links counted once. Disclose skipped or inconclusive checks and hold unresolved required checks for review."
+    source_ids:
+      - unsd-cpc30-ceramic
+      - jrc-ef-bisque
+published_dataset_profile:
+  dataset_role: "secondary_dataset for the verified gate-to-gate conversion service after applicable data review and native compatibility checks"
+  downstream_use: "Link this service to an owner study of the same bisque ornament family and state with actual attributable upstream supply and treatment counted once."
+  allowed_use: "Same declared commercial stoneware body, comparable ornament configuration, electric first-firing route, matched cohort, actual handback and supported allocation and residual accounting."
+  excluded_use: "Full ceramic product footprint, equipment rental or tuition, other clay or manufacturing routes, technical or construction ceramics, later firing or coating, and performance or safety claims."
+  required_metadata: "Workshop, time, order and fee, title and custody evidence, stoneware body and lot, dry state, article and batch IDs, acceptance, net mass and count, first handback evidence, utilities and destination links."
+  required_quality_disclosure: "Scale and meter coverage, allocation choice and sensitivity, custody reconciliation, residual destinations, direct-release screening, unresolved or omitted flows and native binding. No transferable quantitative ranges are supplied."
+  update_trigger: "Change in intake state, body or geometry, title or fee, site or electric route, meter or shared load, acceptance or handback, residual fate or exchange compatibility."
+data_sources:
+  - id: "unsd-cpc30-ceramic"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473 and 479"
+    used_for: "Division 88 and 88534, including ownership, outsourced manufacturing and fee boundary."
+  - id: "unsd-isic4-ornamental"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4, class 2393](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/2393)"
+    used_for: "Ornamental ceramic manufacture and distinct excluded activities."
+  - id: "unsd-cpc30-ornamental"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0, goods subclass 37222](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/37222)"
+    used_for: "The non-structural ornamental ceramic goods family used as physical product context."
+  - id: "georgies-bisque-intake"
+    type: "extension_guidance"
+    reference: "[Georgies, Firing Intake Form](https://www.georgies.com/pdfs/Firing-InTakeForm.pdf)"
+    used_for: "External customer intake, identifying information, greenware-to-bisque entry, clay body and piece count."
+  - id: "georgies-custom-firing"
+    type: "extension_guidance"
+    reference: "[Georgies, Custom Firing in Portland](https://www.georgies.com/pdfs/Custom-Firing-Pdx.pdf)"
+    used_for: "Firing charges, distinct bisque and glaze stages, pickup and possible failed work."
+  - id: "viva-electric-bisque"
+    type: "extension_guidance"
+    reference: "[Viva Clayworks, Custom Firing](https://www.vivaclayworks.com/workshops-firing-info/)"
+    used_for: "Electric bisque, identified outside work and space-based pricing as commercial evidence."
+  - id: "yuniku-stoneware-firing"
+    type: "extension_guidance"
+    reference: "[Atelier Yuniku, Firing Service](https://www.atelier-yuniku.ch/en/firing-service)"
+    used_for: "Outside stoneware, payable first bisque and the drop-off and collection workflow. Alternative intake states and stages on that page fall outside this scope."
+  - id: "embassy-ornament-firing"
+    type: "extension_guidance"
+    reference: "[Pottery Embassy, Firing Services](https://potteryembassy.com/firing-services)"
+    used_for: "Outside makers' completely dry greenware, declared clay and separately priced bisque for decorative pieces."
+  - id: "clayandnature-dry-electric"
+    type: "extension_guidance"
+    reference: "[Clay&Nature, Kiln Firing Service](https://www.clayandnature.com/kiln-firing-service)"
+    used_for: "Independent electric first bisque for completely dry external work with a separate charge and distinct glaze service."
+  - id: "jrc-ceramic-bref"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Ceramic Manufacturing Industry BREF, 2007](https://mepr.gov.ua/wp-content/uploads/2023/05/cer_bref_eng.pdf#page=117), §§3.1.1.2.1–3.1.1.2.7, printed pp. 89–91"
+    used_for: "Conditional HF, SO₂, CO, HCl and other body-release mechanisms. Workshop quantities require compatible species and outlet evidence. Industrial fuel factors do not apply to the electric kiln."
+  - id: "monfort-electric-firing-fluorine-2008"
+    type: "literature"
+    reference: "[Monfort et al., Evolution of fluorine emissions during the fast firing of ceramic tile, 2008](https://doi.org/10.1016/j.clay.2007.03.001), electric laboratory batch trials"
+    used_for: "Qualitative evidence of fluoride evolution in electrically heated bodies. Tile trial composition, species fractions, conditions and quantities do not substitute for workshop data."
+  - id: "jrc-ef-bisque"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Understanding Product Environmental Footprint and Organisation Environmental Footprint Methods, 2022](https://publications.jrc.ec.europa.eu/repository/handle/JRC129907)"
+    used_for: "Exchange-specific attribution, preference for subdivision, physical allocation and data quality."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7b4abbc9dc76d7d13340203f463b03da928826ef2f0ca3606d3d5ebc82359802"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7226"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7226
+          line: 60
+          column: 1
+        end:
+          offset: 10708
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | At the workshop intake, the other owner delivers traceable, fully dry, previously formed, unglazed, unfired ornaments of one documented commercial stoneware clay body under a separately priced conversion order. |\n| starting_condition_role | Customer-owned physical input crossing the service gate under custody as the beginning inventory for the conversion service. |\n| product_classification_scope | One externally paid first electric firing service through accepted bisque handback. The raw formed greenware and fired ornament have separately recorded physical identities. |\n| recursive_input_rule | Supply the formed dry greenware from the owner's upstream materials and forming inventory or another compatible physical dataset. Keep the incoming greenware outside this firing service's own reference loop. |\n| upstream_dataset_requirement | In the workshop-only service keep the consigned material as physical custody. In a linked product study attach raw material, forming and drying supply burdens once to the actual attributable greenware requirement, accounting for unused returns, stock changes and consumed rejects. |\n| disclosure | Declare period, site and service gate, dry intake, identity and title, fee and handback records, linked upstream burden, shared utility boundaries, acceptance, conditional releases, destinations and any gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_title_and_fee` | Order eligibility | Match ownership before receipt and through work in progress and output, authorized workshop custody and a paid, separately identified first-bisque fee to the same order. Intake forms, published price lists and payment records document different facts. Obtain actual evidence of each required fact. | `unsd-cpc30-ceramic`; `georgies-bisque-intake`; `georgies-custom-firing`; `yuniku-stoneware-firing` |\n| `boundary_workshop_gate` | Foreground and completion | Include eligible in-gate receipt and handling, attributable loaded-run setup, first firing, cooling and associated support, inspection, storage through handback, gate packing if supplied, failed attempts attributable to the order, cleanup and segregation. Count a result only at first documented accepted handback to the owner or authorized recipient. A ready-to-collect notice leaves the goods in custody. Unclaimed pieces remain stock or follow a verified authorized disposition, with no addition to accepted output. Identify external treatment with its own link. | `georgies-custom-firing`; `yuniku-stoneware-firing`; `jrc-ef-bisque` |\n| `boundary_owner_link` | Physical custody and service output | Record greenware receipts, physical accepted bisque handback, returns and stocks separately. Use the service as the sole quantitative reference. Link ownership-study material supply and external treatment once. A physical custody transfer confers no coproduct credit or second production burden. | `unsd-cpc30-ceramic`; `jrc-ef-bisque` |\n| `boundary_release_evidence` | Residues and direct releases | Separate material stored or returned as usable from discarded material, captured solids and each verified elementary substance and compartment. Screen direct firing releases even for an electric kiln. Disclose unknown direct releases and unexplained changes in mass with their uncertainty. | `jrc-ceramic-bref`; `jrc-ef-bisque` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 306
+              line: 8
+              column: 78
+          text: "# First electric bisque firing service for customer-owned stoneware ornaments"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7226
+              line: 60
+              column: 1
+            end:
+              offset: 7247
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21883"
+      family: "allocation"
+      span:
+        start:
+          offset: 21883
+          line: 290
+          column: 1
+        end:
+          offset: 24556
+          line: 299
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_loads` | Dedicated energy and support | Use nonoverlapping measured intervals for attributable kiln and support and distinguish kiln, active ventilation and other in-scope support meter boundaries. Assign job-specific setup, restart, cleanup, attributable idle intervals and failed loads directly when isolated. Reconcile other workshop activity and leave general standby or an unassigned remainder explicitly outside the service or unresolved according to evidence. | `viva-electric-bisque`; `jrc-ef-bisque` |\n| `allocate_shared_kiln` | Compatible mixed-customer electric bisque loads | Assign every loaded job to a compatible measured run with a single documented load and energy-accounting interval. Use the job's net dry loaded mass relative to all jobs, including provider and failed pieces, only where body behavior, article geometry and loading are sufficiently comparable for mass to explain load share. For different geometry use a measured occupied load-space or another physical driver only if its relationship to the measured load is demonstrated. If no defensible share exists, separate the runs or report allocation as unresolved. Reconcile assigned shares to the measured shared load including attributable setup, cooling support and empty capacity. Keep fee units, nominal capacity and unfired returns outside the physical loaded-job shares. | `viva-electric-bisque`; `jrc-ef-bisque` |\n| `allocate_failed_attempts` | Replacements, damage and stock | Tie failed work, controlled restarts before acceptance and any eligible new dry replacement piece to their responsible order and record the actual event. Keep their relevant energy, material loss and treatment burden even if they earn no accepted mass. Count a unique article once, at accepted first handback. A physically re-fired article falls outside this scope. Keep fully unsuccessful orders visible and allocate no fictitious service quantity to them. | `georgies-custom-firing`; `jrc-ef-bisque` |\n| `allocate_residual_fates` | Ownership and treatment | Keep each documented material outcome in one fate, including retained stock, usable owner return, rejects handed back for retention and rejects sent to actual treatment. Separate an owner return for use from an owner-directed treatment transfer. Keep physically retained material until destination is documented. Use no automatic avoided-production credit. An intentionally produced second useful output requires separate review of multifunctionality. | `unsd-cpc30-ceramic`; `jrc-ef-bisque`; `jrc-ceramic-bref` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 306
+              line: 8
+              column: 78
+          text: "# First electric bisque firing service for customer-owned stoneware ornaments"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21883
+              line: 290
+              column: 1
+            end:
+              offset: 21923
+              line: 290
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34348"
+      family: "validation"
+      span:
+        start:
+          offset: 34348
+          line: 329
+          column: 1
+        end:
+          offset: 36413
+          line: 339
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_service` | Job admission | Require dry shaped unglazed ornaments of one declared commercial stoneware body, continuous external title, proof of separately paid workshop service, first electric firing and an accepted actual handback. Exclude any job missing one of these required facts from quantified applicable coverage. | `unsd-cpc30-ceramic`; `georgies-bisque-intake`; `viva-electric-bisque`; `yuniku-stoneware-firing`; `embassy-ornament-firing` |\n| `validate_mass_and_cohort` | Reference and raw observation | Check the positive net cooled accepted mass against unique piece identities, taring and handback evidence. Check that load and stock identities and original mass states are preserved. The kg service basis and separate count must agree with the underlying records. | `georgies-bisque-intake`; `jrc-ef-bisque` |\n| `validate_meter_and_allocation` | Reported energy and other shared burdens | Check meter boundary, site and matching intervals, physical driver and complete shared denominator. Reconcile all assigned and unassigned quantities to the measured totals. Unresolved significant shared use prevents complete qualification. | `viva-electric-bisque`; `jrc-ef-bisque` |\n| `validate_disposition_and_release` | Material and elementary flows | Check closing stocks, segregated transfers, actual recipients and treatment routes. Check that uncovered sources and any unassigned mass difference remain explicit. Substantiated releases require compatible material evidence, atomic identity and receiving compartment. | `jrc-ceramic-bref`; `jrc-ef-bisque` |\n| `validate_output_link` | Native dataset or owner's study | Verify the reference and conditional atomic exchange identities before native use. Keep customer goods and the service distinct, with the upstream and off-site treatment links counted once. Disclose skipped or inconclusive checks and hold unresolved required checks for review. | `unsd-cpc30-ceramic`; `jrc-ef-bisque` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 306
+              line: 8
+              column: 78
+          text: "# First electric bisque firing service for customer-owned stoneware ornaments"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34348
+              line: 329
+              column: 1
+            end:
+              offset: 34370
+              line: 329
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_title_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 8765
+          line: 75
+          column: 1
+        end:
+          offset: 9215
+          line: 75
+          column: 451
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_workshop_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 9216
+          line: 76
+          column: 1
+        end:
+          offset: 9911
+          line: 76
+          column: 696
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_owner_link"
+      identity_kind: "explicit"
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 9912
+          line: 77
+          column: 1
+        end:
+          offset: 10313
+          line: 77
+          column: 402
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_release_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 10314
+          line: 78
+          column: 1
+        end:
+          offset: 10706
+          line: 78
+          column: 393
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_21883"
+      source_span:
+        start:
+          offset: 21996
+          line: 294
+          column: 1
+        end:
+          offset: 22525
+          line: 294
+          column: 530
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_kiln"
+      identity_kind: "explicit"
+      unit_id: "normative_21883"
+      source_span:
+        start:
+          offset: 22526
+          line: 295
+          column: 1
+        end:
+          offset: 23416
+          line: 295
+          column: 891
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_failed_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_21883"
+      source_span:
+        start:
+          offset: 23417
+          line: 296
+          column: 1
+        end:
+          offset: 23984
+          line: 296
+          column: 568
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_residual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_21883"
+      source_span:
+        start:
+          offset: 23985
+          line: 297
+          column: 1
+        end:
+          offset: 24554
+          line: 297
+          column: 570
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_service"
+      identity_kind: "explicit"
+      unit_id: "normative_34348"
+      source_span:
+        start:
+          offset: 34443
+          line: 333
+          column: 1
+        end:
+          offset: 34914
+          line: 333
+          column: 472
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_mass_and_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_34348"
+      source_span:
+        start:
+          offset: 34915
+          line: 334
+          column: 1
+        end:
+          offset: 35287
+          line: 334
+          column: 373
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_meter_and_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_34348"
+      source_span:
+        start:
+          offset: 35288
+          line: 335
+          column: 1
+        end:
+          offset: 35650
+          line: 335
+          column: 363
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_disposition_and_release"
+      identity_kind: "explicit"
+      unit_id: "normative_34348"
+      source_span:
+        start:
+          offset: 35651
+          line: 336
+          column: 1
+        end:
+          offset: 36030
+          line: 336
+          column: 380
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_output_link"
+      identity_kind: "explicit"
+      unit_id: "normative_34348"
+      source_span:
+        start:
+          offset: 36031
+          line: 337
+          column: 1
+        end:
+          offset: 36411
+          line: 337
+          column: 381
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 7226
+          line: 60
+          column: 1
+        end:
+          offset: 7247
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7226"
+      source_span:
+        start:
+          offset: 7275
+          line: 64
+          column: 1
+        end:
+          offset: 8692
+          line: 71
+          column: 226
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21883"
+      source_span:
+        start:
+          offset: 21883
+          line: 290
+          column: 1
+        end:
+          offset: 21923
+          line: 290
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34348"
+      source_span:
+        start:
+          offset: 34348
+          line: 329
+          column: 1
+        end:
+          offset: 34370
+          line: 329
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7b4abbc9dc76d7d13340203f463b03da928826ef2f0ca3606d3d5ebc82359802"
+  generated_content_sha256: "sha256:645094293643bbdea490ec9c5c96b9ea7db37a5f5874c62d1887b181f0f760da"

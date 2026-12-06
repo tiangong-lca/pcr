@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-mainframe-computers
 title:
-  en-US: "Installation services of mainframe computers"
-  zh-CN: null
-status: scaffold
+  en-US: "Onsite physical installation of a customer-owned mainframe frame"
+  zh-CN: "客户自有大型计算机机柜的现场实体安装"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,97 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "87331"
     title: "Installation services of mainframe computers"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a dedicated service product for a separately scoped physical mainframe frame installation and its compatibility with the verified Number of items property and Units of items group. Machine or generic IT flows do not establish service identity."
+  unresolved_quantity_evidence:
+    - "No signed customer job cohort or actual paid scope, acceptance, job activity, trip, load, material and treatment records were available for this candidate. The public evidence establishes scope but supplies no defensible generic activity, elapsed-time, acceptance threshold, quantitative range, waste yield or allocation factor for this route."
+    - "Actual hardware-only check and energy windows, identified packaging and exclusive first receiver fates, and actual vehicle classes, fuel and emissions require matched work, metering and supplier records. No transferable installation intensity range is established."
+  unresolved_inventory_flow_candidates:
+    - row_id: trip_car_transport
+      candidate: "Purchased passenger transport by road passenger car"
+      rejection_reason: "Verify transport mode, supplier coverage and vehicle-distance unit support for the actual trip."
+    - row_id: trip_gasoline
+      candidate: "Motor gasoline"
+      rejection_reason: "Verify actual supplied fuel grade, purchase geography and volume support."
+    - row_id: trip_diesel
+      candidate: "Road diesel"
+      rejection_reason: "Verify actual diesel grade, purchase geography and volume support."
+    - row_id: trip_charging
+      candidate: "Electricity supplied at the vehicle charge point"
+      rejection_reason: "Verify charge-point geography, supply boundary and energy unit support."
+    - row_id: trip_fossil_co2
+      candidate: "Fossil carbon dioxide emission to air"
+      rejection_reason: "Verify the matching native fossil emission, air compartment and mass property for separate combustion."
+    - row_id: handling_grid_electricity
+      candidate: "Grid electricity supplied at the onsite handling meter"
+      rejection_reason: "Verify actual meter supply type, voltage, geographic coverage and compatible energy support."
+    - row_id: readiness_grid_electricity
+      candidate: "Grid electricity supplied at the verification meter"
+      rejection_reason: undefined
+    - row_id: installation_steel_fastener
+      candidate: "Steel installation fastener"
+      rejection_reason: "Verify the actual supplied article and matching mass-compatible product record."
+    - row_id: floor_protection_polypropylene
+      candidate: "Polypropylene floor protection sheet"
+      rejection_reason: "Verify actual polymer, supplier product boundary and compatible mass basis."
+    - row_id: accepted_frame_installation
+      candidate: "Onsite physical installation service for one mainframe frame"
+      rejection_reason: "Verify a dedicated physical installation service product with native count support for one approved first handoff."
+    - row_id: waste_plywood_packaging
+      candidate: "Plywood packaging waste"
+      rejection_reason: "Verify actual segregated plywood and receiving treatment or recovery route."
+    - row_id: waste_corrugated_board
+      candidate: "Corrugated paperboard packaging waste"
+      rejection_reason: "Verify material-specific waste identity, receiving route and unit support."
+    - row_id: waste_ldpe_packaging
+      candidate: "Low-density polyethylene packaging film waste"
+      rejection_reason: "Verify actual polymer, receiving route and compatible waste identity."
+    - row_id: waste_polypropylene_sheet
+      candidate: "Polypropylene floor protection sheet waste"
+      rejection_reason: "Verify actual polymer, waste preparation state and receiving route."
+    - row_id: waste_steel_fastener
+      candidate: "Steel installation fastener waste"
+      rejection_reason: "Verify actual metal composition, waste preparation state and receiving route."
+    - row_id: trip_methane
+      candidate: "Methane from road tailpipe to air"
+      rejection_reason: "Verify the actual elementary Mass / kg identity for species, quantity convention or size and the receiving air compartment."
+    - row_id: trip_nitrous_oxide
+      candidate: "Nitrous oxide from road tailpipe to air"
+      rejection_reason: "Verify the actual elementary Mass / kg identity for species, quantity convention or size and the receiving air compartment."
+    - row_id: trip_biogenic_co2
+      candidate: "Biogenic carbon dioxide from road tailpipe to air"
+      rejection_reason: "Verify the actual elementary Mass / kg identity for species, quantity convention or size and the receiving air compartment."
+    - row_id: trip_carbon_monoxide
+      candidate: "Carbon monoxide from road tailpipe to air"
+      rejection_reason: "Verify the actual elementary Mass / kg identity for species, quantity convention or size and the receiving air compartment."
+    - row_id: trip_nox
+      candidate: "Nitrogen oxides from road tailpipe to air"
+      rejection_reason: "Verify the actual elementary Mass / kg identity for species, quantity convention or size and the receiving air compartment."
+    - row_id: trip_exhaust_pm25
+      candidate: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+      rejection_reason: "Verify the actual elementary Mass / kg identity for species, quantity convention or size and the receiving air compartment."
+    - row_id: trip_sulfur_dioxide
+      candidate: "Sulfur dioxide from road tailpipe to air"
+      rejection_reason: "Verify the actual elementary Mass / kg identity for species, quantity convention or size and the receiving air compartment."

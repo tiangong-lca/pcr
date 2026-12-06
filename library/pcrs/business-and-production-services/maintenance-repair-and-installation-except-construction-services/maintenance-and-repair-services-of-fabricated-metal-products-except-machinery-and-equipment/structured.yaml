@@ -1,10 +1,1230 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87110"
-  title: "Maintenance and repair services of fabricated metal products, except machinery and equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-fabricated-metal-products-except-machinery-and-equipment"
+  classification_refs: "See the single narrower classification reference in the manifest and the explanatory note described in §11."
+  covered_products: "Paid on-site repair restoring rolling function of the same customer-owned nonpowered fabricated-steel supermarket cart."
+  excluded_products: "New, exchanged, rented or provider-owned resale carts, parts-only deliveries, independent retrieval, cleaning or inspection, structural reconstruction, electronic containment work and powered mobility aids."
+  representative_product: "One manually propelled steel supermarket cart removed from use for worn or failed rolling gear, repaired and accepted back by its authorized custodian."
+  production_route: "Repair order and same-site custody entry, fault confirmation, wheel or caster work, first effective rolling and safety checks with any rework, then authorized handoff at that site."
+  market_state: "Completed paid service on the existing asset. A cart returned physically remains the customer's own asset."
+functional_unit:
+  what: "Restore ordinary rolling and steering of a withdrawn manually propelled fabricated-steel supermarket cart by actual on-site wheel or caster repair and return that same cart to the authorized customer representative."
+  how_much: "One service for one uniquely identified and accepted cart."
+  how_well: "The same cart passes the customer's documented effective rolling and safety criteria in the declared service configuration, and acceptance and handoff are recorded thereafter."
+  how_long_or_cycle: "From withdrawal presented for the authorized service and first attributable dispatch through first effective checked and authorized return. Close the related attempted repairs, material balances and residue records for the declared cohort without implying a use duration."
+  reference_flow_link: "repair_service"
+system_boundary:
+  rules:
+    - rule_id: scope_eligible_order
+      applies_to: "work order and custody"
+      rule: "Verify the owner and authorized custodian, paid repair, nondriven fabricated-steel construction, withdrawal for a passive wheel or caster fault, and actual work at the designated store. Split any independent task by work record and activity."
+      source_ids:
+        - unsd-cpc-shopping-cart-repair-2025
+        - carriage-trade-shopping-cart-service
+        - casterhq-onsite-wheel-caster-repair
+        - wanzl-retail-service-turnkey
+    - rule_id: scope_rolling_gate
+      applies_to: "site operations and handoff"
+      rule: "Include attributable preparation, diagnosis, movement within the site, wheel or caster work, necessary local preparation or cleanup of the work area, checks, rework and handling. Stop the use-facing service at the first documented effective check and subsequent authorized return of that same cart at the same site. Retain evidence of the actual check and authorization with its timestamp and ID. A repaired-part invoice alone cannot establish the gate."
+      source_ids:
+        - carriage-trade-shopping-cart-service
+        - casterhq-onsite-wheel-caster-repair
+        - wanzl-retail-service-turnkey
+    - rule_id: scope_dispatch_utility
+      applies_to: "service mobilization and actual resources"
+      rule: "Include attributable vehicle movements, return and empty legs, recorded idling, electricity for service tools and actual attributable support loads. Where the overall visit also provides washing, retrieval or another unrelated service, split travel and utilities using §7. Report material differences among store footprints and handle missing resources as evidence gaps."
+      source_ids:
+        - carriage-trade-shopping-cart-service
+        - casterhq-onsite-wheel-caster-repair
+        - wanzl-retail-service-turnkey
+        - ghg-protocol-product-standard-2011
+    - rule_id: scope_failure_fates
+      applies_to: "unsuccessful work, stock and waste"
+      rule: "Include actual attributable work even when the cart fails or remains held. Follow removed parts and provider-managed waste to verified transfer and treatment. Record owner returns separately and report verified owner-managed downstream treatment only when included in the declared scope and counted once. Account for relevant dispatch return or waste treatment after the physical cart handoff without adding another service unit."
+      source_ids:
+        - carriage-trade-shopping-cart-service
+        - wanzl-retail-service-turnkey
+        - ghg-protocol-product-standard-2011
+    - rule_id: scope_existing_asset
+      applies_to: "stock and downstream linkage"
+      rule: "Use the existing cart as the declared starting condition. Outside the service foreground are original cart manufacture, ordinary shopping use after the accepted handoff, deferred unrelated repairs and eventual end-of-life of released carts. Verified waste from this repair attempt remains attributable. No avoided manufacture or additional use period is credited."
+      source_ids:
+        - unsd-cpc-shopping-cart-repair-2025
+        - ghg-protocol-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "An identifiable defective, nonpowered fabricated-steel supermarket cart owned by the customer, removed from use and listed on a paid repair order at the declared store. Account for the first attributable mobilization."
+  starting_condition_role: "Existing asset entering temporary repair custody and the service foreground, with ownership retained by the customer."
+  product_classification_scope: "On-site maintenance and repair of rolling function of an existing fabricated-metal shopping cart. Return of the same asset and charges for components do not create a new cart product."
+  recursive_input_rule: "Record the cart at entry and exit against the same asset ID as custody movements. Keep internal transfers and retests internal. Do not link custody to prior copies of this repair service or duplicate the cart's original manufacture."
+  upstream_dataset_requirement: "Link actual consumed parts, repair consumables, attributable energy and vehicle operation, and actual attributable residue transport and treatment. In a broader cart study, link manufacture of the existing asset once in its separate product system and add the repair service once."
+  disclosure: "Declare service site, contract and cohort cutoffs, storage and custody, vehicle and metering coverage, repair versus bundled tasks, background links and exclusions, disposition responsibility and closure."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "On-site rolling-function repair of a fabricated-steel supermarket cart"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Contract and fee evidence"
+    - "customer ownership"
+    - "store and declared period"
+    - "cart ID"
+    - "steel configuration and nondriven status"
+    - "recorded pre-repair wheel or caster fault and withdrawal"
+    - "actual repair and part configuration"
+    - "rolling and safety check results"
+    - "first authorized same-cart return"
+    - "matched cohort and positive count"
+    - dispatch
+    - "parts and residue scope"
+    - "allocation and data coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: one_accepted_cart
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count the first passing and authorized handoff of each distinct asset ID once in the reporting cohort. Include only work ordered and performed on the same customer-owned cart. Inventory amount and unit remain separate from the number of parts, invoices, attempts, and carts presented."
+  - id: matched_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Divide attributable row totals by the strictly positive accepted cart count from the same cohort. Preserve each measured numerator unit and keep parts, net mass, dispatch activity and custody counts distinct."
+  - id: actual_mass_and_energy
+    applies_to: "measured masses, electricity and dispatch"
+    required_property_ref:
+      name: "Observed native property"
+      uuid: ""
+    required_unit: "kg, kWh, L, km"
+    rule: "Use net weights, tared containers and scale uncertainty. If using quantity times measured unit mass, match the same specification and lot or document representative sampling. Preserve actual meter units. Where conversion is required, 1 kWh equals 3.6 MJ. Convert fuel volume to mass only where required using a traceable fuel-specific density and measurement basis."
+process_map:
+  - id: dispatch
+    name: "Field dispatch"
+    inclusion: "conditional"
+    inclusion_condition: "Travel, empty or return leg, idling or charging attributable to the actual provider visit or repeat visit. Establish a zero travel case with site evidence."
+    role: "Mobilize and return the service crew, tools and carried stocks. Allocate shared leg burdens to activities once."
+    quantitative_reference: "Attributable vehicle resource quantity per reference flow"
+  - id: repair
+    name: "On-site repair, check and handoff"
+    inclusion: "required"
+    inclusion_condition: "The actual repair and its eligibility, check, return and closure are documented for the matched cohort."
+    role: "Restore rolling function and document handoff. Include checks, attempted repairs, retained stock and actual disposition pathways."
+    quantitative_reference: "repair_service"
+process_inventory:
+  - id: dispatch
+    label: "Field dispatch"
+    inputs:
+      product:
+        - row_id: dispatch_diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "For actual diesel dispatch, identify the purchased grade or blend as supplied, supply geography and the source interval. Keep separate from gasoline."
+          amount:
+            expression: "Include attributable reconciled litres actually burned plus separately documented attributable unburned losses. Include each supplied blend or its evidenced constituent supplies once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion-2023
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: dispatch_petrol
+          role: "Motor gasoline"
+          name: "Motor gasoline"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "For actual gasoline dispatch, identify the purchased grade or blend as supplied, supply geography and the source interval. Keep separate from diesel."
+          amount:
+            expression: "Include attributable reconciled litres actually burned plus separately documented attributable unburned losses. Include each supplied blend or its evidenced constituent supplies once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion-2023
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: dispatch_charging
+          role: "Low-voltage grid electricity for service-vehicle charging"
+          name: "Low-voltage grid electricity for service-vehicle charging"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "This charging exchange covers the service vehicle's grid draw."
+          amount:
+            expression: "When battery-electric dispatch occurs, use attributable supply-side charging electricity and include charging losses once. Confirm voltage and grid region."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: dispatch_fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the fossil share of the actual fuel carbon or a compatible origin-resolved measurement. Preserve supported total CO2 and disclose any unresolved origin split."
+          amount:
+            expression: "Supported attributable tailpipe mass divided by N for separately modelled operation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: dispatch_methane
+          role: "Methane to air from vehicle exhaust"
+          name: "Methane to air from vehicle exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported."
+          amount:
+            expression: "Supported attributable tailpipe mass divided by N for separately modelled operation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: dispatch_nitrous_oxide
+          role: "Nitrous oxide to air from vehicle exhaust"
+          name: "Nitrous oxide to air from vehicle exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx."
+          amount:
+            expression: "Supported attributable tailpipe mass divided by N for separately modelled operation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: dispatch_biogenic_co2
+          role: "Biogenic carbon dioxide from road tailpipe to air"
+          name: "Biogenic carbon dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the documented biogenic carbon content of the actual burned fuel blend, such as bioethanol in gasoline or biodiesel in diesel, or a compatible origin-resolved measurement. Keep the fossil share separate."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: dispatch_carbon_monoxide
+          role: "Carbon monoxide from road tailpipe to air"
+          name: "Carbon monoxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured or calculated CO mass matched to the attributable vehicle and operating phases."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: dispatch_nox
+          role: "Nitrogen oxides from road tailpipe to air"
+          name: "Nitrogen oxides from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: dispatch_exhaust_pm25
+          role: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+          name: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: dispatch_sulfur_dioxide
+          role: "Sulfur dioxide from road tailpipe to air"
+          name: "Sulfur dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-road-fuel-sulfur
+            ranges: []
+  - id: repair
+    label: "On-site repair, check and handoff"
+    inputs:
+      product:
+        - row_id: cart_for_repair
+          role: "Failed customer-owned fabricated-steel supermarket cart"
+          name: "Failed customer-owned fabricated-steel supermarket cart"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The cart crosses into temporary repair custody without a change of title."
+          amount:
+            expression: "Record entry into the provider's temporary repair custody by the stable asset ID, including each later failed or open outcome once. This is an owner asset transfer at the same site."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - carriage-trade-shopping-cart-service
+            ranges: []
+        - row_id: replacement_wheel
+          role: "Passive replacement shopping-cart wheel"
+          name: "Passive replacement shopping-cart wheel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A wheel can be supplied independently of the swivel caster that carries it."
+          amount:
+            expression: "Record actual wheel consumption separately from complete caster assemblies. Record each stock-keeping unit, condition, material evidence and net quantity. Count an integral wheel only as part of the complete caster."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - casterhq-onsite-wheel-caster-repair
+            ranges: []
+        - row_id: replacement_caster
+          role: "Complete passive shopping-cart swivel caster"
+          name: "Complete passive shopping-cart swivel caster"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The complete swivel caster is a separately procured running-gear assembly."
+          amount:
+            expression: "Record actual net consumption of complete passive swivel casters including any integral wheel. Substantiate origin and design with compatible part records and include material used on failed attempts."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - casterhq-onsite-wheel-caster-repair
+            ranges: []
+        - row_id: replacement_axle
+          role: "Steel shopping-cart wheel axle"
+          name: "Steel shopping-cart wheel axle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A separately issued axle can restore a wheel without replacing the whole assembly."
+          amount:
+            expression: "Record only actually consumed separately issued axle stock, with alloy or grade when known. An axle integrated in a stock wheel or caster stays within that assembly."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - casterhq-onsite-wheel-caster-repair
+            ranges: []
+        - row_id: replacement_bearing
+          role: "Steel wheel ball bearing"
+          name: "Steel wheel ball bearing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "A separate steel bearing can be issued against a wheel repair ticket."
+          amount:
+            expression: "Record a ball bearing only when separately supplied and used. The bearing supplied within a complete wheel or caster remains part of that component."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - casterhq-onsite-wheel-caster-repair
+            ranges: []
+        - row_id: repair_electricity
+          role: "Low-voltage grid electricity for repair tools"
+          name: "Low-voltage grid electricity for repair tools"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Powered tools and their charging can draw from the store's supply."
+          amount:
+            expression: "Record metered electricity attributable to portable tools, their charging and the repair footprint, where present. Count the metered parent and subsidiary loads once. Record a hand-tool-only visit with evidence when no on-site electricity is consumed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: repair_service
+          role: "On-site rolling-function repair of a fabricated-steel supermarket cart"
+          name: "On-site rolling-function repair of a fabricated-steel supermarket cart"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The reference output measures the completed restoration. The accepted event is the first authorized handoff of the same cart after documented effective rolling and safety checks."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - carriage-trade-shopping-cart-service
+            ranges: []
+        - row_id: cart_released
+          role: "Accepted customer-owned fabricated-steel supermarket cart"
+          name: "Accepted customer-owned fabricated-steel supermarket cart"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The accepted cart leaves the provider's temporary repair custody at the same site."
+          amount:
+            expression: "Record the physical cart transferred back to the authorized store representative, by matched asset identity and handoff. This movement carries no sale or new manufacture and earns no additional service unit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - carriage-trade-shopping-cart-service
+            ranges: []
+        - row_id: cart_returned_failed
+          role: "Unaccepted customer-owned fabricated-steel supermarket cart returned in custody"
+          name: "Unaccepted customer-owned fabricated-steel supermarket cart returned in custody"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "A failed physical return closes custody without a release to shopping use."
+          amount:
+            expression: "When an unaccepted cart goes back to its owner for disposition, record the condition, identity and explicit hold from use. A cart sent to waste by the provider follows the waste account instead."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - carriage-trade-shopping-cart-service
+            ranges: []
+      waste:
+        - row_id: removed_wheel
+          role: "Discarded passive shopping-cart wheel"
+          name: "Discarded passive shopping-cart wheel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "A removed wheel may be transferred intact to an identified waste handler."
+          amount:
+            expression: "Record removed whole wheels handed to a documented treatment operator or waste custodian. Exclude wheels still within a whole removed caster and distinguish a verified non-waste return."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - wanzl-retail-service-turnkey
+            ranges: []
+        - row_id: removed_caster
+          role: "Discarded passive shopping-cart swivel caster"
+          name: "Discarded passive shopping-cart swivel caster"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "A removed caster may leave the repair scope as a single waste assembly."
+          amount:
+            expression: "Record removed complete passive caster assemblies as dispatched when managed as waste. Split physically separated fractions only when measured and accounted by distinct fate, instead of also counting the complete assembly."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - wanzl-retail-service-turnkey
+            ranges: []
+        - row_id: ferrous_part_scrap
+          role: "Ferrous scrap from separated cart running-gear components"
+          name: "Ferrous scrap from separated cart running-gear components"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Ferrous scrap is a segregated waste only where it exists as a distinct physical stream."
+          amount:
+            expression: "Record weighed segregated ferrous axle or bearing scrap when released to a documented recipient. Exclude metal still counted inside a transferred caster, wheel or complete cart."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - wanzl-retail-service-turnkey
+            ranges: []
+        - row_id: terminal_cart_waste
+          role: "Discarded fabricated-steel supermarket cart"
+          name: "Discarded fabricated-steel supermarket cart"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "A terminally failed cart may leave under documented owner-approved waste disposition."
+          amount:
+            expression: "Record a whole failed cart only if the owner authorizes disposal and the scoped job is responsible for the actual outbound waste transfer. Track its ID and verified destination, remove the cart from accepted count and exclude separately removed parts from the cart net weight."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - wanzl-retail-service-turnkey
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct_first
+    applies_to: "carts, parts and shop energy"
+    rule: "Subdivide by cart, activity, site and interval where direct records exist. For genuinely shared repair-tool or support electricity, use measured power and run time or another demonstrated physical driver for each beneficiary and reconcile allocated loads to the common meter. Require separate support for repair-only local cleanup in a bundled operation."
+    source_ids:
+      - carriage-trade-shopping-cart-service
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocate_visit_legs
+    applies_to: "shared routes, repeat visits and idling"
+    rule: "Assign dedicated legs and idling directly. Reconcile all multi-stop legs, depot legs and return travel against route totals. For common legs and shared stops, allocate by documented causal work, for example attributable technician minutes by service activity where these reflect trips serving those activities. Use all supported recipients in the allocation denominator, including other stops and co-served nonrepair tasks. Use measured fuel or charging by leg where available. If only interval totals exist, use measured distance or duty only where compatible with the route and vehicle energy pattern. Record assumptions, alternatives and uncertainty, or flag allocation as incomplete. Cart and caster counts, invoice values and missing vehicle logs alone do not justify a share."
+    source_ids:
+      - casterhq-onsite-wheel-caster-repair
+      - wanzl-retail-service-turnkey
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocate_attempts
+    applies_to: "failed work, rework and open cases"
+    rule: "Assign consumptions and actual trips to the matched repair cohort, including failed and repeated actions. Retests and repeated visits before the first qualifying handoff remain part of the original attempted service. Bound carryover by asset ID and work order and reconcile opening and closing balances. Assign the recorded amounts once when closing a defensibly matched cohort or leave the incomplete case disclosed. A cohort with zero accepted carts cannot yield a unit process intensity."
+    source_ids:
+      - carriage-trade-shopping-cart-service
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocate_returns
+    applies_to: "physical custody, scrap and usable returns"
+    rule: "Treat same-cart returns and verified owner-retained parts as custody, without co-product credit. For waste, assign the supported transport and treatment route once. A separately sold or diverted useful part needs evidence of product status, a distinct receiving activity and a documented allocation treatment. Keep ordinary segregated recyclable scrap and recovered usable parts distinct and avoid substitution credits in this foreground."
+    source_ids:
+      - unsd-cpc-shopping-cart-repair-2025
+      - wanzl-retail-service-turnkey
+      - ghg-protocol-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_gate
+      process_id: "repair"
+      flow_role: "Service eligibility, custody and acceptance"
+      record_type: "Work order, inspection and authorized handoff ledger"
+      raw_fields: "Fee line and owner declaration; site; cart tag and construction; withdrawal condition; fault; work and attempt IDs; applicable check criteria; measured or observed outcomes; gate timestamp and authorized acceptor; final outcome"
+      collection_method: "Match receipts, asset tags and booked work to actual repair records. Obtain dated records of the effective rolling and safety check and confirm the same asset in the first authorized handoff. Record open, failed, repeat and disposal states."
+      unit: "item; dated event"
+      frequency: "Every cart and attempt, check and handoff"
+      temporal_coverage: "Opening, period events and justified closing evidence for the matched cohort"
+      site_scope: "Declared store, its disclosed repair area and physical custody interface"
+      aggregation_rule: "Deduplicate qualifying handoffs by cart ID, track all attempted cart IDs independently and reconcile all closing statuses."
+      quality_evidence: "Contract and fee records, original tags, signed or access-controlled acceptance and exception log"
+    - protocol_id: cp_parts
+      process_id: "repair"
+      flow_role: "Part use, provenance and transfers"
+      record_type: "Delivery, vendor specification, stock, issue and installation ledger"
+      raw_fields: "Supplier, part number and batch; part type, new or reused; customer or provider stock; composition as supplied; net mass and count; stock issue and return; installed, scrapped and held parts; cart ID and destination"
+      collection_method: "Read invoices, batch and component records and stock movements, confirm actual installation or other fate per attempt. Weigh net items or use matched measured piece masses. Document source and prior status for reused parts and verify where they came from."
+      unit: "item by distinct part, kg net"
+      frequency: "Each receipt, issue, return, use or disposition"
+      temporal_coverage: "Opening and closing stock and all movements through matched closure"
+      site_scope: "Store or vehicle repair stock and any identified supplier or owner transfer point"
+      aggregation_rule: "Keep parts separate by specification and phase and reconcile issues and returns. Include failed-attempt consumption. Avoid counting a whole assembly and its internal parts twice."
+      quality_evidence: "Vendor records, scales and tare, sample coverage, stock reconciliation and cart-tagged work orders"
+    - protocol_id: cp_dispatch
+      process_id: "dispatch"
+      flow_role: "Vehicle activity, fuel and charging"
+      record_type: "Dispatch itinerary, time, odometer, telematics, fuel and charger ledger"
+      raw_fields: "Vehicle identity and energy type, base and stops, timestamp, route/leg ID, km, drive and idle time, measured fuel or charging, charging region and loss basis, shared activities and service duty, empty legs and returns, unit and factor provenance if used"
+      collection_method: "Record route-level position or odometer, exact stops and activities, measurements and calibration or reconciled fuel records. Match charge meter and source to vehicle use. Reconcile beginning and closing energy stocks if only fills or charges are metered. For a documented model, record geographic, fuel, duty and boundary compatibility and split upstream supply from tailpipe operation without overlap. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed."
+      unit: "km; min; L by fuel; kWh at charge point; kg by identified emission"
+      frequency: "Each leg, stop, idle interval and refill or charge"
+      temporal_coverage: "Actual outward, shared, repeat and return legs, matched to reporting cohort"
+      site_scope: "Provider base, all connected service stops and vehicle or charger footprint"
+      aggregation_rule: "Subdivide and assign direct legs first, allocate shared activity against all its recipients and reconcile fuel or charge totals against the route ledger. Track supported emissions by substance."
+      quality_evidence: "Dispatch records, receipts, telematics, charging logs, calibration, coverage match and documented allocation and emission model"
+    - protocol_id: cp_site_energy
+      process_id: "repair"
+      flow_role: "Portable tool energy and support utilities"
+      record_type: "Meter and equipment duty record"
+      raw_fields: "Utility type, site and meter, recorded unit, time, opening and closing readings, served area, device, load and operating duty, parent reads, attributable cleanup and shared charge"
+      collection_method: "Meter actual tool and charging energy when applicable. Record matched opening and closing readings, shared duty, and how supplementary loads are treated. Document evidenced manual-only operation and any material unmetered loads."
+      unit: "kWh for electricity; native units for observed additional utilities"
+      frequency: "Each visit or measured interval, including rework"
+      temporal_coverage: "Matched operating and standby intervals within the cohort"
+      site_scope: "Store repair footprint, portable equipment and identifiable support boundary"
+      aggregation_rule: "Reconcile submeters with parent totals. Allocate genuinely shared use by evidenced cause and count it once."
+      quality_evidence: "Timestamped readings and calibration, equipment log, meter map and clear absent versus unmeasured status"
+    - protocol_id: cp_residuals
+      process_id: "repair"
+      flow_role: "Removed items, custody and disposition"
+      record_type: "Removed-part, failed-cart, stock and waste manifest ledger"
+      raw_fields: "Cart ID or lot, removed item ID, quantity, net weight, composition, condition, storage, approved fate, owner decision, dispatch date, transporter, recipient, ticket and treatment evidence"
+      collection_method: "Track the actual outcome from removal or failed disposition, separating retained/reused, owner return, supplier return and observed treatment. Weigh net items by distinct material, item and actual fate. Verify transfer and receiving evidence and flag unverified downstream fate."
+      unit: "item; kg net by item and fate"
+      frequency: "Each removal, storage movement, item release or waste pickup"
+      temporal_coverage: "Matched period through documented closure, including stock carried past cutoff"
+      site_scope: "Repair area, holding area, owner handoff and attributable transfer chain"
+      aggregation_rule: "Reconcile exclusive fates and closing stock; sum by physical item and route. Link carts and loose parts without overlap and include attributable waste transport or treatment only once."
+      quality_evidence: "Calibrated weights, owner release for disposal, receiving tickets, stock ledger and identity match"
+  calculation_rules:
+    - id: count_accepted_carts
+      applies_to: "repair service and inventory denominator"
+      rule: "Count distinct eligible cart IDs with actual repair and the first passing rolling and safety check followed by authorized same-cart handoff. Exclude unresolved and terminally failed outcomes. No intensity is calculated for a zero denominator."
+      inputs:
+        - "Matched work order"
+        - "cart ID"
+        - "repair and check events"
+        - "handoff and final status from cp_order_gate"
+      output: "N, count of accepted service items"
+      source_ids:
+        - unsd-cpc-shopping-cart-repair-2025
+        - carriage-trade-shopping-cart-service
+        - casterhq-onsite-wheel-caster-repair
+        - wanzl-retail-service-turnkey
+    - id: normalize_actual_exchanges
+      applies_to: "all inventory rows"
+      rule: "For each exchange, divide the reconciled direct plus attributable shared quantity by N. Preserve native numerator units. Include failed and repeated work matched to the cohort and keep asset custody quantities separate from the reference service."
+      inputs:
+        - N
+        - "opening and closing balances"
+        - "direct totals and documented shared contributions"
+      output: "Quantity per reference flow by atomic exchange"
+      source_ids:
+        - ghg-protocol-product-standard-2011
+    - id: dispatch_share
+      applies_to: "vehicle and crew mobilization"
+      rule: "Sum dedicated resource quantities plus each shared leg's measured resource multiplied by the cohort's recorded causal driver divided by that leg's total driver across all served activities. For direct fuel inventory use compatible operation factors for supported emissions only, and remove any duplicate tailpipe or energy already covered by a linked operation dataset."
+      inputs:
+        - "Route totals"
+        - "dedicated and shared legs"
+        - "actual fuel or charging"
+        - "chosen driver"
+        - "factor and life-cycle coverage evidence from cp_dispatch"
+      output: "Attributable fuel, charge or transport operation and nonoverlapping emission quantities"
+      source_ids:
+        - casterhq-onsite-wheel-caster-repair
+        - ghg-protocol-product-standard-2011
+    - id: dispatch_tailpipe
+      applies_to: "dispatch_fossil_co2, dispatch_methane, dispatch_nitrous_oxide, dispatch_biogenic_co2, dispatch_carbon_monoxide, dispatch_nox, dispatch_exhaust_pm25, dispatch_sulfur_dioxide"
+      rule: "For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. A battery-electric leg has no fuel tailpipe, and mixed powertrains use the actual source mode. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence."
+      inputs:
+        - cp_dispatch
+        - "actual attributable fuel and covered activity"
+        - "documented factor or measured mass"
+        - "actual release and provider coverage"
+      output: "Attributable kg by species and receiving compartment before division by N"
+      source_ids:
+        - epa-mobile-combustion-2023
+        - epa-moves6-road
+        - epa-road-fuel-sulfur
+    - id: reconcile_assets_and_parts
+      applies_to: "asset IDs, part stocks, residuals and custody"
+      rule: "Match opening plus receipts to closing hold plus accepted return, failed return and authorized disposal. Match parts by SKU and subassembly to installed, waste, non-waste returns and closing stock. Reconcile net masses at the same configuration and measurement basis, including added and removed parts, and keep measurement uncertainty and unexplained differences visible."
+      inputs:
+        - "Intake and release events"
+        - "part counts and masses"
+        - "opening and closing stock"
+        - "each distinct approved fate from cp_order_gate"
+        - "cp_parts and cp_residuals"
+      output: "Custody and parts balance by ID, part, state and fate, with differences"
+      source_ids:
+        - carriage-trade-shopping-cart-service
+        - wanzl-retail-service-turnkey
+        - ghg-protocol-product-standard-2011
+    - id: reconcile_energy
+      applies_to: "site utility and charging"
+      rule: "Compute interval consumption from matched readings and retain their source units. Add independently metered loads only outside the parent footprint, and reconcile shared recipient quantities to the shared load. Apply the documented unit conversion only as needed."
+      inputs:
+        - "Time-aligned readings"
+        - "served footprint"
+        - "load and duty driver"
+        - "routing and charging records from cp_site_energy and cp_dispatch"
+      output: "Attributable nonoverlapping utilities in stated units with unresolved remainder"
+      source_ids:
+        - ghg-protocol-product-standard-2011
+  data_quality_requirements:
+    - id: quality_traceable_gate
+      applies_to: "cohort and completed service"
+      requirement: "Record the same asset ID from intake through check and authorized return. Preserve ordered timestamps and actual results. Link repeat visits and failed work. Disclose unmatched IDs, open status and cutoffs."
+      evidence: "Contract, site repair ticket, asset register, dated check, acceptance log, stock and disposition records"
+    - id: quality_measurements_and_fates
+      applies_to: "parts, vehicle, metering and material outcomes"
+      requirement: "Prefer primary evidence from the actual site, route and period. Record measurement precision, calibration and blank intervals, provenance, observed fates, stock adjustments, the physical allocation basis and sensitivity when consequential. Investigate differences outside a documented uncertainty or acceptance tolerance. An unexplained imbalance is neither a measured emission nor proof of zero loss."
+      evidence: "Weighing and meter records, stock audit, dispatch and charger records, supplier evidence, transfer tickets and allocation calculation"
+    - id: quality_limits
+      applies_to: "quantities and representativeness"
+      requirement: "Report missing measurements and incompatibility of background data by site and operating configuration. Public service descriptions provide no transferable quantified parts, energy, trip, failure, waste or useful-life ranges. Use observed data and evidence-backed background factors matched to the declared inventory."
+      evidence: "Comparison of evidence scope and site records, completeness statement and sensitivity on substitute data"
+validation_rules:
+  - rule_id: validate_scope_and_gate
+    applies_to: "completed service eligibility"
+    rule: "Require scoped paid work on a customer-owned and identified nondriven fabricated-steel supermarket cart withdrawn for a passive wheel or caster fault. Require actual restoration work, passing effective rolling and safety checks and authorized handoff at the same store for the same item. Tonnes, part counts, prices, batch averages, duplicated claims, exchanged carts and no-repair inspections cannot establish this output."
+    source_ids:
+      - unsd-cpc-shopping-cart-repair-2025
+      - carriage-trade-shopping-cart-service
+      - casterhq-onsite-wheel-caster-repair
+      - wanzl-retail-service-turnkey
+  - rule_id: validate_cohort
+    applies_to: "denominator and intensity"
+    rule: "Require N greater than zero. Agree accepted IDs against the work and handoff ledgers, exclude failed, held or scrapped carts, and reconcile the burdens of attempted services, rework and carryover. Verify joins on store, contract, asset, event and period. A service with missing acceptance is unresolved."
+    source_ids:
+      - carriage-trade-shopping-cart-service
+      - ghg-protocol-product-standard-2011
+  - rule_id: validate_inventory_balance
+    applies_to: "resources, disposition and asset linkage"
+    rule: "Verify atomic identities and units before linking; confirm native service identity separately. Reconcile parts and transfer fates, net mass, meters and dispatch legs within documented tolerance and no overlap of return travel, parts embedded in assemblies, utilities or treatment. No presumed zero data gap or assumed scrap credit."
+    source_ids:
+      - casterhq-onsite-wheel-caster-repair
+      - wanzl-retail-service-turnkey
+      - ghg-protocol-product-standard-2011
+  - rule_id: validate_dispatch_combustion
+    applies_to: "Attributable dispatch combustion and energy boundary"
+    rule: "Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions."
+    source_ids:
+      - epa-mobile-combustion-2023
+      - epa-moves6-road
+      - epa-road-fuel-sulfur
+  - rule_id: validate_valid_use
+    applies_to: "data coverage and claims"
+    rule: "Verify assumptions and background compatibility, document allocation, evidence completeness and skipped checks. Review significant unresolved quantities, fates or native identities before relying on the dataset. A check at handoff establishes the recorded service gate. General product safety certification, lifetime extension, avoided new cart manufacture and comparative environmental claims require independent evidence and an appropriate additional study."
+    source_ids:
+      - carriage-trade-shopping-cart-service
+      - wanzl-retail-service-turnkey
+      - ghg-protocol-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Foreground unit process for qualified on-site repair service. A reviewed, representativeness-qualified service dataset may serve as secondary_dataset or background_dataset for compatible studies."
+  downstream_use: "Apply one service in a matching cart operation and maintenance model. Preserve continuing asset ownership and one upstream manufacturing linkage in that model. Use the specified waste responsibilities and scope."
+  allowed_use: "Environmental inventory of evidenced same-cart paid restoration at qualifying stores for the documented configuration, repair scope, dispatch and acceptance criteria."
+  excluded_use: "New cart goods or renting a cart, a different repair or site without comparability evidence, end-of-life of an accepted cart, proof of technical or safety conformity, life extension, or avoided impacts."
+  required_metadata: "Site and time, contract and fee evidence, asset class and matching key, scope and checks, acceptance role and time, count and attempt outcomes, actual parts provenance and fates, dispatch and utility footprint, allocation and background links."
+  required_quality_disclosure: "Measured coverage and uncertainty, unresolved native identities and balances, allocated and estimated shares, missing energy or fates, post-gate modelling boundary and implications for representativeness."
+  update_trigger: "Material change in cart configuration, contracted activity, acceptance evidence, service area, part or site records, dispatch technology or routing, resource allocation or residual treatment."
+data_sources:
+  - id: "unsd-cpc-shopping-cart-repair-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 466](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=466)"
+    used_for: "Express inclusion of shopping-cart repair in the broader fabricated-metal repair subclass."
+  - id: "carriage-trade-shopping-cart-service"
+    type: "literature"
+    reference: "[Carriage Trade, Shopping Cart Service](https://www.carriage-trade.com/cart-service.html)"
+    used_for: "Direct provider account of out-of-service repair with safety inspection and return to service. Distinguishes full fleet service and recovery."
+  - id: "casterhq-onsite-wheel-caster-repair"
+    type: "literature"
+    reference: "[CasterHQ, Shopping Cart Wheel & Caster Repair](https://casterhq.com/pages/shopping-cart-wheel-caster-repair)"
+    used_for: "Direct provider account of separately priced field work on running gear, itemized parts and separation from parts-only sales. Pricing describes scope and is not an output measure."
+  - id: "wanzl-retail-service-turnkey"
+    type: "literature"
+    reference: "[Wanzl, Service & Turnkey Solutions, printed pp. 4–5](https://www.wanzl.com/Downloads/Prospekte/Sonstiges/1828_WanzlRetail_Service%26Turnkey_Solutions_US.pdf)"
+    used_for: "OEM descriptions of inspection, wheel and caster replacement, washing and scrap pickup as distinct operations. These offer no evidence of any particular cart's release."
+  - id: "ghg-protocol-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chs. 6–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "General grounding for scope, boundary, collection, data quality and physical allocation choices. Cart-specific eligibility, accounting and measurement rules require site evidence."
+  - id: "epa-mobile-combustion-2023"
+    type: "method_factor"
+    reference: "[US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O."
+  - id: "epa-moves6-road"
+    type: "method_factor"
+    reference: "[US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear."
+  - id: "epa-road-fuel-sulfur"
+    type: "method_factor"
+    reference: "[US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112)"
+    used_for: "On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:027d59009373475edf709232f74209cdb18863858ea036662e4bb8897d370b59"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7081"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7081
+          line: 59
+          column: 1
+        end:
+          offset: 11444
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identifiable defective, nonpowered fabricated-steel supermarket cart owned by the customer, removed from use and listed on a paid repair order at the declared store. Account for the first attributable mobilization. |\n| starting_condition_role | Existing asset entering temporary repair custody and the service foreground, with ownership retained by the customer. |\n| product_classification_scope | On-site maintenance and repair of rolling function of an existing fabricated-metal shopping cart. Return of the same asset and charges for components do not create a new cart product. |\n| recursive_input_rule | Record the cart at entry and exit against the same asset ID as custody movements. Keep internal transfers and retests internal. Do not link custody to prior copies of this repair service or duplicate the cart's original manufacture. |\n| upstream_dataset_requirement | Link actual consumed parts, repair consumables, attributable energy and vehicle operation, and actual attributable residue transport and treatment. In a broader cart study, link manufacture of the existing asset once in its separate product system and add the repair service once. |\n| disclosure | Declare service site, contract and cohort cutoffs, storage and custody, vehicle and metering coverage, repair versus bundled tasks, background links and exclusions, disposition responsibility and closure. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_eligible_order` | work order and custody | Verify the owner and authorized custodian, paid repair, nondriven fabricated-steel construction, withdrawal for a passive wheel or caster fault, and actual work at the designated store. Split any independent task by work record and activity. | `unsd-cpc-shopping-cart-repair-2025`, `carriage-trade-shopping-cart-service`, `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey` |\n| `scope_rolling_gate` | site operations and handoff | Include attributable preparation, diagnosis, movement within the site, wheel or caster work, necessary local preparation or cleanup of the work area, checks, rework and handling. Stop the use-facing service at the first documented effective check and subsequent authorized return of that same cart at the same site. Retain evidence of the actual check and authorization with its timestamp and ID. A repaired-part invoice alone cannot establish the gate. | `carriage-trade-shopping-cart-service`, `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey` |\n| `scope_dispatch_utility` | service mobilization and actual resources | Include attributable vehicle movements, return and empty legs, recorded idling, electricity for service tools and actual attributable support loads. Where the overall visit also provides washing, retrieval or another unrelated service, split travel and utilities using §7. Report material differences among store footprints and handle missing resources as evidence gaps. | `carriage-trade-shopping-cart-service`, `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |\n| `scope_failure_fates` | unsuccessful work, stock and waste | Include actual attributable work even when the cart fails or remains held. Follow removed parts and provider-managed waste to verified transfer and treatment. Record owner returns separately and report verified owner-managed downstream treatment only when included in the declared scope and counted once. Account for relevant dispatch return or waste treatment after the physical cart handoff without adding another service unit. | `carriage-trade-shopping-cart-service`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |\n| `scope_existing_asset` | stock and downstream linkage | Use the existing cart as the declared starting condition. Outside the service foreground are original cart manufacture, ordinary shopping use after the accepted handoff, deferred unrelated repairs and eventual end-of-life of released carts. Verified waste from this repair attempt remains attributable. No avoided manufacture or additional use period is credited. | `unsd-cpc-shopping-cart-repair-2025`, `ghg-protocol-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 72
+          text: "# On-site rolling-function repair of fabricated-steel supermarket carts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7081
+              line: 59
+              column: 1
+            end:
+              offset: 7102
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30477"
+      family: "allocation"
+      span:
+        start:
+          offset: 30477
+          line: 451
+          column: 1
+        end:
+          offset: 33299
+          line: 460
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_first` | carts, parts and shop energy | Subdivide by cart, activity, site and interval where direct records exist. For genuinely shared repair-tool or support electricity, use measured power and run time or another demonstrated physical driver for each beneficiary and reconcile allocated loads to the common meter. Require separate support for repair-only local cleanup in a bundled operation. | `carriage-trade-shopping-cart-service`, `ghg-protocol-product-standard-2011` |\n| `allocate_visit_legs` | shared routes, repeat visits and idling | Assign dedicated legs and idling directly. Reconcile all multi-stop legs, depot legs and return travel against route totals. For common legs and shared stops, allocate by documented causal work, for example attributable technician minutes by service activity where these reflect trips serving those activities. Use all supported recipients in the allocation denominator, including other stops and co-served nonrepair tasks. Use measured fuel or charging by leg where available. If only interval totals exist, use measured distance or duty only where compatible with the route and vehicle energy pattern. Record assumptions, alternatives and uncertainty, or flag allocation as incomplete. Cart and caster counts, invoice values and missing vehicle logs alone do not justify a share. | `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |\n| `allocate_attempts` | failed work, rework and open cases | Assign consumptions and actual trips to the matched repair cohort, including failed and repeated actions. Retests and repeated visits before the first qualifying handoff remain part of the original attempted service. Bound carryover by asset ID and work order and reconcile opening and closing balances. Assign the recorded amounts once when closing a defensibly matched cohort or leave the incomplete case disclosed. A cohort with zero accepted carts cannot yield a unit process intensity. | `carriage-trade-shopping-cart-service`, `ghg-protocol-product-standard-2011` |\n| `allocate_returns` | physical custody, scrap and usable returns | Treat same-cart returns and verified owner-retained parts as custody, without co-product credit. For waste, assign the supported transport and treatment route once. A separately sold or diverted useful part needs evidence of product status, a distinct receiving activity and a documented allocation treatment. Keep ordinary segregated recyclable scrap and recovered usable parts distinct and avoid substitution credits in this foreground. | `unsd-cpc-shopping-cart-repair-2025`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 72
+          text: "# On-site rolling-function repair of fabricated-steel supermarket carts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30477
+              line: 451
+              column: 1
+            end:
+              offset: 30517
+              line: 451
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_46227"
+      family: "validation"
+      span:
+        start:
+          offset: 46227
+          line: 493
+          column: 1
+        end:
+          offset: 48976
+          line: 503
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_and_gate` | completed service eligibility | Require scoped paid work on a customer-owned and identified nondriven fabricated-steel supermarket cart withdrawn for a passive wheel or caster fault. Require actual restoration work, passing effective rolling and safety checks and authorized handoff at the same store for the same item. Tonnes, part counts, prices, batch averages, duplicated claims, exchanged carts and no-repair inspections cannot establish this output. | `unsd-cpc-shopping-cart-repair-2025`, `carriage-trade-shopping-cart-service`, `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey` |\n| `validate_cohort` | denominator and intensity | Require N greater than zero. Agree accepted IDs against the work and handoff ledgers, exclude failed, held or scrapped carts, and reconcile the burdens of attempted services, rework and carryover. Verify joins on store, contract, asset, event and period. A service with missing acceptance is unresolved. | `carriage-trade-shopping-cart-service`, `ghg-protocol-product-standard-2011` |\n| `validate_inventory_balance` | resources, disposition and asset linkage | Verify atomic identities and units before linking; confirm native service identity separately. Reconcile parts and transfer fates, net mass, meters and dispatch legs within documented tolerance and no overlap of return travel, parts embedded in assemblies, utilities or treatment. No presumed zero data gap or assumed scrap credit. | `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |\n| `validate_dispatch_combustion` | Attributable dispatch combustion and energy boundary | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. | `epa-mobile-combustion-2023`, `epa-moves6-road`, `epa-road-fuel-sulfur` |\n| `validate_valid_use` | data coverage and claims | Verify assumptions and background compatibility, document allocation, evidence completeness and skipped checks. Review significant unresolved quantities, fates or native identities before relying on the dataset. A check at handoff establishes the recorded service gate. General product safety certification, lifetime extension, avoided new cart manufacture and comparative environmental claims require independent evidence and an appropriate additional study. | `carriage-trade-shopping-cart-service`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 269
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 72
+          text: "# On-site rolling-function repair of fabricated-steel supermarket carts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 46227
+              line: 493
+              column: 1
+            end:
+              offset: 46249
+              line: 493
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_eligible_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 8671
+          line: 76
+          column: 1
+        end:
+          offset: 9116
+          line: 76
+          column: 446
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "scope_rolling_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 9117
+          line: 77
+          column: 1
+        end:
+          offset: 9739
+          line: 77
+          column: 623
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "scope_dispatch_utility"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 9740
+          line: 78
+          column: 1
+        end:
+          offset: 10335
+          line: 78
+          column: 596
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "scope_failure_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 10336
+          line: 79
+          column: 1
+        end:
+          offset: 10941
+          line: 79
+          column: 606
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "scope_existing_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 10942
+          line: 80
+          column: 1
+        end:
+          offset: 11442
+          line: 80
+          column: 501
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_30477"
+      source_span:
+        start:
+          offset: 30590
+          line: 455
+          column: 1
+        end:
+          offset: 31084
+          line: 455
+          column: 495
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_visit_legs"
+      identity_kind: "explicit"
+      unit_id: "normative_30477"
+      source_span:
+        start:
+          offset: 31085
+          line: 456
+          column: 1
+        end:
+          offset: 32046
+          line: 456
+          column: 962
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_30477"
+      source_span:
+        start:
+          offset: 32047
+          line: 457
+          column: 1
+        end:
+          offset: 32679
+          line: 457
+          column: 633
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_returns"
+      identity_kind: "explicit"
+      unit_id: "normative_30477"
+      source_span:
+        start:
+          offset: 32680
+          line: 458
+          column: 1
+        end:
+          offset: 33297
+          line: 458
+          column: 618
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_46227"
+      source_span:
+        start:
+          offset: 46322
+          line: 497
+          column: 1
+        end:
+          offset: 46959
+          line: 497
+          column: 638
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_46227"
+      source_span:
+        start:
+          offset: 46960
+          line: 498
+          column: 1
+        end:
+          offset: 47394
+          line: 498
+          column: 435
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_46227"
+      source_span:
+        start:
+          offset: 47395
+          line: 499
+          column: 1
+        end:
+          offset: 47914
+          line: 499
+          column: 520
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_dispatch_combustion"
+      identity_kind: "explicit"
+      unit_id: "normative_46227"
+      source_span:
+        start:
+          offset: 47915
+          line: 500
+          column: 1
+        end:
+          offset: 48349
+          line: 500
+          column: 435
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_valid_use"
+      identity_kind: "explicit"
+      unit_id: "normative_46227"
+      source_span:
+        start:
+          offset: 48350
+          line: 501
+          column: 1
+        end:
+          offset: 48974
+          line: 501
+          column: 625
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 7081
+          line: 59
+          column: 1
+        end:
+          offset: 7102
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7081"
+      source_span:
+        start:
+          offset: 7130
+          line: 63
+          column: 1
+        end:
+          offset: 8578
+          line: 70
+          column: 222
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30477"
+      source_span:
+        start:
+          offset: 30477
+          line: 451
+          column: 1
+        end:
+          offset: 30517
+          line: 451
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_46227"
+      source_span:
+        start:
+          offset: 46227
+          line: 493
+          column: 1
+        end:
+          offset: 46249
+          line: 493
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:027d59009373475edf709232f74209cdb18863858ea036662e4bb8897d370b59"
+  generated_content_sha256: "sha256:f1945280c1d57c4795a9d05a1106005e19315d03499ba557185986920ac8fa87"

@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.prepared-meals-and-dishes-manufacturing-services
 title:
-  en-US: "Prepared meals and dishes manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll manufacture of jarred vegetable ratatouille
+  zh-CN: 玻璃罐装普罗旺斯杂蔬烩菜来料加工
+version: "0.1.0"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,129 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88167"
-    title: "Prepared meals and dishes manufacturing services"
-    mapping_type: exact
+    title: Prepared meals and dishes manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  scope_note: >-
+    Separately charged fixed-site manufacture of one fully cooked, preserved
+    vegetable ratatouille specification in glass jars from segregated physical
+    vegetables owned by the principal, with the principal owning work in progress
+    and the complete finished lot through first accepted factory release. CPC
+    Division 88 and subclass 88167 provide the service basis. CPC goods 21391 and
+    ISIC Rev. 4 class 1075 supply prepared dish context. The canonical association
+    and acceptance evidence are governed by classifications/mappings/cpc-3.0-to-pcr.yaml.
+  evidence_limits: >-
+    Public service descriptions document the ratatouille route, grower-supplied
+    physical vegetables, a quoted conversion service and return of batch-marked jars.
+    They supply no executed lot-specific title clause, paid invoice, authorized
+    first factory release record or foreground quantities. Obtain these separately for
+    the studied lot. No generic substitution, empirical default range or public
+    fee or catalogue quantity stands for measured site evidence. The service example
+    does not identify eligible fuel or heater duty, release quantities, gas loss fate,
+    or a defensible emission range.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  native_identity_limits: >-
+    The retained native Mass property and Units of mass support kg measurement.
+    Native service flow identity and compatibility require a separate verified record.
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: A dedicated service flow compatible with net accepted jarred dish mass has not been verified.
+  unresolved_flow_uuids:
+    - row_id: tomato_input
+      flow_name: Fresh tomato
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: aubergine_input
+      flow_name: Fresh aubergine
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: courgette_input
+      flow_name: Fresh courgette
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: pepper_input
+      flow_name: Fresh sweet pepper
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: onion_input
+      flow_name: Fresh bulb onion
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: olive_oil_input
+      flow_name: Food-grade olive oil
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: salt_input
+      flow_name: Food-grade sodium chloride
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: glass_jar_input
+      flow_name: Empty glass food jar
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: steel_closure_input
+      flow_name: Steel food-jar closure
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: paper_label_input
+      flow_name: Paper jar label
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: municipal_water_input
+      flow_name: Municipal tap water
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: grid_electricity_input
+      flow_name: Purchased grid electricity
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: natural_gas_input
+      flow_name: Natural gas at plant inlet
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: steam_input
+      flow_name: Purchased process steam
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: sodium_hydroxide_input
+      flow_name: Sodium hydroxide cleaning solution
+      reason: Verify actual supplied material or utility identity, basis and a compatible native product flow before binding.
+    - row_id: ratatouille_service
+      flow_name: Toll manufacture service for jarred vegetable ratatouille
+      reason: Verify the native service flow and compatible net accepted mass property and group.
+    - row_id: vegetable_preparation_residue
+      flow_name: Source-separated raw vegetable trim
+      reason: Verify the segregated waste type, receiving route, measurement basis and native flow before binding.
+    - row_id: cooked_dish_reject
+      flow_name: Rejected cooked ratatouille waste
+      reason: Verify the segregated waste type, receiving route, measurement basis and native flow before binding.
+    - row_id: glass_scrap
+      flow_name: Broken glass jar scrap
+      reason: Verify the segregated waste type, receiving route, measurement basis and native flow before binding.
+    - row_id: steel_closure_scrap
+      flow_name: Discarded steel jar closure
+      reason: Verify the segregated waste type, receiving route, measurement basis and native flow before binding.
+    - row_id: paper_label_scrap
+      flow_name: Discarded paper jar label
+      reason: Verify the segregated waste type, receiving route, measurement basis and native flow before binding.
+    - row_id: process_wastewater
+      flow_name: Food-processing wastewater to treatment
+      reason: Verify the segregated waste type, receiving route, measurement basis and native flow before binding.
+    - row_id: gas_methane_to_air
+      flow_name: Methane to air
+      reason: Verify actual exhaust, the matching species and measurement or source-factor basis, and native compatibility.
+    - row_id: gas_nitrous_oxide_to_air
+      flow_name: Nitrous oxide to air
+      reason: Verify actual exhaust, the matching species and measurement or source-factor basis, and native compatibility.
+    - row_id: gas_carbon_monoxide_to_air
+      flow_name: Carbon monoxide to air
+      reason: Verify actual exhaust, the matching species and measurement or source-factor basis, and native compatibility.
+    - row_id: gas_nox_to_air
+      flow_name: Nitrogen oxides as nitrogen dioxide to air
+      reason: Verify actual exhaust, the matching species and measurement or source-factor basis, and native compatibility.
+    - row_id: fossil_carbon_dioxide
+      flow_name: Carbon dioxide, fossil, to air
+      reason: Verify native fossil carbon dioxide identity against the elementary receiving compartment and site evidence.

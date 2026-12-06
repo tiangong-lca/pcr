@@ -1,10 +1,933 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86129"
-  title: "Other animal husbandry services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.other-animal-husbandry-services"
+  classification_refs: "See the manifest classification reference and the canonical CPC 3.0 mapping."
+  covered_products: "Paid overnight boarding of customer-owned dogs at a commercial fixed kennel site, with reconciled on-site custody, occupancy and handback"
+  excluded_products: "Day-only and home boarding, other species, separate grooming, tattooing or training, veterinary services, breeding, animal supply, and off-site carriage"
+  representative_product: "One accepted overnight lodging event for one dog in a declared fixed kennel"
+  production_route: "Receive and log the same dog and any supplies, assign kennel, document overnight lodging, reconcile custody at handback, and complete attributable turnover and closeout"
+  market_state: "Overnight boarding completed and accepted within a documented stay closed by handback at the same site to the owner or authorized recipient"
+functional_unit:
+  what: "Overnight accommodation of one customer-owned dog at the declared fixed kennel site"
+  how_much: "One accepted dog-night"
+  how_well: "The provider lodged the dog on-site under agreed paid custody for the full declared overnight window, verified from actual kennel occupancy and custody records. The night is reconciled to the completed service at documented handback to the owner or authorized recipient."
+  how_long_or_cycle: "One declared overnight window keyed to its local start date. The inventory also includes attributable intake, daytime work during the boarded stay, turnover and closeout."
+  reference_flow_link: "accepted_dog_night"
+system_boundary:
+  rules:
+    - rule_id: confirm_service_scope
+      applies_to: "kennel_boarding"
+      rule: "Confirm a commercial paid dog-only overnight service, site and physical hand-in and handback points. Record the provider's assumption of custody, actual kennel occupancy and authorized end of custody. Record any unresolved or alternate handoff. Separate independently supplied excluded services and their loads even if they share one facility or bill."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - defra-dog-kennel-boarding-2026
+    - rule_id: include_operating_work
+      applies_to: "kennel_boarding"
+      rule: "Include identifiable setup, intake, kennel lighting, heating and ventilation, feed handling, water provision, routine on-site care and activity, occupancy, bedding use, washing and documented turnover and closeout. Follow attributable closeout past the service gate where needed. Maintain customer custody records separately from physical feed and other consumable exchanges."
+      source_ids:
+        - defra-dog-kennel-boarding-2026
+    - rule_id: separate_other_services
+      applies_to: "kennel_boarding"
+      rule: "Separate loads for day-only and home boarding, care for other species, separately supplied grooming or training, veterinary services and off-site dog transport. Treat off-site custody as an interruption when evaluating the overnight event. Report an incomplete operating inventory if material co-located loads cannot be attributed."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - defra-dog-kennel-boarding-2026
+    - rule_id: verify_residual_routes
+      applies_to: "kennel_boarding"
+      rule: "Track origin, actual separations, interim stock, first receiving destination and responsible party. Link an actual sewer input to its treatment route. Characterize any material direct release by substance, receiving compartment and observed amount or a documented compatible factor. A collection bin or drainage point alone provides no destination evidence."
+      source_ids:
+        - defra-dog-kennel-boarding-2026
+boundary_abstraction:
+  declared_starting_condition: "A customer-owned dog enters temporary custody at the declared fixed kennel under an agreed paid overnight stay. The site, utility connections and durable kennel plant already exist."
+  starting_condition_role: "Intake establishes responsibility and eligibility for accommodation. Record the same dog's return or alternate handoff in the custody ledger. The customer's dog carries no upstream production or ownership burden into this operating service."
+  product_classification_scope: "Paid fixed-site overnight kennelling of customer-owned dogs through on-site handback, a narrow pet-accommodation service"
+  recursive_input_rule: "For any subcontracted in-scope activity retain the verified service inventory matched to the actual task, site and period. Record its attributable quantity once. Transferred custody at a different accommodation site falls outside this profile."
+  upstream_dataset_requirement: "Link electricity and drinking-water supply to the actual site and period. Match feed and consumables to their documented products and suppliers and externally managed residuals or laundry to the verified receiving route. Check whether linked datasets already include collection or transport."
+  disclosure: "State dog and consumables ownership, custody gates, operating technology, shared and excluded activities, unmeasured loads and residual routes. Report existing building and durable kennel-plant capital, off-site travel, exclusions and any separately linked treatment coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted overnight dog kennel boarding service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "site and reporting period"
+    - "fee-service agreement and customer ownership"
+    - "dog-only fixed kennel profile"
+    - "local timezone and overnight window"
+    - "reconciliation of deidentified custody with occupancy and authorized handback"
+    - "exception and cutoff treatment"
+    - "feed supplier and observed use"
+    - "metered utility scope with shared-load and vacancy attribution"
+    - "bedding and residual destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_night
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one accepted dog-night for each unique site, stable deidentified dog identifier and local overnight start date. Declare one overnight window across the cohort and record its local times and timezone before counting. A dog on the site for the full window may move between on-site kennels under the same custody. Two dogs sharing a kennel are two separately verified events."
+  - id: meter_electricity
+    applies_to: "grid_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use measured electrical consumption for matched intervals. Use equipment runtime with measured or verified operating load when attributing shared electricity. Convert with 1 kWh = 3.6 MJ when needed and report the exchange once."
+  - id: reconcile_water
+    applies_to: "mains_water, sewer_wastewater"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Preserve metered or independently reconciled supply and discharge volumes. Convert with 1 m3 = 1,000 L. For an indirect discharge balance account for each documented liquid source, stock change and nonsewer fate. Deduct only the fraction of supplied water that demonstrably leaves by another route or stays on site. Include documented return flows to the measured sewer boundary."
+  - id: net_material_quantity
+    applies_to: "As-supplied inputs and each measured solid residual"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record physical state and gross and tare mass when weighed. Use as-supplied mass for feed and cleaning products, dry mass for reusable bedding stock and as-discarded net mass for each waste. Keep density, concentration or moisture basis when used to convert a measurement."
+process_map:
+  - id: kennel_boarding
+    name: "Fixed-site overnight dog kennel boarding and closeout"
+    inclusion: "required"
+    inclusion_condition: "Paid customer-owned dog stays, attributable mains water and grid electricity, dated on-site custody and occupancy, and evidenced service closure"
+    role: "One operating process with separate custody, resource, cleaning, bedding and residual records"
+    quantitative_reference: "accepted_dog_night"
+process_inventory:
+  - id: kennel_boarding
+    label: "Fixed-site overnight dog kennel boarding and closeout"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Cover kennel lighting, electric conditioning and ventilation, feed storage, water heating, laundry and cleaning loads in the declared boundary. Record each separate supply region or voltage when applicable."
+          amount:
+            expression: "Metered attributable kWh for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: mains_water
+          role: "Piped potable water"
+          name: "Piped potable water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include on-site use for drinking bowls, feed handling, kennel washing and in-house laundry. Retain substantiated sub-use estimates without adding them again to the metered total."
+          amount:
+            expression: "Metered and attributable mains-water volume."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: dry_dog_food
+          role: "Dry extruded dog kibble"
+          name: "Dry extruded dog kibble"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply when this feed is used. Identify the supplied formulation and lot and distinguish operator purchases from customer provision and unused return. Where used, each distinct formulation requires a separate record."
+          amount:
+            expression: "As-supplied net mass issued and used for boarding, including discarded portions and excluding unused returns or stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: wet_dog_food
+          role: "Canned wet dog food"
+          name: "Canned wet dog food"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only where canned wet feed is used. Document customer and operator sources by actual product. Retain packaging tare and identify any material separately managed packaging exchange in the site inventory."
+          amount:
+            expression: "As-supplied food mass after container tare, including discarded portions and excluding unused returns or stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: kennel_detergent
+          role: "Neutral liquid kennel cleaning detergent"
+          name: "Neutral liquid kennel cleaning detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply when this cleaning formulation is observed. Record each product independently, using supplier information to distinguish the supplied preparation from its in-use solution."
+          amount:
+            expression: "Actual attributable mass as supplied, from stock or verified volume and density."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: hypochlorite_solution
+          role: "Supplied aqueous sodium hypochlorite solution"
+          name: "Supplied aqueous sodium hypochlorite solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only where a separately identified aqueous sodium hypochlorite product is used. Record its supplied concentration for dataset matching and track any on-site dilution water in the water ledger."
+          amount:
+            expression: "Attributable mass of the supplied solution at the recorded concentration."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: polyester_kennel_bedding
+          role: "Reusable polyester kennel blanket"
+          name: "Reusable polyester kennel blanket"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply when this bedding material is used. Reconcile clean stock, product purchases, issues, returns, laundering, retirements and usable remainder. Include only the attributable consumption of the actual textile stock."
+          amount:
+            expression: "Dry stock mass attributed using observed service life and actual boarding use."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: outsourced_blanket_laundry
+          role: "Commercial laundering of reusable polyester kennel blankets"
+          name: "Commercial laundering of reusable polyester kennel blankets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only to separately evidenced third-party laundering of these blankets. Match supplier task and return records to bedding actually serviced. Include attributable pickup and delivery once if part of the verified laundry supply."
+          amount:
+            expression: "Verified dry textile mass sent for the laundry service and reconciled to its return and any loss."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_dog_night
+          role: "Accepted overnight dog kennel boarding service"
+          name: "Accepted overnight dog kennel boarding service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One event for one eligible dog and one declared local overnight window. Reconcile actual occupancy and custody, exceptions and closure at the authorized same-site handback."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+      waste:
+        - row_id: sewer_wastewater
+          role: "Kennel wash wastewater sent to the municipal sewer"
+          name: "Kennel wash wastewater sent to the municipal sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use for the actual wastewater collected and discharged to the documented sewer receiver. Identify the scope of each drain, including in-house laundry where combined, and record nonsewer and retained liquid paths independently."
+          amount:
+            expression: "Metered or independently reconciled discharged volume matched to the sewer receiver."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: separate_dog_faeces
+          role: "Separately collected kennel dog faeces"
+          name: "Separately collected kennel dog faeces"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately evidenced faecal waste stream actually sent to a documented receiver. If collected with other kennel refuse, report the actual combined waste flow once and retain any measured internal breakdown in the ledger."
+          amount:
+            expression: "As-collected net mass reconciled to transfer or stock evidence."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: dry_kibble_waste
+          role: "Discarded dry dog kibble"
+          name: "Discarded dry dog kibble"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only where separately observed and sent for waste handling. Match to actual food issues and distinguish accepted unused return and retained stock from discard."
+          amount:
+            expression: "Actual separately evidenced discard mass at the recorded state."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: wet_dog_food_waste
+          role: "Discarded wet dog food"
+          name: "Discarded wet dog food"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only for separately observed wet food waste with confirmed receiving fate. Retain liquid, container and mixed refuse routes separately where measured and distinguishable."
+          amount:
+            expression: "Actual as-discarded wet-food mass minus container tare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+        - row_id: discarded_polyester_blanket
+          role: "Discarded polyester kennel blanket"
+          name: "Discarded polyester kennel blanket"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for blankets retired and sent to a documented residual receiver. Track reissued, laundered and returned bedding and bedding still in storage in the stock or custody ledger. Where a blanket leaves in mixed waste, use the evidenced waste stream once."
+          amount:
+            expression: "Net as-discarded mass with condition, destination and stock reconciliation documented."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - defra-dog-kennel-boarding-2026
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_direct_first
+    applies_to: "kennel_boarding"
+    rule: "Assign kennel-specific metered utility loads, feed issues, cleaning work and residuals to the covered operation first. Keep the independently observed loads for day care, grooming and other services separate. Keep booked and cancelled nights as supporting service records."
+    source_ids:
+      - defra-dog-kennel-boarding-2026
+  - rule_id: assign_shared_and_vacant
+    applies_to: "Shared operations and vacant kennel capacity"
+    rule: "Allocate measured common loads with a documented causal driver specific to the interval and equipment. Use submetered consumption or verified load and runtime for active equipment, conditioned floor area and time for demonstrably similar space-conditioning loads, and measured cycle volume or dry load mass for applicable cleaning or laundry. Include the full measured standing load of boarding-dedicated zones during vacancy in the period. For genuinely shared standby loads, use a justified physical capacity or service-availability basis that preserves vacant time. Reconcile direct, shared, excluded and unassigned portions to the measured total. Flag material unresolved portions as incomplete."
+    source_ids:
+      - defra-dog-kennel-boarding-2026
+  - rule_id: retain_custody_separate
+    applies_to: "accepted_dog_night"
+    rule: "Attribute the defined resources to the boarding service. Record the returned dog and belongings in the custody ledger. Include used feed supplied by either party once, track unused returns and stocks separately, and assign any measured discards to actual routes. Give no co-product allocation or avoided-burden credit for returning the dog, supplies or bedding."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - defra-dog-kennel-boarding-2026
+  - rule_id: carry_actual_exception_loads
+    applies_to: "kennel_boarding"
+    rule: "Include attributable work for incomplete or failed boarding attempts, preparatory work for cancellations when it occurred, repeat cleaning and corrections without adding accepted nights. Keep interrupted nights, rejected service and pending closure as distinct evidence states. Link late activity to the original cohort with a documented cutoff bridge so other periods do not count the same quantity."
+    source_ids:
+      - defra-dog-kennel-boarding-2026
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_dog_night
+      process_id: "kennel_boarding"
+      flow_role: "Custody, occupancy and acceptance"
+      record_type: "Deidentified stay, nightly roster and handback register"
+      raw_fields: "site_id; stable dog_key; stay_id; fee agreement reference; kennel_id; in_time; out_time; timezone; window_start; window_end; occupancy verification; exception status; accepted night decision; authorized handback event and time; transfer links"
+      collection_method: "Reconcile actual intake against the dated kennel assignment and observed occupancy. Compare the same dog's departure and closure to the agreed service and traceable authorized handback. Document moves, partial nights, non-arrivals, cancellations, interruptions and disputed outcomes without using customer names, addresses, contact details or animals' raw identifiers in the dataset. Cross-check invoices for discrepancies only."
+      unit: "Item(s) and timestamps"
+      frequency: "Each arrival, night, occupancy change, exception and departure"
+      temporal_coverage: "Full reporting cohort plus linked closure and cutoff events"
+      site_scope: "Declared site, named kennel zones and custody gates"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Deidentified register, occupancy checks, custody and signed or equivalent acceptance evidence, and deduplication audit"
+    - protocol_id: cp_site_meters
+      process_id: "kennel_boarding"
+      flow_role: "Electricity, water and shared attribution"
+      record_type: "Utility meter and operating-state log"
+      raw_fields: "meter_id; interval; previous and current readings; multiplier; unit; service zone; equipment load and runtime; plumbing use; occupants; vacant interval; excluded activities; chosen driver; measured remainder"
+      collection_method: "Read the dedicated or verified common meters. Reconcile meter resets, overlap, blind intervals and measurement extent. Align physical allocation drivers to the same interval, and check meter totals against supplier records. Track non-drinking versus drinking water consumption where needed to reconcile discharge."
+      unit: "kWh; m3; auxiliary load and runtime"
+      frequency: "At each reading interval and material change of use"
+      temporal_coverage: "Continuous period including setup and turnover, with a cutoff bridge"
+      site_scope: "Site electricity and water meters, kennel zones and separately tracked shared or excluded users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and plumbing map, calibration or verification, interval readings, matched workload or space logs and checked totals"
+    - protocol_id: cp_supplies
+      process_id: "kennel_boarding"
+      flow_role: "Feed and cleaning material inputs"
+      record_type: "Issue, use, return and stock ledger"
+      raw_fields: "site_id; stay_id or task; supplier and provision role; product and lot; prepared or as-supplied state; opening and closing quantities; receipts; issues; unused returns; discards; paired waste record; scale or container tare; density or concentration if used"
+      collection_method: "Record measured quantities and actual product types separately. Reconcile owner and operator sources, evidence of use, remaining stock and returned supplies. Distinguish issued, consumed and discarded feed. Retain supporting product descriptions and measured conversions."
+      unit: "kg or L before supported conversion"
+      frequency: "Each issue, return, discard or verified stock count"
+      temporal_coverage: "All included stays, attributable cleanup and stock at period endpoints"
+      site_scope: "In-scope food and cleaning supply storage, issue and use"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Product label or SDS where relevant, traceable issue and return records, observed measurements, closing stock and linked fates"
+    - protocol_id: cp_bedding
+      process_id: "kennel_boarding"
+      flow_role: "Bedding stock, laundering and retirement"
+      record_type: "Bedding use, wash and fate ledger"
+      raw_fields: "stock or item_id; material; dry_mass; owner; issue and return times; actual uses; laundry_batch; provider; dry batch mass; onsite_meter_ids; retirement; retained or returned stock; disposal receiver"
+      collection_method: "Follow the same item or homogeneous stock through deployed use, return, in-house wash or documented external laundry and actual waste handoff. Record dry stock weights and observed lifetime use. Match wash loads to site meters or verified external provider records."
+      unit: "kg dry textile; observed use counts"
+      frequency: "Each issue, wash load, return, retirement and stock check"
+      temporal_coverage: "Entire reporting period with prior stock and any late return or waste handoff bridged"
+      site_scope: "Bedding used for covered dog boarding and identifiable related laundry handoffs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock records, wash log, observed service life, scale evidence, provider records or waste receipt"
+    - protocol_id: cp_residuals
+      process_id: "kennel_boarding"
+      flow_role: "Wastewater, separated waste and verified direct releases"
+      record_type: "Waste generation, stock, routing and receipt ledger"
+      raw_fields: "source zone; waste or substance; generation date; meter or scale_id; gross mass; tare; volume; retained balance; receiving route and operator; transfer date; receipt_id; receiving compartment and evidence for direct releases"
+      collection_method: "Read discharge meters or use an independently checked documented water balance. Weigh each separately handled solid stream. Reconcile generation, retention and external transfer or release with a receiver record or with documented evidence of the release point and mass."
+      unit: "m3 by liquid route; kg by solid flow or direct substance"
+      frequency: "Each observed transfer, discharge measurement, stock count or release event"
+      temporal_coverage: "Generation through stock at cutoff and documented receipt, with timing bridge as needed"
+      site_scope: "Declared site drains, waste storage and first documented receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Drain map and receiver confirmation, scale or meter verification, manifests or receipts and release identity evidence"
+  calculation_rules:
+    - id: derive_accepted_count
+      applies_to: "accepted_dog_night"
+      rule: "Calculate N as the count of distinct site, dog key and local overnight start date triples with the full site custody and lodging window, actual occupancy evidence and an accepted outcome at documented handback. Mark each observed or booked potential night as accepted, other closed, or pending. Retain excluded and duplicate source rows with reasons, and update the same event for movements and corrections. Require N greater than zero for dataset normalization. Resolve closure before counting and report any material unresolved cohort coverage."
+      inputs:
+        - cp_dog_night
+      output: "Positive confirmed accepted dog-night count N and the reconciliation ledger"
+      source_ids:
+        - defra-dog-kennel-boarding-2026
+    - id: reconcile_measured_totals
+      applies_to: "Utilities and shared activities"
+      rule: "Calculate interval use as the verified difference of meter readings times the meter multiplier. For any common measured pool, multiply the quantity by the boarding causal driver divided by the sum of justified drivers for all users in that interval. Add its share to nonoverlapping direct loads. Check the entire measured pool, reconcile the timing bridge and record any unmatched quantities."
+      inputs:
+        - cp_site_meters
+        - cp_dog_night
+        - cp_bedding
+      output: "Attributable measured utility quantities and documented residual meter balance"
+      source_ids: []
+    - id: reconcile_material_fates
+      applies_to: "Feed, bedding and residuals"
+      rule: "For each exact product or stream and consistent units, reconcile opening stock plus receipts with closing stock, unused returns, quantities used without discard, and separately evidenced discard. Count each quantity in one balance term. For newly generated residuals reconcile opening stock plus generation with deliveries, other documented fates and closing stock. Distinguish feed eaten from discard and unused returns. Avoid counting food mass again inside a larger measured waste exchange. Attribute common reusable bedding's dry mass over observed usable cycles and assign the share for actual boarding uses, disclosing sparse life evidence. Keep preparation mass and in-use solution distinct."
+      inputs:
+        - cp_supplies
+        - cp_bedding
+        - cp_site_meters
+        - cp_residuals
+      output: "Reconciled material consumption and distinct route quantities in their measured units"
+      source_ids:
+        - defra-dog-kennel-boarding-2026
+    - id: normalize_boarding
+      applies_to: "All measured exchanges"
+      rule: "Divide each total attributable exchange quantity for the matched kennel cohort by N once. Keep completed and unsuccessful in-scope workload, dedicated vacancy and attributable late closeout in the numerator. For a pooled result use summed nonoverlapping exchange totals and the corresponding deduplicated N. Use the reported coverage and uncertainty with the normalized results."
+      inputs:
+        - cp_dog_night
+        - cp_site_meters
+        - cp_supplies
+        - cp_bedding
+        - cp_residuals
+      output: "Site-specific operating exchanges per accepted dog-night"
+      source_ids: []
+  data_quality_requirements:
+    - id: deidentified_matching
+      applies_to: "accepted_dog_night"
+      requirement: "Use a stable site-controlled dog key that is consistent across stays and register corrections without disclosing personal identifiers. Retain each night's link to occupancy evidence and closure. Report coverage of missed observations, interruptions, multi-dog kennels and overnight windows around timezone changes."
+      evidence: "Deidentified custody and occupancy records, closure evidence, uniqueness and cutoff audit"
+    - id: measured_scope
+      applies_to: "All operating inputs and residuals"
+      requirement: "Report site, season and report duration, utility coverage, excluded services, allocation assumptions and data uncertainty. Keep a separate coverage status for unknown or unresolved quantities. Treat an absent exchange as zero only with observations covering the activity."
+      evidence: "Utilities, receipts, scale and stock records, metering extent and attribution checks"
+    - id: verified_waste_destinations
+      applies_to: "All material residual streams and releases"
+      requirement: "Check the receiver, treatment responsibility, route, moisture or dilution basis and measurement window. Describe actual atmospheric or other direct releases when identified, together with their evidence. Preserve unknown route as an inventory gap."
+      evidence: "Waste receipt, drain or transfer map, documented endpoint and compatible measured data or factor"
+    - id: quantitative_limits
+      applies_to: "kennel_boarding"
+      requirement: "The classification and operational sources identify the service and observable record types. Obtain site-specific electricity, water, food, bedding and waste measurements. The sources supply no transferable rates, emission factors, overnight window or functional performance thresholds for this PCR."
+      evidence: "Site quantities and coverage, measured variability, route-specific factor provenance where relevant"
+validation_rules:
+  - rule_id: check_boundary
+    applies_to: "kennel_boarding"
+    rule: "Require the charged service, fixed dog-only site, distinct custody points, declared overnight window and appropriately attributed electricity and water. Flag bundled services, off-site carriage or treatment and inseparable co-located loads if included in the boarding inventory."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - defra-dog-kennel-boarding-2026
+  - rule_id: check_event_count
+    applies_to: "accepted_dog_night"
+    rule: "Require one unique qualifying event for one dog in one local window, exact reference quantity 1 Item(s), N greater than zero and evidenced handback. Reject counts derived solely from invoices, bookings, kennel availability or elapsed time. Retain the handling of partial stay, shared room, cancellation, rework and unresolved closure evidence."
+    source_ids:
+      - defra-dog-kennel-boarding-2026
+  - rule_id: check_matched_numerator
+    applies_to: "All reported exchange amounts"
+    rule: "Confirm that all materially relevant quantities match the same site, operating cohort and scope as N. Validate vacancy allocation, measured shared pools, any cutoff bridge and normalization applied once. A zero accepted cohort cannot produce a normalized dataset."
+    source_ids: []
+  - rule_id: check_material_custody_and_fate
+    applies_to: "Feed, bedding, wastewater, solids and direct releases"
+    rule: "Identify owner-supplied feed used, unconsumed returns or stock and measured waste routes separately. Test cleaning and laundry overlap, bedding stock change, mass tare, water balance and the receiving evidence for finished waste transfers. Check that unknown destinations or unmeasured material direct releases are disclosed as coverage gaps."
+    source_ids:
+      - defra-dog-kennel-boarding-2026
+  - rule_id: check_native_identity
+    applies_to: "All exchanges and dataset claims"
+    rule: "Verify the site's actual native flow, property and unit compatibility before using a TIDAS exchange. Keep unresolved identities, quantities and gaps visible in validation. Limit claims to the documented operating service and supporting evidence."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "Site-specific foreground operating unit process for fixed-site dog kennel boarding per accepted dog-night"
+  downstream_use: "Service input for a study requiring this route, or a comparison matched for overnight window, care scope, occupancy and standby coverage, season, utilities and downstream treatment"
+  allowed_use: "Covered kennel service, with compatible service and waste-treatment links and declared geography, period and operational scope"
+  excluded_use: "Whole-life ownership of a dog, day-only or home boarding, other species, veterinary or training services, transport and travel, existing building or durable kennel-plant capital, and legal compliance or welfare certification"
+  required_metadata: "Site and period, timezone and overnight window, supply geography, operating conditions, custody trace and accepted count, feed provision, meter coverage, vacancy and shared allocations, bedding accounting, waste fates and compatible native exchange identities"
+  required_quality_disclosure: "Cohort exceptions and open items, missing occupancy or meter intervals, seasons and occupancy distribution, meter and stock boundaries, allocation drivers and uncertainty, actual residual destinations, and omitted or separately linked services"
+  update_trigger: "Material change in site, overnight window, service mix, observable occupancy, meter configuration, utility supply, bedding or receiving routes, or resolution of flow and data gaps"
+data_sources:
+  - id: "unsd-cpc-3-0-explanatory-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD Central Product Classification 3.0 Explanatory Notes, 30 June 2025, pp. 463–464](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=463)"
+    used_for: "Pet kennel accommodation within subclass 86129 and separation of veterinary and specified training services"
+  - id: "defra-dog-kennel-boarding-2026"
+    type: "official_guidance"
+    reference: "[Defra, Dog kennel boarding licensing guidance, updated 1 June 2026, Part A §§5.5, 6–7, 9.1, 9.5 and Part B §§7.3–7.6, 9.1](https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/dog-kennel-boarding-licensing-statutory-guidance-for-local-authorities)"
+    used_for: "Operational evidence context for cleaning, feed, water, occupied kennel records, bedding and arrival/departure. The PCR derives its inventory rules independently of the source's England-specific obligations, thresholds and rates."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:de27e3b483b7b383fff0d04d486c13d9fd6261a2bf85c57419664b08366d3320"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5949"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5949
+          line: 56
+          column: 1
+        end:
+          offset: 9482
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A customer-owned dog enters temporary custody at the declared fixed kennel under an agreed paid overnight stay. The site, utility connections and durable kennel plant already exist. |\n| starting_condition_role | Intake establishes responsibility and eligibility for accommodation. Record the same dog's return or alternate handoff in the custody ledger. The customer's dog carries no upstream production or ownership burden into this operating service. |\n| product_classification_scope | Paid fixed-site overnight kennelling of customer-owned dogs through on-site handback, a narrow pet-accommodation service |\n| recursive_input_rule | For any subcontracted in-scope activity retain the verified service inventory matched to the actual task, site and period. Record its attributable quantity once. Transferred custody at a different accommodation site falls outside this profile. |\n| upstream_dataset_requirement | Link electricity and drinking-water supply to the actual site and period. Match feed and consumables to their documented products and suppliers and externally managed residuals or laundry to the verified receiving route. Check whether linked datasets already include collection or transport. |\n| disclosure | State dog and consumables ownership, custody gates, operating technology, shared and excluded activities, unmeasured loads and residual routes. Report existing building and durable kennel-plant capital, off-site travel, exclusions and any separately linked treatment coverage. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| confirm_service_scope | kennel_boarding | Confirm a commercial paid dog-only overnight service, site and physical hand-in and handback points. Record the provider's assumption of custody, actual kennel occupancy and authorized end of custody. Record any unresolved or alternate handoff. Separate independently supplied excluded services and their loads even if they share one facility or bill. | `unsd-cpc-3-0-explanatory-notes-2025`; `defra-dog-kennel-boarding-2026` |\n| include_operating_work | kennel_boarding | Include identifiable setup, intake, kennel lighting, heating and ventilation, feed handling, water provision, routine on-site care and activity, occupancy, bedding use, washing and documented turnover and closeout. Follow attributable closeout past the service gate where needed. Maintain customer custody records separately from physical feed and other consumable exchanges. | `defra-dog-kennel-boarding-2026` |\n| separate_other_services | kennel_boarding | Separate loads for day-only and home boarding, care for other species, separately supplied grooming or training, veterinary services and off-site dog transport. Treat off-site custody as an interruption when evaluating the overnight event. Report an incomplete operating inventory if material co-located loads cannot be attributed. | `unsd-cpc-3-0-explanatory-notes-2025`; `defra-dog-kennel-boarding-2026` |\n| verify_residual_routes | kennel_boarding | Track origin, actual separations, interim stock, first receiving destination and responsible party. Link an actual sewer input to its treatment route. Characterize any material direct release by substance, receiving compartment and observed amount or a documented compatible factor. A collection bin or drainage point alone provides no destination evidence. | `defra-dog-kennel-boarding-2026` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 271
+              line: 8
+              column: 48
+          text: "# Fixed-site overnight kennel boarding for dogs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5949
+              line: 56
+              column: 1
+            end:
+              offset: 5970
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19993"
+      family: "allocation"
+      span:
+        start:
+          offset: 19993
+          line: 296
+          column: 1
+        end:
+          offset: 22248
+          line: 305
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| assign_direct_first | kennel_boarding | Assign kennel-specific metered utility loads, feed issues, cleaning work and residuals to the covered operation first. Keep the independently observed loads for day care, grooming and other services separate. Keep booked and cancelled nights as supporting service records. | `defra-dog-kennel-boarding-2026` |\n| assign_shared_and_vacant | Shared operations and vacant kennel capacity | Allocate measured common loads with a documented causal driver specific to the interval and equipment. Use submetered consumption or verified load and runtime for active equipment, conditioned floor area and time for demonstrably similar space-conditioning loads, and measured cycle volume or dry load mass for applicable cleaning or laundry. Include the full measured standing load of boarding-dedicated zones during vacancy in the period. For genuinely shared standby loads, use a justified physical capacity or service-availability basis that preserves vacant time. Reconcile direct, shared, excluded and unassigned portions to the measured total. Flag material unresolved portions as incomplete. | `defra-dog-kennel-boarding-2026` |\n| retain_custody_separate | accepted_dog_night | Attribute the defined resources to the boarding service. Record the returned dog and belongings in the custody ledger. Include used feed supplied by either party once, track unused returns and stocks separately, and assign any measured discards to actual routes. Give no co-product allocation or avoided-burden credit for returning the dog, supplies or bedding. | `unsd-cpc-3-0-explanatory-notes-2025`; `defra-dog-kennel-boarding-2026` |\n| carry_actual_exception_loads | kennel_boarding | Include attributable work for incomplete or failed boarding attempts, preparatory work for cancellations when it occurred, repeat cleaning and corrections without adding accepted nights. Keep interrupted nights, rejected service and pending closure as distinct evidence states. Link late activity to the original cohort with a documented cutoff bridge so other periods do not count the same quantity. | `defra-dog-kennel-boarding-2026` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 271
+              line: 8
+              column: 48
+          text: "# Fixed-site overnight kennel boarding for dogs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19993
+              line: 296
+              column: 1
+            end:
+              offset: 20033
+              line: 296
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33269"
+      family: "validation"
+      span:
+        start:
+          offset: 33269
+          line: 337
+          column: 1
+        end:
+          offset: 35294
+          line: 347
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_boundary | kennel_boarding | Require the charged service, fixed dog-only site, distinct custody points, declared overnight window and appropriately attributed electricity and water. Flag bundled services, off-site carriage or treatment and inseparable co-located loads if included in the boarding inventory. | `unsd-cpc-3-0-explanatory-notes-2025`; `defra-dog-kennel-boarding-2026` |\n| check_event_count | accepted_dog_night | Require one unique qualifying event for one dog in one local window, exact reference quantity 1 Item(s), N greater than zero and evidenced handback. Reject counts derived solely from invoices, bookings, kennel availability or elapsed time. Retain the handling of partial stay, shared room, cancellation, rework and unresolved closure evidence. | `defra-dog-kennel-boarding-2026` |\n| check_matched_numerator | All reported exchange amounts | Confirm that all materially relevant quantities match the same site, operating cohort and scope as N. Validate vacancy allocation, measured shared pools, any cutoff bridge and normalization applied once. A zero accepted cohort cannot produce a normalized dataset. |  |\n| check_material_custody_and_fate | Feed, bedding, wastewater, solids and direct releases | Identify owner-supplied feed used, unconsumed returns or stock and measured waste routes separately. Test cleaning and laundry overlap, bedding stock change, mass tare, water balance and the receiving evidence for finished waste transfers. Check that unknown destinations or unmeasured material direct releases are disclosed as coverage gaps. | `defra-dog-kennel-boarding-2026` |\n| check_native_identity | All exchanges and dataset claims | Verify the site's actual native flow, property and unit compatibility before using a TIDAS exchange. Keep unresolved identities, quantities and gaps visible in validation. Limit claims to the documented operating service and supporting evidence. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 224
+              line: 8
+              column: 1
+            end:
+              offset: 271
+              line: 8
+              column: 48
+          text: "# Fixed-site overnight kennel boarding for dogs"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33269
+              line: 337
+              column: 1
+            end:
+              offset: 33291
+              line: 337
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "confirm_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5949"
+      source_span:
+        start:
+          offset: 7657
+          line: 73
+          column: 1
+        end:
+          offset: 8128
+          line: 73
+          column: 472
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "include_operating_work"
+      identity_kind: "explicit"
+      unit_id: "normative_5949"
+      source_span:
+        start:
+          offset: 8129
+          line: 74
+          column: 1
+        end:
+          offset: 8586
+          line: 74
+          column: 458
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_other_services"
+      identity_kind: "explicit"
+      unit_id: "normative_5949"
+      source_span:
+        start:
+          offset: 8587
+          line: 75
+          column: 1
+        end:
+          offset: 9040
+          line: 75
+          column: 454
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "verify_residual_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_5949"
+      source_span:
+        start:
+          offset: 9041
+          line: 76
+          column: 1
+        end:
+          offset: 9480
+          line: 76
+          column: 440
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_19993"
+      source_span:
+        start:
+          offset: 20106
+          line: 300
+          column: 1
+        end:
+          offset: 20457
+          line: 300
+          column: 352
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_shared_and_vacant"
+      identity_kind: "explicit"
+      unit_id: "normative_19993"
+      source_span:
+        start:
+          offset: 20458
+          line: 301
+          column: 1
+        end:
+          offset: 21270
+          line: 301
+          column: 813
+    - pointer: "/allocation_rules/2"
+      rule_id: "retain_custody_separate"
+      identity_kind: "explicit"
+      unit_id: "normative_19993"
+      source_span:
+        start:
+          offset: 21271
+          line: 302
+          column: 1
+        end:
+          offset: 21757
+          line: 302
+          column: 487
+    - pointer: "/allocation_rules/3"
+      rule_id: "carry_actual_exception_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_19993"
+      source_span:
+        start:
+          offset: 21758
+          line: 303
+          column: 1
+        end:
+          offset: 22246
+          line: 303
+          column: 489
+    - pointer: "/validation_rules/0"
+      rule_id: "check_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_33269"
+      source_span:
+        start:
+          offset: 33364
+          line: 341
+          column: 1
+        end:
+          offset: 33755
+          line: 341
+          column: 392
+    - pointer: "/validation_rules/1"
+      rule_id: "check_event_count"
+      identity_kind: "explicit"
+      unit_id: "normative_33269"
+      source_span:
+        start:
+          offset: 33756
+          line: 342
+          column: 1
+        end:
+          offset: 34179
+          line: 342
+          column: 424
+    - pointer: "/validation_rules/2"
+      rule_id: "check_matched_numerator"
+      identity_kind: "explicit"
+      unit_id: "normative_33269"
+      source_span:
+        start:
+          offset: 34180
+          line: 343
+          column: 1
+        end:
+          offset: 34508
+          line: 343
+          column: 329
+    - pointer: "/validation_rules/3"
+      rule_id: "check_material_custody_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_33269"
+      source_span:
+        start:
+          offset: 34509
+          line: 344
+          column: 1
+        end:
+          offset: 34980
+          line: 344
+          column: 472
+    - pointer: "/validation_rules/4"
+      rule_id: "check_native_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_33269"
+      source_span:
+        start:
+          offset: 34981
+          line: 345
+          column: 1
+        end:
+          offset: 35292
+          line: 345
+          column: 312
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5949"
+      source_span:
+        start:
+          offset: 5949
+          line: 56
+          column: 1
+        end:
+          offset: 5970
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5949"
+      source_span:
+        start:
+          offset: 5998
+          line: 60
+          column: 1
+        end:
+          offset: 7564
+          line: 67
+          column: 294
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19993"
+      source_span:
+        start:
+          offset: 19993
+          line: 296
+          column: 1
+        end:
+          offset: 20033
+          line: 296
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33269"
+      source_span:
+        start:
+          offset: 33269
+          line: 337
+          column: 1
+        end:
+          offset: 33291
+          line: 337
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:de27e3b483b7b383fff0d04d486c13d9fd6261a2bf85c57419664b08366d3320"
+  generated_content_sha256: "sha256:f4ca05f9a877c3da1bf97e55d43319bc36ee07d8244c10fb807a6d9a0c084dec"

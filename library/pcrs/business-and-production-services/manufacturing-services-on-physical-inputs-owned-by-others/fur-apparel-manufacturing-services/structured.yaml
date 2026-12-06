@@ -1,10 +1,814 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88222"
-  title: "Fur apparel manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fur-apparel-manufacturing-services"
+  classification_refs: "CPC 3.0 88222, Fur apparel manufacturing services, narrower service scope"
+  covered_products: "Paid manufacture of a new matching pair of ordinary lined mittens with the back and palm of each mitten made of the owner's already garment-dressed natural furskin"
+  excluded_products: "Own-account goods, leather-and-furskin combinations, other accessories, headgear, mere fur trim, artificial fur, raw furskin production, dressing and dyeing, repair, alteration, unlined and protective or specialist articles"
+  representative_product: "One accepted workshop conversion service for a matched left and right pair of lined natural-furskin mittens returned to the same owner"
+  production_route: "Matched receipt and condition review, selection and cutting, lining and sewing, inspection, any correction before acceptance, packing where used, and owner return"
+  market_state: "Completed paid sewing service at first documented accepted workshop handback to the same owner"
+functional_unit:
+  what: "Manufacture a new matching left and right pair of ordinary lined mittens with the customer's garment-dressed natural furskin forming the backs and palms"
+  how_much: "One service item per accepted matched pair"
+  how_well: "Both constituent mittens meet the order's agreed size, left/right match, palm and back construction and materials, lining, workmanship and finish checks"
+  how_long_or_cycle: "One complete conversion cycle through first documented acceptance and return of the matched pair to the same owner"
+  reference_flow_link: "mitten_service"
+system_boundary:
+  rules:
+    - rule_id: order_gate
+      applies_to: "Receipt and return"
+      rule: "Start at workshop receipt of the identified customer stock. Require an actual separate manufacturing fee and records demonstrating that the same customer owns the principal stock and the new pair continually. Stop at its first documented accepted handback at the workshop, before offsite distribution. Match the left and right mittens to that order and verify agreed size, material match, seams, lining and finish after checking shell composition under shell_eligibility."
+      source_ids:
+        - unsd-cpc-3-2025
+        - usa-foxx-sewing-2026
+        - volk-furs-faq-2026
+    - rule_id: shell_eligibility
+      applies_to: "Order and finished pair"
+      rule: "Require the back and palm of each mitten to be made from the owner's garment-dressed natural furskin with hair or wool retained. Check the component specification against stock tags and verify each finished mitten against that specification at handback. Record the palm construction, including any facing or reinforcement, and actual material by component. Exclude combinations with a separate leather component, including a buckskin palm, leather reinforcement or leather patch. The skin side of a hair-on dressed furskin is part of that furskin."
+      source_ids:
+        - wco-hs43-2022
+    - rule_id: workshop_scope
+      applies_to: "In-gate activities"
+      rule: "Include intake inspection and grading, material staging, matching and cutting, lining and stitching, inspection, pre-acceptance rework, attributable setup, cleaning and energy, waste handling and packing actually used within the gate. Exclude upstream furskin production and dressing, independent design or treatment services, freight outside the gate and subsequent use or repairs."
+      source_ids:
+        - unsd-isic-4-1420
+        - usa-foxx-sewing-2026
+        - jrc-ilcd-2010
+    - rule_id: residual_gate
+      applies_to: "Leftover material and losses"
+      rule: "Record unused stock by lot and order, capture offcuts and rejected articles separately, and distinguish owner returns, documented retained stock and waste with actual destination. Require a verified composition and pathway before reporting a direct release. Distinguish disposal from storage or recovery and disclose any unresolved residual or material balance."
+      source_ids:
+        - usa-foxx-order-form-2017
+        - volk-furs-faq-2026
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Identified, legally documented, garment-dressed natural furskin received from its owner under a fee-based order specifying a new matched pair with furskin backs and palms, a separate lining and owner return"
+  starting_condition_role: "The pre-existing furskin enters workshop custody. Record the physical transfer and retain any upstream production in the owner's separately linked goods model."
+  product_classification_scope: "Fee-based manufacture of new ordinary lined mittens with the customer's already dressed natural furskin forming the backs and palms within CPC 3.0 88222"
+  recursive_input_rule: "Preserve the order and lot links for the incoming stock, accepted mittens, and unused returns. Include pre-acceptance correction in the same cycle. Record already completed services used as upstream links only where relevant to a separate wider study."
+  upstream_dataset_requirement: "Use compatible supply and treatment datasets for workshop inputs and waste inside the service boundary. Use separately linked owner-furskin production data for a whole-goods study with distinct scope."
+  disclosure: "Identify title, fee, acceptance and custody endpoints, palm and back materials and construction, furskin condition and measurement basis, in-gate energy and aids, attributable work and actual residual fates, with excluded upstream production and outbound transport disclosed."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee-based custom manufacture service for one accepted pair of lined natural-furskin mittens"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Quoted or invoiced manufacturing fee separated from stock and transport"
+    - "Order identifier and workshop site and matched cohort"
+    - "Customer title and custody linkage at intake and return"
+    - "Legal provenance for the identified garment-dressed natural furskin with species and lot and grade and usable condition"
+    - "Construction and material specification for each palm"
+    - "Construction and material specifications for the rest of each mitten including its back and thumb and cuff and any reinforcement and lining"
+    - "Verification that no separate leather component is combined with furskin"
+    - "Order criteria for pair size and left/right match and seams and lining and finish"
+    - "Unique first accepted handback and leftover agreement"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_count
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "One service item comprises the first accepted return of a complete matching pair. Count neither single mittens, duplicate records, fees, rejected pairs, rework passes nor unmatched or open orders."
+  - id: material_basis
+    applies_to: "Owner-furskin balance"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Reconcile net furskin mass at a common documented condition, exclusive of lining, thread and packaging. Document usable area in m² from traced measurements when materially relevant. Keep area separate from the mass ledger and use no mass/area conversion without paired measurements for the same actual lot and condition."
+process_map:
+  - id: mitten_conversion
+    name: "Workshop manufacture and accepted return of lined furskin mittens"
+    inclusion: "required"
+    inclusion_condition: "Fee-based order, qualifying owner furskin for the backs and palms, eligible lined construction and documented first accepted return"
+    role: "Receive and inspect furskin, cut and assemble the lined pair, check conformance and return it to the owner"
+    quantitative_reference: "1 item of manufacturing service for one first accepted pair"
+process_inventory:
+  - id: mitten_conversion
+    label: "Workshop manufacture and accepted return of lined furskin mittens"
+    inputs:
+      product:
+        - row_id: furskin_in
+          role: "Customer-owned garment-dressed natural furskin"
+          name: "Customer-owned garment-dressed natural furskin"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The customer's existing principal stock crosses the gate into temporary workshop custody."
+          amount:
+            expression: "Record net lot mass under the recorded condition after receipt checks. Retain the tag, species, provenance document, grade, defects and usable area where material. Link lots to the shell components they supply and record physically distinct furskin input identities as separate exchanges. Exclude transport tare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usa-foxx-sewing-2026
+                - usa-foxx-order-form-2017
+                - volk-furs-faq-2026
+            ranges: []
+        - row_id: polyester_fleece_lining
+          role: "Polyester fleece lining fabric"
+          name: "Polyester fleece lining fabric"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This conditional material forms the inner lining and remains distinct from the principal furskin."
+          amount:
+            expression: "When used, measure the actual polyester fleece issued net of stock returned unused. For another lining record its actual atomic identity in a separate exchange."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: polyester_sewing_thread
+          role: "Polyester sewing thread"
+          name: "Polyester sewing thread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This conditional consumed thread becomes part of the sewn pair or follows its separate residual route."
+          amount:
+            expression: "When used, measure net consumed polyester thread from issue and return or matched spool weights excluding cores. Record another thread material separately if used."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: grid_electricity
+          role: "Grid electricity delivered to the workshop"
+          name: "Grid electricity delivered to the workshop"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "The electricity crossing the workshop gate supplies evidenced dedicated and shared workshop loads."
+          amount:
+            expression: "Use measured kWh attributable to cutting, sewing, lighting and other covered work, including pre-acceptance correction where electrical loads occur. Record supply geography and voltage. Model other energy carriers separately when evidenced."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: corrugated_box
+          role: "Corrugated fibreboard handback box"
+          name: "Corrugated fibreboard handback box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The box is an ancillary packing input only when used for this on-site handback."
+          amount:
+            expression: "If used at handback, use the measured mass of corrugated fibreboard boxes actually issued and retained with the handback. Record other packaging separately and exclude transport-only wrapping applied beyond the gate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: mitten_service
+          role: "Fee-based custom manufacture service for one accepted pair of lined natural-furskin mittens"
+          name: "Fee-based custom manufacture service for one accepted pair of lined natural-furskin mittens"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The separately invoiced conversion service is complete upon the documented first accepted owner handback."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - usa-foxx-sewing-2026
+            ranges: []
+        - row_id: mitten_pair_return
+          role: "Matched pair of lined natural-furskin mittens returned to the owner"
+          name: "Matched pair of lined natural-furskin mittens returned to the owner"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The owner physically receives both constituent mittens as one pair under the same order."
+          amount:
+            expression: "Record the one physical pair transferred per accepted service with the same order and owner. Record the actual furskin constituent mass in the owner-stock ledger separately from finished-pair mass and packaging."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - unsd-cpc-3-28320
+            ranges: []
+        - row_id: unused_furskin_return
+          role: "Unused garment-dressed natural furskin returned to the owner"
+          name: "Unused garment-dressed natural furskin returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Uncut unused stock is a return under the order's actual terms when sent back at the workshop gate."
+          amount:
+            expression: "Use measured net mass of unused original furskin stock actually returned to the owner, matched to its lot and condition. Record returned offcuts separately from unused principal stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usa-foxx-order-form-2017
+                - volk-furs-faq-2026
+            ranges: []
+        - row_id: furskin_offcuts_return
+          role: "Garment-dressed natural furskin offcuts returned to the owner"
+          name: "Garment-dressed natural furskin offcuts returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this exchange for documented reusable offcuts returned to the owner."
+          amount:
+            expression: "Where the agreement requires physical return of offcuts, record measured net mass by lot and retain proof of return. Confirm whether the receiver takes it as reusable material. Model waste transfers as waste when evidenced."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usa-foxx-order-form-2017
+                - volk-furs-faq-2026
+            ranges: []
+      waste:
+        - row_id: furskin_cutting_waste
+          role: "Discarded garment-dressed natural furskin offcuts"
+          name: "Discarded garment-dressed natural furskin offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this exchange for furskin scraps collected and transferred as waste."
+          amount:
+            expression: "Weigh discarded offcuts separately and trace actual waste treatment. Offcuts held for reuse or returned as usable owner material follow their documented disposition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usa-foxx-order-form-2017
+                - volk-furs-faq-2026
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: rejected_lined_mitten_waste
+          role: "Discarded rejected lined natural-furskin mitten"
+          name: "Discarded rejected lined natural-furskin mitten"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This composite waste crosses the gate only when a rejected sewn mitten is discarded."
+          amount:
+            expression: "Where an assembled reject is discarded, measure its actual mass and identify its furskin constituent mass separately in the material ledger. Account for recovery or continued work separately when supported."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_service
+    applies_to: "Workshop inventory"
+    rule: "Attribute dedicated work directly to its order. Subdivide mixed jobs and use metered demand or another evidenced causal driver, such as measured occupied machine time with observed load for shared electricity. Document the driver, totals and uncertainty. Do not allocate by fee, value of customer fur or incidental material return. In a qualifying closed cohort include failed attempts and pre-acceptance rework in the numerator without counting extra outputs."
+    source_ids:
+      - unsd-cpc-3-2025
+      - jrc-ilcd-2010
+  - rule_id: separate_transfers
+    applies_to: "Finished pair, stock and residuals"
+    rule: "Record the physical pair and any stock returned to the same owner separately from the service. Book manufacture of the incoming furskin only in a separately linked goods model. Reconcile any retained, returned, recycled or disposed leftovers by actual receiver and fate. Do not assign automatic substitution credit. If residue is sold as a separate product, document the separate transaction and reassess allocation and applicability before reporting."
+    source_ids:
+      - unsd-cpc-3-2025
+      - usa-foxx-order-form-2017
+      - volk-furs-faq-2026
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "mitten_conversion"
+      flow_role: "Service and physical handback"
+      record_type: "Order, custody and inspection records"
+      raw_fields: "site; order and pair IDs; fee line; owner and stock tags; agreed size; specified and verified palm construction and materials for each mitten; back, thumb, cuff, reinforcement and lining materials; left/right match, seam, lining and finish checks; acceptance and handback date; disposition of failures"
+      collection_method: "Join fee and ownership records to receipt and first accepted handback proof by order, pair and lot; compare the approved component specification and lot tags with the actual construction at acceptance; mark rework, rejected pieces, duplicate releases and open work"
+      unit: "item"
+      frequency: "Every order and release"
+      temporal_coverage: "Full in-gate order cycle for the declared cohort"
+      site_scope: "Named workshop and segregated service orders"
+      aggregation_rule: "Count unique paired handbacks; complete the cohort and express outputs per reference flow"
+      quality_evidence: "Quote or invoice, component specification, custody tags, component inspection record and signed or equivalent first accepted handback"
+    - protocol_id: cp_material
+      process_id: "mitten_conversion"
+      flow_role: "Furskin balance and material use"
+      record_type: "Receipt, weighing and stock/disposition records"
+      raw_fields: "lot; species; legal provenance; garment-dressed grade; defects and usable condition; component-to-lot links for the back and palm of each mitten; stock and net furskin masses; measured usable area where material; separately measured furskin portion in accepted and rejected items; lining, thread and packaging; return, rework and waste mass and receiver"
+      collection_method: "Record actual net masses from calibrated weighing or matched verifiable records before material mixing, then use same condition for the lot balance. Measure usable area independently where material. Match status and destination to the order."
+      unit: "kg; m² where materially relevant"
+      frequency: "Each material issue, significant activity and custody or residual transfer"
+      temporal_coverage: "Same closed order cohort as cp_order"
+      site_scope: "Workshop stock and actual handback or residual destination"
+      aggregation_rule: "Sum actual net amounts by atomic exchange and normalize per reference flow"
+      quality_evidence: "Material tags, condition record, net mass and tare, measurement uncertainty, stock register and receipt or treatment evidence"
+    - protocol_id: cp_energy
+      process_id: "mitten_conversion"
+      flow_role: "Workshop energy and shared support"
+      record_type: "Meter and work-order records"
+      raw_fields: "supply and voltage; meter and interval; readings; work-order status; equipment time and observed load where required; service and other loads; setup, cleaning and rework"
+      collection_method: "Use recorded meter readings for dedicated work. When sharing cannot be separated by submetering, reconcile site-meter coverage to the measured workload driver and record how competing orders are assigned. Separate other measured energy supplies."
+      unit: "kWh"
+      frequency: "Meter interval and work order"
+      temporal_coverage: "Same closed receipt, work and handback cohort as cp_order"
+      site_scope: "Included workshop and shared support covered by the meter or apportioned basis"
+      aggregation_rule: "Sum attributable energy and report per reference flow"
+      quality_evidence: "Meter records, meter scope, attribution calculation, time/load evidence and reconciliation"
+    - protocol_id: cp_residual
+      process_id: "mitten_conversion"
+      flow_role: "Residual route and actual releases"
+      record_type: "Disposition log and environmental evidence"
+      raw_fields: "lot; net masses by route; rejected item and separate furskin mass; receiver and evidence of use, disposal or treatment; sampling method and reporting limit if applicable"
+      collection_method: "Match measured returns, stored stock, waste and any separately evidenced local emission to the order or evidenced allocation driver. Keep captured solids out of elementary emissions."
+      unit: "kg"
+      frequency: "Each handback, stock movement, collection and applicable release measurement"
+      temporal_coverage: "Same closed order cohort as cp_order"
+      site_scope: "Workshop boundary and actual associated treatment"
+      aggregation_rule: "Keep each destination and exchange separate and report per reference flow"
+      quality_evidence: "Customer return receipt, stock register, waste ledger, treatment receipt or environmental measurement"
+  calculation_rules:
+    - id: normalize_pairs
+      applies_to: "Attributed foreground exchanges"
+      rule: "Let N count unique complete paired handbacks first accepted within the matched, documented cohort. When N is positive, divide each summed attributable exchange by N, including qualifying rejected attempts and correction work. A mixed or open cohort is incomplete until actual work and dispositions are reconciled."
+      inputs:
+        - cp_order
+        - cp_material
+        - cp_energy
+        - cp_residual
+      output: "Quantity of each exchange per accepted service item"
+      source_ids:
+        - unsd-cpc-3-2025
+        - jrc-ilcd-2010
+    - id: balance_furskin
+      applies_to: "Owner furskin material"
+      rule: "Sum opening and received net furskin mass. Subtract furskin in accepted pairs at handback, original stock and offcuts returned separately, actual departing waste or other documented transfers and ending workshop furskin stock, including unfinished work. Use mutually exclusive fates; rejected pieces and internal reuse are tracked once under their final status. Report the difference and explain it against measured uncertainty on the common condition basis."
+      inputs:
+        - cp_order
+        - cp_material
+        - cp_residual
+      output: "Order- and lot-linked balance difference, condition basis and uncertainty"
+      source_ids:
+        - usa-foxx-order-form-2017
+        - volk-furs-faq-2026
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: order_trace
+      applies_to: "Eligibility and acceptance"
+      requirement: "Verify legal provenance and declared species and dressing grade, identify continuous title and custody, match the separate sewing fee, and retain proof of first accepted return of the complete pair to the same owner. Verify the component specification and actual palm construction and materials against the eligibility rule."
+      evidence: "Order, fee, intake tags, provenance, component specification, inspection and handback records"
+    - id: cohort_trace
+      applies_to: "Metered and weighed inventory"
+      requirement: "Keep site, period, attribution driver, intake and output cohort, work in progress, rejects and actual destinations consistent. Report incomplete inventory when important balances or measurement coverage remain unresolved."
+      evidence: "Cohort list, calibration and time logs, stock and disposition records and uncertainty assessment"
+    - id: quantity_limits
+      applies_to: "Yield, resource use and emissions"
+      requirement: "Derive quantities and any yield only from case records. Report unavailable measurements and critical uncertainty. Report zero only for a demonstrated absence and preserve actual emissions evidence and its observation limits. No default quantities, yields, treatment routes or emissions are supplied."
+      evidence: "Matched site records, release tests where applicable, and disclosure of coverage and uncertainty"
+validation_rules:
+  - rule_id: validate_order
+    applies_to: "Eligibility"
+    rule: "Require evidence of the separate fee, legally documented garment-dressed stock, continuous customer title and first accepted return of one new matching pair. Verify that each mitten is lined, intended for ordinary apparel use and has a back and palm made from the owner's garment-dressed natural furskin. Treat undocumented or unverified palm construction or component materials and any leather-and-furskin combination as ineligible."
+    source_ids:
+      - unsd-cpc-3-2025
+      - unsd-isic-4-1420
+      - wco-hs43-2022
+  - rule_id: validate_denominator
+    applies_to: "Reference flow and matching"
+    rule: "Require one reference service item and a positive deduplicated count of completed first-accepted pairs for scaling. Verify same-cohort inputs and outputs, exclusion of any unfinished pair from the denominator, and inclusion of attributable failed or corrective work. Keep the physical returned pair in a distinct custody exchange."
+    source_ids:
+      - unsd-cpc-3-2025
+      - jrc-ilcd-2010
+  - rule_id: validate_evidence
+    applies_to: "Foreground completeness"
+    rule: "Verify the common-condition mass balance and actual receipt or waste destination, separate usable stock from waste, and trace energy and any actual releases to data records. Material unexplained differences, unverified destinations or missing necessary observations make inventory coverage incomplete. Verify compatible native flow identity and units before binding exchanges."
+    source_ids:
+      - usa-foxx-order-form-2017
+      - volk-furs-faq-2026
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "Site-specific unit-process inventory for fee-based conversion measured per accepted pair service item"
+  downstream_use: "Separately linked manufacturing-service inventory in a wider study of an identified customer-owned furskin article"
+  allowed_use: "Matching ordinary lined mittens with backs and palms of garment-dressed owner furskin, verified component materials, separately evidenced fee, continuous title and actual conforming handback"
+  excluded_use: "Finished apparel goods footprints, leather-and-furskin combinations, procurement or wildlife sourcing guidance, protective performance, other production routes, generic yield factors and credits for avoided purchases"
+  required_metadata: "Site, time and cohort; order, fee and continuous title evidence; legally documented species, lot and dressing grade; specified and verified component materials and palm construction; pair criteria and handback; measurement and residual routing basis"
+  required_quality_disclosure: "Covered and missing exchanges; energy attribution and case-specific residual fates; uncertainty, unreconciled quantities and separately linked upstream burdens"
+  update_trigger: "Change in shell or palm construction or materials, lining, route, site, ownership, service terms, acceptance gate or material and energy accounting basis"
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 476](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Subclass 88222 and Division 88 ownership, fee and service-output criteria"
+  - id: "unsd-isic-4-1420"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 1420](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1420)"
+    used_for: "Clothing-accessory scope and exclusions for fur headgear, fur trim and dressing"
+  - id: "unsd-cpc-3-28320"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 subclass 28320](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/28320)"
+    used_for: "Corresponding category of non-headgear furskin goods, for context"
+  - id: "wco-hs43-2022"
+    type: "official_guidance"
+    reference: "[WCO HS 2022 Chapter 43, Notes 1, 2(c), 3 and 4](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/0843_2022e.pdf?la=en)"
+    used_for: "Definition of dressed furskin and finished goods distinction between furskin articles and leather-and-furskin mittens of heading 42.03"
+  - id: "zenofurs-lined-furskin-mittens"
+    type: "handbook"
+    reference: "[ZenoFurs fur set, mitten description](https://zenofurs.com/shop/boots/double-sided-raccoon-fur-boots-fur-lining-including-insoles/)"
+    used_for: "Maker's example of a wool-lined natural-furskin mitten with sheepskin-fur palms. Evidence of article construction only."
+  - id: "usa-foxx-beaver-mittens"
+    type: "handbook"
+    reference: "[USA Foxx Men's Beaver Mittens, product description](https://usafoxx.com/products/beaver-fur-mittens)"
+    used_for: "Excluded construction example with natural beaver fur and separately specified buckskin leather palms"
+  - id: "usa-foxx-sewing-2026"
+    type: "handbook"
+    reference: "[USA Foxx 2026 Sewing & Manufacturing](https://usafoxx.com/pages/fur-sewing)"
+    used_for: "Separate sewing charge for mittens made from customer-provided garment-dressed fur. Palm construction is unspecified."
+  - id: "usa-foxx-order-form-2017"
+    type: "handbook"
+    reference: "[USA Foxx 2017 published customer order form, Mitts and order questions](https://www.usafoxx.com/image/data/catalog/USAFOXX_Orderform_2017.pdf)"
+    used_for: "Historical example of named-order tags, return of whole unused pelts and separate retention of scraps. Actual current terms require order evidence."
+  - id: "volk-furs-faq-2026"
+    type: "handbook"
+    reference: "[Volk Furs FAQ, Custom Fur Work, 26 August 2026](https://volkfurs.com/faq/#custom-fur-work)"
+    used_for: "Independent confirmation of mittens made from customers' own suitable fur, condition screening and order-specific leftover terms. Palm construction is unspecified."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC ILCD Handbook, Detailed Guidance, 2010](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
+    used_for: "Foreground evidence, subdivision, attribution, inventory reconciliation and quality disclosure"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:622fe597e6b9906ee43865980aa63d63be829acf53b7e0fe5818f627fd0dd4ad"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6148"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6148
+          line: 56
+          column: 1
+        end:
+          offset: 9899
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified, legally documented, garment-dressed natural furskin received from its owner under a fee-based order specifying a new matched pair with furskin backs and palms, a separate lining and owner return |\n| starting_condition_role | The pre-existing furskin enters workshop custody. Record the physical transfer and retain any upstream production in the owner's separately linked goods model. |\n| product_classification_scope | Fee-based manufacture of new ordinary lined mittens with the customer's already dressed natural furskin forming the backs and palms within CPC 3.0 88222 |\n| recursive_input_rule | Preserve the order and lot links for the incoming stock, accepted mittens, and unused returns. Include pre-acceptance correction in the same cycle. Record already completed services used as upstream links only where relevant to a separate wider study. |\n| upstream_dataset_requirement | Use compatible supply and treatment datasets for workshop inputs and waste inside the service boundary. Use separately linked owner-furskin production data for a whole-goods study with distinct scope. |\n| disclosure | Identify title, fee, acceptance and custody endpoints, palm and back materials and construction, furskin condition and measurement basis, in-gate energy and aids, attributable work and actual residual fates, with excluded upstream production and outbound transport disclosed. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `order_gate` | Receipt and return | Start at workshop receipt of the identified customer stock. Require an actual separate manufacturing fee and records demonstrating that the same customer owns the principal stock and the new pair continually. Stop at its first documented accepted handback at the workshop, before offsite distribution. Match the left and right mittens to that order and verify agreed size, material match, seams, lining and finish after checking shell composition under `shell_eligibility`. | `unsd-cpc-3-2025`; `usa-foxx-sewing-2026`; `volk-furs-faq-2026` |\n| `shell_eligibility` | Order and finished pair | Require the back and palm of each mitten to be made from the owner's garment-dressed natural furskin with hair or wool retained. Check the component specification against stock tags and verify each finished mitten against that specification at handback. Record the palm construction, including any facing or reinforcement, and actual material by component. Exclude combinations with a separate leather component, including a buckskin palm, leather reinforcement or leather patch. The skin side of a hair-on dressed furskin is part of that furskin. | `wco-hs43-2022` |\n| `workshop_scope` | In-gate activities | Include intake inspection and grading, material staging, matching and cutting, lining and stitching, inspection, pre-acceptance rework, attributable setup, cleaning and energy, waste handling and packing actually used within the gate. Exclude upstream furskin production and dressing, independent design or treatment services, freight outside the gate and subsequent use or repairs. | `unsd-isic-4-1420`; `usa-foxx-sewing-2026`; `jrc-ilcd-2010` |\n| `residual_gate` | Leftover material and losses | Record unused stock by lot and order, capture offcuts and rejected articles separately, and distinguish owner returns, documented retained stock and waste with actual destination. Require a verified composition and pathway before reporting a direct release. Distinguish disposal from storage or recovery and disclose any unresolved residual or material balance. | `usa-foxx-order-form-2017`; `volk-furs-faq-2026`; `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 74
+          text: "# Custom manufacture of lined furskin mittens from customer-owned furskin"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6148
+              line: 56
+              column: 1
+            end:
+              offset: 6169
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19141"
+      family: "allocation"
+      span:
+        start:
+          offset: 19141
+          line: 250
+          column: 1
+        end:
+          offset: 20400
+          line: 257
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_service` | Workshop inventory | Attribute dedicated work directly to its order. Subdivide mixed jobs and use metered demand or another evidenced causal driver, such as measured occupied machine time with observed load for shared electricity. Document the driver, totals and uncertainty. Do not allocate by fee, value of customer fur or incidental material return. In a qualifying closed cohort include failed attempts and pre-acceptance rework in the numerator without counting extra outputs. | `unsd-cpc-3-2025`; `jrc-ilcd-2010` |\n| `separate_transfers` | Finished pair, stock and residuals | Record the physical pair and any stock returned to the same owner separately from the service. Book manufacture of the incoming furskin only in a separately linked goods model. Reconcile any retained, returned, recycled or disposed leftovers by actual receiver and fate. Do not assign automatic substitution credit. If residue is sold as a separate product, document the separate transaction and reassess allocation and applicability before reporting. | `unsd-cpc-3-2025`; `usa-foxx-order-form-2017`; `volk-furs-faq-2026`; `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 74
+          text: "# Custom manufacture of lined furskin mittens from customer-owned furskin"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19141
+              line: 250
+              column: 1
+            end:
+              offset: 19181
+              line: 250
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27373"
+      family: "validation"
+      span:
+        start:
+          offset: 27373
+          line: 283
+          column: 1
+        end:
+          offset: 28921
+          line: 291
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_order` | Eligibility | Require evidence of the separate fee, legally documented garment-dressed stock, continuous customer title and first accepted return of one new matching pair. Verify that each mitten is lined, intended for ordinary apparel use and has a back and palm made from the owner's garment-dressed natural furskin. Treat undocumented or unverified palm construction or component materials and any leather-and-furskin combination as ineligible. | `unsd-cpc-3-2025`; `unsd-isic-4-1420`; `wco-hs43-2022` |\n| `validate_denominator` | Reference flow and matching | Require one reference service item and a positive deduplicated count of completed first-accepted pairs for scaling. Verify same-cohort inputs and outputs, exclusion of any unfinished pair from the denominator, and inclusion of attributable failed or corrective work. Keep the physical returned pair in a distinct custody exchange. | `unsd-cpc-3-2025`; `jrc-ilcd-2010` |\n| `validate_evidence` | Foreground completeness | Verify the common-condition mass balance and actual receipt or waste destination, separate usable stock from waste, and trace energy and any actual releases to data records. Material unexplained differences, unverified destinations or missing necessary observations make inventory coverage incomplete. Verify compatible native flow identity and units before binding exchanges. | `usa-foxx-order-form-2017`; `volk-furs-faq-2026`; `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 205
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 74
+          text: "# Custom manufacture of lined furskin mittens from customer-owned furskin"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27373
+              line: 283
+              column: 1
+            end:
+              offset: 27395
+              line: 283
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "order_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6148"
+      source_span:
+        start:
+          offset: 7728
+          line: 71
+          column: 1
+        end:
+          offset: 8307
+          line: 71
+          column: 580
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "shell_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_6148"
+      source_span:
+        start:
+          offset: 8308
+          line: 72
+          column: 1
+        end:
+          offset: 8925
+          line: 72
+          column: 618
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "workshop_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_6148"
+      source_span:
+        start:
+          offset: 8926
+          line: 73
+          column: 1
+        end:
+          offset: 9414
+          line: 73
+          column: 489
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6148"
+      source_span:
+        start:
+          offset: 9415
+          line: 74
+          column: 1
+        end:
+          offset: 9897
+          line: 74
+          column: 483
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_service"
+      identity_kind: "explicit"
+      unit_id: "normative_19141"
+      source_span:
+        start:
+          offset: 19254
+          line: 254
+          column: 1
+        end:
+          offset: 19795
+          line: 254
+          column: 542
+    - pointer: "/allocation_rules/1"
+      rule_id: "separate_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_19141"
+      source_span:
+        start:
+          offset: 19796
+          line: 255
+          column: 1
+        end:
+          offset: 20398
+          line: 255
+          column: 603
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_order"
+      identity_kind: "explicit"
+      unit_id: "normative_27373"
+      source_span:
+        start:
+          offset: 27468
+          line: 287
+          column: 1
+        end:
+          offset: 27995
+          line: 287
+          column: 528
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_27373"
+      source_span:
+        start:
+          offset: 27996
+          line: 288
+          column: 1
+        end:
+          offset: 28422
+          line: 288
+          column: 427
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_27373"
+      source_span:
+        start:
+          offset: 28423
+          line: 289
+          column: 1
+        end:
+          offset: 28919
+          line: 289
+          column: 497
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6148"
+      source_span:
+        start:
+          offset: 6148
+          line: 56
+          column: 1
+        end:
+          offset: 6169
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6148"
+      source_span:
+        start:
+          offset: 6197
+          line: 60
+          column: 1
+        end:
+          offset: 7655
+          line: 67
+          column: 293
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19141"
+      source_span:
+        start:
+          offset: 19141
+          line: 250
+          column: 1
+        end:
+          offset: 19181
+          line: 250
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27373"
+      source_span:
+        start:
+          offset: 27373
+          line: 283
+          column: 1
+        end:
+          offset: 27395
+          line: 283
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:622fe597e6b9906ee43865980aa63d63be829acf53b7e0fe5818f627fd0dd4ad"
+  generated_content_sha256: "sha256:84f42f75ca6a45b3e27a116f13241d26424a5616a979d031ed427e5a97c2c166"

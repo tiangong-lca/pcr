@@ -1,37 +1,91 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-porcelain-and-ceramic-product-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-porcelain-and-ceramic-product-manufacturing-services"
 title:
-  en-US: "Other porcelain and ceramic product manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "First electric bisque firing service for customer-owned stoneware ornaments"
+  zh-CN: "客供炻质装饰件首次电窑素烧服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88534"
     title: "Other porcelain and ceramic product manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  scope_note: "One separately paid first electric bisque firing on documented customer-owned, completely dry, formed, unglazed non-toy ornaments of one commercial stoneware clay body through actual first accepted cooled handback. The CPC 3.0 Division 88 note governs title and service fee. ISIC Rev. 4 class 2393 and CPC 3.0 goods subclass 37222 establish the ornamental ceramic activity and goods context. The canonical classification association and acceptance decision are governed by classifications/mappings/cpc-3.0-to-pcr.yaml."
+  evidence_limits: "Primary offers and intake forms establish the commercial route, separate first firing, physical receipt and pickup, and alternative pricing bases. Confirm actual body composition, eligible firing and outlet coverage, retention and capture, chemically compatible emissions and any site quantity ranges for the conditional body releases. The reviewed public sources do not supply a completed qualifying order with verified continuous ownership, actual separate fee and acceptance, or transferable workshop inventory measurements or ranges. Those facts must be established for every application."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  native_identity_limits: "Native Mass and its reference unit group support measured kg independently of service or physical inventory flow identity."
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "No native service flow with a compatible net accepted cooled bisque mass reference has been verified."
+  unresolved_inventory_flow_candidates:
+    - row_id: "owner_greenware"
+      flow_name: "Dry unglazed stoneware ornament greenware"
+      reason: "Verify a native flow for the specified dry, unfired and unglazed state with compatible Mass."
+    - row_id: "grid_electricity"
+      flow_name: "Grid electricity"
+      reason: "Verify the actual supplying grid and voltage and a compatible native electricity dataset."
+    - row_id: "bisque_service"
+      flow_name: "First electric bisque firing service for customer-owned stoneware ornaments"
+      reason: "Verify a service-specific native flow with compatible Mass and kg support."
+    - row_id: "accepted_bisque_custody"
+      flow_name: "Cooled unglazed stoneware ornament bisque"
+      reason: "Verify a native physical exchange representing this fired unglazed state for linked owner modelling."
+    - row_id: "unfired_return"
+      flow_name: "Returned dry unglazed stoneware ornament greenware"
+      reason: "Verify the compatible physical identity of the separately recorded unfired return for documented retention or use."
+    - row_id: "bisque_reject_return"
+      flow_name: "Returned nonconforming stoneware ornament bisque"
+      reason: "Verify physical composition, retained state and a compatible native return exchange when applicable."
+    - row_id: "unfired_clay_waste"
+      flow_name: "Discarded dry stoneware ornament greenware"
+      reason: "Verify the native waste identity and actual receiving route for separately transferred unfired rejects."
+    - row_id: "bisque_waste"
+      flow_name: "Discarded stoneware ornament bisque"
+      reason: "Verify the native waste identity, physical form and actual treatment route for fired rejects."
+    - row_id: "mineral_co2_air"
+      flow_name: "Carbon dioxide, mineral origin, to air"
+      reason: "Verify the carbonate-derived emission, receiving air compartment, and compatible native elementary identity before using this conditional flow."
+    - row_id: "body_hydrogen_fluoride_air"
+      flow_name: "Clay-body hydrogen fluoride to air"
+      reason: "undefined"
+    - row_id: "body_sulfur_dioxide_air"
+      flow_name: "Clay-body sulfur dioxide to air"
+      reason: "undefined"
+    - row_id: "body_carbon_monoxide_air"
+      flow_name: "Clay-body carbon monoxide to air"
+      reason: "undefined"
+    - row_id: "body_hydrogen_chloride_air"
+      flow_name: "Clay-body hydrogen chloride to air"
+      reason: "undefined"
+updated_at_utc: "2026-11-30T10:41:14.346Z"

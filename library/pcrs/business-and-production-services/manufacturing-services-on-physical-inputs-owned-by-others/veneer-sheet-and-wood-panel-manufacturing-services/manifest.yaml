@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.veneer-sheet-and-wood-panel-manufacturing-services
 title:
-  en-US: "Veneer sheet and wood panel manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll rotary peeling of green softwood veneer"
+  zh-CN: "未干燥针叶材单板旋切代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,66 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88312"
     title: "Veneer sheet and wood panel manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 88312 narrower subset for fee-based rotary peeling of customer-owned, already-conditioned softwood blocks through first accepted green veneer handoff before drying. Accepted relationships and their decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a dedicated toll rotary peeling service compatible with the retained native Volume property and m3 unit. The customer's physical veneer requires a separate identity."
+  unresolved_quantity_evidence:
+    - "Obtain matched site acceptance, net green dimensions, moisture, wood stock and residual records, and measured electricity. Integrated mill averages and simulation defaults cannot establish route-specific amounts, plausible ranges or allocation shares."
+    - "The cited equipment documents do not establish the installed device, oil grade, circuit inventory and measured additions, knife service life or an actual eligible waste receiver or quantity range."
+  unresolved_inventory_flow_candidates:
+    - row_id: conditioned_block_in
+      candidate: "Customer-owned conditioned softwood peeling block"
+      rejection_reason: "Confirm a native identity and mass support for a debarked, bucked and already-conditioned softwood block."
+    - row_id: unused_block_return
+      candidate: "Unused conditioned softwood peeling block returned"
+      rejection_reason: "Confirm the corresponding block identity and mass support for an unused physical custody return."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Resolve the native electricity flow and energy support for the actual supplier region and voltage."
+    - row_id: green_peeling_hydraulic_oil
+      candidate: "Green-end hydraulic oil"
+      rejection_reason: "Verify installed eligible circuit, actual fluid grade and mass-compatible identity."
+    - row_id: green_peeling_used_hydraulic_oil
+      candidate: "Used green-end hydraulic oil sent for treatment"
+      rejection_reason: "Verify segregated waste fluid, measured amount and actual receiver."
+    - row_id: replacement_rotary_peeling_knife
+      candidate: "Replacement rotary peeling knife blade"
+      rejection_reason: "Verify actual replaceable component, material and mass basis."
+    - row_id: discarded_rotary_peeling_knife
+      candidate: "Discarded rotary peeling knife blade"
+      rejection_reason: "Verify terminal disposal or recovery, net part mass and receiving route."
+    - row_id: completed_green_veneer_service
+      candidate: "Toll rotary peeling service for accepted green softwood veneer"
+      rejection_reason: "Confirm a dedicated fee-based service flow compatible with the retained native Volume property and m3 unit."
+    - row_id: accepted_green_veneer_transfer
+      candidate: "Accepted unbonded green softwood veneer sheet"
+      rejection_reason: "Confirm a native physical veneer identity for the recorded species, grade, green state and support for measured net volume."
+    - row_id: usable_peeler_core_out
+      candidate: "Usable green softwood peeler core"
+      rejection_reason: "Confirm the native product identity and mass support for a separately specified core transferred for actual use."
+    - row_id: usable_green_clippings_out
+      candidate: "Usable green softwood veneer clippings"
+      rejection_reason: "Confirm the native product identity and mass support for segregated green clippings transferred for actual use."
+    - row_id: discarded_peeler_core_out
+      candidate: "Discarded green softwood peeler core"
+      rejection_reason: "Confirm the waste identity, mass support and applicable treatment provider for the actual core stream."
+    - row_id: discarded_green_clippings_out
+      candidate: "Discarded green softwood veneer clippings"
+      rejection_reason: "Confirm the waste identity, mass support and applicable treatment provider for the actual clipping stream."
+    - row_id: discarded_green_sheet_out
+      candidate: "Discarded nonconforming green softwood veneer sheet"
+      rejection_reason: "Confirm the waste identity, mass support and treatment provider for separately dispatched intact rejects."

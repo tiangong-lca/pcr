@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.oil-and-gas-extraction-services-on-resources-owned-by-others
 title:
-  en-US: "Oil and gas extraction services on resources owned by others"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract operation of existing conventional onshore crude oil wells"
+  zh-CN: "既有陆上常规原油井的合同运营服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,101 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "86221"
     title: "Oil and gas extraction services on resources owned by others"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scope_note: "Normal operation of existing conventional onshore oil wells, narrowed to owner-entitled first accepted crude custody transfer and demonstrated paid full operation. The canonical mapping records any accepted edge."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Native Mass and Units of mass support kg. A product flow for paid whole-well operation measured by accepted net owner crude is unverified."
+  unresolved_quantity_evidence:
+    - "No matched operating, first receipt, stock, utility, associated gas, produced-water, direct-emission or allocation records are supplied for a qualifying study site. No transferable ranges are established."
+    - "No route-specific quantities or empirical ranges have been verified for the added exchanges. Obtain observations normalized to the same accepted-net-crude cohort."
+    - "diesel and purchased_fuel_gas: Obtain closed attributable receipt, stock, use, return and loss quantities, supplier coverage, actual fuel grade, carbon origin, meter boundary and firing evidence, and a reconciliation of downstream nonburn paths."
+    - "crude_tank_bottom_sludge: Verify tank-bottom material state, net transfers by source cohort, actual waste classification and receiver, density if converted, and comparable observed quantities."
+    - "segregated_oily_wastewater: Verify actual collection and transfer separately from produced-water management, receiver and waste status, net mass or measured density, and comparable observed quantities."
+    - "n2o_air: Obtain representative N₂O testing or applicable equipment and flare regimes, matched activity/factor and comparable source observations."
+    - "co_air: Obtain matched CO mass or applicable factors by observed equipment, load, control and fuel with comparable source observations."
+    - "so2_air: Obtain compatible SO₂ evidence, actual sulfur content and release partition for a sulfur model, and comparable source observations."
+    - "combustion_pm25_air: Obtain representative combustion PM₂.₅ with documented size, fraction and engine/flare applicability, and comparable source observations."
+    - "tank_benzene_air: Obtain emitted-vapor or compatible model speciation by crude stock, tank type, conditions and control outlet, with comparable source observations."
+    - "biogenic_co2_air: Verify actual combustion of the qualifying diesel blend, attributable batch-specific component and carbon-origin data, compatible factors or origin-resolved exhaust evidence and observations for an empirical range."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: electricity
+        reason_code: lookup_unavailable
+        explanation: "The site grid, voltage and supply interface are unspecified, so no exact electricity dataset can be bound."
+      - row_id: diesel
+        reason_code: lookup_unavailable
+        explanation: "Fuel grade, applicable product state and native mass support of a matching diesel flow have not been verified."
+      - row_id: purchased_fuel_gas
+        reason_code: lookup_unavailable
+        explanation: "No direct read confirms the site fuel gas supply state and standard-volume property."
+      - row_id: potable_water
+        reason_code: lookup_unavailable
+        explanation: "A compatible potable-water supplier/interface and native volumetric exchange are unverified."
+      - row_id: crude_resource
+        reason_code: lookup_unavailable
+        explanation: "No compatible elementary petroleum resource flow and resource compartment are directly verified."
+      - row_id: gas_resource
+        reason_code: lookup_unavailable
+        explanation: "No compatible elementary associated gas resource flow on the mass basis is directly verified."
+      - row_id: gas_handover
+        reason_code: lookup_unavailable
+        explanation: "No compatible untreated/separated associated gas product flow and native standard-volume support are directly verified."
+      - row_id: water_for_use
+        reason_code: lookup_unavailable
+        explanation: "A verified product identity requires a defined specification, intended interface and native property."
+      - row_id: water_for_management
+        reason_code: lookup_unavailable
+        explanation: "The site-specific waste classification, composition, destination and compatible waste exchange lack a verified direct read."
+      - row_id: fossil_co2_air
+        reason_code: lookup_unavailable
+        explanation: "No direct read confirms native fossil-carbon/air compartment and mass compatibility for fossil carbon dioxide."
+      - row_id: biogenic_co2_air
+        reason_code: lookup_unavailable
+        explanation: "Confirm biogenic carbon dioxide and native mass support in the relevant outdoor air compartment."
+      - row_id: fossil_ch4_air
+        reason_code: lookup_unavailable
+        explanation: "No direct read confirms native fossil methane, air compartment and mass compatibility."
+      - row_id: nox_air
+        reason_code: lookup_unavailable
+        explanation: "The matching NOx-as-NO2 elementary flow and outdoor air compartment lack a verified direct read."
+      - row_id: crude_tank_bottom_sludge
+        reason_code: lookup_unavailable
+        explanation: "Confirm crude oil tank-bottom sludge as an actual waste flow compatible with the documented state and mass basis."
+      - row_id: segregated_oily_wastewater
+        reason_code: lookup_unavailable
+        explanation: "Confirm a separate oily wastewater waste flow on the actual receiver and compatible mass basis."
+      - row_id: n2o_air
+        reason_code: lookup_unavailable
+        explanation: "Confirm nitrous oxide and native mass support in the relevant outdoor air compartment."
+      - row_id: co_air
+        reason_code: lookup_unavailable
+        explanation: "Confirm carbon monoxide and native mass support in the relevant outdoor air compartment."
+      - row_id: so2_air
+        reason_code: lookup_unavailable
+        explanation: "Confirm sulfur dioxide and native mass support in the relevant outdoor air compartment."
+      - row_id: combustion_pm25_air
+        reason_code: lookup_unavailable
+        explanation: "Confirm the relevant outdoor air PM₂.₅ exchange and matching size, fraction and mass basis."
+      - row_id: tank_benzene_air
+        reason_code: lookup_unavailable
+        explanation: "Confirm benzene and native mass support in the relevant outdoor air compartment."
+      - row_id: crude_handover
+        reason_code: lookup_unavailable
+        explanation: "The broader crude commodity identity seen in the existing goods PCR cannot be adopted without confirming native property and compatibility with this actual owner custody gate."
+      - row_id: service_output
+        reason_code: lookup_unavailable
+        explanation: "A Tiangong product flow for the paid whole-well operation service with the accepted net-crude mass basis is not verified. Mass property and unit group are separately confirmed."
+updated_at_utc: "2026-12-04T17:07:34.515Z"

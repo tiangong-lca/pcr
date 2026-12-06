@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c
 title:
-  en-US: "Other manufacturing services n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: "Toll fabrication of detached woven sun-parasol replacement canopies"
+  zh-CN: "分体式机织遮阳伞替换伞面的来料加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,53 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88909"
     title: "Other manufacturing services n.e.c."
-    mapping_type: exact
+    mapping_type: manual_review
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 88909 is the retained review coordinate. The method covers separately paid fabrication of a newly finished, separately orderable detached woven sun-parasol canopy from customer-owned finished cloth, with retained customer title through first accepted release."
+  unresolved_classification_review: "WCO HS 2022 Chapter 66 Note 2 excludes textile parts and covers from heading 66.03, the HS heading associated with CPC 2.1 38922. The general umbrella-parts title and ISIC Rev. 4 class 3290 association do not establish CPC 3.0 38922 for this canopy or 88909 for its fabrication service. Review the actual customer-owned inputs, scope of work and detached output against authoritative CPC 3.0 service evidence addressing 88909 and the 88215 made-up textile article comparison. A goods tariff classification alone does not resolve the service subclass."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Confirm a dedicated customer-title, fee-based fabrication service compatible with the verified native item count property and unit group. The physical canopy transfer has a separate inventory identity."
+  unresolved_quantity_evidence:
+    - "Public supplier sources show a technically feasible canopy-only route and supplied-fabric order mechanics. Obtain an executed in-scope order with a separately identifiable fabrication fee and explicit customer title to main cloth and finished canopy, linked to first acceptance and detached release."
+    - "Obtain same-cohort cloth and cut-piece masses, actual retained and returned stock, meter coverage, acceptance counts and residual transfers/treatment. Public product prices and dimensions cannot establish route-specific amount, yield, allocation or lifetime defaults."
+  unresolved_inventory_flow_candidates:
+    - row_id: woven_canopy_fabric_in
+      candidate: "Finished woven outdoor canopy fabric"
+      rejection_reason: "Confirm native product flow by actual main-cloth fibre, weave, finish and applicable mass support."
+    - row_id: polyester_sewing_thread_in
+      candidate: "Polyester sewing thread"
+      rejection_reason: "Confirm actual issued thread specification, compatible native flow and mass support."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Resolve by workshop electricity source, region and voltage and verify energy support."
+    - row_id: completed_canopy_service
+      candidate: "Toll fabrication service for an accepted detached woven sun-parasol replacement canopy"
+      rejection_reason: "Confirm the dedicated service identity and count support independently of the canopy goods identity."
+    - row_id: accepted_canopy_custody_out
+      candidate: "Finished detached woven sun-parasol replacement canopy"
+      rejection_reason: "Confirm the compatible physical part identity and mass support for the recorded specification."
+    - row_id: unused_woven_cloth_return
+      candidate: "Unused finished woven outdoor canopy fabric"
+      rejection_reason: "Confirm the compatible cloth flow and mass property for actual usable stock returned by lot."
+    - row_id: usable_woven_remnant_out
+      candidate: "Reusable cut woven outdoor canopy fabric"
+      rejection_reason: "Confirm a usable product identity and mass support only when documented as meeting a recipient's further use."
+    - row_id: woven_canopy_offcut_waste_out
+      candidate: "Discarded woven outdoor canopy fabric offcut"
+      rejection_reason: "Confirm waste identity and mass support for the actual composition, segregation and final treatment route."
+    - row_id: rejected_sewn_canopy_waste_out
+      candidate: "Discarded nonconforming sewn parasol canopy"
+      rejection_reason: "Confirm waste identity and mass support for the documented sewn construction and treatment route."

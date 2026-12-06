@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.railway-locomotive-and-rolling-stock-manufacturing-services
 title:
-  en-US: "Railway locomotive and rolling stock manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract fabrication and acceptance of open steel freight wagons"
+  zh-CN: "钢制敞车受托制造与验收交付服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,87 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88823"
     title: "Railway locomotive and rolling stock manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope: >
+    Paid factory fabrication, assembly and first accepted plant handover of a complete
+    new nonpowered conventional open steel freight wagon of a declared configuration from
+    customer-owned principal steel and major free-issued components. The customer holds title
+    to the principal inputs and completed output, and pays a distinct fabrication fee.
+    See classifications/mappings/cpc-3.0-to-pcr.yaml for the authoritative relation and linked
+    decision if accepted.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: The distinct fabrication service product identity and its compatibility with the verified number-of-items property and unit group are unverified.
+  unresolved_quantity_evidence:
+    - The historical BOXN reporting establishes fabrication charges, delivered wagons and free-issued steel and major components. Signed input, WIP and output title terms and individual acceptance records for the cited orders were unavailable.
+    - Actual order and title terms, configuration, material composition and custody, accepted cohort, losses, metering and residual fates require site records before dataset production.
+    - No transferable wagon mass, material quantity, utility mix or intensity, loss or emission range, service time or allocation factor was verified.
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: steel_plate_received
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for customer-owned hot-rolled steel plate."
+      - row_id: bogie_frame_received
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for customer-owned cast-steel bogie frame."
+      - row_id: wheelset_received
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for customer-owned wagon wheelset assembly."
+      - row_id: brake_valve_received
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for customer-owned air brake distributor valve."
+      - row_id: fabrication_electricity
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for grid electricity for fabrication and assembly."
+      - row_id: steel_welding_wire
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for solid steel welding wire."
+      - row_id: acceptance_electricity
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for grid electricity for finishing and inspection."
+      - row_id: alkyd_primer
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for solvent-borne alkyd steel primer."
+      - row_id: reference_product
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for contract fabrication and acceptance service for an open steel freight wagon."
+      - row_id: accepted_wagon_return
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for customer-owned complete open steel freight wagon."
+      - row_id: xylene_air
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for xylene emitted to air."
+      - row_id: unused_plate_return
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for unused customer hot-rolled steel plate returned to owner."
+      - row_id: steel_scrap_recycling
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for hot-rolled steel plate scrap for external recycling."
+      - row_id: weld_shielding_co2_in
+        reason_code: native_identity_unverified
+        explanation: "Verify independently supplied pure carbon dioxide, mass basis, actual eligible use and native supply identity."
+      - row_id: wagon_weld_pm10_air
+        reason_code: native_identity_unverified
+        explanation: "Verify actual independently attributed outdoor PM10 mass, particle basis, native identity and compartment."
+      - row_id: wagon_weld_particulate_mn_air
+        reason_code: native_identity_unverified
+        explanation: "Verify measured outdoor particulate Mn mass, elemental Mn basis, native identity and compartment."
+      - row_id: captured_wagon_weld_fume_waste
+        reason_code: native_identity_unverified
+        explanation: "Verify separate weighed fume solids transfer, recipient, treatment and native waste identity."
+      - row_id: waste_alkyd_primer
+        reason_code: native_identity_unverified
+        explanation: "No compatible native identity was verified for waste solvent-borne alkyd primer."

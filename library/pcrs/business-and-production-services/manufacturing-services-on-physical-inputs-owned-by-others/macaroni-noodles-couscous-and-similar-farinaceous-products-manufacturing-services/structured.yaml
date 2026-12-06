@@ -1,10 +1,985 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88166"
-  title: "Macaroni, noodles, couscous and similar farinaceous products manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.macaroni-noodles-couscous-and-similar-farinaceous-products-manufacturing-services"
+  classification_refs: "CPC 3.0 88166, narrower subset of macaroni, noodles, couscous and similar farinaceous products manufacturing services"
+  covered_products: "Completed toll manufacture of one declared plain dried durum-semolina pasta shape, accepted in bulk"
+  excluded_products: "Other food and pasta routes, mill services, own-account production and resale, separate storage and packing, and downstream cooking"
+  representative_product: "Processing fee for converting customer semolina into accepted bulk dried pasta"
+  production_route: "Semolina intake, water dosing and kneading, die extrusion and cutting, electrically heated drying, cooling and bulk acceptance"
+  market_state: "Completed conversion service supported by a first accepted bulk release by the customer or their authorized representative"
+functional_unit:
+  what: "Contracted conversion of customer-owned semolina into an accepted bulk lot of plain dried durum-semolina pasta of the declared extruded shape"
+  how_much: "The service corresponding to 1 kg net accepted bulk pasta at the measured release moisture"
+  how_well: "Complies with the contract's recipe, shape, integrity and moisture acceptance criteria, with measurements tied to the released lot"
+  how_long_or_cycle: "Intake through first accepted bulk handover for a traceable lot or campaign, including attributable start-up, holds, rework and cleanup"
+  reference_flow_link: "pasta_conversion_service_out"
+system_boundary:
+  rules:
+    - rule_id: eligible_contract_gate
+      applies_to: "title and gate"
+      rule: "Match customer title, service fee, intake lot and accepted release to the same order. End at first contract acceptance of measured conforming bulk pasta before separate packing, storage or shipping. Attribute related cleanup and waste handling to the campaign even when logged after release."
+      source_ids:
+        - unsd-cpc3-2025
+        - de-cecco-pasta-epd-2026
+    - rule_id: included_line_operations
+      applies_to: "fixed line"
+      rule: "Include material handling, dosing, kneading, extrusion and cutting, electrically heated drying, ventilation and cooling, compliance checks, in-line holding, release handling and attributable rework and cleanup. Include controls and transfers for waste and material emissions by actual fate."
+      source_ids:
+        - de-cecco-pasta-epd-2026
+        - jrc-fdm-bref-2019
+    - rule_id: custody_and_links
+      applies_to: "customer interface"
+      rule: "Link the conversion once in the customer goods model. Retain semolina, unchanged semolina returns and accepted pasta in the custody balance. If the chosen model would treat those records as separately supplied goods or create another manufacturing link, retain them as separate physical custody records. Reconcile utilities and waste responsibility across both models."
+      source_ids:
+        - unsd-cpc3-2025
+boundary_abstraction:
+  declared_starting_condition: "Traceable food-grade durum semolina received and accepted for the customer's paid conversion order before dosing and kneading"
+  starting_condition_role: "Customer-owned custody input; wheat production, milling and delivery belong to the upstream customer material chain"
+  product_classification_scope: "Customer-title, fee-based toll conversion to conforming bulk pasta before separate packing or downstream cooking"
+  recursive_input_rule: "Follow reused material as an internal lot-linked transfer. Trace any rework carried from another covered lot to its stock and burden record. An external dried pasta input to be repacked or traded is outside this route."
+  upstream_dataset_requirement: "Link process and cleanup water, electricity and applicable residue treatment once under the parties' recorded responsibilities. Retain semolina production and inbound logistics in the customer material model."
+  disclosure: "State intake and acceptance gates, exclusions, title, lot scope, drying configuration, meter coverage, stock at cut-offs, material fates and responsibility for each inventory link."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll extrusion and drying service for bulk durum-semolina pasta"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "contract and fee"
+    - "retained customer title"
+    - "customer lot and site line"
+    - "semolina grade"
+    - "declared shape and recipe"
+    - "drying energy route"
+    - "release tests and criteria"
+    - "net accepted bulk mass and actual wet-basis moisture"
+    - "tare and sample methods"
+    - "acceptance gate and time"
+    - "customer or delegated sign-off"
+    - "reporting cohort and boundary responsibilities"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_mass_basis
+    applies_to: "service and inventory denominator"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Measure gross and matching tare for each accepted bulk release. Use the actual net mass at measured release moisture. Exclude bins, liners and pallets, duplicates, rejects and unreleased stock. Sum eligible releases once and require a positive total. Where partial releases span reporting cuts, include each only when its attributable share and remaining stock burden are separately supported. Otherwise keep the order and its releases together in the completed cohort."
+  - id: wet_moisture_basis
+    applies_to: "semolina, pasta, wet rejects and stocks"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg and wet-basis mass fraction"
+    rule: "Pair representative moisture samples with each mass by stream, lot, state and time. Convert dry-basis moisture d to wet basis w = d / (1 + d) if the assay basis is documented. Dry solids = net mass × (1 − w). Water = net mass × w. Keep dry-solids yield as a balance check."
+  - id: utility_measurement_basis
+    applies_to: "dose water, cleaning water and electrical load"
+    required_property_ref:
+      name: "Mass or energy"
+      uuid: ""
+    required_unit: "kg; kWh or MJ"
+    rule: "Preserve raw units and meter periods. If water was metered by volume, use measured or documented density at the measurement conditions to obtain mass. Convert electrical readings with 1 kWh = 3.6 MJ when needed. Record access to the dryer meter and the meter hierarchy."
+process_map:
+  - id: semolina_intake
+    name: "Semolina receipt and holding"
+    inclusion: "required"
+    inclusion_condition: "Each covered lot"
+    role: "Approved custody intake and unchanged returns"
+    quantitative_reference: "Net semolina kg"
+  - id: dough_forming
+    name: "Dosing, kneading, extrusion and cutting"
+    inclusion: "required"
+    inclusion_condition: "Each covered lot"
+    role: "Process water addition and dough shaping"
+    quantitative_reference: "Wet formed dough kg"
+  - id: pasta_drying
+    name: "Electrical drying and cooling"
+    inclusion: "required"
+    inclusion_condition: "Each covered lot"
+    role: "Measured moisture removal and dry product conditioning"
+    quantitative_reference: "Dry pasta net kg and actual wet-basis moisture"
+  - id: bulk_release
+    name: "Inspection and first accepted bulk handover"
+    inclusion: "required"
+    inclusion_condition: "Each covered lot"
+    role: "Quality acceptance and unique service completion"
+    quantitative_reference: "1 kg reference flow"
+  - id: line_utilities_cleanup
+    name: "Electricity and line cleanup"
+    inclusion: "required"
+    inclusion_condition: "Each covered campaign"
+    role: "Stage duty, energy attribution, cleaning and captured residues"
+    quantitative_reference: "Metered energy and segregated residue quantities"
+process_inventory:
+  - id: semolina_intake
+    label: "Semolina receipt and holding"
+    inputs:
+      product:
+        - row_id: accepted_semolina
+          role: "Accepted semolina intake"
+          name: "Food-grade durum wheat semolina"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the net amount admitted to covered custody and the intake moisture result. Record rejected deliveries separately from admitted stock."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - de-cecco-pasta-epd-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unchanged_semolina_return
+          role: "Unprocessed semolina returned"
+          name: "Unprocessed durum wheat semolina"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For an actual return of accepted semolina without processing, use calibrated net mass and return moisture. Match the transfer to the original intake and its documented custody."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: dough_forming
+    label: "Dosing, kneading, extrusion and cutting"
+    inputs:
+      product:
+        - row_id: kneading_water
+          role: "Potable water dosed into dough"
+          name: "Supplied potable water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the total measured dosing attributable to the matched lots, including failed mixes assigned to them. Exclude cleanup water and moisture already in semolina."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - de-cecco-pasta-epd-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_wet_dough
+          role: "Wet dough sent to treatment"
+          name: "Durum-semolina dough waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record permanently discarded wet dough by net weight, moisture and actual destination. In-line wet trim reused within the documented production order remains in the rework ledger."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        []
+  - id: pasta_drying
+    label: "Electrical drying and cooling"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_dry_pasta
+          role: "Nonconforming dry pasta sent to treatment"
+          name: "Dried durum-semolina pasta waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded dry pasta after drying or inspection and document moisture and destination. Separately reconcile held material, authorized rework and any authorized useful outlet."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        - row_id: dryer_water_vapor
+          role: "Dryer water vapor exhausted to air"
+          name: "Water vapor to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Keep process exhaust water in the balance. Use representative dryer exhaust measurements with inlet air moisture removed, or use a documented dryer-specific product water balance with assessed uncertainty. Record condensate and leakage separately. Create an elementary exchange only with applicable method and compartment support."
+          amount:
+            expression: "Attributable calculated amount per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - de-cecco-pasta-epd-2026
+            ranges: []
+  - id: bulk_release
+    label: "Inspection and first accepted bulk handover"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: pasta_conversion_service_out
+          role: "Completed pasta conversion service"
+          name: "Toll extrusion and drying service for bulk durum-semolina pasta"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record one service output linked to the unique accepted bulk release and the measured net mass and moisture of the accepted pasta."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: accepted_bulk_pasta
+          role: "Accepted bulk pasta custody transfer"
+          name: "Bulk dried durum-semolina pasta"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the accepted customer's material quantity with tare, lot and actual release moisture. Keep this row as physical custody evidence to avoid counting a second service output or burden."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - de-cecco-pasta-epd-2026
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: line_utilities_cleanup
+    label: "Electricity and line cleanup"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Grid electricity used by the covered line"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Reconcile the drying heater, fans, cooling and other line loads to site meters for the matching intervals, including attributable startup, idle, rework and cleanup. Use dryer submetering or temporary calibrated meters to measure dryer duty; keep stage readings as supporting records for the consolidated electricity amount."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cleanup_water
+          role: "Potable water used in wet cleanup"
+          name: "Supplied potable water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where applicable, meter or measure supplied cleaning water separately from dough dosing. Allocate shared cleanup by evidenced line duty or measured use and record actual discharge or reuse."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_semolina_dust
+          role: "Captured semolina dust sent to treatment"
+          name: "Captured durum-semolina dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh captured semolina dust sent to waste handling and document moisture as needed, source and receiver. Distinguish this weighed solid from outdoor particulate releases estimated under semolina_air_load."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cleanup_wastewater
+          role: "Line washwater transferred to treatment"
+          name: "Pasta-line cleaning wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use measured wastewater of attributable wet cleanup with the actual receiving treatment and required composition. Where the receiver meters volume, verify density for mass; account for carrier water and solids as composition of the same transfer. Identify condensate separately if present."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        - row_id: semolina_particulate_to_air
+          role: "Filterable particulate from dry semolina handling to outdoor air"
+          name: "Filterable particulate matter to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a verified outdoor release from actual dry semolina intake, transfer or dosing. Match the outlet after any control or the evidenced outdoor fugitive source and record the covered particle fraction."
+          amount:
+            expression: "Divide attributable net outdoor mass by positive first-accepted net bulk pasta mass N of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_semolina_air_release
+              source_ids:
+                - flts-semolina-dust-collection
+                - de-cecco-pasta-epd-2026
+            ranges: []
+allocation_rules:
+  - rule_id: single_service_burden
+    applies_to: "service and goods"
+    rule: "Assign all attributable conversion burdens to the service. Maintain a separate physical record of the customer-owned accepted pasta. The service price provides contract evidence and does not allocate burdens between the service and the customer's product."
+    source_ids:
+      - unsd-cpc3-2025
+  - rule_id: shared_line_utilities
+    applies_to: "utilities and common work"
+    rule: "Subdivide by dedicated equipment, meter or interval first. Allocate only the unresolved common electrical remainder using logged duty and measured operating load for each beneficiary, with standby assigned to its cause. Assign a documented shared cleanup by measured use or compatible line duty. Reconcile the assigned total to the same meter, interval and other work, with a gap where a material share is unsupported."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: failed_and_rework
+    applies_to: "completed orders, holds and failed work"
+    rule: "Keep the losses, repeat passes and their energy assigned to the completed order that caused them. A reworked quantity contributes to accepted mass once at the qualifying gate. Carry held work and its accumulated burdens with the lot until acceptance or separate disposition. Segregate canceled work that has no causal link to completed orders, and reconcile it in site totals."
+    source_ids:
+      - de-cecco-pasta-epd-2026
+  - rule_id: residue_fates
+    applies_to: "rejected and recovered material"
+    rule: "Identify each stream once by actual fate. Confirm quantity, condition, authorization and receiver with evidence before treating a material as a useful output. Keep useful handover in the customer ledger and apply any separately justified product allocation in the customer goods model. Attach actual treatment once for discarded material and grant no assumed substitution credit in the service."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-fdm-bref-2019
+dataset_production:
+  collection_protocols:
+    - protocol_id: site_custody_release
+      process_id: "bulk_release"
+      flow_role: "Custody and service acceptance"
+      record_type: "Contract, weigh ticket, signed release"
+      raw_fields: "contract and fee; site and line; customer, intake lot and release ids; net kg from gross and tare; product shape and recipe; checks and criteria; acceptance timestamp and signed disposition"
+      collection_method: "Join contracts, weigh tickets and authenticated sign-off. Tare the actual bulk containers, liners and supports used. Keep partial releases traceable to the same lot without repeated release ids."
+      unit: "kg and wet-basis mass fraction"
+      frequency: "Each intake and acceptance event"
+      temporal_coverage: "Intake through acceptance and documented related cleanup"
+      site_scope: "Intake and bulk acceptance on the covered line"
+      aggregation_rule: "Sum unique eligible releases per 1 kg reference flow"
+      quality_evidence: "Each intake and first acceptance, matched to calibrated scales and custody handovers. Keep rejected intake and all releases separate."
+    - protocol_id: site_material_moisture
+      process_id: "pasta_drying"
+      flow_role: "Semolina, work in progress and pasta state"
+      record_type: "Calibrated weights, sample and stock records"
+      raw_fields: "semolina and dough mass; pre- and post-dryer mass; acceptances and material exits; state and wet-basis moisture; method, sample id, time and location; opening and closing stock; reuse origins and destinations"
+      collection_method: "Sample representative material by lot and stream at intake and relevant stage boundaries. Use measured stage masses or document a verified measurement proxy. Match moisture to the weigh time and state. Preserve net kg and the wet-basis fraction."
+      unit: "kg and wet-basis mass fraction"
+      frequency: "Each lot, stage transfer and inventory cut-off"
+      temporal_coverage: "Opening stock, all covered lot stages and closing stock"
+      site_scope: "Covered intake, forming, drying and bulk stores"
+      aggregation_rule: "Match and reconcile by lot and stage per 1 kg reference flow"
+      quality_evidence: "Each lot and every inventory cut-off. Tag open orders, cross-lot rework, calibration and sample representativeness."
+    - protocol_id: site_water_residues
+      process_id: "line_utilities_cleanup"
+      flow_role: "Water, residuals and treatment fate"
+      record_type: "Meter, sampling, receiver and cleanup records"
+      raw_fields: "water meters or dose records, known density and meter interval; weighed wet and dry rejects; residual moisture and composition; dryer air-side water or stage balance; condensate; washwater; dust; destination and responsible party"
+      collection_method: "Measure process and cleanup additions separately. Record each measured or estimated outflow by point and fate, with the haul or treatment receipt. If wastewater solids are quantified with chemistry-specific loading, derive solids by compatible measurements and avoid adding the same constituent twice."
+      unit: "kg or m3 with density; wet-basis mass fraction"
+      frequency: "Each dose, cleanup, disposal and representative exhaust observation"
+      temporal_coverage: "Cohort operations and attributable cleanup, with opening and closing stocks"
+      site_scope: "Covered process, cleaning areas and points of release or transfer"
+      aggregation_rule: "Reconcile attributable transfers by fate per 1 kg reference flow"
+      quality_evidence: "Each covered lot or cleanup campaign, with meter records, weighing and sampling uncertainty, and source observations."
+    - protocol_id: site_line_energy
+      process_id: "line_utilities_cleanup"
+      flow_role: "Drying and other electricity"
+      record_type: "Meter hierarchy and equipment duty logs"
+      raw_fields: "opening and closing readings in kWh; parent and child meter ids; line load and interval; heater, fans and cooling; start-up, standby and failed passes; other users; measured duty and operating power"
+      collection_method: "Measure heater, fan and other dryer energy at compatible intervals by installed or temporary calibrated metering. Sum only non-overlapping stages. Reconcile to the line and site meter hierarchy and allocate shared remainder using actual equipment duty."
+      unit: "kWh or MJ"
+      frequency: "Each run, assignment interval and applicable load category"
+      temporal_coverage: "Matched cohort meter windows, including attributable idle and failed runs"
+      site_scope: "Dedicated stage, line and relevant site meters"
+      aggregation_rule: "Assign by metered stage and justified site share per 1 kg reference flow"
+      quality_evidence: "All covered operating modes and linked order windows. Record meter calibration, reading gaps, assignment basis and uncertainty."
+    - protocol_id: site_semolina_air_release
+      process_id: "line_utilities_cleanup"
+      flow_role: "Outdoor releases from dry semolina handling"
+      record_type: "Intake and dosing logs, outlet or source monitoring and collector records"
+      raw_fields: "stage, run and cohort, release point and compartment, capture and duty, fraction and method, detection limit, measured mass or paired concentration, flow and time, captured mass and fate"
+      collection_method: "Match representative monitoring to the actual outdoor source, activity and compatible volume and fraction. Verify common dust control and captured waste."
+      unit: "kg and recorded concentration, gas flow and runtime"
+      frequency: "Each representative operation or after control changes"
+      temporal_coverage: "Dry handling periods matched to first acceptance"
+      site_scope: "Actual intake, transfer and dosing points and outdoor source"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Site source and controls, size basis, measured release, detection and attribution evidence"
+  calculation_rules:
+    - id: net_accepted_mass
+      applies_to: "pasta_conversion_service_out"
+      rule: "N = sum of gross minus matched tare across unique qualifying releases. Use actual as-released mass and moisture. Include partial releases once each when they qualify. Exclude open and rejected mass and require N greater than zero."
+      inputs:
+        - site_custody_release
+        - site_material_moisture
+      output: "N in kg accepted net bulk pasta at measured release moisture"
+      source_ids:
+        - unsd-cpc3-2025
+    - id: normalize_cohort
+      applies_to: "all inventory rows"
+      rule: "Divide each exchange total for the same accepted order cohort by N in kg. Sum attributable numerators before division. Include those orders' failed-stage burdens, traceable carried-in burdens and directly related cleanup, even if recorded after the handover. Keep unaccepted stock and its burden together across reporting cuts. For partially released lots, subdivide measured loads first. Assign any remaining common load with an evidenced physical driver for the actual stage and reconcile released and held shares to the lot total. If the subdivision is unsupported, report the lot together in its completed cohort."
+      inputs:
+        - N
+        - "physical quantities and documented assignments"
+      output: "quantities per 1 kg reference flow"
+      source_ids:
+        - unsd-cpc3-2025
+        - jrc-fdm-bref-2019
+    - id: dry_solids_reconcile
+      applies_to: "semolina, dough, pasta, residues and stock"
+      rule: "Calculate each stream's dry solids from its own measured mass and moisture. Reconcile incoming solids and opening stock against accepted solids, unchanged returns, held closing stock, dry and wet rejects, captured solids, supported emissions and solids in actual wastewater transfers. Cancel internal rework. For yield, divide accepted dry solids by net accounted semolina solids charged after returns and stock adjustments, with documented transferred rework solids. Report the dry-solids residual separately."
+      inputs:
+        - site_material_moisture
+        - site_water_residues
+      output: "signed dry-solids difference and dry-solids yield"
+      source_ids:
+        - de-cecco-pasta-epd-2026
+        - jrc-fdm-bref-2019
+    - id: water_reconcile
+      applies_to: "production and cleanup water"
+      rule: "Reconcile incoming material water, water dosed, removal at the dryer and other measured sinks, physical handovers, and opening and closing material water. For a dryer-stage estimate, use formed-dough water and opening dryer stock water less water in cooled pasta, stage rejects, captured condensate, other identified losses and closing stock. Compare with net air-side evidence when available. Explicitly include conditioning water when added. Separately reconcile wet-cleanup supply against treatment transfers, reuse, stock, other measured exits and residual; account for process water carried into cleanup once. Keep the signed residual and uncertainty in each balance."
+      inputs:
+        - site_material_moisture
+        - site_water_residues
+      output: "vapor estimate if supported, process and cleanup water residuals, evidence of total wet-mass closure"
+      source_ids:
+        - de-cecco-pasta-epd-2026
+        - jrc-fdm-bref-2019
+    - id: reconcile_measured_energy
+      applies_to: "grid_electricity"
+      rule: "For the same meter and time basis, verify that measured direct loads, assigned common remainder, other work and documented unallocated energy reconcile to the controlling reading. Record separate dryer kWh and kWh per measured kg water removed for quality review when removal is defensible. Report unexplained loads as gaps."
+      inputs:
+        - site_line_energy
+        - site_water_residues
+      output: "attributable electricity and documented meter reconciliation"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: semolina_air_load
+      applies_to: "semolina_particulate_to_air"
+      rule: "For each verified outdoor source and particle fraction use measured net mass or multiply paired concentration, exhaust flow and duration on compatible reference bases and convert to kg. Use a factor only if the evidence matches this line, handling stage, capture and size basis, and establishes actual outdoor discharge. Reconcile shared outlets and nested size fractions, and keep captured material and dryer water vapor separate. Distinguish unmonitored, nondetect and verified absence. Keep dry-solids residuals separate. Normalize by positive N for the same cohort."
+      inputs:
+        - site_semolina_air_release
+        - site_custody_release
+        - site_water_residues
+      output: "Attributable kg by actual outdoor source and fraction"
+      source_ids:
+        - flts-semolina-dust-collection
+        - de-cecco-pasta-epd-2026
+  data_quality_requirements:
+    - id: quality_release_trace
+      applies_to: "accepted denominator"
+      requirement: "Trace each eligible net mass and moisture observation to the same title, work order, site line and accepting party. Document partial, held, open, canceled and rejected quantities and their attributed activity."
+      evidence: "released lots register, testing records, calibrated weighing and signed custody acceptance"
+    - id: quality_mass_and_energy
+      applies_to: "closure and attribution"
+      requirement: "Declare measured and estimated coverage. Quantify signed wet mass, dry-solids and water residuals, and energy differences, with site-specific screening tolerances based on calibration, sampling and measurement uncertainty. Investigate discrepancies before use."
+      evidence: "source measurements, uncertainty estimates, meter hierarchy and reconciliations"
+    - id: quality_missing_evidence
+      applies_to: "quantitative values and identity"
+      requirement: "Use actual records for all material quantities. The sources establish the process and classification, with no transferable numeric moisture acceptance limit, yield, industrial utility, reject or emissions range on the selected service basis. Document which data and native flow identities remain unresolved and any material consequences."
+      evidence: "site record inventory, missing-evidence log and verification of release criteria"
+validation_rules:
+  - rule_id: validate_eligible_release
+    applies_to: "eligibility and product reference"
+    rule: "Confirm retained customer title at intake and release, service fee, specified electrical drying and shape, contract conformity, actual release moisture and a positive net accepted mass copied from unique accepted events. Confirm the reference is the service output and check custody transfer separately."
+    source_ids:
+      - unsd-cpc3-2025
+      - de-cecco-pasta-epd-2026
+  - rule_id: validate_cohort_reconciliation
+    applies_to: "mass and water closure"
+    rule: "Check one cohort for the denominator and every applicable numerator. Validate weigh tare and compatible wet-basis moisture, openings and closings, physical transfers, evaporation and cleaning water separately. Require evidence for all material fates and investigate signed residuals beyond the site's supported tolerance."
+    source_ids:
+      - de-cecco-pasta-epd-2026
+      - jrc-fdm-bref-2019
+  - rule_id: validate_energy_and_rework
+    applies_to: "drying, common loads and waste"
+    rule: "Require measured drying electricity, a reconciled allocation from non-overlapping meter readings, traceable shared and standby loads, and documented responsibilities for each actual waste route. Check that internal rework generates no second intake or accepted output and no treatment link is repeated."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: validate_native_links
+    applies_to: "exchange data and downstream linkage"
+    rule: "Check flow identity, unit compatibility, treatment destination or release compartment where relevant, and one downstream allocation of the conversion burden. Missing relevant data require investigation before claiming complete coverage. Record a zero only with evidence of monitored zero or demonstrated absence."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-fdm-bref-2019
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the matched toll conversion in a customer goods model"
+  downstream_use: "Link once to the actual net accepted bulk pasta mass at the declared release state, with the customer's semolina supply and transport accounted for separately"
+  allowed_use: "Same product format, recipe, electrical drying route, bulk gate and custody contract; demonstrate representativeness for the target line and period"
+  excluded_use: "Own-account product manufacture or trade, semolina milling, fresh or filled pasta, retail packing, cooked dishes, use-phase cooking yield, and routes with different thermal supply"
+  required_metadata: "declared shape, recipe and semolina grade; plant and line; electricity geography; time and cohort; acceptance criteria and actual moisture; custody and model responsibilities"
+  required_quality_disclosure: "meters and coverage; material and energy residuals with uncertainty; rejected and open work; allocation shares; measured and estimated quantities; unverified exchanges and coverage gaps"
+  update_trigger: "A change in the contract or gate, format, material recipe, dryer or electrical supply, cleanup or residue routing, acceptance specification, or the quality of measurement evidence"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473–474](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee criteria, subclass 88166 narrower relation, and distinction from grain mill and prepared meal services"
+  - id: "flts-semolina-dust-collection"
+    type: "literature"
+    reference: "[FLTS, food dust collection selection table, flour and semolina](https://www.filtresistemleri.com/en/applications/food-pharmaceutical-dust-collection/)"
+    used_for: "Documents potential capture at semolina handling points. Outdoor release, particle fraction and attributed mass require site evidence."
+  - id: "de-cecco-pasta-epd-2026"
+    type: "literature"
+    reference: "[De Cecco, Durum wheat semolina pasta, EPD-IES-0000282:003, revision 19 May 2026, pp. 3–7](https://www.environdec.com/library/epd282)"
+    used_for: "Primary process evidence for kneading, die forming and drying, and the distinction between those operations and integrated milling or the packaged goods life cycle"
+  - id: "jrc-fdm-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, 2019, §§2.3.2.1.8, 2.3.3.1.4 and 2.3.3.2.1](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf)"
+    used_for: "Measurement and record context for energy, dry cleanup before wet washing, water and residue separation, and verification at the particular site"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9c3106a12d38e2d14385331fb002b0fa77bb2987d2e5b4ae46a5c163b41c97ef"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6006"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6006
+          line: 59
+          column: 1
+        end:
+          offset: 8509
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable food-grade durum semolina received and accepted for the customer's paid conversion order before dosing and kneading |\n| starting_condition_role | Customer-owned custody input; wheat production, milling and delivery belong to the upstream customer material chain |\n| product_classification_scope | Customer-title, fee-based toll conversion to conforming bulk pasta before separate packing or downstream cooking |\n| recursive_input_rule | Follow reused material as an internal lot-linked transfer. Trace any rework carried from another covered lot to its stock and burden record. An external dried pasta input to be repacked or traded is outside this route. |\n| upstream_dataset_requirement | Link process and cleanup water, electricity and applicable residue treatment once under the parties' recorded responsibilities. Retain semolina production and inbound logistics in the customer material model. |\n| disclosure | State intake and acceptance gates, exclusions, title, lot scope, drying configuration, meter coverage, stock at cut-offs, material fates and responsibility for each inventory link. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_contract_gate` | title and gate | Match customer title, service fee, intake lot and accepted release to the same order. End at first contract acceptance of measured conforming bulk pasta before separate packing, storage or shipping. Attribute related cleanup and waste handling to the campaign even when logged after release. | `unsd-cpc3-2025`; `de-cecco-pasta-epd-2026` |\n| `included_line_operations` | fixed line | Include material handling, dosing, kneading, extrusion and cutting, electrically heated drying, ventilation and cooling, compliance checks, in-line holding, release handling and attributable rework and cleanup. Include controls and transfers for waste and material emissions by actual fate. | `de-cecco-pasta-epd-2026`; `jrc-fdm-bref-2019` |\n| `custody_and_links` | customer interface | Link the conversion once in the customer goods model. Retain semolina, unchanged semolina returns and accepted pasta in the custody balance. If the chosen model would treat those records as separately supplied goods or create another manufacturing link, retain them as separate physical custody records. Reconcile utilities and waste responsibility across both models. | `unsd-cpc3-2025` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 57
+          text: "# Toll extrusion and drying of bulk durum-semolina pasta"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6006
+              line: 59
+              column: 1
+            end:
+              offset: 6027
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19996"
+      family: "allocation"
+      span:
+        start:
+          offset: 19996
+          line: 321
+          column: 1
+        end:
+          offset: 21898
+          line: 330
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `single_service_burden` | service and goods | Assign all attributable conversion burdens to the service. Maintain a separate physical record of the customer-owned accepted pasta. The service price provides contract evidence and does not allocate burdens between the service and the customer's product. | `unsd-cpc3-2025` |\n| `shared_line_utilities` | utilities and common work | Subdivide by dedicated equipment, meter or interval first. Allocate only the unresolved common electrical remainder using logged duty and measured operating load for each beneficiary, with standby assigned to its cause. Assign a documented shared cleanup by measured use or compatible line duty. Reconcile the assigned total to the same meter, interval and other work, with a gap where a material share is unsupported. | `jrc-fdm-bref-2019` |\n| `failed_and_rework` | completed orders, holds and failed work | Keep the losses, repeat passes and their energy assigned to the completed order that caused them. A reworked quantity contributes to accepted mass once at the qualifying gate. Carry held work and its accumulated burdens with the lot until acceptance or separate disposition. Segregate canceled work that has no causal link to completed orders, and reconcile it in site totals. | `de-cecco-pasta-epd-2026` |\n| `residue_fates` | rejected and recovered material | Identify each stream once by actual fate. Confirm quantity, condition, authorization and receiver with evidence before treating a material as a useful output. Keep useful handover in the customer ledger and apply any separately justified product allocation in the customer goods model. Attach actual treatment once for discarded material and grant no assumed substitution credit in the service. | `unsd-cpc3-2025`; `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 57
+          text: "# Toll extrusion and drying of bulk durum-semolina pasta"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19996
+              line: 321
+              column: 1
+            end:
+              offset: 20036
+              line: 321
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33146"
+      family: "validation"
+      span:
+        start:
+          offset: 33146
+          line: 363
+          column: 1
+        end:
+          offset: 34912
+          line: 372
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_release` | eligibility and product reference | Confirm retained customer title at intake and release, service fee, specified electrical drying and shape, contract conformity, actual release moisture and a positive net accepted mass copied from unique accepted events. Confirm the reference is the service output and check custody transfer separately. | `unsd-cpc3-2025`; `de-cecco-pasta-epd-2026` |\n| `validate_cohort_reconciliation` | mass and water closure | Check one cohort for the denominator and every applicable numerator. Validate weigh tare and compatible wet-basis moisture, openings and closings, physical transfers, evaporation and cleaning water separately. Require evidence for all material fates and investigate signed residuals beyond the site's supported tolerance. | `de-cecco-pasta-epd-2026`; `jrc-fdm-bref-2019` |\n| `validate_energy_and_rework` | drying, common loads and waste | Require measured drying electricity, a reconciled allocation from non-overlapping meter readings, traceable shared and standby loads, and documented responsibilities for each actual waste route. Check that internal rework generates no second intake or accepted output and no treatment link is repeated. | `jrc-fdm-bref-2019` |\n| `validate_native_links` | exchange data and downstream linkage | Check flow identity, unit compatibility, treatment destination or release compartment where relevant, and one downstream allocation of the conversion burden. Missing relevant data require investigation before claiming complete coverage. Record a zero only with evidence of monitored zero or demonstrated absence. | `unsd-cpc3-2025`; `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 57
+          text: "# Toll extrusion and drying of bulk durum-semolina pasta"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33146
+              line: 363
+              column: 1
+            end:
+              offset: 33168
+              line: 363
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "eligible_contract_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6006"
+      source_span:
+        start:
+          offset: 7301
+          line: 74
+          column: 1
+        end:
+          offset: 7686
+          line: 74
+          column: 386
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "included_line_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6006"
+      source_span:
+        start:
+          offset: 7687
+          line: 75
+          column: 1
+        end:
+          offset: 8072
+          line: 75
+          column: 386
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "custody_and_links"
+      identity_kind: "explicit"
+      unit_id: "normative_6006"
+      source_span:
+        start:
+          offset: 8073
+          line: 76
+          column: 1
+        end:
+          offset: 8507
+          line: 76
+          column: 435
+    - pointer: "/allocation_rules/0"
+      rule_id: "single_service_burden"
+      identity_kind: "explicit"
+      unit_id: "normative_19996"
+      source_span:
+        start:
+          offset: 20109
+          line: 325
+          column: 1
+        end:
+          offset: 20433
+          line: 325
+          column: 325
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_line_utilities"
+      identity_kind: "explicit"
+      unit_id: "normative_19996"
+      source_span:
+        start:
+          offset: 20434
+          line: 326
+          column: 1
+        end:
+          offset: 20932
+          line: 326
+          column: 499
+    - pointer: "/allocation_rules/2"
+      rule_id: "failed_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_19996"
+      source_span:
+        start:
+          offset: 20933
+          line: 327
+          column: 1
+        end:
+          offset: 21405
+          line: 327
+          column: 473
+    - pointer: "/allocation_rules/3"
+      rule_id: "residue_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_19996"
+      source_span:
+        start:
+          offset: 21406
+          line: 328
+          column: 1
+        end:
+          offset: 21896
+          line: 328
+          column: 491
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_release"
+      identity_kind: "explicit"
+      unit_id: "normative_33146"
+      source_span:
+        start:
+          offset: 33241
+          line: 367
+          column: 1
+        end:
+          offset: 33660
+          line: 367
+          column: 420
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_cohort_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_33146"
+      source_span:
+        start:
+          offset: 33661
+          line: 368
+          column: 1
+        end:
+          offset: 34095
+          line: 368
+          column: 435
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_energy_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_33146"
+      source_span:
+        start:
+          offset: 34096
+          line: 369
+          column: 1
+        end:
+          offset: 34488
+          line: 369
+          column: 393
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_native_links"
+      identity_kind: "explicit"
+      unit_id: "normative_33146"
+      source_span:
+        start:
+          offset: 34489
+          line: 370
+          column: 1
+        end:
+          offset: 34910
+          line: 370
+          column: 422
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6006"
+      source_span:
+        start:
+          offset: 6006
+          line: 59
+          column: 1
+        end:
+          offset: 6027
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6006"
+      source_span:
+        start:
+          offset: 6055
+          line: 63
+          column: 1
+        end:
+          offset: 7228
+          line: 70
+          column: 198
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19996"
+      source_span:
+        start:
+          offset: 19996
+          line: 321
+          column: 1
+        end:
+          offset: 20036
+          line: 321
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33146"
+      source_span:
+        start:
+          offset: 33146
+          line: 363
+          column: 1
+        end:
+          offset: 33168
+          line: 363
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9c3106a12d38e2d14385331fb002b0fa77bb2987d2e5b4ae46a5c163b41c97ef"
+  generated_content_sha256: "sha256:b6b3fd42ab06b00295f8136adfe13d8db48f5baa1e0922c848d2fa4f54c479fa"

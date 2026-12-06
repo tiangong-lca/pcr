@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-fabricated-metal-product-manufacturing-services-n-e-c
 title:
-  en-US: "Other fabricated metal product manufacturing services n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: "Workshop manufacture of flat mild-steel sign plates from customer-owned sheet"
+  zh-CN: "客供低碳钢板平面标牌车间制造服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,55 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88739"
     title: "Other fabricated metal product manufacturing services n.e.c."
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "Narrower service subset for separately paid fixed-workshop first manufacture of one new, complete, non-electrical, non-illuminated, bare flat mild-steel office or shop name or logo sign plate from traceable customer-owned sheet, with continuous customer title and documented first accepted handback. The canonical mapping in classifications/mappings/cpc-3.0-to-pcr.yaml owns accepted relationships and decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "The native reference property and unit group support Number of items and Item(s). A native paid mild-steel sign plate manufacturing service identity and its count-property compatibility are unconfirmed. Generic steel sheet or fabricated parts do not represent this service."
+  unresolved_quantity_evidence:
+    - "No single public project discloses the exact matched mild-steel order fee, retained legal title, initial conformance and physical handback. Require these records at the site for a qualifying job."
+    - "No transferable sign-service background rates or empirical foreground ranges were established. Collect matched order records and measures of steel, electricity, other actual inputs, rejects, residues, actual treatment, and evidenced direct emissions or remaining coverage gaps."
+  unresolved_inventory_flow_candidates:
+    - row_id: purchased_grid_electricity
+      candidate: "Purchased grid electricity"
+      rejection_reason: "A directly read United States grid flow has a specific geography, and a region-unspecified candidate is a synthetic demonstration. Verify the actual site's electricity geography, supply, voltage and compatible energy property before linking."
+    - row_id: purchased_nitrogen_gas
+      candidate: "Purchased nitrogen gas"
+      rejection_reason: "Retrieved elemental dinitrogen or liquid nitrogen identities do not establish the actual purchased gaseous product and compatible mass identity for this job."
+    - row_id: purchased_oxygen_gas
+      candidate: "Purchased oxygen gas"
+      rejection_reason: "Confirm the actual supplied gaseous grade, supply state and mass-compatible native product identity from the job records if used."
+    - row_id: dry_edge_abrasive_belt
+      candidate: "Abrasive belt for dry edge finishing"
+      rejection_reason: "A directly read belt candidate represents a specific production geography. Verify the actual belt specification and applicable mass-compatible supply identity if used."
+    - row_id: corrugated_box_for_handoff
+      candidate: "Corrugated fibreboard box"
+      rejection_reason: "The directly read packaging candidates describe a particular fibre mix or a simulated supplier. Match actual box specification and mass-compatible supply before linking."
+    - row_id: accepted_sign_fabrication_service
+      candidate: "Paid workshop manufacturing service for one accepted customer-owned mild-steel sign plate"
+      rejection_reason: "Resolve a native service product flow and count compatibility independently from the physical sign."
+    - row_id: accepted_sign_custody_return
+      candidate: "Accepted bare mild-steel office or shop sign plate"
+      rejection_reason: "Available generic sheet and metal-part candidates do not identify the completed uncoated sign article and its compatible mass property."
+    - row_id: rejected_sign_owner_return
+      candidate: "Nonconforming uncoated mild-steel sign plate returned to owner"
+      rejection_reason: "Verify a native physical plate identity in the owner-return state distinct from a conforming sign, generic steel or waste."
+    - row_id: captured_steel_workshop_dust
+      candidate: "Captured dry particulate from uncoated mild-steel fabrication"
+      rejection_reason: "The reviewed generic particulate waste candidate does not establish the actual workshop residue composition, collection source and treatment convention."
+    - row_id: spent_abrasive_belt_to_treatment
+      candidate: "Spent abrasive belt from dry edge finishing"
+      rejection_reason: "Verify the actual spent belt waste identity and receiving fate if the exchange occurs."

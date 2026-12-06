@@ -1,37 +1,113 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.luggage-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.luggage-manufacturing-services"
 title:
-  en-US: "Luggage manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Workshop manufacture of a hobo tote handbag from a customer-owned retired leather jacket"
+  zh-CN: "使用客户自有退役皮夹克在车间制作软式托特手提包的服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88232"
     title: "Luggage manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  classification_scope: "CPC 3.0 subclass 88232 applies Division 88 to luggage manufacturing services. ISIC Rev. 4 class 1512 includes handbag manufacture. This method covers separately evidenced paid manufacture of one complete ordinary hobo tote handbag from a customer-owned retired finished-leather jacket, with continued customer ownership and first accepted handback. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted edges and decision references."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "A native service flow covering this paid owner-jacket conversion and compatible with count of single-bag accepted jobs remains unverified. The completed handbag is a distinct physical transfer."
+  measurement_support:
+    status: "verified_retained_native_records"
+    source: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json"
+    source_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    flow_property_pointer: "/flowproperties/3"
+    flow_property_uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    unit_group_pointer: "/unitgroups/3"
+    unit_group_uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+    verified_chain: "Number of items links to Units of items. The native reference slot 0 is Item(s) at factor 1.0, represented by the PCR unit token item."
+  unresolved_quantity_evidence:
+    - "Public offer and customer account support the commercial route and received bag. Actual settled manufacturing charge, continuous legal title in the modeled jacket and finished handbag, lawful leather provenance, complete measurements and qualification of the accepted handback must come from each represented job."
+    - "No transferable numerical yield, loss, reuse fraction, consumption or direct release rate is available for the declared workshop route."
+    - "provider_preformed_carrying_handle needs the actual independently supplied handle and matching stock issue, unused returns, used count and fate."
+    - "provider_finished_leather_handle_stock needs the actual material grade and stock origin, weighed attributable net issue, retained amount and documented linked coverage."
+    - "waste_provider_handle_leather_trim needs a separately weighed terminal transfer and documented recipient, with no overlap with jacket leather or mixed rejects."
+  unresolved_flow_identities:
+    - row_id: "owner_leather_jacket"
+      name: "Customer-owned retired finished-leather jacket"
+      reason: "Actual finished-leather construction and compatible native customer-custody transfer flow remain unverified."
+    - row_id: "grid_electricity"
+      name: "Purchased grid electricity"
+      reason: "Grid region, actual supply profile and a compatible native electricity flow depend on the workshop and remain unverified."
+    - row_id: "polyester_twill_lining"
+      name: "Polyester twill lining"
+      reason: "Provider specification, actual polyester twill grade and compatible native input flow remain unverified."
+    - row_id: "brass_tooth_zipper"
+      name: "Brass-tooth zipper"
+      reason: "Verified zipper construction and compatible native component flow remain unverified."
+    - row_id: "polyester_sewing_thread"
+      name: "Polyester sewing thread"
+      reason: "Actual thread construction and compatible native component flow remain unverified."
+    - row_id: "corrugated_shipping_box"
+      name: "Corrugated paperboard box for workshop release"
+      reason: "Actual gate packing, board construction and compatible native input flow remain unverified."
+    - row_id: "reference_product"
+      name: "Paid workshop manufacture of a hobo tote handbag from a customer-owned retired leather jacket"
+      reason: "No native service flow compatible with the owner-jacket route and count of distinct accepted jobs has been verified."
+    - row_id: "finished_handbag_transfer"
+      name: "Completed customer-owned leather hobo tote handbag"
+      reason: "The accepted physical bag and its compatible native transfer identity remain unverified."
+    - row_id: "returned_leather_offcut"
+      name: "Customer-returned finished-leather offcut for reuse"
+      reason: "The actual offcut composition, reuse or retention status and compatible native transfer identity remain unverified."
+    - row_id: "waste_jacket_leather_trim"
+      name: "Discarded finished-leather jacket trim"
+      reason: "Actual material characterization, waste designation and compatible native waste flow remain unverified."
+    - row_id: "waste_polyester_lining"
+      name: "Discarded polyester lining fabric"
+      reason: "Actual waste lining subtype, discard status and compatible native waste flow remain unverified."
+    - row_id: "waste_steel_jacket_snap"
+      name: "Discarded steel jacket snap fastener"
+      reason: "Actual snap composition, waste designation and compatible native waste flow remain unverified."
+    - row_id: "waste_rejected_tote_assembly"
+      name: "Discarded inseparable leather tote assembly"
+      reason: "Actual rejected assembly construction, disposition and compatible native waste flow remain unverified."
+    - row_id: "provider_preformed_carrying_handle"
+      name: "Separately supplied preformed carrying handle"
+      reason: "Verify supplier model, construction, unit-as-item and compatible native component identity."
+    - row_id: "provider_finished_leather_handle_stock"
+      name: "Provider finished leather stock for a fabricated handle"
+      reason: "Verify actual provider grade, stock origin and compatible native finished-leather supply flow."
+    - row_id: "waste_provider_handle_leather_trim"
+      name: "Discarded trim from provider-supplied handle leather"
+      reason: "Verify actual separated provider-leather waste, material state and receiving route."
+updated_at_utc: "2026-12-04T20:12:10Z"

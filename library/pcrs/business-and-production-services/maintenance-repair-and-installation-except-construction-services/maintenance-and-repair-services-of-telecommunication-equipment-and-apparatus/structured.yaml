@@ -1,10 +1,960 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87153"
-  title: "Maintenance and repair services of telecommunication equipment and apparatus"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-telecommunication-equipment-and-apparatus"
+  classification_refs: "CPC 3.0 87153, narrower wired telephone repair subset (unsd-cpc3-telecom-repair-2025)"
+  covered_products: "Fee-based same-asset analog desk telephone bench repair for a confirmed physical handset or handset-to-base cord fault"
+  excluded_products: "Swap or resale, manufacturing or remanufacturing, cleaning alone, installation, line-side repair, other telephone technologies and broader telecommunications work"
+  representative_product: "Completed repair service for one qualifying customer's corded analog desk telephone with the same base returned and both voice directions verified"
+  production_route: "Fee and custody intake, fault classification, bench repair, voice acceptance and release, and authorized handoff of the same asset"
+  market_state: "Accepted local bench repair service delivered at authorized pickup or dispatch handoff"
+functional_unit:
+  what: "Completed local bench repair of the failed physical handset or handset-to-base cord of one customer-owned corded analog desk telephone"
+  how_much: "1 accepted bench repair service item with the same telephone base handed back"
+  how_well: "Both transmitted and received speech are actually checked on an isolated bench and accepted against the recorded work-order criterion for basic two-way voice. Record separate results for both directions, equipment and criterion, tester and decision."
+  how_long_or_cycle: "One service cycle from signed custody intake to the first valid accepted local bench release followed by authorized handoff. Include attributable diagnosis, any failed checks and rework before that release."
+  reference_flow_link: "completed_analog_bench_repair"
+system_boundary:
+  rules:
+    - rule_id: bound_paid_same_asset_cycle
+      applies_to: "Intake, repair and handoff"
+      rule: "Begin when the repairer accepts custody under a paid repair agreement. Include job-related diagnosis, bench work, test, setup, staging, rework and attributable provider packing through local transfer to the customer or an authorized recipient or carrier. Document the local release and the actual transfer separately. Customer travel, carriage before intake and onward carriage after the local handoff are outside this bench-service reference. Record actual known transport legs and responsibility separately so wider studies can add applicable carriage once."
+      source_ids:
+        - cortelco-analog-desk-and-support
+        - oldphoneworks-paid-repair
+        - ghgp-product-standard-2011
+    - rule_id: retain_same_route_attempts
+      applies_to: "Cohort and failed jobs"
+      rule: "Fix site, route and observation cuts before aggregating. Include all attributable work of same-route accepted and unsuccessful jobs that entered custody, including retests and failed attempts. Separate out-of-scope faults and routes using measured job attribution. Resolve carryover against job history and stock reconciliation before treating a cohort as closed."
+      source_ids:
+        - retrotel-desk-phone-repair
+        - ghgp-product-standard-2011
+    - rule_id: bound_residual_responsibility
+      applies_to: "Removed parts and rejected assets"
+      rule: "Track each removal to internal reuse, customer return, shipment to a supplier or actual waste destination. A failed whole telephone may only go to waste on documented owner authorization or equivalent documented authority. Attribute provider-responsible handling and link actual residual haulage and treatment once as supporting exchanges. Disclose which later transport and treatment the owner or another party models."
+      source_ids:
+        - cortelco-analog-desk-and-support
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "A used customer-owned conventional corded analog desk telephone with a recorded handset or handset-to-base cord symptom enters accepted repair custody at the local site. Subsequent diagnosis confirms that the fault fits this route."
+  starting_condition_role: "Customer asset in temporary custody with retained customer title. The incoming set is tracked as a physical transfer."
+  product_classification_scope: "Paid device repair for the identified fault through the same asset's accepted bench release and authorized handoff."
+  recursive_input_rule: "Record the received used asset and its return as custody. Do not model another instance of this service or a new handset assembly simply because the owner supplied a complete used telephone."
+  upstream_dataset_requirement: "Link verified purchased supply and actual treatment or haulage attributable to the service with compatible identities and properties, where the responsibility boundary includes them. The owner separately accounts for existing telephone history and out-of-gate use or travel."
+  disclosure: "Disclose ownership, site custody dates and gate, repair and voice check criteria, related rejected jobs and pre-handoff rework, actual utility and material coverage, and selected treatment and transport responsibility."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed corded analog desk telephone bench repair service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "paid agreement and retained customer title"
+    - "unique physical base asset ID and linked job ID"
+    - "make and model and conventional corded analog configuration"
+    - "received fault and confirmed handset or handset-to-base cord fault"
+    - "actual action and installed parts by type and provenance"
+    - "bench site and cohort dates"
+    - "isolated test setup ID and criteria"
+    - "observed transmit and receive results with decision and date"
+    - "first valid accepted release ID"
+    - "matched authorized same-asset handoff place and date"
+    - "removed part and reject dispositions"
+    - "declared responsibility for logistics and treatment"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_valid_releases
+    applies_to: "Accepted service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count a documented first valid accepted release once per repair episode and base ID after matching the authorized same-asset handoff. Withdraw a release invalidated before handoff. Merge pre-handoff returns to the bench into the original episode. Exclude open jobs, failed jobs and swapped units from the accepted count."
+  - id: measure_attributable_electricity
+    applies_to: "Bench, voice test equipment and attributable shop loads"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Retain measured kWh for synchronized intervals and their meter boundary. Convert to MJ only when required by the chosen dataset using 1 kWh = 3.6 MJ. Reconcile any direct, idle or allocated share with the parent reading."
+  - id: reconcile_part_counts_and_mass
+    applies_to: "Installed parts, removed parts and residuals"
+    required_property_ref:
+      name: "Number of items and mass"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Count the handset assembly and the handset-to-base cord independently. Count a bundled spare only by the identified contents actually issued, fitted or returned. Weigh residuals by stream using measured tare and net mass. Convert part counts to mass only with a measured matching specification and condition and documented sampling uncertainty."
+process_map:
+  - id: intake_custody
+    name: "Receiving and custody intake"
+    inclusion: "required"
+    inclusion_condition: "Each repair episode included in the cohort"
+    role: "Verify fee, ownership, asset and initial fault; reconcile custody intake"
+    quantitative_reference: "1 item reference flow"
+  - id: bench_repair
+    name: "Bench diagnosis, repair and voice test"
+    inclusion: "required"
+    inclusion_condition: "Each qualifying intake, including attributable failed attempts"
+    role: "Log actual work, fitted parts, measured bench loads, failed checks and retests"
+    quantitative_reference: "1 item reference flow"
+  - id: release_and_fates
+    name: "Acceptance, return and residual disposition"
+    inclusion: "required"
+    inclusion_condition: "Each closed custody and part-disposition record"
+    role: "Verify release and authorized handoff; track successful and failed asset transfers and separate part and waste streams"
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: intake_custody
+    label: "Receiving and custody intake"
+    inputs:
+      product:
+        - row_id: received_analog_telephone
+          role: "Received customer-owned corded analog desk telephone"
+          name: "Received customer-owned corded analog desk telephone"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count each qualifying physical base entering custody by its unique identifier, with handset and cord condition recorded. This is the movement of an existing customer asset."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cortelco-analog-desk-and-support
+                - unsd-cpc3-telecom-repair-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: bench_repair
+    label: "Bench diagnosis, repair and voice test"
+    inputs:
+      product:
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "When observed, reconcile bench, isolated voice test and attributable shop loads to the site supply. Include documented failed attempt and rework consumption."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: purchased_handset
+          role: "Purchased analog telephone handset assembly"
+          name: "Purchased analog telephone handset assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count actual provider-supplied handset assemblies consumed by the covered cohort, with specifications and provenance. Include assemblies consumed by failed attempts. Reconcile unused returns to inventory before normalization."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - retrotel-desk-phone-repair
+                - cortelco-analog-desk-and-support
+            ranges: []
+        - row_id: purchased_handset_cord
+          role: "Purchased analog telephone handset-to-base cord"
+          name: "Purchased analog telephone handset-to-base cord"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count only actual provider-supplied handset-to-base cords consumed. Record compatible specification and provenance. Do not book the wall-to-set line cord under this row."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - oldphoneworks-paid-repair
+                - cortelco-analog-desk-and-support
+            ranges: []
+        - row_id: owner_supplied_handset
+          role: "Customer-supplied analog telephone handset assembly"
+          name: "Customer-supplied analog telephone handset assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Track an actual customer-supplied spare handset separately by its specification and fate. Disclose the party responsible for upstream supply and keep it out of the provider-purchased total."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cortelco-analog-desk-and-support
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: owner_supplied_handset_cord
+          role: "Customer-supplied analog telephone handset-to-base cord"
+          name: "Customer-supplied analog telephone handset-to-base cord"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Track an actual customer-supplied spare handset cord separately by its specification and fate. Record its ownership and keep it out of the provider-purchased total."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cortelco-analog-desk-and-support
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: release_and_fates
+    label: "Acceptance, return and residual disposition"
+    inputs:
+      product:
+        - row_id: new_dispatch_carton
+          role: "New corrugated board dispatch carton"
+          name: "New corrugated board dispatch carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If the repairer consumes a new corrugated carton before the local handoff, account for its actual net material quantity and retain dispatch evidence. Disclose reuse of incoming packaging separately."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: responsible_residual_road_haul
+          role: "Purchased road freight for separately billed repair residual haulage"
+          name: "Purchased road freight for separately billed repair residual haulage"
+          flow_type: "product"
+          property_unit: "Transport work / t·km"
+          description: "If this service purchases a separately modeled road freight leg for its residuals, retain actual mode, load share and route. If already included in the treatment dataset, do not add a duplicate freight link."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_analog_bench_repair
+          role: "Completed corded analog desk telephone bench repair service"
+          name: "Completed corded analog desk telephone bench repair service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one completed paid repair for the first valid accepted local bench release with observed passes in both voice directions and the matched authorized same-base handoff."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-telecom-repair-2025
+                - retrotel-desk-phone-repair
+            ranges: []
+        - row_id: accepted_telephone_custody_out
+          role: "Repaired customer-owned corded analog desk telephone"
+          name: "Repaired customer-owned corded analog desk telephone"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the physical handoff of the same repaired base with working handset and cord. Use this row for custody, with the repair accounted for through the service reference."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - oldphoneworks-paid-repair
+                - cortelco-analog-desk-and-support
+            ranges: []
+        - row_id: unresolved_telephone_custody_out
+          role: "Unrepaired customer-owned corded analog desk telephone"
+          name: "Unrepaired customer-owned corded analog desk telephone"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "If returned unrepaired, record this separate custody outcome by base ID and authorized recipient, with no accepted service unit for that asset. Keep its attributable in-scope diagnosis and attempts in the cohort."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cortelco-analog-desk-and-support
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: removed_handset_return
+          role: "Removed analog telephone handset assembly returned as an article"
+          name: "Removed analog telephone handset assembly returned as an article"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Track an actual return to the customer or a supplier, with the recipient, condition, purpose and transfer documented. A collection or take-back for waste treatment is reported as waste instead."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: removed_handset_cord_return
+          role: "Removed analog telephone handset-to-base cord returned as an article"
+          name: "Removed analog telephone handset-to-base cord returned as an article"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Track a removed cord actually returned as property, with its condition and purpose. Keep internal reuse and waste receipts distinct."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        - row_id: discarded_handset
+          role: "Discarded analog telephone handset assembly"
+          name: "Discarded analog telephone handset assembly"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the handset assemblies actually sent to waste management as a separate stream and record the receiving facility and route. Include failed replacement parts if discarded; exclude parts enclosed in a discarded whole phone."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: discarded_handset_cord
+          role: "Discarded analog telephone handset-to-base cord"
+          name: "Discarded analog telephone handset-to-base cord"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separately discarded handset cords and document the actual destination. Keep intact cords still in customer custody or on an intact discarded telephone out of this waste quantity."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: discarded_intact_telephone
+          role: "Discarded intact corded analog desk telephone"
+          name: "Discarded intact corded analog desk telephone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If an unrepaired unit is authorized for disposal as a whole asset, weigh the physical unit as actually transferred and document the recipient. Only separately removed parts independently transferred as waste use the separate part rows."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cortelco-analog-desk-and-support
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_measured_shared_load
+    applies_to: "Workstation, shared test equipment and attributable shop utilities"
+    rule: "Separate loads using direct submetering or matched direct job records first. Allocate the remaining measured load over the same observation interval using a defensible physical driver, such as measured equipment power by state times recorded job-associated duration. Include attributable setup and standby, separate unrelated loads, and reconcile direct and allocated shares to the parent reading with uncertainty disclosed."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: carry_service_burdens_once
+    applies_to: "Service, same asset and provider-installed parts"
+    rule: "Carry bench work and attributable rejects, rework and provider-responsible treatment on the service. Keep the physical incoming and outgoing asset in custody records. Link the service once in the customer model. If replacement parts are already included in the service, retain their physical details without a second supply link in that model."
+    source_ids:
+      - unsd-cpc3-telecom-repair-2025
+      - ghgp-product-standard-2011
+  - rule_id: assign_actual_part_fate
+    applies_to: "Removed items, failed parts and scrap"
+    rule: "Keep returns and internal reuse on separate disposition records. Track any recovered part put back into stock as an internal movement until an external transfer actually occurs. Treat waste according to actual custody and destination. Apply and disclose the wider study's applicable recovery or multifunctionality method when a recovered material is genuinely marketed. Grant no automatic avoided-new-phone, avoided-part or recycling credit."
+    source_ids:
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody_jobs
+      process_id: "intake_custody"
+      flow_role: "Scope and custody ledger"
+      record_type: "Order, fee agreement, intake and stock records"
+      raw_fields: "Site and job ID, asset serial or affixed unique tag, make and model, analog and corded condition, initial fault, owner and authority, intake and transfer dates, opening and closing custody"
+      collection_method: "Verify agreement and record the same durable base identifier at receipt and handoff. Reconcile each custody episode and preserve cross-period work records."
+      unit: "item, date"
+      frequency: "Each intake, status change and handoff"
+      temporal_coverage: "Fixed cohort and any matched carryover"
+      site_scope: "Receiving and dispatch points"
+      aggregation_rule: "Match jobs and physical assets; report observations per reference flow"
+      quality_evidence: "Traceable fee and title evidence, intake ticket and signed custody records"
+    - protocol_id: cp_actions_and_acceptance
+      process_id: "bench_repair"
+      flow_role: "Diagnosis, failed checks, rework and outcome"
+      record_type: "Technician traveler and inspection record"
+      raw_fields: "Job and base ID, confirmed physical fault, repair actions, attempt timestamps, parts issued and withdrawn, isolated bench equipment ID, stated criterion, transmit and receive results, tester, release, later hold or reopening, dispatch receipt"
+      collection_method: "Record each attempt and separate observed voice results. Bind only the first valid accepted release and authorized same-asset handoff to one completed repair."
+      unit: "item, attempt, min"
+      frequency: "Each attempt, check, release and handoff"
+      temporal_coverage: "All closed same-route jobs and matched pre-release attempts"
+      site_scope: "Covered diagnostic and repair benches and local handoff"
+      aggregation_rule: "Track accepted unique release count and report attributable attempt and time totals per reference flow"
+      quality_evidence: "Signed check and release, result history, disposition and matched handoff"
+    - protocol_id: cp_power_and_utilities
+      process_id: "bench_repair"
+      flow_role: "Measured bench and ancillary utilities"
+      record_type: "Meter, interval and job-time records"
+      raw_fields: "Meter and device IDs, parent and submeter intervals, source and supply type, kWh, equipment state and power, run and standby time, job shares, other actual utility readings and units"
+      collection_method: "Log synchronized readings and direct job activity. Use measured state-based drivers for residual shared load and identify setup, standby, failed tests and rework. Reconcile loads to the supplying interval."
+      unit: "kWh, kW, h; actual other meter units"
+      frequency: "Each interval and attributable work event"
+      temporal_coverage: "All included cohort activity, with explicit overlap reconciliation"
+      site_scope: "Bench, test stations and attributable shared facility loads"
+      aggregation_rule: "Divide reconciled utility totals by the accepted count for the same cohort"
+      quality_evidence: "Meter calibration or verification, wiring and meter coverage, bills and attribution worksheet"
+    - protocol_id: cp_part_movements
+      process_id: "bench_repair"
+      flow_role: "Part issue, fit, removal and return"
+      record_type: "Parts issue, repair traveler, stock and fate records"
+      raw_fields: "Job ID, handset or cord specification and provenance, event ID, opening and closing stock and WIP, issues, attempts, fitted and removed pieces, intact and damaged condition, returns and reuse"
+      collection_method: "Reconcile actual operator and owner issues by part and event. Follow a failed replacement that is removed during rework to its own disposition. Separate unopened returns, occupied WIP and loose parts."
+      unit: "item, kg when weighed"
+      frequency: "Each stock cut, issue, fit, removal or transfer"
+      temporal_coverage: "Same closed jobs including rework and matched stores"
+      site_scope: "Bench, stock and authorized custody transfers"
+      aggregation_rule: "Sum attributable purchased inputs and distinguish customer property and internal movements before dividing by the reference count"
+      quality_evidence: "Parts invoices and specs, issue/return records, stock audit and inspection traveler"
+    - protocol_id: cp_residual_and_transport
+      process_id: "release_and_fates"
+      flow_role: "Residual, packing and transport evidence"
+      record_type: "Dispatch ticket, weights and provider receipt"
+      raw_fields: "Job and asset or part IDs, waste stream, tare and net mass, owner approval for disposal, internal reuse or recipient, actual packaging materials and quantity, carrier leg, mode, origin and destination, distance, transported mass, transport and treatment responsibility"
+      collection_method: "Segregate and weigh actual streams using verified scales. Match provider receipts or documented internal fate. Retain actual provider transport activity and separate customer or post-handoff legs."
+      unit: "item, kg, km, t·km"
+      frequency: "Each packaging issue, waste transfer and transport leg"
+      temporal_coverage: "Same cohort and matched subsequent residual receipts"
+      site_scope: "Site handoff and responsible downstream residual providers"
+      aggregation_rule: "Reconcile parts and whole units without overlap; normalize responsible exchanges per reference flow and disclose separately scoped legs"
+      quality_evidence: "Authorization, scale checks, transfer and treatment records, shipment manifest and distance evidence"
+  calculation_rules:
+    - id: normalize_completed_repairs
+      applies_to: "Service and attributable exchange totals"
+      rule: "Define N as the number of unique job and base pairs with a valid two-direction voice acceptance and a matched authorized same-asset handoff in the closed cohort. For each attributable exchange, divide the matched cohort total by N. Include same-route unsuccessful jobs and all pre-handoff rework in the numerator. For N = 0, retain activity totals and withhold the normalized result."
+      inputs:
+        - "Closed job ledger"
+        - "valid acceptance and handoff pairs"
+        - "attributable exchange totals"
+      output: "Amount of each exchange per 1 item of accepted service"
+      source_ids:
+        - retrotel-desk-phone-repair
+        - ghgp-product-standard-2011
+    - id: reconcile_custody_and_parts
+      applies_to: "Asset custody and part inventory"
+      rule: "Match each intake plus opening custody to one final handoff, authorized disposition or closing custody. For each part type and ownership, reconcile opening stock and WIP plus receipts to closing stock and WIP, part contents in returned or disposed sets, unused returns and other documented outputs. Record removal and reissue as internal movements. Prevent counting embedded pieces as separately discarded parts. Explain any differences."
+      inputs:
+        - "Asset and part counts"
+        - "job events"
+        - "custody and ownership records"
+        - "treatment or return receipts"
+      output: "Asset and part count reconciliation with specific external quantities and signed differences"
+      source_ids:
+        - oldphoneworks-paid-repair
+        - ghgp-product-standard-2011
+    - id: reconcile_metered_activity
+      applies_to: "Utility activity and parent intervals"
+      rule: "Sum direct measured activity and evidenced residual shares by interval after eliminating overlap. Attribute only the documented cohort share. Compare categorized shares including unrelated and unassigned loads to the parent reading. Report any unexplained residual. Convert only on a compatible measured basis."
+      inputs:
+        - "Parent readings"
+        - "non-overlapping direct readings"
+        - "timing and physical attribution evidence"
+      output: "Cohort electricity and other utility totals, meter reconciliation and allocation coverage"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: quantify_residual_transport
+      applies_to: "Provider-responsible residual haulage"
+      rule: "For each applicable evidenced road freight leg, multiply attributable tonnes carried by recorded kilometres if that basis fits the provider dataset. Retain actual dispatch or carrier activity instead when its documented dataset uses a different basis. Disclose shared loads, allocation driver and treatment links."
+      inputs:
+        - "Weight and tare"
+        - "leg and responsibility records"
+        - "mode and provider basis"
+      output: "Attributable residual haulage and destination-specific treatment amounts per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: quality_scope_and_release
+      applies_to: "Applicability and release"
+      requirement: "Require the retained ownership agreement, qualifying fault and work, unique traceable base identity, both voice results and actual authorized handoff. Treat a missing result, warranty replacement or a broken identity chain as insufficient for acceptance."
+      evidence: "Job traveler, criteria and test record, acceptance evidence and custody record"
+    - id: quality_matching_and_coverage
+      applies_to: "Same-cohort numerator and denominator"
+      requirement: "Match jobs and operating intervals to the declared site, route and cohort. Reconcile opening and closing stock and custody. Quantify observation coverage, failed jobs, partial records, documented absences and unresolved activity. Use tolerances justified by measured uncertainty instead of a default band."
+      evidence: "Cohort and stock reconciliation, meter checks, part receipts and residual tickets"
+    - id: quality_provider_compatibility
+      applies_to: "Dataset links and actual fates"
+      requirement: "Verify product or waste identity, amount property, native units, geography, period, technology and documented receiving provider before linking. Keep gaps for unverified identities, quantities and destinations explicit and withhold claims of complete coverage."
+      evidence: "Native flow and provider evidence, carrier and treatment receipts, quantity uncertainty record"
+validation_rules:
+  - rule_id: validate_same_asset_and_voice
+    applies_to: "Service reference and authorized return"
+    rule: "Require a paid desk-phone repair, a confirmed handset or handset-to-base cord fault, genuine restoration, matching base ID and a valid release with both observed voice results and an authorized handoff. Require one positive item reference and reconcile duplicate, withdrawn and failed releases. Exclude substitute sets."
+    source_ids:
+      - unsd-cpc3-telecom-repair-2025
+      - retrotel-desk-phone-repair
+      - cortelco-analog-desk-and-support
+  - rule_id: validate_attribution_and_no_duplicate_links
+    applies_to: "Cohort, measured loads and downstream links"
+    rule: "Check that accepted outcomes and the activity totals use the same cohort, including unsuccessful same-route work and all attributable pre-handoff rework. Check electricity interval, overlap and unit conversion. Check that the service, embedded part supply, responsible transport and treatment are counted once across the study. Report material unmeasured or unreconciled amounts as incomplete."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: validate_fates_and_identities
+    applies_to: "Customer returns, discarded assets, parts and treatment"
+    rule: "Reconcile fate by actual ownership, part or asset tag and recipient. Verify disposal authorization for whole assets. Check that component outputs do not duplicate contents of a whole-unit disposal. Confirm each linked provider, flow and unit basis before use and preserve unknown amounts or destinations as gaps."
+    source_ids:
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Site- and cohort-specific gate-to-gate unit process for paid same-asset analog desk telephone bench repair"
+  downstream_use: "Secondary dataset for matching repair events in a customer asset model, linked once per matching accepted service item. Add out-of-boundary stages as separately evidenced."
+  allowed_use: "Same qualifying physical fault, conventional corded analog configuration and comparable bench route, acceptance criteria and service boundary"
+  excluded_use: "Newly manufactured or remanufactured telephone, exchange program, feature or service-life certification, avoided purchase, fixed line repair, network service or full device life cycle"
+  required_metadata: "Reference qualifiers, ownership and chain of custody, release definition, cohort dates and acceptance outcomes, observed repair actions, purchased inputs, utilities and provider responsibility"
+  required_quality_disclosure: "Measurement completeness and uncertainty, rework and unsuccessful work coverage, unresolved flow identity and quantity gaps, case mix, allocation, residual destinations and model linkage"
+  update_trigger: "Changed device or qualifying fault, repair or acceptance route, custody or handoff, utility supply, parts or residual disposition, allocation driver or included transport responsibility"
+data_sources:
+  - id: "unsd-cpc3-telecom-repair-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, p. 468](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=468)"
+    used_for: "Wired telephone repair within the broader telecommunications-equipment repair subclass"
+  - id: "oldphoneworks-paid-repair"
+    type: "handbook"
+    reference: "[Oldphoneworks, Repair + Upgrade Services, More Details](https://oldphoneworks.com/pages/repair-and-upgrade-services)"
+    used_for: "The repairer describes advance quotes for parts and labour, symptom reporting, return authorization, holding and returning customer equipment, and a limited warranty on replacement parts and labour. Its service list includes cord replacement. Verify asset identity, work performed, exact parts and acceptance results from the subject site records."
+  - id: "retrotel-desk-phone-repair"
+    type: "handbook"
+    reference: "[Retrotel, Repair and Services, Desk Phones](https://retrotel.com/repair/)"
+    used_for: "Independent service provider corroborates diagnosis, correction and test of desk-phone cord and handset-related symptoms. The provider also offers equipment replacement, which requires a different scope."
+  - id: "cortelco-analog-desk-and-support"
+    type: "handbook"
+    reference: "[Cortelco, 2500/2554 Brochure, desk model 2500](https://www.cortelco.com/pdf/2500_2554_brochure.pdf) and [Cortelco Support, repair returns and analog compatibility](https://www.cortelco.com/support.php)"
+    used_for: "Manufacturer evidence distinguishes corded desk product architecture, paid repair intake and possible exchange alternatives. Same-asset custody and release are verified at the subject site."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable process boundaries, primary activity records, data quality, physical subdivision and allocation principles. Supplies no telephone-repair amounts or site-specific factors."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d925a0e2329c3c9b5484dc4b86c8bda3e67fdc04bbf5984de30c3f6ea5ccada3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6601"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6601
+          line: 57
+          column: 1
+        end:
+          offset: 9851
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A used customer-owned conventional corded analog desk telephone with a recorded handset or handset-to-base cord symptom enters accepted repair custody at the local site. Subsequent diagnosis confirms that the fault fits this route. |\n| starting_condition_role | Customer asset in temporary custody with retained customer title. The incoming set is tracked as a physical transfer. |\n| product_classification_scope | Paid device repair for the identified fault through the same asset's accepted bench release and authorized handoff. |\n| recursive_input_rule | Record the received used asset and its return as custody. Do not model another instance of this service or a new handset assembly simply because the owner supplied a complete used telephone. |\n| upstream_dataset_requirement | Link verified purchased supply and actual treatment or haulage attributable to the service with compatible identities and properties, where the responsibility boundary includes them. The owner separately accounts for existing telephone history and out-of-gate use or travel. |\n| disclosure | Disclose ownership, site custody dates and gate, repair and voice check criteria, related rejected jobs and pre-handoff rework, actual utility and material coverage, and selected treatment and transport responsibility. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_paid_same_asset_cycle` | Intake, repair and handoff | Begin when the repairer accepts custody under a paid repair agreement. Include job-related diagnosis, bench work, test, setup, staging, rework and attributable provider packing through local transfer to the customer or an authorized recipient or carrier. Document the local release and the actual transfer separately. Customer travel, carriage before intake and onward carriage after the local handoff are outside this bench-service reference. Record actual known transport legs and responsibility separately so wider studies can add applicable carriage once. | `cortelco-analog-desk-and-support`; `oldphoneworks-paid-repair`; `ghgp-product-standard-2011` |\n| `retain_same_route_attempts` | Cohort and failed jobs | Fix site, route and observation cuts before aggregating. Include all attributable work of same-route accepted and unsuccessful jobs that entered custody, including retests and failed attempts. Separate out-of-scope faults and routes using measured job attribution. Resolve carryover against job history and stock reconciliation before treating a cohort as closed. | `retrotel-desk-phone-repair`; `ghgp-product-standard-2011` |\n| `bound_residual_responsibility` | Removed parts and rejected assets | Track each removal to internal reuse, customer return, shipment to a supplier or actual waste destination. A failed whole telephone may only go to waste on documented owner authorization or equivalent documented authority. Attribute provider-responsible handling and link actual residual haulage and treatment once as supporting exchanges. Disclose which later transport and treatment the owner or another party models. | `cortelco-analog-desk-and-support`; `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 316
+              line: 8
+              column: 63
+          text: "# Bench repair of customer-owned corded analog desk telephones"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6601
+              line: 57
+              column: 1
+            end:
+              offset: 6622
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23907"
+      family: "allocation"
+      span:
+        start:
+          offset: 23907
+          line: 336
+          column: 1
+        end:
+          offset: 25623
+          line: 344
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_measured_shared_load` | Workstation, shared test equipment and attributable shop utilities | Separate loads using direct submetering or matched direct job records first. Allocate the remaining measured load over the same observation interval using a defensible physical driver, such as measured equipment power by state times recorded job-associated duration. Include attributable setup and standby, separate unrelated loads, and reconcile direct and allocated shares to the parent reading with uncertainty disclosed. | `ghgp-product-standard-2011` |\n| `carry_service_burdens_once` | Service, same asset and provider-installed parts | Carry bench work and attributable rejects, rework and provider-responsible treatment on the service. Keep the physical incoming and outgoing asset in custody records. Link the service once in the customer model. If replacement parts are already included in the service, retain their physical details without a second supply link in that model. | `unsd-cpc3-telecom-repair-2025`; `ghgp-product-standard-2011` |\n| `assign_actual_part_fate` | Removed items, failed parts and scrap | Keep returns and internal reuse on separate disposition records. Track any recovered part put back into stock as an internal movement until an external transfer actually occurs. Treat waste according to actual custody and destination. Apply and disclose the wider study's applicable recovery or multifunctionality method when a recovered material is genuinely marketed. Grant no automatic avoided-new-phone, avoided-part or recycling credit. | `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 316
+              line: 8
+              column: 63
+          text: "# Bench repair of customer-owned corded analog desk telephones"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23907
+              line: 336
+              column: 1
+            end:
+              offset: 23947
+              line: 336
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34970"
+      family: "validation"
+      span:
+        start:
+          offset: 34970
+          line: 375
+          column: 1
+        end:
+          offset: 36529
+          line: 383
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_same_asset_and_voice` | Service reference and authorized return | Require a paid desk-phone repair, a confirmed handset or handset-to-base cord fault, genuine restoration, matching base ID and a valid release with both observed voice results and an authorized handoff. Require one positive item reference and reconcile duplicate, withdrawn and failed releases. Exclude substitute sets. | `unsd-cpc3-telecom-repair-2025`; `retrotel-desk-phone-repair`; `cortelco-analog-desk-and-support` |\n| `validate_attribution_and_no_duplicate_links` | Cohort, measured loads and downstream links | Check that accepted outcomes and the activity totals use the same cohort, including unsuccessful same-route work and all attributable pre-handoff rework. Check electricity interval, overlap and unit conversion. Check that the service, embedded part supply, responsible transport and treatment are counted once across the study. Report material unmeasured or unreconciled amounts as incomplete. | `ghgp-product-standard-2011` |\n| `validate_fates_and_identities` | Customer returns, discarded assets, parts and treatment | Reconcile fate by actual ownership, part or asset tag and recipient. Verify disposal authorization for whole assets. Check that component outputs do not duplicate contents of a whole-unit disposal. Confirm each linked provider, flow and unit basis before use and preserve unknown amounts or destinations as gaps. | `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 8
+              column: 1
+            end:
+              offset: 316
+              line: 8
+              column: 63
+          text: "# Bench repair of customer-owned corded analog desk telephones"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34970
+              line: 375
+              column: 1
+            end:
+              offset: 34992
+              line: 375
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_paid_same_asset_cycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 8083
+          line: 72
+          column: 1
+        end:
+          offset: 8803
+          line: 72
+          column: 721
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "retain_same_route_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 8804
+          line: 73
+          column: 1
+        end:
+          offset: 9288
+          line: 73
+          column: 485
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_residual_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 9289
+          line: 74
+          column: 1
+        end:
+          offset: 9849
+          line: 74
+          column: 561
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_measured_shared_load"
+      identity_kind: "explicit"
+      unit_id: "normative_23907"
+      source_span:
+        start:
+          offset: 24020
+          line: 340
+          column: 1
+        end:
+          offset: 24582
+          line: 340
+          column: 563
+    - pointer: "/allocation_rules/1"
+      rule_id: "carry_service_burdens_once"
+      identity_kind: "explicit"
+      unit_id: "normative_23907"
+      source_span:
+        start:
+          offset: 24583
+          line: 341
+          column: 1
+        end:
+          offset: 25076
+          line: 341
+          column: 494
+    - pointer: "/allocation_rules/2"
+      rule_id: "assign_actual_part_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_23907"
+      source_span:
+        start:
+          offset: 25077
+          line: 342
+          column: 1
+        end:
+          offset: 25621
+          line: 342
+          column: 545
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_same_asset_and_voice"
+      identity_kind: "explicit"
+      unit_id: "normative_34970"
+      source_span:
+        start:
+          offset: 35065
+          line: 379
+          column: 1
+        end:
+          offset: 35564
+          line: 379
+          column: 500
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_attribution_and_no_duplicate_links"
+      identity_kind: "explicit"
+      unit_id: "normative_34970"
+      source_span:
+        start:
+          offset: 35565
+          line: 380
+          column: 1
+        end:
+          offset: 36087
+          line: 380
+          column: 523
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_fates_and_identities"
+      identity_kind: "explicit"
+      unit_id: "normative_34970"
+      source_span:
+        start:
+          offset: 36088
+          line: 381
+          column: 1
+        end:
+          offset: 36527
+          line: 381
+          column: 440
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 6601
+          line: 57
+          column: 1
+        end:
+          offset: 6622
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6601"
+      source_span:
+        start:
+          offset: 6650
+          line: 61
+          column: 1
+        end:
+          offset: 8010
+          line: 68
+          column: 236
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23907"
+      source_span:
+        start:
+          offset: 23907
+          line: 336
+          column: 1
+        end:
+          offset: 23947
+          line: 336
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34970"
+      source_span:
+        start:
+          offset: 34970
+          line: 375
+          column: 1
+        end:
+          offset: 34992
+          line: 375
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d925a0e2329c3c9b5484dc4b86c8bda3e67fdc04bbf5984de30c3f6ea5ccada3"
+  generated_content_sha256: "sha256:10134b86be383a72ba03415fb594820c1d9457146860cb2bf8246284ce1d3572"

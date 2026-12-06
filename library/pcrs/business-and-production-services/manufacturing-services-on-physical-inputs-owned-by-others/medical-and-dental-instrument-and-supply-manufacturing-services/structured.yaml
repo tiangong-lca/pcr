@@ -1,10 +1,936 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88907"
-  title: "Medical and dental instrument and supply manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.medical-and-dental-instrument-and-supply-manufacturing-services"
+  classification_refs: "CPC 3.0 Medical and dental instrument and supply manufacturing services, narrower. Consult the canonical mapping for its acceptance decision."
+  covered_products: "Independently charged laboratory completion of one newly manufactured fixed hybrid denture for a single arch, on a new titanium support bar under continuous principal ownership."
+  excluded_products: "Own-account physical goods, other dental goods and lab routes, design-only services, try-ins, existing-article repair, clinical services, electromedical manufacturing and separately charged offsite activities."
+  representative_product: "First accepted laboratory service for one new single-arch bar-supported hybrid denture."
+  production_route: "Principal-owned physical bar intake, attributable laboratory work and supports, first accepted handback of the completed prosthetic article."
+  market_state: "Completed workshop service with a documented, separately identifiable charge, lab release and principal acceptance tied to handback."
+functional_unit:
+  what: "Deliver laboratory completion of a new hybrid denture on the principal's physically supplied titanium bar."
+  how_much: "Completion service for exactly one first-accepted single-arch article. Two eligible arches are counted separately by their individual release and acceptance records, even if their commercial order is shared."
+  how_well: "The complete article matches the commissioned configuration and bar identity, has workshop release clearance, and has a recorded first acceptance with no unresolved material reservation on that handback."
+  how_long_or_cycle: "One laboratory service cycle from qualifying physical receipt to first accepted handback, including attributable attempts and in-gate rework."
+  reference_flow_link: "hybrid_denture_service"
+system_boundary:
+  rules:
+    - rule_id: b_eligibility
+      applies_to: "actual commissioned job"
+      rule: "Require linked records for physical delivery and titanium identity of a new principal-owned structural bar, continuous title including the completed article, and an actual separately identifiable workshop charge. With absent or conflicting ownership, fee or component evidence, withhold the service classification for the job."
+      source_ids:
+        - unsd-cpc3-2025
+        - avadent-pricelist-2023
+    - rule_id: b_gate
+      applies_to: "hybrid_denture_service"
+      rule: "Include attributable intake and custody, laboratory completion, supporting electricity and materials, inspection and packaging through first accepted handback. Where clearance, physical handback and first acceptance are logged separately, match all three to the same completed unit. Count an authorised carrier pickup as physical handback only when matched to subsequent documented acceptance of the same released unit. Require more than a transport label or early design approval. Exclude subsequent transport, clinical activity and post-acceptance work from the shop boundary."
+      source_ids:
+        - avadent-pricelist-2023
+        - avadent-hybrid-dispatch
+        - eu-pef-2021
+    - rule_id: b_stock
+      applies_to: "stock and work in process"
+      rule: "Keep open, unaccepted and in-gate rework states tied to their job keys and carry their stock and attributable burdens until final documented disposition. Keep final rejects, unused returns and accepted articles separately reconciled."
+      source_ids:
+        - eu-pef-2021
+    - rule_id: b_residual
+      applies_to: "workshop residuals and releases"
+      rule: "Record captured material, offsite waste transfer and direct environmental releases according to observed physical route. Put external treatment beyond the workshop gate and use its verified destination. If an exchange occurs, add an atomic row for that specific substance or commodity."
+      source_ids:
+        - eu-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Workshop receipt of a new, separately identified titanium support bar physically furnished and continuously owned by the commissioning organisation under an identifiable laboratory service order."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower than medical and dental instrument and supply manufacturing services, limited to a new single-arch hybrid denture on a continuously principal-owned titanium bar and the specified service gate."
+  recursive_input_rule: "Keep the bar and other supplied goods as identified goods inputs and distinguish them from the service. Internal work in process and pre-acceptance rework stay within the cohort. Using the service as an input to itself would duplicate the conversion."
+  upstream_dataset_requirement: "In a linked product study, attach the actual upstream bar and inbound freight, supplier utilities and consumed materials, and evidenced offsite waste management once. Preserve paired custody exchanges and their upstream responsibility when combining the service and principal ledgers."
+  disclosure: "Declare the shop, arch stratum, cohort basis, order and title evidence, gate, transfer records, utility attribution, stock and work-in-process reconciliation, and release and waste destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract laboratory completion service for a new hybrid denture on a customer-owned bar"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "workshop and reporting period"
+    - "route and upper or lower single-arch configuration"
+    - "non-identifying order/component/output keys"
+    - "physical bar receipt and material evidence"
+    - "continuous title and finished-article disposition"
+    - "independent service charge"
+    - "lab release and physical handback and acceptance evidence"
+    - "cohort and rework scope"
+    - "exchange properties and control coverage and residual destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Use one item per unique completed single-arch article at first accepted handback. Keep upper and lower arches in separate study strata. Use the acceptance and custody records to exclude repeat release events, rejected pieces and open work from the count."
+  - id: net_physical_mass
+    applies_to: "physical custody, material issue and residual records"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record independently weighed net masses at their observed states using traceable scales and actual tare. Convert measured grams to kilograms by dividing by 1000. Use the component and accepted-article masses separately."
+  - id: site_energy
+    applies_to: "grid_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve meter basis, time interval and any attribution records. Convert kWh to MJ only if required by the selected model unit and multiply the measured kWh by 3.6."
+  - id: matched_cohort
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared exchange property"
+      uuid: ""
+    required_unit: "Declared exchange unit"
+    rule: "Divide each attributed cohort amount by the positive first-accepted count N once. Follow the same lot and scope for both numerator and denominator."
+process_map:
+  - id: hybrid_denture_lab
+    name: "Contract laboratory completion and accepted handback"
+    inclusion: "required"
+    inclusion_condition: "Qualifying title and charge at one declared site and job cohort, with matched custody, work, inspection and documented accepted handback."
+    role: "foreground"
+    quantitative_reference: "hybrid_denture_service"
+process_inventory:
+  - id: hybrid_denture_lab
+    label: "Contract laboratory completion and accepted handback"
+    inputs:
+      product:
+        - row_id: bar_in
+          role: "Principal-owned titanium support bar"
+          name: "Principal-owned titanium support bar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use net received mass matched to the physical component key. Track unused returns, accepted incorporation and other dispositions separately."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - avadent-pricelist-2023
+            ranges: []
+        - row_id: pmma_blank
+          role: "Prepolymerized polymethyl methacrylate blank"
+          name: "Prepolymerized polymethyl methacrylate blank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when site issue records identify this feedstock. Track issues by lot and distinguish reusable closing stock from discarded material."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - avadent-fixed-hybrids
+                - eu-pef-2021
+            ranges: []
+        - row_id: grid_power
+          role: "Grid electricity supplied to the workshop"
+          name: "Grid electricity supplied to the workshop"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured grid electricity for included work and evidenced causal shares of electrical support. Document the purchased supply and meter boundary."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: polyethylene_bag
+          role: "Polyethylene dispatch bag"
+          name: "Polyethylene dispatch bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When present, count the measured net mass issued with completed units or attributable pre-gate work. Preserve job linkage and exclude returned reusable stocks from consumption."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: hybrid_denture_service
+          role: "Contract laboratory completion service for a new hybrid denture on a customer-owned bar"
+          name: "Contract laboratory completion service for a new hybrid denture on a customer-owned bar"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the first accepted handback of the finished single-arch unit. The separately weighed article is recorded in the custody exchange."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - avadent-pricelist-2023
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "method_formula"
+                source_ids:
+                  - avadent-pricelist-2023
+                  - eu-pef-2021
+        - row_id: accepted_article_return
+          role: "Accepted bar-supported hybrid denture returned to its owner"
+          name: "Accepted bar-supported hybrid denture returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use measured net article mass including the retained bar. Exclude dispatch packaging and count no additional laboratory product sale."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - avadent-hybrid-dispatch
+            ranges: []
+        - row_id: unused_bar_return
+          role: "Unused titanium support bar returned to its owner"
+          name: "Unused titanium support bar returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track only documented net mass and intact identity of the unused bar returned for reuse. Keep the custody outlet distinct from waste and completed production."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - eu-pef-2021
+            ranges: []
+        - row_id: rejected_article_return
+          role: "Unaccepted bar-supported hybrid denture returned to its owner"
+          name: "Unaccepted bar-supported hybrid denture returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a documented non-waste return of the unaccepted article to its owner. The transfer has no service output count. Document final destination when known."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - eu-pef-2021
+            ranges: []
+      waste:
+        - row_id: pmma_offcut
+          role: "Discarded polymethyl methacrylate offcut"
+          name: "Discarded polymethyl methacrylate offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include the net mass of separately observed and weighed PMMA-only offcuts consigned as waste. Reconcile the outlet with stock and the destination receipt or equivalent record."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: rejected_article_waste
+          role: "Discarded bar-supported hybrid denture"
+          name: "Discarded bar-supported hybrid denture"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include documented final disposal of a rejected composite article only with evidence of its waste disposition. Use whole net mass and avoid double-counting its constituents as other waste rows."
+          amount:
+            expression: "Attributed measured or derived cohort amount / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-pef-2021
+            ranges: []
+        - row_id: pmma_machining_dust_waste
+          role: "Separately discarded polymethyl methacrylate machining dust"
+          name: "Separately discarded polymethyl methacrylate machining dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when an in-scope dry finishing activity produces separately captured PMMA dust that crosses the gate as waste. Confirm material, net dust mass and actual receiver. Keep coarse offcuts separate. For inseparable filter media and dust sent together, describe and weigh that combined material once at the waste gate. Identify the PMMA fraction separately for physical balance only when independently supported."
+          amount:
+            expression: "Attributed net dust mass actually transferred for treatment / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pmma_particles
+              source_ids:
+                - avadent-fixed-hybrids
+                - dental-particle-study-2025
+                - eu-pef-2021
+            ranges: []
+      elementary:
+        - row_id: pmma_particulate_air
+          role: "Polymethyl methacrylate particulate released to ambient air"
+          name: "Polymethyl methacrylate particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for independently identified PMMA particulate at an actual outdoor outlet, after any controls in use. Separate that emitted fraction from capture, storage, internal air recirculation and waste disposal. Record the measured particle-size coverage. Indoor sample results and generic particulate mass cannot establish this flow or its amount."
+          amount:
+            expression: "Independently identified, measured PMMA particulate mass attributed to the cohort / N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_pmma_particles
+              source_ids:
+                - dental-particle-study-2025
+                - eu-pef-2021
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "dedicated and shared laboratory burdens"
+    rule: "Assign job-tagged material issue, residuals and interval submetered electricity directly. For a genuinely shared electrical pool, first separate measured circuits or intervals. If direct separation is infeasible, attribute the residual shared pool using documented metered energy per recorded equipment-hour by operating state, with the pool and measured driver covering all activities served over the same intervals."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: a_residual
+    applies_to: "shared electricity and recorded unexplained residual"
+    rule: "Reconcile direct, shared and other-use kWh to the parent meter in the same intervals. Exclude dedicated out-of-scope loads from the shared pool. Where measured drivers cannot support a representative causal share, report the residual and withhold a complete foreground result."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: a_custody
+    applies_to: "ownership, rejects and waste"
+    rule: "Use the separate conversion charge to identify the economic activity. Attribute the laboratory inventory to the service and preserve the principal-owned article as a custody exchange. Preserve custody inputs and outputs without assigning an extra sale, co-product share, fee-based fraction or recovery credit to ordinary returns, rework or waste. Include attributable burdens of closed failed attempts that belong to the eligible cohort. If an independent valuable output is documented, isolate it and justify its separate treatment before applying this single-service method."
+    source_ids:
+      - unsd-cpc3-2025
+      - eu-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job_release
+      process_id: "hybrid_denture_lab"
+      flow_role: "contract eligibility and delivered output"
+      record_type: "joined job and release ledger"
+      raw_fields: "non-identifying order, bar and arch keys; bar material and received state; title clauses and disposition; invoiced charge and paid or posted settlement record; lab release, physical handback and first acceptance evidence; dates and reservation state"
+      collection_method: "Match contract, receiving receipt, charge record and custody/acceptance events for the same job and arch unit. Count each positively accepted final release once."
+      unit: "item"
+      frequency: "every job and gate event"
+      temporal_coverage: "from opening custody through closed disposition"
+      site_scope: "declared shop and its authorised handback record"
+      aggregation_rule: "sum unique eligible first-accepted arch items as N"
+      quality_evidence: "job-level join, dated records, no duplicates and justified exclusions"
+    - protocol_id: cp_material
+      process_id: "hybrid_denture_lab"
+      flow_role: "custody and physical materials"
+      record_type: "calibrated weighing and stock ledger"
+      raw_fields: "material and component keys; gross, actual tare and net mass; issue, return and carryover dates; incorporated mass evidence; accepted article mass; reusable or scrap disposition; scale resolution"
+      collection_method: "Weigh actual items and issued material or use traceable calibrated weighing records. Maintain separate physical ledgers by material and stock state, and separately record the accepted article's net mass from gross mass less actual tare."
+      unit: "kg"
+      frequency: "each transfer, disposition and stock close"
+      temporal_coverage: "opening to closing count across attributed work periods"
+      site_scope: "declared shop and stock locations"
+      aggregation_rule: "reconcile by material, then report cohort quantity per reference flow"
+      quality_evidence: "calibrated scale, uncertainty and lot-to-job trace, stock and mass closure"
+    - protocol_id: cp_power
+      process_id: "hybrid_denture_lab"
+      flow_role: "purchased electricity"
+      record_type: "meter and equipment-time ledger"
+      raw_fields: "meter and circuit IDs; timestamp and interval kWh; direct reads; relevant operating state and hours; charged shop areas; parent meter totals"
+      collection_method: "Read calibrated interval meters and verify which circuits serve the measured work. Join equipment-time logs and contemporaneous energy intensity measurements where a shared pool must be attributed."
+      unit: "kWh"
+      frequency: "at metered interval resolution, reviewed at each reporting close"
+      temporal_coverage: "periods containing all attributable work and reconciled meter totals"
+      site_scope: "identified workshop circuits and supported shared loads"
+      aggregation_rule: "sum attributed cohort kWh per reference flow"
+      quality_evidence: "meter coverage and calibration, all served activity drivers and utility reconciliation"
+    - protocol_id: cp_outlet
+      process_id: "hybrid_denture_lab"
+      flow_role: "workshop waste and direct releases"
+      record_type: "destination, scale and site monitoring records"
+      raw_fields: "material or specific substance; amount and unit; outlet or receiving medium; waste transfer and destination IDs; open stocks; measurement or factor basis and coverage"
+      collection_method: "Pair each site record with the material, period and route. Separate internal capture, offsite transfer and verified environmental release. Retain the paperwork for stocks awaiting transfer."
+      unit: "kg"
+      frequency: "by exchange event or recorded monitoring interval"
+      temporal_coverage: "work periods and documented closing disposition or waste stock"
+      site_scope: "declared shop and physical boundary"
+      aggregation_rule: "aggregate each physical outlet quantity per reference flow"
+      quality_evidence: "transfer receipt or documented monitoring basis, custody records and reconciled closing stock"
+    - protocol_id: cp_pmma_particles
+      process_id: "hybrid_denture_lab"
+      flow_role: "PMMA dust destinations and verified outdoor releases"
+      record_type: "Matched production, filter, scale and outlet records"
+      raw_fields: "Non-identifying job and machine keys, PMMA grade and operation, capture and recirculation state, dust net mass and destination, exhaust identity, exact analyte and size basis, measured mass or concentration and compatible gas volume, sampling intervals and detection limit"
+      collection_method: "Join lot and operation logs to dust stock, consignment and actual outlet records. Do not transfer an indoor measurement to an environmental outlet."
+      unit: "kg or mg/m3 and m3"
+      frequency: "Each waste movement and compatible outlet interval"
+      temporal_coverage: "Matched eligible production and documented removal periods"
+      site_scope: "Actual collector and environmental outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Material-specific identification, calibration, controls, receiver record and sampling coverage"
+  calculation_rules:
+    - id: c_count
+      applies_to: "hybrid_denture_service"
+      rule: "N is the number of distinct arch-unit keys with an eligible actual order, workshop release, completed handback and first accepted event. Require N greater than zero. Report 1 item for one service reference."
+      inputs:
+        - cp_job_release
+      output: "N, reference amount"
+      source_ids:
+        - unsd-cpc3-2025
+        - avadent-pricelist-2023
+    - id: c_mass
+      applies_to: "bar_in, pmma_blank, accepted_article_return, unused_bar_return, rejected_article_return, pmma_offcut, rejected_article_waste, pmma_machining_dust_waste, pmma_particulate_air"
+      rule: "Net mass is measured gross mass less the measured tare. Reconcile each material before normalization. Opening stock plus external receipts equals closing stock plus material in the accepted articles, unused material returned, material in non-waste rejected returns, material transferred as waste and measured direct losses. Count each physical quantity once. Use documented constituent amounts for a material-specific balance on a composite stream. If constituent amounts are unavailable, retain the measured composite total and disclose the unresolved material-specific balance. Disclose residuals against measurement uncertainty. Use the whole article mass as a separate cross-check, without adding it to the component mass balance."
+      inputs:
+        - cp_material
+        - cp_outlet
+      output: "reconciled attributable exchange quantities in kg"
+      source_ids:
+        - eu-pef-2021
+    - id: c_electricity
+      applies_to: "grid_power"
+      rule: "Attributed kWh equals the sum of directly assigned kWh and shared-pool kWh multiplied by the cohort's fraction of the measured physical driver. Scope the denominator of each fraction to all activities served by that pool in the period. Reconcile the pools with the parent meter without overlap."
+      inputs:
+        - cp_power
+      output: "cohort electricity in kWh"
+      source_ids:
+        - eu-pef-2021
+    - id: c_pmma_particles
+      applies_to: "pmma_machining_dust_waste, pmma_particulate_air"
+      rule: "Use verified net PMMA dust mass actually handed over as waste. For an outdoor outlet, use validated measured mass or PMMA-specific concentration multiplied by discharged air volume for the matched interval and consistent reference conditions. Convert mg to kg. Allocate shared measurements only with a representative physical basis. Reconcile PMMA constituents with offcuts, stock and other documented exits without using the balance difference as an emission. Treat particulate size aggregates and nested fractions on a disjoint basis."
+      inputs:
+        - cp_pmma_particles
+        - cp_material
+      output: "Separate attributed PMMA waste and emitted mass in kg before normalization"
+      source_ids:
+        - dental-particle-study-2025
+        - eu-pef-2021
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide each separately reconciled attributed cohort exchange amount by N once, preserving its measured physical unit. Keep unverified exchanges unresolved."
+      inputs:
+        - cp_job_release
+        - cp_material
+        - cp_power
+        - cp_outlet
+        - N
+      output: "amount per reference flow"
+      source_ids:
+        - eu-pef-2021
+  data_quality_requirements:
+    - id: q_gate
+      applies_to: "eligibility and output"
+      requirement: "Require primary job evidence of the same bar and arch through intake, charge, release, custody and first acceptance. Remove identifying information before exporting study evidence."
+      evidence: "redacted contract, invoice or equivalent settled charge record, material record and signed or system-verified events"
+    - id: q_closure
+      applies_to: "matched cohort"
+      requirement: "Reconcile component keys, material balances, opening and closing stock, and utility boundaries. Retain pre-acceptance failure burdens and record the disposition of each failed or ongoing job."
+      evidence: "cohort close record, scale and meter checks, dated rework records, physical stock and final disposition"
+    - id: q_plausibility
+      applies_to: "numerical foreground"
+      requirement: "Disclose evidence coverage, resolution and uncertainty for quantities. Keep missing and unknown values distinct from observed zero. A representative range for service energy, material, loss or emissions requires measurements on eligible cases with the stated boundary."
+      evidence: "measurement coverage report, evidence of observed absence, and gap and uncertainty register"
+    - id: q_identity
+      applies_to: "exchange identity"
+      requirement: "Before a database-bound export, verify each atomic product, waste and elementary flow, its actual unit/property links, and the compatibility of the service flow with the native count basis."
+      evidence: "native direct-read links, separately validated data packages, and identity resolution records"
+validation_rules:
+  - rule_id: v_commercial
+    applies_to: "job eligibility"
+    rule: "Reject the case if it lacks a documented physically supplied structural titanium bar, continuous principal title to input and completed article, an actual separate workshop fee, or matching completion, handback and acceptance."
+    source_ids:
+      - unsd-cpc3-2025
+      - avadent-pricelist-2023
+  - rule_id: v_count
+    applies_to: "hybrid_denture_service"
+    rule: "Require one item per uniquely identified first-accepted completed arch and one positive cohort count. If an event records rejection, an intermediate try-in, rework within the original gate or a duplicate of acceptance, retain its job and disposition and exclude that event from the count."
+    source_ids:
+      - avadent-pricelist-2023
+      - avadent-hybrid-dispatch
+  - rule_id: v_reconcile
+    applies_to: "material, status and electricity ledgers"
+    rule: "Require traceable receipts and releases, stock and residual reconciliation, and measured energy attribution on the same cohort. If unmeasured quantities or unjustified residuals prevent material or energy closure, report incompleteness and withhold the foreground result."
+    source_ids:
+      - eu-pef-2021
+  - rule_id: v_pmma_particles
+    applies_to: "PMMA particulate quantity and fate"
+    rule: "Confirm cohort, material identity, documented capture and actual destination. Require a compatible measured exhaust basis for a release and distinguish verified absence, non-detect and missing measurements. Do not duplicate a single physical mass in offcuts, collected dust, composite waste and outdoor release."
+    source_ids:
+      - dental-particle-study-2025
+      - eu-pef-2021
+  - rule_id: v_export
+    applies_to: "identified study package"
+    rule: "Require compatible flow identity, count support, unit links and source coverage. Omit any patient or clinical data. Apply to the environmental service inventory only."
+    source_ids:
+      - eu-pef-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset for comparable documented workshop services after study verification"
+  downstream_use: "Link the completed workshop service to the principal's product study with its separately traced material and transport responsibilities."
+  allowed_use: "Retrospective inventory of a documented, comparable single-arch laboratory conversion service at its declared workshop gate."
+  excluded_use: "Whole denture product footprints based on the service alone, own-stock output, product certification, clinical performance, patient care, and generalisation to other dental goods or gates."
+  required_metadata: "Required reference qualifiers, arch- and cohort-level acceptance basis, attribution and exclusions, custody and ownership links, primary evidence coverage and verified exchange identities."
+  required_quality_disclosure: "Missing identities or exchanges, meter and material closure, quantified uncertainty, justified omissions and downstream treatment links."
+  update_trigger: "A change to title or supply route, delivered article or arch stratum, first accepted handback, workshop or attribution conditions, or material and waste routing."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), PDF pp. 265, 473, 481, 485, 507 and classification structure."
+    used_for: "Finished physical goods class context, Division 88 ownership and fee, 88907, and exclusion of 88747 and 93123."
+  - id: "unsd-isic4-3250"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 3250 explanatory note](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/3250)."
+    used_for: "Direct manufacturing activity scope for dentures and dental-lab articles, excluding electromedical apparatus."
+  - id: "unsd-cpc21-48171"
+    type: "official_guidance"
+    reference: "[UNSD CPC 2.1 subclass 48171 and its HS correspondence](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/1074/48171), HS 902121 and 902129."
+    used_for: "Dental goods evidence that corroborates the identically labelled CPC 3.0 physical goods subclass. It does not define the service code."
+  - id: "avadent-pricelist-2023"
+    type: "extension_guidance"
+    reference: "[AvaDent 2023 Digital Prosthetics price list, 1-1-23_V9](https://7157e75ac0509b6a8f5c-5b19c577d01b9ccfe75d2f9e4b17ab55.ssl.cf1.rackcdn.com/QNFNCXYY-PDF-2-636483-4515683348.pdf), p. 1, AvaDent Hybrids, AHDC2000 and AHDC2500."
+    used_for: "Direct historical offer and distinct listed charge for the completed customer-supplied-bar route, with distinct arch codes and a general note about dispatch."
+  - id: "avadent-hybrid-dispatch"
+    type: "extension_guidance"
+    reference: "[AvaDent FAQ, Turnaround & delivery](https://www.avadent.com/faq/)."
+    used_for: "Distinguishes approval of design, hybrid completion and dispatch in the manufacturer's general service. It does not evidence a particular bar, paid job or accepted handback."
+  - id: "avadent-fixed-hybrids"
+    type: "extension_guidance"
+    reference: "[AvaDent Fixed Hybrids, Solid Bar and Material](https://www.avadent.com/products/fixed-hybrids/)."
+    used_for: "Corroborates the structural bar and PMMA in adjacent hybrid configurations. Require actual material and site records for the specific commissioned case."
+  - id: "eu-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 3.2.1, 4.3, 4.4.2, 4.5 and 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)."
+    used_for: "General unit, inventory, site data and multifunctionality principles. No category-specific amounts are adopted."
+  - id: "dental-particle-study-2025"
+    type: "literature"
+    reference: "[Airborne Dental Material Particulates and Occupational Exposure: Computational and Field Insights into Airflow Dynamics and Control Strategies, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12656123/), material scope and indoor experiment."
+    used_for: "Supports the mechanical particle generation and capture screening. Occupational measurements and simulated indoor concentrations provide no outdoor mass, quantitative range or process default."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:27005566ad9b7176e795f022345bb5f10667b693073af21537acdf0344990566"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7252"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7252
+          line: 63
+          column: 1
+        end:
+          offset: 10468
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Workshop receipt of a new, separately identified titanium support bar physically furnished and continuously owned by the commissioning organisation under an identifiable laboratory service order. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower than medical and dental instrument and supply manufacturing services, limited to a new single-arch hybrid denture on a continuously principal-owned titanium bar and the specified service gate. |\n| recursive_input_rule | Keep the bar and other supplied goods as identified goods inputs and distinguish them from the service. Internal work in process and pre-acceptance rework stay within the cohort. Using the service as an input to itself would duplicate the conversion. |\n| upstream_dataset_requirement | In a linked product study, attach the actual upstream bar and inbound freight, supplier utilities and consumed materials, and evidenced offsite waste management once. Preserve paired custody exchanges and their upstream responsibility when combining the service and principal ledgers. |\n| disclosure | Declare the shop, arch stratum, cohort basis, order and title evidence, gate, transfer records, utility attribution, stock and work-in-process reconciliation, and release and waste destinations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_eligibility | actual commissioned job | Require linked records for physical delivery and titanium identity of a new principal-owned structural bar, continuous title including the completed article, and an actual separately identifiable workshop charge. With absent or conflicting ownership, fee or component evidence, withhold the service classification for the job. | unsd-cpc3-2025; avadent-pricelist-2023 |\n| b_gate | hybrid_denture_service | Include attributable intake and custody, laboratory completion, supporting electricity and materials, inspection and packaging through first accepted handback. Where clearance, physical handback and first acceptance are logged separately, match all three to the same completed unit. Count an authorised carrier pickup as physical handback only when matched to subsequent documented acceptance of the same released unit. Require more than a transport label or early design approval. Exclude subsequent transport, clinical activity and post-acceptance work from the shop boundary. | avadent-pricelist-2023; avadent-hybrid-dispatch; eu-pef-2021 |\n| b_stock | stock and work in process | Keep open, unaccepted and in-gate rework states tied to their job keys and carry their stock and attributable burdens until final documented disposition. Keep final rejects, unused returns and accepted articles separately reconciled. | eu-pef-2021 |\n| b_residual | workshop residuals and releases | Record captured material, offsite waste transfer and direct environmental releases according to observed physical route. Put external treatment beyond the workshop gate and use its verified destination. If an exchange occurs, add an atomic row for that specific substance or commodity. | eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 351
+              line: 9
+              column: 79
+          text: "# Contract laboratory completion of new hybrid dentures on customer-owned bars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7252
+              line: 63
+              column: 1
+            end:
+              offset: 7273
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20272"
+      family: "allocation"
+      span:
+        start:
+          offset: 20272
+          line: 284
+          column: 1
+        end:
+          offset: 21892
+          line: 292
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | dedicated and shared laboratory burdens | Assign job-tagged material issue, residuals and interval submetered electricity directly. For a genuinely shared electrical pool, first separate measured circuits or intervals. If direct separation is infeasible, attribute the residual shared pool using documented metered energy per recorded equipment-hour by operating state, with the pool and measured driver covering all activities served over the same intervals. | eu-pef-2021 |\n| a_residual | shared electricity and recorded unexplained residual | Reconcile direct, shared and other-use kWh to the parent meter in the same intervals. Exclude dedicated out-of-scope loads from the shared pool. Where measured drivers cannot support a representative causal share, report the residual and withhold a complete foreground result. | eu-pef-2021 |\n| a_custody | ownership, rejects and waste | Use the separate conversion charge to identify the economic activity. Attribute the laboratory inventory to the service and preserve the principal-owned article as a custody exchange. Preserve custody inputs and outputs without assigning an extra sale, co-product share, fee-based fraction or recovery credit to ordinary returns, rework or waste. Include attributable burdens of closed failed attempts that belong to the eligible cohort. If an independent valuable output is documented, isolate it and justify its separate treatment before applying this single-service method. | unsd-cpc3-2025; eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 351
+              line: 9
+              column: 79
+          text: "# Contract laboratory completion of new hybrid dentures on customer-owned bars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20272
+              line: 284
+              column: 1
+            end:
+              offset: 20312
+              line: 284
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31362"
+      family: "validation"
+      span:
+        start:
+          offset: 31362
+          line: 325
+          column: 1
+        end:
+          offset: 33125
+          line: 335
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_commercial | job eligibility | Reject the case if it lacks a documented physically supplied structural titanium bar, continuous principal title to input and completed article, an actual separate workshop fee, or matching completion, handback and acceptance. | unsd-cpc3-2025; avadent-pricelist-2023 |\n| v_count | hybrid_denture_service | Require one item per uniquely identified first-accepted completed arch and one positive cohort count. If an event records rejection, an intermediate try-in, rework within the original gate or a duplicate of acceptance, retain its job and disposition and exclude that event from the count. | avadent-pricelist-2023; avadent-hybrid-dispatch |\n| v_reconcile | material, status and electricity ledgers | Require traceable receipts and releases, stock and residual reconciliation, and measured energy attribution on the same cohort. If unmeasured quantities or unjustified residuals prevent material or energy closure, report incompleteness and withhold the foreground result. | eu-pef-2021 |\n| v_pmma_particles | PMMA particulate quantity and fate | Confirm cohort, material identity, documented capture and actual destination. Require a compatible measured exhaust basis for a release and distinguish verified absence, non-detect and missing measurements. Do not duplicate a single physical mass in offcuts, collected dust, composite waste and outdoor release. | dental-particle-study-2025; eu-pef-2021 |\n| v_export | identified study package | Require compatible flow identity, count support, unit links and source coverage. Omit any patient or clinical data. Apply to the environmental service inventory only. | eu-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 351
+              line: 9
+              column: 79
+          text: "# Contract laboratory completion of new hybrid dentures on customer-owned bars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31362
+              line: 325
+              column: 1
+            end:
+              offset: 31384
+              line: 325
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_7252"
+      source_span:
+        start:
+          offset: 8732
+          line: 78
+          column: 1
+        end:
+          offset: 9145
+          line: 78
+          column: 414
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7252"
+      source_span:
+        start:
+          offset: 9146
+          line: 79
+          column: 1
+        end:
+          offset: 9825
+          line: 79
+          column: 680
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_7252"
+      source_span:
+        start:
+          offset: 9826
+          line: 80
+          column: 1
+        end:
+          offset: 10115
+          line: 80
+          column: 290
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_7252"
+      source_span:
+        start:
+          offset: 10116
+          line: 81
+          column: 1
+        end:
+          offset: 10466
+          line: 81
+          column: 351
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_20272"
+      source_span:
+        start:
+          offset: 20385
+          line: 288
+          column: 1
+        end:
+          offset: 20873
+          line: 288
+          column: 489
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_20272"
+      source_span:
+        start:
+          offset: 20874
+          line: 289
+          column: 1
+        end:
+          offset: 21236
+          line: 289
+          column: 363
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_20272"
+      source_span:
+        start:
+          offset: 21237
+          line: 290
+          column: 1
+        end:
+          offset: 21890
+          line: 290
+          column: 654
+    - pointer: "/validation_rules/0"
+      rule_id: "v_commercial"
+      identity_kind: "explicit"
+      unit_id: "normative_31362"
+      source_span:
+        start:
+          offset: 31457
+          line: 329
+          column: 1
+        end:
+          offset: 31761
+          line: 329
+          column: 305
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_31362"
+      source_span:
+        start:
+          offset: 31762
+          line: 330
+          column: 1
+        end:
+          offset: 32139
+          line: 330
+          column: 378
+    - pointer: "/validation_rules/2"
+      rule_id: "v_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_31362"
+      source_span:
+        start:
+          offset: 32140
+          line: 331
+          column: 1
+        end:
+          offset: 32486
+          line: 331
+          column: 347
+    - pointer: "/validation_rules/3"
+      rule_id: "v_pmma_particles"
+      identity_kind: "explicit"
+      unit_id: "normative_31362"
+      source_span:
+        start:
+          offset: 32487
+          line: 332
+          column: 1
+        end:
+          offset: 32900
+          line: 332
+          column: 414
+    - pointer: "/validation_rules/4"
+      rule_id: "v_export"
+      identity_kind: "explicit"
+      unit_id: "normative_31362"
+      source_span:
+        start:
+          offset: 32901
+          line: 333
+          column: 1
+        end:
+          offset: 33123
+          line: 333
+          column: 223
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7252"
+      source_span:
+        start:
+          offset: 7252
+          line: 63
+          column: 1
+        end:
+          offset: 7273
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7252"
+      source_span:
+        start:
+          offset: 7301
+          line: 67
+          column: 1
+        end:
+          offset: 8659
+          line: 74
+          column: 212
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20272"
+      source_span:
+        start:
+          offset: 20272
+          line: 284
+          column: 1
+        end:
+          offset: 20312
+          line: 284
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31362"
+      source_span:
+        start:
+          offset: 31362
+          line: 325
+          column: 1
+        end:
+          offset: 31384
+          line: 325
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:27005566ad9b7176e795f022345bb5f10667b693073af21537acdf0344990566"
+  generated_content_sha256: "sha256:8ebbbe749352dab7ce853b1bc013e9e2d4bd03873873962c7ea6f43b48ee3ea3"

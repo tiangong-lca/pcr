@@ -1,10 +1,936 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88761"
-  title: "Engines and turbine manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.engines-and-turbine-manufacturing-services"
+  classification_refs: "CPC 3.0 88761, narrower scope. The physical steam-turbine part corresponds to CPC 3.0 43153 within the manufacturing activity of ISIC Rev. 4 2811."
+  covered_products: "Factory service for one newly finish-machined, customer-owned shaft dedicated to a documented conventional civil stationary steam turbine."
+  excluded_products: "Merchant goods, generic blanks, intermediate stages, independent tests, used parts, whole turbines, assembled rotor units, generator shafts, gas turbines, propulsion, defence or nuclear applications, and downstream work."
+  representative_product: "First complete accepted factory release of a newly machined steam-turbine rotor shaft under a separately payable customer-stock contract."
+  production_route: "Documented near-net forging receipt, attributable workshop conversion and integral gate acceptance, and first accepted release to the customer."
+  market_state: "Completed and separately billed machining service with continuous customer title and matched gate release."
+functional_unit:
+  what: "Complete the contracted workshop finish machining of a new dedicated steam-turbine rotor shaft through first accepted factory release."
+  how_much: "Service for one complete accepted shaft of the declared part configuration."
+  how_well: "The customer's authenticated final acceptance identifies the complete shaft and closes any recorded reservations before release."
+  how_long_or_cycle: "One workshop cycle from receipt of the traceable customer forging through first complete accepted release, including attributable attempts and pre-acceptance rework."
+  reference_flow_link: "rotor_shaft_service"
+system_boundary:
+  rules:
+    - rule_id: b_order
+      applies_to: "order applicability"
+      rule: "Require the same executed order line to identify continuous customer title across input, work in progress and the accepted shaft, the separate conversion fee and the complete dedicated civil steam-turbine part. A free-issue note alone supports custody only."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-2811
+        - unsd-cpc3-steam-parts
+        - bhel-rotor-job-2026
+        - hfw-new-shafts
+    - rule_id: b_gate
+      applies_to: "workshop_finishing"
+      rule: "Start at documented custody receipt. Include attributable internal handling, workshop conversion, routine integral acceptance activity and pre-acceptance rework. End at first complete customer acceptance and matched factory release. For a later signature require evidence that it confirms the same completed factory-gate state and isolate all post-gate burdens."
+      source_ids:
+        - bhel-rotor-job-2026
+        - jrc-ilcd-2010
+    - rule_id: b_stage
+      applies_to: "stage and cohort"
+      rule: "Exclude prior forging production, independently ordered work, generic roughing, off-site transport, downstream rotor assembly, plant installation and use. Leave the restricted foreground incomplete where an off-scope stage remains inseparable. Follow jobs across reporting intervals to account for earlier work and classify open jobs separately."
+      source_ids:
+        - unsd-cpc3-2025
+        - bhel-rotor-job-2026
+        - jrc-ilcd-2010
+    - rule_id: b_outlet
+      applies_to: "physical custody and outlets"
+      rule: "Record returned product, non-waste returns, waste transfers and actual environmental releases according to evidenced condition, recipient and fate. An owner-returned waste transfer remains a waste. Keep captured material distinct from a direct release. Record unresolved disposition explicitly."
+      source_ids:
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Workshop custody receipt of a traceable unused near-net steel forging dedicated to a new conventional civil stationary steam-turbine rotor shaft and continuously owned by the customer."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Separately charged factory conversion through the first accepted gate release of the complete dedicated shaft."
+  recursive_input_rule: "Keep internal movement, work in progress and pre-acceptance rework inside the service. Link the owner forging as a traceable upstream input in an expanded study without traversing back into the same machining service."
+  upstream_dataset_requirement: "Match an upstream steel forging dataset to the actual documented receipt state and link it once in a wider product study. Match utilities, supplies and treatment datasets to their actual delivery or receiving conditions."
+  disclosure: "Report fee and ownership evidence, forging and shaft linkage, release point, stage separation, measurement coverage, custody balance, and evidenced waste or discharge destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract finish-machining service for one first-accepted new civil steam-turbine rotor shaft"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "executed order line and distinct conversion fee record"
+    - "continuous owner title and issue-lot trace"
+    - "unused dedicated near-net forging"
+    - "identified conventional civil stationary steam application and shaft configuration key"
+    - "unique shaft key"
+    - "workshop and period"
+    - "authenticated first complete acceptance and matched gate release"
+    - "cohort coverage"
+    - "net mass basis"
+    - "verified residual destinations"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique eligible shaft once at first complete accepted factory release. Exclude duplicate signatures, holds, terminal rejects and incomplete stages. A lot sign-off supports a count only with an unambiguous list of matched shaft keys."
+  - id: custody_net_mass
+    applies_to: "owner forging, accepted shaft and steel residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use traceable net weights on a consistent steel basis. Subtract packaging or container tare and separate attached non-steel material and entrained liquid where material. Measure the accepted shaft and each applicable residual fate independently."
+  - id: cohort_basis
+    applies_to: "normalized foreground exchanges"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Use the positive eligible release count N of the same closed cohort, site and declared part configuration. Match each numerator and attributable failed attempt to the cohort and divide once by N."
+  - id: electricity_unit
+    applies_to: "purchased electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ"
+    rule: "Preserve raw interval values and units. Apply 1 kWh = 3.6 MJ when converting."
+process_map:
+  - id: workshop_finishing
+    name: "Finish-machining service through first accepted gate release"
+    inclusion: "required"
+    inclusion_condition: "Executed conversion order, continuous purchaser title, dedicated unused forging, and documented complete first acceptance with linked gate release"
+    role: "Account for attributable site conversion and reconcile separate service and physical custody flows"
+    quantitative_reference: "rotor_shaft_service"
+process_inventory:
+  - id: workshop_finishing
+    label: "Finish-machining service through first accepted gate release"
+    inputs:
+      product:
+        - row_id: owner_forging
+          role: "Customer-owned forging received"
+          name: "Near-net steel rotor shaft forging"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Link the delivered unused dedicated forging to the owner issue and the individual shaft key. Retain the actual prior condition and count each net receipt once across reporting periods."
+          amount:
+            expression: "Net attributable receipt mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-rotor-job-2026
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: shop_electricity
+          role: "Purchased grid electricity"
+          name: "Grid electricity delivered to the workshop"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use this row for confirmed grid supply. Document delivery location and supply tier, and keep other actual electricity sources in their own exchanges."
+          amount:
+            expression: "Attributable shop grid-meter quantity divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: mist_filter_synteq_xp
+          role: "Donaldson Synteq XP polyester-and-glass-fiber mist filter"
+          name: "Donaldson Synteq XP polyester-and-glass-fiber mist filter"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately acquired, documented Synteq XP filter installed for mist control serving eligible work. Count the actual as-supplied unit mass. Reconcile its retained service life, cleaned/reused units and shared duty without counting purchase twice."
+          amount:
+            expression: "Matched attributable net kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - donal-wso-mist-filter
+            ranges: []
+        - row_id: neat_cutting_oil
+          role: "Mineral cutting oil when consumed"
+          name: "Neat mineral cutting oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when this specific product is issued to the covered service. Track net consumption after returns and stock changes. Identify other actual formulations separately."
+          amount:
+            expression: "Attributable consumed mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: rotor_shaft_service
+          role: "First accepted conversion service"
+          name: "Contract finish-machining service for one first-accepted new civil steam-turbine rotor shaft"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The quantitative reference counts the completed service once for each eligible unique shaft key linked to the gate and fee evidence."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - bhel-rotor-job-2026
+                - hfw-new-shafts
+            ranges: []
+        - row_id: accepted_owner_shaft
+          role: "Accepted physical shaft released"
+          name: "Finished customer-owned steel steam-turbine rotor shaft"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This physical custody transfer retains the same customer's title. The shaft mass supports reconciliation with the original forging and residuals."
+          amount:
+            expression: "Total net mass of the accepted shafts at the gate divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-steam-parts
+                - bhel-rotor-job-2026
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: owner_reusable_return
+          role: "Non-waste rejected shaft workpiece returned"
+          name: "Reusable unfinished steel rotor shaft workpiece"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only when a signed return and evidenced direct reuse distinguish the returned workpiece from waste. Exclude the item from accepted service count."
+          amount:
+            expression: "Net attributable mass of evidenced reusable workpiece returns divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        - row_id: steel_chip_waste
+          role: "Segregated steel chip waste"
+          name: "Steel machining chips sent as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Identify the receiving waste route even when the owner arranges it. Measure the net shipment and document the steel share separately if entrained liquid is material."
+          amount:
+            expression: "Net attributable shipment mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: rejected_steel_workpiece
+          role: "Rejected steel shaft workpiece sent as waste"
+          name: "Discarded unfinished steel rotor shaft workpiece"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for the identifiable terminally rejected physical workpiece with evidenced waste transfer. Keep pending custody stock open until disposition is documented."
+          amount:
+            expression: "Net attributable discarded workpiece mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: discarded_synteq_xp
+          role: "Discarded oil-loaded Synteq XP polyester-and-glass-fiber mist filter"
+          name: "Discarded oil-loaded Synteq XP polyester-and-glass-fiber mist filter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an actual independently identified and received used filter waste. Count loaded mass once if the oil leaves within the filter. Count drained liquid separately only if taken off the filter and transferred apart."
+          amount:
+            expression: "Matched attributable net kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - donal-wso-mist-filter
+            ranges: []
+        - row_id: collected_mineral_oil_liquid
+          role: "Separately collected spent mineral cutting-oil coalescer drainage"
+          name: "Separately collected spent mineral cutting-oil coalescer drainage"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for confirmed mineral cutting-oil condensate physically collected and received for treatment. Return to the tool sump stays within the circulation ledger. If the drainage is already in the weighed spent sump-oil flow or used filter, count the combined transfer once."
+          amount:
+            expression: "Matched attributable net kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - nederman-oil-mist-recovery
+            ranges: []
+        - row_id: spent_cutting_oil
+          role: "Spent mineral cutting oil sent for treatment"
+          name: "Spent neat mineral cutting oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply where this specific used liquid crosses to a documented receiver. Separate steel chips and retain the supplier and receiver records for the actual liquid."
+          amount:
+            expression: "Net attributable liquid transfer mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      elementary:
+        - row_id: mineral_oil_mist_air
+          role: "Evidenced mineral-oil mist emitted to air"
+          name: "Mineral oil aerosol to ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only with site data identifying this substance, an actual air outlet and attributable emitted mass. Keep captured material in its documented physical waste stream. Add an atomic exchange for each other evidenced purchase, fuel, water input, waste or direct emission that crosses this boundary. Keep the original supplier, metering or destination evidence. Omitted observations require a coverage statement. Record zero or not applicable only with evidence of absence. No public source supports transferable foreground ranges for these rows."
+          amount:
+            expression: "Evidenced attributable emitted mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "workshop_finishing"
+    rule: "Subdivide by order, shaft and activity where the records allow it. Assign attributable setup, acceptance work, repeated attempts and pre-acceptance rework to their causal cohort. Retain the burden of terminal rejects attributable to a closed cohort with positive accepted output. Keep open work and a standalone zero-output failed order on separate records until their fate and attribution are resolved."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_shared
+    applies_to: "pooled meters, supplies and outlets"
+    rule: "Remove directly assigned or nested quantities from the applicable source total before sharing the residual. Use a measured causal physical driver for the same interval, such as recorded integrated electrical demand for shared electricity. Include all relevant users and reconcile standby, unmatched and unassigned quantities. A material unexplained remainder limits completeness."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_material
+    applies_to: "retained title and residual fates"
+    rule: "Record owner property and scrap destinations independently from fee records. Treat the accepted shaft handback as physical custody for allocation. In the wider study, link the owner forging and any treatment once and attach the service burden once to the matched shaft chain. Accept a separate useful co-output only where quality and destination records substantiate it. Apply the declared study allocation method to that evidenced co-output, with sensitivity where material. Avoid automatic allocation by invoice value, scrap receipts or custody mass and automatic recycling credits."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_release
+      process_id: "workshop_finishing"
+      flow_role: "service count, title and fee"
+      record_type: "order, customer issue and acceptance ledger"
+      raw_fields: "Order line, actual distinct fee record, owner, forging lot, new condition, parent equipment family and use, part configuration key, shaft key, disposition, gate event, acceptance sign-off and dates"
+      collection_method: "Match the executed contract, fee, material receipt, shaft history and acceptance to the same new complete shaft. Link later signatures to the documented gate state."
+      unit: "item"
+      frequency: "Every custody receipt, item transition and release"
+      temporal_coverage: "Full closed cohort from receipt records through first accepted release, including attributable earlier attempts"
+      site_scope: "Workshop receipt and release with linked customer acceptance"
+      aggregation_rule: "Count each eligible shaft once and record attribution and disposition for reworked, held or rejected items."
+      quality_evidence: "Executed order, fee record, stock issue and custody trace, authenticated acceptance"
+    - protocol_id: cp_net_mass
+      process_id: "workshop_finishing"
+      flow_role: "owner forging, accepted shaft and material fates"
+      record_type: "weighing and custody ledger"
+      raw_fields: "Lot and shaft keys, raw gross weight and actual tare, scale record, common mass conditions, receipts, opening and closing stock, work in progress, returns and net accepted shaft mass"
+      collection_method: "Reconcile calibrated net weights from the same custody records. Distinguish bare steel mass from as-transferred waste mass where other material is present."
+      unit: "kg"
+      frequency: "Each recorded transfer and custody close"
+      temporal_coverage: "Matched cohort and its prior or later custody links across reporting intervals"
+      site_scope: "Workshop intake, storage and factory-gate transfer"
+      aggregation_rule: "Sum each lot movement once and reconcile primary steel separately from non-steel content."
+      quality_evidence: "Scale verification, tare, stock movement, transfer evidence and linked item IDs"
+    - protocol_id: cp_site_inputs
+      process_id: "workshop_finishing"
+      flow_role: "electricity and as-used shop material"
+      record_type: "site metering and issue ledger"
+      raw_fields: "Source, unit, location and supply tier, timestamps, nested and common meters, all users and substantiated share, stock issue, return, change and job link"
+      collection_method: "Retain raw readings and original issue records. Match the intervals and materials to the covered orders and attribute shared quantities using a documented driver."
+      unit: "kWh, MJ or kg as recorded"
+      frequency: "Each source interval, issue, return and stock close"
+      temporal_coverage: "All eligible activity, attributable failed attempts and the same covered shared intervals"
+      site_scope: "Workshop and source delivery points"
+      aggregation_rule: "Assign direct amounts first and reconcile the remaining shared burden, inventory changes and unattributed amounts."
+      quality_evidence: "Meter map and calibration, linked supply invoices, stock and attribution records"
+    - protocol_id: cp_fates
+      process_id: "workshop_finishing"
+      flow_role: "waste transfers and environmental releases"
+      record_type: "transfer and discharge ledger"
+      raw_fields: "Origin, material condition, actual recipient and treatment route, net mass, observed substance and compartment, observation period, quantification limit and uncertainty; collector SKU and stock/installation dates, served duty, capture return, separate receiver, measured pollutant concentration, compatible gas volume and sampling interval, duct return or actual environmental outlet"
+      collection_method: "Match materials to receipt or treatment evidence. For direct releases use attributable site records identifying substance, mass and actual environmental outlet."
+      unit: "kg as recorded, with original monitoring units retained"
+      frequency: "Each transfer and observation interval"
+      temporal_coverage: "Same cohort or a documented compatible attributable interval"
+      site_scope: "Workshop collection points, gate transfer and actual environmental outlets"
+      aggregation_rule: "Sum measured or supported quantities by separate fate and record held, absent, below quantification and unknown states distinctly."
+      quality_evidence: "Receiver record, outlet identification, calibration, date alignment and coverage evidence"
+  calculation_rules:
+    - id: c_count
+      applies_to: "rotor_shaft_service"
+      rule: "Count distinct shaft keys with an eligible first complete accepted release. Require positive N for one configuration and site. Record repeats, open jobs and terminal dispositions outside the count and retain the link from attributable failures to the closed cohort."
+      inputs:
+        - cp_order_release
+      output: "Positive N and matched first accepted shaft list"
+      source_ids:
+        - unsd-cpc3-2025
+        - bhel-rotor-job-2026
+    - id: c_steel_balance
+      applies_to: "customer steel custody"
+      rule: "Compare opening tracked steel plus net received steel with the sum of net accepted shaft steel, non-waste return steel, steel in transferred waste, documented steel loss and closing tracked steel. Keep terminal rejects, recovered fractions and stock in their actual exclusive fates. Record the measured closure difference and its uncertainty."
+      inputs:
+        - cp_order_release
+        - cp_net_mass
+        - cp_fates
+      output: "Net steel balance, separate physical transfer quantities and unresolved difference"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_attribution
+      applies_to: "electricity, consumables and outlet quantities"
+      rule: "For each compatible source interval add traced direct amounts and the residual common quantity multiplied by the evidenced cohort share of all relevant users. Preserve the original total and identify unattributable activity and material differences."
+      inputs:
+        - cp_order_release
+        - cp_site_inputs
+        - cp_fates
+      output: "Cohort numerators and reconciled source totals"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_mist_fates
+      applies_to: "mist_filter_synteq_xp; discarded_synteq_xp; collected_mineral_oil_liquid; mineral_oil_mist_air"
+      rule: "Reconcile actual installed filter article net mass against stock and unused return. Allocate durable and shared filter use against documented total service-period duty. Keep reinstalled reusable filter and recirculated coolant as internal stocks. Reconcile weighed spent filter and collected liquid with receiving fates. For actual ambient oil aerosol use compatible measured kg, or multiply matching mass concentration by gas volume over the same representative period and convert units. Do not infer release from purchase, captured mass or indoor exposure monitoring. Distinguish upstream material and legitimate captured and ambient fates; normalize raw attributed masses once by N."
+      inputs:
+        - cp_site_inputs
+        - cp_fates
+        - c_attribution
+      output: "attributable source and fate kg"
+      source_ids:
+        - donal-wso-mist-filter
+        - nederman-oil-mist-recovery
+        - osha-metalworking-fluids-manual
+    - id: c_normalize
+      applies_to: "all foreground exchange rows"
+      rule: "Divide each attributable numerator for the closed cohort by positive N once. Report one service item with independent physical quantities in their recorded units. Keep the source totals and time-linked stock ledger available for audit."
+      inputs:
+        - cp_order_release
+        - cp_net_mass
+        - cp_site_inputs
+        - cp_fates
+      output: "Per-service-item foreground inventory with traceable source totals"
+      source_ids:
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_scope
+      applies_to: "order eligibility and gate"
+      requirement: "Confirm a followed order line with continuous ownership, separately billed processing, unused dedicated forging, conventional civil steam end use and first complete accepted factory release. Separate any downstream or additional contract activity."
+      evidence: "Executed order, charge record, issue and item trace, authenticated release and acceptance records"
+    - id: dq_cohort
+      applies_to: "numerators, normalization and stock"
+      requirement: "Align acceptance count, consumption, failed attempts, net mass, stock changes and outlets to a closed cohort. Retain links across reporting periods and quantify material gaps and associated uncertainty."
+      evidence: "Linked cohort report, weighed transfers, interval coverage and source reconciliation"
+    - id: dq_fate
+      applies_to: "waste and environmental releases"
+      requirement: "Preserve actual waste receiver and treatment condition and evidence for direct releases. Distinguish evidenced absence, below quantification, documented estimates, and missing observations. Report representativeness instead of substituting an unsupported industry average."
+      evidence: "Transfer documents, outlet measurements or compatible site estimates, limits and monitoring coverage"
+    - id: dq_native
+      applies_to: "native dataset binding"
+      requirement: "Verify each applicable flow's identity, flow type, direction and state, property and unit group, and match applicable delivery or receiving conditions to the represented activity. Require distinct service and physical release exchanges."
+      evidence: "Direct native object, supporting property and unit-group records, and order or site evidence of route compatibility"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "commercial and physical boundary"
+    rule: "Require one order with new dedicated conventional civil steam-turbine shaft, retained customer title, separate conversion charge, completed part and traceable first valid gate release. Treat unknown use, inseparable outside work, incomplete parts and unsupported acceptance as failing qualification for this scope."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2811
+      - unsd-cpc3-steam-parts
+      - bhel-rotor-job-2026
+      - hfw-new-shafts
+  - rule_id: v_count
+    applies_to: "rotor_shaft_service"
+    rule: "Validate one declared item reference, one unique linked service row and positive unduplicated cohort count. Verify the same key across issue, conversion, acceptance and release. Deduplicate repeated sign-offs and account for attributable rework and rejects without counting a second service item."
+    source_ids:
+      - bhel-rotor-job-2026
+      - jrc-ilcd-2010
+  - rule_id: v_balance
+    applies_to: "measured custody, attribution and fate"
+    rule: "Confirm finite, compatible measured quantities and common-period attribution. Reconcile net steel by exclusive fate, source meter totals and unmatched shares. Report completeness as unresolved for a material unexplained difference or missing material destination. Never infer a direct release from captured mass alone."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: v_native
+    applies_to: "native identity and downstream interpretation"
+    rule: "Require a verified count-based service flow, matching exchange identities and destination or provider conditions before declaring a complete linked dataset. Keep unverified rows explicit. Apply comparisons only to compatible stage, configuration, title, gate, allocation and coverage."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Gate-to-gate paid workshop service linked once to the separate tracing of upstream owner stock and downstream shaft or turbine production."
+  allowed_use: "Modeling the matched new civil steam-turbine shaft conversion scope with the declared site, period, configuration and policy for shared burdens."
+  excluded_use: "Merchant product footprints, whole-turbine inventories, maintenance or overhaul, plant operation, other turbine families, installation and conclusions on engineering performance."
+  required_metadata: "Anonymized order and configuration linkage, retained title and charge basis, origin and new state of forging, site and period, first accepted gate state, native identity status and flow-unit basis."
+  required_quality_disclosure: "Cohort count and scope, source representativeness, significant stock, rework and reject accounting, shared drivers, closure and uncertainty, named treatment routes and unresolved gaps."
+  update_trigger: "Change to material receipt state, title or fee terms, gate or order scope, site or coverage, allocation driver, waste fate, or evidence and native identifiers affecting linkage."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 482. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Continuing external title, fee-valued conversion, and CPC subclass coverage."
+  - id: "unsd-isic4-2811"
+    type: "official_guidance"
+    reference: "UNSD, ISIC Rev. 4, class 2811. https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2811"
+    used_for: "Dedicated steam-turbine part manufacture and independent generator and propulsion distinctions."
+  - id: "unsd-cpc3-steam-parts"
+    type: "official_guidance"
+    reference: "UNSD, CPC Version 3.0, subclass 43153 and its reference to 43141. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/43153"
+    used_for: "Physical component family that anchors the eligible shaft without equating physical transfer to service delivery."
+  - id: "bhel-rotor-job-2026"
+    type: "literature"
+    reference: "Bharat Heavy Electricals Limited, service request NIT_97851, 17 February 2026. https://tenders.bhel.com/machining-ip-turbine-rotor-bhel-material-4"
+    used_for: "Direct purchaser evidence of a separately requested machining service using buyer material. Actual fee, title and acceptance come from the modeled order."
+  - id: "hfw-new-shafts"
+    type: "literature"
+    reference: "HFW Industries, Power Generation Rebuild & Manufacturing, Manufacture New and FAQ. https://hfwindustries.com/industries/power-energy/"
+    used_for: "Direct commercial evidence for manufacture of new turbine shafts with a separate customer-supplied material option."
+  - id: "donal-wso-mist-filter"
+    type: "literature"
+    reference: "[Donaldson WSO Oil Mist Collector Filter](https://www.donaldson.com/en/products/oil-mist-filters/wso-filters/)"
+    used_for: "Documents polyester and glass fiber mixed media for WSO as one possible tool mist-control article."
+  - id: "nederman-oil-mist-recovery"
+    type: "literature"
+    reference: "[Nederman FibreDrain Oil Mist Collection](https://www.nederman.com/en-us/industry-solutions/metalworking/fibredrain-oil-mist-collection)"
+    used_for: "Describes separate recovered fluid draining into storage or being returned to the machine, requiring actual destination evidence."
+  - id: "osha-metalworking-fluids-manual"
+    type: "official_guidance"
+    reference: "[OSHA Metalworking Fluids, Mist Collectors](https://www.osha.gov/metalworking-fluids/manual)"
+    used_for: "Separates capturing return ventilation from true environmental exhaust. Occupational sampling alone does not establish a mass release."
+  - id: "baoding-steam-shaft-observation"
+    type: "literature"
+    reference: "Dezhou Daily, on-site report on Shandong Baoding Heavy Industry's steam-turbine main rotor shafts. https://m.dezhoudaily.com/dzjj/p/1698495.html"
+    used_for: "Independent workshop observation of the completed machining stage for a steam-turbine main rotor shaft and reported deliveries to power-station equipment makers. It supplies no same-order evidence of title, charges or a matched gate release."
+  - id: "dongfang-rotor-production-2023"
+    type: "literature"
+    reference: "Dongfang Electric Corporation Limited, issuer response concerning private placement, rotor machining item, filed with the Shanghai Stock Exchange, July 2023. https://static.sse.com.cn/stock/disclosure/announcement/c/202307/600875_20230726_OEX1.pdf"
+    used_for: "Actual rotor processing across power equipment product families. Figures and other product families are outside this method."
+  - id: "genyuan-steam-shafts"
+    type: "literature"
+    reference: "Zhejiang Genyuan Machinery, manufacturer and product profile. https://www.zjgenyuan.com/"
+    used_for: "Corroboration of an established steam-turbine rotor manufacturing activity and listed main-shaft rotor. It supplies no order-level title, fee or scope history."
+  - id: "jrc-ilcd-2010"
+    type: "method_factor"
+    reference: "European Commission Joint Research Centre, ILCD Handbook, General Guide for Life Cycle Assessment, Detailed Guidance, 2010. https://publications.jrc.ec.europa.eu/repository/handle/JRC48157"
+    used_for: "Attributional boundary, primary foreground evidence, subdivision before allocation, data quality and release disclosure."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:aacf3a44e0e0c90be1d99af9c247d25961ec3155cf33af38186b284b466e81a6"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6604"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6604
+          line: 62
+          column: 1
+        end:
+          offset: 9482
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Workshop custody receipt of a traceable unused near-net steel forging dedicated to a new conventional civil stationary steam-turbine rotor shaft and continuously owned by the customer. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Separately charged factory conversion through the first accepted gate release of the complete dedicated shaft. |\n| recursive_input_rule | Keep internal movement, work in progress and pre-acceptance rework inside the service. Link the owner forging as a traceable upstream input in an expanded study without traversing back into the same machining service. |\n| upstream_dataset_requirement | Match an upstream steel forging dataset to the actual documented receipt state and link it once in a wider product study. Match utilities, supplies and treatment datasets to their actual delivery or receiving conditions. |\n| disclosure | Report fee and ownership evidence, forging and shaft linkage, release point, stage separation, measurement coverage, custody balance, and evidenced waste or discharge destinations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order | order applicability | Require the same executed order line to identify continuous customer title across input, work in progress and the accepted shaft, the separate conversion fee and the complete dedicated civil steam-turbine part. A free-issue note alone supports custody only. | unsd-cpc3-2025; unsd-isic4-2811; unsd-cpc3-steam-parts; bhel-rotor-job-2026; hfw-new-shafts |\n| b_gate | workshop_finishing | Start at documented custody receipt. Include attributable internal handling, workshop conversion, routine integral acceptance activity and pre-acceptance rework. End at first complete customer acceptance and matched factory release. For a later signature require evidence that it confirms the same completed factory-gate state and isolate all post-gate burdens. | bhel-rotor-job-2026; jrc-ilcd-2010 |\n| b_stage | stage and cohort | Exclude prior forging production, independently ordered work, generic roughing, off-site transport, downstream rotor assembly, plant installation and use. Leave the restricted foreground incomplete where an off-scope stage remains inseparable. Follow jobs across reporting intervals to account for earlier work and classify open jobs separately. | unsd-cpc3-2025; bhel-rotor-job-2026; jrc-ilcd-2010 |\n| b_outlet | physical custody and outlets | Record returned product, non-waste returns, waste transfers and actual environmental releases according to evidenced condition, recipient and fate. An owner-returned waste transfer remains a waste. Keep captured material distinct from a direct release. Record unresolved disposition explicitly. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 68
+          text: "# Contract finish machining of new civil steam-turbine rotor shafts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6604
+              line: 62
+              column: 1
+            end:
+              offset: 6625
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19764"
+      family: "allocation"
+      span:
+        start:
+          offset: 19764
+          line: 292
+          column: 1
+        end:
+          offset: 21453
+          line: 300
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | workshop_finishing | Subdivide by order, shaft and activity where the records allow it. Assign attributable setup, acceptance work, repeated attempts and pre-acceptance rework to their causal cohort. Retain the burden of terminal rejects attributable to a closed cohort with positive accepted output. Keep open work and a standalone zero-output failed order on separate records until their fate and attribution are resolved. | jrc-ilcd-2010 |\n| a_shared | pooled meters, supplies and outlets | Remove directly assigned or nested quantities from the applicable source total before sharing the residual. Use a measured causal physical driver for the same interval, such as recorded integrated electrical demand for shared electricity. Include all relevant users and reconcile standby, unmatched and unassigned quantities. A material unexplained remainder limits completeness. | jrc-ilcd-2010 |\n| a_material | retained title and residual fates | Record owner property and scrap destinations independently from fee records. Treat the accepted shaft handback as physical custody for allocation. In the wider study, link the owner forging and any treatment once and attach the service burden once to the matched shaft chain. Accept a separate useful co-output only where quality and destination records substantiate it. Apply the declared study allocation method to that evidenced co-output, with sensitivity where material. Avoid automatic allocation by invoice value, scrap receipts or custody mass and automatic recycling credits. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 68
+          text: "# Contract finish machining of new civil steam-turbine rotor shafts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19764
+              line: 292
+              column: 1
+            end:
+              offset: 19804
+              line: 292
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30223"
+      family: "validation"
+      span:
+        start:
+          offset: 30223
+          line: 332
+          column: 1
+        end:
+          offset: 31919
+          line: 341
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | commercial and physical boundary | Require one order with new dedicated conventional civil steam-turbine shaft, retained customer title, separate conversion charge, completed part and traceable first valid gate release. Treat unknown use, inseparable outside work, incomplete parts and unsupported acceptance as failing qualification for this scope. | unsd-cpc3-2025; unsd-isic4-2811; unsd-cpc3-steam-parts; bhel-rotor-job-2026; hfw-new-shafts |\n| v_count | rotor_shaft_service | Validate one declared item reference, one unique linked service row and positive unduplicated cohort count. Verify the same key across issue, conversion, acceptance and release. Deduplicate repeated sign-offs and account for attributable rework and rejects without counting a second service item. | bhel-rotor-job-2026; jrc-ilcd-2010 |\n| v_balance | measured custody, attribution and fate | Confirm finite, compatible measured quantities and common-period attribution. Reconcile net steel by exclusive fate, source meter totals and unmatched shares. Report completeness as unresolved for a material unexplained difference or missing material destination. Never infer a direct release from captured mass alone. | jrc-ilcd-2010 |\n| v_native | native identity and downstream interpretation | Require a verified count-based service flow, matching exchange identities and destination or provider conditions before declaring a complete linked dataset. Keep unverified rows explicit. Apply comparisons only to compatible stage, configuration, title, gate, allocation and coverage. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 68
+          text: "# Contract finish machining of new civil steam-turbine rotor shafts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30223
+              line: 332
+              column: 1
+            end:
+              offset: 30245
+              line: 332
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_order"
+      identity_kind: "explicit"
+      unit_id: "normative_6604"
+      source_span:
+        start:
+          offset: 7871
+          line: 77
+          column: 1
+        end:
+          offset: 8258
+          line: 77
+          column: 388
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6604"
+      source_span:
+        start:
+          offset: 8259
+          line: 78
+          column: 1
+        end:
+          offset: 8691
+          line: 78
+          column: 433
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_stage"
+      identity_kind: "explicit"
+      unit_id: "normative_6604"
+      source_span:
+        start:
+          offset: 8692
+          line: 79
+          column: 1
+        end:
+          offset: 9123
+          line: 79
+          column: 432
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_outlet"
+      identity_kind: "explicit"
+      unit_id: "normative_6604"
+      source_span:
+        start:
+          offset: 9124
+          line: 80
+          column: 1
+        end:
+          offset: 9480
+          line: 80
+          column: 357
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_19764"
+      source_span:
+        start:
+          offset: 19877
+          line: 296
+          column: 1
+        end:
+          offset: 20332
+          line: 296
+          column: 456
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_19764"
+      source_span:
+        start:
+          offset: 20333
+          line: 297
+          column: 1
+        end:
+          offset: 20781
+          line: 297
+          column: 449
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_material"
+      identity_kind: "explicit"
+      unit_id: "normative_19764"
+      source_span:
+        start:
+          offset: 20782
+          line: 298
+          column: 1
+        end:
+          offset: 21451
+          line: 298
+          column: 670
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_30223"
+      source_span:
+        start:
+          offset: 30318
+          line: 336
+          column: 1
+        end:
+          offset: 30775
+          line: 336
+          column: 458
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_30223"
+      source_span:
+        start:
+          offset: 30776
+          line: 337
+          column: 1
+        end:
+          offset: 31145
+          line: 337
+          column: 370
+    - pointer: "/validation_rules/2"
+      rule_id: "v_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_30223"
+      source_span:
+        start:
+          offset: 31146
+          line: 338
+          column: 1
+        end:
+          offset: 31537
+          line: 338
+          column: 392
+    - pointer: "/validation_rules/3"
+      rule_id: "v_native"
+      identity_kind: "explicit"
+      unit_id: "normative_30223"
+      source_span:
+        start:
+          offset: 31538
+          line: 339
+          column: 1
+        end:
+          offset: 31917
+          line: 339
+          column: 380
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6604"
+      source_span:
+        start:
+          offset: 6604
+          line: 62
+          column: 1
+        end:
+          offset: 6625
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6604"
+      source_span:
+        start:
+          offset: 6653
+          line: 66
+          column: 1
+        end:
+          offset: 7798
+          line: 73
+          column: 198
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19764"
+      source_span:
+        start:
+          offset: 19764
+          line: 292
+          column: 1
+        end:
+          offset: 19804
+          line: 292
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30223"
+      source_span:
+        start:
+          offset: 30223
+          line: 332
+          column: 1
+        end:
+          offset: 30245
+          line: 332
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:aacf3a44e0e0c90be1d99af9c247d25961ec3155cf33af38186b284b466e81a6"
+  generated_content_sha256: "sha256:254a2704fa46f6ec1c3a2017f1c1426caab134295c1d14b891d43817bd6ce430"

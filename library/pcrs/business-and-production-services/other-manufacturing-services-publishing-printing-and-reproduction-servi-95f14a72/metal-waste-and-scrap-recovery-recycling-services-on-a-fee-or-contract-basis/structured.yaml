@@ -1,10 +1,934 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "89410"
-  title: "Metal waste and scrap recovery (recycling) services, on a fee or contract basis"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.metal-waste-and-scrap-recovery-recycling-services-on-a-fee-or-contract-basis"
+  covered_products: "Contract processing of dry, oversized ferrous scrap from an identified industrial generator into one receiver-accepted shredded ferrous scrap grade."
+  excluded_products: "Own-account scrap recovery, brokerage of received scrap, size grading without shredding, vehicle or appliance shredding, wet or chemical treatment, separate non-ferrous recovery services, remelting and production of steel."
+  representative_product: "Customer-custody contract service with one accepted shredded ferrous scrap grade returned to that customer or its nominated receiver."
+  production_route: "Receipt inspection and net weighing, electrically driven dry shredding and magnetic separation, dedusting, quality inspection and contracted handoff."
+  market_state: "Paid transformation service at the site handoff gate. The accepted steel scrap is a physical intermediate carried in the customer's material account."
+functional_unit:
+  what: "Transform a customer's eligible ferrous industrial scrap into the agreed shredded steel scrap grade by dry mechanical size reduction and magnetic separation."
+  how_much: "Complete the contracted service for 1 kg of eligible net incoming scrap, measured as received and processed in a reconciled cohort."
+  how_well: "A customer or its nominated receiver accepts the traced ferrous output against a dated grade specification with explicit size, foreign-material and contamination criteria and confirms the residues' disposition through traceable records."
+  how_long_or_cycle: "One traced processing cohort from accepted receipt through quality release and handoff, including reruns and documented residue dispatch. A cohort may span shifts or reporting periods."
+  reference_flow_link: "recovery_service"
+system_boundary:
+  rules:
+    - rule_id: gate_receipt
+      applies_to: "Feed and inlet handling"
+      rule: "Record the contract, lot and source, weight and tare, inlet condition, and the exact receiver requirement that makes the scrap unusable as received. Retain rejected-intake logs outside the service-mass denominator and distinguish rejection before processing from residue generated after acceptance."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - jrc-waste-treatment-2018
+    - rule_id: gate_operations
+      applies_to: "Operator operations"
+      rule: "Include attributable intake handling, dry shredding, magnetic separation, ventilation and dust capture, stock movements, output checks, rework and gate dispatch. Meter the actual line and justify physical attribution of shared gate activity to accepted cohorts. Screen equipment supply, maintenance inputs and utilities for materiality and declare any justified exclusions."
+      source_ids:
+        - jrc-waste-treatment-2018
+        - ec-environmental-footprint-2021
+    - rule_id: gate_custody
+      applies_to: "Accepted ferrous output"
+      rule: "End the customer's material transfer at documented gate handoff with customer or nominated-receiver acceptance of one traceable ferrous grade. Link gate quality and downstream receipt evidence if acceptance is recorded off site. Exclude the accepted scrap's outbound haul and further processing from this service gate."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - eu-iron-steel-scrap-2011
+    - rule_id: gate_residues
+      applies_to: "Operator-generated residues"
+      rule: "Record each residue stream's mass, classification, custody transfer, hauler and actual treatment destination. Include service-attributable transport and treatment through linked inventories once, including subcontracted work. Keep the upstream burdens of generating or bringing the customer's scrap to the gate outside this service inventory."
+      source_ids:
+        - jrc-waste-treatment-2018
+        - ec-environmental-footprint-2021
+    - rule_id: gate_quality
+      applies_to: "Claims of output fitness"
+      rule: "Compare the recorded inlet condition and traceable post-process sample or inspection with the signed grade, its dimensional limits, foreign-material tolerance and contamination controls. Document rejects and rework. Acceptance under a contract and any regulatory end-of-waste determination require separate evidence."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - eu-iron-steel-scrap-2011
+        - eu-waste-treatment-bat-2018
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned source-segregated dry nonhazardous ferrous industrial scrap presented to the recovery site with a documented size or liberation failure against the identified receiving specification."
+  starting_condition_role: "Customer material supplied for contracted processing. The incoming scrap enters as a measured waste flow at the site gate."
+  product_classification_scope: "Physical transformation of ineligible metal scrap into a specification-accepted ferrous intermediate by a fee-earning operator."
+  recursive_input_rule: "Treat the inbound customer scrap as a measured gate transfer. Trace its physical origin for eligibility and avoid re-entering the same recovery service through the scrap input. Link the service only once in the larger system."
+  upstream_dataset_requirement: "Link attributable purchased electricity, actually consumed or amortized operator inputs and any purchased residue logistics and treatment to geographically and technologically representative inventories. Disclose data gaps and avoid overlapping links."
+  disclosure: "Declare the owner and custodian, acceptance and handoff points, included equipment and post-gate residue services, the original material production and prior logistics excluded by the site gate, and any limitations on source evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract dry ferrous scrap recovery service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Fee or contract basis"
+    - "customer title and nominated receiver"
+    - "source-segregated magnetically recoverable ferrous industrial feed"
+    - "as-received net input mass"
+    - "documented inlet size or liberation failure"
+    - "electric dry shredding and magnetic separation"
+    - "dated receiving grade and acceptance evidence"
+    - "common cohort and site handoff"
+    - "documented yield"
+    - "residue destinations and mass-balance uncertainty."
+reference_flows:
+  []
+measurement_rules:
+  - id: service_mass_basis
+    applies_to: "Service reference and all normalized exchanges"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Subtract measured vehicle or container tare from gross inlet weight using calibrated scales. Sum distinct intake-accepted loads once for each completed cohort. Exclude rejected intake and packaging. Keep the as-received net accepted mass as the denominator even when dry masses are reconstructed to check solids closure."
+  - id: solids_mass_basis
+    applies_to: "Incoming scrap, accepted scrap, residue, dust and stock"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Record gross, tare and net masses before conversions. Compare scrap-derived dry solids on a consistently documented basis. Use paired moisture evidence where material and separate introduced solids, such as equipment wear, where material. Keep internal recirculation out of external totals."
+  - id: energy_unit_basis
+    applies_to: "Metered electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use the meter's native interval and unit. Convert kWh to MJ by multiplying by 3.6 only when the background inventory requires MJ. Preserve the original readings and conversion basis."
+process_map:
+  - id: contract_recovery
+    name: "Contract dry shredding and magnetic recovery"
+    inclusion: "required"
+    inclusion_condition: "Traceable receipt, transformation and release of an accepted grade with documented residue routing"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: contract_recovery
+    label: "Contract dry shredding and magnetic recovery"
+    inputs:
+      product:
+        - row_id: line_electricity
+          role: "Purchased electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured electricity from intake equipment, shredder, magnetic separator, dust collection and dispatch on the traced line. Attribute shared meter readings with documented run-time and power evidence."
+          amount:
+            expression: "Attributable electricity for the cohort divided by its accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-treatment-2018
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: hammer_steel
+          role: "Replacement hammer"
+          name: "Low-alloy steel shredder hammer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual consumed share of replacement hammers when low-alloy steel is verified from the part specification. Model other confirmed hammer materials as separate exchanges and distinguish released wear solids from feed-derived solids when material."
+          amount:
+            expression: "Attributable consumption over the matched component replacement interval divided by accepted net feed mass for that interval."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-treatment-2018
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: dedusting_bag
+          role: "Replacement filter"
+          name: "Polyester dust filter bag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include if installed filter bags are polyester and their consumption is material. Track any other medium as a distinct exchange and record the masses and fates of bag substrate and captured dust separately under filter_substrate_fate."
+          amount:
+            expression: "Attributable consumed mass over the audited filter replacement interval divided by accepted net feed mass for that interval."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-treatment-2018
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: bearing_grease
+          role: "Bearing lubricant"
+          name: "Lithium-soap bearing grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when this formulation is used and material. Use net issues from the maintenance inventory and identify a different actual grease formulation as its own exchange."
+          amount:
+            expression: "Attributable consumed grease mass divided by accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-environmental-footprint-2021
+            ranges: []
+      waste:
+        - row_id: intake_scrap
+          role: "Eligible incoming scrap"
+          name: "Oversized nonhazardous ferrous industrial scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This waste flow transfers customer material to the operator's custody. Record the net site-gate mass, intake lot, origin and failure of the documented direct-use condition."
+          amount:
+            expression: "1 kg of intake-accepted scrap per 1 kg of completed recovery service."
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - jrc-waste-treatment-2018
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: recovery_service
+          role: "Completed contract service"
+          name: "Contract dry ferrous scrap recovery service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Emit the reference service at accepted grade handoff for the complete reconciled cohort. This service quantity uses incoming mass and carries no additional physical mass in the solids balance."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: accepted_ferrous
+          role: "Accepted returned material"
+          name: "Receiver-accepted shredded ferrous steel scrap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record each accepted handoff weight and the receiver's matched grade inspection. Keep the material transfer in the customer's custody chain and separate from the service output."
+          amount:
+            expression: "Accepted net steel scrap mass divided by the same cohort's accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-treatment-2018
+                - eu-iron-steel-scrap-2011
+            ranges: []
+      waste:
+        - row_id: nonmagnetic_residue
+          role: "Unmarketed separator reject"
+          name: "Unmarketed nonmagnetic shredder residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the unmarketed mixed residue from the magnetic separation line as one waste stream where it is physically collected together. If the line discharges segregated residue streams, record each individually. Document actual waste classification and destination."
+          amount:
+            expression: "Net nonmagnetic residue mass divided by the same cohort's accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-treatment-2018
+                - ec-environmental-footprint-2021
+            ranges: []
+        - row_id: captured_dust
+          role: "Dry filter solids"
+          name: "Captured dry shredder filter dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the captured dust as a separate solid waste. Assign an actual treatment inventory and keep dust captured by the filter out of the direct air exchange."
+          amount:
+            expression: "Net captured dust mass divided by the same cohort's accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-treatment-2018
+                - eu-waste-treatment-bat-2018
+            ranges: []
+        - row_id: spent_polyester_filter_bag
+          role: "Spent polyester dust-filter bag substrate"
+          name: "Spent polyester dust-filter bag substrate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include when a verified polyester bag previously served this route's dry dust collector and is actually dispatched to waste treatment. Track reinstallation after cleaning, returns, storage and reusable components separately. Verify substrate mass independently of adhering dust and supports."
+          amount:
+            expression: "Divide the attributable net spent substrate dispatched, based on measured data for the matched service interval, by the cohort's accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: filter_substrate_fate
+              source_ids:
+                - cpe-metal-recycling-filter-media
+                - epa-fabric-filter-bag-cake
+                - eu-waste-treatment-bat-2018
+            ranges: []
+        - row_id: offspec_ferrous
+          role: "Post-process rejected scrap"
+          name: "Off-spec shredded ferrous scrap for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record ferrous scrap rejected after shredding that leaves for waste treatment and cannot be released under the specified grade. Keep reruns in work in progress until their final accepted or waste destination is known."
+          amount:
+            expression: "Net off-spec ferrous scrap dispatched for treatment divided by the same cohort's accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-treatment-2018
+                - eu-iron-steel-scrap-2011
+            ranges: []
+      elementary:
+        - row_id: released_dust
+          role: "Direct particulate to air"
+          name: "Total suspended particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include directly emitted shredder particulate to ambient air. Use compatible, non-overlapping stack and fugitive estimates with a documented particle-size convention. Screen composition and add relevant characterized substances with non-overlapping accounting for total mass."
+          amount:
+            expression: "Site-supported locally released particulate mass divided by the same cohort's accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-waste-treatment-2018
+                - eu-waste-treatment-bat-2018
+            ranges: []
+allocation_rules:
+  - rule_id: one_contract_function
+    applies_to: "Service and returned scrap"
+    rule: "Apply this method to a single purchased transformation function, evidenced by customer ownership, one accepted grade and one contracted processing fee. Attribute the operation and its residue obligations to that service. Record the return of the ferrous material separately in the same customer's material account. When linking the material downstream, carry the same service inventory once."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - ec-environmental-footprint-2021
+  - rule_id: multioutput_limit
+    applies_to: "Shared equipment and additional functions"
+    rule: "Subdivide independent lines or cohorts using measured inputs or physical drivers before attributing shared burdens. A second independently specified recovery service, separate marketable co-product or operator retention or sale of recovered material requires a separate multifunctionality decision. Hold an inseparable operation with any such additional output outside this PCR rather than inferring a product share from mass or fees."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - jrc-waste-treatment-2018
+  - rule_id: no_credit
+    applies_to: "Accepted scrap and waste streams"
+    rule: "Record actual material destinations. Do not subtract avoided primary steel, avoided landfill or electricity recovery, or use undocumented substitution, price or yield to credit the service. Apply any additional recycling accounting only in a separate study that states its method and reconciles the service and material inventories."
+    source_ids:
+      - ec-environmental-footprint-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: intake_and_title
+      process_id: "contract_recovery"
+      flow_role: "Intake and title"
+      record_type: "Contract, gate weighbridge and intake inspection records"
+      raw_fields: "Contract and site, fee basis, owner, generator, lot, gross, tare and net weights, time, feed specification and failure, visual inspection and evidence of magnetic response, acceptance or rejection"
+      collection_method: "Calibrated gate weighbridge and recorded container tare."
+      unit: "kg for gross, tare and net weights"
+      frequency: "Record every incoming load."
+      temporal_coverage: "Intake records for the matched processing cohort, with acceptance or rejection dated at receipt."
+      site_scope: "Contracted recovery site and its intake gate."
+      aggregation_rule: "Connect accepted loads to the processing cohort. Count each accepted net load once in the completed-service denominator and exclude rejected loads."
+      quality_evidence: "Keep the gate weighbridge calibration and tare records, intake inspection evidence and the intake rejection register with disposition and evidence."
+    - protocol_id: production_and_energy
+      process_id: "contract_recovery"
+      flow_role: "Production and energy"
+      record_type: "Line run, meter, maintenance and purchased-work records"
+      raw_fields: "Cohort and line, run and rework timestamps, start and end meters with units, idle or shared intervals, equipment powers, maintenance issues and replacement activity"
+      collection_method: "Use line run logs, start and end meter readings and maintenance records. Gather supplier-specific consumption data for any purchased work."
+      unit: "Native meter units, including kWh for electricity, and kg for consumed maintenance materials."
+      frequency: "Record each run and meter interval, including rework."
+      temporal_coverage: "Matched cohort, meter and component replacement intervals."
+      site_scope: "The matched recovery line, attributable shared equipment and purchased work."
+      aggregation_rule: "Assign electricity and operator inputs to the same cohort or use a documented physical driver."
+      quality_evidence: "Retain meter checks, line and maintenance logs, run-time and power evidence for shared meter attribution, and supplier data."
+    - protocol_id: product_release_and_residue
+      process_id: "contract_recovery"
+      flow_role: "Product release and residue"
+      record_type: "Gate weighing, work-in-progress, grade acceptance and residue dispatch records"
+      raw_fields: "Independent gross and tare weighing, stock and rework states, receiver and consignment, actual specification and measured quality, moisture evidence, carrier, waste classification, treatment route and receipt"
+      collection_method: "Weigh gross and tare for gate transfers independently. Weigh opening and closing work in progress on the same boundary."
+      unit: "kg for gate and stock masses. Retain the native units of moisture and grade evidence."
+      frequency: "Record each handoff or dispatch and opening and closing work in progress."
+      temporal_coverage: "Match handoff and dispatch to the cohort and stock records to the same accounting window."
+      site_scope: "The recovery site gate and its stock boundary, with linked customer or nominated-receiver and actual treatment evidence."
+      aggregation_rule: "Record each handoff or dispatch against the matched cohort. Keep accepted ferrous material and each residue stream separate and reconcile stock and rework."
+      quality_evidence: "Obtain operator inspection and linked customer or nominated-receiver acceptance and actual treatment documentation. Retain moisture evidence and gate and stock weighing records."
+    - protocol_id: direct_releases
+      process_id: "contract_recovery"
+      flow_role: "Direct releases"
+      record_type: "Site monitoring and site-specific emission estimates"
+      raw_fields: "Control equipment, run conditions, discharge points, measurement dates, exhaust flow, representative concentration and operating hours, fugitive assessment, detection bounds, receiving compartment"
+      collection_method: "Use site-specific monitoring or a justified site-specific estimate. Assess episodic releases and detection limits."
+      unit: "Native units for exhaust flow and concentration, operating hours and kg for estimated released particulate mass."
+      frequency: "Record monitoring or estimation events and assess episodic releases."
+      temporal_coverage: "Monitoring dates, representative operating conditions and hours for the matched cohort."
+      site_scope: "The recovery line, its discharge points and fugitive releases, and the actual receiving compartment."
+      aggregation_rule: "Combine nonoverlapping stack and fugitive estimates for the matched cohort. Record captured filter dust separately from what reaches the environment."
+      quality_evidence: "Retain dated monitoring or estimation evidence and detection bounds. Disclose material gaps without setting them to zero."
+    - protocol_id: filter_substrate_fate
+      process_id: "contract_recovery"
+      flow_role: "Removed bag material, service interval and fate"
+      record_type: "Part specification, installation and replacement log, net-weight evidence and treatment receipt"
+      raw_fields: "collector and bag IDs, polyester identity, installation and removal, lines and cohorts served, disposition and dispatch status, gross and tare, dust and support mass, receiver and treatment"
+      collection_method: "Confirm part specification and use. Determine net substrate mass from safe weighing or traceable composition records, verify fate and document attribution for shared collectors."
+      unit: "kg"
+      frequency: "Each replacement, storage change and dispatch"
+      temporal_coverage: "Verified bag service interval and associated waste transfer"
+      site_scope: "Dry dust collector serving this route and corresponding waste gate"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Actual material and use records, substrate mass evidence, scale calibration and treatment receipt"
+  calculation_rules:
+    - id: completed_service_mass
+      applies_to: "Service denominator"
+      rule: "Sum the net as-received masses of unique initially accepted loads attributable to a reconciled completed cohort. A completed cohort has a positive mass of receiver-accepted output and documented disposition for all other material. Keep open or wholly failed cohorts separate and disclose their material and burdens. If relevant to the claimed representativeness and not defensibly assignable, hold the dataset for review."
+      inputs:
+        - Intake
+        - stock
+        - "release and dispatch records"
+      output: "Accepted kg processed per completed cohort"
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - ec-environmental-footprint-2021
+    - id: normalized_inventory
+      applies_to: "Cohort inventory and accepted yield"
+      rule: "Divide the measured or reconstructed exchange total by the matched accepted net feed mass. Apply the same denominator to accepted ferrous output to report kg accepted scrap per kg service. Aggregate comparable closed cohorts by dividing sums of numerators by sums of denominators. Retain native units and report dry solids balances separately."
+      inputs:
+        - "Cohort exchange totals and accepted net feed mass"
+      output: "Exchange amount per 1 kg reference flow and accepted material yield"
+      source_ids:
+        - ec-environmental-footprint-2021
+        - jrc-waste-treatment-2018
+    - id: dry_solids_closure
+      applies_to: "Each matched cohort or reconciled accounting window"
+      rule: "On a consistent scrap-derived dry basis, closing residual = inlet plus opening stock minus accepted ferrous, each dispatched residue, airborne particulate and closing stock. Track solid contributions from wear and other operator inputs outside the scrap-derived terms where material. Exclude internal rework movements and report any remaining residual explicitly. Reconcile any moisture correction, stock carryover or split before combining accounting windows."
+      inputs:
+        - "Weighed gate streams and stocks"
+        - moisture
+        - "wear and dust estimates"
+      output: "Signed mass residual and uncertainty in kg, reported separately from exchange estimates"
+      source_ids:
+        - jrc-waste-treatment-2018
+        - eu-waste-treatment-bat-2018
+        - ec-environmental-footprint-2021
+    - id: net_spent_polyester_filter
+      applies_to: "spent_polyester_filter_bag"
+      rule: "Use measured net substrate mass or verified loaded gross mass less tare, dust and support mass. Attribute documented dispatches to cohorts over the service interval using a measured physical driver for shared collectors, then divide by matched accepted net feed mass under normalized_inventory. Treat bag substrate as operator-derived. Count adhering dust once. If the split cannot be substantiated, retain the actual mixed waste transfer and its fate and leave substrate mass unresolved."
+      inputs:
+        - filter_substrate_fate
+        - production_and_energy
+        - product_release_and_residue
+      output: "Attributable kg spent polyester filter substrate per 1 kg reference flow"
+      source_ids:
+        - eu-waste-treatment-bat-2018
+        - cpe-metal-recycling-filter-media
+        - epa-fabric-filter-bag-cake
+  data_quality_requirements:
+    - id: dq_custody
+      applies_to: "Each cohort"
+      requirement: "Tie intake identity, material custody, equipment logs, all dispositions and one accepted grade to the same sites, contract and time window. Quantities from open cohorts may enter the stock reconciliation only."
+      evidence: "Signed contract or work order, dual gate tickets, run and stock ledgers, inspection and release evidence."
+    - id: dq_closure
+      applies_to: "Mass records and calculation"
+      requirement: "Establish a fit-for-purpose closure tolerance before assessment based on scale calibration, sample representativeness, stock and moisture uncertainty, and dust estimation. Investigate exceedances. Do not use a default yield, force numerical closure, or label an unknown imbalance as dust."
+      evidence: "Tare and calibration records, uncertainty calculation, evidence for corrections and outstanding discrepancies."
+    - id: dq_support
+      applies_to: "Utilities, maintenance, emissions and residual treatment"
+      requirement: "Use records covering the declared facility, selected technology and cohort interval. Identify meter attribution, source and uncertainty, actual receiving compartment and residue treatment evidence. Disclose unsupported background inventories and review material missing exchanges."
+      evidence: "Meter checks, supplier data, line logs, maintenance and monitoring records, waste carrier and treatment receipts."
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Eligibility"
+    rule: "Reject cases missing the contract and customer title, in-scope feed evidence, documented direct-use failure or actual transformation and magnetic separation."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - jrc-waste-treatment-2018
+  - rule_id: validate_gate
+    applies_to: "Accepted output and residue routing"
+    rule: "Require a traced dated grade specification, evidence of inlet and finished condition, receiver acceptance and separate destinations for residues. Treat an unverified or wholly failed grade as incomplete service evidence."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - eu-iron-steel-scrap-2011
+      - eu-waste-treatment-bat-2018
+  - rule_id: validate_quantity
+    applies_to: "Reference and matched mass balance"
+    rule: "Require one 1 kg service output and separately accounted physical exchanges. Verify positive matched denominator, consistent opening and closing stock, unique loads, and reconciliation within the documented tolerance based on uncertainty. Flag unexplained gaps or aggregation across mismatched meter, stock, weight or release windows."
+    source_ids:
+      - jrc-waste-treatment-2018
+      - ec-environmental-footprint-2021
+  - rule_id: validate_burdens
+    applies_to: "Attribution and direct releases"
+    rule: "Require metered or justified physical attribution of operator inputs and auditable air and residue routing. Check whether downstream use duplicates service burdens or includes unsubstantiated credits."
+    source_ids:
+      - jrc-waste-treatment-2018
+      - eu-waste-treatment-bat-2018
+      - ec-environmental-footprint-2021
+  - rule_id: validate_multifunction
+    applies_to: "Scope of return and other outputs"
+    rule: "Require evidence of one contracted processing function, the ferrous return in the customer's material chain and no separately marketable inseparable co-product. Escalate separately specified services or commercially retained outputs for independent review."
+    source_ids:
+      - ec-environmental-footprint-2021
+      - unsd-cpc3-notes-2025
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Link one contracted dry shredding and magnetic recovery service at its site gate, using kg of eligible incoming scrap and the declared recovered yield."
+  allowed_use: "Matched contract and feed eligibility, captured dust and residue routing, grade requirements, geographical supply and custody conditions. Where using a per-kg-accepted-output representation in a larger study, convert using the observed matching cohort yield and apply the service inventory only once."
+  excluded_use: "Direct proxy for traded scrap, untreated scrap origin, finished steel, remelting, mixed shredding, own-account recovery, conversion to primary steel saved or end-of-waste approval."
+  required_metadata: "Facility, contract and customer custody treatment, feed origin and eligible condition, period and cohorts, line technology, service and material reference basis, gate and receiving grade, residue destination and boundary decisions."
+  required_quality_disclosure: "Accepted yield, cohort coverage including failed or open cohorts, mass residual and uncertainty, actual measured and estimated exchanges, any exclusions, background links and gaps."
+  update_trigger: "Change of customer ownership terms, receiving grade, incoming stream, shredder or separation technology, reporting basis, co-product function, emission control, or waste treatment destination."
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, subclass 89410](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Contract transformation requirement, secondary industrial feed and exclusions for own-account recovery and trade without transformation."
+  - id: "jrc-waste-treatment-2018"
+    type: "official_guidance"
+    reference: "[JRC, Waste Treatment BAT Reference Document, Table 2.8 and §3.1 Mechanical treatment in shredders of metal waste](https://publications.jrc.ec.europa.eu/repository/handle/JRC113018)"
+    used_for: "Receipt and controlled processing stages, material outputs, dust collection, release and characterization of shredder residues. The PCR does not transfer mixed-feed performance values."
+  - id: "eu-iron-steel-scrap-2011"
+    type: "official_guidance"
+    reference: "[Council Regulation (EU) No 333/2011, Annex I §§1–3](https://eur-lex.europa.eu/eli/reg/2011/333/oj/eng)"
+    used_for: "Receiving grade, input inspection, separation and documented completed treatment as evidence patterns. Numeric limits and legal status apply only in their own jurisdiction and scope."
+  - id: "eu-waste-treatment-bat-2018"
+    type: "official_guidance"
+    reference: "[Commission Implementing Decision (EU) 2018/1147, Annex BAT 8, 25 and 26](https://eur-lex.europa.eu/eli/dec_impl/2018/1147/oj/eng)"
+    used_for: "Waste acceptance, emissions-to-air monitoring and controlled mechanical treatment."
+  - id: "cpe-metal-recycling-filter-media"
+    type: "literature"
+    reference: "[CPE Filter Systems, central dust collection for metal recycling, bag wear and As Built](https://cpef.com/multiple-ageing-collectors-replaced-by-one-central-system/)"
+    used_for: "Bag wear and alternative polyester or aramid media in mixed metal recovery. Verify actual route configuration and fate."
+  - id: "epa-fabric-filter-bag-cake"
+    type: "official_guidance"
+    reference: "[US EPA, Fabric Filter Bag Leak Detection Guidance, §2.1](https://www.epa.gov/sites/default/files/2021-01/documents/bagleakddetectionguidance.pdf#page=8)"
+    used_for: "Distinguishes fabric substrate from the dust collected on it."
+  - id: "ec-environmental-footprint-2021"
+    type: "method_factor"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.4.8 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
+    used_for: "Functional unit, physical subdivision and separating a process inventory from separate study-level recycling accounting. No default circular-footprint factor or credit is supplied."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:15a78ffedb3c68870bf1bd54c8cbe5ee0e0785bd38918d1c615c7b78dca15c36"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6123"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6123
+          line: 56
+          column: 1
+        end:
+          offset: 9796
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned source-segregated dry nonhazardous ferrous industrial scrap presented to the recovery site with a documented size or liberation failure against the identified receiving specification. |\n| starting_condition_role | Customer material supplied for contracted processing. The incoming scrap enters as a measured waste flow at the site gate. |\n| product_classification_scope | Physical transformation of ineligible metal scrap into a specification-accepted ferrous intermediate by a fee-earning operator. |\n| recursive_input_rule | Treat the inbound customer scrap as a measured gate transfer. Trace its physical origin for eligibility and avoid re-entering the same recovery service through the scrap input. Link the service only once in the larger system. |\n| upstream_dataset_requirement | Link attributable purchased electricity, actually consumed or amortized operator inputs and any purchased residue logistics and treatment to geographically and technologically representative inventories. Disclose data gaps and avoid overlapping links. |\n| disclosure | Declare the owner and custodian, acceptance and handoff points, included equipment and post-gate residue services, the original material production and prior logistics excluded by the site gate, and any limitations on source evidence. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| gate_receipt | Feed and inlet handling | Record the contract, lot and source, weight and tare, inlet condition, and the exact receiver requirement that makes the scrap unusable as received. Retain rejected-intake logs outside the service-mass denominator and distinguish rejection before processing from residue generated after acceptance. | unsd-cpc3-notes-2025, jrc-waste-treatment-2018 |\n| gate_operations | Operator operations | Include attributable intake handling, dry shredding, magnetic separation, ventilation and dust capture, stock movements, output checks, rework and gate dispatch. Meter the actual line and justify physical attribution of shared gate activity to accepted cohorts. Screen equipment supply, maintenance inputs and utilities for materiality and declare any justified exclusions. | jrc-waste-treatment-2018, ec-environmental-footprint-2021 |\n| gate_custody | Accepted ferrous output | End the customer's material transfer at documented gate handoff with customer or nominated-receiver acceptance of one traceable ferrous grade. Link gate quality and downstream receipt evidence if acceptance is recorded off site. Exclude the accepted scrap's outbound haul and further processing from this service gate. | unsd-cpc3-notes-2025, eu-iron-steel-scrap-2011 |\n| gate_residues | Operator-generated residues | Record each residue stream's mass, classification, custody transfer, hauler and actual treatment destination. Include service-attributable transport and treatment through linked inventories once, including subcontracted work. Keep the upstream burdens of generating or bringing the customer's scrap to the gate outside this service inventory. | jrc-waste-treatment-2018, ec-environmental-footprint-2021 |\n| gate_quality | Claims of output fitness | Compare the recorded inlet condition and traceable post-process sample or inspection with the signed grade, its dimensional limits, foreign-material tolerance and contamination controls. Document rejects and rework. Acceptance under a contract and any regulatory end-of-waste determination require separate evidence. | unsd-cpc3-notes-2025, eu-iron-steel-scrap-2011, eu-waste-treatment-bat-2018 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 270
+              line: 8
+              column: 1
+            end:
+              offset: 344
+              line: 8
+              column: 75
+          text: "# Contract dry shredding and magnetic recovery of ferrous industrial scrap"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6123
+              line: 56
+              column: 1
+            end:
+              offset: 6144
+              line: 56
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19734"
+      family: "allocation"
+      span:
+        start:
+          offset: 19734
+          line: 272
+          column: 1
+        end:
+          offset: 21334
+          line: 280
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| one_contract_function | Service and returned scrap | Apply this method to a single purchased transformation function, evidenced by customer ownership, one accepted grade and one contracted processing fee. Attribute the operation and its residue obligations to that service. Record the return of the ferrous material separately in the same customer's material account. When linking the material downstream, carry the same service inventory once. | unsd-cpc3-notes-2025, ec-environmental-footprint-2021 |\n| multioutput_limit | Shared equipment and additional functions | Subdivide independent lines or cohorts using measured inputs or physical drivers before attributing shared burdens. A second independently specified recovery service, separate marketable co-product or operator retention or sale of recovered material requires a separate multifunctionality decision. Hold an inseparable operation with any such additional output outside this PCR rather than inferring a product share from mass or fees. | ec-environmental-footprint-2021, jrc-waste-treatment-2018 |\n| no_credit | Accepted scrap and waste streams | Record actual material destinations. Do not subtract avoided primary steel, avoided landfill or electricity recovery, or use undocumented substitution, price or yield to credit the service. Apply any additional recycling accounting only in a separate study that states its method and reconciles the service and material inventories. | ec-environmental-footprint-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 270
+              line: 8
+              column: 1
+            end:
+              offset: 344
+              line: 8
+              column: 75
+          text: "# Contract dry shredding and magnetic recovery of ferrous industrial scrap"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19734
+              line: 272
+              column: 1
+            end:
+              offset: 19774
+              line: 272
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31016"
+      family: "validation"
+      span:
+        start:
+          offset: 31016
+          line: 309
+          column: 1
+        end:
+          offset: 32892
+          line: 319
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | Eligibility | Reject cases missing the contract and customer title, in-scope feed evidence, documented direct-use failure or actual transformation and magnetic separation. | unsd-cpc3-notes-2025, jrc-waste-treatment-2018 |\n| validate_gate | Accepted output and residue routing | Require a traced dated grade specification, evidence of inlet and finished condition, receiver acceptance and separate destinations for residues. Treat an unverified or wholly failed grade as incomplete service evidence. | unsd-cpc3-notes-2025, eu-iron-steel-scrap-2011, eu-waste-treatment-bat-2018 |\n| validate_quantity | Reference and matched mass balance | Require one 1 kg service output and separately accounted physical exchanges. Verify positive matched denominator, consistent opening and closing stock, unique loads, and reconciliation within the documented tolerance based on uncertainty. Flag unexplained gaps or aggregation across mismatched meter, stock, weight or release windows. | jrc-waste-treatment-2018, ec-environmental-footprint-2021 |\n| validate_burdens | Attribution and direct releases | Require metered or justified physical attribution of operator inputs and auditable air and residue routing. Check whether downstream use duplicates service burdens or includes unsubstantiated credits. | jrc-waste-treatment-2018, eu-waste-treatment-bat-2018, ec-environmental-footprint-2021 |\n| validate_multifunction | Scope of return and other outputs | Require evidence of one contracted processing function, the ferrous return in the customer's material chain and no separately marketable inseparable co-product. Escalate separately specified services or commercially retained outputs for independent review. | ec-environmental-footprint-2021, unsd-cpc3-notes-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 270
+              line: 8
+              column: 1
+            end:
+              offset: 344
+              line: 8
+              column: 75
+          text: "# Contract dry shredding and magnetic recovery of ferrous industrial scrap"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31016
+              line: 309
+              column: 1
+            end:
+              offset: 31038
+              line: 309
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "gate_receipt"
+      identity_kind: "explicit"
+      unit_id: "normative_6123"
+      source_span:
+        start:
+          offset: 7617
+          line: 71
+          column: 1
+        end:
+          offset: 8009
+          line: 71
+          column: 393
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "gate_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6123"
+      source_span:
+        start:
+          offset: 8010
+          line: 72
+          column: 1
+        end:
+          offset: 8487
+          line: 72
+          column: 478
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "gate_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6123"
+      source_span:
+        start:
+          offset: 8488
+          line: 73
+          column: 1
+        end:
+          offset: 8900
+          line: 73
+          column: 413
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "gate_residues"
+      identity_kind: "explicit"
+      unit_id: "normative_6123"
+      source_span:
+        start:
+          offset: 8901
+          line: 74
+          column: 1
+        end:
+          offset: 9353
+          line: 74
+          column: 453
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "gate_quality"
+      identity_kind: "explicit"
+      unit_id: "normative_6123"
+      source_span:
+        start:
+          offset: 9354
+          line: 75
+          column: 1
+        end:
+          offset: 9794
+          line: 75
+          column: 441
+    - pointer: "/allocation_rules/0"
+      rule_id: "one_contract_function"
+      identity_kind: "explicit"
+      unit_id: "normative_19734"
+      source_span:
+        start:
+          offset: 19847
+          line: 276
+          column: 1
+        end:
+          offset: 20351
+          line: 276
+          column: 505
+    - pointer: "/allocation_rules/1"
+      rule_id: "multioutput_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_19734"
+      source_span:
+        start:
+          offset: 20352
+          line: 277
+          column: 1
+        end:
+          offset: 20914
+          line: 277
+          column: 563
+    - pointer: "/allocation_rules/2"
+      rule_id: "no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_19734"
+      source_span:
+        start:
+          offset: 20915
+          line: 278
+          column: 1
+        end:
+          offset: 21332
+          line: 278
+          column: 418
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_31016"
+      source_span:
+        start:
+          offset: 31111
+          line: 313
+          column: 1
+        end:
+          offset: 31352
+          line: 313
+          column: 242
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_31016"
+      source_span:
+        start:
+          offset: 31353
+          line: 314
+          column: 1
+        end:
+          offset: 31709
+          line: 314
+          column: 357
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_31016"
+      source_span:
+        start:
+          offset: 31710
+          line: 315
+          column: 1
+        end:
+          offset: 32165
+          line: 315
+          column: 456
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_burdens"
+      identity_kind: "explicit"
+      unit_id: "normative_31016"
+      source_span:
+        start:
+          offset: 32166
+          line: 316
+          column: 1
+        end:
+          offset: 32512
+          line: 316
+          column: 347
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_multifunction"
+      identity_kind: "explicit"
+      unit_id: "normative_31016"
+      source_span:
+        start:
+          offset: 32513
+          line: 317
+          column: 1
+        end:
+          offset: 32890
+          line: 317
+          column: 378
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6123"
+      source_span:
+        start:
+          offset: 6123
+          line: 56
+          column: 1
+        end:
+          offset: 6144
+          line: 56
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6123"
+      source_span:
+        start:
+          offset: 6172
+          line: 60
+          column: 1
+        end:
+          offset: 7544
+          line: 67
+          column: 252
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19734"
+      source_span:
+        start:
+          offset: 19734
+          line: 272
+          column: 1
+        end:
+          offset: 19774
+          line: 272
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31016"
+      source_span:
+        start:
+          offset: 31016
+          line: 309
+          column: 1
+        end:
+          offset: 31038
+          line: 309
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:15a78ffedb3c68870bf1bd54c8cbe5ee0e0785bd38918d1c615c7b78dca15c36"
+  generated_content_sha256: "sha256:0949a34916d6a7ecfaadf9ad2d966e3ccc8b4b0fb5fd8ca030d0ceed8050f815"

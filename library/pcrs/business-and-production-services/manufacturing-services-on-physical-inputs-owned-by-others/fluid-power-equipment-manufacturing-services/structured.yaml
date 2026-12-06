@@ -1,10 +1,1151 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88762"
-  title: "Fluid power equipment manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fluid-power-equipment-manufacturing-services"
+  classification_refs: "CPC 3.0 Fluid power equipment manufacturing services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Independently paid final assembly of a new complete conventional pneumatic linear cylinder for civil industrial use from its owner's purpose-made principal components, through accepted physical handback."
+  excluded_products: "Goods sale, loose kits, parts-only manufacturing, repair, adaptation, independent inspection, hydraulic products, process valves, machine or lifting integration, supply installation and end use."
+  representative_product: "One final assembly service for a newly completed principal-owned pneumatic linear cylinder for a documented civilian packaging line, handed back before machine integration."
+  production_route: "Contractor receipt and custody, qualifying shop assembly and support, recorded functional acceptance and authorized physical handback at the shop."
+  market_state: "A separately billed service completed when the conforming cylinder is physically handed back under the same order."
+functional_unit:
+  what: "Perform the final shop assembly service on the owner's new purpose-made parts and hand back the complete owner-titled pneumatic linear cylinder."
+  how_much: "One service for one unique first-accepted and physically handed-back complete cylinder."
+  how_well: "The job has a recorded conforming result against the previously agreed functional criteria, an authorized signed acceptance, and an acknowledged physical handback linked to the same order and item or traceable sublot."
+  how_long_or_cycle: "One final assembly job history from first attributable receipt through first agreed acceptance and actual handback for that cylinder, including all attributable attempts before first acceptance and handback."
+  reference_flow_link: "cylinder_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: b_order
+      applies_to: "qualifying order"
+      rule: "Require the actual contract and fee line, principal title to physical inputs and complete output, custody receipt and acknowledged return. Include handoff to an agent only when authorized and the owner's title remains evidenced."
+      source_ids:
+        - unsd-cpc3-2025
+        - american-cylinder-faq
+    - rule_id: b_shop
+      applies_to: "cylinder_assembly"
+      rule: "Include receipt and staging, attributable final assembly and associated support, already-performed first inspection and functional checks, repeats before handback and any necessary preparation for the accepted handback. End at the physical shop handoff after verified acceptance. Transport after this custody event is separate."
+      source_ids:
+        - parker-express-2014
+        - nason-pneumatic
+        - hoehn-component-assembly
+    - rule_id: b_cohort
+      applies_to: "handback and unsuccessful attempts"
+      rule: "Select one site, family and revision, route and handback period. Trace accepted unit events and eligible closed rejects and losses to that cohort, including documented earlier-period burdens, and carry forward open work and accepted units awaiting handback. Hold unassignable burdens visible."
+      source_ids:
+        - ec-pef-2021
+    - rule_id: b_fates
+      applies_to: "material and releases"
+      rule: "Separate accepted custody, unchanged part returns, nonconforming custody returns, retained stock, discarded items, recovery or treatment transfers and actual direct releases. Add one exchange per identified substance and receiving compartment for evidenced direct environmental releases."
+      source_ids:
+        - ec-pef-2021
+        - usdoe-compressed-air-2016
+boundary_abstraction:
+  declared_starting_condition: "New purpose-made principal-owned cylinder components received into documented shop custody under the distinct service work order."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Final shop assembly of a complete new conventional pneumatic linear cylinder through first conforming functional acceptance and physical handback under the same order."
+  recursive_input_rule: "Retain the owner's component transfers, substitutions and internal movements on the existing physical genealogy. Do not treat staged work or a repeated attempt as a new service or duplicate the original received part. A separately ordered production step has its own verified linkage."
+  upstream_dataset_requirement: "Link prior component production and separately scoped transport through the owner model once. Link actual external utility production or waste treatment at the recorded interfaces. Reconcile transferred material and any dedicated or internally generated utility burden across the contractor and owner models."
+  disclosure: "Declare transfer points, title and fee evidence, completion and handback records, actual shop activities, utility supply boundaries and shared attribution, stock and rework, each residual fate, data gaps and excluded activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract final assembly service for one accepted and handed-back pneumatic linear cylinder"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Site and handback reporting window"
+    - "order and distinct fee evidence"
+    - "continuous principal title to inputs and finished cylinder"
+    - "identifiable cylinder family and revision"
+    - "civil application"
+    - "parts genealogy"
+    - "agreed acceptance record and authorized handback evidence"
+    - "cohort coverage"
+    - "utilities attribution and residual dispositions"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_handback
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each identified cylinder once when its first conforming acceptance and first physical handback after that acceptance are both evidenced under the same order. Resolve partial deliveries by item or traceable disjoint sublot. Exclude failed, open, pending-handback and duplicate records from the count."
+  - id: shared_denominator
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Recorded exchange property"
+      uuid: ""
+    required_unit: "Declared row unit per reference flow"
+    rule: "Match site, cylinder family and revision, route and handback cohort. Normalize each attributed exchange once by Q, the positive count of unique accepted and handed-back cylinders, leaving raw quantities and billing units intact."
+  - id: physical_net_mass
+    applies_to: "owner material, completed cylinder and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use documented net mass, excluding tare and packaging from component and complete-cylinder mass. Preserve custody counts independently and record mass reconciliation by part and material on a consistent basis. An item count alone does not imply a net mass."
+  - id: power_and_air_basis
+    applies_to: "workshop electricity and metered compressed air"
+    required_property_ref:
+      name: "Energy and volume on their own reported bases"
+      uuid: ""
+    required_unit: "MJ and m3"
+    rule: "Preserve the original electricity reading and use 1 kWh = 3.6 MJ. Preserve the meter's stated volume reference conditions for air. Combine air volumes only on a verified common basis. Keep air volume and electricity as separate measured quantities."
+process_map:
+  - id: cylinder_assembly
+    name: "Contract pneumatic cylinder final shop assembly and handback"
+    inclusion: "required"
+    inclusion_condition: "Include one qualifying work order and its full attributable receiving, assembly, functional acceptance and handback history."
+    role: "foreground"
+    quantitative_reference: "cylinder_assembly_service"
+process_inventory:
+  - id: cylinder_assembly
+    label: "Contract pneumatic cylinder final shop assembly and handback"
+    inputs:
+      product:
+        - row_id: owner_body
+          role: "Principal-supplied pneumatic cylinder body"
+          name: "Principal-supplied pneumatic cylinder body"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the received purpose-made body as its own exchange. Use the identified lot and its measured net mass, then link the original receipt to issue or disposition."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-cylinder-faq
+                - american-cylinder-special
+            ranges: []
+        - row_id: owner_rod
+          role: "Principal-supplied pneumatic cylinder piston rod"
+          name: "Principal-supplied pneumatic cylinder piston rod"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the received purpose-made piston rod as a separate net mass and maintain lot-level identity through the work order."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-cylinder-faq
+                - american-cylinder-special
+            ranges: []
+        - row_id: owner_piston
+          role: "Principal-supplied pneumatic cylinder piston"
+          name: "Principal-supplied pneumatic cylinder piston"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when an individual piston enters shop custody. If delivered as part of an inseparable identified preassembly, account for that specific exchange once instead of counting the same mass again."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-cylinder-faq
+                - american-cylinder-special
+            ranges: []
+        - row_id: owner_head
+          role: "Principal-supplied pneumatic cylinder head"
+          name: "Principal-supplied pneumatic cylinder head"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for the separately issued cylinder head identified as such in the actual bill of materials. Record net mass independently of any other closure or preassembly."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-cylinder-faq
+                - american-cylinder-special
+            ranges: []
+        - row_id: owner_rear_cap
+          role: "Principal-supplied pneumatic cylinder rear end cap"
+          name: "Principal-supplied pneumatic cylinder rear end cap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the rear end cap is separately supplied and distinct in the bill of materials. Use its actual net mass without including the cylinder body."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-cylinder-faq
+                - american-cylinder-special
+            ranges: []
+        - row_id: owner_polyurethane_piston_seal
+          role: "Principal-supplied molded polyurethane pneumatic piston seal"
+          name: "Principal-supplied molded polyurethane pneumatic piston seal"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately issued actual polyurethane piston seal with material and part revision documented. Keep integral piston or seal kit components inside their parent stock item."
+          amount:
+            expression: "Actual attributable net mass in kg divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - parker-p1d-seal-options
+            ranges: []
+        - row_id: owner_nbr_body_joint_o_ring
+          role: "Principal-supplied nitrile rubber pneumatic body-joint O-ring"
+          name: "Principal-supplied nitrile rubber pneumatic body-joint O-ring"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when a separately received O-ring actually fitted at the body joint is verified as nitrile rubber (NBR) for the eligible cylinder revision. Keep it distinct from the rod seal, piston seal and seals already supplied with the cylinder body."
+          amount:
+            expression: "Actual attributable net mass in kg divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - parker-p1d-seal-options
+            ranges: []
+        - row_id: ar_34_402_assembly_grease
+          role: "Klübersynth AR 34-402 synthetic pneumatic assembly grease"
+          name: "Klübersynth AR 34-402 synthetic pneumatic assembly grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the assembly order independently records this supplied formulation and actual usage. Manufacturer suitability is not evidence of approval or use for a particular order. Pre-lubricated bodies use their documented supplied scope."
+          amount:
+            expression: "Actual attributable net mass in kg divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - klueber-synthetic-pneumatic-grease
+            ranges: []
+        - row_id: owner_rod_seal
+          role: "Principal-supplied pneumatic cylinder rod seal"
+          name: "Principal-supplied pneumatic cylinder rod seal"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record each actual rod seal material and variant using verified part identity and net mass. Record separately any other specific seal that crosses custody independently."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-cylinder-faq
+                - american-cylinder-special
+            ranges: []
+        - row_id: shop_power
+          role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value / MJ"
+          description: "Use where actual purchases match the verified low-voltage end-use supply, including the eligible site compressor share. For other supplies add the verified actual exchange separately, and avoid duplicating parent and submeter amounts."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_electricity
+              source_ids:
+                - usdoe-compressed-air-2016
+                - ec-pef-2021
+            ranges: []
+        - row_id: external_air
+          role: "Externally supplied compressed air"
+          name: "Externally supplied compressed air"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use only if compressed air crosses the foreground boundary as a supplied utility. Measure on the confirmed metering basis and link the supplier's air inventory. Keep internally generated air out of this exchange."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - usdoe-compressed-air-2016
+                - ec-pef-2021
+            ranges: []
+        - row_id: corrugated_box
+          role: "New corrugated fibreboard box"
+          name: "New corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual mass if used at or before handback. Keep any reusable owner's packaging identifiable in custody and inventory and add independent rows for other disposable materials."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: cylinder_assembly_service
+          role: "Contract final assembly service for one accepted and handed-back pneumatic linear cylinder"
+          name: "Contract final assembly service for one accepted and handed-back pneumatic linear cylinder"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count once after the first agreed successful acceptance and physical handback under the same independently charged order."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - parker-express-2014
+                - nason-pneumatic
+            ranges: []
+        - row_id: accepted_cylinder
+          role: "Accepted complete pneumatic linear cylinder handed back to its owner"
+          name: "Accepted complete pneumatic linear cylinder handed back to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report the net mass of physical custody handed back. Match the item or disjoint sublot to the same acceptance and handback records used for the separate count."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - parker-express-2014
+            ranges: []
+        - row_id: unchanged_body_return
+          role: "Unused pneumatic cylinder body returned to owner"
+          name: "Unused pneumatic cylinder body returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the documented body returns unused in its received condition. Match its entry and exit and record its net mass. This custody movement earns no accepted service count."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - ec-pef-2021
+            ranges: []
+        - row_id: nonconforming_cylinder_return
+          role: "Nonconforming complete pneumatic cylinder returned to owner"
+          name: "Nonconforming complete pneumatic cylinder returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record an actual nonconforming assembly handed back for owner disposition as a separate custody transfer. Exclude it from Q and use disposal only for evidence of an actual waste transfer."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - ec-pef-2021
+            ranges: []
+      waste:
+        - row_id: discarded_cylinder
+          role: "Discarded complete pneumatic cylinder"
+          name: "Discarded complete pneumatic cylinder"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when the complete item is consigned as waste. Keep it distinct from a nonconforming owner custody return and record its actual destination, including recycling if documented."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: aluminum_body_scrap
+          role: "Scrap aluminum pneumatic cylinder body"
+          name: "Scrap aluminum pneumatic cylinder body"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when an identifiable, verified aluminum body is discarded separately. Record its weighed net material and actual authorized destination. Keep quantities already held in a discarded complete cylinder out of this row."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: corrugated_board_waste
+          role: "Discarded corrugated fibreboard"
+          name: "Discarded corrugated fibreboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately segregated corrugated board, its net mass and actual handover destination. Keep boxes continuing in circulation in the custody record."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: discarded_ar_34_402_grease
+          role: "Separately discarded Klübersynth AR 34-402 grease"
+          name: "Separately discarded Klübersynth AR 34-402 grease"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only separately weighed identified grease received by a verified waste outlet. Keep unused returned grease, embodied amount and grease already in a separately recorded mixed waste or rejected cylinder disjoint."
+          amount:
+            expression: "Actual attributable net mass in kg divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - klueber-synthetic-pneumatic-grease
+            ranges: []
+        - row_id: oily_condensate
+          role: "Oily compressed-air condensate sent for treatment"
+          name: "Oily compressed-air condensate sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when records identify oily condensate from the in-scope air supply and an actual separate treatment transfer. Attribute the evidenced shop share and record receiver and disposition. Keep any observed direct release on its own substance and compartment basis. Add a separate atomic row for each other observed part, consumable, utility, waste or directly emitted substance, with its physical identity, basis and destination. Document unchanged returns of other individual parts with the same precision as the body return. Treat on-site generated air volume as an internal activity record and distinguish evidence of actual contaminated releases from ordinary bench air discharges. No public source gives a defensible quantity range for component masses, shop energy, air, losses, yield or waste for the qualifying cohort. Use measured records and disclose their uncertainty and any measured-zero or evidenced-absence decisions. [ec-pef-2021; usdoe-compressed-air-2016]"
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - usdoe-compressed-air-2016
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_then_shared
+    applies_to: "electricity and other measured shared resources"
+    rule: "Attribute dedicated amounts directly and partition overlapping parent and submeter readings. Allocate only the remaining shared pool using a measured physical driver reflecting use across all users in the same interval, including unrelated jobs. Show the pool, driver, coverage and any unresolved remainder."
+    source_ids:
+      - ec-pef-2021
+      - usdoe-compressed-air-2016
+  - rule_id: a_air_supply
+    applies_to: "final assembly and recorded functional checks"
+    rule: "Account for on-site compressed air through disjoint direct and attributed compressor and air-treatment electricity once. Use measured air demand on a common volume basis to split a shared pool when it represents physical use, including attributable distribution losses once and identifying unassigned losses. For externally supplied air, link the purchased air exchange to its supplier inventory. Count verified local distribution losses in the air volume reconciliation at the purchase boundary; record additional local electricity only for separate measured local loads outside the supplier inventory."
+    source_ids:
+      - usdoe-compressed-air-2016
+      - ec-pef-2021
+  - rule_id: a_rework
+    applies_to: "failed attempts and open work"
+    rule: "Roll repeat work and retesting into the same identified cylinder's history. Retain eligible closed cohort losses in the numerator; exclude them from Q. Hold unsupported allocations separately and carry open jobs and accepted cylinders awaiting return with their burdens until disposition."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: a_custody
+    applies_to: "accepted goods, returns and recovery"
+    rule: "Keep the service as the single reference flow. Record owner material, unaccepted returns and waste without assigning an additional service output or presuming a credit. Model treatment and any evidence-backed separate recovered product function only once in the linked system and document its handling."
+    source_ids:
+      - unsd-cpc3-2025
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_gate
+      process_id: "cylinder_assembly"
+      flow_role: "Qualifying work and handback"
+      record_type: "Order, title, inspection and release records"
+      raw_fields: "Site, order, title, fee line and currency, part revision, civil application, component receipt, unique item or sublot, acceptance criteria reference and outcome, signature, authorized recipient and custody handoff date"
+      collection_method: "Join original title, fee, acceptance and acknowledged custody records. Resolve partial handbacks and duplicates using the article identifier and original event key. Keep retries on the same item record."
+      unit: "item"
+      frequency: "Each receipt, attempt, acceptance and handback"
+      temporal_coverage: "Each contributing job history through the handback window or terminal verified disposition"
+      site_scope: "Declared workshop and shop handoff point"
+      aggregation_rule: "Count each eligible first acceptance plus matched physical handback once as Q"
+      quality_evidence: "Specific title terms, fee record, recorded functional result and authorized recipient's handback record"
+    - protocol_id: cp_parts
+      process_id: "cylinder_assembly"
+      flow_role: "Principal-owned component custody"
+      record_type: "Bill of materials, stock and weighing records"
+      raw_fields: "Part and revision, verified material, quantity, supplier lot, actual net mass, tare, scale, movements, authorized substitutions and ownership; separate seal position, source and configured part revision, nested kit boundary, lubricant grade, opening and closing stock, independently issued mass, unused returns and measured retained or received residue"
+      collection_method: "Retrieve calibrated weigh records or weigh on a matched basis; join each received part and substitution to its actual issue, stock movement or fate. Keep reusable packaging outside component mass."
+      unit: "kg"
+      frequency: "Each receipt, issue, return and stock reconciliation"
+      temporal_coverage: "Full cohort history and corresponding opening and closing stocks"
+      site_scope: "Declared workshop receipt, storage and assembly"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "Lot and title chain, calibrated readings and reconciled movement identifiers"
+    - protocol_id: cp_handback_mass
+      process_id: "cylinder_assembly"
+      flow_role: "Custody of complete cylinders"
+      record_type: "Handback weight and exception ledger"
+      raw_fields: "Item, order, accepted or nonconforming status, net mass, tare, scale, custody document and receiving entity"
+      collection_method: "Join net cylinder weight to each signed accepted or other authorized physical return; segregate accepted, rejected and pending units. Reconcile physical movements with the separate service count."
+      unit: "kg"
+      frequency: "Each physical return or verified change in disposition"
+      temporal_coverage: "Full cohort history including earlier work and the handback window"
+      site_scope: "Declared shop handback"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "Calibrated net weights, custody evidence and exception record"
+    - protocol_id: cp_electricity
+      process_id: "cylinder_assembly"
+      flow_role: "Actual dedicated and shared electricity"
+      record_type: "Meter and allocation ledger"
+      raw_fields: "Supply interface, meter hierarchy, disjoint reading intervals, job, bench and compressor loads, driver, beneficiary and coverage"
+      collection_method: "Reconcile interval readings and parent-child meters. Join exclusive and shared use to production and intake of compressed air, retain the driver and unmatched amount, then convert kWh to MJ."
+      unit: "kWh, converted to MJ"
+      frequency: "Each recorded operating interval"
+      temporal_coverage: "Same histories as Q with open work and losses distinguished"
+      site_scope: "Workshop feeders, shop and test equipment and local air plant"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "Verified meter, source boundary, time match, coverage and driver evidence"
+    - protocol_id: cp_air
+      process_id: "cylinder_assembly"
+      flow_role: "In-house or externally supplied compressed air"
+      record_type: "Supply record and air meter ledger"
+      raw_fields: "Supplier or internal source, metering interface, read dates, volume and original meter basis, shared demand, measured supply loss, concurrent jobs and linked electricity"
+      collection_method: "Reconcile metering to attributable workshop demand and time. Preserve original volume basis and verify any conversion before combining records. Distinguish purchased air exchange from internal distribution and document incomplete coverage."
+      unit: "m3"
+      frequency: "Each metered interval or supplier record"
+      temporal_coverage: "Same histories and documented coverage as Q"
+      site_scope: "Workshop point of use and supplying plant or external custody interface"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "Meter calibration or supplier delivery record, reference basis, loss and double-count reconciliation"
+    - protocol_id: cp_residuals
+      process_id: "cylinder_assembly"
+      flow_role: "Consumables, packaging, waste and observed releases"
+      record_type: "Stock, waste and environmental records"
+      raw_fields: "Exact substance or material, net amount, stock movement, matched job, residual owner, stream, receiver or compartment and actual fate"
+      collection_method: "Use weighed issues and verified returns for consumables. Join segregated losses, any shop air plant condensate and other observed releases to recorded amounts, receiver and actual treatment or release route. Resolve unsupported fates explicitly."
+      unit: "kg or verified substance-specific unit"
+      frequency: "Each issue, stock reconciliation, waste handoff or recorded release"
+      temporal_coverage: "Full cohort history with opening and closing stock and segregated unknowns"
+      site_scope: "Declared workshop and handling interfaces"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "Calibrated weight or primary observation, authenticated receipt or monitoring record and documented endpoint"
+  calculation_rules:
+    - id: count_eligible
+      applies_to: "cylinder_assembly_service"
+      rule: "Q equals the count of unique conforming cylinders with first authorized acceptance and matched physical handback after that acceptance in the declared cohort. Require Q greater than zero before normalizing."
+      inputs:
+        - cp_gate
+      output: "Q, and 1 item as the reference exchange"
+      source_ids:
+        - unsd-cpc3-2025
+        - parker-express-2014
+        - ec-pef-2021
+    - id: normalize_exchanges
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable cohort exchange by Q once after title, stock, metering and residue reconciliation. Keep raw values, units and precision in the evidence ledger."
+      inputs:
+        - Q
+        - cp_parts
+        - cp_handback_mass
+        - cp_electricity
+        - cp_air
+        - cp_residuals
+      output: "Per reference flow quantities in their declared row units"
+      source_ids:
+        - ec-pef-2021
+    - id: reconcile_custody
+      applies_to: "owner components and actual output mass"
+      rule: "Opening stock plus received mass and documented additions equals accepted and unaccepted custody returns plus unchanged part returns, closing stock, verified waste and direct releases on a consistent basis, within documented measurement tolerance. Separate lubricants or other added material and do not silently absorb the unexplained balance."
+      inputs:
+        - cp_parts
+        - cp_handback_mass
+        - cp_residuals
+      output: "Reconciled custody and material ledger, with unexplained difference if present"
+      source_ids:
+        - ec-pef-2021
+    - id: reconcile_cylinder_grease_and_seals
+      applies_to: "owner_polyurethane_piston_seal; owner_nbr_body_joint_o_ring; ar_34_402_assembly_grease; discarded_ar_34_402_grease"
+      rule: "By BOM position and revision, reconcile independently issued seals with stock, assembly, returns and verified fates. Reconcile attributable net lubricant consumption as actual issued kg less unused returned kg and less any increase in workbench inventory. Add back any measured decrease in workbench inventory. Link supplier data once for the verified grade and known supplier stages. Reconcile applied lubricant between embodied material, documented separate waste and other actual tracked fates. Leave unexplained differences unresolved. Do not infer an airborne release from application or from an end-use leak. Pass amounts to the existing normalization after reconciliation."
+      inputs:
+        - cp_parts
+        - cp_residuals
+        - count_eligible
+      output: "verified distinct attributable kg before normalization"
+      source_ids:
+        - parker-p1d-seal-options
+        - klueber-synthetic-pneumatic-grease
+    - id: reconcile_utilities
+      applies_to: "electricity and compressed air"
+      rule: "Multiply attributable kWh by 3.6 to report MJ. Attribute dedicated readings directly and split remaining shared amounts by each documented beneficiary driver divided by the total of the same nonzero driver in the interval. Reconcile both pools to supply with an explicit loss and unresolved remainder and apply only the actual air supply case to the inventory."
+      inputs:
+        - cp_electricity
+        - cp_air
+      output: "Attributable electricity, qualifying externally supplied air and separate internal activity volumes"
+      source_ids:
+        - usdoe-compressed-air-2016
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_title_gate
+      applies_to: "eligible orders and outputs"
+      requirement: "Require authenticated title, distinct fee and scope evidence for the same receipt, functional acceptance and physical handback. Report and exclude otherwise unproven cases from eligible service counts."
+      evidence: "Contract, fee line or invoice, custody records, signed inspection result and acknowledged handback"
+    - id: dq_material
+      applies_to: "parts and fates"
+      requirement: "Reconcile consistent-basis measured custody and residue amounts within stated measurement uncertainty. Verify the material of each selected flow and isolate unknown or unsupported fates."
+      evidence: "Parts lot history, calibrated measurements, residual stock, carrier or treatment receipt and recorded difference"
+    - id: dq_energy
+      applies_to: "electricity and air"
+      requirement: "Keep disjoint supply measurements, support common unit bases and document attribution coverage and any unresolved amounts or losses."
+      evidence: "Verified meters, utility notes, parent/submeter totals, shared pool and beneficiary driver records"
+    - id: dq_time
+      applies_to: "normalized foreground inventory"
+      requirement: "Include earlier attributable history and closed cohort losses, while retaining open work and accepted-but-not-returned units outside the current denominator. Report missing attribution and separate evidence of zero or absence."
+      evidence: "Cohort ledger, direct records coverage, opening and closing work records, reject status and coverage exceptions"
+validation_rules:
+  - rule_id: v_eligible
+    applies_to: "service applicability"
+    rule: "Reject a service claim if complete new pneumatic-cylinder assembly, separate fee, documented civil use, continuing principal title or one-to-one linkage between agreed acceptance and physical handback is absent."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2812
+      - parker-express-2014
+  - rule_id: v_count
+    applies_to: "reference quantity and cohort"
+    rule: "Require Q to be positive and reconcilable with unique first accepted and handed-back items or traceable disjoint sublots. Reject duplicate service counting, inclusion of unhanded-back or failed units in Q and duplicate charging of open work."
+    source_ids:
+      - unsd-cpc3-2025
+      - ec-pef-2021
+  - rule_id: v_custody
+    applies_to: "physical flows and loss records"
+    rule: "Require consistent net mass and unique material responsibilities. Identify and resolve unexplained material differences beyond the documented tolerance. Keep waste fates separate from custody returns and flag an unmeasured applicable material loss or release as an evidence gap."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: v_utility
+    applies_to: "electricity and compressed air"
+    rule: "Reject unit-basis mismatches, overlapping electricity readings, duplicated electricity in an off-site air model, or presenting internally generated air as another purchased input. Require explicit treatment of unmatched utility burden."
+    source_ids:
+      - usdoe-compressed-air-2016
+      - ec-pef-2021
+  - rule_id: v_no_defaults
+    applies_to: "numbers or identifiers"
+    rule: "Require a verified source for native flow identity, foreground amounts and any documented conversion. Mark unresolved identities or missing site evidence and withhold affected publication or qualification claims."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Foreground unit process for the separately contracted final assembly service through accepted physical handback, with owner-material custody separately recorded."
+  downstream_use: "Link to a declared owner inventory for upstream components, separate transport and downstream use or installation; link actual utilities and external treatment once."
+  allowed_use: "Retrospective contractor service inventory and clearly aligned foreground review for comparable title, site route, accepted state, period, component boundary and utility attribution."
+  excluded_use: "Standalone cylinder cradle-to-grave footprint, performance or engineering specification, product safety certification, field integration, lifetime inference or comparative claim across unmatched scopes."
+  required_metadata: "Site, reporting window, cylinder family and revision, documented civil use, work order and title, fee basis, eligibility and handback evidence, matched cohort, functional results reference, utility boundaries and ownership of physical transfers."
+  required_quality_disclosure: "Actual record coverage, reconciliation and uncertainty, nonconforming and open work, test and utility attribution, each waste endpoint, unresolved identities, data gaps and linked outside-scope requirements."
+  update_trigger: "Change to part family or revision, fee or title terms, gate, worksite, assembly activity, air supply boundary, physical assignment method or residual route that affects applicability or inventory."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 482](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=482)"
+    used_for: "Division 88 physical input and output ownership and separate fee, and the fluid power subclass distinct from the other pump, compressor, tap and valve subclass."
+  - id: "unsd-isic4-2812"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 2812, Manufacture of fluid power equipment](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2812)"
+    used_for: "Express product scope covering pneumatic cylinders and exclusion of non-fluid-power pumps and valves."
+  - id: "american-cylinder-faq"
+    type: "literature"
+    reference: "[American Cylinder, FAQ question 5](https://www.americancylinder.com/faq.html)"
+    used_for: "Primary evidence for a customer-supplied-component assembly service option, distinguished from provider sourcing."
+  - id: "american-cylinder-special"
+    type: "literature"
+    reference: "[American Cylinder, Special Design Cylinders](https://www.americancylinder.com/special-design-cylinders.html)"
+    used_for: "Pneumatic cylinder manufacturing context and value-added subassembly offering; exact customer-owned complete-cylinder orders remain unconfirmed."
+  - id: "parker-express-2014"
+    type: "literature"
+    reference: "[Parker, Express Cylinder Service, bulletin PDE2570LLUK-Service, June 2014](https://www.jjairsystems.co.uk/wp-content/uploads/2015/06/express-parker-cylinder-service.pdf)"
+    used_for: "Standard complete pneumatic cylinder assembly and testing by certified distribution partners; no inference of fee or title."
+  - id: "parker-p1d-seal-options"
+    type: "literature"
+    reference: "[Parker P1D Series, PDE2570TCUK](https://www.parker.com/content/dam/Parker-com/Literature/Pneumatics-Division-Europe/PDE-Documents/Cylinders/Pneumatic-Cylinder---P1D-ISO-Series---Catalogue-PDE2570TCUK.pdf), pp. 16 and 53"
+    used_for: "P1D distinguishes polyurethane piston seals from nitrile O-rings; a separate BOM record establishes actual joint location, material and issue."
+  - id: "klueber-synthetic-pneumatic-grease"
+    type: "literature"
+    reference: "[Klüber Lubrication, AR 34-402](https://www.klueber.com/de/en/products-service/products/kluebersynth-ar-34-402/9909/)"
+    used_for: "Confirms one synthetic calcium-soap-thickened pneumatic grade. No site lot, dose or fate established."
+  - id: "nason-pneumatic"
+    type: "literature"
+    reference: "[Nason, ISO pneumatic cylinders](https://www.nasonptc.com/products/cylinders/pneumatic/iso-15552/)"
+    used_for: "Independent manufacturer confirms factory assembly and testing of complete pneumatic cylinders."
+  - id: "camozzi-cylinder-case"
+    type: "literature"
+    reference: "[Camozzi Automation UK, new custom pneumatic cylinder case](https://www.camozzi.co.uk/case-studies/custom-pneumatic-cylinder-prevents-ps4-3-million-downtime-at-pharmaceutical-manufacturer)"
+    used_for: "Actual new cylinder assembly and dispatch for a civilian production line; commercial title and fee remain case-specific."
+  - id: "hoehn-component-assembly"
+    type: "literature"
+    reference: "[HÖHN, Component Assembly](https://www.hoehn-praezision.de/en/areas-of-expertise/processes/component-assembly/)"
+    used_for: "Complete assembly on supplied parts and pneumatic assembly capability, including testing, without an identified standalone cylinder order."
+  - id: "usdoe-compressed-air-2016"
+    type: "handbook"
+    reference: "[U.S. Department of Energy, Improving Compressed Air System Performance, third edition, Fact Sheet 10](https://bptraining.ornl.gov/wp-content/uploads/2022/09/Compressed-air-sourcebook-by-DOE_3rd-Edition.pdf)"
+    used_for: "Measurement boundary, matched energy and flow evidence, documented meter reference basis and identification of air supply loss."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.4 to 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Primary foreground measurements, physical allocation and distinct waste fate accounting."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f9f0ce38c099e77c7e2608749278dcc9bef6666dbda44890587f52dcad2eaeba"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8191"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8191
+          line: 63
+          column: 1
+        end:
+          offset: 11118
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | New purpose-made principal-owned cylinder components received into documented shop custody under the distinct service work order. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Final shop assembly of a complete new conventional pneumatic linear cylinder through first conforming functional acceptance and physical handback under the same order. |\n| recursive_input_rule | Retain the owner's component transfers, substitutions and internal movements on the existing physical genealogy. Do not treat staged work or a repeated attempt as a new service or duplicate the original received part. A separately ordered production step has its own verified linkage. |\n| upstream_dataset_requirement | Link prior component production and separately scoped transport through the owner model once. Link actual external utility production or waste treatment at the recorded interfaces. Reconcile transferred material and any dedicated or internally generated utility burden across the contractor and owner models. |\n| disclosure | Declare transfer points, title and fee evidence, completion and handback records, actual shop activities, utility supply boundaries and shared attribution, stock and rework, each residual fate, data gaps and excluded activities. |\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order | qualifying order | Require the actual contract and fee line, principal title to physical inputs and complete output, custody receipt and acknowledged return. Include handoff to an agent only when authorized and the owner's title remains evidenced. | unsd-cpc3-2025; american-cylinder-faq |\n| b_shop | cylinder_assembly | Include receipt and staging, attributable final assembly and associated support, already-performed first inspection and functional checks, repeats before handback and any necessary preparation for the accepted handback. End at the physical shop handoff after verified acceptance. Transport after this custody event is separate. | parker-express-2014; nason-pneumatic; hoehn-component-assembly |\n| b_cohort | handback and unsuccessful attempts | Select one site, family and revision, route and handback period. Trace accepted unit events and eligible closed rejects and losses to that cohort, including documented earlier-period burdens, and carry forward open work and accepted units awaiting handback. Hold unassignable burdens visible. | ec-pef-2021 |\n| b_fates | material and releases | Separate accepted custody, unchanged part returns, nonconforming custody returns, retained stock, discarded items, recovery or treatment transfers and actual direct releases. Add one exchange per identified substance and receiving compartment for evidenced direct environmental releases. | ec-pef-2021; usdoe-compressed-air-2016 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 9
+              column: 1
+            end:
+              offset: 324
+              line: 9
+              column: 71
+          text: "# Contract final assembly of customer-owned pneumatic linear cylinders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8191
+              line: 63
+              column: 1
+            end:
+              offset: 8212
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27737"
+      family: "allocation"
+      span:
+        start:
+          offset: 27737
+          line: 400
+          column: 1
+        end:
+          offset: 29727
+          line: 409
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_then_shared | electricity and other measured shared resources | Attribute dedicated amounts directly and partition overlapping parent and submeter readings. Allocate only the remaining shared pool using a measured physical driver reflecting use across all users in the same interval, including unrelated jobs. Show the pool, driver, coverage and any unresolved remainder. | ec-pef-2021; usdoe-compressed-air-2016 |\n| a_air_supply | final assembly and recorded functional checks | Account for on-site compressed air through disjoint direct and attributed compressor and air-treatment electricity once. Use measured air demand on a common volume basis to split a shared pool when it represents physical use, including attributable distribution losses once and identifying unassigned losses. For externally supplied air, link the purchased air exchange to its supplier inventory. Count verified local distribution losses in the air volume reconciliation at the purchase boundary; record additional local electricity only for separate measured local loads outside the supplier inventory. | usdoe-compressed-air-2016; ec-pef-2021 |\n| a_rework | failed attempts and open work | Roll repeat work and retesting into the same identified cylinder's history. Retain eligible closed cohort losses in the numerator; exclude them from Q. Hold unsupported allocations separately and carry open jobs and accepted cylinders awaiting return with their burdens until disposition. | ec-pef-2021 |\n| a_custody | accepted goods, returns and recovery | Keep the service as the single reference flow. Record owner material, unaccepted returns and waste without assigning an additional service output or presuming a credit. Model treatment and any evidence-backed separate recovered product function only once in the linked system and document its handling. | unsd-cpc3-2025; ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 9
+              column: 1
+            end:
+              offset: 324
+              line: 9
+              column: 71
+          text: "# Contract final assembly of customer-owned pneumatic linear cylinders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27737
+              line: 400
+              column: 1
+            end:
+              offset: 27777
+              line: 400
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39470"
+      family: "validation"
+      span:
+        start:
+          offset: 39470
+          line: 441
+          column: 1
+        end:
+          offset: 41658
+          line: 451
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Severity | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- | --- |\n| v_eligible | service applicability | error | Reject a service claim if complete new pneumatic-cylinder assembly, separate fee, documented civil use, continuing principal title or one-to-one linkage between agreed acceptance and physical handback is absent. | Order, component receipt, authority and title terms, billing record, test outcome and handback acknowledgement | unsd-cpc3-2025; unsd-isic4-2812; parker-express-2014 |\n| v_count | reference quantity and cohort | error | Require Q to be positive and reconcilable with unique first accepted and handed-back items or traceable disjoint sublots. Reject duplicate service counting, inclusion of unhanded-back or failed units in Q and duplicate charging of open work. | Gate ledger, count and normalization records, period and disposition reconciliation | unsd-cpc3-2025; ec-pef-2021 |\n| v_custody | physical flows and loss records | error | Require consistent net mass and unique material responsibilities. Identify and resolve unexplained material differences beyond the documented tolerance. Keep waste fates separate from custody returns and flag an unmeasured applicable material loss or release as an evidence gap. | Weighing and custody ledgers, residue records, calibration and reconciliation | ec-pef-2021 |\n| v_utility | electricity and compressed air | error | Reject unit-basis mismatches, overlapping electricity readings, duplicated electricity in an off-site air model, or presenting internally generated air as another purchased input. Require explicit treatment of unmatched utility burden. | Meter tree, electricity conversion, matched volume-basis and utility attribution records | usdoe-compressed-air-2016; ec-pef-2021 |\n| v_no_defaults | numbers or identifiers | error | Require a verified source for native flow identity, foreground amounts and any documented conversion. Mark unresolved identities or missing site evidence and withhold affected publication or qualification claims. | Identity verification records, matched measurements and uncertainty disclosure | ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 254
+              line: 9
+              column: 1
+            end:
+              offset: 324
+              line: 9
+              column: 71
+          text: "# Contract final assembly of customer-owned pneumatic linear cylinders"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39470
+              line: 441
+              column: 1
+            end:
+              offset: 39492
+              line: 441
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_order"
+      identity_kind: "explicit"
+      unit_id: "normative_8191"
+      source_span:
+        start:
+          offset: 9663
+          line: 78
+          column: 1
+        end:
+          offset: 9964
+          line: 78
+          column: 302
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_shop"
+      identity_kind: "explicit"
+      unit_id: "normative_8191"
+      source_span:
+        start:
+          offset: 9965
+          line: 79
+          column: 1
+        end:
+          offset: 10390
+          line: 79
+          column: 426
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_8191"
+      source_span:
+        start:
+          offset: 10391
+          line: 80
+          column: 1
+        end:
+          offset: 10749
+          line: 80
+          column: 359
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_8191"
+      source_span:
+        start:
+          offset: 10750
+          line: 81
+          column: 1
+        end:
+          offset: 11116
+          line: 81
+          column: 367
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_then_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_27737"
+      source_span:
+        start:
+          offset: 27850
+          line: 404
+          column: 1
+        end:
+          offset: 28275
+          line: 404
+          column: 426
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_air_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_27737"
+      source_span:
+        start:
+          offset: 28276
+          line: 405
+          column: 1
+        end:
+          offset: 28987
+          line: 405
+          column: 712
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_27737"
+      source_span:
+        start:
+          offset: 28988
+          line: 406
+          column: 1
+        end:
+          offset: 29337
+          line: 406
+          column: 350
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_27737"
+      source_span:
+        start:
+          offset: 29338
+          line: 407
+          column: 1
+        end:
+          offset: 29725
+          line: 407
+          column: 388
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 39599
+          line: 445
+          column: 1
+        end:
+          offset: 40027
+          line: 445
+          column: 429
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 40028
+          line: 446
+          column: 1
+        end:
+          offset: 40439
+          line: 446
+          column: 412
+    - pointer: "/validation_rules/2"
+      rule_id: "v_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 40440
+          line: 447
+          column: 1
+        end:
+          offset: 40870
+          line: 447
+          column: 431
+    - pointer: "/validation_rules/3"
+      rule_id: "v_utility"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 40871
+          line: 448
+          column: 1
+        end:
+          offset: 41295
+          line: 448
+          column: 425
+    - pointer: "/validation_rules/4"
+      rule_id: "v_no_defaults"
+      identity_kind: "explicit"
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 41296
+          line: 449
+          column: 1
+        end:
+          offset: 41656
+          line: 449
+          column: 361
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8191"
+      source_span:
+        start:
+          offset: 8191
+          line: 63
+          column: 1
+        end:
+          offset: 8212
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8191"
+      source_span:
+        start:
+          offset: 8240
+          line: 67
+          column: 1
+        end:
+          offset: 9590
+          line: 74
+          column: 246
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27737"
+      source_span:
+        start:
+          offset: 27737
+          line: 400
+          column: 1
+        end:
+          offset: 27777
+          line: 400
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39470"
+      source_span:
+        start:
+          offset: 39470
+          line: 441
+          column: 1
+        end:
+          offset: 39492
+          line: 441
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f9f0ce38c099e77c7e2608749278dcc9bef6666dbda44890587f52dcad2eaeba"
+  generated_content_sha256: "sha256:bd8edb0a470b50dce139c86ca49a57d76f17767cf6199bcb2fe532c680ad62f3"

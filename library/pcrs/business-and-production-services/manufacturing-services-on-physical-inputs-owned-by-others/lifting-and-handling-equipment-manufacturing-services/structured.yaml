@@ -1,10 +1,1021 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88766"
-  title: "Lifting and handling equipment manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.lifting-and-handling-equipment-manufacturing-services"
+  classification_refs: "CPC 3.0 Lifting and handling equipment manufacturing services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Separately paid first workshop assembly and accepted factory handback of a complete new stationary industrial belt conveyor from its owner's principal frame, drive subassembly and transport belt."
+  excluded_products: "Goods sales, part or kit delivery, independent inspection, existing-equipment work, integrated handling systems, independent freight, installation, commissioning and use."
+  representative_product: "First accepted workshop assembly service for a complete stationary belt conveyor moving ordinary industrial goods or materials within a civilian plant."
+  production_route: "Traceable custody intake, workshop assembly, attributable pre-release conformity checks and repeats, documented protection when included, and signed first factory handback."
+  market_state: "Completed, separately paid workshop service for a new complete conveyor accepted and handed back to its owner or named agent at the factory."
+functional_unit:
+  what: "Complete the contracted workshop assembly and first authorized accepted factory handback of one identifiable new stationary industrial belt conveyor."
+  how_much: "One service for one unique first-accepted complete conveyor. Count the conveyor once when its signed acceptance and completed authorized handback are both recorded."
+  how_well: "Retain the order reference for the complete configuration, owner-qualified release authority, signed factory acceptance record and handback acknowledgment by the owner or named agent. The gate record must establish complete function in the contracted state and resolve any conditions requiring additional workshop work. [ace-contract-assembly; fabtek-mechanical-assembly; elcom-smooth-belt]"
+  how_long_or_cycle: "From first attributable custody intake through the qualifying factory gate, including recorded attempts and eligible repetition from earlier periods."
+  reference_flow_link: "conveyor_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: b_ownership
+      applies_to: "eligible order and handback"
+      rule: "Join the actual service agreement, ownership and intake records, traceable finished conveyor, signed first eligible acceptance and handback, and separately priced invoice or equivalent recorded charge. Resolve material supplied under a sale, unidentified ownership and bundled charges before applying this method."
+      source_ids:
+        - unsd-cpc3-2025
+        - ace-contract-assembly
+        - northern-mechanical-assembly
+    - rule_id: b_workshop
+      applies_to: "conveyor_assembly"
+      rule: "Include receipt, attributable staging, assembly, integral verification and repeats, attributable shop support, and protection before authorized handback when the order includes it. Include only the measured activity of temporary test objects, fixtures and utilities as described in the inventory rules. Keep separate freight, installation, commissioning and use outside this foreground boundary."
+      source_ids:
+        - ace-contract-assembly
+        - fabtek-mechanical-assembly
+        - elcom-smooth-belt
+    - rule_id: b_release_cohort
+      applies_to: "matched release cohort"
+      rule: "Group the same site, comparable complete family and revision, workshop route and release window. Retrieve earlier-period activity for accepted units and directly associated terminal losses. Keep open, held and pending-return units and their attributable activity in reconciled stock until a qualifying release or final disposition."
+      source_ids:
+        - northern-mechanical-assembly
+        - ec-pef-2021
+    - rule_id: b_destinations
+      applies_to: "physical outputs and releases"
+      rule: "Follow each physical return and waste stream to the actual handoff. Keep internal reuse in the site ledger. Separate treatment transfers from direct releases, with individual substances and receiving compartments for defensibly quantified emissions. Describe an applicable unquantified release as a gap."
+      source_ids:
+        - ec-pef-2021
+boundary_abstraction:
+  declared_starting_condition: "Receipt of identifiable new principal frame, drive and belt in workshop custody under a separately paid assembly order with verified continuing customer title."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Stationary industrial belt conveyor contract assembly from the principal's own new parts through first complete accepted factory handback."
+  recursive_input_rule: "Keep the original owner part IDs and their net transfers linked to the completed conveyor. Keep internal custody moves and failed attempts within the original job history."
+  upstream_dataset_requirement: "Link the documented owner-part manufacture and separate freight in the combined owner model. Link actual service-side material, utility and waste treatment datasets once at the declared interfaces."
+  disclosure: "State the job and title evidence, physical gate, workshop stages, period and cohort, utility boundary, release preparation, stock movements, residues and direct outlet coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract workshop assembly service for a first-accepted customer-owned stationary industrial belt conveyor"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Contractor site and release period"
+    - "order and separate actual service charge"
+    - "documented customer title to the frame and drive and belt and completed equipment"
+    - "new complete stationary non-networked equipment"
+    - "declared family and revision"
+    - "matched part lots and complete conveyor ID"
+    - "first signed acceptance and authorized handback"
+    - "rework and open-work treatment"
+    - "site inventory boundaries and coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: service_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count qualifying complete conveyors by unique ID and first accepted authorized handback. Deduplicate revised acceptance forms, shipment documents and repeat checks."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit per reference flow"
+    rule: "Close the same site, configuration, workshop-route and release cohort before dividing attributable quantities once by the positive first-acceptance count Q. Keep physical mass and accounting units separate from service counts."
+  - id: net_mass
+    applies_to: "solid and material exchanges"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use traceable net masses at their actual boundary. Remove scale tare and exclude separately recorded packaging, test fixtures and temporary carriers. Record composition and net as-transferred mass at each waste handoff."
+  - id: energy_basis
+    applies_to: "lv_electricity"
+    required_property_ref:
+      name: "Net calorific value"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Preserve actual kWh and use 1 kWh = 3.6 MJ. Reconcile job intervals and meter overlap before conversion. Match the verified native flow to the actual site supply boundary."
+process_map:
+  - id: conveyor_assembly
+    name: "Customer-owned conveyor assembly and authorized factory handback"
+    inclusion: "required"
+    inclusion_condition: "Eligible paid workshop conversion ending at first complete accepted handback with traceable material, assembly and factory-check activity."
+    role: "foreground"
+    quantitative_reference: "conveyor_assembly_service"
+process_inventory:
+  - id: conveyor_assembly
+    label: "Customer-owned conveyor assembly and authorized factory handback"
+    inputs:
+      product:
+        - row_id: owner_frame
+          role: "Owner-issued new conveyor frame"
+          name: "Owner-issued new conveyor frame"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace the prepared frame net mass and its original lot or part mark to the order and conveyor ID."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - northern-mechanical-assembly
+            ranges: []
+        - row_id: owner_drive
+          role: "Owner-issued new conveyor drive subassembly"
+          name: "Owner-issued new conveyor drive subassembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the drive subassembly as received and link its mark and net mass to the eventual conveyor. Track its incorporated motor within the subassembly basis."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fabtek-mechanical-assembly
+                - northern-mechanical-assembly
+            ranges: []
+        - row_id: owner_belt
+          role: "Owner-issued new conveyor transport belt"
+          name: "Owner-issued new conveyor transport belt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual belt material and net quantity received, including the attributable issued amount for any job-specific trim. Record used and unused quantities against the same lot."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ace-contract-assembly
+                - fabtek-mechanical-assembly
+            ranges: []
+        - row_id: assembly_bolt
+          role: "Steel assembly bolt"
+          name: "Steel assembly bolt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual quantity of this bolt when attributable to the job. Use logged net issue and returns by grade and finish. Model other fastener types individually when present."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fabtek-mechanical-assembly
+                - ec-pef-2021
+            ranges: []
+        - row_id: assembly_grease
+          role: "Workshop assembly grease"
+          name: "Workshop assembly grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the supplied formulation actually issued for the job after verified returns. Record each other supplied formulation as a distinct exchange when used."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: stretch_film
+          role: "Polyethylene stretch film for factory handback"
+          name: "Polyethylene stretch film for factory handback"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only newly applied film where this identified material is part of the job before handback. Keep other release packaging distinct and track reusable items by actual cycles."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ace-contract-assembly
+                - fabtek-mechanical-assembly
+            ranges: []
+        - row_id: lv_electricity
+          role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value / MJ"
+          description: "Use this identity only for electricity matching the verified low-voltage end-use delivery boundary. Capture assembly, acceptance checks, retests and allocated support in distinct subledgers. Aggregate disjoint attributable consumption once at this supply interface."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - ace-contract-assembly
+                - elcom-smooth-belt
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: conveyor_assembly_service
+          role: "Contract workshop assembly service for a first-accepted customer-owned stationary industrial belt conveyor"
+          name: "Contract workshop assembly service for a first-accepted customer-owned stationary industrial belt conveyor"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record one service for each unique complete conveyor that meets all job, ownership, fee, acceptance and handback conditions."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - ace-contract-assembly
+                - fabtek-mechanical-assembly
+            ranges: []
+        - row_id: accepted_conveyor
+          role: "First-accepted complete stationary industrial belt conveyor returned to owner"
+          name: "First-accepted complete stationary industrial belt conveyor returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net equipment mass and the signed owner's receipt by ID. Keep protective packaging, temporary carriers and test objects outside this net measurement."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-isic4-2816
+                - elcom-smooth-belt
+            ranges: []
+        - row_id: returned_frame
+          role: "Unused conveyor frame returned to owner"
+          name: "Unused conveyor frame returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a condition-documented return against the original frame receipt and keep it in the physical custody ledger."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - northern-mechanical-assembly
+            ranges: []
+        - row_id: returned_drive
+          role: "Unused conveyor drive subassembly returned to owner"
+          name: "Unused conveyor drive subassembly returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record an unused drive return and match its tag to the intake record. Use actual net mass on the same component basis."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - northern-mechanical-assembly
+            ranges: []
+        - row_id: returned_belt
+          role: "Unused conveyor transport belt returned to owner"
+          name: "Unused conveyor transport belt returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the unused intact belt returned as owner stock. Match the lot, material and net mass to its intake record."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - northern-mechanical-assembly
+            ranges: []
+        - row_id: rejected_conveyor
+          role: "Complete nonconforming conveyor returned for owner disposition"
+          name: "Complete nonconforming conveyor returned for owner disposition"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for a nonconforming assembled conveyor returned as equipment for documented owner disposition. Record its net equipment mass and actual return. Record a discard through the actual waste destination with its own identity."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - northern-mechanical-assembly
+                - ec-pef-2021
+            ranges: []
+      waste:
+        - row_id: steel_offcut
+          role: "Steel assembly fit-up offcuts transferred as waste"
+          name: "Steel assembly fit-up offcuts transferred as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include actual segregated steel cuttings when generated and handed off as waste. Retain net quantity, owner and receiver evidence. Keep any material retained internally for reuse in stock."
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: belt_offcut
+          role: "Conveyor belt offcuts transferred as waste"
+          name: "Conveyor belt offcuts transferred as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include actual segregated belt trim sent as waste for the declared material and outlet. Use separate rows for distinct materials or treatment routes. Maintain the source lot link. Track reusable acceptance-test objects and fixtures by job, check session, issue and return, and reconcile actual losses. Ordinary custody movement and intact return are recorded in the supporting ledger. Add verified exchanges for makeup, wear or losses only where the study boundary and actual records establish consumption. Add individual rows for other evidenced site inputs, material or waste transfers and direct releases. Keep different supply or treatment boundaries, waste materials and receiving compartments distinct. Public route and methods evidence supplies no applicable per-service ranges for materials, test energy, utility use, yield or waste. Record actual site observations, coverage and uncertainty. Use zero only for a demonstrated absence and keep missing applicable measurements visible. [ace-contract-assembly; fabtek-mechanical-assembly; elcom-smooth-belt; ec-pef-2021]"
+          amount:
+            expression: "Attributable cohort exchange amount divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "dedicated and shared activities"
+    rule: "Prefer job-specific measurement. Partition activity and meter intervals into disjoint pools. When sharing remains, use a measured physical driver linked to consumption, such as equipment-state time weighted by observed load, and include every beneficiary of that pool and interval. Record and reconcile exclusive, allocated and unassigned amounts. Treat a material unsupported remainder as a coverage gap."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: a_attempts
+    applies_to: "attempts, rejected work and open stock"
+    rule: "Assign pre-gate repeats to the relevant conveyor and count the first qualifying handback once. Include failed attempts and terminal rejects directly attributable to the same closed eligible cohort. Report failed-only jobs with no supported association and ineligible jobs separately. Carry unresolved work and its loads forward with its identifiers."
+    source_ids:
+      - northern-mechanical-assembly
+      - ec-pef-2021
+  - rule_id: a_owner
+    applies_to: "accepted and other owner assets"
+    rule: "Treat the service as the sole quantitative reference and keep owner asset transfers separate. Allocate no burden by the price of the asset or by the conversion fee. Keep each service-side supply and each upstream owner-part inventory linked once in any combined model."
+    source_ids:
+      - unsd-cpc3-2025
+      - ec-pef-2021
+  - rule_id: a_residue
+    applies_to: "residuals and documented secondary outputs"
+    rule: "Record actual ownership, destination and any receipts. A recycling-bound discard remains a measured waste transfer. A recovered output with a separately evidenced product function requires a justified multifunctionality treatment in the linked study. Keep substitution credits out of measured foreground exchanges and reconcile the owner and contractor treatment links."
+    source_ids:
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "conveyor_assembly"
+      flow_role: "Job eligibility and first accepted handback"
+      record_type: "Contract, fee and custody chain"
+      raw_fields: "Order and actual charge, customer title clauses, part lot or mark, new state, family and revision, equipment ID, authorization, signed acceptance, handback receipt, dates, failed and open statuses"
+      collection_method: "Join the work order, title and custody evidence, actual billing entry, all check records and the signed owner receipt. Verify the same IDs, applicable release authority and no outstanding manufacture."
+      unit: "item"
+      frequency: "Each intake, check, disposition and handback"
+      temporal_coverage: "All histories contributing to the declared release window"
+      site_scope: "Declared contracting workshop"
+      aggregation_rule: "Count unique qualifying first factory handbacks as Q"
+      quality_evidence: "Authentic title and separate work-charge record, complete job traveler and authorized signed receipt"
+    - protocol_id: cp_parts
+      process_id: "conveyor_assembly"
+      flow_role: "Parts, finished equipment and other owner transfers"
+      record_type: "Custody ledger and scale records"
+      raw_fields: "Order and equipment ID, frame and drive and belt identities and their material, net receipt, tags, stock changes, net incorporated and handback masses, tare and weighing date, returns, nonconformance and recipient"
+      collection_method: "Weigh or retrieve verified net weights, and match each principal part to the equipment ID and actual disposition. Reconcile unused returns, rejected returns, incorporated quantity and residues by material or attributable part lot."
+      unit: "kg"
+      frequency: "Each receipt, issue, weighing, return and disposition"
+      temporal_coverage: "Complete cohort history with opening and closing stock"
+      site_scope: "Receiving, assembly and authorized physical handback at the declared workshop"
+      aggregation_rule: "Sum each attributable transfer by identity and divide by Q after stock reconciliation"
+      quality_evidence: "Calibrated scale or verified lot-specific weight, tag links, signed custody trail and stated balance tolerance"
+    - protocol_id: cp_energy
+      process_id: "conveyor_assembly"
+      flow_role: "Assembly, factory acceptance and support electricity"
+      record_type: "Meter and job interval ledger"
+      raw_fields: "Meter IDs and parent relationships, boundary, time stamps, verified readings, exclusive and shared intervals, job ID, first or repeat session, measured driver, other beneficiaries, unassigned amounts"
+      collection_method: "Separate assembly, factory check, repeat and shared support readings. Identify any test stand and unit supply overlap. Reconcile the mutually exclusive pools to the billed or separately measured interface and preserve the actual site supply tier."
+      unit: "kWh, converted to MJ"
+      frequency: "Each reading and job-linked interval"
+      temporal_coverage: "All cohort activity from intake to authorized handback, with open stocks tracked separately"
+      site_scope: "Declared workshop, verification equipment and included support feeders"
+      aggregation_rule: "Per reference flow"
+      quality_evidence: "Meter calibration or verification, coverage timestamps, signed test-session linkage and pool reconciliation"
+    - protocol_id: cp_consumables
+      process_id: "conveyor_assembly"
+      flow_role: "Assembly consumables and handback protection"
+      record_type: "Material issue, return and package ledger"
+      raw_fields: "Identity, grade or formulation, job, opening and closing stock, issue, return, preparation date, destination and documented reusable cycles"
+      collection_method: "Record actual net issue for each identified material and net movements to the customer or a waste receiver. Reconcile shared stock with actual use records and link any reusable supply burdens by documented uses."
+      unit: "kg"
+      frequency: "Each issue, return, handback and reconciliation"
+      temporal_coverage: "Same cohort history and stock dates as owner-part reconciliation"
+      site_scope: "Declared workshop stock and release area"
+      aggregation_rule: "Sum by material and destination separately and divide each quantity by Q"
+      quality_evidence: "Stock transactions, visual or dispatch evidence and substantiated usage records"
+    - protocol_id: cp_test_objects
+      process_id: "conveyor_assembly"
+      flow_role: "Reusable objects and fixtures for workshop checks"
+      record_type: "Test-session issue and return ledger"
+      raw_fields: "Equipment ID, session ID, object identity and ownership, issue, return, measured consumption or loss, measured equipment use and actual destination"
+      collection_method: "Verify quantities issued and returned with the same session record. Record actual consumption and losses if supported, and separate recurring fixture use from test utility meter readings."
+      unit: "kg for material loss and recorded units for use"
+      frequency: "Each actual check session"
+      temporal_coverage: "All eligible attempts and retests linked to the release cohort"
+      site_scope: "Factory check area at the declared workshop"
+      aggregation_rule: "Normalize only attributable inventory quantities and retain all custody counts in evidence"
+      quality_evidence: "Signed release or recheck, issue and return logs, measured loss or documented service life"
+    - protocol_id: cp_outlets
+      process_id: "conveyor_assembly"
+      flow_role: "Residual transfers and direct environmental outlets"
+      record_type: "Disposition record, receiver receipt and monitoring ledger"
+      raw_fields: "Material or substance, part or session ID, owner, date, net amount and unit, stock, receiver and treatment, or measured outlet and receiving compartment"
+      collection_method: "Match each outward transfer or direct outlet to an actual destination and job interval. Distinguish internal reuse, customer return, offsite treatment and direct release. Use actual net weight and outlet-specific monitoring or supported balances."
+      unit: "kg for solids and declared unit per measured substance"
+      frequency: "Each transfer and monitored interval"
+      temporal_coverage: "Cohort history plus opening and closing residual stocks"
+      site_scope: "Declared workshop storage, dispatch and applicable outlets"
+      aggregation_rule: "Sum each attributable exchange by actual identity and destination and divide by Q"
+      quality_evidence: "Matched waste receipt and treatment, monitoring provenance and documented uncertainties or gaps"
+  calculation_rules:
+    - id: calc_q
+      applies_to: "conveyor_assembly_service"
+      rule: "Q is the positive count of distinct complete-equipment IDs with eligible first signed acceptance and authorized handback completed in the declared window. Count a reissued form, duplicate event or a retest zero additional times. Where Q is zero, retain actual job records without generating a per-service result."
+      inputs:
+        - cp_order
+        - cp_parts
+      output: "Q, first accepted handback count"
+      source_ids:
+        - unsd-cpc3-2025
+        - elcom-smooth-belt
+    - id: calc_pool
+      applies_to: "shared activity pools"
+      rule: "After subtracting proven exclusive consumption from the pool, multiply the remaining attributable shared quantity by the target eligible driver's share across all actual beneficiaries of the same measured interval. Retain unassigned consumption separately and tie the sum of direct, allocated and unassigned quantities to the measured total."
+      inputs:
+        - cp_energy
+        - cp_consumables
+      output: "Disjoint attributable energy and material amounts, unassigned pool and uncertainty"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_energy
+      applies_to: "lv_electricity"
+      rule: "Sum attributable assembly, factory-check, repeat and support kWh across disjoint intervals. Multiply the sum by 3.6 to express MJ, then divide by Q. Maintain the separate stage totals and measured versus allocated portions in the supporting ledger."
+      inputs:
+        - cp_energy
+        - calc_pool
+        - calc_q
+      output: "MJ per reference flow at the declared supply interface"
+      source_ids:
+        - ec-pef-2021
+    - id: calc_balance
+      applies_to: "equipment materials and relevant physical outlets"
+      rule: "For each reconcilable material or lot, compare opening pending mass plus same-basis receipts and incorporated contractor material inputs with closing pending mass, accepted and other physical returns, and measured or evidenced losses at actual outlets. Track consumables and packaging separately when they are outside net equipment mass. Retain the mismatch and investigate beyond the declared measurement uncertainty."
+      inputs:
+        - cp_parts
+        - cp_consumables
+        - cp_test_objects
+        - cp_outlets
+      output: "Reconciled material and custody balances, with unresolved differences"
+      source_ids:
+        - northern-mechanical-assembly
+        - ec-pef-2021
+    - id: calc_normalize
+      applies_to: "non-reference physical exchanges"
+      rule: "Sum the reconciliation-supported amount of each distinct attributable exchange, in its declared row unit and within its actual boundary, then divide it once by Q. Use calc_energy for electricity so conversion and normalization occur once."
+      inputs:
+        - calc_q
+        - calc_balance
+        - cp_test_objects
+        - cp_outlets
+      output: "Actual row unit per reference flow"
+      source_ids:
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_title
+      applies_to: "order and release"
+      requirement: "Establish title through intake, processing and handback and prove the fee and complete accepted result for the same job. Resolve unresolved title, incomplete units and duplicate IDs before forming Q."
+      evidence: "Signed terms, custody records, fee evidence, matched genealogy and authorized acceptance and receipt"
+    - id: dq_meter
+      applies_to: "check sessions and workshop energy"
+      requirement: "Verify supply tier, meter coverage and nested meters. Keep assembly, check, retest and support evidence distinct. Quantify any material unmeasured share explicitly or disclose a gap."
+      evidence: "Feeder map, calibration or meter verification, disjoint interval accounting and activity evidence"
+    - id: dq_mass
+      applies_to: "materials, packaging and waste"
+      requirement: "Use compatible net bases, preserve uncertainty and confirm relevant destinations. Report incompatible balances, missing transfers and unknown residues explicitly."
+      evidence: "Scale evidence, stock reconciliation, test-object returns and authenticated receiver records"
+    - id: dq_rep
+      applies_to: "cohort representativeness"
+      requirement: "Declare site, period, equipment configuration and spread of burdens, accepted counts, terminal losses, open work and metered versus estimated contributions. Use no public route example as a factor."
+      evidence: "Source work orders, complete ledgers, actual sample coverage and uncertainty statement"
+validation_rules:
+  - rule_id: v_gate
+    applies_to: "eligibility and reference"
+    rule: "Require job-specific proof of previously customer-owned principal frame, drive and belt, continuous title, separately paid service, new complete equipment, valid first acceptance and signed handback. Reject known out-of-scope work. Mark the gate unresolved where necessary proof is missing."
+    source_ids:
+      - unsd-cpc3-2025
+      - ace-contract-assembly
+      - elcom-smooth-belt
+  - rule_id: v_count
+    applies_to: "completion and denominator"
+    rule: "Reconcile Q with unique equipment and first accepted handback keys, original time window and the same site's actual job histories. Reject duplicate output, unaccepted cases in Q, a zero normalization denominator and material expenditure from unmatched open or ineligible jobs."
+    source_ids:
+      - northern-mechanical-assembly
+      - ec-pef-2021
+  - rule_id: v_energy
+    applies_to: "utilities and shared burdens"
+    rule: "Check arithmetic and unit conversion, actual supply boundary, meter hierarchy, inclusion of integral acceptance and repeat consumption, full physical attribution denominators and treatment of any unassigned pool. Flag unsupported utility rates or material coverage gaps."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: v_material
+    applies_to: "materials, test items and actual outlets"
+    rule: "Check net item and transfer bases, owner upstream linkage, stock and residue reconciliation, treatment destination, direct receiving compartments and non-duplication of reuse or temporary fixtures. Mark incomplete evidence as a finding with check coverage."
+    source_ids:
+      - northern-mechanical-assembly
+      - ec-pef-2021
+  - rule_id: v_limits
+    applies_to: "interpretation"
+    rule: "Bind the result to the declared site, group and gate. Record checked and skipped evidence. Equipment engineering, operating settings, compliance, safety and use-phase performance are outside the evidence claims of this environmental service inventory."
+    source_ids:
+      - ec-pef-2021
+published_dataset_profile:
+  dataset_role: "Site-specific gate-to-gate foreground service inventory with one accepted workshop service item as quantitative reference and a separately documented physical equipment return."
+  downstream_use: "Link the actual service to the principal's equipment manufacturing model and to verified supply and treatment datasets at their recorded interfaces."
+  allowed_use: "Retrospective environmental inventory for a declared comparable cohort of eligible complete stationary conveyor assembly jobs."
+  excluded_use: "Finished equipment life-cycle footprint in isolation, universal per-conveyor factors, equipment engineering or operating advice, certification and performance assessment."
+  required_metadata: "Contractor site and dates, customer ownership and order terms, actual separate fee, conveyor category and matched revision, first acceptance and handback keys, Q, stock changes, supply and fate boundaries."
+  required_quality_disclosure: "Coverage, amounts measured directly or allocated, pool drivers and uncertainty, out-of-scope and open work, mass reconciliation, waste and direct outlet evidence, native identity gaps and applicable missing measurements."
+  update_trigger: "A change in parts ownership, contract fee or gate, equipment type or configuration, site or assembly route, measurement boundary or actual residual destination that affects the inventory."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 483](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee criterion and the lifting-and-handling-equipment manufacturing subclass."
+  - id: "unsd-cpc3-structure"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Ver. 3.0 Structure, continuous-action conveyors for goods or materials](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Structure_30Jun2025.csv)"
+    used_for: "Physical equipment context and distinction from the commissioned service."
+  - id: "unsd-isic4-2816"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4 class 2816](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2816)"
+    used_for: "Class that identifies conveyor manufacture among lifting and handling equipment activities."
+  - id: "ace-contract-assembly"
+    type: "literature"
+    reference: "[ACE Metal Crafts, Contract Assembly, PDF p. 3](https://www.acemetal.com/_files/ugd/191ca0_feba89965ff7453981423480a4abd83e.pdf)"
+    used_for: "Direct commercial contract assembly route, customer-supplied material capability, conveyor assembly offering and factory acceptance."
+  - id: "fabtek-mechanical-assembly"
+    type: "literature"
+    reference: "[FabTek Industries, Mechanical Assembly Services](https://fabtekindustries.com/mechanical-assembly)"
+    used_for: "Independent workshop conveyor assembly offer, fit and operation checks before packing and use of supplied components in assembly."
+  - id: "northern-mechanical-assembly"
+    type: "literature"
+    reference: "[Northern Manufacturing, Mechanical Assembly Services](https://northernmfg.com/capabilities/mechanical-assembly-services/)"
+    used_for: "Independent commercial use of customer-supplied components with intake and manufacturing genealogy."
+  - id: "elcom-smooth-belt"
+    type: "literature"
+    reference: "[Elcom, Smooth Belt Conveyor Case Study](https://www.elcom.fr/en/smooth-belt-conveyors/)"
+    used_for: "Completed industrial belt conveyor workshop assembly and acceptance in an equipment supply project, used to substantiate the physical gate."
+  - id: "ec-pef-2021"
+    type: "method_factor"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.4 to 4.6](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL%3A2021%3A471%3AFULL)"
+    used_for: "Foreground primary records, physical attribution and quality disclosure principles."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8d234f2b7d66d937b0ae54a3eecc9f629137fdde801ad7e0ca192b93df83d424"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7811"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7811
+          line: 63
+          column: 1
+        end:
+          offset: 10741
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of identifiable new principal frame, drive and belt in workshop custody under a separately paid assembly order with verified continuing customer title. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Stationary industrial belt conveyor contract assembly from the principal's own new parts through first complete accepted factory handback. |\n| recursive_input_rule | Keep the original owner part IDs and their net transfers linked to the completed conveyor. Keep internal custody moves and failed attempts within the original job history. |\n| upstream_dataset_requirement | Link the documented owner-part manufacture and separate freight in the combined owner model. Link actual service-side material, utility and waste treatment datasets once at the declared interfaces. |\n| disclosure | State the job and title evidence, physical gate, workshop stages, period and cohort, utility boundary, release preparation, stock movements, residues and direct outlet coverage. |\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_ownership | eligible order and handback | Join the actual service agreement, ownership and intake records, traceable finished conveyor, signed first eligible acceptance and handback, and separately priced invoice or equivalent recorded charge. Resolve material supplied under a sale, unidentified ownership and bundled charges before applying this method. | unsd-cpc3-2025; ace-contract-assembly; northern-mechanical-assembly |\n| b_workshop | conveyor_assembly | Include receipt, attributable staging, assembly, integral verification and repeats, attributable shop support, and protection before authorized handback when the order includes it. Include only the measured activity of temporary test objects, fixtures and utilities as described in the inventory rules. Keep separate freight, installation, commissioning and use outside this foreground boundary. | ace-contract-assembly; fabtek-mechanical-assembly; elcom-smooth-belt |\n| b_release_cohort | matched release cohort | Group the same site, comparable complete family and revision, workshop route and release window. Retrieve earlier-period activity for accepted units and directly associated terminal losses. Keep open, held and pending-return units and their attributable activity in reconciled stock until a qualifying release or final disposition. | northern-mechanical-assembly; ec-pef-2021 |\n| b_destinations | physical outputs and releases | Follow each physical return and waste stream to the actual handoff. Keep internal reuse in the site ledger. Separate treatment transfers from direct releases, with individual substances and receiving compartments for defensibly quantified emissions. Describe an applicable unquantified release as a gap. | ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 9
+              column: 1
+            end:
+              offset: 346
+              line: 9
+              column: 84
+          text: "# Contract workshop assembly of customer-owned stationary industrial belt conveyors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7811
+              line: 63
+              column: 1
+            end:
+              offset: 7832
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22795"
+      family: "allocation"
+      span:
+        start:
+          offset: 22795
+          line: 318
+          column: 1
+        end:
+          offset: 24622
+          line: 327
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | dedicated and shared activities | Prefer job-specific measurement. Partition activity and meter intervals into disjoint pools. When sharing remains, use a measured physical driver linked to consumption, such as equipment-state time weighted by observed load, and include every beneficiary of that pool and interval. Record and reconcile exclusive, allocated and unassigned amounts. Treat a material unsupported remainder as a coverage gap. | ec-pef-2021 |\n| a_attempts | attempts, rejected work and open stock | Assign pre-gate repeats to the relevant conveyor and count the first qualifying handback once. Include failed attempts and terminal rejects directly attributable to the same closed eligible cohort. Report failed-only jobs with no supported association and ineligible jobs separately. Carry unresolved work and its loads forward with its identifiers. | northern-mechanical-assembly; ec-pef-2021 |\n| a_owner | accepted and other owner assets | Treat the service as the sole quantitative reference and keep owner asset transfers separate. Allocate no burden by the price of the asset or by the conversion fee. Keep each service-side supply and each upstream owner-part inventory linked once in any combined model. | unsd-cpc3-2025; ec-pef-2021 |\n| a_residue | residuals and documented secondary outputs | Record actual ownership, destination and any receipts. A recycling-bound discard remains a measured waste transfer. A recovered output with a separately evidenced product function requires a justified multifunctionality treatment in the linked study. Keep substitution credits out of measured foreground exchanges and reconcile the owner and contractor treatment links. | ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 9
+              column: 1
+            end:
+              offset: 346
+              line: 9
+              column: 84
+          text: "# Contract workshop assembly of customer-owned stationary industrial belt conveyors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22795
+              line: 318
+              column: 1
+            end:
+              offset: 22835
+              line: 318
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34256"
+      family: "validation"
+      span:
+        start:
+          offset: 34256
+          line: 359
+          column: 1
+        end:
+          offset: 36097
+          line: 369
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | eligibility and reference | Require job-specific proof of previously customer-owned principal frame, drive and belt, continuous title, separately paid service, new complete equipment, valid first acceptance and signed handback. Reject known out-of-scope work. Mark the gate unresolved where necessary proof is missing. | unsd-cpc3-2025; ace-contract-assembly; elcom-smooth-belt |\n| v_count | completion and denominator | Reconcile Q with unique equipment and first accepted handback keys, original time window and the same site's actual job histories. Reject duplicate output, unaccepted cases in Q, a zero normalization denominator and material expenditure from unmatched open or ineligible jobs. | northern-mechanical-assembly; ec-pef-2021 |\n| v_energy | utilities and shared burdens | Check arithmetic and unit conversion, actual supply boundary, meter hierarchy, inclusion of integral acceptance and repeat consumption, full physical attribution denominators and treatment of any unassigned pool. Flag unsupported utility rates or material coverage gaps. | ec-pef-2021 |\n| v_material | materials, test items and actual outlets | Check net item and transfer bases, owner upstream linkage, stock and residue reconciliation, treatment destination, direct receiving compartments and non-duplication of reuse or temporary fixtures. Mark incomplete evidence as a finding with check coverage. | northern-mechanical-assembly; ec-pef-2021 |\n| v_limits | interpretation | Bind the result to the declared site, group and gate. Record checked and skipped evidence. Equipment engineering, operating settings, compliance, safety and use-phase performance are outside the evidence claims of this environmental service inventory. | ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 263
+              line: 9
+              column: 1
+            end:
+              offset: 346
+              line: 9
+              column: 84
+          text: "# Contract workshop assembly of customer-owned stationary industrial belt conveyors"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34256
+              line: 359
+              column: 1
+            end:
+              offset: 34278
+              line: 359
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_ownership"
+      identity_kind: "explicit"
+      unit_id: "normative_7811"
+      source_span:
+        start:
+          offset: 9009
+          line: 78
+          column: 1
+        end:
+          offset: 9440
+          line: 78
+          column: 432
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_workshop"
+      identity_kind: "explicit"
+      unit_id: "normative_7811"
+      source_span:
+        start:
+          offset: 9441
+          line: 79
+          column: 1
+        end:
+          offset: 9944
+          line: 79
+          column: 504
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_release_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_7811"
+      source_span:
+        start:
+          offset: 9945
+          line: 80
+          column: 1
+        end:
+          offset: 10368
+          line: 80
+          column: 424
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_destinations"
+      identity_kind: "explicit"
+      unit_id: "normative_7811"
+      source_span:
+        start:
+          offset: 10369
+          line: 81
+          column: 1
+        end:
+          offset: 10739
+          line: 81
+          column: 371
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 22908
+          line: 322
+          column: 1
+        end:
+          offset: 23376
+          line: 322
+          column: 469
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 23377
+          line: 323
+          column: 1
+        end:
+          offset: 23828
+          line: 323
+          column: 452
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_owner"
+      identity_kind: "explicit"
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 23829
+          line: 324
+          column: 1
+        end:
+          offset: 24175
+          line: 324
+          column: 347
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_residue"
+      identity_kind: "explicit"
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 24176
+          line: 325
+          column: 1
+        end:
+          offset: 24620
+          line: 325
+          column: 445
+    - pointer: "/validation_rules/0"
+      rule_id: "v_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_34256"
+      source_span:
+        start:
+          offset: 34351
+          line: 363
+          column: 1
+        end:
+          offset: 34741
+          line: 363
+          column: 391
+    - pointer: "/validation_rules/1"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_34256"
+      source_span:
+        start:
+          offset: 34742
+          line: 364
+          column: 1
+        end:
+          offset: 35105
+          line: 364
+          column: 364
+    - pointer: "/validation_rules/2"
+      rule_id: "v_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_34256"
+      source_span:
+        start:
+          offset: 35106
+          line: 365
+          column: 1
+        end:
+          offset: 35436
+          line: 365
+          column: 331
+    - pointer: "/validation_rules/3"
+      rule_id: "v_material"
+      identity_kind: "explicit"
+      unit_id: "normative_34256"
+      source_span:
+        start:
+          offset: 35437
+          line: 366
+          column: 1
+        end:
+          offset: 35797
+          line: 366
+          column: 361
+    - pointer: "/validation_rules/4"
+      rule_id: "v_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_34256"
+      source_span:
+        start:
+          offset: 35798
+          line: 367
+          column: 1
+        end:
+          offset: 36095
+          line: 367
+          column: 298
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7811"
+      source_span:
+        start:
+          offset: 7811
+          line: 63
+          column: 1
+        end:
+          offset: 7832
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7811"
+      source_span:
+        start:
+          offset: 7860
+          line: 67
+          column: 1
+        end:
+          offset: 8936
+          line: 74
+          column: 195
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22795"
+      source_span:
+        start:
+          offset: 22795
+          line: 318
+          column: 1
+        end:
+          offset: 22835
+          line: 318
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34256"
+      source_span:
+        start:
+          offset: 34256
+          line: 359
+          column: 1
+        end:
+          offset: 34278
+          line: 359
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8d234f2b7d66d937b0ae54a3eecc9f629137fdde801ad7e0ca192b93df83d424"
+  generated_content_sha256: "sha256:3da7218145a5ceefb8c9a55909560170f1777043868d06fe2218aed5123071f8"

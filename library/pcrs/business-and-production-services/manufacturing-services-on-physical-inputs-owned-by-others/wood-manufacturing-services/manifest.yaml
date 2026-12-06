@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.wood-manufacturing-services
 title:
-  en-US: "Wood manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll planing of dry solid-softwood lumber"
+  zh-CN: "干燥实木针叶树锯材委托刨削服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,67 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88311"
     title: "Wood manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: A distinct toll softwood planing service flow has not been verified. Confirm compatibility with actual cubic metres of positively released dimensioned stock.
+  unresolved_quantity_evidence:
+    - Site electricity, material yield, moisture, residue amounts, and atmospheric emissions require measurements for the declared route and release cohort.
+    - Installed hydraulic circuits, grade and density, actual charge, measured additions, transfer and loss fate and defensible ranges require actual site records.
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: rough_lumber_in
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for already-dry rough solid-softwood lumber.
+      - row_id: grid_electricity
+        reason_code: lookup_unavailable
+        explanation: Verify the native grid electricity flow for the site's supply geography and voltage, and confirm its property and unit compatibility with metered Energy. A different native property requires a documented, verified mapping that preserves its identity.
+      - row_id: stationary_hydraulic_oil
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for hydraulic oil.
+      - row_id: planing_service
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for toll softwood planing service measured by accepted dimensioned stock.
+      - row_id: planed_lumber_return
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for dry dimensioned unfinished solid-softwood lumber.
+      - row_id: unused_rough_return
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for unprocessed dry rough solid-softwood lumber.
+      - row_id: offgrade_planed_return
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for off-grade dry planed solid-softwood lumber.
+      - row_id: recovered_shavings
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for recovered dry softwood planer shavings.
+      - row_id: recovered_sawdust
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for recovered dry softwood sawdust.
+      - row_id: waste_shavings
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for discarded dry softwood planer shavings.
+      - row_id: waste_sawdust
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for captured dry softwood sawdust waste.
+      - row_id: waste_offcuts
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for discarded dry solid-softwood end offcuts.
+      - row_id: used_stationary_hydraulic_oil
+        reason_code: lookup_unavailable
+        explanation: Verify actual stationary circuit, fluid grade, separate collected oil, documented receiver and compatible native mass basis.
+      - row_id: wood_dust_to_air
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for softwood dust to outdoor air.

@@ -1,10 +1,903 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88211"
-  title: "Textile fibre manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.textile-fibre-manufacturing-services"
+  classification_refs: "CPC 3.0 textile fibre manufacturing services, narrower. See manifest, unsd-cpc3-2025 and unsd-isic4-1311."
+  covered_products: "Fee-based mechanical worsted ring spinning of customer-owned prepared undyed sheep-wool roving into accepted undyed single yarn on industrial paperboard cones."
+  excluded_products: "Own-account yarn sales, upstream fibre preparation, woollen spinning, blends, plying, waxing, yarn steaming, textile wet treatment, fabric conversion, cordage and post-release activities."
+  representative_product: "The conversion service for one declared worsted single yarn grade and established mill line."
+  production_route: "Receive and issue prepared roving, draft and ring-spin, clear and wind, inspect against the order and release."
+  market_state: "First accepted mill release of undyed, unwaxed single yarn on cones before transport packaging, dispatch or further conversion."
+functional_unit:
+  what: "Deliver the contracted worsted ring-spinning service on the customer's prepared wool roving, evidenced by first acceptance of the specified yarn."
+  how_much: "Service for 1 kg of net accepted yarn at the measured gate condition. Exclude cone and other non-yarn tare and all rejected yarn."
+  how_well: "Conform to the agreed single-yarn specification and release criteria for sheep-wool composition, linear density, twist direction and turns per metre, breaking force and elongation, and agreed winding and clearing criteria. Record test options, conditioning, sampling and limits. [woolmark-worsted-spinning; iso-2060-1994; iso-2061-2015; iso-2062-2009]"
+  how_long_or_cycle: "From receipt of prepared roving through first conforming release for the order, including its setup, trials, clearing and attributable dry rework."
+  reference_flow_link: "spinning_service"
+system_boundary:
+  rules:
+    - rule_id: b_route
+      applies_to: "spinning"
+      rule: "Include receiving and attributable onsite moves, line changes and trials, drafting and ring spinning, clearing, winding onto cones, sampling, dry rework and first acceptance. Identify loads from suction, room conditioning and internal compressed air when they serve the line."
+      source_ids:
+        - woolmark-worsted-spinning
+        - jrc-textiles-bref-2023
+    - rule_id: b_gate
+      applies_to: "spinning_service"
+      rule: "Close the service at first documented acceptance. Segregate closing WIP, prior released stock, released yarn and its later dispatch. A failed or repeated test and subsequent transport do not create additional accepted mass."
+      source_ids: []
+    - rule_id: b_owner
+      applies_to: "material custody"
+      rule: "Track accepted yarn, unused roving and any off-grade material returned to the same owner. Initial roving preparation and later wet processing, fabric conversion and transport are separate stages. Attribute customer material upstream burdens once when linking the service to full yarn production."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-1311
+    - rule_id: b_additional
+      applies_to: "ancillary supplies and releases"
+      rule: "Identify every material actual utility, consumable, waste stream and evidenced direct emission with its own specific exchange. Internal air and suction generated electrically stay within the measured electricity boundary. Keep collected lint separate from a quantified direct air release, and record the basis of any exclusion or data gap."
+      source_ids:
+        - jrc-textiles-bref-2023
+boundary_abstraction:
+  declared_starting_condition: "Receipt of identifiable customer-owned undyed worsted roving; declare grade and fibre content, measured net weight, moisture basis, finish already present and order custody. The roving is ready for ring-frame draft and twist."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Fee-based ring spinning of prepared sheep-wool roving is one route within CPC 3.0 textile fibre manufacturing services. The industrial yarn is a separate physical goods object."
+  recursive_input_rule: "Roving is an upstream intermediate. Internal trial and correction loads stay with the triggering cohort and contribute once. Off-site reprocessing or a separate conversion order needs its own explicit boundary."
+  upstream_dataset_requirement: "Link actual prepared wool and its losses to the owner's product system once. For the service, account for attributable material and utility supply and waste treatment. Retain roving quantities and custody transfers so that linked systems can include upstream wool preparation exactly once."
+  disclosure: "State site, time, order and title, roving and yarn specifications and condition, electricity and actual ancillary supply, first release, WIP and material fate, and how the service is linked into a full yarn model."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract worsted ring-spinning service for accepted undyed single wool yarn"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "contract and fee basis"
+    - "customer title to roving and yarn"
+    - "linked order and fibre lot and run and cone and first release identifiers"
+    - "site and line and reporting period"
+    - "sheep-wool composition and roving form and grade and moisture and prior finish"
+    - "ring frame and winding route"
+    - "single undyed and unwaxed yarn with linear density in tex and twist direction and turns per metre and breaking force and elongation and package and quality criteria"
+    - "test methods and sampling and acceptance and gate moisture condition"
+    - "cohort and WIP and electricity boundary and residual disposition and upstream roving linkage"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh accepted yarn at first release using calibrated scales and actual tared cones by batch. Record gate moisture, ambient temperature and relative humidity or applicable conditioning history. Preserve the measured gate basis for Q."
+  - id: dry_solids
+    applies_to: "material reconciliation"
+    required_property_ref:
+      name: "Mass and wet-basis moisture fraction"
+      uuid: ""
+    required_unit: "kg; kg/kg"
+    rule: "On weighed net material, derive dry textile-solids mass D = m × (1 − w), where m is measured net mass and w is measured water mass divided by net sample mass. Document matched sampling and the moisture method, keeping any identified non-fibre solids visible. This calculation supports yield and reconciliation."
+  - id: yarn_tests
+    applies_to: "accepted yarn"
+    required_property_ref:
+      name: "Linear density, twist and tensile properties"
+      uuid: ""
+    required_unit: "tex; turns/m; cN; %"
+    rule: "Record applicable test method and option, conditioning, sampling, specification revision and actual measured results. If comparing linear density from another count system, retain the original count system and conversion to tex. [iso-2060-1994; iso-2061-2015; iso-2062-2009]"
+  - id: electricity_units
+    applies_to: "electricity inputs"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh; MJ"
+    rule: "Keep original grid electricity readings in kWh and convert to MJ, when needed, using 1 kWh = 3.6 MJ on the same electricity quantity."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Divide each attributable quantity A_i by Q once after assigning inputs, outputs, utilities and work in progress to the same released cohort. Report the accepted yarn transfer separately from the reference service."
+process_map:
+  - id: spinning
+    name: "Worsted ring spinning, winding and first yarn release"
+    inclusion: "required"
+    inclusion_condition: "One site and one declared route, with separate activity records for setup, frame, winding, auxiliary supply and inspection."
+    role: "foreground"
+    quantitative_reference: "spinning_service"
+process_inventory:
+  - id: spinning
+    label: "Worsted ring spinning, winding and first yarn release"
+    inputs:
+      product:
+        - row_id: prepared_wool_roving
+          role: "Customer-owned prepared roving"
+          name: "Prepared undyed sheep-wool worsted roving"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record attributable net receipts with actual support tare, the received moisture and any retained upstream finish. Use the stock and custody ledger for unused material and WIP."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - woolmark-worsted-spinning
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: grid_electricity
+          role: "Metered grid electricity"
+          name: "Grid electricity at the mill supply point"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include the actual spinning, winding, suction, internal compression, room conditioning and acceptance load attributable to the order, with nested meters reconciled."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+        - row_id: humidifier_water
+          role: "Make-up supply for room humidification"
+          name: "Municipal tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Apply when the room humidifier takes this water. Measure attributable make-up and separately account for any evidenced discharge. Verify supply identity before representing another source."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+        - row_id: paperboard_cone_supply
+          role: "Paperboard cone supply"
+          name: "Paperboard yarn cone"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual net cone material introduced by the mill, based on issued quantities and measured tare, adjusted for cone stocks and reuse. Keep cone supply burden separate from the customer wool quantity."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sonoco-textile-cones
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: spinning_service
+          role: "Contract service reference"
+          name: "Contract worsted ring-spinning service for accepted undyed single wool yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only first accepted net yarn mass at the contracted mill gate. This output represents performance of the conversion."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: yarn_to_owner
+          role: "Accepted yarn transfer"
+          name: "Undyed unwaxed worsted single sheep-wool yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the first accepted material made available to the owner at the declared gate, net of cones. Link the exact same Q to the material and service records."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - woolmark-worsted-spinning
+            ranges: []
+        - row_id: cone_to_owner
+          role: "Transfer of cone supporting accepted yarn"
+          name: "Paperboard yarn cone"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual cone mass transferred with accepted yarn separately from wool, including cones supplied by the mill as part of conversion."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sonoco-textile-cones
+            ranges: []
+        - row_id: unused_roving_return
+          role: "Unused roving returned to customer"
+          name: "Prepared undyed sheep-wool worsted roving"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net measured unused roving separately when it returns to the owner from the matched cohort. Internal stocks remain in the stock ledger until transfer."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: off_grade_yarn_return
+          role: "Off-grade yarn returned to customer"
+          name: "Off-grade undyed unwaxed worsted single sheep-wool yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record unaccepted yarn transferred back as identified material to the owner with its actual disposition. Keep it outside Q and distinct from waste handovers."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        - row_id: wool_roving_waste
+          role: "Discarded roving"
+          name: "Prepared undyed sheep-wool roving waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh roving discarded from handling or setup and record its actual waste destination. Keep material reintroduced into the same order in the internal activity ledger."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - woolmark-worsted-spinning
+            ranges: []
+        - row_id: wool_yarn_waste
+          role: "Discarded yarn"
+          name: "Undyed unwaxed worsted sheep-wool yarn waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh discarded trial and rejected yarn, clearing cuts and disposed test pieces once by their actual fate. Track yarn used for dry rework internally until final disposition."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - woolmark-worsted-spinning
+            ranges: []
+        - row_id: captured_wool_lint
+          role: "Captured spinning lint"
+          name: "Captured wool spinning lint waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately weighed lint removed by extraction and managed as waste. Quantify an evidenced direct release separately with its own emission identity and boundary."
+          amount:
+            expression: "Attributable cohort total A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-textiles-bref-2023
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "spinning"
+    rule: "Subdivide the line and order accounts first. Include attributable setup, cleaning, trials, stops, rejected runs and dry rework, even in intervals with no accepted output. Retain unresolved failed-order burdens in the order or document the justified sharing of a period loss."
+    source_ids:
+      - jrc-textiles-bref-2023
+  - rule_id: a_shared
+    applies_to: "shared electricity and utilities"
+    rule: "Attribute dedicated readings directly first. When a parent meter serves several loads, subtract separately metered draws and apportion the evidenced shared remainder by measured service or by synchronized operating time and verified equipment load for each served order, including common idle intervals. Reconcile the entire meter, disclose gaps and test material allocation uncertainty."
+    source_ids:
+      - jrc-textiles-bref-2023
+  - rule_id: a_custody
+    applies_to: "customer material and waste"
+    rule: "The released yarn and unused or off-grade customer returns are physical transfers. Attribute all conversion burdens to the service within scope. Waste retains documented handling and treatment with no assumed displacement credit. Review subdivision or defensible allocation if the operator also supplies an independently valuable co-product, including any recovered wool marketed on its own account."
+    source_ids:
+      - unsd-cpc3-2025
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "spinning"
+      flow_role: "order, stock and WIP"
+      record_type: "order, intake and stock ledger"
+      raw_fields: "Contract and fee, title, site, order and roving lot, grade, composition, prior finish, gross and actual tare, receipt, issue and return, WIP mass and burdens, transfers and times"
+      collection_method: "Link signed order and custody documents with calibrated balance records, production logs and period stocktakes by lot and state"
+      unit: "kg"
+      frequency: "Every movement and period close"
+      temporal_coverage: "All lots and carry-in used by the cohort"
+      site_scope: "Mill receipt through release"
+      aggregation_rule: "Reconcile receipts, unused returns and opening/closing raw stock and WIP; carry physical mass and incurred burden together"
+      quality_evidence: "Traceable order and lot movements matched to weigh records and stocktakes"
+    - protocol_id: cp_release
+      process_id: "spinning"
+      flow_role: "accepted yarn"
+      record_type: "cone inspection and acceptance ledger"
+      raw_fields: "Unique cone, order, run and lot IDs, gross and cone tare, moisture and weighing conditions, test procedures/options and results, dispositions and first acceptance time"
+      collection_method: "Weigh accepted cones or segregated accepted sublots at the gate, inspect under the declared contracted test plan, link retests to original IDs"
+      unit: "kg; tex; turns/m; cN; %"
+      frequency: "Every release and at declared test sampling frequency"
+      temporal_coverage: "First accepted releases in cohort, including later disposition of unaccepted cones"
+      site_scope: "Lab, winding and release station"
+      aggregation_rule: "Sum each first positive net acceptance once as Q; separate retained, retested, rejected and shipped units"
+      quality_evidence: "Scale checks, actual cone tare, declared test conditions and signed release"
+    - protocol_id: cp_power
+      process_id: "spinning"
+      flow_role: "electricity and ancillary activity"
+      record_type: "interval meter and equipment-state records"
+      raw_fields: "Meter IDs, time, kWh, served equipment, supply mix, power and machine/zone operation, compressor and suction boundaries, humidity system water and operation"
+      collection_method: "Synchronize frames, winding and shared-service meters with actual order run states; reconcile readings with facility supply; measure any separately purchased supply"
+      unit: "kWh; kW; h; m3"
+      frequency: "Meter intervals and operation changes"
+      temporal_coverage: "All matched run and auxiliary periods including idle, startup and rework; preserve prior-period WIP"
+      site_scope: "Frame, winding and tested served auxiliaries at site"
+      aggregation_rule: "Attribute independent and nested meter readings once to cohort; keep unassigned residuals and verify allocation basis"
+      quality_evidence: "Meter diagram, checks, interval coverage and site supply reconciliation"
+    - protocol_id: cp_material
+      process_id: "spinning"
+      flow_role: "cones, solid rejects, lint and other transfers"
+      record_type: "issue, residual and disposition ledger"
+      raw_fields: "Cone issue, tare and destination; discarded roving, rejected yarn, clearing cuts, test samples, captured lint and separate returns; material state, wet net mass, representative moisture, ownership and disposition"
+      collection_method: "Weigh sorted materials and representative moisture samples, reconcile container weights and tests; cross-check handover and treatment receipts"
+      unit: "kg; kg/kg"
+      frequency: "Each issue and segregation or transfer, representative moisture sample by stream and state, and period close"
+      temporal_coverage: "Full release cohort and related stored stocks and discarded material"
+      site_scope: "Line and residue storage through recorded handoff"
+      aggregation_rule: "Sum measures by actual stream and disposition and place each mass once in custody, stock or waste accounting"
+      quality_evidence: "Weigh records, calibrated equipment, representative sampling plan and disposition receipts"
+  calculation_rules:
+    - id: first_release_mass
+      applies_to: "spinning_service"
+      rule: "Q is the sum of gross mass minus actual cone and other tare for uniquely accepted yarn at first release. Count Q only once. For zero Q, retain attributable burdens for later release or account for a documented failed-order loss under a justified rule. A per-kg result requires positive Q."
+      inputs:
+        - cp_custody
+        - cp_release
+      output: "Q in kg at actual gate condition"
+      source_ids: []
+    - id: dry_textile_balance
+      applies_to: "wool material"
+      rule: "Reconcile dry textile solids D across the boundary and stocks. Opening raw stock and WIP plus net dry incoming roving equal closing raw stock and WIP plus accepted yarn, unused returns, off-grade transfers, discarded material and documented losses, within justified uncertainty. Include sampled yarn once under its final disposition. Derive D per weighed stream from measured w under the same documented moisture definition. Disclose prior finish and its contribution where measured."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_material
+      output: "Dry textile-solids reconciliation and unexplained residual in kg"
+      source_ids: []
+    - id: spinning_yield
+      applies_to: "wool material"
+      rule: "For the matched cohort, calculate accepted dry yarn solids divided by attributable dry textile solids processed. Derive the denominator from opening raw stock and WIP plus incoming net roving, less closing raw stock and WIP and unused roving returned, all on the same dry-solids basis. Report discarded textile mass and off-grade returns separately; partition measured retained finish where supported, and report textile-solids yield if a verified pure fibre yield is unavailable. Investigate imbalances against site measurement uncertainty."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_material
+      output: "Dry textile-solids yield in kg/kg and reject totals by disposition"
+      source_ids: []
+    - id: assign_electricity
+      applies_to: "grid_electricity"
+      rule: "Sum dedicated measured consumption and physically attributed shared consumption for the cohort. Use the metered quantities or supported load and time for every user in a common interval, reconcile the assigned totals and documented residual to measured supply and keep explanatory allocation values and uncertainty."
+      inputs:
+        - cp_power
+        - cp_custody
+      output: "Attributed kWh before normalization"
+      source_ids:
+        - jrc-textiles-bref-2023
+    - id: normalize
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable amount A_i by Q once, preserving the exchange direction and original unit after reconciling the matched cohort. The separate accepted physical yarn transfer is Q / Q = 1 kg per 1 kg reference flow. Retain original numerators and units."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_power
+        - cp_material
+      output: "Inventory amounts per 1 kg reference flow"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_cohort
+      applies_to: "all inventory rows"
+      requirement: "Match owner, lot, specification, site and route to accepted cone records and their activity periods. Carry incurred WIP burdens and quantities once across reporting periods."
+      evidence: "Batch records, release evidence and stock reconciliations"
+    - id: dq_grade
+      applies_to: "yarn and roving"
+      requirement: "Confirm sheep-wool roving identity and prior treatment and agreed single-yarn quality. Record release moisture independently of the moisture or conditioning basis of laboratory yarn tests."
+      evidence: "Supplier specifications, lot receipts, lab and release records"
+    - id: dq_limits
+      applies_to: "utilities, yield and rejects"
+      requirement: "Use actual site readings, measurements and disposition records. The sources establish process, activity and test context; there are no transferable electricity, yield or reject defaults for this particular scope. Disclose meter and moisture sampling coverage, allocation uncertainty and unexplained mass balance."
+      evidence: "Meter and scale records, sampling plan, raw numerators and Q, residual documentation and disposition evidence"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "dataset"
+    rule: "Require evidence of a conversion fee and continued customer title to prepared roving and accepted yarn. Verify worsted ring spinning, undyed unwaxed singles, the actual material and gate, and separated excluded operations."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-1311
+      - woolmark-worsted-spinning
+  - rule_id: v_reference
+    applies_to: "spinning_service"
+    rule: "Require exactly one service reference of 1 kg of accepted net yarn basis and positive Q from the matching cohort. Verify actual tare, gate moisture, first acceptance and all relevant qualifiers. Flag billing mass, gross cone mass or repeated release as the denominator."
+    source_ids: []
+  - rule_id: v_grade
+    applies_to: "accepted yarn"
+    rule: "Check required test methods, conditions, actual results and limits against the declared yarn specification. Verify that a tested sample and any rejected or reworked mass are assigned once to their final disposition."
+    source_ids:
+      - iso-2060-1994
+      - iso-2061-2015
+      - iso-2062-2009
+  - rule_id: v_reconcile
+    applies_to: "materials and utilities"
+    rule: "Check an independently reproducible dry textile-solids balance, reported yield and reject evidence, and meter reconciliation for the same cohort. Require review when uncertainties, measurement coverage or unassigned amounts prevent closure. Check that upstream wool and onsite conversion each enter the linked yarn model once."
+    source_ids:
+      - jrc-textiles-bref-2023
+      - unsd-cpc3-2025
+  - rule_id: v_native
+    applies_to: "dataset"
+    rule: "Verify each native identity, property, unit and production/collection relationship before a native mapping is used. Record unresolved identities and checks requiring review. A physically accepted gate and completed arithmetic support scope and consistency checks only."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use an independently qualified toll-spinning contribution in a linked model of industrial worsted wool yarn with upstream roving and later stages represented where relevant."
+  allowed_use: "Same customer-owned, prepared undyed roving, worsted ring spinning, unwaxed single yarn quality and first release boundary, with documented compatible site, reporting period and moisture basis."
+  excluded_use: "Complete yarn or textile lifecycle, own-account production, preparation or wet finishing, other fibres and routes, or comparison across different yarn specifications or gate bases without demonstrated equivalence."
+  required_metadata: "Reference qualifiers, source and custody model, cohort and stocks, energy and residue boundary and reconciliations, lab and gate mass methods, and linked material method."
+  required_quality_disclosure: "Meter and stock coverage, moisture basis and variation, allocation, residual destinations and uncertainty, quantitative data gaps and unresolved native identity coverage."
+  update_trigger: "Change to material ownership, fibre or yarn specification, route or gate, conditioning, electricity or other supplies, shared load, process-residue disposition or data quality."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473 and 475–476; [subclass detail](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88211)"
+    used_for: "Division 88 fee and ownership rule, 88211 subclass and separate weaving and finishing services."
+  - id: "unsd-isic4-1311"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 1311](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/1311)"
+    used_for: "Preparation and spinning activity scope and prior CPC correspondence; the CPC 3.0 notes establish the service classification."
+  - id: "woolmark-worsted-spinning"
+    type: "handbook"
+    reference: "[The Woolmark Company, Worsted Spinning](https://www.woolmark.com/industry/product-development/wool-processing/worsted-spinning/) and [Worsted and Woollen Spinning facilitator guide](https://www.woolmarklearningcentre.com/globalassets/woolmark-learning-centre/10-resources/facilitator-guides/gd2891-worsted-woollen-spinning-facilitator-guide_2020_final.pdf), module 3"
+    used_for: "Drafting roving, ring spinning to singles, clearing, winding and distinction from plying and waxing."
+  - id: "jrc-textiles-bref-2023"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Textiles Industry BREF](https://publications.jrc.ec.europa.eu/repository/handle/JRC131874), §§ 4.3.1.1.1 and 4.3.2.1, Fig. 4.29"
+    used_for: "Prior lubricant, separate wet finishing, main and ancillary electricity demand, and dependence on yarn count and machine conditions; no transferred site values."
+  - id: "iso-2060-1994"
+    type: "standard"
+    reference: "[ISO 2060:1994](https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/00/68/6837.html)"
+    used_for: "Linear density of yarn from packages, conditioning and method options."
+  - id: "iso-2061-2015"
+    type: "standard"
+    reference: "[ISO 2061:2015](https://www.iso.org/standard/65146.html)"
+    used_for: "Twist amount and direction by direct counting where applicable."
+  - id: "iso-2062-2009"
+    type: "standard"
+    reference: "[ISO 2062:2009](https://www.iso.org/standard/45642.html)"
+    used_for: "Single-yarn breaking force and elongation by constant rate of extension."
+  - id: "sonoco-textile-cones"
+    type: "handbook"
+    reference: "[Sonoco, Textile Cores and Cones](https://www.sonoco.com/na/products/industrial-paper-packaging/tubes-cores/textile-cores-cones)"
+    used_for: "Paper cones as a distinct yarn winding carrier; use actual site cone tare and movements for the mass calculation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b8064d7bbe1c7bcf0246898d7e6b5259fc4c2ea85bb3826669b827dbcb5f4856"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6769"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6769
+          line: 60
+          column: 1
+        end:
+          offset: 9631
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of identifiable customer-owned undyed worsted roving; declare grade and fibre content, measured net weight, moisture basis, finish already present and order custody. The roving is ready for ring-frame draft and twist. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee-based ring spinning of prepared sheep-wool roving is one route within CPC 3.0 textile fibre manufacturing services. The industrial yarn is a separate physical goods object. |\n| recursive_input_rule | Roving is an upstream intermediate. Internal trial and correction loads stay with the triggering cohort and contribute once. Off-site reprocessing or a separate conversion order needs its own explicit boundary. |\n| upstream_dataset_requirement | Link actual prepared wool and its losses to the owner's product system once. For the service, account for attributable material and utility supply and waste treatment. Retain roving quantities and custody transfers so that linked systems can include upstream wool preparation exactly once. |\n| disclosure | State site, time, order and title, roving and yarn specifications and condition, electricity and actual ancillary supply, first release, WIP and material fate, and how the service is linked into a full yarn model. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_route | spinning | Include receiving and attributable onsite moves, line changes and trials, drafting and ring spinning, clearing, winding onto cones, sampling, dry rework and first acceptance. Identify loads from suction, room conditioning and internal compressed air when they serve the line. | woolmark-worsted-spinning; jrc-textiles-bref-2023 |\n| b_gate | spinning_service | Close the service at first documented acceptance. Segregate closing WIP, prior released stock, released yarn and its later dispatch. A failed or repeated test and subsequent transport do not create additional accepted mass. | |\n| b_owner | material custody | Track accepted yarn, unused roving and any off-grade material returned to the same owner. Initial roving preparation and later wet processing, fabric conversion and transport are separate stages. Attribute customer material upstream burdens once when linking the service to full yarn production. | unsd-cpc3-2025; unsd-isic4-1311 |\n| b_additional | ancillary supplies and releases | Identify every material actual utility, consumable, waste stream and evidenced direct emission with its own specific exchange. Internal air and suction generated electrically stay within the measured electricity boundary. Keep collected lint separate from a quantified direct air release, and record the basis of any exclusion or data gap. | jrc-textiles-bref-2023 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 60
+          text: "# Contract worsted ring spinning of undyed single wool yarn"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6769
+              line: 60
+              column: 1
+            end:
+              offset: 6790
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17955"
+      family: "allocation"
+      span:
+        start:
+          offset: 17955
+          line: 268
+          column: 1
+        end:
+          offset: 19321
+          line: 276
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | spinning | Subdivide the line and order accounts first. Include attributable setup, cleaning, trials, stops, rejected runs and dry rework, even in intervals with no accepted output. Retain unresolved failed-order burdens in the order or document the justified sharing of a period loss. | jrc-textiles-bref-2023 |\n| a_shared | shared electricity and utilities | Attribute dedicated readings directly first. When a parent meter serves several loads, subtract separately metered draws and apportion the evidenced shared remainder by measured service or by synchronized operating time and verified equipment load for each served order, including common idle intervals. Reconcile the entire meter, disclose gaps and test material allocation uncertainty. | jrc-textiles-bref-2023 |\n| a_custody | customer material and waste | The released yarn and unused or off-grade customer returns are physical transfers. Attribute all conversion burdens to the service within scope. Waste retains documented handling and treatment with no assumed displacement credit. Review subdivision or defensible allocation if the operator also supplies an independently valuable co-product, including any recovered wool marketed on its own account. | unsd-cpc3-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 60
+          text: "# Contract worsted ring spinning of undyed single wool yarn"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17955
+              line: 268
+              column: 1
+            end:
+              offset: 17995
+              line: 268
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26909"
+      family: "validation"
+      span:
+        start:
+          offset: 26909
+          line: 307
+          column: 1
+        end:
+          offset: 28622
+          line: 317
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | dataset | Require evidence of a conversion fee and continued customer title to prepared roving and accepted yarn. Verify worsted ring spinning, undyed unwaxed singles, the actual material and gate, and separated excluded operations. | unsd-cpc3-2025; unsd-isic4-1311; woolmark-worsted-spinning |\n| v_reference | spinning_service | Require exactly one service reference of 1 kg of accepted net yarn basis and positive Q from the matching cohort. Verify actual tare, gate moisture, first acceptance and all relevant qualifiers. Flag billing mass, gross cone mass or repeated release as the denominator. | |\n| v_grade | accepted yarn | Check required test methods, conditions, actual results and limits against the declared yarn specification. Verify that a tested sample and any rejected or reworked mass are assigned once to their final disposition. | iso-2060-1994; iso-2061-2015; iso-2062-2009 |\n| v_reconcile | materials and utilities | Check an independently reproducible dry textile-solids balance, reported yield and reject evidence, and meter reconciliation for the same cohort. Require review when uncertainties, measurement coverage or unassigned amounts prevent closure. Check that upstream wool and onsite conversion each enter the linked yarn model once. | jrc-textiles-bref-2023; unsd-cpc3-2025 |\n| v_native | dataset | Verify each native identity, property, unit and production/collection relationship before a native mapping is used. Record unresolved identities and checks requiring review. A physically accepted gate and completed arithmetic support scope and consistency checks only. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 305
+              line: 9
+              column: 60
+          text: "# Contract worsted ring spinning of undyed single wool yarn"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26909
+              line: 307
+              column: 1
+            end:
+              offset: 26931
+              line: 307
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6769"
+      source_span:
+        start:
+          offset: 8238
+          line: 75
+          column: 1
+        end:
+          offset: 8590
+          line: 75
+          column: 353
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6769"
+      source_span:
+        start:
+          offset: 8591
+          line: 76
+          column: 1
+        end:
+          offset: 8848
+          line: 76
+          column: 258
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_owner"
+      identity_kind: "explicit"
+      unit_id: "normative_6769"
+      source_span:
+        start:
+          offset: 8849
+          line: 77
+          column: 1
+        end:
+          offset: 9211
+          line: 77
+          column: 363
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_additional"
+      identity_kind: "explicit"
+      unit_id: "normative_6769"
+      source_span:
+        start:
+          offset: 9212
+          line: 78
+          column: 1
+        end:
+          offset: 9629
+          line: 78
+          column: 418
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_17955"
+      source_span:
+        start:
+          offset: 18068
+          line: 272
+          column: 1
+        end:
+          offset: 18393
+          line: 272
+          column: 326
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_17955"
+      source_span:
+        start:
+          offset: 18394
+          line: 273
+          column: 1
+        end:
+          offset: 18856
+          line: 273
+          column: 463
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_17955"
+      source_span:
+        start:
+          offset: 18857
+          line: 274
+          column: 1
+        end:
+          offset: 19319
+          line: 274
+          column: 463
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26909"
+      source_span:
+        start:
+          offset: 27004
+          line: 311
+          column: 1
+        end:
+          offset: 27311
+          line: 311
+          column: 308
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_26909"
+      source_span:
+        start:
+          offset: 27312
+          line: 312
+          column: 1
+        end:
+          offset: 27620
+          line: 312
+          column: 309
+    - pointer: "/validation_rules/2"
+      rule_id: "v_grade"
+      identity_kind: "explicit"
+      unit_id: "normative_26909"
+      source_span:
+        start:
+          offset: 27621
+          line: 313
+          column: 1
+        end:
+          offset: 27912
+          line: 313
+          column: 292
+    - pointer: "/validation_rules/3"
+      rule_id: "v_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_26909"
+      source_span:
+        start:
+          offset: 27913
+          line: 314
+          column: 1
+        end:
+          offset: 28324
+          line: 314
+          column: 412
+    - pointer: "/validation_rules/4"
+      rule_id: "v_native"
+      identity_kind: "explicit"
+      unit_id: "normative_26909"
+      source_span:
+        start:
+          offset: 28325
+          line: 315
+          column: 1
+        end:
+          offset: 28620
+          line: 315
+          column: 296
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6769"
+      source_span:
+        start:
+          offset: 6769
+          line: 60
+          column: 1
+        end:
+          offset: 6790
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6769"
+      source_span:
+        start:
+          offset: 6818
+          line: 64
+          column: 1
+        end:
+          offset: 8165
+          line: 71
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17955"
+      source_span:
+        start:
+          offset: 17955
+          line: 268
+          column: 1
+        end:
+          offset: 17995
+          line: 268
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26909"
+      source_span:
+        start:
+          offset: 26909
+          line: 307
+          column: 1
+        end:
+          offset: 26931
+          line: 307
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b8064d7bbe1c7bcf0246898d7e6b5259fc4c2ea85bb3826669b827dbcb5f4856"
+  generated_content_sha256: "sha256:edcaed888137eb691a5932cab7dfac561242f92c4d0a416ec5c4fa277fb66dc3"

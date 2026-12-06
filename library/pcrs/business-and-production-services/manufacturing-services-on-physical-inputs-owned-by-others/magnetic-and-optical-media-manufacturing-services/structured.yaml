@@ -1,10 +1,1019 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88749"
-  title: "Magnetic and optical media manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.magnetic-and-optical-media-manufacturing-services"
+  classification_refs: "CPC 3.0 Magnetic and optical media manufacturing services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Paid workshop conversion of customer-owned unused, unrecorded coated parent stock into a distinct width and fully finished unrecorded open-reel magnetic audio tape of the ordered format."
+  excluded_products: "Merchant goods, substrate and coating production, routine rewrapping or rewinding at the same specification, in-use and post-consumer material, recording, copying, formatting, erasure, cassettes, cartridges, optical media and other recording formats."
+  representative_product: "Conversion service per metre of eligible magnetic audio tape in first-accepted recorder-ready open reels of one declared format and grade."
+  production_route: "Custody receipt of eligible coated parent stock, physical width conversion and winding, integral quality checks and first accepted handback."
+  market_state: "Completed fee-paid conversion of continuously customer-owned tape, with authenticated first acceptance and physical handback."
+functional_unit:
+  what: "Complete the ordered workshop conversion into distinct, ready-to-record open reels of unrecorded magnetic audio tape."
+  how_much: "Conversion service for one metre of net accepted coated audio tape in the single declared finished format and grade."
+  how_well: "The exact finished reels meet the ordered width, grade, net tape length and reel configuration, including ordered edge, winding and cleanliness criteria where specified, and the customer or its authorized recipient accepts and receives them as unrecorded and ready to record."
+  how_long_or_cycle: "One closed order cohort from documented stock custody receipt through first accepted physical handback, including attributable setup, unsuccessful attempts and pre-acceptance rework."
+  reference_flow_link: "audio_tape_conversion_service"
+system_boundary:
+  rules:
+    - rule_id: b_intake
+      applies_to: "eligible custody receipt"
+      rule: "Trace principal parent stock to owner, lot and prior status. Require affirmative evidence of no prior use and no recording or formatting and evidence of retained title from intake to accepted handback. Stock with unknown prior state is ineligible."
+      source_ids:
+        - unsd-cpc3-2025
+        - etchells-splices-2018
+    - rule_id: b_transform
+      applies_to: "covered workshop operations"
+      rule: "Include the physical work changing parent width and deliverable configuration, attributable handling, inspection, supplied reels and order packaging where used, and work to correct failed attempts before acceptance. Keep any tested coated specimen out of delivered tape and document its fate. Limit covered release checks to non-recording checks. Document observed width, edge condition, winding, visible defects and ordered reel configuration against the actual order criteria."
+      source_ids:
+        - us-epa-tape-1977
+        - metlon-toll-case
+        - etchells-splices-2018
+    - rule_id: b_gate
+      applies_to: "completed service"
+      rule: "Match operator release and evidence of ready-to-record configuration to authenticated customer or authorized-recipient acceptance and physical handback. Link order, lot, reel identifiers and both events. Use the point when both conditions are satisfied. Separately model carrier movement outside the shop and exclude downstream handling and use."
+      source_ids:
+        - unsd-cpc3-2025
+        - metlon-custody
+        - etchells-splices-2018
+    - rule_id: b_upstream
+      applies_to: "wider tape study"
+      rule: "Account for customer-owned stock already coated at receipt through its upstream product inventory once. Split third-party transport and later use, recording and disposal from workshop conversion. Keep residual transfer and any subsequent treatment linkage distinct."
+      source_ids:
+        - us-epa-tape-1977
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Documented receipt into workshop custody of customer-owned, previously coated parent stock verified as new, unused, unrecorded and fit for conversion to the ordered open-reel format."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Charged workshop slitting and rewinding into a distinct finished width and format of ready-to-record unrecorded open-reel magnetic audio tape under retained customer title."
+  recursive_input_rule: "Keep internal staging, conversion, reel handling, integral inspection, attributable rework and order packaging within the workshop service. Preserve distinct owner-material, purchased-supply and waste links."
+  upstream_dataset_requirement: "Link substrate and coating already embodied in the customer stock in the wider tape study once. Use separately evidenced supply links for workshop consumption and route-specific links for waste treatment and external freight."
+  disclosure: "Declare the order, stock condition, title and fee, final format, workshop and cohort, first accepted physical handback, freight split, and actual destinations of returns and waste. Flag unavailable measurements and unverified inventory coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract conversion service for first-accepted unrecorded open-reel magnetic audio tape"
+    uuid: ""
+  flow_property_ref:
+    uuid: "838aaa23-0117-11db-92e3-0800200c9a66"
+  unit_group_ref:
+    uuid: "838aaa22-0117-11db-92e3-0800200c9a66"
+  reference_unit: "m"
+  required_qualifiers:
+    - "Executed order and separately attributable paid fee"
+    - "continuous customer title"
+    - "parent lot and proof of unused and unrecorded state"
+    - "parent width and finished width with tolerance"
+    - "ordered grade and thickness specification"
+    - "declared reel configuration and net length specification"
+    - "workshop and closed cohort"
+    - "unique accepted reel identities"
+    - "integral release evidence"
+    - "first acceptance with linked handback"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_length
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "m"
+    rule: "Form positive L from the measured net coated tape lengths in distinct eligible reels at first accepted handback. Use reel and segment trace to resolve respooling, and exclude leaders, nominal reel lengths, trims, test specimens, holds, terminal rejects and repeat acceptances. Sum accepted tape on each finished reel once, including separate strips slit from the same parent."
+  - id: format_and_counter
+    applies_to: "final configuration and net tape length"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "m or mm"
+    rule: "Verify one finished width and tolerance, grade, thickness specification, reel configuration and net length specification per cohort. Reconcile actual net coated length measured by a verified counter with reel-specific release and acceptance. Preserve original readings, conversion factors, uncertainty and any adjustment for non-coated leader."
+  - id: net_stock_mass
+    applies_to: "coated tape custody balance"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Reconcile coated tape on a consistent net mass basis that excludes reels, cores, leader and packaging. Use gross mass less actual tare or, where weighing cannot isolate tape, use measured lot-specific coated mass per area multiplied by net tape length and width in compatible units. Preserve separate width, length and tare evidence and uncertainty. Parent metres and summed finished-strip metres have different widths and cannot close a mass balance directly."
+  - id: same_cohort
+    applies_to: "all normalized exchanges"
+    required_property_ref:
+      name: "Declared exchange property"
+      uuid: ""
+    required_unit: "Declared exchange unit"
+    rule: "Divide each matched numerator by positive L once. Retain source quantities and units. Keep differently specified output out of L and separate its attributable numerators. Convert recorded kWh to MJ only where needed using 1 kWh = 3.6 MJ."
+process_map:
+  - id: tape_conversion
+    name: "Workshop conversion of unrecorded audio tape"
+    inclusion: "required"
+    inclusion_condition: "Closed cohort with qualifying custody, paid physical conversion, release and accepted physical handback"
+    role: "Foreground unit process"
+    quantitative_reference: "audio_tape_conversion_service"
+process_inventory:
+  - id: tape_conversion
+    label: "Workshop conversion of unrecorded audio tape"
+    inputs:
+      product:
+        - row_id: coated_parent_tape
+          role: "Incoming coated magnetic parent tape"
+          name: "Coated magnetic parent tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the principal physical input under the customer's retained title."
+          amount:
+            expression: "Track customer-owned unused and unrecorded parent stock. Divide net eligible tape received by L."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - metlon-toll-case
+                - etchells-splices-2018
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record documented purchased grid electricity at the actual point of supply."
+          amount:
+            expression: "Where grid energy supplies the shop, divide matched direct and apportioned quantity by L and reconcile against the source meter."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: returnable_parent_core
+          role: "Returnable parent-roll core received"
+          name: "Returnable magnetic-tape parent-roll core"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This article is distinct from the coated tape wound onto it."
+          amount:
+            expression: "Count owner cores received with parent tape and divide by L. Record mass, ownership, condition and reuse history in the custody ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - etchells-splices-2018
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: polyester_open_reel_leader
+          role: "Uncoated polyester open-reel leader tape"
+          name: "Uncoated polyester open-reel leader tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when the ordered configuration has documented uncoated polyester leader fitted to the eligible finished reel. Verify actual suitable width, grade and mass independently of coated tape."
+          amount:
+            expression: "Attributable verified net kg issued for the matched cohort and consumed, including the corresponding separately documented losses, divided by L."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-recorder-polyester-leader
+                - etchells-splices-2018
+            ranges: []
+        - row_id: polyester_adhesive_splicing_tape
+          role: "Polyester-backed pressure-sensitive open-reel splicing tape"
+          name: "Polyester-backed pressure-sensitive open-reel splicing tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when the assembly uses a documented separately issued polyester-backed pressure-sensitive splice. Inventory the whole adhesive article on the observed supplied basis. Do not add an assumed adhesive or record a splice falsely as coated tape."
+          amount:
+            expression: "Attributable verified net kg issued for the matched cohort and consumed, including the corresponding separately documented losses, divided by L."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - smith-kettlewell-reel-splice
+                - etchells-splices-2018
+            ranges: []
+        - row_id: finishing_reel
+          role: "Empty open reel issued to finish the tape"
+          name: "Open magnetic audio-tape reel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The order specifies the finished reel configuration independently of tape net length."
+          amount:
+            expression: "Count attributable new reel supplies crossing the boundary and divide by L. Track unused returns and defective reels by disposition."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - metlon-toll-case
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: corrugated_shipping_box
+          role: "Corrugated shipping carton input"
+          name: "Corrugated shipping carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The carton is order packaging with its own material balance."
+          amount:
+            expression: "Where used, divide attributable carton supply mass by L. Retain measured mass or verified item mass and counts. Split other verified packaging inputs."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: audio_tape_conversion_service
+          role: "Completed audio-tape conversion service"
+          name: "Contract conversion service for first-accepted unrecorded open-reel magnetic audio tape"
+          flow_type: "product"
+          property_unit: "Length / m"
+          description: "Recognize only eligible first accepted length. Each segment contributes once through its accepted reel and handback."
+          amount:
+            expression: "1 m"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - metlon-toll-case
+            ranges: []
+        - row_id: accepted_audio_tape
+          role: "Accepted customer-owned tape returned"
+          name: "Unrecorded open-reel magnetic audio tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This is the owner's accepted tape transfer measured on a consistent net material basis."
+          amount:
+            expression: "Report the net coated mass of eligible accepted tape divided by L, excluding reel, leader and packaging. This is a traceable material transfer under the order."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-47530
+                - metlon-toll-case
+            ranges: []
+        - row_id: usable_parent_tape_return
+          role: "Usable customer-owned parent tape returned"
+          name: "Usable coated magnetic parent tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only owner returns matched to the incoming stock ledger."
+          amount:
+            expression: "Divide the net mass of verified usable unconverted tape returned to the owner by L. Maintain return status and recipient."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - etchells-splices-2018
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: rejected_tape_owner_return
+          role: "Rejected converted tape returned to owner"
+          name: "Nonconforming slit magnetic audio tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This exchange represents a physical custody transfer without acceptance as finished tape."
+          amount:
+            expression: "Divide net mass of rejected tape returned as identified owner stock by L. A transfer for waste treatment follows its evidenced waste route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - etchells-splices-2018
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: returned_parent_core
+          role: "Reusable parent-roll core returned"
+          name: "Reusable magnetic-tape parent-roll core"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Keep the returned article distinct from the tape remaining in the same shipment."
+          amount:
+            expression: "Count cores demonstrably returned to the owner for reuse and divide by L. Record any discarded cores separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - etchells-splices-2018
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: handed_back_finishing_reel
+          role: "Open reel handed back with accepted tape"
+          name: "Open magnetic audio-tape reel"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The physical reel transfer accompanies the tape without adding service length."
+          amount:
+            expression: "Count finishing reels physically handed back and divide by L. Link reel provenance once in the wider study."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - metlon-toll-case
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        - row_id: discarded_polyester_leader
+          role: "Separately discarded uncoated polyester leader offcuts"
+          name: "Discarded uncoated polyester open-reel leader tape"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the confirmed actual waste transfer of separately weighed uncoated leader. Leader retained on a fitting, returned, or already represented in a mixed discard is excluded from this transfer."
+          amount:
+            expression: "Net kg of the verified separate leader waste transfer attributable to the cohort divided by L."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-recorder-polyester-leader
+                - etchells-splices-2018
+            ranges: []
+        - row_id: discarded_tape_trimmings
+          role: "Discarded magnetic tape offcuts"
+          name: "Discarded coated magnetic tape offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record offcuts by their measured material and actual waste destination."
+          amount:
+            expression: "Divide measured net mass of offcuts by L when a waste disposition is evidenced. Keep retained or internally reused offcuts in custody records."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - metlon-toll-case
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: discarded_rejected_tape
+          role: "Terminally rejected magnetic tape sent to waste treatment"
+          name: "Discarded nonconforming magnetic audio tape"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "This exchange requires a terminal disposition supported by a transfer or treatment record."
+          amount:
+            expression: "Divide the measured net discarded reject mass for the actual route by L. Keep discarded test pieces traceable by original state and aggregate only if waste identity and route match."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - etchells-splices-2018
+                - jrc-ilcd-2010
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "eligible and other orders"
+    rule: "Subdivide by metered equipment, source interval and identifiable order use. Attribute consumption of startup, integral checks, job-specific waiting, failed work and rework to the job that caused it. Keep separately identifiable activities for other grades, orders and out-of-scope production outside the chosen cohort."
+    source_ids:
+      - jrc-ilcd-2010
+      - etchells-splices-2018
+  - rule_id: a_shared
+    applies_to: "shared workshop quantity"
+    rule: "Subtract separately attributable quantities from the source total. Distribute only the attributable shared remainder using evidence of physical demand such as time by measured comparable load, with all relevant users in the denominator. Reconcile the source total and report the unassigned fraction and uncertainty."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_residuals
+    applies_to: "returns, waste and possible co-output"
+    rule: "Owner stock and reusable core returns remain traceable custody transfers. Treat discarded coated tape by actual documented destination. Require a separately evidenced useful disposition, function and compatible quality before modeling any co-output. Prefer subdivision, then a documented relevant physical relationship for genuine shared burdens. Disclose the chosen study method and avoid automatic scrap credits or allocation by fee."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_accept
+      process_id: "tape_conversion"
+      flow_role: "title, fee, blank status, length and acceptance"
+      record_type: "Executed order, issue, reel measurement, release and handback ledger"
+      raw_fields: "Site, order and charged line, owner, lot and provenance, unrecorded-status evidence, parent and finished widths, grade and thickness, reel ID and format, raw counter readings, leader adjustment, release, receipt, acceptance and hold status"
+      collection_method: "Join issue and title evidence to the order and payment record. Check counter and release records against final reel identities and authenticated handback and acceptance"
+      unit: "m, mm and source units"
+      frequency: "Each intake lot, finished reel and handback event"
+      temporal_coverage: "Custody receipt through cohort closure, including earlier attributable attempts"
+      site_scope: "Intake, workshop and owner-authorized handback points"
+      aggregation_rule: "Deduplicate reel and segment lineage, sum first-accepted net lengths and retain noneligible dispositions separately"
+      quality_evidence: "Executed pricing and payment evidence, material chain, counter verification, reel-linked release and authenticated handback"
+    - protocol_id: cp_stock
+      process_id: "tape_conversion"
+      flow_role: "coated tape receipts, accepted tape, returns, stocks and residuals"
+      record_type: "Custody, tare and net mass ledger"
+      raw_fields: "Order, lot and reel, gross mass, current tare, width, net length, measured mass per area if used, opening and closing stocks, sample, offcut, reject, return, destination and uncertainty"
+      collection_method: "Reconcile mutually exclusive states using verified weighing and actual tare or documented lot geometry and measured mass per coated area. Track reused and held stock by its actual state"
+      unit: "kg, m, mm or kg/m2 as recorded"
+      frequency: "Each stock change, transfer or closure"
+      temporal_coverage: "Same order cohort with opening and closing carryover"
+      site_scope: "Stores, workshop and custody exits"
+      aggregation_rule: "Close net coated stock by lot and final state. Keep reusable returns and downstream destinations visible"
+      quality_evidence: "Scale and counter verification, tare register, lot trace, signed returns, treatment or sample storage evidence"
+    - protocol_id: cp_supplies
+      process_id: "tape_conversion"
+      flow_role: "reel and packaging supplies"
+      record_type: "Issue, stock and transfer ledger"
+      raw_fields: "Order or shared-store key, input identity, count, actual tare or unit mass, opening, receipts, closing, in-use status, returns and destinations Record whether each fitted leader and splice was actually supplied under the order, supplier and backing/adhesive article, width, fitted or cut length, measured mass basis, unused returns, retained inventory and separate terminal trim or mixed scrap."
+      collection_method: "Trace issues and actual net usage by distinct article or material. Reconcile reel supplies and temporary packaging separately"
+      unit: "item or kg as recorded"
+      frequency: "Each issue, transfer and stock close"
+      temporal_coverage: "Same order and observable carryover"
+      site_scope: "Workshop, packing station and exits"
+      aggregation_rule: "Normalize distinct attributable exchange totals after matching actual issue, reuse and return records"
+      quality_evidence: "Issue and tare records, supplier evidence, and receipt or handback records"
+    - protocol_id: cp_energy
+      process_id: "tape_conversion"
+      flow_role: "purchased electricity and verified shared utilities"
+      record_type: "Meter, activity and shared-use ledger"
+      raw_fields: "Supply location and type, meter IDs and boundaries, readings, equipment status, date, matched job intervals, all relevant users, load evidence and unit"
+      collection_method: "Reconcile meter tree and source invoice. Identify direct usage first and fit the remainder to measured or demonstrably representative activity and load records"
+      unit: "kWh or MJ for electricity, source unit for other utilities"
+      frequency: "Each compatible metered and activity interval"
+      temporal_coverage: "Covered order and shared operating intervals including attributable pre-acceptance work"
+      site_scope: "Workshop source meters and identifiable users"
+      aggregation_rule: "Attribute measured direct use plus eligible share of the remaining quantity. Retain unassigned consumption"
+      quality_evidence: "Source meter map, calibration, invoice, time and measured load evidence, balance and uncertainty"
+    - protocol_id: cp_outlets
+      process_id: "tape_conversion"
+      flow_role: "waste transfer and potential direct release"
+      record_type: "Disposition and outlet inventory"
+      raw_fields: "Lot, source, event, sample or waste identity, substance, quantity, recipient, treatment, compartment, draw period, detection status and data completeness"
+      collection_method: "Trace real waste movements to the recorded route. Inventory observed potential outlets and record any release only through evidence matching substance, source, compartment and applicable period"
+      unit: "kg or source monitoring unit"
+      frequency: "Each transfer and relevant outlet interval"
+      temporal_coverage: "Same cohort or demonstrably representative matched monitoring interval"
+      site_scope: "Shop boundary, collection and evidenced outlet"
+      aggregation_rule: "Assign mutually exclusive fates. Preserve quantified, below detection, evidenced absent and missing states separately"
+      quality_evidence: "Waste transfer and receiver records, monitoring and calibration, detection limit and coverage evidence"
+  calculation_rules:
+    - id: c_length
+      applies_to: "audio_tape_conversion_service"
+      rule: "Sum individual measured net coated tape lengths in m for unique eligible first-accepted reels to obtain L. Reconcile split strips through lineage and leave leaders and excluded lengths out of L. No qualifying inventory can be normalized when L is zero or unknown."
+      inputs:
+        - cp_order_accept
+      output: "Positive L and reel-specific audit trail"
+      source_ids:
+        - metlon-toll-case
+        - etchells-splices-2018
+    - id: c_stock
+      applies_to: "coated tape mass balance"
+      rule: "Opening net tape stock plus received net tape equals accepted net tape, sound stock returned, discarded offcuts, terminal rejected tape on its evidenced route, other independently measured tape loss, and closing net tape stock including retained samples or work in progress, plus the unresolved difference. Count each quantity by its actual fate once and trace any recorded test specimen outside accepted tape."
+      inputs:
+        - cp_order_accept
+        - cp_stock
+        - cp_outlets
+      output: "Net kg by mutually exclusive disposition and balance difference compared with measurement uncertainty"
+      source_ids:
+        - etchells-splices-2018
+        - jrc-ilcd-2010
+    - id: c_leader_splice
+      applies_to: "polyester_open_reel_leader; polyester_adhesive_splicing_tape; discarded_polyester_leader"
+      rule: "For each confirmed distinct article reconcile beginning stock and receipts against ending stock, unused returns, fitted amounts and documented rework, trim or other losses. Determine kg by direct net weighing or matching length times width times verified areal mass for that article. Match separate waste to the receiving record and count mixed coated/leader scrap once at the linked receiver. Do not add leader or splice mass or length to the coated balance or L. Divide each actual study-specific total by positive L once."
+      inputs:
+        - cp_supplies
+        - cp_outlets
+        - c_length
+      output: "kg per accepted coated metre"
+      source_ids:
+        - american-recorder-polyester-leader
+        - smith-kettlewell-reel-splice
+        - etchells-splices-2018
+    - id: c_supplies
+      applies_to: "reel and packaging inputs and transfers"
+      rule: "Use actual issues into order custody plus opening attributable stock, less closing stock and unused returns, for attributable consumption. Retain gross inputs, returns, reusable movements and identifiable waste separately where they cross the boundary. Reconcile counted articles with actual article-specific masses when changing units."
+      inputs:
+        - cp_supplies
+        - cp_stock
+        - cp_outlets
+      output: "Separate article and packaging quantities and recorded fates"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_shared
+      applies_to: "utilities and shared inputs"
+      rule: "Sum attributable direct quantities and the eligible shared remainder multiplied by the documented job share across all users in each compatible source interval. Keep unassigned quantities visible."
+      inputs:
+        - cp_energy
+        - cp_supplies
+        - cp_order_accept
+      output: "Attributable numerator in each exchange unit, source reconciliation and coverage"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_normalize
+      applies_to: "all foreground inventory rows"
+      rule: "For each same-cohort attributable exchange other than the service, divide the total once by the numerical value of the positive accepted length L expressed in metres. Retain unscaled quantities and report each normalized exchange in its own numerator unit per 1 m, including mass, item count and electricity. The service row is exactly 1 m in the normalized inventory."
+      inputs:
+        - cp_order_accept
+        - cp_stock
+        - cp_supplies
+        - cp_energy
+        - cp_outlets
+      output: "Inventory per 1 m reference flow and matched unscaled records"
+      source_ids:
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_applicability
+      applies_to: "each modeled order"
+      requirement: "Require affirmative new, unused and unrecorded input and eligible output, retained title, paid conversion, measured dimensional change and complete authorized accepted handback for one final format and grade. Shipping or invoice quantities alone are insufficient."
+      evidence: "Executed agreement and actual fee evidence, lot provenance, reel identity, measurements, release and linked acceptance and receipt"
+    - id: dq_stock
+      applies_to: "stock, samples and residuals"
+      requirement: "Reconcile net tape mass by origin and final state. Disclose uncertainty and investigate material unclosed differences. Trace every excluded specimen and keep core and packaging mass outside tape mass."
+      evidence: "Weighing and actual tare or verified lot geometry and area mass, cohort stock, sample and disposition registers"
+    - id: dq_utilities
+      applies_to: "allocated and comparable quantities"
+      requirement: "Reconcile measured and apportioned quantities to the covering source intervals, identify all users of the shared pool and characterize unassigned use. Report source type, timing, geography, completeness and uncertainty."
+      evidence: "Site records, meters and calibration, source supply and reconciled activity"
+    - id: dq_outlets
+      applies_to: "site wastes and emissions"
+      requirement: "Verify physical destinations and actual environmental compartments where relevant. Distinguish missing, below detection, evidenced absent and quantified outlets. Unsupported releases remain unknown and a mass balance discrepancy remains a discrepancy."
+      evidence: "Transfer and receiver records, source and outlet inventory, method and detection evidence"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "order and stock"
+    rule: "Require the actual separately paid conversion, customer title throughout, eligible new and previously unrecorded coated input, distinct finished width, ordered grade and recorder-ready open reels. Reject recording, formatting, erasure, used media and merchant supply as eligible service activity."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-47530
+      - unsd-isic4-2680
+      - metlon-toll-case
+  - rule_id: v_length_gate
+    applies_to: "audio_tape_conversion_service"
+    rule: "Check both physical handback and authenticated first acceptance for each matched reel, positive net L, a single format and grade, and consistent measured units. Reject repeat entries and references based on gross parent metres, nominal or billed length, count alone, held or rejected tape, or test specimens."
+    source_ids:
+      - etchells-splices-2018
+      - metlon-custody
+  - rule_id: v_closure
+    applies_to: "inventory and waste"
+    rule: "Reconcile measured inputs, output, carryover, owner returns and waste for the matched cohort. Check for independent tare, the actual disposition, evidenced attribution and one normalization per exchange. Unexplained material differences or unresolved material flows make completeness inconclusive."
+    source_ids:
+      - jrc-ilcd-2010
+      - etchells-splices-2018
+  - rule_id: v_native
+    applies_to: "native links, release evidence and comparison"
+    rule: "Require verified native exchange identities and compatible properties before claiming a bound native model. Compare datasets only with compatible format, grade, accepted basis, gate, attribution and evidence coverage. Require characterized release evidence before assigning a direct elementary flow."
+    source_ids:
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Link the evidenced workshop service to the owner's tape study. Account once for upstream coating and substrate, then external freight and later life-cycle stages at their own boundaries."
+  allowed_use: "Retrospective site-specific inventory of the specified charged conversion between verified intake and accepted physical handback for one declared format and grade."
+  excluded_use: "Complete tape product dataset, merchant or cassette supply, technical compatibility certification, recording or erasure guidance, operating instructions, and extrapolation of consumption or releases to other sites or formats."
+  required_metadata: "Order and fee scope, title and unused unrecorded provenance, actual parent and final specifications, workshop, completed cohort, release, accepted net lengths, measured quantities and allocation, disposition, and unresolved identity and coverage."
+  required_quality_disclosure: "The historical trade evidence documents physical conversion but supplies no transferable range for energy, yield, mass losses, wastes or environmental releases. It does not verify the modeled order's contract, stock status or acceptance. Disclose site-specific measurements, uncertainties, unresolved balance, study exclusions and native-link gaps."
+  update_trigger: "Change to stock provenance, output format, owner or fee basis, site, equipment boundary, handback, measurement, allocation method or residual destination."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 481, Division 88 and subclass 88749](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Paid manufacturing on inputs owned by others and the magnetic and optical media service subclass."
+  - id: "unsd-cpc3-47530"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 subclass 47530](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/47530)"
+    used_for: "Unrecorded magnetic tape for sound as the physical product context and recorded media as a distinct goods class."
+  - id: "unsd-isic4-2680"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4 class 2680](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/2680)"
+    used_for: "Blank magnetic audio tape manufacturing activity and exclusion of recorded-media reproduction."
+  - id: "metlon-toll-case"
+    type: "literature"
+    reference: "[Metlon, Custom Slitting & Converting, magnetic tape case](https://metlon.com/custom-slitting-converting/)"
+    used_for: "Marketed toll service and reported physical conversion of two manufacturers' wide stock into narrower audio reels. Historical stock had failed digital formatting."
+  - id: "boyle-extreme-slitting"
+    type: "literature"
+    reference: "[Edward Boyle, Extreme Slitting, interview reproduced by Metlon](https://metlon.com/extreme-slitting/)"
+    used_for: "Reports actual delivery of slit magnetic rolls, based on the converter's account."
+  - id: "etchells-splices-2018"
+    type: "literature"
+    reference: "[Wayne Etchells, Converting Quarterly, Q2 2018, pp. 54–56](https://metlon.com/wp-content/uploads/2021/06/material-splices-1.pdf)"
+    used_for: "Converter-authored trade article on customer or third-party parent rolls, order and lot documentation and quality records."
+  - id: "american-recorder-polyester-leader"
+    type: "literature"
+    reference: "[American Recorder Technologies, REC-1004 product specification](https://www.americanrecorder.com/products/1-4-x-1000-ft-white-leader-tape)"
+    used_for: "Identifies one polyester leader article. Verify actual supply, width and grade for the matched order."
+  - id: "smith-kettlewell-reel-splice"
+    type: "literature"
+    reference: "[Smith-Kettlewell Eye Research Institute, Splicing and Editing Open-Reel Audio Tape](https://www.ski.org/sktf-spring-1982/)"
+    used_for: "Identifies open-reel splice tape with a polyester backing. Does not establish application width, adhesive formulation or quantities for the studied job."
+  - id: "metlon-custody"
+    type: "literature"
+    reference: "[Metlon, About](https://metlon.com/about/)"
+    used_for: "Service descriptions for quoting, custody and dispatch for a customer."
+  - id: "us-epa-tape-1977"
+    type: "official_guidance"
+    reference: "[US EPA, EPA-600/2-77-160, 1977, magnetic-tape manufacturing description](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100PHTX.TXT)"
+    used_for: "Physical distinction between upstream coating, slitting and winding, and later recording. The illustrated historical route supplies no inventory factors for this service."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf)"
+    used_for: "Foreground inventory subdivision, shared burdens, data quality and documentation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3be4eaaec47bf1b8575b34394f051c3f502e84bf62c2a160711fa76a9d88425d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7899"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7899
+          line: 61
+          column: 1
+        end:
+          offset: 10975
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Documented receipt into workshop custody of customer-owned, previously coated parent stock verified as new, unused, unrecorded and fit for conversion to the ordered open-reel format. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Charged workshop slitting and rewinding into a distinct finished width and format of ready-to-record unrecorded open-reel magnetic audio tape under retained customer title. |\n| recursive_input_rule | Keep internal staging, conversion, reel handling, integral inspection, attributable rework and order packaging within the workshop service. Preserve distinct owner-material, purchased-supply and waste links. |\n| upstream_dataset_requirement | Link substrate and coating already embodied in the customer stock in the wider tape study once. Use separately evidenced supply links for workshop consumption and route-specific links for waste treatment and external freight. |\n| disclosure | Declare the order, stock condition, title and fee, final format, workshop and cohort, first accepted physical handback, freight split, and actual destinations of returns and waste. Flag unavailable measurements and unverified inventory coverage. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake | eligible custody receipt | Trace principal parent stock to owner, lot and prior status. Require affirmative evidence of no prior use and no recording or formatting and evidence of retained title from intake to accepted handback. Stock with unknown prior state is ineligible. | unsd-cpc3-2025; etchells-splices-2018 |\n| b_transform | covered workshop operations | Include the physical work changing parent width and deliverable configuration, attributable handling, inspection, supplied reels and order packaging where used, and work to correct failed attempts before acceptance. Keep any tested coated specimen out of delivered tape and document its fate. Limit covered release checks to non-recording checks. Document observed width, edge condition, winding, visible defects and ordered reel configuration against the actual order criteria. | us-epa-tape-1977; metlon-toll-case; etchells-splices-2018 |\n| b_gate | completed service | Match operator release and evidence of ready-to-record configuration to authenticated customer or authorized-recipient acceptance and physical handback. Link order, lot, reel identifiers and both events. Use the point when both conditions are satisfied. Separately model carrier movement outside the shop and exclude downstream handling and use. | unsd-cpc3-2025; metlon-custody; etchells-splices-2018 |\n| b_upstream | wider tape study | Account for customer-owned stock already coated at receipt through its upstream product inventory once. Split third-party transport and later use, recording and disposal from workshop conversion. Keep residual transfer and any subsequent treatment linkage distinct. | us-epa-tape-1977; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 324
+              line: 9
+              column: 66
+          text: "# Contract conversion of unrecorded open-reel magnetic audio tape"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7899
+              line: 61
+              column: 1
+            end:
+              offset: 7920
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23621"
+      family: "allocation"
+      span:
+        start:
+          offset: 23621
+          line: 331
+          column: 1
+        end:
+          offset: 25036
+          line: 339
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | eligible and other orders | Subdivide by metered equipment, source interval and identifiable order use. Attribute consumption of startup, integral checks, job-specific waiting, failed work and rework to the job that caused it. Keep separately identifiable activities for other grades, orders and out-of-scope production outside the chosen cohort. | jrc-ilcd-2010; etchells-splices-2018 |\n| a_shared | shared workshop quantity | Subtract separately attributable quantities from the source total. Distribute only the attributable shared remainder using evidence of physical demand such as time by measured comparable load, with all relevant users in the denominator. Reconcile the source total and report the unassigned fraction and uncertainty. | jrc-ilcd-2010 |\n| a_residuals | returns, waste and possible co-output | Owner stock and reusable core returns remain traceable custody transfers. Treat discarded coated tape by actual documented destination. Require a separately evidenced useful disposition, function and compatible quality before modeling any co-output. Prefer subdivision, then a documented relevant physical relationship for genuine shared burdens. Disclose the chosen study method and avoid automatic scrap credits or allocation by fee. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 324
+              line: 9
+              column: 66
+          text: "# Contract conversion of unrecorded open-reel magnetic audio tape"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23621
+              line: 331
+              column: 1
+            end:
+              offset: 23661
+              line: 331
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35310"
+      family: "validation"
+      span:
+        start:
+          offset: 35310
+          line: 373
+          column: 1
+        end:
+          offset: 36959
+          line: 382
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | order and stock | Require the actual separately paid conversion, customer title throughout, eligible new and previously unrecorded coated input, distinct finished width, ordered grade and recorder-ready open reels. Reject recording, formatting, erasure, used media and merchant supply as eligible service activity. | unsd-cpc3-2025; unsd-cpc3-47530; unsd-isic4-2680; metlon-toll-case |\n| v_length_gate | audio_tape_conversion_service | Check both physical handback and authenticated first acceptance for each matched reel, positive net L, a single format and grade, and consistent measured units. Reject repeat entries and references based on gross parent metres, nominal or billed length, count alone, held or rejected tape, or test specimens. | etchells-splices-2018; metlon-custody |\n| v_closure | inventory and waste | Reconcile measured inputs, output, carryover, owner returns and waste for the matched cohort. Check for independent tare, the actual disposition, evidenced attribution and one normalization per exchange. Unexplained material differences or unresolved material flows make completeness inconclusive. | jrc-ilcd-2010; etchells-splices-2018 |\n| v_native | native links, release evidence and comparison | Require verified native exchange identities and compatible properties before claiming a bound native model. Compare datasets only with compatible format, grade, accepted basis, gate, attribution and evidence coverage. Require characterized release evidence before assigning a direct elementary flow. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 259
+              line: 9
+              column: 1
+            end:
+              offset: 324
+              line: 9
+              column: 66
+          text: "# Contract conversion of unrecorded open-reel magnetic audio tape"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35310
+              line: 373
+              column: 1
+            end:
+              offset: 35332
+              line: 373
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7899"
+      source_span:
+        start:
+          offset: 9286
+          line: 76
+          column: 1
+        end:
+          offset: 9615
+          line: 76
+          column: 330
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_transform"
+      identity_kind: "explicit"
+      unit_id: "normative_7899"
+      source_span:
+        start:
+          offset: 9616
+          line: 77
+          column: 1
+        end:
+          offset: 10202
+          line: 77
+          column: 587
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7899"
+      source_span:
+        start:
+          offset: 10203
+          line: 78
+          column: 1
+        end:
+          offset: 10637
+          line: 78
+          column: 435
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_upstream"
+      identity_kind: "explicit"
+      unit_id: "normative_7899"
+      source_span:
+        start:
+          offset: 10638
+          line: 79
+          column: 1
+        end:
+          offset: 10973
+          line: 79
+          column: 336
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_23621"
+      source_span:
+        start:
+          offset: 23734
+          line: 335
+          column: 1
+        end:
+          offset: 24134
+          line: 335
+          column: 401
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_23621"
+      source_span:
+        start:
+          offset: 24135
+          line: 336
+          column: 1
+        end:
+          offset: 24508
+          line: 336
+          column: 374
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_23621"
+      source_span:
+        start:
+          offset: 24509
+          line: 337
+          column: 1
+        end:
+          offset: 25034
+          line: 337
+          column: 526
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_35310"
+      source_span:
+        start:
+          offset: 35405
+          line: 377
+          column: 1
+        end:
+          offset: 35802
+          line: 377
+          column: 398
+    - pointer: "/validation_rules/1"
+      rule_id: "v_length_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_35310"
+      source_span:
+        start:
+          offset: 35803
+          line: 378
+          column: 1
+        end:
+          offset: 36203
+          line: 378
+          column: 401
+    - pointer: "/validation_rules/2"
+      rule_id: "v_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_35310"
+      source_span:
+        start:
+          offset: 36204
+          line: 379
+          column: 1
+        end:
+          offset: 36578
+          line: 379
+          column: 375
+    - pointer: "/validation_rules/3"
+      rule_id: "v_native"
+      identity_kind: "explicit"
+      unit_id: "normative_35310"
+      source_span:
+        start:
+          offset: 36579
+          line: 380
+          column: 1
+        end:
+          offset: 36957
+          line: 380
+          column: 379
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7899"
+      source_span:
+        start:
+          offset: 7899
+          line: 61
+          column: 1
+        end:
+          offset: 7920
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7899"
+      source_span:
+        start:
+          offset: 7948
+          line: 65
+          column: 1
+        end:
+          offset: 9213
+          line: 72
+          column: 263
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23621"
+      source_span:
+        start:
+          offset: 23621
+          line: 331
+          column: 1
+        end:
+          offset: 23661
+          line: 331
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35310"
+      source_span:
+        start:
+          offset: 35310
+          line: 373
+          column: 1
+        end:
+          offset: 35332
+          line: 373
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3be4eaaec47bf1b8575b34394f051c3f502e84bf62c2a160711fa76a9d88425d"
+  generated_content_sha256: "sha256:8b4eb48cef828079dad1fa7af42ad862d9e99b4a7e34b04b7befab5845ac7d00"

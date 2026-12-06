@@ -525,6 +525,12 @@ jobs:
           key: playwright-${{ runner.os }}-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
       - name: Install pinned qualification tools
         run: |
+          # A slow Azure mirror can exhaust the job before any browser test runs.
+          # Preserve suites, signing keys and mirror priorities; replace only its exact URI.
+          for apt_source in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            [ -f "$apt_source" ] || continue
+            sudo sed -i -E 's#https?://azure\.archive\.ubuntu\.com/ubuntu/?([[:space:]]|$)#https://archive.ubuntu.com/ubuntu/\1#g' "$apt_source"
+          done
           npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
           npm ci --ignore-scripts --no-audit --no-fund
           if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then

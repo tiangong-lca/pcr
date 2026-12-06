@@ -1,10 +1,1191 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87210"
-  title: "Repair services of footwear and leather goods"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.repair-services-of-footwear-and-leather-goods"
+  classification_refs: "CPC 3.0 87210 (narrower)"
+  covered_products: "Paid workshop replacement of both worn outsoles on an identified matching original pair of eligible customer-owned nonprotective leather boots through qualified handback"
+  excluded_products: "Stand-alone inspection or care, heel-only work, partial sole repair, single-boot work, broader rebuild, protective footwear certification, new footwear manufacture, replacement with a different pair, second-hand sale and post-handoff use"
+  representative_product: "One accepted workshop resole of an original pair of used nonprotective leather boots with compatible moulded rubber outsoles"
+  production_route: "Identify and screen the pair → authorize both outsole replacements → remove and prepare → fit and attach → finish and inspect → hand back the original pair"
+  market_state: "Completed paid workshop service at first qualified handback to the customer or the customer's authorized recipient"
+functional_unit:
+  what: "Replace the worn outsoles of both boots while retaining the original customer-owned pair and its sound leather uppers and sole-supporting structure."
+  how_much: "One accepted and handed-back repair of one matching original pair."
+  how_well: "Verify both boots carry the agreed compatible replacement outsoles with correct orientation, alignment and seating. Check the attachment and finished edges by the documented workshop method. Require intact attachment without unintended separation, no loose or missed stitches where stitching is used, and no new visible damage to retained parts."
+  how_long_or_cycle: "One service episode from workshop intake to documented first qualified handback, including correction of the same job before handback. Record actual elapsed time. Inspection represents condition at handback."
+  reference_flow_link: "accepted_resole"
+system_boundary:
+  rules:
+    - rule_id: workshop_gate
+      applies_to: "workshop_resole"
+      rule: "Include intake screening for the defined service, authorization, removal and preparation, fitting and attachment, finishing, site checks, cleanup, attributable setup and standby, in-episode rework and first documented handback. Include resources consumed by enrolled jobs that close without an accepted handback."
+      source_ids:
+        - danner-resole-service
+        - danner-work-order
+        - red-wing-repair-form
+    - rule_id: same_pair_custody
+      applies_to: "workshop_resole"
+      rule: "Keep both original boot identities and customer ownership traceable through handback. Count documented collection or dispatch of the accepted original pair to the customer's designated recipient or carrier as the workshop gate. Model customer travel and inbound and outbound parcel transport separately. Original boot production, pre-intake wear, later use and fixed workshop capital are outside this operating profile."
+      source_ids:
+        - unsd-cpc3-87210
+        - danner-work-order
+        - red-wing-repair-form
+    - rule_id: incremental_consumption
+      applies_to: "workshop_resole"
+      rule: "Include actual incremental sole components, applicable bonding, stitching and finishing supplies, attributable utility use and incoming supply packaging. Confirm which items the input provider already includes. Add one row for each other physically identified input the workshop actually uses."
+      source_ids:
+        - danner-resole-service
+        - ghgp-product-allocation
+    - rule_id: separate_residuals
+      applies_to: "workshop_resole"
+      rule: "Record removed original soles, discarded new sole pieces, sanding capture and chemical residues by observed stream and custody. Trace receipt or retained stock without assuming disposal or recovery. Measure actual direct releases by substance and compartment with adequate site evidence and keep captured material separate."
+      source_ids:
+        - ghgp-product-allocation
+boundary_abstraction:
+  declared_starting_condition: "An identified matching original pair of customer-owned used leather boots arrives with worn outsoles and retainable original uppers and sole-supporting structure."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Paid workshop replacement of the two worn outsoles on an eligible nonprotective pair through first qualified handback."
+  recursive_input_rule: "Track the incoming boots as existing customer assets. Separate any independent subcontracted service with an explicit provider and boundary. Count each operation only once."
+  upstream_dataset_requirement: "Link actual incremental outsole and auxiliary production, relevant inbound supply transport, and workshop utilities with verified provider scope. Include packaging supply only once. Link downstream waste providers by verified stream when the study includes treatment beyond first receiver."
+  disclosure: "Declare the site, intake and follow-up dates, actual boot and sole specifications, covered attachment route, allocated utilities, any disaggregated ancillary work, failed jobs, and missing supply or destination links."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted workshop outsole replacement service for one pair of leather boots"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "workshop and cohort dates"
+    - "anonymized order and left and right boot identifiers"
+    - "customer ownership and fee authorization"
+    - "construction and eligibility"
+    - "retained structure"
+    - "size and old and new outsole specifications"
+    - "attachment route"
+    - "service acceptance checklist and handback receipt"
+    - "rework and unsuccessful episodes"
+    - "shared shop resources"
+    - "residual custody and evidence gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_pair_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one service per unique qualifying original pair and episode at the first documented accepted handback. A left boot, a right boot, a bench check and a correction ticket contribute no separate count. Require a positive matched cohort count."
+  - id: parts_and_residual_mass
+    applies_to: "outsole inputs and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record part number and number by side. Use calibrated net weighing or a verified lot-matched net unit mass and exact issue count. Independently weigh old soles and segregated discards. Keep removed original material and rejected new material distinguishable in the ledgers."
+  - id: as_supplied_mass
+    applies_to: "chemical and finishing inputs"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Keep actual net consumption by supplied formulation and lot. Use tared weighing or volume with supplier density for the same formulation and measurement conditions. Determine constituent release only with independently justified composition and fate."
+  - id: metered_electricity
+    applies_to: "workshop_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use attributable metered kWh. Where reported in MJ, multiply matched kWh by 3.6. Use measured machine load and duration or another justified causal driver for the applicable shared electrical load."
+process_map:
+  - id: workshop_resole
+    name: "Workshop outsole replacement and original-pair handback"
+    inclusion: "required"
+    inclusion_condition: "The declared workshop performs the eligible replacement and follows each enrolled service episode through disposition."
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: workshop_resole
+    label: "Workshop outsole replacement and original-pair handback"
+    inputs:
+      product:
+        - row_id: new_rubber_outsole
+          role: "Moulded rubber replacement outsole"
+          name: "Moulded rubber replacement outsole"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When using a moulded rubber outsole, reconcile net mass consumed to left and right parts, lot, intact returns and all accepted and failed attempts."
+          amount:
+            expression: "Net kg of moulded rubber replacements consumed, including failed and reworked installs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - danner-resole-service
+            ranges: []
+        - row_id: new_leather_outsole
+          role: "Leather replacement outsole"
+          name: "Leather replacement outsole"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When using a leather outsole, verify construction and lot and measure the net mass consumed, including failed attempts."
+          amount:
+            expression: "Net kg of leather replacements consumed, including failed and reworked installs."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - danner-resole-service
+            ranges: []
+        - row_id: polychloroprene_cement
+          role: "Polychloroprene contact cement"
+          name: "Polychloroprene contact cement"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where confirmed by the supplier, record the actual formulation and lot and measure the net as-supplied mass used, including trials and correction. Inventory other adhesives individually."
+          amount:
+            expression: "Net kg of as-supplied contact cement consumed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: vibram_lisk_rubber_sheet
+          role: "Vibram 07170 LISK outsole repair rubber sheet"
+          name: "Vibram 07170 LISK outsole repair rubber sheet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for verified Vibram 07170 LISK sheet actually issued to an eligible workshop job authorized to replace both whole outsoles. Match the supplier article, lot, approved part and tared issue. Retain stock and usable returns, the actual number of installations and separately evidenced cuttings. Match both replacements on the original pair before counting a service, and keep the attributable consumption of unsuccessful work in the cohort. Account for the sheet input once."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - vibram-repair-rubber-sheet
+            ranges: []
+        - row_id: barge_tf_contact_adhesive
+          role: "Barge All Purpose TF DA071/DA081 contact adhesive"
+          name: "Barge All Purpose TF DA071/DA081 contact adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for an actual as-supplied net issue of this verified adhesive product for a covered pair, linked to the matching lot SDS and order. Keep one physical formulation input and exclude duplicate component purchases or a second generic adhesive row for that same issue."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - barge-tf-formulation
+            ranges: []
+        - row_id: ethyl_acetate_cleaner
+          role: "Ethyl acetate purchased for surface preparation"
+          name: "Ethyl acetate purchased for surface preparation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure net consumption when ethyl acetate is supplied separately for preparation. Ethyl acetate within a purchased formulation remains within that formulation's purchase mass."
+          amount:
+            expression: "Net kg of separately purchased ethyl acetate consumed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: polyester_outsole_thread
+          role: "Polyester outsole sewing thread"
+          name: "Polyester outsole sewing thread"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When attachment uses verified polyester thread, record attributable net consumption including tests, trimming and correction. Record other thread materials individually."
+          amount:
+            expression: "Net kg of polyester thread attributable to the cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - danner-resole-service
+            ranges: []
+        - row_id: silicon_carbide_belt
+          role: "Silicon carbide abrasive belt"
+          name: "Silicon carbide abrasive belt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used, measure net mass consumed or retired and attribute it over the documented use interval. Track still-serviceable stock separately."
+          amount:
+            expression: "Attributable net kg of abrasive belts consumed or retired."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: workshop_electricity
+          role: "Workshop low-voltage electricity"
+          name: "Workshop low-voltage electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual supply and voltage. Include direct metered kWh and justified shares of residual shop electricity for extraction, support and standby once."
+          amount:
+            expression: "Attributable direct and shared kWh from the matched metered intervals."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: outsole_carton
+          role: "Corrugated fibreboard outsole supply carton"
+          name: "Corrugated fibreboard outsole supply carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where used, weigh the net carton and allocate its actual cohort share. Verify packaging coverage before adding a separate provider for the carton."
+          amount:
+            expression: "Attributable net kg of corrugated cartons entering with soles."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_resole
+          role: "Accepted workshop outsole replacement service for one pair of leather boots"
+          name: "Accepted workshop outsole replacement service for one pair of leather boots"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          description: "Count one service after both original boots pass inspection and are handed back together. Track the physical pair in the custody ledger."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - red-wing-repair-form
+            ranges: []
+      waste:
+        - row_id: removed_rubber_outsole
+          role: "Discarded original rubber outsole"
+          name: "Discarded original rubber outsole"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure discarded net mass when removed material is verified as rubber. Track original parts returned to the owner separately."
+          amount:
+            expression: "Net kg of original rubber outsoles entering the verified waste stream."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: removed_leather_outsole
+          role: "Discarded original leather outsole"
+          name: "Discarded original leather outsole"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure discarded net mass when removed material is verified as leather. Track original parts returned to the owner separately."
+          amount:
+            expression: "Net kg of original leather outsoles entering the verified waste stream."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: rejected_rubber_outsole
+          role: "Discarded new rubber outsole material"
+          name: "Discarded new rubber outsole material"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure net new rubber discards, including cut-offs accepted in the same stream. Record reusable stock and separately collected dust on their own."
+          amount:
+            expression: "Net kg of discarded new rubber outsole material excluding separately measured capture."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: rejected_leather_outsole
+          role: "Discarded new leather outsole material"
+          name: "Discarded new leather outsole material"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure net new leather discards including cut-offs accepted in the same stream. Record reusable stock and separately collected dust on their own."
+          amount:
+            expression: "Net kg of discarded new leather outsole material excluding separately measured capture."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: captured_rubber_dust
+          role: "Captured rubber outsole sanding dust"
+          name: "Captured rubber outsole sanding dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separately captured rubber dust when its composition and stream are verified. Preserve mixed sanding dust as its actual measured stream."
+          amount:
+            expression: "Net kg of captured rubber dust in a documented residue route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_cement
+          role: "Discarded polychloroprene contact cement residue"
+          name: "Discarded polychloroprene contact cement residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the separately collected residue actually routed as waste. Preserve the recorded residue state, holding stock and receiver."
+          amount:
+            expression: "Net kg of separately collected cement residue in a documented waste route."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: captured_leather_outsole_dust
+          role: "Separately captured leather outsole dust sent to waste"
+          name: "Separately captured leather outsole dust sent to waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only on independently identified leather outsole dust collected in the covered task and sent to a verified receiver. Measure tared net mass and keep separate held stock, mixed capture and confirmed receipt."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: discarded_barge_tf_residue
+          role: "Discarded identifiable Barge All Purpose TF adhesive residue"
+          name: "Discarded identifiable Barge All Purpose TF adhesive residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when the same actual product is separately verifiable in a weighed residue that physically reaches its documented waste recipient. Record residue state and keep any material on a mixed wipe or held stock recorded under its actual fate."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - barge-tf-formulation
+            ranges: []
+        - row_id: discarded_outsole_carton
+          role: "Discarded corrugated fibreboard outsole supply carton"
+          name: "Discarded corrugated fibreboard outsole supply carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure attributable carton discard even if carton supply is within the upstream provider. Record returns for reuse separately."
+          amount:
+            expression: "Net kg of corrugated fibreboard cartons entering the verified waste stream."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+      elementary:
+        - row_id: ethyl_acetate_air
+          role: "Ethyl acetate to air"
+          name: "Ethyl acetate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual measured mass by substance and release interval. Track captured or treated material by its documented fate and report missing emission evidence as a gap."
+          amount:
+            expression: "Measured kg of ethyl acetate released to air in the matched operating intervals."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: n_propyl_acetate_air
+          role: "n-Propyl acetate released to air"
+          name: "n-Propyl acetate released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for independently supported released mass of n-propyl acetate (CAS 109-60-4) from an actual covered job and matched receiving environment. A disclosed ingredient alone supplies applicability evidence, without quantifying any release."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - barge-tf-formulation
+            ranges: []
+        - row_id: n_heptane_air
+          role: "n-Heptane released to air"
+          name: "n-Heptane released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an actual verified release of n-heptane (CAS 142-82-5) with independently supported mass and receiving environment. Keep material captured or sent to treatment on its actual fate path."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - barge-tf-formulation
+            ranges: []
+        - row_id: methyl_acetate_air
+          role: "Methyl acetate released to air"
+          name: "Methyl acetate released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an actual verified methyl acetate release (CAS 79-20-9). Verify the matched substance amount and receiving environment and exclude duplicate capture and treatment coverage."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - barge-tf-formulation
+            ranges: []
+        - row_id: rubber_outsole_pm10_air
+          role: "Filterable PM10 from rubber outsole dust released to air"
+          name: "Filterable PM10 from rubber outsole dust released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual residual released mass from independently evidenced rubber outsole finishing, with a compatible filterable nominal aerodynamic size cut of 10 µm or less and a documented actual outlet. Keep captured dust and wider or overlapping particulate size groups separate."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-pm-size-201a
+            ranges: []
+        - row_id: leather_outsole_pm10_air
+          role: "Filterable PM10 from leather outsole dust released to air"
+          name: "Filterable PM10 from leather outsole dust released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual residual released mass from identified leather outsole dust with a compatible filterable nominal aerodynamic size cut of 10 µm or less. Use separately measured or independently apportioned leather dust only when actual receiving air and source coverage are documented."
+          amount:
+            expression: "Supported attributable kg divided by the accepted original-pair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-pm-size-201a
+            ranges: []
+allocation_rules:
+  - rule_id: direct_job_assignment
+    applies_to: "workshop_resole"
+    rule: "Assign traceable part issues, formulation use, bench time and directly metered loads to the original order and task first. Assign eligible unsuccessful work and repeated attempts to the enrolled service cohort. Split charges and physical operations for separately sold work on the same boots. Mark a bundled order ineligible for the comparison when its material burdens cannot be split on measured evidence."
+    source_ids:
+      - red-wing-repair-form
+      - ghgp-product-allocation
+  - rule_id: shared_load_allocation
+    applies_to: "workshop_resole"
+    rule: "Subtract all directly assigned loads from the enclosing meter total before sharing the remainder. Use measured load-weighted equipment minutes for common powered tools or extraction, and served area times occupied hours for occupancy-driven lighting if that relation is verified. Account for all users of each load, including work outside the cohort, and record the idle or setup attribution basis. Disclose unallocated residuals and material sensitivity to plausible alternative supported drivers."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: asset_and_waste_status
+    applies_to: "workshop_resole"
+    rule: "Represent the returned pair as customer custody transfer. Treat removed parts and scraps according to recorded ownership and fate. Document returns of old soles to the customer separately from disposal, recovery or reuse. If a saleable secondary output is actually demonstrated, identify its function and report its allocation method separately. Credit for replacing a new pair or for recycling is outside the service inventory."
+    source_ids:
+      - ghgp-product-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: job_ledger
+      process_id: "workshop_resole"
+      flow_role: "Pair custody, work scope and qualifying delivery"
+      record_type: "Intake, attempt, check and handback ledger"
+      raw_fields: "Anonymized order and original left and right boot tags, customer authorization and fee, style, size, construction, condition, approved specification, actual route, attempt and ancillary task IDs, check outcome and timestamp, receiver, disposition and handback timestamp"
+      collection_method: "Bind shop tags or equivalent paired identity evidence to intake images and work order. Match both boots at each attempt, final check and handback. Verify unsuccessful dispositions and distinguish open cases."
+      unit: "Item(s) and elapsed time"
+      frequency: "At intake, each attempt, check, and final disposition"
+      temporal_coverage: "Consecutive declared intake cohort and follow-up through disposition"
+      site_scope: "Declared workshop and documented authorized handback point"
+      aggregation_rule: "Count unique accepted handed-back episodes in the same cohort. Track all attempts and all failed, declined and open cases separately."
+      quality_evidence: "Matched intake, work record, dated check and pickup or dispatch receipt"
+    - protocol_id: parts_ledger
+      process_id: "workshop_resole"
+      flow_role: "Sole supply, installation and rejected material"
+      record_type: "Paired part and stock ledger"
+      raw_fields: "Old and new material evidence, construction, side, size, lot, part number, issue and return quantity, new installed and trimmed mass, net stock and removed original mass"
+      collection_method: "Verify supplier specifications and work-order match. Weigh with tare or derive issued mass from verified lot-specific mass and count. Keep original removed mass separate from new residues and never infer old material from new part identity. For verified issued rubber sheets record article, lot, tared issued or consumed mass, installed pair, cuttings and usable returned or staged stock on the same basis. A separately received finished outsole and the raw sheet used for it have one physical supply representation."
+      unit: "pieces and kg"
+      frequency: "At issue, return, fitting, removal, discard and endpoint stock checks"
+      temporal_coverage: "Match all cohort attempts, including later rework"
+      site_scope: "Workshop repair bench, segregated residue stores and declared sole supply stock"
+      aggregation_rule: "Reconcile by part and lot across issues, intact returns, installation, discards and stock. Track failed episodes."
+      quality_evidence: "Supplier specification, calibrated weighing records, photos or equivalent job records and reconciled issues"
+    - protocol_id: chemical_ledger
+      process_id: "workshop_resole"
+      flow_role: "Bonding and preparation products, on-boot retention and measured releases"
+      record_type: "Chemical issue, consumption and fate ledger"
+      raw_fields: "Formulation and lot, supplier sheet, issue and return, tare and volume or mass, documented density where used, opening and closing stock, residue mass, capture or treatment and measured plant releases by substance"
+      collection_method: "Record quantities by formulation using weighed issues with taring and stock checks or a supported density conversion. Collect independently supported retained, captured, transferred and released fractions. Retain the actual product-specific SDS revision and batch, constituent identities and mass basis, measurement or validated fate balance by species and interval, capture or transfer and actual air receiving compartment. Preserve unresolved identities and quantities."
+      unit: "kg of formulation and kg of evidenced constituent"
+      frequency: "At issue and stock checks, residue transfer and each monitored operation"
+      temporal_coverage: "Match the actual route and measurement period including cleanup and later attempts"
+      site_scope: "Declared preparation, application and finishing areas and their capture systems"
+      aggregation_rule: "Reconcile each formulation stock. Partition known constituent fate by separately substantiated paths and disclose the remainder."
+      quality_evidence: "Supplier technical or safety sheet, instrument checks, inventory, waste receipts and applicable release measurements"
+    - protocol_id: power_ledger
+      process_id: "workshop_resole"
+      flow_role: "Direct and shared shop electricity"
+      record_type: "Meter and equipment activity ledger"
+      raw_fields: "Meter boundaries, interval readings, voltage and supply, bench and machine use, measured loads, timing, occupancy or served area and all users"
+      collection_method: "Collect direct and shared meter data with matched duty or occupancy records. Record attributable setup, extraction, standby and cleanup."
+      unit: "kWh"
+      frequency: "Each metered interval and applicable task or duty change"
+      temporal_coverage: "All activity periods attributable to the cohort including pre-handoff rework"
+      site_scope: "Site circuits and all users served by each shared load"
+      aggregation_rule: "Use direct readings once and partition the residual shared total using a measured causal driver."
+      quality_evidence: "Meter records and checks, driver observations and energy reconciliation"
+    - protocol_id: residual_ledger
+      process_id: "workshop_resole"
+      flow_role: "Consumable use, residue storage and transfers"
+      record_type: "Issue, weighing and receiving ledger"
+      raw_fields: "Consumable identity and tare, retained reusable stock, waste identity and origin, net mass, opening and closing stock, separated capture, pickup, first receiver and destination, customer returns"
+      collection_method: "Segregate and weigh actual streams. Reconcile issues and stock and retain the receiver receipt or custody evidence for each route. For actual abrasion keep source material and stage, capture or collection stock, involved abrasive identity and condition, actual receiver, and any independently observed released mass and size basis. Keep retired belts as their actual supplied article and actual disposal record, separate from captured dust."
+      unit: "kg"
+      frequency: "At issue or retirement, stock checks, transfer or handback"
+      temporal_coverage: "All cohort activity and later custody movements needed to close the balance"
+      site_scope: "Workshop supply and residue stocks, handback and first receivers"
+      aggregation_rule: "Attribute direct or measured shares by stream and close the balances without counting transfers twice."
+      quality_evidence: "Product specifications, calibration, stock checks, waste manifests and signed or digital receipts"
+  calculation_rules:
+    - id: divide_by_accepted_pairs
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable exchange total for the matched cohort by the positive count of uniquely accepted first original-pair handbacks. Keep the resources of eligible failed or cancelled episodes and each rework attempt in the numerator. Exclude ineligible intake-only jobs from this numerator and disclose them separately. Report open or unmatched cases as incomplete until closed. Apply normalization once."
+      inputs:
+        - job_ledger
+        - "matched attributable exchange totals"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - danner-work-order
+        - red-wing-repair-form
+        - ghgp-product-allocation
+    - id: reconcile_outsoles
+      applies_to: "new_rubber_outsole, new_leather_outsole, removed_rubber_outsole, removed_leather_outsole, rejected_rubber_outsole, rejected_leather_outsole, vibram_lisk_rubber_sheet"
+      rule: "Net new material used is documented issue less intact return, adjusted for net stock still held at the bench. Reconcile it to new material installed on accepted and unsuccessful jobs, new discards and other documented losses. Tally old removed parts independently including parts returned with the customer boots. Disclose unexplained differences and never net old mass against new purchases."
+      inputs:
+        - parts_ledger
+        - job_ledger
+        - residual_ledger
+      output: "matched cohort mass by physical stream in kg before normalization"
+      source_ids:
+        - danner-resole-service
+        - ghgp-product-allocation
+        - vibram-repair-rubber-sheet
+    - id: reconcile_chemical_fate
+      applies_to: "polychloroprene_cement, ethyl_acetate_cleaner, discarded_cement, ethyl_acetate_air, barge_tf_contact_adhesive, discarded_barge_tf_residue, n_propyl_acetate_air, n_heptane_air, methyl_acetate_air"
+      rule: "Use measured net issues excluding intact returns and unused stock, and enter the actual supplied formulation once. Use a lot-specific verified mass fraction or bounded constituent evidence, preserving any uncertainty and unsupported composition. For each applicable emitted species use measured released mass or a substantiated same-constituent balance that independently accounts for held, on-boot, captured, recovered, transferred or treated quantities. Verify the actual receiving compartment and retain the effect of the declared cutoff. A supplier formulation, a missing stock balance or a bulk solvent loss alone supplies no emitted amount. Count each monitored release, retained amount and treatment route once."
+      inputs:
+        - chemical_ledger
+        - residual_ledger
+      output: "matched input and measured waste or emission amounts in kg before normalization with any coverage gaps"
+      source_ids:
+        - ghgp-product-allocation
+        - barge-tf-formulation
+    - id: calculate_outsole_dust
+      applies_to: "captured_rubber_dust, captured_leather_outsole_dust, rubber_outsole_pm10_air, leather_outsole_pm10_air"
+      rule: "Where eligible work actually abrades identified material, group observations by source material and attributable task. Weigh separately captured material with tare and verify actual recipient or held stock. For release to air require actual source and receiving compartment and measured or otherwise substantiated size-selective emitted mass, accounting for capture exactly once. Use an applicable outlet method with compatible source size, dry/wet basis and sampling coverage. A mixed sample remains a mixed result unless material contributions are independently evidenced. Removed outsole mass, abrasive loss, work-area concentration and captured weight alone cannot establish released particulate mass. Unmeasured releases remain gaps."
+      inputs:
+        - parts_ledger
+        - residual_ledger
+        - "source identity and task"
+        - "capture and receiving records"
+        - "actual emitted-mass evidence"
+      output: "Separate material-specific capture and released mass in declared units before normalization"
+      source_ids:
+        - epa-pm-size-201a
+        - ghgp-product-allocation
+    - id: reconcile_shop_power
+      applies_to: "workshop_electricity"
+      rule: "For each interval add directly metered cohort use to residual shared electricity multiplied by the cohort driver's fraction of the sum across all served users. Reconcile allocated amounts and any uncovered share to each interval's total and sum the cohort contribution across intervals."
+      inputs:
+        - power_ledger
+        - job_ledger
+      output: "matched cohort electricity in kWh before normalization"
+      source_ids:
+        - ghgp-product-allocation
+    - id: close_residual_stock
+      applies_to: "workshop_resole"
+      rule: "For each stream reconcile generation to transfers to receivers or the owner plus closing stock less opening stock, with separate documented adjustments for other lots and internal transfers. Reconcile reused material to actual internal reuse or a separate receiver without counting it as discarded. Keep quantities with unconfirmed destination visible."
+      inputs:
+        - residual_ledger
+        - parts_ledger
+        - chemical_ledger
+        - job_ledger
+      output: "matched net residual mass by physical stream in kg before normalization"
+      source_ids:
+        - ghgp-product-allocation
+  data_quality_requirements:
+    - id: dq_same_original_pair
+      applies_to: "accepted_resole"
+      requirement: "Keep identifiers for both original boots linked to authorization, work performed, the finished outsole inspection and actual handback. Report the observed distributions by construction, sole materials, attachment route and size band."
+      evidence: "job_ledger, paired intake and release records, specifications and signed or digital handback evidence"
+    - id: dq_measurement_coverage
+      applies_to: "workshop_resole"
+      requirement: "Document weighing tare and resolution, meter boundaries, monitoring coverage, supported estimates and uncertainty. Obtain records across the same cohort and all applicable attempts. Missing amounts, unidentifiable residuals and measured results below detection require disclosure and cannot be converted to zero without evidence."
+      evidence: "parts_ledger, chemical_ledger, power_ledger, residual_ledger, calibration and sampling evidence"
+    - id: dq_supply_and_fate
+      applies_to: "workshop_resole"
+      requirement: "Require matched suppliers and verified atomic flow identities and receiving paths for complete coverage. Disclose any missing records, unknown fate or unidentified flow. Published order forms and service descriptions establish no applicable quantitative ranges for materials, energy, rework, emissions or waste."
+      evidence: "Supplier and receiving records, constituent release measurements and exact flow identity evidence"
+validation_rules:
+  - rule_id: validate_pair_release
+    applies_to: "accepted_resole"
+    rule: "Require a paid authorized order, evidence of two matching eligible original customer-owned boots with retainable structure, both agreed outsoles installed, route-specific recorded checks and first qualified handback. Require 1 Item(s) service output per accepted pair episode. Flag absent handback, swapped boots, single-boot work and wider rebuilds."
+    source_ids:
+      - unsd-cpc3-87210
+      - danner-resole-service
+      - danner-work-order
+      - red-wing-repair-form
+  - rule_id: validate_matched_cohort
+    applies_to: "workshop_resole"
+    rule: "Reconcile intake, eligible cases, closed failures, open cases, each rework attempt and unique accepted handbacks. Require the same cohort for the numerator and denominator and a positive denominator for release. Flag unexplained omissions and duplicate service episodes."
+    source_ids:
+      - danner-work-order
+      - ghgp-product-allocation
+  - rule_id: validate_balances_and_links
+    applies_to: "workshop_resole"
+    rule: "Check independent new and old outsole balances, measured chemical input and evidenced fate, and no duplicated electricity. Verify each material identity and its provider, each evidenced receiver and whether any part was returned to the owner. Assess completeness and qualify outputs with explicit gaps."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: validate_formulation_and_abrasion
+    applies_to: "Actual formulation, issued outsole and abrasion fates"
+    rule: "Check the exact actual supplied article and the installed, retained and transferred mass balance. Keep any SDS constituent evidence distinct from an independently supported release. Check measurement size, material and air receiving basis and avoid duplicate capture, transfer, treatment or overlapping particulate coverage. Require disclosure of unresolved quantities, identities and actual fates."
+    source_ids:
+      - vibram-repair-rubber-sheet
+      - barge-tf-formulation
+      - epa-pm-size-201a
+      - ghgp-product-allocation
+  - rule_id: validate_use_limit
+    applies_to: "workshop_resole"
+    rule: "Confirm disclosure of comparability strata and the handback-only quality gate. Keep any service-life extension, avoided manufacture or safety performance claim outside this dataset."
+    source_ids:
+      - unsd-cpc3-87210
+      - danner-resole-service
+      - ghgp-product-allocation
+published_dataset_profile:
+  dataset_role: "Workshop-specific foreground unit process for outsole replacement and first handback of an eligible original boot pair"
+  downstream_use: "Use as a service input to a separately evidenced maintenance scenario with the same eligibility, part scope, attachment and handback conditions. Obtain scenario frequency and any post-handoff burdens independently."
+  allowed_use: "Site- and cohort-specific operating inventory per one accepted original-pair service in a disclosed comparable stratum"
+  excluded_use: "Average for all footwear and leather goods repair, manufacture or footprint of a pair of boots, PPE compliance, durability, avoided purchase, or recyclability claims"
+  required_metadata: "Reference qualifiers, eligible and unsuccessful attempts, cohort and closure dates, measured job and shared resources, actual part and chemistry records, handback, supplier and residual-receiver scope"
+  required_quality_disclosure: "Quantitative coverage and gaps, unresolved flow identities, unknown destinations, meter and scale precision, sensitivity of physical allocation and limits on comparison"
+  update_trigger: "Change in eligible construction, attachment route, supplied sole or chemical, acceptance gate, site, cohort mix, utility attribution, receiving route or available measurement evidence"
+data_sources:
+  - id: "unsd-cpc3-87210"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, Central Product Classification version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 470, 473 and 477. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Inclusion of specialized footwear repair within 87210 and distinction from fee-based new footwear manufacture in division 88 and 88233"
+  - id: "danner-resole-service"
+    type: "handbook"
+    reference: "Danner, Boot Recrafting, Overview, Compare Services and eligibility FAQs. https://www.danner.com/recrafting"
+    used_for: "Replacement of worn outsoles on existing boots, retainable leather and supported construction, and separation of repair packages"
+  - id: "danner-work-order"
+    type: "handbook"
+    reference: "Danner Recrafting Department, Recrafting Order Form, p. 1. https://global.danner.com/media/forms/recrafting_form.pdf"
+    used_for: "Boot style and size, authorized separate resole or rebuild, paid service and the owner's collection or return dispatch"
+  - id: "red-wing-repair-form"
+    type: "handbook"
+    reference: "Red Wing Shoe Company Repair Shop, Repair Form, 2024, p. 1. https://www.redwingshoes.com/on/demandware.static/-/Library-Sites-UnifiedRedWingSharedLibrary/default/RWRH_RepairForm_0924.pdf"
+    used_for: "Fee-based intake and return, distinct resoling and heel-only options, additional services and construction-based eligibility"
+  - id: "ghgp-product-allocation"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 8 and 9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Data quality, process subdivision and causal physical allocation principles"
+  - id: "vibram-repair-rubber-sheet"
+    type: "handbook"
+    reference: "[Vibram Repair Catalogue, art. 07170 LISK, printed p. 118 (PDF p. 120)](https://eu.vibram.com/on/demandware.static/-/Sites-VibramEU-Library/default/dw8760b92c/pdfs/RepairCatalogue_EN.pdf#page=120)"
+    used_for: "Identifies a rubber sheet supplied for repair soles. The site still needs an actual approved full-outsole specification and a matched supply lot."
+  - id: "barge-tf-formulation"
+    type: "handbook"
+    reference: "[Barge Cements, All Purpose TF DA071/DA081 SDS, §§1 and 3, PDF pp. 1–2](https://www.bargeadhesive.com/uploads/6/4/8/2/6482595/da071_da081.pdf#page=2)"
+    used_for: "Identifies the adhesive article and disclosed n-propyl acetate, n-heptane and methyl acetate for a verified matching lot. The sheet does not report workshop release amounts."
+  - id: "epa-pm-size-201a"
+    type: "method_factor"
+    reference: "[US EPA, Method 201A, §§1–3 (2020), stationary source size-selective particulate measurement](https://www.epa.gov/sites/default/files/2019-08/documents/method_201a_0.pdf#page=1)"
+    used_for: "Supports an applicable outlet's documented filterable PM size basis. Does not establish a condition, size distribution, or emission rate at the repair site."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3291f9ec4477798b9ef7db57187f07ebbab31394d614145b5a03d7f9a19b81e4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7301"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7301
+          line: 60
+          column: 1
+        end:
+          offset: 10342
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified matching original pair of customer-owned used leather boots arrives with worn outsoles and retainable original uppers and sole-supporting structure. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Paid workshop replacement of the two worn outsoles on an eligible nonprotective pair through first qualified handback. |\n| recursive_input_rule | Track the incoming boots as existing customer assets. Separate any independent subcontracted service with an explicit provider and boundary. Count each operation only once. |\n| upstream_dataset_requirement | Link actual incremental outsole and auxiliary production, relevant inbound supply transport, and workshop utilities with verified provider scope. Include packaging supply only once. Link downstream waste providers by verified stream when the study includes treatment beyond first receiver. |\n| disclosure | Declare the site, intake and follow-up dates, actual boot and sole specifications, covered attachment route, allocated utilities, any disaggregated ancillary work, failed jobs, and missing supply or destination links. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `workshop_gate` | workshop_resole | Include intake screening for the defined service, authorization, removal and preparation, fitting and attachment, finishing, site checks, cleanup, attributable setup and standby, in-episode rework and first documented handback. Include resources consumed by enrolled jobs that close without an accepted handback. | danner-resole-service; danner-work-order; red-wing-repair-form |\n| `same_pair_custody` | workshop_resole | Keep both original boot identities and customer ownership traceable through handback. Count documented collection or dispatch of the accepted original pair to the customer's designated recipient or carrier as the workshop gate. Model customer travel and inbound and outbound parcel transport separately. Original boot production, pre-intake wear, later use and fixed workshop capital are outside this operating profile. | unsd-cpc3-87210; danner-work-order; red-wing-repair-form |\n| `incremental_consumption` | workshop_resole | Include actual incremental sole components, applicable bonding, stitching and finishing supplies, attributable utility use and incoming supply packaging. Confirm which items the input provider already includes. Add one row for each other physically identified input the workshop actually uses. | danner-resole-service; ghgp-product-allocation |\n| `separate_residuals` | workshop_resole | Record removed original soles, discarded new sole pieces, sanding capture and chemical residues by observed stream and custody. Trace receipt or retained stock without assuming disposal or recovery. Measure actual direct releases by substance and compartment with adequate site evidence and keep captured material separate. | ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 58
+          text: "# Workshop outsole replacement on a pair of leather boots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7301
+              line: 60
+              column: 1
+            end:
+              offset: 7322
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30089"
+      family: "allocation"
+      span:
+        start:
+          offset: 30089
+          line: 472
+          column: 1
+        end:
+          offset: 31785
+          line: 480
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_job_assignment` | workshop_resole | Assign traceable part issues, formulation use, bench time and directly metered loads to the original order and task first. Assign eligible unsuccessful work and repeated attempts to the enrolled service cohort. Split charges and physical operations for separately sold work on the same boots. Mark a bundled order ineligible for the comparison when its material burdens cannot be split on measured evidence. | red-wing-repair-form; ghgp-product-allocation |\n| `shared_load_allocation` | workshop_resole | Subtract all directly assigned loads from the enclosing meter total before sharing the remainder. Use measured load-weighted equipment minutes for common powered tools or extraction, and served area times occupied hours for occupancy-driven lighting if that relation is verified. Account for all users of each load, including work outside the cohort, and record the idle or setup attribution basis. Disclose unallocated residuals and material sensitivity to plausible alternative supported drivers. | ghgp-product-allocation |\n| `asset_and_waste_status` | workshop_resole | Represent the returned pair as customer custody transfer. Treat removed parts and scraps according to recorded ownership and fate. Document returns of old soles to the customer separately from disposal, recovery or reuse. If a saleable secondary output is actually demonstrated, identify its function and report its allocation method separately. Credit for replacing a new pair or for recycling is outside the service inventory. | ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 58
+          text: "# Workshop outsole replacement on a pair of leather boots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30089
+              line: 472
+              column: 1
+            end:
+              offset: 30129
+              line: 472
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_44019"
+      family: "validation"
+      span:
+        start:
+          offset: 44019
+          line: 511
+          column: 1
+        end:
+          offset: 46229
+          line: 521
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_pair_release` | accepted_resole | Require a paid authorized order, evidence of two matching eligible original customer-owned boots with retainable structure, both agreed outsoles installed, route-specific recorded checks and first qualified handback. Require 1 Item(s) service output per accepted pair episode. Flag absent handback, swapped boots, single-boot work and wider rebuilds. | unsd-cpc3-87210; danner-resole-service; danner-work-order; red-wing-repair-form |\n| `validate_matched_cohort` | workshop_resole | Reconcile intake, eligible cases, closed failures, open cases, each rework attempt and unique accepted handbacks. Require the same cohort for the numerator and denominator and a positive denominator for release. Flag unexplained omissions and duplicate service episodes. | danner-work-order; ghgp-product-allocation |\n| `validate_balances_and_links` | workshop_resole | Check independent new and old outsole balances, measured chemical input and evidenced fate, and no duplicated electricity. Verify each material identity and its provider, each evidenced receiver and whether any part was returned to the owner. Assess completeness and qualify outputs with explicit gaps. | ghgp-product-allocation |\n| `validate_formulation_and_abrasion` | Actual formulation, issued outsole and abrasion fates | Check the exact actual supplied article and the installed, retained and transferred mass balance. Keep any SDS constituent evidence distinct from an independently supported release. Check measurement size, material and air receiving basis and avoid duplicate capture, transfer, treatment or overlapping particulate coverage. Require disclosure of unresolved quantities, identities and actual fates. | vibram-repair-rubber-sheet; barge-tf-formulation; epa-pm-size-201a; ghgp-product-allocation |\n| `validate_use_limit` | workshop_resole | Confirm disclosure of comparability strata and the handback-only quality gate. Keep any service-life extension, avoided manufacture or safety performance claim outside this dataset. | unsd-cpc3-87210; danner-resole-service; ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 223
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 58
+          text: "# Workshop outsole replacement on a pair of leather boots"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 44019
+              line: 511
+              column: 1
+            end:
+              offset: 44041
+              line: 511
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "workshop_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7301"
+      source_span:
+        start:
+          offset: 8612
+          line: 75
+          column: 1
+        end:
+          offset: 9029
+          line: 75
+          column: 418
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "same_pair_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7301"
+      source_span:
+        start:
+          offset: 9030
+          line: 76
+          column: 1
+        end:
+          offset: 9552
+          line: 76
+          column: 523
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "incremental_consumption"
+      identity_kind: "explicit"
+      unit_id: "normative_7301"
+      source_span:
+        start:
+          offset: 9553
+          line: 77
+          column: 1
+        end:
+          offset: 9945
+          line: 77
+          column: 393
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "separate_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_7301"
+      source_span:
+        start:
+          offset: 9946
+          line: 78
+          column: 1
+        end:
+          offset: 10340
+          line: 78
+          column: 395
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_job_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_30089"
+      source_span:
+        start:
+          offset: 30202
+          line: 476
+          column: 1
+        end:
+          offset: 30705
+          line: 476
+          column: 504
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_load_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_30089"
+      source_span:
+        start:
+          offset: 30706
+          line: 477
+          column: 1
+        end:
+          offset: 31279
+          line: 477
+          column: 574
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_and_waste_status"
+      identity_kind: "explicit"
+      unit_id: "normative_30089"
+      source_span:
+        start:
+          offset: 31280
+          line: 478
+          column: 1
+        end:
+          offset: 31783
+          line: 478
+          column: 504
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_pair_release"
+      identity_kind: "explicit"
+      unit_id: "normative_44019"
+      source_span:
+        start:
+          offset: 44114
+          line: 515
+          column: 1
+        end:
+          offset: 44594
+          line: 515
+          column: 481
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_matched_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_44019"
+      source_span:
+        start:
+          offset: 44595
+          line: 516
+          column: 1
+        end:
+          offset: 44960
+          line: 516
+          column: 366
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_balances_and_links"
+      identity_kind: "explicit"
+      unit_id: "normative_44019"
+      source_span:
+        start:
+          offset: 44961
+          line: 517
+          column: 1
+        end:
+          offset: 45343
+          line: 517
+          column: 383
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_formulation_and_abrasion"
+      identity_kind: "explicit"
+      unit_id: "normative_44019"
+      source_span:
+        start:
+          offset: 45344
+          line: 518
+          column: 1
+        end:
+          offset: 45934
+          line: 518
+          column: 591
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_use_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_44019"
+      source_span:
+        start:
+          offset: 45935
+          line: 519
+          column: 1
+        end:
+          offset: 46227
+          line: 519
+          column: 293
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7301"
+      source_span:
+        start:
+          offset: 7301
+          line: 60
+          column: 1
+        end:
+          offset: 7322
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7301"
+      source_span:
+        start:
+          offset: 7350
+          line: 64
+          column: 1
+        end:
+          offset: 8539
+          line: 71
+          column: 235
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30089"
+      source_span:
+        start:
+          offset: 30089
+          line: 472
+          column: 1
+        end:
+          offset: 30129
+          line: 472
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_44019"
+      source_span:
+        start:
+          offset: 44019
+          line: 511
+          column: 1
+        end:
+          offset: 44041
+          line: 511
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3291f9ec4477798b9ef7db57187f07ebbab31394d614145b5a03d7f9a19b81e4"
+  generated_content_sha256: "sha256:f7ed4cfefb40318017e670f6596f5b8dbd9813ea934755f4768ef76ff04b294c"

@@ -1,10 +1,978 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88775"
-  title: "Food, beverage and tobacco processing machinery manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.food-beverage-and-tobacco-processing-machinery-manufacturing-services"
+  classification_refs: "CPC 3.0 88775, narrower service for a new complete stainless-steel auger dedicated to a solid-food processing mixing tank"
+  covered_products: "Separately charged workshop assembly of a new complete stainless-steel mixing auger from a customer-owned prepared shaft and principal flight components"
+  excluded_products: "Generic conveyors, standalone hardware, portable pumps, motors, parts classified elsewhere, whole tanks or lines, provider-owned goods, food processing, reuse or repair, transport, field work and use"
+  representative_product: "New mechanically complete auger, identified by part and revision, for the mixing tank of a specified conventional solid-food processing line within the 44516 machinery scope"
+  production_route: "Matched custody receipt, site assembly and attributable pre-release correction, first acceptance and workshop custody handback"
+  market_state: "Completed paid service at the first accepted workshop handback of the new customer-owned assembly"
+functional_unit:
+  what: "Completed toll assembly service resulting in one new dedicated stainless-steel mixing-tank auger"
+  how_much: "1 item of accepted assembly service"
+  how_well: "Complete mechanical assembly with the specified tank fitment, matching part and revision, and documented first workshop acceptance"
+  how_long_or_cycle: "One closed workshop cycle from custody receipt through first accepted workshop handback"
+  reference_flow_link: "auger_assembly_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_title_and_fee
+      applies_to: "dedication, title and commercial scope"
+      rule: "If the same order shows that the customer owns the physical prepared shaft and principal flight components at issue and the new assembly throughout processing and handback, record the actual separate conversion charge and classify the corresponding workshop activity as a service. If the principal inputs or assembly are acquired or sold on the provider's own account, or only a drawing, sample or incidental hardware was supplied by the customer, exclude the order."
+      source_ids:
+        - unsd-cpc3-food-machinery-services-2025
+        - unsd-isic4-food-machinery
+        - rely-assembly-ownership-faq
+    - rule_id: boundary_workshop_only
+      applies_to: "site activity"
+      rule: "Include attributable receiving and handling, assembly, in-shop correction and repeat inspection before first release, required workshop gate protection, and residual handling. Exclude antecedent manufacture of the prepared customer pieces, field activities and later use."
+      source_ids:
+        - sb-food-tank-auger-case
+        - falcon-auger-assembly
+    - rule_id: boundary_first_handback
+      applies_to: "first accepted gate"
+      rule: "If the complete new assembly passes agreed workshop acceptance and the matching custody release is recorded, close the cycle at that workshop handback. If either record is missing, hold the unit outside the denominator pending evidence. An invoice, a shipment without release evidence, or a later field check alone cannot establish this gate."
+      source_ids:
+        - unsd-cpc3-food-machinery-services-2025
+        - sb-food-tank-auger-case
+boundary_abstraction:
+  declared_starting_condition: "Acceptance into workshop custody of the identified, physically present customer-owned prepared shaft and flight components under a qualifying separate-fee order"
+  starting_condition_role: "Entry of customer property to the provider's assembly-service foreground"
+  product_classification_scope: "A completed new assembly dedicated to the mixing tank of qualifying conventional solid-food processing machinery, released and handed back at the workshop"
+  recursive_input_rule: "Cancel internal issues, holds and routings against the original lot. Trace any earlier work outside the gate without expanding the service foreground."
+  upstream_dataset_requirement: "In the assembled-article model, link manufacture of the customer-owned inputs once. Link provider-supplied ancillary inputs and attributable residual treatment to the service once. Check custody exchanges for any auto-linked upstream burden before adding the service."
+  disclosure: "State site, period, order and part revision, title, fee, receipt and release, stock and mass reconciliation, meter allocation, and physical return and waste fate evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll assembly service for a new stainless-steel food-processing mixing-tank auger"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Customer and assembler roles"
+    - "same order and separate conversion fee"
+    - "continuing title to the shaft and principal flight components and new assembly"
+    - "dedicated food-processing tank fitment and part identifier and revision"
+    - "workshop and cohort interval and lot or unit identity"
+    - "first acceptance and custody handback"
+    - "rework and residual responsibilities"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_handback
+    applies_to: "service reference"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count only unique complete assemblies at verified first accepted workshop handback. Use a serial or a signed non-overlapping lot and released count. Count a corrected then first accepted assembly once. Exclude holds, rejects, duplicates, and transport or installation records from the count."
+  - id: measure_auger_net_mass
+    applies_to: "physical custody handback"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Link to the same release identity. Use the calibrated net weight of the complete as-released assembly, excluding crates and removable shipping supports. If only gross weights are retained, subtract measured tare for the same lot and configuration. Do not substitute catalog weights or derive a service count from mass."
+  - id: preserve_meter_units
+    applies_to: "attributable purchased electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Keep the original reading unit and observe meter resets, multipliers and interval alignment. Convert kWh to MJ using 1 kWh = 3.6 MJ only when selecting the corresponding energy representation. Record the same electricity once."
+process_map:
+  - id: auger_workshop
+    name: "Auger workshop assembly and first handback"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying closed site cohort"
+    role: "Customer material custody, paid assembly, attributable correction, acceptance and disposition"
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: auger_workshop
+    label: "Auger workshop assembly and first handback"
+    inputs:
+      product:
+        - row_id: customer_shaft_in
+          role: "Customer-owned prepared stainless-steel auger shaft"
+          name: "Customer-owned prepared stainless-steel auger shaft"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a physically received shaft linked to the customer's lot, part revision and custody evidence."
+          amount:
+            expression: "Net received shaft mass attributable to the closed cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - rely-assembly-ownership-faq
+                - falcon-auger-assembly
+            ranges: []
+        - row_id: customer_flight_in
+          role: "Customer-owned prepared stainless-steel auger flight section"
+          name: "Customer-owned prepared stainless-steel auger flight section"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record physically received principal flight components by actual lot, part revision and custody evidence."
+          amount:
+            expression: "Net received flight-section mass attributable to the same cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - rely-assembly-ownership-faq
+                - falcon-auger-assembly
+            ranges: []
+        - row_id: provider_fastener_in
+          role: "Stainless-steel bolt"
+          name: "Stainless-steel bolt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this assembler-supplied incidental fastener only when it is used and identified in the order. Identify any other specific fitting separately."
+          amount:
+            expression: "Net actual bolt issue less internal returns to supply stock."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sb-food-tank-auger-case
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute actual site electricity from the measured supply and shop branches. Match the work and meter time windows."
+          amount:
+            expression: "Direct metered electricity plus the physically justified share of measured shared loads."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: wood_crate_in
+          role: "Wooden shipping crate"
+          name: "Wooden shipping crate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include a crate only if supplied and used inside the workshop gate for the qualifying order. Keep it outside the assembly's net mass and record its custody separately."
+          amount:
+            expression: "Measured net crate mass attributable to actual workshop use."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sb-food-tank-auger-case
+            ranges: []
+        - row_id: joining_argon_in
+          role: "Argon for integral assembly welding"
+          name: "Argon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only if the actual prepared shaft and flight assembly requires welding and verified pure argon is metered or reconciled for that joining. Record actual supply identity for mixtures. Bolted assembly or the supplier case alone provides no evidence for gas use."
+          amount:
+            expression: "Attributed net mass actually delivered to covered welds divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_integral_joining
+              source_ids:
+                - niosh-stainless-joining-measurements
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: stainless_filler_in
+          role: "Stainless-steel weld filler issued for integral joining"
+          name: "Stainless-steel welding filler metal"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for the actual documented filler grade and form issued to join the prepared shaft and flight sections or for qualifying pre-release correction. Autogenous joining uses no filler. Keep deposited metal, usable returns and separately documented unusable discard traceable."
+          amount:
+            expression: "Actual attributable net filler drawn into work after stock and usable returns are reconciled, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_integral_joining
+              source_ids:
+                - epa-welding-ap42
+                - ghg-protocol-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: auger_assembly_service_out
+          role: "Toll assembly service for a new stainless-steel food-processing mixing-tank auger"
+          name: "Toll assembly service for a new stainless-steel food-processing mixing-tank auger"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This quantitative reference is the documented first accepted assembly service, with one item for each qualifying assembly."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-food-machinery-services-2025
+                - sb-food-tank-auger-case
+            ranges: []
+        - row_id: accepted_auger_custody_out
+          role: "Accepted stainless-steel mixing-tank auger assembly"
+          name: "Accepted stainless-steel mixing-tank auger assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the physical handback of the customer's complete assembly independently of the service item. This row describes custody."
+          amount:
+            expression: "Measured net as-released assembly mass excluding shipping protection."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-food-machinery-services-2025
+                - sb-food-tank-auger-case
+            ranges: []
+        - row_id: unused_shaft_return_out
+          role: "Unused prepared stainless-steel auger shaft"
+          name: "Unused prepared stainless-steel auger shaft"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this transfer only if an unused customer-owned shaft actually leaves the workshop and is returned as usable property."
+          amount:
+            expression: "Net mass transferred on the signed unused-shaft return."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - rely-assembly-ownership-faq
+            ranges: []
+        - row_id: unused_flight_return_out
+          role: "Unused prepared stainless-steel auger flight section"
+          name: "Unused prepared stainless-steel auger flight section"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this transfer only if an unused customer-owned flight section actually leaves the workshop and is returned as usable property."
+          amount:
+            expression: "Net mass transferred on the signed unused-flight return."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - rely-assembly-ownership-faq
+            ranges: []
+      waste:
+        - row_id: steel_offcut_waste_out
+          role: "Segregated stainless-steel offcut"
+          name: "Segregated stainless-steel offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this exchange for actual discarded steel offcuts with documented materials and destination. A technically recoverable offcut does not by itself establish recycling."
+          amount:
+            expression: "Measured net offcut mass across the actual waste handoff."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: intact_reject_waste_out
+          role: "Discarded stainless-steel auger assembly"
+          name: "Discarded stainless-steel auger assembly"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this exchange if an intact rejected assembly is disposed of with documented composition and treatment responsibility. If dismantled before handoff, account for each actual separated waste instead."
+          amount:
+            expression: "Measured net mass of the intact discarded assembly at handoff."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - rely-assembly-ownership-faq
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: captured_weld_fume_waste_out
+          role: "Separately transferred stainless-steel welding fume solids"
+          name: "Captured stainless-steel welding fume solids waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when extraction at the covered joining operation collects identifiable welding fume solids that are weighed and separately dispatched for documented treatment. Shared collector solids require defensible attribution. If residue remains with a used filter or other mixed waste, record the actual transferred material once. Keep stock and steel offcuts separate."
+          amount:
+            expression: "Attributed net measured mass of the separate waste transfer divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_integral_joining
+              source_ids:
+                - niosh-stainless-joining-measurements
+                - ghg-protocol-product-standard-2011
+            ranges: []
+      elementary:
+        - row_id: joining_particulate_nickel_air
+          role: "Particulate nickel from integral joining released to ambient air"
+          name: "Particulate nickel as Ni to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where constituent-specific monitoring establishes particulate nickel reported as Ni at the actual final outdoor outlet of in-scope stainless-steel welding. Match the actual joining method, base metal, filler if used, extraction state and sampled particle fraction. Occupational samples and measured collector solids remain outside this release quantity. A total Ni result cannot identify a particular nickel compound."
+          amount:
+            expression: "Verified attributed mass of particulate Ni discharged at the final outlet divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_integral_joining
+              source_ids:
+                - niosh-stainless-joining-measurements
+                - ghg-protocol-product-standard-2011
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_shared_loads
+    applies_to: "measured utility and shared workshop activities"
+    rule: "If an activity is separately measured for the cohort, assign its measured quantity directly. If a measured pool is shared, assign its remaining share using attributable readings or a matched, physically justified load driver across all users, including any unrelated orders. If readings are already included in a parent meter, subtract the directly attributed portions before partitioning the remainder. Disclose unassigned use and uncertainty. Fees or untested mass or time shares cannot substitute for a causal utility driver."
+    source_ids:
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocation_rework_and_residuals
+    applies_to: "pre-release correction and documented waste disposition"
+    rule: "If an in-scope attempt fails or requires correction before first acceptance, keep the attributable activity, repeat inspection and actual waste in the numerator. If that unit later first qualifies, count it once on handback. Assign no service count to unreleased rejects. If a residual is returned for use, record its custody transfer. If discarded, trace its measured amount, recipient, responsibility and treatment. Support any recovery treatment and credit under the whole-study method and account for it only once."
+    source_ids:
+      - rely-assembly-ownership-faq
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocation_owner_article
+    applies_to: "matching physical output and service"
+    rule: "If the assembly is handed back under continuing customer title, record the physical article in custody and attribute the conversion burdens to the service. When linking to the customer's product model, attach input manufacture and the service once each. The transfer itself adds no co-product allocation."
+    source_ids:
+      - unsd-cpc3-food-machinery-services-2025
+      - ghg-protocol-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_title
+      process_id: "auger_workshop"
+      flow_role: "Eligibility and title"
+      record_type: "Contract, issue documentation and fee record"
+      raw_fields: "order, owner and provider, work fee line, physical input title and lot, continuing output title, dedicated tank and approved part revision, effective dates"
+      collection_method: "Match signed terms and fee to the actual issued equipment parts, site work order and release. Substantiate continuous legal title through handback."
+      unit: "record"
+      frequency: "Each order and relevant change"
+      temporal_coverage: "Before issue through first handback"
+      site_scope: "Actual workshop under the qualifying contract"
+      aggregation_rule: "Retain only orders with all eligibility records"
+      quality_evidence: "Signed contract, fee line, custody receipts, and configuration or fitment cross-reference"
+    - protocol_id: cp_first_gate
+      process_id: "auger_workshop"
+      flow_role: "Service count and physical release"
+      record_type: "Acceptance, rejection and handback ledger"
+      raw_fields: "order, part and revision, serial or non-overlapping lot and quantity, acceptance and release times, disposition, custody signatures"
+      collection_method: "Join first workshop acceptance to the actual same-unit handback. Resolve holds and previous attempts, and confirm complete configuration."
+      unit: "item"
+      frequency: "Each event"
+      temporal_coverage: "Closed qualifying order cohort"
+      site_scope: "Workshop acceptance and custody gate"
+      aggregation_rule: "Count unique qualifying first handbacks"
+      quality_evidence: "Controlled release and custody receipts, non-overlap and event history"
+    - protocol_id: cp_material
+      process_id: "auger_workshop"
+      flow_role: "Assembly and custody mass"
+      record_type: "Part and material movement ledger with weigh records"
+      raw_fields: "part revision, material, owner, lot, opening stock, receipts, issues, releases, returns, discarded or other dispositions, closing stock, gross and tare, scale and time"
+      collection_method: "Reconcile actual lot identity, stock and exclusive fates. Use calibrated net measurements, or gross minus matched measured tare, for actual transfers."
+      unit: "kg"
+      frequency: "Each transfer and cohort endpoints"
+      temporal_coverage: "Include matched opening and closing inventory at cycle cutoffs"
+      site_scope: "Same workshop and custody area"
+      aggregation_rule: "Record receipts, accepted articles, returns and discard by material and lot"
+      quality_evidence: "Calibrated scale or validated weigh records, tare evidence and signed material records"
+    - protocol_id: cp_electricity
+      process_id: "auger_workshop"
+      flow_role: "Purchased power and shared loads"
+      record_type: "Meter, activity and allocation ledger"
+      raw_fields: "meter and parent IDs, interval endpoints, readings, units and multipliers, site and order, load and duration for shared users, gaps and resets"
+      collection_method: "Align activity and acceptance cohorts. Trace direct loads, then reconcile total shared fractions against parent measurements and all users."
+      unit: "kWh, MJ"
+      frequency: "Interval sufficient to distinguish attributable activity"
+      temporal_coverage: "Same work cycles and documented shared meter intervals"
+      site_scope: "Identified shop meters and supply boundary"
+      aggregation_rule: "Sum direct and allocated shared use for included orders"
+      quality_evidence: "Original meter readings, validated load evidence, accounted fractions and uncertainty"
+    - protocol_id: cp_rework_fates
+      process_id: "auger_workshop"
+      flow_role: "Rework, rejection, returns and waste"
+      record_type: "Nonconformance and recipient ledger"
+      raw_fields: "unit or lot, original event and correction or rejection, effort, release status, material, weight, custody owner, recipient and actual treatment or return authority"
+      collection_method: "Link repeat activity to the original identity. Reconcile repair-before-first-release events and route each disposition to a verified release, stock, signed usable return or waste receipt."
+      unit: "record, kg"
+      frequency: "Each event and affected lot"
+      temporal_coverage: "Work through first gate or cohort close, with treatment evidence linked when available"
+      site_scope: "Matching shop and attributed receipt or treatment"
+      aggregation_rule: "Aggregate only evidenced qualifying activity and distinct physical fates"
+      quality_evidence: "Hold and reinspection history, disposition approval, weights and actual receipt or treatment evidence"
+    - protocol_id: cp_integral_joining
+      process_id: "auger_workshop"
+      flow_role: "Covered joining inputs and post-control fates"
+      record_type: "Work order, weld, supply, collector and outlet records"
+      raw_fields: "Part, observed method, base material, filler grade and form, gas identity and delivery, stocks, returns, joint use and discard, capture and outlet state, separated waste weight and handoff, Ni mass or concentration and discharge volume, particle fraction, operating interval and detection limits"
+      collection_method: "Match the eligible joint or pre-release correction to actual records and the final outlet. Reconcile a shared collector or outlet over all users on a compatible physical basis. Exclude frame work and upstream preparation."
+      unit: "kg, source gas volume unit or mg/m3 and m3"
+      frequency: "Each material use, separate transfer and monitored interval"
+      temporal_coverage: "Matched cohort and time coverage"
+      site_scope: "Assembly bench or cell, actual waste handoff and outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weld log, stock and calibration records, source partition, chemical and discharge measurements, treatment receipt"
+  calculation_rules:
+    - id: calc_service_count
+      applies_to: "auger_assembly_service_out"
+      rule: "Count the unique complete first accepted handbacks under the verified orders as N. Require N greater than zero. Preserve attributable unsuccessful attempts in inventory while omitting them from N unless they later achieve a first accepted handback."
+      inputs:
+        - cp_order_title
+        - cp_first_gate
+        - cp_rework_fates
+      output: "First accepted service items N"
+      source_ids:
+        - unsd-cpc3-food-machinery-services-2025
+        - sb-food-tank-auger-case
+    - id: calc_mass_balance
+      applies_to: "inbound custody, actual incorporation, stock and residuals"
+      rule: "Net recorded weight equals gross weight less matched tare. Per identified material and provenance, reconcile opening stock plus external receipts with net accepted assembly mass attributable to that material, unused returns, discards, closing stock and any other documented outward disposition. Cancel internal movements. Verify the independently measured accepted total against the matched material contributions, and report any variance with the site's evidenced measurement tolerance."
+      inputs:
+        - cp_material
+        - cp_first_gate
+        - cp_rework_fates
+      output: "Reconciled physical net quantities and disclosed variance"
+      source_ids:
+        - rely-assembly-ownership-faq
+        - ghg-protocol-product-standard-2011
+    - id: calc_electricity_per_service
+      applies_to: "grid_electricity_in"
+      rule: "Sum attributable direct electricity and the allocated balance of measured shared electricity, then divide by the same positive N. Preserve the original meter unit and multiply a kWh result by 3.6 only to express that same result in MJ."
+      inputs:
+        - cp_electricity
+        - cp_first_gate
+        - cp_rework_fates
+      output: "Electricity per reference flow"
+      source_ids:
+        - ghg-protocol-product-standard-2011
+    - id: calc_integral_joining
+      applies_to: "joining_argon_in, stainless_filler_in, captured_weld_fume_waste_out and joining_particulate_nickel_air"
+      rule: "Measure actual net argon delivery in mass or convert compatible metered volume using verified density. Filler draw equals attributable opening stock plus issues less closing stock and usable returns. Keep separately measured unusable discards, deposited metal and fume fates distinct. Use the separately transferred net captured mass and the independently measured outlet Ni mass where each applies. For concentration data multiply compatible Ni concentration by discharge volume on the same interval and convert mg to kg. Keep Ni composition and particle basis, with no duplicate addition to a total particulate or equivalent-Ni quantity. Retain unmonitored intervals and non-detects separately."
+      inputs:
+        - cp_integral_joining
+        - cp_rework_fates
+      output: "Attributable kg by distinct flow before ordinary normalization"
+      source_ids:
+        - epa-welding-ap42
+        - niosh-stainless-joining-measurements
+        - ghg-protocol-product-standard-2011
+    - id: calc_exchange_per_service
+      applies_to: "attributed materials, physical transfers, waste and direct releases"
+      rule: "Divide each independently observed, attributed exchange by the same positive N, keeping its unit, material identity, direction and fate. Include pre-release corrective burdens and assign mutually exclusive stock, reuse and discard dispositions."
+      inputs:
+        - cp_material
+        - cp_first_gate
+        - cp_rework_fates
+        - cp_integral_joining
+      output: "Atomic measured or derived exchange quantities per reference flow"
+      source_ids:
+        - ghg-protocol-product-standard-2011
+        - rely-assembly-ownership-faq
+  data_quality_requirements:
+    - id: dq_scope_join
+      applies_to: "cohort inclusion"
+      requirement: "Link actual dedicated fitment, order and revision, customer title, independent conversion fee, and first release with custody handback for the same new assembly."
+      evidence: "Ordered configuration, signed contract, linked fee, custody and release records"
+    - id: dq_cohort_alignment
+      applies_to: "all measured or derived quantities"
+      requirement: "Align utility activity, stock cutoffs, events and release counts by order, site and revision. Identify remaining work in progress explicitly and exclude its separable inventory from this closed cohort while retaining attributable unsuccessful attempts."
+      evidence: "Cohort crosswalk, dated stock and utility readings, first-release ledger and variance records"
+    - id: dq_fate_and_completeness
+      applies_to: "residuals, untreated gaps and native links"
+      requirement: "Distinguish verified absence, pending measurement and unknown fate. Document and evaluate any unreconciled balance or proxy. Confirm compatible native identities independently before native linkage."
+      evidence: "Material and recipient receipts, metering and uncertainty records, dataset identity evidence"
+validation_rules:
+  - rule_id: validate_first_workshop_gate
+    applies_to: "applicability and cohort identity"
+    rule: "If title, physical issue, fee, fitment or first accepted handback cannot be matched to the same identifiable new assembly, mark applicability inconclusive and withhold the reference count for that unit. If the evidence positively shows a provider-owned article, used-equipment repair or field-only service, reject applicability."
+    source_ids:
+      - unsd-cpc3-food-machinery-services-2025
+      - unsd-cpc3-food-machinery-parts-2025
+      - rely-assembly-ownership-faq
+  - rule_id: validate_count_and_mass
+    applies_to: "reference and physical custody"
+    rule: "Verify that the reference is 1 item and links only to the service row. Independently reconstruct N from unique first accepted handbacks, and reconcile measured net physical mass for the same order population. If a mass variance remains beyond evidenced tolerance or the numerator and denominator populations differ, mark the related inventory check incomplete."
+    source_ids:
+      - sb-food-tank-auger-case
+      - ghg-protocol-product-standard-2011
+  - rule_id: validate_utility_and_fates
+    applies_to: "attribution and completeness"
+    rule: "Check the meter interval partition and allocation evidence, and match each residual to one documented disposition. If a material utility branch, stock movement or disposal fate cannot be resolved, disclose it as missing and withhold completeness. Missing readings do not establish zero, and mere scrap sale or recoverability does not substantiate a treatment credit."
+    source_ids:
+      - ghg-protocol-product-standard-2011
+      - rely-assembly-ownership-faq
+  - rule_id: validate_coverage
+    applies_to: "incomplete or contradictory evidence"
+    rule: "If submitted evidence is incomplete or contradictory, distinguish failed applicability from an applicable order with missing inventory values. Record which checks were performed and which were skipped, with their evidence or reason."
+    source_ids:
+      - ghg-protocol-product-standard-2011
+  - rule_id: validate_links
+    applies_to: "downstream linkage"
+    rule: "Preserve the distinct service and physical custody identities. Verify exchange-native compatibility before linkage and check the customer product model for duplicate input or treatment burdens. Use local evidence for site quantities."
+    source_ids:
+      - unsd-cpc3-food-machinery-services-2025
+      - ghg-protocol-product-standard-2011
+published_dataset_profile:
+  dataset_role: "Site-specific retrospective workshop assembly service foreground for one first accepted dedicated auger"
+  downstream_use: "Link to matching customer article and cohort once, with separate upstream production of customer materials and post-handoff stages"
+  allowed_use: "Inventory of the qualifying toll conversion and comparisons for matched dedicated parts, gate, ownership and site scope"
+  excluded_use: "Whole auger or tank footprint, own-account sale, generic conveyor, field work, use of equipment, and any technical, safety or regulatory claim"
+  required_metadata: "Dedicated fitment and revisions, order and fee, continuing title, physical issue, site, period, unique acceptance and release, stock and mass balance, measured utility splits and residual responsibilities"
+  required_quality_disclosure: "Scope and order evidence, unresolved native identities, unmeasured exchanges and verified absences, meter and mass uncertainty, and actual waste fate or uncertainty"
+  update_trigger: "Change in title or fee, dedicated fitment or specification, input preparation or material, boundary or gate, site utility attribution or treatment responsibility"
+data_sources:
+  - id: "unsd-cpc3-food-machinery-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 483](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=483)"
+    used_for: "Division 88's legal and fee criteria and subclass 88775"
+  - id: "unsd-cpc3-food-machinery-parts-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 structure, 30 June 2025, subclasses 44516 and 44522](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Structure_30Jun2025.csv)"
+    used_for: "Dedicated goods scope for the custody article and host equipment, with a distinct service output"
+  - id: "unsd-isic4-food-machinery"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 2825 explanatory notes](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2825)"
+    used_for: "Food-processing machinery activity and sector exclusions"
+  - id: "sb-food-tank-auger-case"
+    type: "literature"
+    reference: "[S&B Metal Products, Food Industry Stainless Steel Tank Auger Assembly case study](https://www.sbmetal.com/case-studies/custom-metal-fabrication-of-a-stainless-steel-tank-auger-assembly-for-the-food-industry/)"
+    used_for: "Completed workshop assembly, inspection and shipment, and separate procurement of ancillary hardware. Exact application, principal input ownership and fee are unverified."
+  - id: "rely-assembly-ownership-faq"
+    type: "literature"
+    reference: "[RELY Contract Manufacturing FAQ, questions 8, 13 and 14](https://relycm.com/frequently-asked-questions/)"
+    used_for: "Separate commercial evidence for assembly quotes, consignment and inventory ownership, and food-equipment component assembly. No specific auger delivery or legal-title chain is established by the offer."
+  - id: "falcon-auger-assembly"
+    type: "literature"
+    reference: "[Falcon Industries, Custom Auger Screw Manufacturing and Assembly](https://falconindustries.com/products/screw-auger-flights/)"
+    used_for: "Separate offer for a complete assembly, actual customer-supplied shafts, tubes or pipes, and quotations. A generic auger offer supplies no evidence for the study's dedicated fitment, title or fee."
+  - id: "epa-welding-ap42"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §12.19, Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf)"
+    used_for: "§§12.19.1–2 distinguish joining with or without separately supplied filler and process-specific emissions. No table factor is transferred to uncharacterized GTAW."
+  - id: "niosh-stainless-joining-measurements"
+    type: "literature"
+    reference: "[Personal and Area Exposure Assessment at a Stainless Steel Fabrication Facility](https://stacks.cdc.gov/view/cdc/249293/cdc_249293_DS1.pdf#page=7)"
+    used_for: "Reported argon use on actual GTAW shifts and particulate metal observations, including Ni. Personal and area monitoring here is occupational evidence and supplies no outdoor outlet rate."
+  - id: "ghg-protocol-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8 and 9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Primary records, avoidance of duplicate allocation and justified causal physical partitioning"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:46dbfdb3b671bfec357f1cb4d1d015622b23426a856a6bb6831176bad652947a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7686"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7686
+          line: 61
+          column: 1
+        end:
+          offset: 10520
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Acceptance into workshop custody of the identified, physically present customer-owned prepared shaft and flight components under a qualifying separate-fee order |\n| starting_condition_role | Entry of customer property to the provider's assembly-service foreground |\n| product_classification_scope | A completed new assembly dedicated to the mixing tank of qualifying conventional solid-food processing machinery, released and handed back at the workshop |\n| recursive_input_rule | Cancel internal issues, holds and routings against the original lot. Trace any earlier work outside the gate without expanding the service foreground. |\n| upstream_dataset_requirement | In the assembled-article model, link manufacture of the customer-owned inputs once. Link provider-supplied ancillary inputs and attributable residual treatment to the service once. Check custody exchanges for any auto-linked upstream burden before adding the service. |\n| disclosure | State site, period, order and part revision, title, fee, receipt and release, stock and mass reconciliation, meter allocation, and physical return and waste fate evidence. |\n\n### Qualifying order and first handback\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_title_and_fee` | dedication, title and commercial scope | If the same order shows that the customer owns the physical prepared shaft and principal flight components at issue and the new assembly throughout processing and handback, record the actual separate conversion charge and classify the corresponding workshop activity as a service. If the principal inputs or assembly are acquired or sold on the provider's own account, or only a drawing, sample or incidental hardware was supplied by the customer, exclude the order. | `unsd-cpc3-food-machinery-services-2025`, `unsd-isic4-food-machinery`, `rely-assembly-ownership-faq` |\n| `boundary_workshop_only` | site activity | Include attributable receiving and handling, assembly, in-shop correction and repeat inspection before first release, required workshop gate protection, and residual handling. Exclude antecedent manufacture of the prepared customer pieces, field activities and later use. | `sb-food-tank-auger-case`, `falcon-auger-assembly` |\n| `boundary_first_handback` | first accepted gate | If the complete new assembly passes agreed workshop acceptance and the matching custody release is recorded, close the cycle at that workshop handback. If either record is missing, hold the unit outside the denominator pending evidence. An invoice, a shipment without release evidence, or a later field check alone cannot establish this gate. | `unsd-cpc3-food-machinery-services-2025`, `sb-food-tank-auger-case` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 318
+              line: 8
+              column: 79
+          text: "# Toll assembly of new stainless-steel augers for food-processing mixing tanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7686
+              line: 61
+              column: 1
+            end:
+              offset: 7707
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22970"
+      family: "allocation"
+      span:
+        start:
+          offset: 22970
+          line: 324
+          column: 1
+        end:
+          offset: 24932
+          line: 334
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n### Shared loads and unsuccessful assembly attempts\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_shared_loads` | measured utility and shared workshop activities | If an activity is separately measured for the cohort, assign its measured quantity directly. If a measured pool is shared, assign its remaining share using attributable readings or a matched, physically justified load driver across all users, including any unrelated orders. If readings are already included in a parent meter, subtract the directly attributed portions before partitioning the remainder. Disclose unassigned use and uncertainty. Fees or untested mass or time shares cannot substitute for a causal utility driver. | `ghg-protocol-product-standard-2011` |\n| `allocation_rework_and_residuals` | pre-release correction and documented waste disposition | If an in-scope attempt fails or requires correction before first acceptance, keep the attributable activity, repeat inspection and actual waste in the numerator. If that unit later first qualifies, count it once on handback. Assign no service count to unreleased rejects. If a residual is returned for use, record its custody transfer. If discarded, trace its measured amount, recipient, responsibility and treatment. Support any recovery treatment and credit under the whole-study method and account for it only once. | `rely-assembly-ownership-faq`, `ghg-protocol-product-standard-2011` |\n| `allocation_owner_article` | matching physical output and service | If the assembly is handed back under continuing customer title, record the physical article in custody and attribute the conversion burdens to the service. When linking to the customer's product model, attach input manufacture and the service once each. The transfer itself adds no co-product allocation. | `unsd-cpc3-food-machinery-services-2025`, `ghg-protocol-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 318
+              line: 8
+              column: 79
+          text: "# Toll assembly of new stainless-steel augers for food-processing mixing tanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22970
+              line: 324
+              column: 1
+            end:
+              offset: 23010
+              line: 324
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34465"
+      family: "validation"
+      span:
+        start:
+          offset: 34465
+          line: 365
+          column: 1
+        end:
+          offset: 36812
+          line: 377
+          column: 1
+      markdown: "## 9. Validation Rules\n\n### Incomplete custody or workshop evidence\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_first_workshop_gate` | applicability and cohort identity | If title, physical issue, fee, fitment or first accepted handback cannot be matched to the same identifiable new assembly, mark applicability inconclusive and withhold the reference count for that unit. If the evidence positively shows a provider-owned article, used-equipment repair or field-only service, reject applicability. | `unsd-cpc3-food-machinery-services-2025`, `unsd-cpc3-food-machinery-parts-2025`, `rely-assembly-ownership-faq` |\n| `validate_count_and_mass` | reference and physical custody | Verify that the reference is 1 item and links only to the service row. Independently reconstruct N from unique first accepted handbacks, and reconcile measured net physical mass for the same order population. If a mass variance remains beyond evidenced tolerance or the numerator and denominator populations differ, mark the related inventory check incomplete. | `sb-food-tank-auger-case`, `ghg-protocol-product-standard-2011` |\n| `validate_utility_and_fates` | attribution and completeness | Check the meter interval partition and allocation evidence, and match each residual to one documented disposition. If a material utility branch, stock movement or disposal fate cannot be resolved, disclose it as missing and withhold completeness. Missing readings do not establish zero, and mere scrap sale or recoverability does not substantiate a treatment credit. | `ghg-protocol-product-standard-2011`, `rely-assembly-ownership-faq` |\n| `validate_coverage` | incomplete or contradictory evidence | If submitted evidence is incomplete or contradictory, distinguish failed applicability from an applicable order with missing inventory values. Record which checks were performed and which were skipped, with their evidence or reason. | `ghg-protocol-product-standard-2011` |\n| `validate_links` | downstream linkage | Preserve the distinct service and physical custody identities. Verify exchange-native compatibility before linkage and check the customer product model for duplicate input or treatment burdens. Use local evidence for site quantities. | `unsd-cpc3-food-machinery-services-2025`, `ghg-protocol-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 240
+              line: 8
+              column: 1
+            end:
+              offset: 318
+              line: 8
+              column: 79
+          text: "# Toll assembly of new stainless-steel augers for food-processing mixing tanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34465
+              line: 365
+              column: 1
+            end:
+              offset: 34487
+              line: 365
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_title_and_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_7686"
+      source_span:
+        start:
+          offset: 9038
+          line: 78
+          column: 1
+        end:
+          offset: 9679
+          line: 78
+          column: 642
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_workshop_only"
+      identity_kind: "explicit"
+      unit_id: "normative_7686"
+      source_span:
+        start:
+          offset: 9680
+          line: 79
+          column: 1
+        end:
+          offset: 10051
+          line: 79
+          column: 372
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_first_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_7686"
+      source_span:
+        start:
+          offset: 10052
+          line: 80
+          column: 1
+        end:
+          offset: 10518
+          line: 80
+          column: 467
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_shared_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_22970"
+      source_span:
+        start:
+          offset: 23136
+          line: 330
+          column: 1
+        end:
+          offset: 23785
+          line: 330
+          column: 650
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_rework_and_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_22970"
+      source_span:
+        start:
+          offset: 23786
+          line: 331
+          column: 1
+        end:
+          offset: 24472
+          line: 331
+          column: 687
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_owner_article"
+      identity_kind: "explicit"
+      unit_id: "normative_22970"
+      source_span:
+        start:
+          offset: 24473
+          line: 332
+          column: 1
+        end:
+          offset: 24930
+          line: 332
+          column: 458
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_first_workshop_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_34465"
+      source_span:
+        start:
+          offset: 34605
+          line: 371
+          column: 1
+        end:
+          offset: 35119
+          line: 371
+          column: 515
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_count_and_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_34465"
+      source_span:
+        start:
+          offset: 35120
+          line: 372
+          column: 1
+        end:
+          offset: 35611
+          line: 372
+          column: 492
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_utility_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_34465"
+      source_span:
+        start:
+          offset: 35612
+          line: 373
+          column: 1
+        end:
+          offset: 36114
+          line: 373
+          column: 503
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_34465"
+      source_span:
+        start:
+          offset: 36115
+          line: 374
+          column: 1
+        end:
+          offset: 36451
+          line: 374
+          column: 337
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_links"
+      identity_kind: "explicit"
+      unit_id: "normative_34465"
+      source_span:
+        start:
+          offset: 36452
+          line: 375
+          column: 1
+        end:
+          offset: 36810
+          line: 375
+          column: 359
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7686"
+      source_span:
+        start:
+          offset: 7686
+          line: 61
+          column: 1
+        end:
+          offset: 7707
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7686"
+      source_span:
+        start:
+          offset: 7735
+          line: 65
+          column: 1
+        end:
+          offset: 8924
+          line: 72
+          column: 189
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22970"
+      source_span:
+        start:
+          offset: 22970
+          line: 324
+          column: 1
+        end:
+          offset: 23010
+          line: 324
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34465"
+      source_span:
+        start:
+          offset: 34465
+          line: 365
+          column: 1
+        end:
+          offset: 34487
+          line: 365
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:46dbfdb3b671bfec357f1cb4d1d015622b23426a856a6bb6831176bad652947a"
+  generated_content_sha256: "sha256:4b6522369efbb9af8822b6366bee031d999ca4f87f98fe5ee22b71aa9523c65a"

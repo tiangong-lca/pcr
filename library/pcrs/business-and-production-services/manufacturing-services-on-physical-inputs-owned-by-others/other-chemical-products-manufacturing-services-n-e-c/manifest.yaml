@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-chemical-products-manufacturing-services-n-e-c
 title:
-  en-US: "Other chemical products manufacturing services n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: "Toll blending of waterborne PVAc paper packaging adhesive"
+  zh-CN: "纸质包装用水性聚醋酸乙烯酯胶粘剂委托调混服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,63 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88427"
     title: "Other chemical products manufacturing services n.e.c."
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope_note: "Paid final blending of previously manufactured customer-owned aqueous PVAc dispersion into one ordinary paper packaging adhesive grade, with continuous customer title and first accepted bulk release. See the canonical classification mapping for any accepted relation and decision evidence."
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: pvac_dispersion_receipt
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the actual customer-owned aqueous PVAc dispersion at intake.
+      - row_id: grid_electricity
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the actual grid region, supply point and voltage basis.
+      - row_id: piped_supply_water
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the actual piped supplier, source and treatment profile.
+      - row_id: pvac_blending_service
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the fee-based final blending service measured by accepted wet mass.
+      - row_id: accepted_pvac_adhesive
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the actual finished aqueous PVAc adhesive grade at first bulk release.
+      - row_id: unused_pvac_dispersion_return
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for this unprocessed aqueous PVAc dispersion returned as non-waste stock.
+      - row_id: offgrade_pvac_adhesive_return
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for this off-specification aqueous adhesive returned as material.
+      - row_id: discarded_pvac_adhesive
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the wet rejected adhesive and its actual treatment destination.
+      - row_id: contained_pvac_wash_liquid
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the contained aqueous PVAc wash residue and actual receiving treatment.
+      - row_id: sewered_pvac_wash_water
+        reason_code: lookup_unavailable
+        explanation: No compatible native flow was verified for the actual wash wastewater connection and receiving treatment.
+  evidence_limits:
+    - "The two issuer filings establish actual paid outsourced adhesive processing, customer-supplied principal physical materials and distinct fees, including waterborne manufacture on a different route. Technical sources support waterborne PVAc paper adhesive toll compounding and packaging adhesive grades. A single same-order record for this exact route showing continuing principal-input and output title, paid blending, and first accepted net wet mass remains unavailable publicly."
+    - "Site-specific quantities, first-release measurements, utilities, waste fates, and balance uncertainties require foreground evidence. No transferable quantitative ranges were verified."
+    - "The reference service and inventory flow identities and formal exchange collection links remain unresolved. Independent methodology and Chinese translation review are pending."

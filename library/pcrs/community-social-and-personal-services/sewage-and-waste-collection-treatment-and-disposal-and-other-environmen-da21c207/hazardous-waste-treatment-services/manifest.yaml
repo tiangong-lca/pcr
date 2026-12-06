@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.hazardous-waste-treatment-services
 title:
-  en-US: "Hazardous waste treatment services"
-  zh-CN: null
-status: scaffold
+  en-US: "Stabilization treatment of hazardous inorganic metal-bearing industrial filter cake"
+  zh-CN: "危险性无机含金属工业滤饼稳定化处理服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "community-social-and-personal-services"
 modules:
@@ -28,10 +28,85 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94321"
     title: "Hazardous waste treatment services"
-    mapping_type: exact
+    mapping_type: narrower
+version: "0.1.0"
+review_metadata:
+  scientific_review: pending
+  classification_scope: "CPC 3.0 94321 narrower subset, confined to commercial stabilization through first confirmed residual release for one hazardous inorganic industrial filter-cake grade. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "A native stabilization service and its compatibility with original net accepted feed kg are unverified. Retained native mass and kg records support the measurement basis."
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    source_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_pointer: /flowproperties/0
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    unit_group_pointer: /unitgroups/2
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    verified_chain: "Mass links to Units of mass, with kg at reference slot 0 and factor 1.0."
+  unresolved_quantity_evidence:
+    - "Public evidence supplies no separately attributable invoice or closed lot inventory for this specific grade. Each dataset needs actual paid scope, intake and release evidence, resource data and fate records."
+    - "treatment_grid_electricity: No representative treatment-only electricity range is available. Use matched meter and shared-meter attribution records from closed cohorts."
+    - "treatment_process_water: The Grassy Mountain notice gives no attributable process-water quantity. Collect route-specific meter or batch water records including additional water in rework, with formulation water already covered by purchased reagent profiles."
+    - "stabilization_cement_kiln_dust: Published examples do not establish a transferable amount for product-grade kiln dust. Use repeated closed-cohort stock and batch additions for the actual kiln source and grade."
+    - "stabilization_portland_cement: Bench tests do not establish a transferable industrial use range. Use measured additions and rework for the actual cement grade and matched closed cohorts."
+    - "stabilization_ferrous_sulfate: Reagent listing does not establish a use range for the declared grade. Use net stock issues or measured additions for the documented hydrate or formulation and matched closed cohorts."
+    - "stabilization_calcium_polysulfide: Reagent listing does not establish a use range for the declared grade. Use net stock issues or measured additions for the documented formulation and concentration and matched closed cohorts."
+    - "stabilization_sodium_hypochlorite: Reagent listing does not establish a use range for the declared grade. Use net stock issues or measured additions for the documented formulation and concentration and matched closed cohorts."
+    - "residual_conformity_testing: No representative testing job count is available. Use delivered job records linked to cohort decisions and repeats."
+    - "accepted_filter_cake: No representative ratio of originally accepted to qualified feed is available. Use paired intake records and closed original-feed lineage through passing and nonqualifying fates."
+    - "stabilization_waste_cement_kiln_dust: No supported use range applies to an actual waste-status lot. Use matched waste handoff, stock and batch records for the actual source, grade, and matched closed cohorts."
+    - "released_solid_residual and nonqualifying_solid_residual: No transferable residual yield range is available. Use matched first-release or nonqualifying outlet weights, residual moisture states and the original feed denominator."
+    - "Direct releases: No representative per-substance release ranges are available. Use treatment-attributable monitoring or supported estimates with substance, compartment, period and coverage recorded."
+  unresolved_flow_identities:
+    - row_id: treatment_grid_electricity
+      name: Grid electricity
+      reason: "The site supplier and grid geography and compatible native product flow are unverified."
+    - row_id: treatment_process_water
+      name: Purchased process water
+      reason: "The site supplier, water grade and compatible native product flow are unverified."
+    - row_id: stabilization_cement_kiln_dust
+      name: Cement kiln dust
+      reason: "The supplier, kiln-dust grade, product status and compatible native product flow are unverified."
+    - row_id: stabilization_portland_cement
+      name: Portland cement
+      reason: "The modeled supplier grade and compatible native product flow are unverified."
+    - row_id: stabilization_ferrous_sulfate
+      name: Ferrous sulfate
+      reason: "The supplied form, concentration where applicable and compatible native product flow are unverified."
+    - row_id: stabilization_calcium_polysulfide
+      name: Calcium polysulfide
+      reason: "The supplied form, concentration where applicable and compatible native product flow are unverified."
+    - row_id: stabilization_sodium_hypochlorite
+      name: Sodium hypochlorite
+      reason: "The supplied form, concentration where applicable and compatible native product flow are unverified."
+    - row_id: residual_conformity_testing
+      name: Purchased residual conformity testing service
+      reason: "The provider-specific scope, testing job basis and compatible native service product flow are unverified."
+    - row_id: accepted_filter_cake
+      name: Declared grade of hazardous inorganic metal-bearing industrial filter cake
+      reason: "Native waste identity depends on the modeled job's actual feed classification, grade and physical state."
+    - row_id: stabilization_waste_cement_kiln_dust
+      name: Waste cement kiln dust
+      reason: "The documented waste handoff status, physical state and compatible native waste flow are unverified."
+    - row_id: completed_treatment_service
+      name: Verified completed stabilization treatment service
+      reason: "A semantically equivalent native service and feed-mass compatibility are unverified."
+    - row_id: released_solid_residual
+      name: Released conforming solid treatment residual from the declared feed grade
+      reason: "Native residual identity depends on the actual characterized waste state and first eligible disposal receiver."
+    - row_id: nonqualifying_solid_residual
+      name: Nonqualifying solid treatment residual from the declared feed grade
+      reason: "Occurrence, characterized classification, physical state and compatible native waste flow require actual outlet records."

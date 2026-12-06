@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.man-made-fibre-manufacturing-services
 title:
-  en-US: "Man-made fibre manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Melt-spinning service for customer-owned high-tenacity polypropylene multifilament yarn
+  zh-CN: 客户自有聚丙烯高强复丝熔融纺丝服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,68 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88429"
-    title: "Man-made fibre manufacturing services"
-    mapping_type: exact
+    title: Man-made fibre manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope: >-
+    Paid production of one specified industrial grade of high-tenacity, flat continuous PP multifilament yarn
+    by melt-spinning, drawing and winding customer-owned premanufactured PP. The customer retains title through
+    first accepted factory release. The fee and ownership must be substantiated for the actual lot.
+    See classifications/mappings/cpc-3.0-to-pcr.yaml for the authoritative relation and linked decision if accepted.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: The mass property and unit group are supported separately. An eligible native fee-based service product flow and its mass property linkage remain unverified.
+  unresolved_quantity_evidence:
+    - Actual orders, matched title and processing fee for the same PP and yarn lots, and first accepted net mass at the factory are required for dataset eligibility.
+    - Site-specific net material draws, tare and spool weighings, electricity and water use, shared-load attribution, rework and residual routes, and any direct emissions require verified foreground records.
+    - For pp_uv_masterbatch, confirm actual polypropylene carrier and supplier formulation, lot and stock/issue/return evidence, and a representative matched cohort amount or range. No supplier example dosage is adopted.
+    - Published commercial offers and a comparable bulked-yarn declaration establish no transferable activity amounts, acceptance thresholds, residual fates, emission factors or numeric ranges for this route.
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: customer_pp_pellets
+        reason_code: native_identity_unverified
+        explanation: Customer-owned fibre-grade polypropylene pellets of the actual premanufactured grade and condition.
+      - row_id: pp_pigment_masterbatch
+        reason_code: native_identity_unverified
+        explanation: Whole polypropylene-carrier pigment masterbatch of the actual declared formulation, where used.
+      - row_id: pp_uv_masterbatch
+        reason_code: native_identity_unverified
+        explanation: Verify native mass-compatible identity for the whole separately issued polypropylene-carrier ultraviolet stabilizer masterbatch of the actual supplier formulation.
+      - row_id: applied_spin_finish
+        reason_code: native_identity_unverified
+        explanation: Whole spin-finish formulation compatible with the declared polypropylene-filament grade, where used.
+      - row_id: paperboard_core
+        reason_code: native_identity_unverified
+        explanation: Paperboard winding core with an actual consumption or reuse basis, where used.
+      - row_id: grid_electricity
+        reason_code: native_identity_unverified
+        explanation: Verify the site's actual grid supply geography and voltage and the applicable native flow property and unit. A flow exposing only Net calorific value requires verification of the mapping from metered Energy to that native property.
+      - row_id: mains_cooling_water
+        reason_code: native_identity_unverified
+        explanation: Actual source of mains water supplying the cooling loop when applicable.
+      - row_id: melt_spinning_service
+        reason_code: native_identity_unverified
+        explanation: Independently verify the fee-based manufacturing service and mass property link.
+      - row_id: discarded_pp_purge
+        reason_code: native_identity_unverified
+        explanation: Documented discarded PP melt purge of the actual composition and waste state.
+      - row_id: discarded_pp_yarn
+        reason_code: native_identity_unverified
+        explanation: Documented waste PP multifilament yarn of the actual reject state and composition.
+      - row_id: cooling_blowdown
+        reason_code: native_identity_unverified
+        explanation: Actual cooling-loop blowdown to an identified treatment receiver, if generated.
+      - row_id: pp_particulate_air
+        reason_code: native_identity_unverified
+        explanation: Independently characterised direct polypropylene particulate emission to the applicable air compartment, if generated.

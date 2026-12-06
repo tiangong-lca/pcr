@@ -1,37 +1,93 @@
 schema_version: 1
-id: pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.post-harvest-crop-services
+id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.post-harvest-crop-services"
 title:
-  en-US: "Post-harvest crop services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract drying and cleaning of shelled maize"
+  zh-CN: "已脱粒玉米受托干燥及清理服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "86111"
     title: "Post-harvest crop services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "A compatible public contract drying and cleaning service flow was not verified. Confirm the selected service flow supports the declared kg basis before binding it."
+  unresolved_quantity_evidence:
+    - "Campaign measurements and equipment-specific release evidence are required for attributable utilities, grain and residue mass and moisture, and on-site emission quantities. The cited sources do not establish transferable route-wide defaults."
+    - "Ducted grain particulate and dryer combustion filterable and condensable releases require actual outlet, fraction and source attribution data. Independently quantify any reported organic analyte. The cited primary references do not supply representative measured ranges for this direct-fired grain conditioning service."
+  unresolved_inventory_flow_candidates:
+    - row_id: "maize_wet_intake"
+      candidate: "Customer-owned wet shelled maize"
+      rejection_reason: "Verify the custody input identity at the received wet shelled state, along with mass support. A compatible public Tiangong record was not verified."
+    - row_id: "grid_electricity"
+      candidate: "Grid electricity at the service site"
+      rejection_reason: "Verify the electricity identity for the declared grid geography, voltage and energy support. A compatible public Tiangong record was not verified."
+    - row_id: "pipeline_natural_gas"
+      candidate: "Pipeline natural gas at the dryer"
+      rejection_reason: "Verify pipeline natural gas as supplied to the dryer and the matching fuel-energy support. A compatible public Tiangong record was not verified."
+    - row_id: "maize_conditioning_service"
+      candidate: "Contract drying and mechanical cleaning service for shelled maize"
+      rejection_reason: "Verify the exact contract service identity and mass-of-accepted-maize support rather than a commodity identity. A compatible public Tiangong record was not verified."
+    - row_id: "maize_conditioned_return"
+      candidate: "Customer-owned dried and mechanically cleaned shelled maize"
+      rejection_reason: "Verify the custody return identity at the dried and screened shelled state, along with mass support. A compatible public Tiangong record was not verified."
+    - row_id: "maize_screenings"
+      candidate: "Discarded maize screenings"
+      rejection_reason: "Verify the discarded screening fraction as a waste with the recorded treatment destination. A compatible public Tiangong record was not verified."
+    - row_id: "maize_collected_dust"
+      candidate: "Captured maize grain dust for treatment"
+      rejection_reason: "Verify captured maize grain dust as a waste distinct from particulate released to air. A compatible public Tiangong record was not verified."
+    - row_id: "maize_rejected_grain"
+      candidate: "Rejected shelled maize for treatment"
+      rejection_reason: "Verify rejected shelled maize as a treatment-bound waste. A compatible public Tiangong record was not verified."
+    - row_id: "maize_evaporated_water"
+      candidate: "Water vapour from maize drying, to air"
+      rejection_reason: "Verify the elementary identity and air compartment for grain-derived water vapour. A compatible public Tiangong record was not verified."
+    - row_id: "maize_fugitive_particulate"
+      candidate: "Fugitive maize grain particulate matter to air"
+      rejection_reason: "Verify fugitive grain particulate as an elementary exchange with a compatible measured fraction and air compartment. A compatible public Tiangong record was not verified."
+    - row_id: "dryer_nitrogen_oxides"
+      candidate: "Nitrogen oxides as nitrogen dioxide equivalent, to air"
+      rejection_reason: "Verify the nitrogen oxide identity, air compartment and nitrogen dioxide equivalent basis. A compatible public Tiangong record was not verified."
+    - row_id: "maize_ducted_particulate"
+      candidate: "Ducted maize grain particulate to air"
+      rejection_reason: "Verify ducted grain-origin particulate, measured fraction and native air compartment and mass support."
+    - row_id: "dryer_burner_filterable_pm"
+      candidate: "Filterable particulate from dryer fuel combustion to air"
+      rejection_reason: "Verify the actual filterable combustion fraction and compatible elementary flow identity, air compartment and mass support."
+    - row_id: "dryer_burner_condensable_pm"
+      candidate: "Condensable particulate from dryer fuel combustion to air"
+      rejection_reason: "Verify the actual condensable combustion fraction, air compartment and compatible native mass support."
+updated_at_utc: "2026-11-29T06:54:20.095Z"

@@ -1,10 +1,1043 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88712"
-  title: "Tank, reservoir and metal container manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.tank-reservoir-and-metal-container-manufacturing-services"
+  classification_refs: "CPC 3.0 Tank, reservoir and metal container manufacturing services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Separately payable shop fabrication of one declared configuration of new, complete, stationary unpressurized horizontal mild-steel liquid storage tank from purchaser-owned shell and end plate through signed dry shop release."
+  excluded_products: "Merchant tanks, component-only fabrication, vertical or field-erected tanks, pressure vessels, transport tanks, repair, engineering and design, standalone finishing or inspection, transport, installation, post-release storage, commissioning and use."
+  representative_product: "Shop fabrication service for a complete horizontal mild-steel tank of one declared stationary unpressurized liquid-storage configuration."
+  production_route: "Receipt of purchaser plate, shop assembly and integral finish where performed, attributable acceptance work, and first signed dry shop release."
+  market_state: "Payable shop service at first accepted dry release of the purchaser's complete tank before outbound transport."
+functional_unit:
+  what: "Complete the ordered shop fabrication service through the first signed dry shop release of the purchaser's conforming tank."
+  how_much: "Service for one complete accepted tank of the one declared configuration."
+  how_well: "Meet the order's recorded acceptance criteria. Require a same-tank signed shop release that records acceptance, dry condition, date and any closed defects. Pending or conditional releases remain open."
+  how_long_or_cycle: "One fabrication and release cycle from documented shop receipt of the purchaser's principal plates through first eligible signed dry release. Include attributable earlier attempts and pre-release rework."
+  reference_flow_link: "tank_fabrication_service"
+system_boundary:
+  rules:
+    - rule_id: b_commercial
+      applies_to: "order eligibility"
+      rule: "Require the executed order and pricing line that establish a payable shop conversion independently of merchant supply, installation and logistics. Verify continuing purchaser title to the principal plates, work in progress and finished tank. Free issue, a bank guarantee or an award alone cannot establish all three facts."
+      source_ids:
+        - unsd-cpc3-2025
+        - cestat-sai-2018
+        - iocl-tank-boq-2022
+        - gst-meera-2020
+    - rule_id: b_shop
+      applies_to: "shop_fabrication"
+      rule: "Include attributable internal handling, plate preparation and assembly, welding, integral finishing when recorded, shop acceptance and rework through release, and their utilities, capture and on-site waste handling. Preserve activity tags that support measured burden attribution."
+      source_ids:
+        - iocl-tank-boq-2022
+        - iocl-tank-shop-2024
+        - metallfors-tanks
+        - jrc-ilcd-2010
+    - rule_id: b_gate
+      applies_to: "tank_fabrication_service"
+      rule: "End at first signed and conforming dry shop release for the same complete serial before any outbound freight. If the only sign-off occurs at installation or delivery, the record lacks the required gate. Keep post-release staging, outbound loading, transport, field work, warranty, and later operation outside."
+      source_ids:
+        - iocl-tank-shop-2024
+        - metallfors-tanks
+    - rule_id: b_outlets
+      applies_to: "material and outlet boundaries"
+      rule: "Distinguish usable unused plate returned to the owner, offcuts discarded, captured dust, test-water reuse, offsite treatment, and separately evidenced direct emissions. Attribute on-site waste handling within the shop and link verified external treatment once where required by the study scope."
+      source_ids:
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Custody receipt of purchaser-owned principal mild-steel shell and end plate for one identified new-tank shop order, with traceable mass and plate-to-serial assignment."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower paid manufacture of a complete conventional stationary unpressurized horizontal liquid storage tank."
+  recursive_input_rule: "Treat principal steel as an upstream owner input and keep work in progress, internal movements and attributable rework in the single shop service. Identify any approved separate service by its actual boundary and avoid counting the same activity twice."
+  upstream_dataset_requirement: "Link owner steel production and inbound transport separately once in the wider tank study. For shop inputs, link matching meter supply, merchant materials and treatment datasets only to verified quantities, geography and technology."
+  disclosure: "Record site, released cohort, contract title and pricing scope, physical custody and waste routes, start and gate timing, measured coverage, allocation, material exclusions and unresolved exchanges."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract shop fabrication service for a first-accepted stationary horizontal mild-steel liquid storage tank"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "executed order and separate payable shop line"
+    - "principal plate and finished tank title"
+    - "site and reporting period"
+    - "tank serial and material trace keys"
+    - "declared build specification and revision"
+    - "stationary horizontal unpressurized liquid-storage class"
+    - "first signed dry release and acceptance evidence"
+    - "opening and closing work in progress"
+    - "residual disposition and measurement coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique eligible serial once at its first signed dry acceptance, using one declared configuration and site. Quoted units, stock issues, inspection repeats, held and ultimately rejected tanks contribute no accepted count."
+  - id: dry_net_mass
+    applies_to: "principal steel custody and tank return"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Record separately the actual net issued plate mass, measured returned and discarded steel, and measured dry released tank mass. Use traceable weighing with actual tare for fixtures and handling equipment. Account for ancillary materials and retained finish before relating assembled dry mass to principal plate."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Obtain positive N by counting unique first-accepted serials for the same closed order cohort, configuration and shop. Attribute every numerator to that cohort and divide by N once. Use neither billed mass nor nominal capacity to convert the service count."
+  - id: meter_units
+    applies_to: "utility and waste evidence"
+    required_property_ref:
+      name: "Declared meter property"
+      uuid: ""
+    required_unit: "kWh, MJ, m3 or kg as appropriate"
+    rule: "Retain meter units and period and convert only on an evidenced basis. Use 1 kWh = 3.6 MJ where the energy representation changes. Separate purchased test water, internal reuse and actual offsite transfer or discharge."
+process_map:
+  - id: shop_fabrication
+    name: "Shop fabrication through first dry release"
+    inclusion: "required"
+    inclusion_condition: "Executed fee order, verified retained title, completed same-serial dry shop release"
+    role: "Gate-to-gate fabrication service with internal activity records for receipt, assembly, integral finish, acceptance and rework"
+    quantitative_reference: "tank_fabrication_service"
+process_inventory:
+  - id: shop_fabrication
+    label: "Shop fabrication through first dry release"
+    inputs:
+      product:
+        - row_id: principal_plate
+          role: "Purchaser-issued principal plate"
+          name: "Mild-steel plate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record customer-owned shell and end plate for the same job from net intake weights and lot-to-tank assignments. Separate grades into their own exchanges where the study models distinct plate commodities."
+          amount:
+            expression: "Traced net plate mass received into cohort custody, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iocl-tank-boq-2022
+            ranges: []
+        - row_id: shop_electricity
+          role: "Purchased shop electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record the electricity imported to serve the eligible shop activity. Match the actual grid and voltage before selecting a compatible native exchange."
+          amount:
+            expression: "Metered attributable purchase, with a reconciled shared-meter portion where relevant, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: welding_electrode
+          role: "Welding electrode input"
+          name: "Steel welding electrode"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the job issue balance for the actual electrode if consumed. Keep the electrode product distinct from the metal deposited in the assembly."
+          amount:
+            expression: "Net measured or reconciled electrode mass issued to the covered work, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gst-meera-2020
+            ranges: []
+        - row_id: primer
+          role: "Integral exterior primer input"
+          name: "Protective steel primer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the actual formulation, lot, supplier and as-supplied state for primer applied in the covered shop order before acceptance. Record different formulations and evidenced separate thinner or cleaner individually."
+          amount:
+            expression: "Net attributable as-supplied mass, with unused return and stock changes reconciled, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iocl-tank-boq-2022
+            ranges: []
+        - row_id: tap_test_water
+          role: "Metered tap water for shop acceptance"
+          name: "Tap water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
+          property_unit: "Volume / m3"
+          description: "Record only externally supplied tap water where the shop used and metered it for acceptance. Use a separate supported exchange if another water source was actually used."
+          amount:
+            expression: "Attributable net incoming metered volume. Trace internal reuse separately from new intake, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tap_test_water
+              source_ids:
+                - iocl-bihar-shop-2019
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: tank_fabrication_service
+          role: "First accepted fabrication service"
+          name: "Contract shop fabrication service for a first-accepted stationary horizontal mild-steel liquid storage tank"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count only a completed qualifying tank with the same-serial signed dry release for the executed fee order."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - cestat-sai-2018
+                - metallfors-tanks
+            ranges: []
+        - row_id: customer_tank
+          role: "Physical finished tank returned in custody"
+          name: "Dry stationary horizontal mild-steel liquid storage tank"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the purchaser's complete dry tank separately at the release gate for the linked product inventory. Its physical handback remains customer property and adds no service denominator or second commercial output."
+          amount:
+            expression: "Actual dry net mass after authorized integral additions and measured tare removal, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - metallfors-tanks
+            ranges: []
+        - row_id: usable_plate_return
+          role: "Usable owner plate returned"
+          name: "Mild-steel plate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record unused serviceable plate returned to the purchaser with a stock receipt. Distinguish this custody movement from a waste shipment."
+          amount:
+            expression: "Verified returned net mass from the same plate cohort, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iocl-tank-boq-2022
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        - row_id: steel_offcut
+          role: "Discarded plate offcut"
+          name: "Mild-steel offcut scrap"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate discarded plate offcuts from inventory held for use or returned as usable owner stock. Preserve custody and verified waste recipient."
+          amount:
+            expression: "Net weighed discarded offcut material from the covered jobs, adjusted for held stock, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: spent_test_water
+          role: "Spent acceptance water sent for treatment"
+          name: "Spent tank acceptance water"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record actual externally treated water transferred beyond the gate. Track onsite reuse within the boundary and characterize any direct recipient release separately."
+          amount:
+            expression: "Measured discharged-to-treatment volume on the same test-water ledger and period, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iocl-bihar-shop-2019
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: captured_fabrication_dust
+          role: "Captured steel fabrication dust"
+          name: "Captured steel fabrication dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where capture is documented, record dust removed from collection equipment with its actual waste disposition. Keep measured emissions separate."
+          amount:
+            expression: "Net weighed captured dust assigned to the matching source and cohort, with stored residues reconciled, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: spent_primer
+          role: "Discarded primer from integral finishing"
+          name: "Discarded protective steel primer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record discarded primer when the actual transfer is evidenced. Keep reusable stock, adherent film, captured overspray and cleaning residues in their actual fate ledgers. Count distinct managed transfers once, including any mixed residue."
+          amount:
+            expression: "Attributable net waste mass supported by lot and actual manifest, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iocl-tank-boq-2022
+                - jrc-ilcd-2010
+            ranges: []
+      elementary:
+        - row_id: fabrication_pm10_air
+          role: "Measured particulate release to air"
+          name: "Particulate matter, PM10"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this row only for a documented PM10 release to the environment from the covered activity. Match particle size, compartment and measurement coverage. Do not derive airborne mass from captured dust alone."
+          amount:
+            expression: "Measured emitted mass or documented site calculation for the covered interval and source, with uncertainty, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: weld_manganese_air
+          role: "Manganese in welding particulate to outdoor air, as Mn"
+          name: "Manganese in welding particulate to outdoor air, as Mn"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material manganese only where the actual arc method and consumables support the final outlet measurement or compatible factor. Report elemental Mn mass and establish any specific oxide independently. Add any substantiated additional burden as its own exchange for the actual input, residual or emission. Include fuels, other consumables, fitted components, water sources and wastewater contaminants only on their supported site and cohort bases. Preserve the record even when a native identity requires review."
+          amount:
+            expression: "Divide the attributable actual outdoor manganese mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-electric-arc-welding
+            ranges: []
+allocation_rules:
+  - rule_id: a_job
+    applies_to: "shop_fabrication"
+    rule: "Subdivide at the job and activity level first. Charge directly traced accepted work, normal setup, rework, repeat inspection and documented terminal rejects to the causal closed cohort. Carry open work and its traced burdens to disposition. An order with no eligible release has zero service output and requires separate study treatment."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_shared
+    applies_to: "shared electricity, other utilities and capture"
+    rule: "Subtract nested measurements before allocating the residual measured shared quantity. Match the physical driver to the actual source and period, such as measured equipment load times active time for shared electrical work. Include all competing jobs and attributable standby. Reconcile driver shares and leave unexplained or unrepresentative quantities unresolved."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_title
+    applies_to: "purchaser plate and completed tank"
+    rule: "Maintain the material-custody ledger separately from the paid service. In the linked product study include supplied upstream steel and attributable losses once. Neither fees, plate value, scrap proceeds nor total wet or dry mass allocates the shop burden by default."
+    source_ids:
+      - unsd-cpc3-2025
+      - cestat-sai-2018
+      - jrc-ilcd-2010
+  - rule_id: a_residual
+    applies_to: "owner-returned material and discarded residual"
+    rule: "Track usable plate returns and internal reuse by lot. Resolve discarded material with a measured quantity and verified receiving route. Assess a genuinely useful co-output only where its distinct quality, sale or use, and custody are documented. Apply the declared study allocation method if relevant. A scrap collection slip alone gives no avoided-production credit."
+    source_ids:
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_release
+      process_id: "shop_fabrication"
+      flow_role: "consideration, physical title and accepted serial"
+      record_type: "signed order, custody and shop release records"
+      raw_fields: "Order and payable job line, plate and tank owner, shop, lot, serial, configuration and revision, first acceptance and dry condition, timestamp, signer, failed or held status and subsequent closure"
+      collection_method: "Match executed title and pricing terms, intake custody, internal job card and signed shop release before dispatch"
+      unit: "item"
+      frequency: "Every intake, state change and release"
+      temporal_coverage: "Same closed order cohort with attributable carry-in work"
+      site_scope: "Receiving shop, work bay and release gate"
+      aggregation_rule: "Count unique eligible serials once and retain all zero-count dispositions separately"
+      quality_evidence: "Signed order, commercial line, linked batch and material tickets, signed dated release and dispatch chronology"
+    - protocol_id: cp_steel
+      process_id: "shop_fabrication"
+      flow_role: "principal plate, physical tank and residual mass"
+      record_type: "net weight and custody ledger"
+      raw_fields: "Plate lot, accepted tank serial, opening and closing steel and work in progress, gross and tare, scale identity, returned unused plate, offcut, captured loss and other material added, waste receiver"
+      collection_method: "Reconcile weigh records, physically traced job issues, verified material composition where used and independent transfer tickets"
+      unit: "kg"
+      frequency: "Each material transfer, tank release and stock close"
+      temporal_coverage: "Same closed jobs including carry-in and later-dated waste movement traced to held stock"
+      site_scope: "Shop stores, work bay and physical handover points"
+      aggregation_rule: "Close mass on a common principal-steel basis and retain mixed composition, measured dry assembly mass and unknown losses separately"
+      quality_evidence: "Scale verification, material identification, actual tare, stock log, recipient and signed custody evidence"
+    - protocol_id: cp_utilities
+      process_id: "shop_fabrication"
+      flow_role: "purchased energy and shared shop support"
+      record_type: "meter, duty and consumables ledger"
+      raw_fields: "Period, nested meter identifiers and locations, start and end readings, equipment and observed load and duty, users of shared resources, consumable product, lots, issues, returns and stocks"
+      collection_method: "Align readings and supply receipts to covered jobs and operating modes. Check meter hierarchy and actual materials issued and returned"
+      unit: "kWh, MJ, h, kW, kg"
+      frequency: "Each consumption interval, issue and inventory close"
+      temporal_coverage: "Covered jobs, pre-release rework, correlated common intervals and standby"
+      site_scope: "Work bays, utility supply, finishing area and common services within gate"
+      aggregation_rule: "Assign direct use first and then allocate unduplicated shared use to all users. Close against measured totals and unassigned differences"
+      quality_evidence: "Calibrated meter and scale records, meter map, source invoices, stock statements and physical-driver evidence"
+    - protocol_id: cp_tap_test_water
+      process_id: "shop_fabrication"
+      flow_role: "incoming tap water used for shop acceptance"
+      record_type: "metered test-water ledger"
+      raw_fields: "Supply source, meter readings and interval, job and tank serial, documented reused volume, retained water and timing, known losses and routing"
+      collection_method: "Trace actual purchased tap water to job-meter intervals. Verify tap supply and record shared cycles and return or reuse independently. Sum attributable new intake and divide by N for the same cohort"
+      unit: "m3"
+      frequency: "Each metered intake and acceptance interval"
+      temporal_coverage: "Same cohort including earlier attributable checks and repeated acceptance work"
+      site_scope: "Shop acceptance bay and associated supply meter"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration, bill or verified supply record, matching serials and water-balance evidence"
+    - protocol_id: cp_weld_primer
+      process_id: "shop_fabrication"
+      flow_role: "Welding consumables, integral primer and release evidence"
+      record_type: "Serial traveller, batch, weigh and source records"
+      raw_fields: "electrode grade/lot, base material, actual arc method and mode, shielding gas, electrode used and deposits or unconsumed stubs, primer lot and formulation or safety data sheet, actual application and drying, species and particle fraction, recovery and capture, ventilation or fugitive path, final outlet and test coverage"
+      collection_method: "Match applicable operations and issues, returns and stock to serial, lot and interval. Verify actual air and capture boundaries and distinguish retained film, managed residue, fugitive and ducted fates."
+      unit: "kg, mg/m3, m3"
+      frequency: "Each relevant weld, application or drying event and monitoring interval"
+      temporal_coverage: "Same order including attributable pre-release rework and drying"
+      site_scope: "Actual in-gate welding and integral exterior primer work stations, controls and final discharge"
+      aggregation_rule: "Reconciled use and terminal fate by consumable lot, action and species"
+      quality_evidence: "Work traveller, weights and consumable specifications, control coverage and verified sampling or factor basis"
+    - protocol_id: cp_outlets
+      process_id: "shop_fabrication"
+      flow_role: "waste, residual and release evidence"
+      record_type: "transfer records and outlet measurement ledger"
+      raw_fields: "Source, quantity and unit, waste state, recipient, transfer ticket, pathway, interval, concentration and compatible discharge volume, coverage and detection limit"
+      collection_method: "Match actual transfers and measurements to job keys and specific source intervals. Trace destination and distinguish captured mass, treatment transfer, direct release and unknown route"
+      unit: "kg, m3, mg/m3 or mg/L as recorded"
+      frequency: "Each transfer and representative monitoring interval"
+      temporal_coverage: "Same cohort or evidenced compatible shared source period"
+      site_scope: "Shop source, capture system, drain and site boundary"
+      aggregation_rule: "Attribute each physical transfer or elementary release once by stream and compartment with closure and unresolved quantities"
+      quality_evidence: "Transfer and receiver records, monitoring and calibration, source map, laboratory or calculation evidence and uncertainty"
+  calculation_rules:
+    - id: c_count
+      applies_to: "tank_fabrication_service"
+      rule: "Sum one eligible serial at its first documented dry shop release to obtain positive N. Scan for repeated IDs, held or rejected states, and prior releases."
+      inputs:
+        - cp_order_release
+      output: "Accepted count N and unique serial list"
+      source_ids:
+        - cestat-sai-2018
+        - metallfors-tanks
+    - id: c_steel
+      applies_to: "purchaser steel custody"
+      rule: "Add actual net plate received to opening tracked steel and work in progress. Reconcile to plate mass embodied in accepted tanks, unused steel returned, discarded and captured steel, and closing tracked stock and work in progress. Include other evidenced fates and report the residual. Derive plate content of assemblies or mixed residues only from traceable component or composition evidence."
+      inputs:
+        - cp_order_release
+        - cp_steel
+        - cp_outlets
+      output: "Principal-plate mass closure, dry tank mass separately and unexplained difference with uncertainty"
+      source_ids:
+        - iocl-tank-boq-2022
+        - jrc-ilcd-2010
+    - id: c_water
+      applies_to: "tap water and used water boundaries"
+      rule: "Reconcile incoming metered water and opening water stock with verified treatment transfers, direct release, evidenced retained water or other loss, and closing stock. Keep recirculation internal and report any unexplained difference. Tank rated capacity alone supplies no measured water amount."
+      inputs:
+        - cp_tap_test_water
+        - cp_outlets
+      output: "Water balance and separate attributable destination quantities"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_share
+      applies_to: "electricity, consumables and shared outlet attribution"
+      rule: "On matching source intervals add traced values to each compatible shared remainder times the target's documented physical share among all users. Keep the covered and uncovered portions, driver and reconciliation with the measured total."
+      inputs:
+        - cp_order_release
+        - cp_utilities
+        - cp_outlets
+      output: "Source totals, attributable numerators, reconciled shares and unresolved gaps"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_welding_species
+      applies_to: "Actual welding particulate"
+      rule: "Prefer representative species mass at the final outlet, or use matched concentration times discharged volume converted to kg. For a demonstrably applicable species factor, multiply by actual consumed electrode on the matching factor basis. Deduct unused returns, remaining stock and unconsumed stubs; deposited metal remains part of electrode consumed. Match base and electrode material, arc mode, units and controls. Deduct evidenced capture of the same species, interval and fraction only from an uncontrolled estimate. Preserve the measured PM10 coverage and chemical fractions without adding constituents as a second total particulate release."
+      inputs:
+        - cp_weld_primer
+        - cp_outlets
+        - c_share
+      output: "Actual attributable mass of identified welding particulate constituents"
+      source_ids:
+        - epa-ap42-electric-arc-welding
+    - id: c_primer_fate
+      applies_to: "Integral in-gate primer application and drying for the same order"
+      rule: "Reconcile as-supplied net use by formulation from issues and opening stock less unused returns and closing stock. Trace evidenced film retention, usable recovery, captured overspray, managed residues, actual atmospheric discharge and any unexplained balance. Use matched exhaust or fugitive species measurement, or a compatible balance of documented actual species input and known fates. A measured post-control release receives no second capture deduction. Add individual vapour flows only for evidenced chemical identity, reporting basis and actual fate. Total VOC or a formulation fraction alone does not establish any single vapour discharge. Include atmospheric overspray only where a compatible particle fraction is supported."
+      inputs:
+        - cp_weld_primer
+        - cp_outlets
+        - c_share
+      output: "Disjoint primer and related consumable fates and verified released species masses"
+      source_ids:
+        - iocl-tank-boq-2022
+        - epa-eiip-surface-coating
+    - id: c_emission
+      applies_to: "direct substance release"
+      rule: "Where a direct release can be quantified, obtain released mass from measured mass or matched concentration times actual discharge volume at comparable conditions with explicit unit conversion. Track detection limits, unmeasured intervals and direct versus captured or treated pathways."
+      inputs:
+        - cp_outlets
+      output: "Attributable release mass by actual substance and compartment and associated uncertainty"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable numerator by N once in its own unit per reference flow. The service output is one item. Retain the unscaled ledger and the source values for each published quantity."
+      inputs:
+        - cp_order_release
+        - cp_steel
+        - cp_utilities
+        - cp_tap_test_water
+        - cp_outlets
+        - cp_weld_primer
+        - c_welding_species
+        - c_primer_fate
+      output: "Per-reference inventory amounts and linked audit ledgers"
+      source_ids:
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_eligibility
+      applies_to: "title, fee and acceptance"
+      requirement: "Require contemporaneous matched records for continuous title, separate shop consideration and first signed acceptance of a complete dry tank before transport. Retain unresolved reservations and exclude their serials until closure."
+      evidence: "Executed order and pricing line, traceable materials and signed release with dispatch chronology"
+    - id: dq_cohort
+      applies_to: "order and companion measurements"
+      requirement: "Use the same closed cohort, configuration, site and attributable attempt window. Identify carried work, calibration, sampling, basis changes and actual tare. Disclose gaps and investigate material unexplained differences."
+      evidence: "Order ledger, unique release list, work-in-progress and weighing records, closure and uncertainty record"
+    - id: dq_shared
+      applies_to: "pooled environmental measurements"
+      requirement: "Validate shared driver causality and complete user coverage. Reconcile the measured total with direct, allocated and unassigned quantities."
+      evidence: "Meter hierarchy, interval joins, recorded user activity, support for driver and reconciliation"
+    - id: dq_destination
+      applies_to: "wastes, emissions and water"
+      requirement: "Distinguish measured, supported estimated, below detection, evidenced absent and missing quantities. Bind the pathway, recipient, interval and measurement method to each material result."
+      evidence: "Outlet and transfer records, source maps, actual receiving route, coverage and uncertainty"
+validation_rules:
+  - rule_id: v_applicability
+    applies_to: "executed manufacturing service"
+    rule: "Confirm separate payable in-shop fabrication, retained title to principal plates and tank, one declared stationary horizontal unpressurized configuration and a new complete accepted output. Escalate any bundled goods sale or mixed freight, installation, engineering or storage charge that cannot be distinguished."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2512
+      - cestat-sai-2018
+      - gst-meera-2020
+  - rule_id: v_release
+    applies_to: "tank_fabrication_service"
+    rule: "Verify same-serial traceability and the first signed conforming dry shop release before outbound handling or transport. Require unique positive N, exclude open and finally rejected units, and trace earlier attempts to their final disposition without duplicated output."
+    source_ids:
+      - iocl-tank-shop-2024
+      - metallfors-tanks
+  - rule_id: v_closure
+    applies_to: "inventory reconciliation"
+    rule: "Check measured dry net and actual tare, common plate basis and finite per-reference quantities, and match the closed cohort to each utility and outlet numerator. Investigate consequential balance differences, carry-in and unallocated amounts before asserting completeness."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: v_release_evidence
+    applies_to: "waste, water and air"
+    rule: "Verify the actual fate and separate material custody, captured residues, treated transfers and direct releases. Preserve uncertainty and missing evidence. No release or avoided burden may be inferred from a residual movement record alone."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: v_identity
+    applies_to: "native model and comparison"
+    rule: "Verify native service-flow compatibility and all required exchange identities before claiming a linked native model. Confirm the same boundary, configuration, unit, acceptance, evidence coverage and allocation for comparisons."
+    source_ids:
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attribute the measured fabrication stage in an owner's wider tank study or a study of the same separately payable shop service. Link steel production, transport, site installation, operation and end of life separately on their own evidence."
+  allowed_use: "A completed, evidenced conversion service with matching ownership, tank configuration, dry acceptance gate and measured cohort and site scope."
+  excluded_use: "A complete tank-product inventory or proof of design, performance, test safety, storage suitability, installation, operation or conformity outside the actual order."
+  required_metadata: "Order and distinct fee scope, title and custody, tank configuration and material trace, unique released count, dry state, time boundary, site and cohort, measurements and units, method for disaggregation, waste routes, unresolved quantities and identities."
+  required_quality_disclosure: "Public evidence establishes classification, commercial and shop-route context. It supplies no transferable consumption, mass loss, energy, water, emission, or recovery range for this matched release basis. Report measured or supported site values, unmatched terms, uncertainty and unresolved native identities."
+  update_trigger: "Change in title or charge, product configuration, workshop, gate, process coverage or equipment, material sourcing, allocation, utilities, pollution control or waste destination."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 480](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 fee and ownership, tank manufacturing subclass and separate service boundaries."
+  - id: "unsd-isic4-2512"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4, class 2512](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2512)"
+    used_for: "Independent activity scope for normally stationary metal tanks."
+  - id: "cestat-sai-2018"
+    type: "official_guidance"
+    reference: "[CESTAT, CCE Aurangabad v Sai Equipments, appeal E/1429/2010, order 87793/2018, 12 October 2018, paras. 3–7](https://www.casemine.com/judgement/in/5de6bafb46571b2fd68a472f)"
+    used_for: "Reproduced tribunal account of actual factory work and a separately billed horizontal tank fabrication and welding labour line. The disposition concerns excise limitation."
+  - id: "iocl-tank-boq-2022"
+    type: "official_guidance"
+    reference: "[IndianOil, 2022_NRO_156098_1 and PR 7657048, BOQ preview reproduced in the TenderKart archive](https://tenderkart.in/tender/f15325d2-02d2-4d85-8e5a-f534088109cf)"
+    used_for: "Purchaser-issued principal shell and end plates, assembly, integral finish and shop testing in the advertised order. The preview and award listing leave executed title, lot acceptance and allocation for verification."
+  - id: "iocl-tank-shop-2024"
+    type: "official_guidance"
+    reference: "[IndianOil notice SRCC/PT/229/TAPSO/2023-24, signed 28 March 2024, reproduced copy, pp. 3, 10–11 and 30](https://www.scribd.com/document/721135377/Tendernotice-1-2024-03-30T122546-755)"
+    used_for: "Purchaser's bidder-shop route, shop testing, allocated steel issue locations and priced orders."
+  - id: "iocl-bihar-shop-2019"
+    type: "official_guidance"
+    reference: "[IndianOil notice RCC/ERO/37/2018-19/PT-239, signed 6 March 2019, reproduced copy, pp. 9 and 11–12](https://www.scribd.com/document/402935542/Tendernotice-1)"
+    used_for: "Distinguishes stationary horizontal tanks from transport tanks and pressure vessels, and documents possible shop water and energy use. The pricing in this notice bundles some freight and is ineligible evidence of a distinct shop fee."
+  - id: "gst-meera-2020"
+    type: "official_guidance"
+    reference: "[Uttar Pradesh Authority for Advance Ruling, UP_AAR_70, Meera Tubes, 21 December 2020](https://www.gstcouncil.gov.in/hi/node/2656)"
+    used_for: "Counterexample of free-issued plate in a bundled goods supply and evidence of shop material categories. Domestic tax treatment supplies no CPC decision."
+  - id: "metallfors-tanks"
+    type: "handbook"
+    reference: "[Metallfors, Steel tanks and reservoirs, horizontal tanks and custom fabrication sections](https://metallfors.ru/en/proizvodstvo/metallokonstruktsii-na-zakaz/metallicheskie-emkosti-i-rezervuary.html)"
+    used_for: "Provider account of horizontal liquid-storage tanks and distinct shop inspection and signed documentation before shipment. The offer includes other routes and supplies no order-specific title or fee proof."
+  - id: "epa-ap42-electric-arc-welding"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §12.19 Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf), §12.19.2 and Tables 12.19-1 and 12.19-2"
+    used_for: "Weld particulate and Mn by verified method and electrode consumed. Match actual conditions, control and chemical mass basis."
+  - id: "epa-eiip-surface-coating"
+    type: "official_guidance"
+    reference: "[US EPA EIIP Volume II Chapter 7 Surface Coating](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101GJ20.txt), §§4.1–4.4"
+    used_for: "Supports formulation-specific measurement or compatible mass reconciliation, application, drying, overspray and capture evidence. Supplies no job formulation."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-Guidance-2010-ISBN-fin-v1.0-EN.pdf)"
+    used_for: "Inventory system documentation, subdivision and physical allocation, multifunctionality, representativeness and quality."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0d98ee7cb31254f215831a2ce4bf417785546eabc0ce2962abddb0e62966e21e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7269"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7269
+          line: 61
+          column: 1
+        end:
+          offset: 10154
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Custody receipt of purchaser-owned principal mild-steel shell and end plate for one identified new-tank shop order, with traceable mass and plate-to-serial assignment. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower paid manufacture of a complete conventional stationary unpressurized horizontal liquid storage tank. |\n| recursive_input_rule | Treat principal steel as an upstream owner input and keep work in progress, internal movements and attributable rework in the single shop service. Identify any approved separate service by its actual boundary and avoid counting the same activity twice. |\n| upstream_dataset_requirement | Link owner steel production and inbound transport separately once in the wider tank study. For shop inputs, link matching meter supply, merchant materials and treatment datasets only to verified quantities, geography and technology. |\n| disclosure | Record site, released cohort, contract title and pricing scope, physical custody and waste routes, start and gate timing, measured coverage, allocation, material exclusions and unresolved exchanges. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_commercial | order eligibility | Require the executed order and pricing line that establish a payable shop conversion independently of merchant supply, installation and logistics. Verify continuing purchaser title to the principal plates, work in progress and finished tank. Free issue, a bank guarantee or an award alone cannot establish all three facts. | unsd-cpc3-2025; cestat-sai-2018; iocl-tank-boq-2022; gst-meera-2020 |\n| b_shop | shop_fabrication | Include attributable internal handling, plate preparation and assembly, welding, integral finishing when recorded, shop acceptance and rework through release, and their utilities, capture and on-site waste handling. Preserve activity tags that support measured burden attribution. | iocl-tank-boq-2022; iocl-tank-shop-2024; metallfors-tanks; jrc-ilcd-2010 |\n| b_gate | tank_fabrication_service | End at first signed and conforming dry shop release for the same complete serial before any outbound freight. If the only sign-off occurs at installation or delivery, the record lacks the required gate. Keep post-release staging, outbound loading, transport, field work, warranty, and later operation outside. | iocl-tank-shop-2024; metallfors-tanks |\n| b_outlets | material and outlet boundaries | Distinguish usable unused plate returned to the owner, offcuts discarded, captured dust, test-water reuse, offsite treatment, and separately evidenced direct emissions. Attribute on-site waste handling within the shop and link verified external treatment once where required by the study scope. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 9
+              column: 1
+            end:
+              offset: 351
+              line: 9
+              column: 85
+          text: "# Contract shop fabrication of stationary horizontal mild-steel liquid storage tanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7269
+              line: 61
+              column: 1
+            end:
+              offset: 7290
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21153"
+      family: "allocation"
+      span:
+        start:
+          offset: 21153
+          line: 302
+          column: 1
+        end:
+          offset: 22915
+          line: 311
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_job | shop_fabrication | Subdivide at the job and activity level first. Charge directly traced accepted work, normal setup, rework, repeat inspection and documented terminal rejects to the causal closed cohort. Carry open work and its traced burdens to disposition. An order with no eligible release has zero service output and requires separate study treatment. | jrc-ilcd-2010 |\n| a_shared | shared electricity, other utilities and capture | Subtract nested measurements before allocating the residual measured shared quantity. Match the physical driver to the actual source and period, such as measured equipment load times active time for shared electrical work. Include all competing jobs and attributable standby. Reconcile driver shares and leave unexplained or unrepresentative quantities unresolved. | jrc-ilcd-2010 |\n| a_title | purchaser plate and completed tank | Maintain the material-custody ledger separately from the paid service. In the linked product study include supplied upstream steel and attributable losses once. Neither fees, plate value, scrap proceeds nor total wet or dry mass allocates the shop burden by default. | unsd-cpc3-2025; cestat-sai-2018; jrc-ilcd-2010 |\n| a_residual | owner-returned material and discarded residual | Track usable plate returns and internal reuse by lot. Resolve discarded material with a measured quantity and verified receiving route. Assess a genuinely useful co-output only where its distinct quality, sale or use, and custody are documented. Apply the declared study allocation method if relevant. A scrap collection slip alone gives no avoided-production credit. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 9
+              column: 1
+            end:
+              offset: 351
+              line: 9
+              column: 85
+          text: "# Contract shop fabrication of stationary horizontal mild-steel liquid storage tanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21153
+              line: 302
+              column: 1
+            end:
+              offset: 21193
+              line: 302
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35020"
+      family: "validation"
+      span:
+        start:
+          offset: 35020
+          line: 348
+          column: 1
+        end:
+          offset: 36829
+          line: 358
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | executed manufacturing service | Confirm separate payable in-shop fabrication, retained title to principal plates and tank, one declared stationary horizontal unpressurized configuration and a new complete accepted output. Escalate any bundled goods sale or mixed freight, installation, engineering or storage charge that cannot be distinguished. | unsd-cpc3-2025; unsd-isic4-2512; cestat-sai-2018; gst-meera-2020 |\n| v_release | tank_fabrication_service | Verify same-serial traceability and the first signed conforming dry shop release before outbound handling or transport. Require unique positive N, exclude open and finally rejected units, and trace earlier attempts to their final disposition without duplicated output. | iocl-tank-shop-2024; metallfors-tanks |\n| v_closure | inventory reconciliation | Check measured dry net and actual tare, common plate basis and finite per-reference quantities, and match the closed cohort to each utility and outlet numerator. Investigate consequential balance differences, carry-in and unallocated amounts before asserting completeness. | jrc-ilcd-2010 |\n| v_release_evidence | waste, water and air | Verify the actual fate and separate material custody, captured residues, treated transfers and direct releases. Preserve uncertainty and missing evidence. No release or avoided burden may be inferred from a residual movement record alone. | jrc-ilcd-2010 |\n| v_identity | native model and comparison | Verify native service-flow compatibility and all required exchange identities before claiming a linked native model. Confirm the same boundary, configuration, unit, acceptance, evidence coverage and allocation for comparisons. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 267
+              line: 9
+              column: 1
+            end:
+              offset: 351
+              line: 9
+              column: 85
+          text: "# Contract shop fabrication of stationary horizontal mild-steel liquid storage tanks"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35020
+              line: 348
+              column: 1
+            end:
+              offset: 35042
+              line: 348
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_commercial"
+      identity_kind: "explicit"
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 8583
+          line: 76
+          column: 1
+        end:
+          offset: 9014
+          line: 76
+          column: 432
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_shop"
+      identity_kind: "explicit"
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 9015
+          line: 77
+          column: 1
+        end:
+          offset: 9402
+          line: 77
+          column: 388
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 9403
+          line: 78
+          column: 1
+        end:
+          offset: 9792
+          line: 78
+          column: 390
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 9793
+          line: 79
+          column: 1
+        end:
+          offset: 10152
+          line: 79
+          column: 360
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_job"
+      identity_kind: "explicit"
+      unit_id: "normative_21153"
+      source_span:
+        start:
+          offset: 21266
+          line: 306
+          column: 1
+        end:
+          offset: 21650
+          line: 306
+          column: 385
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_21153"
+      source_span:
+        start:
+          offset: 21651
+          line: 307
+          column: 1
+        end:
+          offset: 22096
+          line: 307
+          column: 446
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_title"
+      identity_kind: "explicit"
+      unit_id: "normative_21153"
+      source_span:
+        start:
+          offset: 22097
+          line: 308
+          column: 1
+        end:
+          offset: 22463
+          line: 308
+          column: 367
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_21153"
+      source_span:
+        start:
+          offset: 22464
+          line: 309
+          column: 1
+        end:
+          offset: 22913
+          line: 309
+          column: 450
+    - pointer: "/validation_rules/0"
+      rule_id: "v_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_35020"
+      source_span:
+        start:
+          offset: 35115
+          line: 352
+          column: 1
+        end:
+          offset: 35550
+          line: 352
+          column: 436
+    - pointer: "/validation_rules/1"
+      rule_id: "v_release"
+      identity_kind: "explicit"
+      unit_id: "normative_35020"
+      source_span:
+        start:
+          offset: 35551
+          line: 353
+          column: 1
+        end:
+          offset: 35902
+          line: 353
+          column: 352
+    - pointer: "/validation_rules/2"
+      rule_id: "v_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_35020"
+      source_span:
+        start:
+          offset: 35903
+          line: 354
+          column: 1
+        end:
+          offset: 36234
+          line: 354
+          column: 332
+    - pointer: "/validation_rules/3"
+      rule_id: "v_release_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_35020"
+      source_span:
+        start:
+          offset: 36235
+          line: 355
+          column: 1
+        end:
+          offset: 36537
+          line: 355
+          column: 303
+    - pointer: "/validation_rules/4"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_35020"
+      source_span:
+        start:
+          offset: 36538
+          line: 356
+          column: 1
+        end:
+          offset: 36827
+          line: 356
+          column: 290
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 7269
+          line: 61
+          column: 1
+        end:
+          offset: 7290
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7269"
+      source_span:
+        start:
+          offset: 7318
+          line: 65
+          column: 1
+        end:
+          offset: 8510
+          line: 72
+          column: 216
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21153"
+      source_span:
+        start:
+          offset: 21153
+          line: 302
+          column: 1
+        end:
+          offset: 21193
+          line: 302
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35020"
+      source_span:
+        start:
+          offset: 35020
+          line: 348
+          column: 1
+        end:
+          offset: 35042
+          line: 348
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0d98ee7cb31254f215831a2ce4bf417785546eabc0ce2962abddb0e62966e21e"
+  generated_content_sha256: "sha256:db241b4abc40dcd642687475b41650438b0444d388fc458db7fa2ae2057f2658"

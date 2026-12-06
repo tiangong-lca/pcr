@@ -30,7 +30,7 @@ export class SiteBrowserError extends Error {
 }
 const QUALIFIED_PLAYWRIGHT_VERSION = '1.65.1';
 export const SITE_BROWSER_ENGINES = ['chromium','firefox','webkit'] as const;
-export interface SiteBrowserOptions {root:string;report:string;engines?:readonly SiteBrowserEngine[];rawBlobStore?:QualificationBlobStore;sourceRoot?:string}
+export interface SiteBrowserOptions {root:string;report:string;engines?:readonly SiteBrowserEngine[];rawBlobStore?:QualificationBlobStore;sourceRoot?:string;targetPcrPaths?:readonly string[]}
 export interface ExportFile {path:string;bytes:number;sha256:string}
 export interface SiteRoute {kind:'home'|'catalog'|'pcr'|'module'|'history'|'guide';locale:'en'|'zh'|'default';path:string}
 export interface SiteExport {root:string;files:ExportFile[];treeSha256:string;bytes:number;source:Record<string,unknown>;routes:SiteRoute[];rawManifest?:RawManifest;availability:{locale:string;kind:string;present:boolean}[];staticRouteAliases?:ReturnType<typeof verifyStaticRouteAliases>|undefined}
@@ -52,10 +52,22 @@ export function parseSiteBrowserEngine(value:string):SiteBrowserEngine {
 export function parseSiteBrowserArguments(args:readonly string[]):SiteBrowserOptions|'help' {
  if(args.length===1&&args[0]==='--help')return 'help';
  const values:Record<string,string>={};
- for(let i=0;i<args.length;i+=2){const key=args[i],value=args[i+1];if((key!=='--root'&&key!=='--report'&&key!=='--engine'&&key!=='--source-root')||!value||value.startsWith('--')||values[key]!==undefined)failure('SITE_BROWSER_ARGUMENT','Expected --root <existing export>, --report <new evidence directory>, and optional --engine <chromium|firefox|webkit> and --source-root <same-source checkout>.');values[key]=value;}
+ for(let i=0;i<args.length;i+=2){const key=args[i],value=args[i+1];if((key!=='--root'&&key!=='--report'&&key!=='--engine'&&key!=='--source-root'&&key!=='--pcr-paths')||!value||value.startsWith('--')||values[key]!==undefined)failure('SITE_BROWSER_ARGUMENT','Expected --root <existing export>, --report <new evidence directory>, and optional --engine <chromium|firefox|webkit> and --source-root <same-source checkout>.');values[key]=value;}
  if(!values['--root']||!values['--report'])failure('SITE_BROWSER_ARGUMENT','Both --root and --report are required.');
  const engines=values['--engine']?[parseSiteBrowserEngine(values['--engine'])]:undefined;
- return {root:path.resolve(values['--root']),report:path.resolve(values['--report']),...(engines?{engines}:{}),...(values['--source-root']?{sourceRoot:path.resolve(values['--source-root'])}:{})};
+ return {root:path.resolve(values['--root']),report:path.resolve(values['--report']),...(engines?{engines}:{}),...(values['--pcr-paths']?{targetPcrPaths:values['--pcr-paths'].split(',')}:{}),...(values['--source-root']?{sourceRoot:path.resolve(values['--source-root'])}:{})};
+}
+/** Explicit additional leaves; reject missing locales instead of silently substituting another PCR. */
+export function targetedPcrRoutes(paths:readonly string[],files:readonly ExportFile[]):SiteRoute[] {
+ if(!paths.length||paths.length>20||new Set(paths).size!==paths.length)failure('SITE_BROWSER_ARGUMENT','Expected 1–20 unique semantic PCR paths.');
+ return paths.flatMap(pcr=>{
+  if(!/^[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/u.test(pcr))failure('SITE_BROWSER_ARGUMENT','Invalid semantic PCR path.');
+  return (['en','zh'] as const).map(locale=>{
+   const route=`/${locale}/docs/pcr/${pcr}/`;
+   if(!files.some(file=>file.path===route.slice(1)+'index.html'))failure('SITE_EXPORT_INPUT','Requested PCR page absent: '+route);
+   return {kind:'pcr' as const,locale,path:route};
+  });
+ });
 }
 export function inspectSiteExport(input:string):SiteExport {
  const root=path.resolve(input);if(!existsSync(root)||lstatSync(root).isSymbolicLink()||!lstatSync(root).isDirectory())failure('SITE_EXPORT_INPUT','Root must be an existing export directory.');
@@ -327,16 +339,16 @@ async function checkPage(page:Page,origin:string,route:SiteRoute,viewport:string
   if(viewport==='mobile'){await page.locator('#nd-sidebar-mobile').getByRole('button',{name:expectedLocale==='zh'?'关闭侧栏':'Close sidebar',exact:true}).click();await page.locator('#nd-sidebar-mobile').waitFor({state:'hidden'});evidence.assertions.push('mobile sidebar opens and closes');}
  }
 }
-async function checkSearch(page:Page,route:SiteRoute,evidence:BrowserEvidence){
+async function checkSearch(page:Page,route:SiteRoute,evidence:BrowserEvidence,targeted=false){
  const locale=route.locale==='zh'?'zh':'en',heading=await page.locator('h1').first().innerText();
- const query=locale==='zh'?(heading.match(/[\p{Script=Han}]{2,}/u)?.[0].slice(0,2)??'产品'):(heading.match(/[A-Za-z]{3,}/u)?.[0]??'PCR');
+ const query=targeted?heading:locale==='zh'?(heading.match(/[\p{Script=Han}]{2,}/u)?.[0].slice(0,2)??'产品'):(heading.match(/[A-Za-z]{3,}/u)?.[0]??'PCR');
  const workers:string[]=[];evidence.search={query,hits:0,workerUrls:workers};page.on('worker',worker=>workers.push(worker.url()));
  const triggers=page.locator('button[data-search], button[data-search-full]');let clicked=false;for(let i=0;i<await triggers.count();i++){const trigger=triggers.nth(i);if(await trigger.evaluate(button=>{const rect=button.getBoundingClientRect();const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);return rect.width>0&&rect.height>0&&hit!==null&&button.contains(hit);})){await trigger.click();clicked=true;break;}}assert.ok(clicked,'No unobstructed search trigger');
  const dialog=page.locator('[data-pcr-search]');await dialog.waitFor({state:'visible'});await page.getByLabel(locale==='zh'?'搜索 PCR、领域或关键词…':'Search PCRs, domains, or keywords…',{exact:true}).fill(query);
  await page.waitForFunction(()=>{const dialog=document.querySelector('[data-pcr-search]');return !!dialog?.querySelector('.pcr-search-footer, .pcr-search-error')||/^(没有匹配的 PCR|No PCR matches)/u.test(dialog?.querySelector('[role="status"]')?.textContent??'');},{},{timeout:45_000});assert.ok(await dialog.locator('.pcr-search-footer').count(),`Search returned no results for ${query}: ${await dialog.innerText()}`);const options=dialog.getByRole('listbox').getByRole('option');const hits=await options.count();assert.ok(hits>0,'Search must return actual result options');assert.ok(workers.some(url=>new URL(url,page.url()).href===new URL('/generated/search-worker.mjs',page.url()).href),'Search must use the emitted Worker');
  assert.doesNotMatch((await options.allTextContents()).join('\n'),/<\/?mark>/u,'Search titles must not display injected highlight markup');
  const input=dialog.getByRole('combobox');await input.press('ArrowDown');const active=await input.getAttribute('aria-activedescendant');assert.ok(active,'Keyboard search must identify an active result');assert.equal(await options.evaluateAll((items,id)=>items.filter(item=>item.id===id&&item.getAttribute('aria-selected')==='true').length,active),1,'Active search result must be a selected option');
- evidence.search={query,hits,workerUrls:workers};evidence.assertions.push('emitted Worker returns semantic search options without injected markup','keyboard search selects an accessible option');const origin=new URL(page.url()).origin;await options.first().click();await page.waitForLoadState('networkidle');assert.equal(new URL(page.url()).origin,origin);assert.ok(new URL(page.url()).pathname.startsWith(`/${locale}/docs/`));await page.locator('h1').first().waitFor();evidence.assertions.push('search result navigation');
+ evidence.search={query,hits,workerUrls:workers};evidence.assertions.push('emitted Worker returns semantic search options without injected markup','keyboard search selects an accessible option');const origin=new URL(page.url()).origin;await (targeted?options.filter({hasText:heading}).first():options.first()).click();await page.waitForLoadState('networkidle');assert.equal(new URL(page.url()).origin,origin);assert.ok(new URL(page.url()).pathname.startsWith(`/${locale}/docs/`));await page.locator('h1').first().waitFor();if(targeted)assert.equal(new URL(page.url()).pathname,route.path,'Search must navigate to the requested PCR');evidence.assertions.push(targeted?'search result navigates to the exact requested PCR':'search result navigation');
 }
 /** Exercise the shipped selector and neutral entry rather than a second implementation. */
 async function openLanguageSelector(page:Page):Promise<void> {
@@ -559,18 +571,29 @@ export async function qualifySiteBrowser(options:SiteBrowserOptions){
  if(!selectedEngines.length||new Set(selectedEngines).size!==selectedEngines.length)failure('SITE_BROWSER_ARGUMENT','Selected engines must be non-empty and unique.');
  const browserTypes:Record<SiteBrowserEngine,BrowserType>={chromium,firefox,webkit};
  const exported=inspectSiteExport(options.root),languageCodes=emittedLanguageCodes(exported),report=prepareSiteBrowserReport(options.report,exported.root),results:BrowserEvidence[]=[];
+ const profileKey='config/site-browser-targets.json';
+ let profile:readonly string[]|undefined;
+ let targetProfileSha256:string|undefined;
+ if(options.sourceRoot&&existsSync(path.join(options.sourceRoot,profileKey))){
+  const bytes=readRegular(options.sourceRoot,profileKey),value:unknown=JSON.parse(bytes.toString('utf8'));
+  if(!Array.isArray(value)||!value.every((item:unknown):item is string=>typeof item==='string'))failure('SITE_BROWSER_ARGUMENT','Target profile must be a semantic PCR path array.');
+  profile=value;targetProfileSha256=hash(bytes);
+ }
+ const targetPaths=options.targetPcrPaths??profile;
+ const targeted=targetPaths?targetedPcrRoutes(targetPaths,exported.files):[];
+ exported.routes.push(...targeted.filter(route=>!exported.routes.some(existing=>existing.path===route.path)));
  const chapterCompatibility:ChapterCompatibilityEvidence[]=[];
  const publishedChapterHttp:{from:string;to:string;sha256:string}[]=[];
  const pagePrefetchHttp:NavigationProbe[]=[];
  const languagePreferences:LanguagePreferenceEvidence[]=[];let nativeSamples:NativeDownload[]=[],inlineSamples:InlineDownload[]=[];
  const nativeDownloads:({engine:string}&Awaited<ReturnType<typeof checkNativeDownload>>)[]=[];
  const inlineDownloads:({engine:string}&Awaited<ReturnType<typeof checkNativeDownload>>)[]=[],inlineManifestDownloads:typeof inlineDownloads=[];
- const receipt={schemaVersion:1,operation:'existing-export-browser-qualification',startedAt:new Date().toISOString(),engines:selectedEngines,source:exported.source,export:{root:exported.root,treeSha256:exported.treeSha256,files:exported.files.length,bytes:exported.bytes,unchangedAfterCheck:false},toolSha256:hash(readFileSync(fileURLToPath(import.meta.url))),routes:exported.routes,availability:exported.availability,playwrightVersion:metadata.version,staticRouteAliases:exported.staticRouteAliases,nativeDownloadNames:nativeSamples.map(item=>item.name),nativeDownloads,results,languagePreferences,chapterCompatibility,publishedChapterHttp,pagePrefetchHttp,inlineManifestAvailable:inlineSamples.some(item=>item.name==='manifest.yaml'),inlineManifestDownloads,inlineDownloadNames:inlineSamples.map(item=>item.name),inlineDownloads,status:'running',completedAt:'',failure:''};
+ const receipt={schemaVersion:1,operation:'existing-export-browser-qualification',startedAt:new Date().toISOString(),engines:selectedEngines,source:exported.source,export:{root:exported.root,treeSha256:exported.treeSha256,files:exported.files.length,bytes:exported.bytes,unchangedAfterCheck:false},toolSha256:hash(readFileSync(fileURLToPath(import.meta.url))),routes:exported.routes,availability:exported.availability,playwrightVersion:metadata.version,targetProfileSha256,expectedNativeDownloads:0,staticRouteAliases:exported.staticRouteAliases,nativeDownloadNames:nativeSamples.map(item=>item.name),nativeDownloads,results,languagePreferences,chapterCompatibility,publishedChapterHttp,pagePrefetchHttp,inlineManifestAvailable:inlineSamples.some(item=>item.name==='manifest.yaml'),inlineManifestDownloads,inlineDownloadNames:inlineSamples.map(item=>item.name),inlineDownloads,status:'running',completedAt:'',failure:''};
  let rawBlobStore:QualificationBlobStore|undefined;
  try {
  rawBlobStore=options.rawBlobStore??(exported.rawManifest&&options.sourceRoot?createQualificationBlobStore(options.sourceRoot,readRegular(exported.root,RAW_MANIFEST_FILE),{path:'/'+RAW_MANIFEST_FILE,bytes:readRegular(exported.root,RAW_MANIFEST_FILE).length,sha256:'sha256:'+hash(readRegular(exported.root,RAW_MANIFEST_FILE))},assertProductIdentity(readIdentityJson(exported.root,'generated/product-release.json'))):undefined);
  Object.assign(receipt,{rawCas:exported.rawManifest?{manifestSha256:rawBlobStore?.manifestSha256,files:rawBlobStore?.files,objects:rawBlobStore?.objects,staticRawFiles:0,store:'explicit-external-in-memory-same-production-handler'}:null});
-const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSamples=samples.inline;receipt.nativeDownloadNames=nativeSamples.map(item=>item.name);receipt.inlineDownloadNames=inlineSamples.map(item=>item.name);receipt.inlineManifestAvailable=inlineSamples.some(item=>item.name==='manifest.yaml');requireNativeSamples(nativeSamples);await withSiteExportServer(exported.root,async origin=>{
+const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSamples=samples.inline;receipt.nativeDownloadNames=nativeSamples.map(item=>item.name);receipt.inlineDownloadNames=inlineSamples.map(item=>item.name);receipt.inlineManifestAvailable=inlineSamples.some(item=>item.name==='manifest.yaml');requireNativeSamples(nativeSamples);for(const route of targeted){const enPath=route.path.replace(/^\/zh\//u,'/en/');const perPcr=findNativeDownloads({...exported,files:exported.files.filter(file=>!file.path.startsWith('en/docs/pcr/')||file.path===enPath.slice(1)+'index.html')});for(const sample of perPcr)nativeSamples.push({...sample,route:route.path});}receipt.expectedNativeDownloads=selectedEngines.length*nativeSamples.length;await withSiteExportServer(exported.root,async origin=>{
   const boundSource=exported.source.sourceCommit;assert.ok(typeof boundSource==='string');const boundProvider=verifyProviderRuntimeExport(exported.root,boundSource);
   if(boundProvider!==undefined&&Object.hasOwn(boundProvider,'navigationBinding')){
    const navigation=verifyNavigationTrees(exported.root,boundSource,true)!;
@@ -581,16 +604,17 @@ const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSa
   for(const name of selectedEngines){const browser=await browserTypes[name].launch({headless:true});
    try {const chapterSource=exported.source.sourceCommit;assert.ok(typeof chapterSource==='string');const chapterProof=verifyProviderRuntimeExport(exported.root,chapterSource);if(chapterProof)chapterCompatibility.push(...await checkPublishedChapters(browser,name,origin,chapterProof,report));
     for(const selected of [...nativeSamples,...inlineSamples.filter(item=>!nativeSamples.some(native=>native.name===item.name&&native.url===item.url&&native.route===item.route)).map(item=>({...item,transport:'inline' as const}))]){const evidence={engine:name,...await checkNativeDownload(browser,name,origin,selected,exported.root)};if(nativeSamples.some(item=>item.name===selected.name&&item.url===selected.url&&item.route===selected.route))nativeDownloads.push(evidence);if(inlineSamples.some(item=>item.name===selected.name&&item.url===selected.url&&item.route===selected.route)){inlineDownloads.push(evidence);if(selected.name==='manifest.yaml')inlineManifestDownloads.push(evidence);}}
-    for(const [viewport,size] of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]] as const){const context=await browser.newContext({viewport:size,locale:'zh-CN'});
-    try {for(const route of exported.routes){const page=await context.newPage();const evidence:BrowserEvidence={engine:name,engineVersion:browser.version(),viewport,route,assertions:[],errors:[],ignoredPrefetchAborts:[],requestFailures:[],prefetchUrls:[],screenshot:`${name}-${viewport}-${route.locale}-${route.kind}.png`};results.push(evidence);
+    for(const [viewport,size] of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]] as const){
+    // Each case checks a cold document and original-file response, including bilingual routes sharing the same source URLs.
+    for(const route of exported.routes){const context=await browser.newContext({viewport:size,locale:'zh-CN'});const page=await context.newPage();const evidence:BrowserEvidence={engine:name,engineVersion:browser.version(),viewport,route,assertions:[],errors:[],ignoredPrefetchAborts:[],requestFailures:[],prefetchUrls:[],screenshot:`${name}-${viewport}-${route.locale}-${route.kind}${targeted.some(target=>target.path===route.path)?'-'+hash(route.path).slice(0,12):''}.png`};results.push(evidence);
      const consoleErrors:{text:string;url:string}[]=[],{requestFailures:failedRequests,prefetchUrls}=evidence;
      const trace=observeSiteRequests(page,{engine:name,viewport},failedRequests,prefetchUrls);
      page.on('pageerror',error=>evidence.errors.push('pageerror: '+error.message));page.on('console',event=>{if(event.type()==='error')consoleErrors.push({text:event.text(),url:event.location().url});});
      page.on('response',response=>{if(response.status()>=400)evidence.errors.push(`HTTP ${response.status()}: ${response.url()}`);});
-     try {await checkPage(page,origin,route,viewport,evidence,exported);evidence.screenshots=await captureSiteEvidence(page,report,evidence.screenshot);if(route.kind==='home'){trace.setPhase('home-guide-navigation');const guide=gettingStartedGuide(route.locale==='default'?'zh':route.locale);await page.locator('.pcr-hero-actions a[href="'+guide.url+'"]').click();await page.locator('#getting-started-content').waitFor();assert.equal(new URL(page.url()).pathname,guide.url);evidence.assertions.push('home entry navigates to corresponding documentation language');}if(route.kind==='guide')await checkGuideCounterpart(page,origin,route,evidence,trace.setPhase);if(route.kind==='pcr'||route.kind==='guide'){trace.setPhase('search');await checkSearch(page,route,evidence);}trace.setPhase('request-error-check');assertSiteBrowserErrors(evidence,consoleErrors);}
+     try {await checkPage(page,origin,route,viewport,evidence,exported);evidence.screenshots=await captureSiteEvidence(page,report,evidence.screenshot);if(route.kind==='home'){trace.setPhase('home-guide-navigation');const guide=gettingStartedGuide(route.locale==='default'?'zh':route.locale);await page.locator('.pcr-hero-actions a[href="'+guide.url+'"]').click();await page.locator('#getting-started-content').waitFor();assert.equal(new URL(page.url()).pathname,guide.url);evidence.assertions.push('home entry navigates to corresponding documentation language');}if(route.kind==='guide')await checkGuideCounterpart(page,origin,route,evidence,trace.setPhase);if(route.kind==='pcr'||route.kind==='guide'){trace.setPhase('search');const isTargeted=targeted.some(target=>target.path===route.path);if(isTargeted&&viewport==='desktop'){const anchor=page.locator('#nd-toc a[href^="#"]').filter({visible:true}).first();assert.ok(await anchor.count(),'Requested PCR must expose a visible TOC');{const fragment=await anchor.getAttribute('href');await anchor.click();assert.equal(decodeURIComponent(new URL(page.url()).hash),decodeURIComponent(fragment??''));evidence.assertions.push('requested PCR TOC link navigation');}}await checkSearch(page,route,evidence,isTargeted);}trace.setPhase('request-error-check');assertSiteBrowserErrors(evidence,consoleErrors);}
      catch(error){evidence.failure=message(error);try{writeFileSync(path.join(report,evidence.screenshot+'.html'),await page.content());}catch(diagnostic){evidence.diagnosticError=message(diagnostic);}}
-     finally {try{if(!existsSync(path.join(report,evidence.screenshot)))evidence.screenshots=await captureSiteEvidence(page,report,evidence.screenshot);}catch(diagnostic){evidence.diagnosticError=message(diagnostic);if(!evidence.failure)throw diagnostic;}finally{trace.stop();await page.close();}}
-    }}finally{await context.close();}
+     finally {try{if(!existsSync(path.join(report,evidence.screenshot)))evidence.screenshots=await captureSiteEvidence(page,report,evidence.screenshot);}catch(diagnostic){evidence.diagnosticError=message(diagnostic);if(!evidence.failure)throw diagnostic;}finally{trace.stop();await context.close();}}
+    }
     const documentPath=exported.routes.find(route=>route.kind==='pcr'&&route.locale==='en')?.path;
     assert.ok(documentPath,'Language qualification requires an English PCR document');
     const evidence:LanguagePreferenceEvidence={engine:name,viewport,checks:[],ignoredPrefetchAborts:[],requestFailures:[],prefetchUrls:[]};languagePreferences.push(evidence);
@@ -598,8 +622,8 @@ const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSa
    }}finally{await browser.close();}
   }
   if(boundProvider)assertPublishedCompatibilityCoverage(boundProvider,selectedEngines,chapterCompatibility);
- },rawBlobStore);const after=inspectSiteExport(exported.root);assert.equal(after.treeSha256,exported.treeSha256,'Export changed during browser qualification');receipt.export.unchangedAfterCheck=true;assert.equal(nativeDownloads.length,selectedEngines.length*3,'Selected engines must each verify all three native filenames');assert.ok(results.every(result=>!result.failure),`${results.filter(result=>result.failure).length} browser case(s) failed: ${results.find(result=>result.failure)?.failure}`);receipt.status='passed';return receipt;
+ },rawBlobStore);const after=inspectSiteExport(exported.root);assert.equal(after.treeSha256,exported.treeSha256,'Export changed during browser qualification');receipt.export.unchangedAfterCheck=true;assert.equal(nativeDownloads.length,selectedEngines.length*nativeSamples.length,'Selected engines must verify every selected native download');assert.ok(results.every(result=>!result.failure),`${results.filter(result=>result.failure).length} browser case(s) failed: ${results.find(result=>result.failure)?.failure}`);receipt.status='passed';return receipt;
  }catch(error){receipt.status='failed';receipt.failure=message(error);throw error;}finally{receipt.completedAt=new Date().toISOString();writeFileSync(path.join(report,'report.json'),JSON.stringify(receipt,null,2)+'\n');}
 }
-export async function siteBrowserMain(args:readonly string[]){const options=parseSiteBrowserArguments(args);if(options==='help'){process.stdout.write('Usage: node scripts/engineering/site-browser.ts --root <existing export> --report <new evidence directory> [--source-root <same-source checkout>]\n');return;}const receipt=await qualifySiteBrowser(options);process.stdout.write(JSON.stringify({status:receipt.status,sourceCommit:receipt.source.sourceCommit,report:path.join(options.report,'report.json'),cases:receipt.results.length})+'\n');}
+export async function siteBrowserMain(args:readonly string[]){const options=parseSiteBrowserArguments(args);if(options==='help'){process.stdout.write('Usage: node scripts/engineering/site-browser.ts --root <existing export> --report <new evidence directory> [--source-root <same-source checkout>] [--pcr-paths <domain/subdomain/slug,...>]\n');return;}const receipt=await qualifySiteBrowser(options);process.stdout.write(JSON.stringify({status:receipt.status,sourceCommit:receipt.source.sourceCommit,report:path.join(options.report,'report.json'),cases:receipt.results.length})+'\n');}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))siteBrowserMain(process.argv.slice(2)).catch((error:unknown)=>{process.stderr.write(JSON.stringify({code:error instanceof SiteBrowserError?error.code:'SITE_BROWSER_FAILED',message:message(error)})+'\n');process.exitCode=1;});

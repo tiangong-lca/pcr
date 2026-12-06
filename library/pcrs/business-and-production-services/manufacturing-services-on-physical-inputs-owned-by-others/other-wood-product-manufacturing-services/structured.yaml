@@ -1,10 +1,1074 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88319"
-  title: "Other wood product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-wood-product-manufacturing-services"
+  classification_refs: "CPC 3.0 88319, narrower"
+  covered_products: "Separately paid workshop fabrication of a new empty, unglazed rectangular picture-frame surround from prepared customer-owned dry solid wood"
+  excluded_products: "Provider-owned stock sales, repair, glazing, artwork mounting, finish-only work, special curved or carved frames, installed joinery, cabinetry, furniture, separate preparation and transport"
+  representative_product: "Accepted service to produce one assembled empty unglazed rectangular solid-wood picture-frame surround to a recorded opening, profile and squareness specification"
+  production_route: "Custody intake of prepared dry stock, cutting and any required profile machining, assembly and integrated finish, documented inspection and first accepted workshop handoff"
+  market_state: "Completed manufacturing service charged independently of any sale of goods, with physical output retained in customer ownership"
+functional_unit:
+  what: "Complete the paid workshop fabrication of a new ordinary empty rectangular picture-frame surround from the customer's prepared dry solid wood."
+  how_much: "One distinct assembled unglazed surround at the first accepted handoff. Count its frame key against the closed job, with one key per accepted surround."
+  how_well: "Verify agreed clear opening length and width, rectangular squareness by the recorded diagonal criterion, and joint integrity and specified finish by the documented acceptance criteria."
+  how_long_or_cycle: "One cycle from recorded workshop intake of the eligible stock through the first accepted workshop handoff. Include pre-handoff rework in the same cycle."
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: charge_and_title_gate
+      applies_to: "accepted work and customer stock"
+      rule: "Require an executed job record with a separately evidenced paid fabrication charge and traceable title to both the principal wood and accepted surround held by the customer throughout. An estimate, offer, inventory receipt or supply of artwork alone does not establish eligibility. Exclude bundled items whose contracted manufacturing charge and scope cannot be identified."
+      source_ids:
+        - unsd-cpc30
+        - mulbury-customer-wood
+        - awisa-picture-frames
+    - rule_id: workshop_cycle
+      applies_to: "fabrication and release"
+      rule: "Start at recorded intake of eligible prepared dry stock. Include in-contract cutting, profiling as required, assembly, sanding or recorded integrated finish, tied pre-handoff rework, extraction and cleanup, inspection and packing necessary for workshop handoff. Stop at the first documented handoff after passing acceptance, without treating later pickup transport or reinspection as part of the count."
+      source_ids:
+        - mulbury-customer-wood
+        - awisa-picture-frames
+        - hse-wood-dust
+    - rule_id: separate_deliverables
+      applies_to: "other routes and functions"
+      rule: "Isolate the provider charge and physical records for the bare frame. Exclude stock sales, timber milling or drying before intake, repair, glazing, artwork fitting, separately sold finishing, installation, furniture and movement beyond the workshop gates."
+      source_ids:
+        - unsd-cpc30
+        - unsd-isic4-1629
+        - unsd-cpc21-31914
+        - mulbury-faq
+    - rule_id: residue_interface
+      applies_to: "solid residual, captured dust and outdoor release"
+      rule: "Track actual segregation, site stock, receiver and observed fate. Distinguish capture at extraction from actual discharge outdoors and record later treatment separately. Missing mass does not establish an emission or an avoided treatment."
+      source_ids:
+        - hse-wood-dust
+        - usda-fpl-moisture
+boundary_abstraction:
+  declared_starting_condition: "Prepared dry solid-wood stock with traceable owner, lot, intake quantity, species or grouping, reuse status and measured or evidenced moisture condition at the workshop intake."
+  starting_condition_role: "Customer-owned physical stock transferred into workshop custody for an independently charged service."
+  product_classification_scope: "Narrower subset of CPC 3.0 88319 bounded by standalone manufacture, owner title, frame geometry, bare surround and first workshop handoff."
+  recursive_input_rule: "Record the incoming stock once as a custody transfer. Keep its prior history and downstream physical frame linkage in the model. Do not use the service as the upstream dataset for the wood or feed the returned frame back into this service."
+  upstream_dataset_requirement: "Link appropriate upstream datasets to actual provider purchases and consumed utilities. If the study includes stock production, earlier reclamation or preparation, inbound or outbound transport, or waste treatment, connect separately verified datasets at the corresponding interface once."
+  disclosure: "Declare title and custody, starting stock condition, included machining and finish, first accepted release, packaging if present, provider utilities and inputs, and the status and destination of each residual."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Paid workshop fabrication of an empty picture frame from customer-owned solid wood"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "site and interval"
+    - "separate charge and title evidence"
+    - "traceable job and stock lot and frame keys"
+    - "timber species or declared timber grouping and reuse status and stock condition and moisture basis"
+    - "specified opening and profile and diagonal criterion and joint and finish route"
+    - "individual first acceptance and handoff evidence"
+    - "operational pool and residual route evidence where shared"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_frame_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one distinct frame at its first documented accepted handoff only. Open jobs, rejected attempts and duplicate handoffs contribute no additional accepted item."
+  - id: frame_dimensions
+    applies_to: "inspection"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "mm"
+    rule: "Record the specified and observed clear opening sides and both diagonals in the same units. Use the actual job criteria and record joint and finish disposition."
+  - id: wood_basis
+    applies_to: "custody and wood reconciliation"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Retain actual net mass at the measured moisture condition and normalize the wood-only balance to oven-dry equivalent using measured or supported representative dry-basis moisture by stream. Distinguish nonwood additions, gross mass and tare."
+  - id: electricity_basis
+    applies_to: "purchased workshop electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record meter use or verified attribution by equipment and window. When reporting electrical energy in MJ, convert kWh once using 3.6 MJ/kWh and retain the original meter unit."
+process_map:
+  - id: frame_fabrication
+    name: "Workshop fabrication of a customer-owned solid-wood picture frame"
+    inclusion: "required"
+    inclusion_condition: "Eligible custody intake and first documented accepted workshop handoff under separately charged terms"
+    role: "foreground manufacturing service"
+    quantitative_reference: "reference_product"
+process_inventory:
+  - id: frame_fabrication
+    label: "Workshop fabrication of a customer-owned solid-wood picture frame"
+    inputs:
+      product:
+        - row_id: customer_solid_wood
+          role: "Customer-owned prepared solid-wood stock"
+          name: "Customer-owned prepared solid-wood stock"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The principal physical input remains customer property at intake."
+          amount:
+            expression: "Record measured net accepted intake on its original moisture basis. Link each owner lot and report oven-dry equivalent in the wood balance."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mulbury-customer-wood
+                - usda-fpl-moisture
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "The row covers electricity used in attributable workshop operations."
+          amount:
+            expression: "Attribute purchased kWh to observed machining, joint assembly, extraction and other in-scope equipment, including rework. Check parent and child meter overlap."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - awisa-picture-frames
+                - hse-wood-dust
+            ranges: []
+        - row_id: pvac_adhesive
+          role: "Polyvinyl acetate wood adhesive"
+          name: "Polyvinyl acetate wood adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this row for a verified polyvinyl acetate formulation."
+          amount:
+            expression: "When used, record the net issued-and-consumed adhesive from the identified product lot. Preserve adhesive mass separately from wood mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - awisa-picture-frames
+            ranges: []
+        - row_id: steel_v_nails
+          role: "Steel V-nail frame fastener"
+          name: "Steel V-nail frame fastener"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Frame joint fasteners are distinct from hanging hardware."
+          amount:
+            expression: "When the fastener is verified as steel, use measured consumed mass, or actual count times the verified piece mass for the same model. Retain unused returns and failed-assembly use in the job ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - awisa-picture-frames
+            ranges: []
+        - row_id: kraft_wrap
+          role: "Kraft paper frame wrap"
+          name: "Kraft paper frame wrap"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This wrap protects the frame through workshop handoff."
+          amount:
+            expression: "When used before initial workshop handoff, weigh actual consumed kraft paper and exclude it from the physical frame's net mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mulbury-faq
+            ranges: []
+        - row_id: liberon_pure_tung_oil_in
+          role: "Libéron Pure Tung Oil"
+          name: "Libéron Pure Tung Oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only the actual separately supplied Pure Tung Oil issued for authorized in-contract finish under the same fabrication job. Use the as-supplied mass and verify product, lot and documented additions. Any other actual applied oil or thinner uses its own identifiable exchange."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-pure-tung-oil
+            ranges: []
+        - row_id: liberon_black_bison_neutral_paste_in
+          role: "Libéron Black Bison Neutral wax polish paste"
+          name: "Libéron Black Bison Neutral wax polish paste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only actual independently supplied Neutral paste for an included frame finish. Preserve the whole formulation as supplied. Track independently issued oil or wax by its actual grade and distinguish other paste, liquid and tinted variants."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-black-bison-neutral
+            ranges: []
+        - row_id: cotton_finish_applicator
+          role: "Cotton cloth for integrated frame finishing"
+          name: "Cotton cloth for integrated frame finishing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only independently supplied and actually used documented cotton cloth serving the included finish. Reusable cloth enters the stock and use ledger and receives one supported use or replacement allocation. A coated cloth leaving as waste is identified by its actual condition and receiver."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-pure-tung-oil
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Paid workshop fabrication of an empty picture frame from customer-owned solid wood"
+          name: "Paid workshop fabrication of an empty picture frame from customer-owned solid wood"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This fabrication service is the sole quantitative reference. Count a unique finished frame only at its first documented qualifying workshop handoff."
+          amount:
+            expression: "1 item"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30
+                - mulbury-customer-wood
+            ranges: []
+        - row_id: finished_frame_transfer
+          role: "Customer-owned empty solid-wood picture-frame surround"
+          name: "Customer-owned empty solid-wood picture-frame surround"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The customer's frame crosses the workshop gate on the same order as the service."
+          amount:
+            expression: "Weigh the assembled surround net of packaging at acceptance. Record separate wood-only mass on a supported common moisture basis and keep the frame key tied to the physical custody handoff."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - mulbury-customer-wood
+                - usda-fpl-moisture
+            ranges: []
+        - row_id: returned_wood_offcut
+          role: "Customer-returned solid-wood offcut for reuse"
+          name: "Customer-returned solid-wood offcut for reuse"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a verified non-waste return intended for reuse."
+          amount:
+            expression: "Weigh net returned offcut only with documented return custody and reuse status. Record unused stock returns separately from fabrication offcuts in the material ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - usda-fpl-moisture
+            ranges: []
+      waste:
+        - row_id: waste_wood_offcut
+          role: "Solid-wood fabrication offcut classified as waste"
+          name: "Solid-wood fabrication offcut classified as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track unjoined waste cuttings apart from joined rejects."
+          amount:
+            expression: "Weigh net segregated offcuts and tie the actual waste designation and transfer to the receiver or the logged on-site stock pending dispatch."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - usda-fpl-moisture
+            ranges: []
+        - row_id: rejected_frame_waste
+          role: "Rejected joined solid-wood picture frame classified as waste"
+          name: "Rejected joined solid-wood picture frame classified as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this row for an intact failed assembly discarded as waste."
+          amount:
+            expression: "Record an actually discarded rejected assembly at net mass. Identify its wood share separately. Record pieces from dismantled rejects once under their realized stream."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - awisa-picture-frames
+                - usda-fpl-moisture
+            ranges: []
+        - row_id: captured_wood_dust
+          role: "Captured wood dust classified as waste"
+          name: "Captured wood dust classified as waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record fine wood dust captured by extraction or collected in associated cleanup."
+          amount:
+            expression: "Use net bag or container weights and a measured or otherwise supported allocation to the cohort. Record waste designation, stock and documented destination. Keep impurities separate from wood mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - hse-wood-dust
+                - usda-fpl-moisture
+            ranges: []
+        - row_id: separate_tung_oil_finish_residue
+          role: "Separately transferred Pure Tung Oil finishing residue"
+          name: "Separately transferred Pure Tung Oil finishing residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count measured separately transferred material when receiver evidence retains the finishing oil identity. Keep usable returns in stock and any discarded oily cloth or mixed residues in their own characterized transfer rather than this oil quantity."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-pure-tung-oil
+            ranges: []
+        - row_id: separate_black_bison_wax_residue
+          role: "Separately transferred Black Bison Neutral wax paste finishing residue"
+          name: "Separately transferred Black Bison Neutral wax paste finishing residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only separately measured spent paste confirmed by the actual transfer and receiver. Mixed oily wax, applicators or cleaning residues remain with their characterized transfer. Keep this finish-bearing material out of any clean wood waste exchange."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-black-bison-neutral
+            ranges: []
+      elementary:
+        - row_id: outdoor_wood_dust
+          role: "Wood dust released to outdoor air"
+          name: "Wood dust released to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Track a verified outdoor release separately from collected dust."
+          amount:
+            expression: "Record a release only for a demonstrated outdoor pathway. Use a matched measurement or justified method that identifies the air compartment and particle fraction. Follow verified separate fractions as separate native exchanges where available. Do not infer release from captured dust, an occupational concentration or an unexplained balance difference."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - hse-wood-dust
+            ranges: []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "job-linked use and material"
+    rule: "Assign individually measured wood, consumables, electricity, outputs and rework to the originating job or frame. Keep lost or rejected attempts that lead to a qualifying handoff in its numerator. Separately register cancelled, open and out-of-scope jobs and disclose the environmental quantities kept outside the completed cohort."
+    source_ids:
+      - mulbury-customer-wood
+      - awisa-picture-frames
+  - rule_id: shared_equipment
+    applies_to: "overlapping uses of machinery, extraction or compressed air"
+    rule: "Prefer disjoint submeter measurements. For a genuinely shared pool, use a physical driver validated for the same device and operating mode, such as logged active time under comparable load or logged extraction branch demand and duration where loads differ. Retain all users, operating modes, idle energy and common overhead in the reconciliation. Keep each pool exclusive of energy already counted at its child meters. If attribution is still unsubstantiated, disclose the unmatched amount and withhold a complete result."
+    source_ids:
+      - awisa-picture-frames
+      - hse-wood-dust
+  - rule_id: transfers_and_fates
+    applies_to: "custody transfers, product and waste"
+    rule: "Hold the fabrication service as the sole reference. Record the customer-owned frame and returned wood as physical transfers. Verify receiver, waste or reuse status and realized route. Keep workshop waste handling in scope, link any external treatment once at the interface if the study includes it, and assign no avoided wood production, treatment or fuel credit based on a proposed outlet. A distinct jointly produced saleable output outside the defined route requires separation or specific review."
+    source_ids:
+      - unsd-cpc30
+      - mulbury-customer-wood
+      - hse-wood-dust
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_acceptance
+      process_id: "frame_fabrication"
+      flow_role: "paid eligibility and completed service"
+      record_type: "contract, settlement and signed inspection or handoff"
+      raw_fields: "order, customer and frame keys, authorizer, separate fabrication fee line and settlement evidence, intake and accepted-output title, handoff, opening sides and diagonals, specified limits and measured values, joint and finish sign-off, rejection or rework history"
+      collection_method: "Join contract and charge records to custody, inspection and signed first acceptance at the workshop. Mask personal details in the public dataset and maintain controlled links."
+      unit: "item and mm per record"
+      frequency: "intake, each inspection or rework and first release"
+      temporal_coverage: "intake through first accepted workshop handoff"
+      site_scope: "declared workshop and its custody boundary"
+      aggregation_rule: "Count each unique eligible frame key once after qualifying handoff. Keep rejected, open and excluded work visible separately."
+      quality_evidence: "retained executed order, title statements, paid invoice or settlement, signed handoff and inspection"
+    - protocol_id: cp_stock_frame_mass
+      process_id: "frame_fabrication"
+      flow_role: "owner wood and assembled frame mass"
+      record_type: "lot ledger, scale and moisture readings"
+      raw_fields: "job and stock lot, frame key, species or grouping, reuse state, stock grade and geometry, time, instrument, gross and tare, net, moisture convention, moisture method, component quantities, closing and opening stock"
+      collection_method: "Weigh intake and accepted frame at the corresponding events, excluding packaging. Obtain representative wood-only moisture and wood component quantities, retain actual moisture basis and separate joint materials and finish from wood. Reconcile pre- and post-assembly records with the frame key."
+      unit: "kg, percent dry-basis moisture and mm"
+      frequency: "each receipt, release and inventory boundary"
+      temporal_coverage: "each matched order or cohort, with date and stock change"
+      site_scope: "declared workshop, segregated order, lot or evidenced cohort"
+      aggregation_rule: "Preserve actual net and oven-dry-equivalent wood masses separately. Sum like masses over the qualifying cohort after accounting for inventory change."
+      quality_evidence: "calibration and resolution, tare and scale tickets, species correction or dry-basis sampling records, component and custody trace"
+    - protocol_id: cp_job_equipment
+      process_id: "frame_fabrication"
+      flow_role: "electricity and workshop resource attribution"
+      record_type: "meter and equipment activity log"
+      raw_fields: "meter pair, time and units, equipment and device state, extraction branches, pressure-air equipment when used, job keys, active/idle times, supported load factors, calibration and pool hierarchy, rework event and operator log"
+      collection_method: "Match local metering, equipment operation and extraction records. Record directly measured energy, then reconcile only the remaining shared pool with a validated physical driver covering all users."
+      unit: "kWh and minutes as recorded"
+      frequency: "each run or attributable meter interval"
+      temporal_coverage: "matched intake-to-handoff operations including rework and allocation windows"
+      site_scope: "workshop equipment supporting the scoped work"
+      aggregation_rule: "Retain job-direct values and exclusive allocated shares, with remaining unexplained or separately assigned energy disclosed."
+      quality_evidence: "meter logs, verified driver and all-user denominator, pool reconciliation and limits"
+    - protocol_id: cp_job_consumables
+      process_id: "frame_fabrication"
+      flow_role: "separately identified consumed or embodied inputs"
+      record_type: "issuance, consumption and return ledger"
+      raw_fields: "job, supplier lot and substance or material grade, use phase, issued and returned quantities, retained mass and waste, pieces and verified piece mass where applicable, finishing and packaging applicability"
+      collection_method: "Reconcile weighed or otherwise traceable issue, unused return and waste or retention amounts for each specific purchased input. Track applied finish and packaging independently of the wood and glass exclusion."
+      unit: "kg or verified pieces before conversion"
+      frequency: "each issue, return and rework"
+      temporal_coverage: "from eligible receipt through release"
+      site_scope: "attributable workshop operations and gate packing"
+      aggregation_rule: "Aggregate net use by actual material and matching jobs, preserve embodied and waste destinations separately."
+      quality_evidence: "product specification, calibrated balance or piece-mass evidence, issue and return records"
+    - protocol_id: cp_integrated_finish
+      process_id: "frame_fabrication"
+      flow_role: "Integrated finish supply and its distinct fates"
+      record_type: "Supplier formulation, stock, job issue, finish and receiver logs"
+      raw_fields: "Work order, frame key and approved finish, exact SKU/revision and lot, actual net mass or volume and density, opening/closing stock, unused return, measured application and reuse, supported retained finish, spent residue and media by receiver, release method and outlet if independently evidenced"
+      collection_method: "Trace actual separate oil, wax and applicator acquisitions to the covered job. Observe matched application and actual waste fates, and verify product/article and discharge properties separately."
+      unit: "kg as supplied or kg separately transferred, keeping original units and capture method"
+      frequency: "Each included application, issue/return or documented transfer, with closing stock"
+      temporal_coverage: "Same matched fabrication and accepted handoff cohort"
+      site_scope: "Included workshop finishing, actual stock, receipt and any verified receiving-air interface"
+      aggregation_rule: "Reconcile each actual formulation or article independently. Count combined transfers once and link released quantities only with separate outlet evidence."
+      quality_evidence: "Supplier grade and safety data sheet, calibrated records, finished lots and actual receiving or discharge evidence"
+    - protocol_id: cp_residual_fates
+      process_id: "frame_fabrication"
+      flow_role: "residual wood, captured dust and verified emission pathway"
+      record_type: "segregated stream ledger, receiver record and environmental measurement"
+      raw_fields: "stock and stream keys, order or cohort, date, wood or contaminant fraction, gross and tare, moisture basis, waste or reuse status, receiver and receipts, holding stock, exhaust pathway, measurement and particle basis, uncertainties"
+      collection_method: "Weigh separately identified streams, verify actual status and destination from receipts, retain pending stocks, and record outdoor emissions only by a documented applicable measurement or supported estimation method."
+      unit: "kg and percent dry-basis moisture where applicable"
+      frequency: "each residual stock change, transfer or relevant release interval"
+      temporal_coverage: "workshop cycle and measured operating intervals, plus separately dated disposition evidence"
+      site_scope: "workshop and its documented receiver and outdoor-release interfaces"
+      aggregation_rule: "Match wood mass and fate by stream and cohort, distinguish environmental release from captured dust and pending stocks."
+      quality_evidence: "calibrated weights, destination or holding evidence, concentration and flow or other method with documented outdoor compartment, measurement limits"
+  calculation_rules:
+    - id: eligible_frame_count
+      applies_to: "reference_product"
+      rule: "Let N be the number of distinct frame keys from in-scope paid orders with verified material and output ownership, passing dimensions, joint and finish criteria, and first accepted workshop handoff. One qualifying frame counts once, including after rework."
+      inputs:
+        - cp_order_acceptance
+      output: "N, the completed frame count in item"
+      source_ids:
+        - unsd-cpc30
+        - mulbury-customer-wood
+    - id: wood_oven_dry
+      applies_to: "customer_solid_wood, finished_frame_transfer, returned_wood_offcut, waste_wood_offcut, rejected_frame_waste, captured_wood_dust, outdoor_wood_dust"
+      rule: "For each measured wood-only stream at its actual condition, use m_dry = m_net_wood / (1 + MC_dry / 100), where MC_dry is the moisture percentage based on oven-dry mass. Preserve the original measured amount and basis. If the wood fraction or conversion is unsupported, report the equivalent mass as unresolved."
+      inputs:
+        - cp_stock_frame_mass
+        - cp_job_consumables
+        - cp_residual_fates
+      output: "stream kg of oven-dry-equivalent wood and separately retained actual net mass"
+      source_ids:
+        - usda-fpl-moisture
+    - id: reconcile_owner_wood
+      applies_to: "customer wood, accepted frame, residuals and stock"
+      rule: "On the common dry wood basis, add incoming wood and opening stock, then subtract accepted frame wood, each measured onward wood stream and closing stock. Include returned unused stock separately from offcuts and incorporate verified wood-only environmental release on its own line. Use disjoint rows at one cutoff, even if stock later ships. Compare the difference to combined measurement uncertainty, investigate unmatched mass and disclose unresolved quantities. Keep adhesive, fasteners and finishes out of the wood-only balance."
+      inputs:
+        - wood_oven_dry
+        - cp_stock_frame_mass
+        - cp_job_consumables
+        - cp_residual_fates
+      output: "balance difference in kg oven-dry-equivalent wood with explanation, uncertainties and fate ledger"
+      source_ids:
+        - usda-fpl-moisture
+        - hse-wood-dust
+    - id: attributed_power
+      applies_to: "grid_electricity"
+      rule: "Add direct exclusive kWh to each eligible job's share of residual metered pools. For the shared active portion, multiply pool kWh by the eligible driver's value divided by the sum of eligible and all other contributing users' driver values in that same window. Reconcile idle and overhead separately on defensible evidence. Sum each meter boundary once."
+      inputs:
+        - cp_job_equipment
+        - cp_order_acceptance
+      output: "attributable kWh and unresolved or excluded quantities by pool"
+      source_ids:
+        - awisa-picture-frames
+        - hse-wood-dust
+    - id: reconcile_integrated_finish
+      applies_to: "Actual integrated finishing oil, wax, applicators and verified fates"
+      rule: "Reconcile actual net supplied product against unused stock and returns, documented issues and applicable same-cohort rework. Verify volume-to-mass conversion for the as-supplied products when needed. Keep application, remaining product, verified cured or retained finish and discarded residues on documented compatible bases. Retained finish is tracked separately from the dry wood ledger. Reconcile reusable cloth through its documented duty and actual replacement. Use independently measured separate waste transfers or one documented combined transfer, keeping finish-bearing material and clean wood distinct. Disclose unresolved differences; an actual speciated release requires measured or supported matching outlet, mass, duty and control evidence. Divide each raw attributable total once by the first accepted count under per_accepted_frame."
+      inputs:
+        - cp_integrated_finish
+        - cp_job_consumables
+        - cp_residual_fates
+        - eligible_frame_count
+      output: "Attributed as-supplied product or article kg and distinct waste kg, with supported separate fates"
+      source_ids:
+        - mulbury-integrated-frame-finish
+        - liberon-pure-tung-oil
+        - liberon-black-bison-neutral
+    - id: per_accepted_frame
+      applies_to: "all inventory rows"
+      rule: "For one qualifying frame use its measured or supported attributed amounts. For a matched cohort with N greater than zero, divide each separately evidenced exchange total by N, including attributable pre-handoff rework and keeping the original exchange units. Match stock, equipment pools, residuals and the accepted count to the same work orders."
+      inputs:
+        - eligible_frame_count
+        - reconcile_owner_wood
+        - attributed_power
+        - cp_job_consumables
+        - cp_residual_fates
+      output: "exchange quantity in its own unit per accepted service item, or explicit missing quantity"
+      source_ids:
+        - unsd-cpc30
+        - mulbury-customer-wood
+        - usda-fpl-moisture
+  data_quality_requirements:
+    - id: dq_charge_title_handoff
+      applies_to: "job and frame eligibility"
+      requirement: "Require evidence that the specific fabrication charge was paid and the commissioning customer retained title to the principal material and output. Match the signed first handoff to the opening, diagonals, joints and finish criteria for that frame."
+      evidence: "executed terms, settled standalone charge, custody and title trace, inspection and handoff"
+    - id: dq_measurement
+      applies_to: "wood mass and condition, electricity and dimensions"
+      requirement: "Preserve dates, instrument IDs and calibration, resolutions, net and tare, moisture method and convention, data uncertainty and any explicitly grounded estimate. Require compatible net wood and nonwood accounting."
+      evidence: "raw measurement records, method, supporting lot and equipment logs"
+    - id: dq_cohort
+      applies_to: "accepted frame count and all numerators"
+      requirement: "Declare the site, work period, opening dimensions and profile class, wood grouping, stock and finish conditions, joint route and documented inclusion. Verify each numerator against eligible jobs and reconcile exclusions and all users of each shared pool. Report unmatched groups as incomplete."
+      evidence: "order map, cohort criteria, measurement windows and allocation reconciliation"
+    - id: dq_residuals
+      applies_to: "waste, reuse, holding stock and atmospheric release"
+      requirement: "Match each measured transfer to actual custody, status and destination. Identify subsequent treatment as confirmed or unresolved. Check for double counting between captured dust, onsite stock and outdoor release and state the measurement limits for each."
+      evidence: "stream labels, stock and weight records, transfer receipts and release method"
+    - id: dq_identity
+      applies_to: "native flow binding"
+      requirement: "Require direct native flow, reference flow property and compatible unit-group evidence before binding. A known unit-group record verifies the counting basis alone. State measurement coverage and flag unresolved rows separately."
+      evidence: "verified native records and explicit row-by-row decisions"
+validation_rules:
+  - rule_id: validate_job_eligibility
+    applies_to: "included jobs and reference"
+    rule: "Confirm an executed standalone fabrication charge and continuous customer title to the principal stock and the new frame. Require one accepted rectangular bare frame per reference item and match title, dimensions, date and qualified handoff. Exclude open jobs, provider-stock sales and inseparable bundles."
+    source_ids:
+      - unsd-cpc30
+      - unsd-isic4-1629
+      - mulbury-customer-wood
+  - rule_id: validate_cohort_and_energy
+    applies_to: "calculation scope and measurement"
+    rule: "Rebuild the unique accepted count and reconcile all activity windows, rejected work attempts, common load allocation, independently excluded activity and physical driver. Require original units and prevent overlapping submeter, parent meter and compressor-energy entries."
+    source_ids:
+      - awisa-picture-frames
+      - hse-wood-dust
+  - rule_id: validate_wood_and_fate
+    applies_to: "wood balance and residuals"
+    rule: "Check net weight, moisture basis and conversion, in-process stock and physical transfers for the same cutoff. Require actual evidence for receiver and route. Verify separate captured dust versus outdoor emissions and investigate mass differences beyond documented uncertainty."
+    source_ids:
+      - usda-fpl-moisture
+      - hse-wood-dust
+  - rule_id: validate_integrated_finish
+    applies_to: "Integrated finish and characterized material fates"
+    rule: "Verify contractual inclusion, actual ordered finish, separately supplied formulation and applicator and supported matched use. Trace unused returns, retained finish, actual separate or mixed waste and any independently substantiated release to the correct custody or receiving path. Do not infer a release from a product safety sheet or an unresolved finish balance."
+    source_ids:
+      - mulbury-integrated-frame-finish
+      - liberon-pure-tung-oil
+      - liberon-black-bison-neutral
+  - rule_id: validate_native_readiness
+    applies_to: "coverage and reported completeness"
+    rule: "Keep the service distinct from the physical surround and keep provider inputs separate from customer transfers. Record unverified quantities, material fates and flow identities separately. Withhold complete modelling and native exchange validation where their required measurements, identity bindings or supporting records are unresolved."
+    source_ids:
+      - unsd-cpc30
+      - usda-fpl-moisture
+      - hse-wood-dust
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Model a verified outsourced fabrication service in a wider picture-frame study, with separately traceable starting wood, accepted frame custody and any downstream movement or waste management."
+  allowed_use: "Site- and cohort-specific fabrication reporting, and qualified comparisons with equivalent opening and profile, wood condition, route, scope and first accepted handoff."
+  excluded_use: "Full frame lifecycle, own-stock goods production, mixed frame types, framing or glazing services, furniture or installation, or a generic woodworking average."
+  required_metadata: "Workshop and reporting interval, stock source and title, paid standalone scope, frame keys and total count, specifications and acceptance, finish and joinery route, materials and applicable energy, stock change, transfer and residual fates."
+  required_quality_disclosure: "Measured and allocated quantities, pool coverage, moisture and mass basis, exclusions and uncertainty, first receiver and known later treatment, unresolved native flows and missing quantities. Public evidence provides no representative numerical ranges for site wood moisture, yield, electricity, consumables or wood-dust release."
+  update_trigger: "Reassess on change of material ownership, charge structure, wood preparation, geometry, machining or finish, workshop perimeter, metering, or observed residual route."
+data_sources:
+  - id: "unsd-cpc30"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 477](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=477)"
+    used_for: "Division 88 ownership and service-fee boundary and subclass 88319."
+  - id: "unsd-isic4-1629"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, ISIC Rev. 4 class 1629](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1629)"
+    used_for: "Explicit inclusion of manufacturing wooden picture frames and exclusion of furniture."
+  - id: "unsd-cpc21-31914"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 2.1 subclass 31914](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/1074/31914)"
+    used_for: "Wooden picture frames as goods and the correspondence to ISIC Rev. 4 class 1629."
+  - id: "mulbury-faq"
+    type: "extension_guidance"
+    reference: "[Mulbury, picture-frame FAQ on supplying one's own timber](https://www.mulbury.com.au/pages/faqs)"
+    used_for: "Provider confirms it may accept the customer's physical stock. The same FAQ distinguishes fitting and glazing services."
+  - id: "mulbury-customer-wood"
+    type: "extension_guidance"
+    reference: "[Mulbury, completed examples and quoting for customer-supplied timber](https://www.mulbury.com.au/blogs/helpful-tips/my-timber-picture-frames)"
+    used_for: "Customer farm and school examples, stock acceptance and quote basis, without job contract, price or measurements for the defined cohort."
+  - id: "awisa-picture-frames"
+    type: "literature"
+    reference: "[AWISA Magazine no. 50, Putting recycling into the picture, pp. 26–28](https://awisa.com/brochure/50.pdf#page=27)"
+    used_for: "Direct accounts by workshops of customer-owned wood work and commercial terms, plus equipment, joinery consumables and practical manufacturing context."
+  - id: "soho-customer-wood"
+    type: "extension_guidance"
+    reference: "[Soho Frames, customer wood FAQ on rounded-corner frames](https://www.sohoframes.co.uk/framing-services/rounded-corner-frames/)"
+    used_for: "Independent first-party confirmation of customer-wood manufacture. Rounded-corner products remain outside the stated route."
+  - id: "usda-fpl-moisture"
+    type: "handbook"
+    reference: "[USDA Forest Products Laboratory, Wood Handbook, Chapter 13, Drying and Control of Moisture Content and Dimensional Changes](https://research.fs.usda.gov/treesearch/62261)"
+    used_for: "Wood moisture on an oven-dry-mass basis and measurement considerations."
+  - id: "hse-wood-dust"
+    type: "official_guidance"
+    reference: "[UK Health and Safety Executive, Wood dust, WIS23(rev3)](https://www.hse.gov.uk/pubns/wis23.pdf)"
+    used_for: "Dust generation, capture, extraction equipment and monitoring considerations. Occupational exposure concentrations do not quantify environmental emissions."
+  - id: "mulbury-integrated-frame-finish"
+    type: "extension_guidance"
+    reference: "[Mulbury, Picture Frames: The patient art of the handmade process, finisher statement](https://www.mulbury.com.au/blogs/general/picture-frames-the-patient-art-of-the-handmade-process)"
+    used_for: "Workshop confirms natural, oiled and waxed frame alternatives, without identifying actual formulation or use for the modeled job."
+  - id: "liberon-pure-tung-oil"
+    type: "literature"
+    reference: "[Libéron Pure Tung Oil product profile](https://liberon.co.uk/product/pure-tung-oil/)"
+    used_for: "Identifies one supplied oil finish for bare interior wood and possible cloth application. Facility records control actual use and any other supply."
+  - id: "liberon-black-bison-neutral"
+    type: "literature"
+    reference: "[Libéron Black Bison Wax Polish Paste, Neutral, safety data sheet §1](https://liberon.co.uk/wp-content/uploads/2016/11/LIBERON-WAX-POLISH-BLACK-BISON-PASTE-NEUTRAL-SDS.pdf#page=1)"
+    used_for: "Identifies the as-supplied Neutral paste variant. Its supplier information establishes potential use, not a measured recipe, component loss or site quantity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:838230d1d7b93202663a84fbf189e31a777112cbd75ceef88b72f54b60da7ec3"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6822"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6822
+          line: 66
+          column: 1
+        end:
+          offset: 10040
+          line: 86
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Prepared dry solid-wood stock with traceable owner, lot, intake quantity, species or grouping, reuse status and measured or evidenced moisture condition at the workshop intake. |\n| starting_condition_role | Customer-owned physical stock transferred into workshop custody for an independently charged service. |\n| product_classification_scope | Narrower subset of CPC 3.0 88319 bounded by standalone manufacture, owner title, frame geometry, bare surround and first workshop handoff. |\n| recursive_input_rule | Record the incoming stock once as a custody transfer. Keep its prior history and downstream physical frame linkage in the model. Do not use the service as the upstream dataset for the wood or feed the returned frame back into this service. |\n| upstream_dataset_requirement | Link appropriate upstream datasets to actual provider purchases and consumed utilities. If the study includes stock production, earlier reclamation or preparation, inbound or outbound transport, or waste treatment, connect separately verified datasets at the corresponding interface once. |\n| disclosure | Declare title and custody, starting stock condition, included machining and finish, first accepted release, packaging if present, provider utilities and inputs, and the status and destination of each residual. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| charge_and_title_gate | accepted work and customer stock | Require an executed job record with a separately evidenced paid fabrication charge and traceable title to both the principal wood and accepted surround held by the customer throughout. An estimate, offer, inventory receipt or supply of artwork alone does not establish eligibility. Exclude bundled items whose contracted manufacturing charge and scope cannot be identified. | unsd-cpc30, mulbury-customer-wood, awisa-picture-frames |\n| workshop_cycle | fabrication and release | Start at recorded intake of eligible prepared dry stock. Include in-contract cutting, profiling as required, assembly, sanding or recorded integrated finish, tied pre-handoff rework, extraction and cleanup, inspection and packing necessary for workshop handoff. Stop at the first documented handoff after passing acceptance, without treating later pickup transport or reinspection as part of the count. | mulbury-customer-wood, awisa-picture-frames, hse-wood-dust |\n| separate_deliverables | other routes and functions | Isolate the provider charge and physical records for the bare frame. Exclude stock sales, timber milling or drying before intake, repair, glazing, artwork fitting, separately sold finishing, installation, furniture and movement beyond the workshop gates. | unsd-cpc30, unsd-isic4-1629, unsd-cpc21-31914, mulbury-faq |\n| residue_interface | solid residual, captured dust and outdoor release | Track actual segregation, site stock, receiver and observed fate. Distinguish capture at extraction from actual discharge outdoors and record later treatment separately. Missing mass does not establish an emission or an avoided treatment. | hse-wood-dust, usda-fpl-moisture |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 78
+          text: "# Workshop fabrication of empty picture frames from customer-owned solid wood"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6822
+              line: 66
+              column: 1
+            end:
+              offset: 6843
+              line: 66
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24095"
+      family: "allocation"
+      span:
+        start:
+          offset: 24095
+          line: 360
+          column: 1
+        end:
+          offset: 25902
+          line: 368
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_assignment | job-linked use and material | Assign individually measured wood, consumables, electricity, outputs and rework to the originating job or frame. Keep lost or rejected attempts that lead to a qualifying handoff in its numerator. Separately register cancelled, open and out-of-scope jobs and disclose the environmental quantities kept outside the completed cohort. | mulbury-customer-wood, awisa-picture-frames |\n| shared_equipment | overlapping uses of machinery, extraction or compressed air | Prefer disjoint submeter measurements. For a genuinely shared pool, use a physical driver validated for the same device and operating mode, such as logged active time under comparable load or logged extraction branch demand and duration where loads differ. Retain all users, operating modes, idle energy and common overhead in the reconciliation. Keep each pool exclusive of energy already counted at its child meters. If attribution is still unsubstantiated, disclose the unmatched amount and withhold a complete result. | awisa-picture-frames, hse-wood-dust |\n| transfers_and_fates | custody transfers, product and waste | Hold the fabrication service as the sole reference. Record the customer-owned frame and returned wood as physical transfers. Verify receiver, waste or reuse status and realized route. Keep workshop waste handling in scope, link any external treatment once at the interface if the study includes it, and assign no avoided wood production, treatment or fuel credit based on a proposed outlet. A distinct jointly produced saleable output outside the defined route requires separation or specific review. | unsd-cpc30, mulbury-customer-wood, hse-wood-dust |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 78
+          text: "# Workshop fabrication of empty picture frames from customer-owned solid wood"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24095
+              line: 360
+              column: 1
+            end:
+              offset: 24135
+              line: 360
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39385"
+      family: "validation"
+      span:
+        start:
+          offset: 39385
+          line: 404
+          column: 1
+        end:
+          offset: 41645
+          line: 414
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_job_eligibility | included jobs and reference | Confirm an executed standalone fabrication charge and continuous customer title to the principal stock and the new frame. Require one accepted rectangular bare frame per reference item and match title, dimensions, date and qualified handoff. Exclude open jobs, provider-stock sales and inseparable bundles. | unsd-cpc30, unsd-isic4-1629, mulbury-customer-wood |\n| validate_cohort_and_energy | calculation scope and measurement | Rebuild the unique accepted count and reconcile all activity windows, rejected work attempts, common load allocation, independently excluded activity and physical driver. Require original units and prevent overlapping submeter, parent meter and compressor-energy entries. | awisa-picture-frames, hse-wood-dust |\n| validate_wood_and_fate | wood balance and residuals | Check net weight, moisture basis and conversion, in-process stock and physical transfers for the same cutoff. Require actual evidence for receiver and route. Verify separate captured dust versus outdoor emissions and investigate mass differences beyond documented uncertainty. | usda-fpl-moisture, hse-wood-dust |\n| validate_integrated_finish | Integrated finish and characterized material fates | Verify contractual inclusion, actual ordered finish, separately supplied formulation and applicator and supported matched use. Trace unused returns, retained finish, actual separate or mixed waste and any independently substantiated release to the correct custody or receiving path. Do not infer a release from a product safety sheet or an unresolved finish balance. | mulbury-integrated-frame-finish, liberon-pure-tung-oil, liberon-black-bison-neutral |\n| validate_native_readiness | coverage and reported completeness | Keep the service distinct from the physical surround and keep provider inputs separate from customer transfers. Record unverified quantities, material fates and flow identities separately. Withhold complete modelling and native exchange validation where their required measurements, identity bindings or supporting records are unresolved. | unsd-cpc30, usda-fpl-moisture, hse-wood-dust |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 212
+              line: 8
+              column: 1
+            end:
+              offset: 289
+              line: 8
+              column: 78
+          text: "# Workshop fabrication of empty picture frames from customer-owned solid wood"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39385
+              line: 404
+              column: 1
+            end:
+              offset: 39407
+              line: 404
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "charge_and_title_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6822"
+      source_span:
+        start:
+          offset: 8310
+          line: 81
+          column: 1
+        end:
+          offset: 8804
+          line: 81
+          column: 495
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "workshop_cycle"
+      identity_kind: "explicit"
+      unit_id: "normative_6822"
+      source_span:
+        start:
+          offset: 8805
+          line: 82
+          column: 1
+        end:
+          offset: 9315
+          line: 82
+          column: 511
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_deliverables"
+      identity_kind: "explicit"
+      unit_id: "normative_6822"
+      source_span:
+        start:
+          offset: 9316
+          line: 83
+          column: 1
+        end:
+          offset: 9688
+          line: 83
+          column: 373
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residue_interface"
+      identity_kind: "explicit"
+      unit_id: "normative_6822"
+      source_span:
+        start:
+          offset: 9689
+          line: 84
+          column: 1
+        end:
+          offset: 10038
+          line: 84
+          column: 350
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_24095"
+      source_span:
+        start:
+          offset: 24208
+          line: 364
+          column: 1
+        end:
+          offset: 24638
+          line: 364
+          column: 431
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_equipment"
+      identity_kind: "explicit"
+      unit_id: "normative_24095"
+      source_span:
+        start:
+          offset: 24639
+          line: 365
+          column: 1
+        end:
+          offset: 25283
+          line: 365
+          column: 645
+    - pointer: "/allocation_rules/2"
+      rule_id: "transfers_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_24095"
+      source_span:
+        start:
+          offset: 25284
+          line: 366
+          column: 1
+        end:
+          offset: 25900
+          line: 366
+          column: 617
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_job_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_39385"
+      source_span:
+        start:
+          offset: 39480
+          line: 408
+          column: 1
+        end:
+          offset: 39900
+          line: 408
+          column: 421
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_cohort_and_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_39385"
+      source_span:
+        start:
+          offset: 39901
+          line: 409
+          column: 1
+        end:
+          offset: 40279
+          line: 409
+          column: 379
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_wood_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_39385"
+      source_span:
+        start:
+          offset: 40280
+          line: 410
+          column: 1
+        end:
+          offset: 40649
+          line: 410
+          column: 370
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_integrated_finish"
+      identity_kind: "explicit"
+      unit_id: "normative_39385"
+      source_span:
+        start:
+          offset: 40650
+          line: 411
+          column: 1
+        end:
+          offset: 41188
+          line: 411
+          column: 539
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_native_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_39385"
+      source_span:
+        start:
+          offset: 41189
+          line: 412
+          column: 1
+        end:
+          offset: 41643
+          line: 412
+          column: 455
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6822"
+      source_span:
+        start:
+          offset: 6822
+          line: 66
+          column: 1
+        end:
+          offset: 6843
+          line: 66
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6822"
+      source_span:
+        start:
+          offset: 6871
+          line: 70
+          column: 1
+        end:
+          offset: 8237
+          line: 77
+          column: 227
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24095"
+      source_span:
+        start:
+          offset: 24095
+          line: 360
+          column: 1
+        end:
+          offset: 24135
+          line: 360
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39385"
+      source_span:
+        start:
+          offset: 39385
+          line: 404
+          column: 1
+        end:
+          offset: 39407
+          line: 404
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:838230d1d7b93202663a84fbf189e31a777112cbd75ceef88b72f54b60da7ec3"
+  generated_content_sha256: "sha256:d806bdd37f7d51ebd7298843335df14d1bac5ea8f2b82363f5832d83280d70f2"

@@ -1,37 +1,152 @@
 schema_version: 1
-id: pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.crop-production-services-on-inputs-owned-by-others
+id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.crop-production-services-on-inputs-owned-by-others"
 title:
-  en-US: "Crop production services on inputs owned by others"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract operation of a rain-fed winter feed barley production unit"
+  zh-CN: "雨养冬饲料大麦生产单位全季受托运营服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "86113"
     title: "Crop production services on inputs owned by others"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  scope_note: "Paid full-season operation of one identified rain-fed winter feed barley production unit on existing mineral arable land, with farmer-owned inputs and crop, through first accepted physical grain handoff at the farm gate. Consult the canonical CPC 3.0 mapping for the acceptance decision."
+  scientific_review: "pending"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Confirm the native full-cycle operation service flow and its compatibility with kg of accepted as-received grain served. Retained native records establish generic Mass and kg support only."
+  unresolved_quantity_evidence:
+    - "The actual contract, field and season, as-received accepted grain and wet-basis moisture, causal work shares, stock and residue fate, and site-specific emissions or applicable pathway models are required. No transferable rate, yield, moisture threshold or quantity range was verified."
+    - "For field diesel CO, NOx, PM2.5, SO2 and verified biogenic or SCR reagent CO2, collect actual field engine, control, task and burn, fuel blend and sulfur, separate mobilization, and actual SCR issue and dose evidence. Primary documents supply no transferable field-season quantities or ranges."
+  unresolved_inventory_flow_candidates:
+    - row_id: "arable_occupation"
+      candidate: "Occupation, arable land"
+      rejection_reason: "Confirm arable land occupation subtype, area-time property and units; distinguish occupation from transformation."
+    - row_id: "barley_seed_sown"
+      candidate: "Winter feed barley seed for sowing"
+      rejection_reason: "Confirm the seed product's cultivar or production state, treatment and mass compatibility."
+    - row_id: "ammonium_nitrate_input"
+      candidate: "Granular ammonium nitrate fertilizer"
+      rejection_reason: "Confirm the applied fertilizer formulation, grade and compatible product mass."
+    - row_id: "urea_input"
+      candidate: "Granular urea fertilizer"
+      rejection_reason: "Confirm agricultural-grade granular urea identity and product mass support."
+    - row_id: "calcitic_lime_input"
+      candidate: "Ground calcitic limestone for agricultural liming"
+      rejection_reason: "Confirm the liming product and distinguish calcitic material from dolomite."
+    - row_id: "operational_mains_water"
+      candidate: "Mains water for field spraying"
+      rejection_reason: "Confirm treated mains water supply identity, location and volumetric support."
+    - row_id: "farmyard_manure_input"
+      candidate: "Cattle farmyard manure"
+      rejection_reason: "Confirm the native cattle manure identity and the reported as-applied product mass and composition."
+    - row_id: "prothioconazole_formulation"
+      candidate: "Single-active prothioconazole suspension concentrate"
+      rejection_reason: "Confirm actual commercial formulation, active content and compatible mass support."
+    - row_id: "pesticide_hdpe_waste"
+      candidate: "Discarded HDPE pesticide container"
+      rejection_reason: "Confirm polymer, contamination status and waste identity matched to the actual disposal route."
+    - row_id: "soil_n2o_direct"
+      candidate: "Nitrous oxide from managed soil to air"
+      rejection_reason: "Confirm N2O mass exchange to air with source provenance distinct from combustion and indirect pathways."
+    - row_id: "soil_n2o_deposition"
+      candidate: "Nitrous oxide to air from nitrogen deposition"
+      rejection_reason: "Confirm N2O to air and the selected indirect deposition representation; avoid duplicate downstream coverage."
+    - row_id: "soil_n2o_leaching"
+      candidate: "Nitrous oxide to air from aquatic nitrogen losses"
+      rejection_reason: "Confirm N2O to air and the indirect aqueous-loss representation and location."
+    - row_id: "soil_ammonia_air"
+      candidate: "Ammonia from field application to air"
+      rejection_reason: "Confirm compound mass of NH3 and the appropriate air compartment, distinct from total volatilized N."
+    - row_id: "soil_nitrate_groundwater"
+      candidate: "Nitrate released to groundwater"
+      rejection_reason: "Confirm nitrate species, groundwater compartment and compound rather than elemental-N mass."
+    - row_id: "soil_orthophosphate_freshwater"
+      candidate: "Orthophosphate released to surface freshwater"
+      rejection_reason: "Confirm orthophosphate form, surface-freshwater compartment and species mass support."
+    - row_id: "field_prothioconazole_soil"
+      candidate: "Prothioconazole released to agricultural soil"
+      rejection_reason: "Confirm exact active substance, agricultural-soil compartment and the actual applicable model mapping."
+    - row_id: "liming_carbon_dioxide"
+      candidate: "Carbon dioxide from agricultural liming to air"
+      rejection_reason: "Confirm CO2 flow to air for carbonate-origin releases and preserve separate provenance."
+    - row_id: "urea_carbon_dioxide"
+      candidate: "Carbon dioxide from field-applied urea to air"
+      rejection_reason: "Confirm CO2 flow to air on the documented urea pathway and separate it from supply emissions."
+    - row_id: "diesel_input"
+      candidate: "Diesel fuel"
+      rejection_reason: "Confirm actual diesel grade, blend and native supply flow supporting the declared mass unit."
+    - row_id: "diesel_fossil_co2"
+      candidate: "Fossil carbon dioxide from diesel equipment to air"
+      rejection_reason: "Confirm fossil carbon dioxide mass to air for the proven carrier and combustion route."
+    - row_id: "diesel_methane"
+      candidate: "Methane from diesel equipment to air"
+      rejection_reason: "Confirm methane mass to air with appropriate release environment and fuel-origin treatment."
+    - row_id: "diesel_n2o"
+      candidate: "Nitrous oxide from diesel equipment to air"
+      rejection_reason: "Confirm exhaust N2O mass to air and do not merge source accounting with soil emissions."
+    - row_id: "barley_operation_service"
+      candidate: "Contract operation of a rain-fed winter feed barley production unit"
+      rejection_reason: "Confirm a native full-cycle contract operation service flow that supports kg of accepted net grain served without identifying the grain custody product as the service."
+    - row_id: "barley_grain_custody"
+      candidate: "Customer-owned freshly harvested winter feed barley grain"
+      rejection_reason: "Confirm grain goods identity for bulk as-received non-seed barley at the unconditioned gate, independently of the service."
+    - row_id: "barley_straw_removed"
+      candidate: "Removed winter barley straw released for use"
+      rejection_reason: "Confirm a usable straw product and native mass support for its actual state and destination."
+    - row_id: "rejected_barley"
+      candidate: "Rejected barley grain sent to waste treatment"
+      rejection_reason: "Confirm rejected grain waste identity and its actual treatment; verify it is not a stock or usable grain product."
+    - row_id: "diesel_def_input"
+      candidate: "Aqueous urea solution for field-machinery SCR"
+      rejection_reason: "Verify the actual field-machinery aftertreatment reagent solution and compatible native mass support."
+    - row_id: "diesel_carbon_monoxide"
+      candidate: "Carbon monoxide from field diesel equipment to air"
+      rejection_reason: "Verify CO source identity, actual air compartment and native mass support."
+    - row_id: "diesel_nitrogen_oxides"
+      candidate: "Nitrogen oxides as NO2 from field diesel equipment to air"
+      rejection_reason: "Verify supported NOx expressed as NO2 and native air mass support."
+    - row_id: "diesel_exhaust_pm25"
+      candidate: "Fine diesel exhaust particulate matter from field machinery to air"
+      rejection_reason: "Verify exhaust PM2.5 aerodynamic fraction, actual air compartment and native mass support."
+    - row_id: "diesel_sulfur_dioxide"
+      candidate: "Sulfur dioxide from field diesel combustion to air"
+      rejection_reason: "Verify emitted SO2 identity, actual fuel-sulfur and receiving air basis, and native mass support."
+    - row_id: "diesel_biogenic_co2"
+      candidate: "Biogenic carbon dioxide from field machinery fuel combustion to air"
+      rejection_reason: "Verify biogenic CO2 origin and native mass support in the actual air compartment."
+    - row_id: "diesel_scr_urea_co2"
+      candidate: "Carbon dioxide from field-machinery SCR urea to air"
+      rejection_reason: "Verify SCR reagent-derived carbon dioxide and its origin, air compartment and native mass support."
+updated_at_utc: "2026-11-29T14:50:11.887Z"

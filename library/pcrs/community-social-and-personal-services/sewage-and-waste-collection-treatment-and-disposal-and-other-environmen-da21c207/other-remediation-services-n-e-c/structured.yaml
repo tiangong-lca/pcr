@@ -1,10 +1,1185 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94490"
-  title: "Other remediation services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.other-remediation-services-n-e-c"
+  classification_refs: "See the single narrower classification reference in the manifest and the canonical mapping for the coverage decision."
+  covered_products: "Separately accountable paid emergency environmental response to one accidental petroleum diesel spill confined to a declared paved civil roadway or transport property, with confirmed stand-down and traceable first custody"
+  excluded_products: "Readiness and retainers, rescue and firefighting, traffic control, independent monitoring, ongoing site remediation, routine waste pickup, downstream transport, treatment and final disposal"
+  representative_product: "One verified closed immediate response to one authorized diesel spill incident at the declared paved site"
+  production_route: "Authorized incident dispatch, attributable environmental response and documented emergency stand-down with reconciled first custody of recovered material"
+  market_state: "Completed, separately accountable service with evidence of commissioned scope, confirmed field outcome and custody"
+functional_unit:
+  what: "Delivered immediate environmental response to an accidental petroleum diesel spill on the declared paved surface"
+  how_much: "One verified closed immediate response for one distinct incident"
+  how_well: "Commissioning party or responsible incident authority confirms the declared emergency phase stood down. First authorized custody of all recovered material is evidenced, or documented evidence establishes that none was recovered."
+  how_long_or_cycle: "From accepted, authorized dispatch through first confirmed emergency stand-down for the same incident and site. Include all superseded attempts and return mobilizations within that phase. Link custody evidence to the phase even when the records are filed later."
+  reference_flow_link: "closed_diesel_response"
+system_boundary:
+  rules:
+    - rule_id: dispatch_gate
+      applies_to: "immediate_diesel_response"
+      rule: "Require an identifiable paid work order or equivalent incident authorization, provider acceptance and dated dispatch at the declared site. Separate readiness, training, retainers and fixed availability payments from incident-specific activity. Attribute actual call-out activity even where its charges are bundled."
+      source_ids:
+        - unsd-cpc-30-notes
+        - wa-des-emergency-09321
+        - phmsa-chs-veolia-work-order
+        - irvine-diesel-incident-2016
+    - rule_id: first_stand_down
+      applies_to: "immediate_diesel_response"
+      rule: "Use the first valid documented stand-down for the environmental response scope, with time, deciding authority and outcome. Road reopening and invoice issuance can corroborate the outcome. Require a traceable confirmation for the environmental phase. Preserve superseded results and the reasons and authorizations for corrections. Count return mobilizations and failed work within the open phase in the same numerator. Record work after a valid stand-down as separately owned, linked follow-up. A later visit to the same spill does not create another reference unit."
+      source_ids:
+        - irvine-diesel-incident-2016
+        - irvine-council-minutes-2016
+        - phmsa-chs-veolia-work-order
+    - rule_id: foreground_activity
+      applies_to: "immediate_diesel_response"
+      rule: "Include attributable dispatch travel, on-site resource use, incident-specific hired resources, corrective work and stock movements within the phase, and the field activities needed to document stand-down and first custody. Track actual use and distances or operating hours as attribution evidence, with distinct provider coverage for each item. Separate rescue, firefighting, traffic control and subsequent remediation even when the same payer or invoice covers them."
+      source_ids:
+        - wa-des-emergency-09321
+        - irvine-diesel-incident-2016
+        - jrc-ilcd-inventory-2010
+    - rule_id: first_custody
+      applies_to: "recovered_material"
+      rule: "For each recovered lot require actual first authorized custody evidenced by a signed receiving record for the declared incident, including accountable on-site custody at stand-down where supported. Record material identity, net measure or explicit gap, holder, transfer time, actual recipient and downstream owner. A receiving record filed later can document an earlier transfer. Any open or undocumented custody gate prevents counting the service as closed. Track later verified facility receipt and treatment fate separately with manifest links. Subsequent movement and treatment belong outside the response inventory even where bundled on the invoice."
+      source_ids:
+        - phmsa-chs-veolia-work-order
+        - irvine-diesel-incident-2016
+        - wa-des-emergency-09321
+    - rule_id: starting_spill_and_releases
+      applies_to: "incident_material_balance"
+      rule: "Maintain a separate starting condition and fate ledger for the pre-existing spilled diesel. Use separate amounts for the initial estimate, observed recovered material by lot, observed retained material and substantiated actual releases. With evidence of an elementary release attributable to the provider's in-scope work, use the actual substance and receiving compartment. Preserve unresolved differences."
+      source_ids:
+        - irvine-diesel-incident-2016
+        - jrc-ilcd-inventory-2010
+    - rule_id: response_engine_and_service_coverage
+      applies_to: "dispatch vehicles, field equipment and hired work"
+      rule: "Map each covered asset and activity to directly modelled fuel and exhaust or a compatible full-use provider inventory. Record coverage of dispatch, stand-down, correction and separate downstream activity. For fuel modelled directly use supply-only background. Omit separately modelled fuel supply, exhaust and other resources only to the extent that the provider inventory actually covers them. Document gaps for partial supplier coverage and exclude downstream transport or treatment from a bundled invoice."
+      source_ids:
+        - irvine-diesel-incident-2016
+        - epa-mobile-ghg
+        - jrc-ilcd-inventory-2010
+boundary_abstraction:
+  declared_starting_condition: "One documented accidental release of ordinary petroleum diesel on a declared hard paved roadway or civil transport property, with incident-specific environmental dispatch authorized by the buyer or responsible authority and accepted by the provider."
+  starting_condition_role: "The pre-existing spilled diesel and affected pavement are the customer's starting incident condition. Keep the initial estimated release in the condition ledger. Fuel production and the original accidental release belong to the originating activity."
+  product_classification_scope: "Paid immediate environmental response till first confirmed emergency stand-down. First authorized custody verifies the boundary of the service and waste interface. Distinct rescue, cleanup programmes, routine collection and downstream waste services are separate scopes."
+  recursive_input_rule: "Link purchased services with an evidenced matching activity boundary or model their attributable underlying resources. One inventory owner represents each activity, including hired vehicles, subcontracted field work and the first custody interface."
+  upstream_dataset_requirement: "Match acquired inputs to compatible supply and treatment states, geography, property and unit, with explicit transport and combustion coverage. Record separate providers and owners of all post-handoff transport, storage, treatment or disposal."
+  disclosure: "Disclose contracting responsibility and phase timestamps, site perimeter and material, expected versus observed outcomes, rejected or superseded records, repeated mobilizations, local waste classification, actual custody, downstream ownership, uncertain quantities and missed evidence."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Verified closed contracted emergency response to a paved-surface diesel spill"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Incident and work-order IDs"
+    - "declared site and jurisdiction"
+    - "affected surface and evidence of its limits"
+    - "diesel identity and starting estimate with its basis"
+    - "buyer and providers"
+    - "dispatch authorization and timestamps"
+    - "stand-down authority and confirmation"
+    - "revision and repeat event IDs"
+    - "first custodian"
+    - "receiving evidence or supported non-generation"
+    - "downstream owner and onward fate evidence or gaps"
+    - "reporting dates"
+reference_flows:
+  []
+measurement_rules:
+  - id: closed_incident_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each distinct eligible incident once after matching dispatch, stand-down and custody evidence to the same site, service and incident. A charge line, trip, repeat effort or superseded outcome cannot add to the count."
+  - id: fuel_mass_basis
+    applies_to: "response diesel input"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Preserve measured native volumes or masses by asset and interval. Convert attributable volume to mass with documented fuel-specific density for the recorded condition and compatible volume units. Billable hours or a fuel surcharge alone cannot establish consumption."
+  - id: lot_mass_basis
+    applies_to: "waste and retained material"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use traceable measured net mass or subtract measured tare from measured gross mass for the same lot and state. Record absorbed liquid, added water and other constituents separately only where supported. Waste mass, billed container capacity and spill-volume estimates are distinct observations."
+process_map:
+  - id: immediate_diesel_response
+    name: "Contracted immediate diesel spill response and stand-down"
+    inclusion: "required"
+    inclusion_condition: "Authorized paid environmental dispatch to one declared paved site, with confirmed stand-down and reconciled first custody"
+    role: "Owns attributable response activities and rework during the open emergency phase and the first custody interface"
+    quantitative_reference: "1 item of verified closed response"
+process_inventory:
+  - id: immediate_diesel_response
+    label: "Contracted immediate diesel spill response and stand-down"
+    inputs:
+      product:
+        - row_id: response_diesel
+          role: "Diesel purchased for response activities"
+          name: "Diesel fuel"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Mass / kg"
+          description: "Record grade-matched supplied diesel for directly modelled travel and field assets under response_fuel_burn_split. Combine only like fuel purchases with matching supply boundaries. Record other actual fuels or a nonmatching blend as separate verified inputs. Keep the original incident diesel outside the response fuel ledger."
+          amount:
+            expression: "Reconciled attributable supplied mass for qualifying closed episodes divided by N, with verified volume and applicable density converted before normalization."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - irvine-diesel-incident-2016
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: site_grid_electricity
+          role: "Purchased grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record supplied electricity only where a dedicated measurement or reconciled submeter establishes use by the in-scope work. On-site generation from fuel has a separate inventory basis."
+          amount:
+            expression: "Sum attributable metered electricity after subtracting documented unrelated use and checking for duplication in supplied services."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: supplied_mains_water
+          role: "Purchased mains water"
+          name: "Mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record mains water only when a supplier or measuring record identifies a volume actually attributable to the response phase. Separately record the observed fate of that water."
+          amount:
+            expression: "Sum matched water meter or supplier volumes in the response phase with supported unit conversions and unrelated use reconciled."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: mineral_sorbent
+          role: "Granular mineral sorbent consumed"
+          name: "Granular mineral oil sorbent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this exchange when the actual item and stock evidence identify granular mineral sorbent. Other formulations require their own identities, and a count of purchased bags alone does not show the mass consumed."
+          amount:
+            expression: "Use measured stock issue minus documented unused returns for the same formulation and event. Reconcile unit mass to traceable product and lot data where issue is recorded by package count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - irvine-diesel-incident-2016
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: reconditioned_steel_drum
+          role: "Reconditioned steel drum input"
+          name: "Reconditioned steel drum"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record a documented reconditioned steel drum attributable to the response. Establish whether it was consumed or returned and how its production or reconditioning burden is represented."
+          amount:
+            expression: "Use matched issue and return records for drums actually attributable to the phase. Shared reusable drum burdens require a measured reuse basis. Keep filled container count and waste net mass separate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - irvine-diesel-incident-2016
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: polypropylene_sorbent_pad
+          role: "Polypropylene oil sorbent pad"
+          name: "Polypropylene oil sorbent pad"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when purchasing and deployment records identify a polypropylene pad used for the included paved incident. Use actual net dry pad mass. Separate verified unused or reusable returns and record products of other compositions individually."
+          amount:
+            expression: "Stock-adjusted dry mass of attributable polypropylene pads divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_synthetic_sorbent
+              source_ids:
+                - epa-sorbent-guidance-2024
+                - irvine-diesel-incident-2016
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: closed_diesel_response
+          role: "Verified closed contracted response"
+          name: "Verified closed contracted emergency response to a paved-surface diesel spill"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count a closed service when the incident, confirmed stand-down and material custody have been matched. The service output conveys no ownership of the pavement or recovered diesel."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-30-notes
+                - irvine-diesel-incident-2016
+            ranges: []
+      waste:
+        - row_id: waste_free_phase_diesel
+          role: "Separately recovered free-phase waste diesel"
+          name: "Recovered free-phase waste diesel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this stream when separately identified free-phase waste diesel reaches first authorized custody. Do not count diesel already included in a measured sorbent or wastewater lot here."
+          amount:
+            expression: "Use measured net mass of the identified diesel waste lot at first custody. Retain the attributable mass basis and reconcile subsequent lot splits and receipts."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - irvine-diesel-incident-2016
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: waste_spent_mineral_sorbent
+          role: "Diesel-contaminated spent mineral sorbent"
+          name: "Diesel-contaminated spent granular mineral sorbent"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately identified spent mineral sorbent lot containing diesel. Retain the measured wet condition and original dry inputs separately."
+          amount:
+            expression: "Use measured wet net mass from the same lot and custody event, excluding measured packaging tare. Do not interpret the total as recovered diesel mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - irvine-diesel-incident-2016
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: waste_diesel_wastewater
+          role: "Diesel-contaminated response wastewater"
+          name: "Diesel-contaminated response wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for a distinct aqueous lot from the in-scope response with recorded diesel contamination and first authorized custody. Record supported composition separately."
+          amount:
+            expression: "Use measured net lot mass at first custody. Resolve overlap with separated free-phase diesel or consumed sorbent before calculation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - irvine-diesel-incident-2016
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: spent_polypropylene_sorbent_pad
+          role: "Diesel-contaminated spent polypropylene pad"
+          name: "Diesel-contaminated spent polypropylene pad"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when separately identified and taken into verified first authorized custody as waste. Weigh pad and retained load together as the net waste stream, excluding drum tare and separately recovered free liquid. Document mixed sorbent handoff as one actual stream. Keep estimated content as balance evidence when supported."
+          amount:
+            expression: "Net wet mass of segregated waste accepted at first authorized custody divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_synthetic_sorbent
+              source_ids:
+                - epa-sorbent-guidance-2024
+                - irvine-diesel-incident-2016
+            ranges: []
+      elementary:
+        - row_id: combustion_co2_air
+          role: "Fossil carbon dioxide emitted to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record directly modelled exhaust fossil carbon dioxide using measured or compatible fuel-based evidence. Separate the fossil fraction by documented fuel carbon origin. Background supply-only burdens and full-use provider coverage follow response_engine_and_service_coverage."
+          amount:
+            expression: "Attributable measured or calculated fossil carbon dioxide emitted for qualifying closed episodes divided by N."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-epa-ghg-emission-factors
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: response_exhaust_biogenic_co2
+          role: "Biogenic carbon dioxide from response exhaust to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts."
+          amount:
+            expression: "Attributable emitted mass for qualifying closed episodes divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_response_engine_exhaust
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: response_exhaust_ch4
+          role: "Methane from response exhaust to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release."
+          amount:
+            expression: "Attributable emitted mass for qualifying closed episodes divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_response_engine_exhaust
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: response_exhaust_n2o
+          role: "Nitrous oxide from response exhaust to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved."
+          amount:
+            expression: "Attributable emitted mass for qualifying closed episodes divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_response_engine_exhaust
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: response_exhaust_co
+          role: "Carbon monoxide from response exhaust to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate."
+          amount:
+            expression: "Attributable emitted mass for qualifying closed episodes divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_response_engine_exhaust
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: response_exhaust_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from response exhaust to air"
+          name: "Nitrogen oxides expressed as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage."
+          amount:
+            expression: "Attributable emitted mass for qualifying closed episodes divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_response_engine_exhaust
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: response_exhaust_so2
+          role: "Sulfur dioxide from response exhaust to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released."
+          amount:
+            expression: "Attributable emitted mass for qualifying closed episodes divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_response_engine_exhaust
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: response_exhaust_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from response exhaust to air"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice."
+          amount:
+            expression: "Attributable emitted mass for qualifying closed episodes divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_response_engine_exhaust
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+allocation_rules:
+  - rule_id: direct_attribution
+    applies_to: "foreground resources"
+    rule: "First assign actual metered, logged or issued resources directly to incident, provider, stage and time. Use the same job and phase for numerator and count. Preserve incomplete or cancelled jobs separately and disclose their count and incurred activity to show selection effects. Keep superseded or repeated work incurred within a closed episode in that episode's numerator."
+    source_ids:
+      - irvine-diesel-incident-2016
+      - jrc-ilcd-inventory-2010
+  - rule_id: shared_resources
+    applies_to: "shared asset or overhead"
+    rule: "Split by activity before allocating any genuine shared remainder. Use a measured physical driver with a causal link and a complete denominator for the same period and all users. Dedicated fuel measurements outrank usage-hour proxies. Where vehicles are a shared cost, use matched distance or fuel evidence only for the measured boundary to which it applies. Record the calculated share, uncertainty and undistributed portion. A flat fee, emergency retainer or invoice price is insufficient to assign physical burden."
+    source_ids:
+      - wa-des-emergency-09321
+      - jrc-ilcd-inventory-2010
+  - rule_id: single_service_and_custody
+    applies_to: "service and recovered material"
+    rule: "Retain one product output for the verified service. Record recovered diesel and contaminated fractions as physical transfers with existing generator and recipient responsibilities. Assign no avoided pollution, fuel substitution or recycling credit to this response process. Link any downstream recovery or treatment in its own dataset once, even when the contractor is the same."
+    source_ids:
+      - phmsa-chs-veolia-work-order
+      - irvine-diesel-incident-2016
+      - jrc-ilcd-inventory-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_episode
+      process_id: "immediate_diesel_response"
+      flow_role: "Scope and closed-service evidence"
+      record_type: "Incident, paid work order and confirmation register"
+      raw_fields: "site ID and jurisdiction, incident ID, affected paved surface limits, starting diesel identity and estimate basis, authority and acceptor, order and invoice IDs, dispatch and event times, phase and revision status, superseded decisions and reasons, repeat visit IDs, confirmed stand-down and signer, first custody IDs"
+      collection_method: "Match incident and authorization, site condition, provider activity, authority confirmation, procurement record and custody records by incident and time. Retain links to earlier decisions and later owners."
+      unit: "item and dated evidence"
+      frequency: "Each incident and revision"
+      temporal_coverage: "Starting condition evidence through stand-down and later document verification"
+      site_scope: "Declared paved surface and separately logged interfaces"
+      aggregation_rule: "Count one eligible closed episode per distinct incident after checking all gates. Keep other cases and post-stand-down activity separately identifiable."
+      quality_evidence: "Accepted work order, authenticated incident and outcome records, matched charge scope and signatures or equivalent authenticated evidence"
+    - protocol_id: cp_energy
+      process_id: "immediate_diesel_response"
+      flow_role: "Diesel and supplied electricity evidence"
+      record_type: "Job fuel, use and meter ledger"
+      raw_fields: "incident and activity IDs, asset and provider IDs, meter and interval, measured diesel native quantities and density basis, shared driver records, mobile and field use, purchased electricity reads, owned and contracted scope, duplicate checks, superseded and repeated events"
+      collection_method: "Reconcile dated physical use and stock readings for directly modelled assets with service records. Match shared activity to all verified beneficiaries. Preserve raw native quantities and conversion evidence."
+      unit: "kg diesel, kWh electricity and original units"
+      frequency: "Each recorded activity, fill or meter interval"
+      temporal_coverage: "Authorized dispatch through confirmed stand-down"
+      site_scope: "Attributable travel and declared paved-site work"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration or meter provenance, fuel density evidence when needed, and reconciliation to provider boundaries and physical source records"
+    - protocol_id: cp_materials
+      process_id: "immediate_diesel_response"
+      flow_role: "Physical supply and contractor evidence"
+      record_type: "Supplier, material issue and provider records"
+      raw_fields: "item identity and lot, issue and unused return, measured mass or units, metered water, provider scope and quantities, excluded case or phase, evidence of nonuse or missing fields"
+      collection_method: "Match receipts and physical use to events. Use documented measurements, mass per supplied item or compatible provider records. Separate wholesale purchases, bundled charges and shared activity."
+      unit: "Native quantity per exchange"
+      frequency: "Each issue, return, documented use or contractor entry"
+      temporal_coverage: "Authorized dispatch through confirmed stand-down"
+      site_scope: "Declared site and attributable separate provider activities"
+      aggregation_rule: "Net attributable quantities by distinct resource and episode after removing overlap. Place unassigned values in a separate discrepancy record."
+      quality_evidence: "Matched stock and return records, original unit evidence, contractual scope reconciled with actual use records"
+    - protocol_id: cp_custody
+      process_id: "immediate_diesel_response"
+      flow_role: "Material fate and first custody"
+      record_type: "Lot ledger, signed manifests and receiving records"
+      raw_fields: "incident and lot IDs, material identity and classification, gross and tare or measured net mass and time, moisture or composition basis, holder and recipient, actual transfer time and signature, receiving record or on-site retention authority, later facility and fate, parent and child lot IDs and discrepancies"
+      collection_method: "Reconcile actual lot movements to contemporaneous first custody and later receiving evidence. Record authorized retained stock, known fate gaps, and separate downstream owners. Use direct lot evidence for non-generation where applicable."
+      unit: "kg net by distinct documented fraction and lot"
+      frequency: "Each lot movement, split, correction or receipt"
+      temporal_coverage: "First in-scope record through verification of first custody, with later evidence kept separately"
+      site_scope: "Declared response site and recorded custody interfaces"
+      aggregation_rule: "Deduplicate lot movement records. Count only the first qualifying transfer for each mass quantity, preserving balances for splits and on-site retention."
+      quality_evidence: "Authenticated first receiving record, matched scale evidence, actual facility receipt or declared onward gap"
+    - protocol_id: cp_releases
+      process_id: "immediate_diesel_response"
+      flow_role: "Attributable direct environmental releases"
+      record_type: "Measurement, activity-factor and incident fate ledger"
+      raw_fields: "source and phase, fuel activity and numerator ownership, factor and version, original units, substance, receiving compartment, measurement and uncertainty, original incident quantity separately, included and excluded provider coverage"
+      collection_method: "Read actual measurement or documented activity and a compatible factor. Establish cause, scope and compartment. Carry unresolved actual releases transparently without allocating original incident release to the service."
+      unit: "kg per substance and compartment"
+      frequency: "Each evidenced direct release or relevant activity period"
+      temporal_coverage: "Authorized dispatch through confirmed stand-down"
+      site_scope: "Attributable directly modelled activity and actual receiving compartment"
+      aggregation_rule: "Sum matched, non-overlapping releases by substance and compartment and keep unquantified releases explicit."
+      quality_evidence: "Measurement trace or factor and unit evidence, provider overlap check, and substantiated uncertainty"
+    - protocol_id: cp_response_engine_exhaust
+      process_id: "immediate_diesel_response"
+      flow_role: "Response fuel supply, engine activity and exhaust"
+      record_type: "Asset, engine and fuel ledger linked to service/test records"
+      raw_fields: "event, owner and asset/engine ID, operating interval and task, vehicle class and model year, independent engine type, rating and year, actual fuel grade, blend and sulfur, measured fuel with return/circulation and stocks, delivered or net-burning meter basis, documented recovery and unburned losses, dispatch distance, starts, idle, loaded PTO or separate engine time and load, exhaust controls, actual outlet, ambient conditions, method and its unit and coverage"
+      collection_method: "Distinguish road travel and idle from stationary loaded truck-engine PTO and independent pump, vacuum or washer engines, where used. Identify whether the truck engine, separate engine or electric drive powered each item. Check counter scope, subtract bypass or return where metered and reconcile against supplies and actual engine records. Verify species mass or concentration with matching exhaust volume, or match emission model/factor to actual equipment and duty. Link contracted activity to specific dataset coverage."
+      unit: "kg by fuel or emission, L, km, h, starts and applicable work units"
+      frequency: "each covered duty mode, supply/stock change and release measurement"
+      temporal_coverage: "authorized dispatch through actual first valid stand-down and custody with attributable corrections"
+      site_scope: "dispatch route, working area and actual outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "work and meters, equipment/controls documentation, fuel properties, sampling or factor source, beneficiary and boundary checks, uncertainty and gaps"
+    - protocol_id: cp_synthetic_sorbent
+      process_id: "immediate_diesel_response"
+      flow_role: "Polypropylene sorbent use and waste"
+      record_type: "Purchase, issue, scale and custody records"
+      raw_fields: "product composition and form, lot, net dry issue, usable returns, retained stock, incident, contaminated material and original spill fraction where separately supported, net and tare measured first-custody mass and receiver"
+      collection_method: "Match actual deployed pads by lot to same incident. Preserve custody records and keep separately recovered diesel and water distinct. Identify actual mixed waste once if streams are inseparable."
+      unit: "kg dry supply and kg net waste"
+      frequency: "each issue, collection, stock close and first custody"
+      temporal_coverage: "matched response and traceable first transfer"
+      site_scope: "working surface and verified first custodian"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "product specification, calibrated tare, receivers and link to usage ledger"
+  calculation_rules:
+    - id: episode_count
+      applies_to: "closed_diesel_response"
+      rule: "N is the count of distinct linked incident IDs that each pass paid authorization, site and diesel eligibility, confirmed first stand-down and first custody reconciliation in the declared cohort. N must be a positive integer. One qualifying case contributes one count."
+      inputs:
+        - cp_episode
+        - cp_custody
+      output: "Eligible incident count N in item"
+      source_ids:
+        - unsd-cpc-30-notes
+        - irvine-diesel-incident-2016
+    - id: incident_normalization
+      applies_to: "immediate_diesel_response"
+      rule: "For each homogeneous exchange, intensity = reconciled attributable quantity for the same N closed episodes divided by N. Include within-phase rework and preserve native units. For compatible pools sum physically comparable numerators and distinct closure counts before division."
+      inputs:
+        - N
+        - cp_energy
+        - cp_materials
+        - cp_custody
+        - cp_releases
+        - response_fuel_burn_split
+        - direct_combustion
+        - cp_synthetic_sorbent
+      output: "Exchange quantity per 1 item of verified closed response"
+      source_ids:
+        - jrc-ilcd-inventory-2010
+    - id: shared_quantity
+      applies_to: "shared foreground resources"
+      rule: "In-scope use equals dedicated measured use plus the measured shared residual multiplied by the incident's measured causal driver divided by the matched total driver. Require a finite positive driver total and reconcile all beneficiary shares to the residual."
+      inputs:
+        - cp_energy
+        - cp_materials
+      output: "Reconciled attributable quantity and independently recorded unassigned share"
+      source_ids:
+        - jrc-ilcd-inventory-2010
+    - id: net_waste_quantity
+      applies_to: "recovered material lots"
+      rule: "Use measured net mass or net mass = gross mass minus same-lot measured tare. Retain separate streams and verified lot split lineage. With a measured composition basis, sum diesel content across disjoint measured lots. Keep unknowns and starting estimate uncertainty visible, without inferring an emission or forcing mass closure."
+      inputs:
+        - cp_episode
+        - cp_custody
+        - cp_releases
+      output: "Net custody masses and qualified material fate ledger"
+      source_ids:
+        - irvine-diesel-incident-2016
+        - jrc-ilcd-inventory-2010
+    - id: response_fuel_burn_split
+      applies_to: "response diesel supply and burn only"
+      rule: "Reconcile beginning usable stock plus fuel received to ending usable stock, unused and outward returns, measured burn, separately evidenced unburned loss and unresolved difference. Transfers among covered tanks and repeat meter records cancel within the same physical supply. Use attributable burn plus documented attributable noncombustion loss once for the corresponding supplied fuel, excluding recovered usable stock carried or returned. Use burn alone for fuel-based exhaust factors. Record the actual fate of unburned losses independently, and keep original spill diesel and other incidents out of these fuel totals. Use auxiliary-engine and truck-engine fuel separately by verified grade."
+      inputs:
+        - cp_response_engine_exhaust
+        - cp_energy
+        - cp_releases
+      output: "Attributable supplied and burned fuel by grade and documented loss fate, before incident normalization"
+      source_ids:
+        - epa-mobile-ghg
+        - jrc-ilcd-inventory-2010
+    - id: direct_combustion
+      applies_to: "directly modelled response exhaust"
+      rule: "By asset, mode and pollutant use measured mass, representative concentration times compatible exhaust volume, or applicable activity times a documented compatible factor. Use matched road distance or starts/running/idle, measured fuel burn, or separately verified work or operating time and load according to the factor basis. Verify coverage by source class, engine year, temperature, load, aftertreatment and fuel. A driving or ordinary idle factor cannot represent loaded stationary truck PTO without demonstrated applicability. An independent engine requires its own category and activity, and electric drives use their documented supply. Keep fossil and biogenic CO2, NOx reporting basis, and particulate cut consistent and nonoverlapping. Keep measured and modelled results for the same source interval disjoint. Fuel surcharges and estimates of original spill volume supply no activity or emission quantity."
+      inputs:
+        - cp_response_engine_exhaust
+        - cp_releases
+        - response_fuel_burn_split
+      output: "Attributable direct exhaust mass by pollutant and source before incident normalization"
+      source_ids:
+        - epa-mobile-ghg
+        - ipcc-mobile-combustion-2006
+        - epa-moves6-overview-2026
+        - epa-nonroad-ci-exhaust
+  data_quality_requirements:
+    - id: dq_episode_scope
+      applies_to: "Eligibility and closure"
+      requirement: "Demonstrate separately accountable paid environmental authority and accepted work, paved-site confinement of the declared diesel event, confirmed phase closure and first custody. Attach the superseded outcome and repeat work records to the incident."
+      evidence: "Work order, incident and event register, dated authority confirmation, attributed contractor entry and first custody evidence"
+    - id: dq_measurement
+      applies_to: "Resource and emission exchanges"
+      requirement: "Use the most direct, contemporaneous measurements available and preserve actual units, time, site, precision, conversion basis and attribution. Separate operator duty, incurred charges and physical consumption. Distinguish a measured zero, documented nonuse, missing amount and missing identity."
+      evidence: "Meter and inventory records, native units, factor or conversion evidence, physical allocation ledger and provider scope comparison"
+    - id: dq_recovered_fate
+      applies_to: "Waste and environmental release"
+      requirement: "Match each physical stream with first custody, measured amount or explicit gap, actual downstream receiver or unresolved onward fate, and nonduplicated activity ownership. Keep physical quantities, custody completeness and uncertainty independently visible."
+      evidence: "Signed or authenticated lot and receiving records, weight and tare, owner and downstream evidence, release basis and unresolved difference record"
+    - id: dq_cohort
+      applies_to: "Representativeness"
+      requirement: "Use only matched resources, time windows, incident class and gates. Disclose incomplete cases and unobserved material burdens. Public evidence shows contracts and an individual completed billed incident with partial activity evidence. It supplies no representative per-response quantity or uncertainty ranges."
+      evidence: "Cohort inclusion register, coverage, measured episodes, reported exclusions and uncertainty"
+validation_rules:
+  - rule_id: validate_qualifying_scope
+    applies_to: "Declared case eligibility"
+    rule: "Reject application when the incident and paved site, diesel starting condition, separately accountable paid dispatch and environment-specific phase do not match. A bundled invoice needs activity-level separation for distinct phases and owners."
+    source_ids:
+      - unsd-cpc-30-notes
+      - wa-des-emergency-09321
+      - phmsa-chs-veolia-work-order
+      - irvine-diesel-incident-2016
+      - uscg-east-windsor-claim
+  - rule_id: validate_closed_reference
+    applies_to: "Reference flow and denominator"
+    rule: "Require one product output of 1 item per verified closed episode. Reconcile the chronology, authority and evidence for the first valid stand-down with each first custody or supported non-generation record. Do not count an open or duplicate response, conflicting incident IDs, or an invoice or reopening without environmental closeout evidence."
+    source_ids:
+      - irvine-diesel-incident-2016
+      - irvine-council-minutes-2016
+  - rule_id: validate_measured_scope
+    applies_to: "Inventory amounts"
+    rule: "Reconcile every measured amount and supported conversion to the qualifying cohort. Check repeat and superseded work, separate physically incompatible units and flag material omissions or unverifiable identities. Verify that hired service and directly modelled resource coverage do not overlap."
+    source_ids:
+      - jrc-ilcd-inventory-2010
+      - irvine-diesel-incident-2016
+  - rule_id: validate_fate_no_credit
+    applies_to: "Custody, emissions and allocation"
+    rule: "Verify lot identity, first receipt, onward destination status and assigned owner. Flag overlapping transfers, unexplained lot differences, assumed release amounts, service or downstream burdens counted twice and credits for avoided pollution or recovered materials. Material gaps prevent declaring a complete inventory."
+    source_ids:
+      - phmsa-chs-veolia-work-order
+      - irvine-diesel-incident-2016
+      - jrc-ilcd-inventory-2010
+  - rule_id: validate_disclosure
+    applies_to: "Validation report"
+    rule: "Identify evidence, checks performed, skipped checks, findings and completeness. Preserve applicability, unmeasured sources, open or excluded cases and downstream limits. The result is a retrospective consistency check for environmental accounting."
+    source_ids:
+      - jrc-ilcd-inventory-2010
+published_dataset_profile:
+  dataset_role: "Site-specific foreground service process with one count-based reference product"
+  downstream_use: "Environmental accounting of the immediate contracted response within an incident or transport lifecycle model, with separate links for the originating spill and downstream custody owner"
+  allowed_use: "Matching paid, closed paved-surface petroleum diesel response with common gates and foreground evidence. Pool only compatible cases after retaining amounts and counts."
+  excluded_use: "Readiness programme, environmental emergency instruction, numerical proxy for an unobserved incident, all-phases clean-up, treatment or disposal, comparability across different spill materials or scopes without supporting comparability evidence"
+  required_metadata: "Incident and site IDs, time window and jurisdiction, starting condition, authorized dispatch and provider scope, confirmed stand-down, activity and revision register, first custody and downstream owner, evidence IDs, measurement basis and cohort count"
+  required_quality_disclosure: "Missing or rejected cases and sources, uncertainty, phase and provider scope, repeat attempts, native units, conversion and allocation evidence, custody and destination evidence, omitted burden and comparison limits"
+  update_trigger: "Material, surface, provider, scope, evidence or phase cutoff changes, corrected custody or verified onward fate, measured inventory or attribution corrections"
+data_sources:
+  - id: "unsd-cpc-30-notes"
+    type: "standard"
+    reference: "[UNSD, Central Product Classification Version 3.0 Explanatory Notes, pp. 516–517](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=517)"
+    used_for: "Explicit inclusion of environmental emergency response and distinction from specified site remediation and monitoring services"
+  - id: "wa-des-emergency-09321"
+    type: "dataset"
+    reference: "[Washington Department of Enterprise Services, Statewide Contract 09321](https://apps.des.wa.gov/DESContracts/Home/ContractSummary/09321)"
+    used_for: "Awarded land-based emergency services, purchasing records and distinction from readiness planning and waste services within the wider contract"
+  - id: "phmsa-chs-veolia-work-order"
+    type: "dataset"
+    reference: "[CHS and Veolia executed emergency services agreement, Dec. 2006, §§12.7–12.12, PHMSA page 000052401](https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/PHMSA_000052094_000052503_CSS_Inc_Laurel_MT.pdf)"
+    used_for: "Documentary example of completed incident work orders, signed changes and legally distinct waste-party roles"
+  - id: "irvine-diesel-incident-2016"
+    type: "dataset"
+    reference: "[City of Irvine, Emergency Contract Services, 12 July 2016, report and attachments 1–2](https://irvine.granicus.com/MetaViewer.php?clip_id=3862&meta_id=72976&view_id=68)"
+    used_for: "Actual contracted paved-road diesel incident, executed purchase order, completed on-site work and itemized invoice with waste-document references. The public record does not establish physical fuel use, full custody quantities or cleared payment."
+  - id: "irvine-council-minutes-2016"
+    type: "dataset"
+    reference: "[Irvine City Council minutes, 12 July 2016, item 2.5](https://irvine.granicus.com/DocumentViewer.php?file=irvine_c71677509f23fdfef2ea00772cd6711a.pdf&view=1)"
+    used_for: "Municipal receipt and filing of the emergency contract services record"
+  - id: "uscg-east-windsor-claim"
+    type: "dataset"
+    reference: "[U.S. Coast Guard National Pollution Funds Center, determination 909066-001, 5 March 2009](https://www.uscg.mil/Portals/0/npfc/Claims/2009/909066-001%20Unsigned%20determination%20RC%20Paid_Redacted.pdf)"
+    used_for: "Evidence from a paid contractor response and review of daily records and waste manifests. Storm-drain impact puts the complete East Windsor case outside the paved-only boundary."
+  - id: "jrc-ilcd-inventory-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook General Guide for Life Cycle Assessment, §§6.9.3 and 7.3](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
+    used_for: "Allocation hierarchy, primary inventory measurements and single accounting of purchased and foreground burdens"
+  - id: "us-epa-ghg-emission-factors"
+    type: "method_factor"
+    reference: "[U.S. EPA, GHG Emission Factors Hub, mobile and stationary combustion](https://www.epa.gov/climateleadership/ghg-emission-factors-hub)"
+    used_for: "Example of source- and activity-specific combustion factors with explicit input units. Dataset authors record the applicable edition and assumptions."
+  - id: "ipcc-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "epa-moves6-overview-2026"
+    type: "method_factor"
+    reference: "[U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred."
+  - id: "epa-nonroad-ci-exhaust"
+    type: "method_factor"
+    reference: "[U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated."
+  - id: "epa-sorbent-guidance-2024"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Guidance for Listing Products on the NCP Product Schedule and NCP Sorbent Product List, ch. 5, PDF p. 31](https://www.epa.gov/system/files/documents/2024-06/ncpsubpartj_listing_guidance-_6-11-2024_partial508.pdf#page=31)"
+    used_for: "Polypropylene is one possible verified sorbent composition. The incident invoice identifies absorbent, but does not establish polymer identity, mass or efficacy."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3bfc8464b70a68e5ef84179309852c72efff6213cf3c8ee9437633a0e9c78554"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6960"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6960
+          line: 59
+          column: 1
+        end:
+          offset: 12623
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One documented accidental release of ordinary petroleum diesel on a declared hard paved roadway or civil transport property, with incident-specific environmental dispatch authorized by the buyer or responsible authority and accepted by the provider. |\n| starting_condition_role | The pre-existing spilled diesel and affected pavement are the customer's starting incident condition. Keep the initial estimated release in the condition ledger. Fuel production and the original accidental release belong to the originating activity. |\n| product_classification_scope | Paid immediate environmental response till first confirmed emergency stand-down. First authorized custody verifies the boundary of the service and waste interface. Distinct rescue, cleanup programmes, routine collection and downstream waste services are separate scopes. |\n| recursive_input_rule | Link purchased services with an evidenced matching activity boundary or model their attributable underlying resources. One inventory owner represents each activity, including hired vehicles, subcontracted field work and the first custody interface. |\n| upstream_dataset_requirement | Match acquired inputs to compatible supply and treatment states, geography, property and unit, with explicit transport and combustion coverage. Record separate providers and owners of all post-handoff transport, storage, treatment or disposal. |\n| disclosure | Disclose contracting responsibility and phase timestamps, site perimeter and material, expected versus observed outcomes, rejected or superseded records, repeated mobilizations, local waste classification, actual custody, downstream ownership, uncertain quantities and missed evidence. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `dispatch_gate` | immediate_diesel_response | Require an identifiable paid work order or equivalent incident authorization, provider acceptance and dated dispatch at the declared site. Separate readiness, training, retainers and fixed availability payments from incident-specific activity. Attribute actual call-out activity even where its charges are bundled. | unsd-cpc-30-notes; wa-des-emergency-09321; phmsa-chs-veolia-work-order; irvine-diesel-incident-2016 |\n| `first_stand_down` | immediate_diesel_response | Use the first valid documented stand-down for the environmental response scope, with time, deciding authority and outcome. Road reopening and invoice issuance can corroborate the outcome. Require a traceable confirmation for the environmental phase. Preserve superseded results and the reasons and authorizations for corrections. Count return mobilizations and failed work within the open phase in the same numerator. Record work after a valid stand-down as separately owned, linked follow-up. A later visit to the same spill does not create another reference unit. | irvine-diesel-incident-2016; irvine-council-minutes-2016; phmsa-chs-veolia-work-order |\n| `foreground_activity` | immediate_diesel_response | Include attributable dispatch travel, on-site resource use, incident-specific hired resources, corrective work and stock movements within the phase, and the field activities needed to document stand-down and first custody. Track actual use and distances or operating hours as attribution evidence, with distinct provider coverage for each item. Separate rescue, firefighting, traffic control and subsequent remediation even when the same payer or invoice covers them. | wa-des-emergency-09321; irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |\n| `first_custody` | recovered_material | For each recovered lot require actual first authorized custody evidenced by a signed receiving record for the declared incident, including accountable on-site custody at stand-down where supported. Record material identity, net measure or explicit gap, holder, transfer time, actual recipient and downstream owner. A receiving record filed later can document an earlier transfer. Any open or undocumented custody gate prevents counting the service as closed. Track later verified facility receipt and treatment fate separately with manifest links. Subsequent movement and treatment belong outside the response inventory even where bundled on the invoice. | phmsa-chs-veolia-work-order; irvine-diesel-incident-2016; wa-des-emergency-09321 |\n| `starting_spill_and_releases` | incident_material_balance | Maintain a separate starting condition and fate ledger for the pre-existing spilled diesel. Use separate amounts for the initial estimate, observed recovered material by lot, observed retained material and substantiated actual releases. With evidence of an elementary release attributable to the provider's in-scope work, use the actual substance and receiving compartment. Preserve unresolved differences. | irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |\n| `response_engine_and_service_coverage` | dispatch vehicles, field equipment and hired work | Map each covered asset and activity to directly modelled fuel and exhaust or a compatible full-use provider inventory. Record coverage of dispatch, stand-down, correction and separate downstream activity. For fuel modelled directly use supply-only background. Omit separately modelled fuel supply, exhaust and other resources only to the extent that the provider inventory actually covers them. Document gaps for partial supplier coverage and exclude downstream transport or treatment from a bundled invoice. | irvine-diesel-incident-2016; epa-mobile-ghg; jrc-ilcd-inventory-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 8
+              column: 1
+            end:
+              offset: 298
+              line: 8
+              column: 67
+          text: "# Contracted emergency response to diesel spills on paved surfaces"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6960
+              line: 59
+              column: 1
+            end:
+              offset: 6981
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29141"
+      family: "allocation"
+      span:
+        start:
+          offset: 29141
+          line: 383
+          column: 1
+        end:
+          offset: 30884
+          line: 391
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_attribution` | foreground resources | First assign actual metered, logged or issued resources directly to incident, provider, stage and time. Use the same job and phase for numerator and count. Preserve incomplete or cancelled jobs separately and disclose their count and incurred activity to show selection effects. Keep superseded or repeated work incurred within a closed episode in that episode's numerator. | irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |\n| `shared_resources` | shared asset or overhead | Split by activity before allocating any genuine shared remainder. Use a measured physical driver with a causal link and a complete denominator for the same period and all users. Dedicated fuel measurements outrank usage-hour proxies. Where vehicles are a shared cost, use matched distance or fuel evidence only for the measured boundary to which it applies. Record the calculated share, uncertainty and undistributed portion. A flat fee, emergency retainer or invoice price is insufficient to assign physical burden. | wa-des-emergency-09321; jrc-ilcd-inventory-2010 |\n| `single_service_and_custody` | service and recovered material | Retain one product output for the verified service. Record recovered diesel and contaminated fractions as physical transfers with existing generator and recipient responsibilities. Assign no avoided pollution, fuel substitution or recycling credit to this response process. Link any downstream recovery or treatment in its own dataset once, even when the contractor is the same. | phmsa-chs-veolia-work-order; irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 8
+              column: 1
+            end:
+              offset: 298
+              line: 8
+              column: 67
+          text: "# Contracted emergency response to diesel spills on paved surfaces"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29141
+              line: 383
+              column: 1
+            end:
+              offset: 29181
+              line: 383
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_45279"
+      family: "validation"
+      span:
+        start:
+          offset: 45279
+          line: 425
+          column: 1
+        end:
+          offset: 47473
+          line: 435
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_qualifying_scope` | Declared case eligibility | Reject application when the incident and paved site, diesel starting condition, separately accountable paid dispatch and environment-specific phase do not match. A bundled invoice needs activity-level separation for distinct phases and owners. | unsd-cpc-30-notes; wa-des-emergency-09321; phmsa-chs-veolia-work-order; irvine-diesel-incident-2016; uscg-east-windsor-claim |\n| `validate_closed_reference` | Reference flow and denominator | Require one product output of 1 item per verified closed episode. Reconcile the chronology, authority and evidence for the first valid stand-down with each first custody or supported non-generation record. Do not count an open or duplicate response, conflicting incident IDs, or an invoice or reopening without environmental closeout evidence. | irvine-diesel-incident-2016; irvine-council-minutes-2016 |\n| `validate_measured_scope` | Inventory amounts | Reconcile every measured amount and supported conversion to the qualifying cohort. Check repeat and superseded work, separate physically incompatible units and flag material omissions or unverifiable identities. Verify that hired service and directly modelled resource coverage do not overlap. | jrc-ilcd-inventory-2010; irvine-diesel-incident-2016 |\n| `validate_fate_no_credit` | Custody, emissions and allocation | Verify lot identity, first receipt, onward destination status and assigned owner. Flag overlapping transfers, unexplained lot differences, assumed release amounts, service or downstream burdens counted twice and credits for avoided pollution or recovered materials. Material gaps prevent declaring a complete inventory. | phmsa-chs-veolia-work-order; irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |\n| `validate_disclosure` | Validation report | Identify evidence, checks performed, skipped checks, findings and completeness. Preserve applicability, unmeasured sources, open or excluded cases and downstream limits. The result is a retrospective consistency check for environmental accounting. | jrc-ilcd-inventory-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 232
+              line: 8
+              column: 1
+            end:
+              offset: 298
+              line: 8
+              column: 67
+          text: "# Contracted emergency response to diesel spills on paved surfaces"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 45279
+              line: 425
+              column: 1
+            end:
+              offset: 45301
+              line: 425
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "dispatch_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6960"
+      source_span:
+        start:
+          offset: 8861
+          line: 76
+          column: 1
+        end:
+          offset: 9327
+          line: 76
+          column: 467
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "first_stand_down"
+      identity_kind: "explicit"
+      unit_id: "normative_6960"
+      source_span:
+        start:
+          offset: 9328
+          line: 77
+          column: 1
+        end:
+          offset: 10034
+          line: 77
+          column: 707
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "foreground_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_6960"
+      source_span:
+        start:
+          offset: 10035
+          line: 78
+          column: 1
+        end:
+          offset: 10637
+          line: 78
+          column: 603
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "first_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6960"
+      source_span:
+        start:
+          offset: 10638
+          line: 79
+          column: 1
+        end:
+          offset: 11418
+          line: 79
+          column: 781
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "starting_spill_and_releases"
+      identity_kind: "explicit"
+      unit_id: "normative_6960"
+      source_span:
+        start:
+          offset: 11419
+          line: 80
+          column: 1
+        end:
+          offset: 11944
+          line: 80
+          column: 526
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "response_engine_and_service_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_6960"
+      source_span:
+        start:
+          offset: 11945
+          line: 81
+          column: 1
+        end:
+          offset: 12621
+          line: 81
+          column: 677
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_29141"
+      source_span:
+        start:
+          offset: 29254
+          line: 387
+          column: 1
+        end:
+          offset: 29732
+          line: 387
+          column: 479
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_29141"
+      source_span:
+        start:
+          offset: 29733
+          line: 388
+          column: 1
+        end:
+          offset: 30351
+          line: 388
+          column: 619
+    - pointer: "/allocation_rules/2"
+      rule_id: "single_service_and_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_29141"
+      source_span:
+        start:
+          offset: 30352
+          line: 389
+          column: 1
+        end:
+          offset: 30882
+          line: 389
+          column: 531
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_qualifying_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_45279"
+      source_span:
+        start:
+          offset: 45374
+          line: 429
+          column: 1
+        end:
+          offset: 45806
+          line: 429
+          column: 433
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_closed_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_45279"
+      source_span:
+        start:
+          offset: 45807
+          line: 430
+          column: 1
+        end:
+          offset: 46276
+          line: 430
+          column: 470
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_measured_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_45279"
+      source_span:
+        start:
+          offset: 46277
+          line: 431
+          column: 1
+        end:
+          offset: 46677
+          line: 431
+          column: 401
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_fate_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_45279"
+      source_span:
+        start:
+          offset: 46678
+          line: 432
+          column: 1
+        end:
+          offset: 47149
+          line: 432
+          column: 472
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_45279"
+      source_span:
+        start:
+          offset: 47150
+          line: 433
+          column: 1
+        end:
+          offset: 47471
+          line: 433
+          column: 322
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6960"
+      source_span:
+        start:
+          offset: 6960
+          line: 59
+          column: 1
+        end:
+          offset: 6981
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6960"
+      source_span:
+        start:
+          offset: 7009
+          line: 63
+          column: 1
+        end:
+          offset: 8768
+          line: 70
+          column: 303
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29141"
+      source_span:
+        start:
+          offset: 29141
+          line: 383
+          column: 1
+        end:
+          offset: 29181
+          line: 383
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_45279"
+      source_span:
+        start:
+          offset: 45279
+          line: 425
+          column: 1
+        end:
+          offset: 45301
+          line: 425
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3bfc8464b70a68e5ef84179309852c72efff6213cf3c8ee9437633a0e9c78554"
+  generated_content_sha256: "sha256:19b341d9774ab87c5d6204ddf6d5e7d8f72ee72cb24065505123891e8fc89b1d"

@@ -1,10 +1,760 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87155"
-  title: "Maintenance and repair services of consumer electronics"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-consumer-electronics"
+  classification_refs: "CPC 3.0 87155 (narrower)"
+  covered_products: "Professional workshop replacement of a failed internal power supply module in an identified customer-owned, mains-operated consumer LCD television, through first accepted same-set handback"
+  excluded_products: "Whole-set exchange, resale refurbishment, different repair routes or display technologies, diagnosis only, installation, content or firmware work and television use"
+  representative_product: "One accepted workshop power supply module replacement and release of the same customer television"
+  production_route: "Workshop intake, qualified fault confirmation, new compatible module fitted, documented functional and applicable safety acceptance, same-set handback"
+  market_state: "Completed repair service supplied to the customer who owns the television"
+functional_unit:
+  what: "Restore power and agreed television function through replacement of a confirmed faulty internal power supply module in one identified consumer LCD television"
+  how_much: "One completed and accepted workshop repair event for one television"
+  how_well: "Record the power fault confirmed for the module, correct fitted replacement, results for power-on and restored display function, and acceptable results for all other applicable model- and site-specific functional and release safety criteria. Verify the same protected serial identifier at intake and handback."
+  how_long_or_cycle: "One repair event from workshop intake through first documented handback after acceptance, with attributable residuals followed through the workshop's first documented disposition or evidenced closing storage"
+  reference_flow_link: "completed_tv_repair"
+system_boundary:
+  rules:
+    - rule_id: intake_to_handback
+      applies_to: "tv_power_repair"
+      rule: "Include intake, fault confirmation, replacement, repeated trials and rework before final acceptance, checks and release. Include directly attributable workshop operation and first handling of repair residuals. Keep qualified sign-off and the actual acceptance procedure, check outcomes and handback record."
+      source_ids:
+        - unsd-cpc3-87155
+        - sony-tv-power
+        - sony-repair-order
+        - eu-display-ecodesign
+    - rule_id: customer_set
+      applies_to: "tv_power_repair"
+      rule: "Preserve same-set serial and ownership linkage from receipt to handback. Separate custody from exchanges. Exclude the television's manufacture, past or future use, and subsequent retirement. Include actual new module supply even when the customer supplied it."
+      source_ids:
+        - unsd-cpc3-87155
+        - ghg-product-standard
+    - rule_id: metered_checks
+      applies_to: "workshop_electricity"
+      rule: "Record actual energized bench and test electricity with recorded modes, intervals, test equipment coverage and actual acceptance conditions. Use local qualified acceptance criteria for the work order. The display regulation's compliance conditions, on-mode limits, standby values and presumed lifetimes supply no repair inventory quantities or release criteria."
+      source_ids:
+        - eu-display-ecodesign
+        - ghg-product-standard
+    - rule_id: residual_gate
+      applies_to: "tv_power_repair"
+      rule: "Trace removed modules and associated discarded materials through sorting and storage to the first documented handoff. Record actual return to owner, supplier return, verified material or core recovery, or waste transfer. Use custody records for customer handback and separate model links for independently evidenced non-waste recovery or each actual waste receiver. Preserve the uncertainty of unresolved final treatment."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "The workshop accepts an identified customer-owned mains-operated consumer LCD television for a reported power fault. Keep intake evidence and confirm the internal module fault before classifying the repair route."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Workshop replacement of one identified set's failed internal power supply module, with a new compatible module and same-set accepted handback"
+  recursive_input_rule: "Count continued work on the same event within the original boundary. Identify and link any actual subcontracted constituent task once. A fully outsourced repair, a previously delivered repair service and a customer television under temporary custody are separate events or records."
+  upstream_dataset_requirement: "Link evidenced supply of the new module, separately modelled packaging, attributable parts logistics and electricity to the actual provider and geography. Link waste transport and treatment once to the actual first recipient and confirmed onward route in the connected model. Mark unknown links as gaps."
+  disclosure: "Declare the workshop gate, service-event population, ownership, part condition and source, actual bench and test measurements, overhead drivers, excluded activities, and residual ownership and first destination."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed workshop LCD television power supply module replacement service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Site and reporting period"
+    - "protected set and event identifiers"
+    - "manufacturer and model"
+    - "LCD and mains-powered configuration"
+    - "customer ownership and same-set custody"
+    - "confirmed module fault"
+    - "compatible new module identifier and provenance"
+    - "acceptance procedure and actual check conditions and results"
+    - "release date and recipient class"
+    - "utility allocation and removed-module disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_release
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one unique eligible event at first accepted same-set release. Merge linked tickets and repeat checks into the event and use the same release cohort for the inventory."
+  - id: electricity_basis
+    applies_to: "workshop_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Retain measured kWh by provider and metering window. Convert kWh to MJ by multiplying by 3.6 only where the linked unit requires it."
+  - id: module_and_residual_basis
+    applies_to: "replacement_power_module, discarded_power_module, module_carton, discarded_module_carton"
+    required_property_ref:
+      name: "Number of items for modules in stock and custody records, mass for packaging and discarded materials"
+      uuid: ""
+    required_unit: "Item(s), kg"
+    rule: "Reconcile issued, fitted, consumed, returned and removed modules as counts. Use actual measured net mass for waste and packaging. Convert counts to mass only with an evidenced matching net unit mass."
+process_map:
+  - id: tv_power_repair
+    name: "Workshop LCD television power module replacement and same-set handback"
+    inclusion: "required"
+    inclusion_condition: "Eligible customer set and confirmed power module fault, a compatible new module fitted, documented acceptance and first authorized handback"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: tv_power_repair
+    label: "Workshop LCD television power module replacement and same-set handback"
+    inputs:
+      product:
+        - row_id: replacement_power_module
+          role: "New compatible internal power supply module"
+          name: "New internal power supply module for a consumer LCD television"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Record the model and revision of each new compatible module consumed for eligible events, including units consumed in linked pre-release rework. Track unused returns and stock movements."
+          amount:
+            expression: "Use net consumed units supported by issue, fit, rejection and stock return records. Reconcile the final installed part even if supplied by the customer."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-display-ecodesign
+                - ghg-product-standard
+            ranges: []
+        - row_id: workshop_electricity
+          role: "Workshop supply electricity"
+          name: "Low-voltage workshop grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure bench electricity and television check electricity, including repeated checks. Keep their subtotals independently visible when combined in a single exchange for one provider."
+          amount:
+            expression: "Sum directly assigned bench, check and other workshop electricity and the causal share of residual meter loads. Where another provider is present, provide a separately identified exchange."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-display-ecodesign
+                - ghg-product-standard
+            ranges: []
+        - row_id: module_carton
+          role: "Separate replacement-module carton input"
+          name: "Corrugated fibreboard carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this input for corrugated cartons associated with the new module where independently supplied or omitted from the verified part supply dataset. Reconcile physical receipt and disposition regardless of the provider model."
+          amount:
+            expression: "Use actual net mass attributable to eligible events, based on weighing or matched supplier packaging records. Count the linked upstream supply once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_tv_repair
+          role: "Accepted workshop service"
+          name: "Completed workshop LCD television power supply module replacement service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The delivered exchange is one completed, accepted repair service. Record the same-set handback as custody evidence."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-87155
+                - sony-repair-order
+            ranges: []
+      waste:
+        - row_id: discarded_power_module
+          role: "Discarded internal power module"
+          name: "Discarded internal power supply module from a consumer LCD television"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this exchange for a removed internal module classified and transferred or held for transfer as waste. If a replacement module is discarded during rework, include it in this exchange only where it enters the same physical waste stream and receiving route. Keep returns, separately verified non-waste core transfers and closing stock visible in the disposition ledger."
+          amount:
+            expression: "Record measured net mass without outer packaging and reconcile event or batch weights to waste transfer and stock records. Distinguish each actual waste receiving route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: discarded_module_carton
+          role: "Discarded replacement-module carton"
+          name: "Discarded corrugated fibreboard carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record discarded corrugated replacement-module packaging sent to the actual receiver. Track carton reuse, return and observed waste as distinct physical dispositions. Inventory any other actual attributable input, recovered product, discarded material or direct release as an individual exchange with evidence. Keep actual workshop-mediated logistics and downstream treatment distinct. Record measured zero, evidenced absence and missing coverage separately. Representative numerical ranges are unavailable for this route."
+          amount:
+            expression: "Use net discarded mass from weighing and reconcile against observed outbound transfer and stock changes. Avoid the inclusion of other packing materials in the weight."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "tv_power_repair"
+    rule: "First separate bundled work and assign metered activities, parts and residuals to events. Include all linked attempts and rework through first accepted handback. Independently reconcile eligible unsuccessful attempts, declined and open jobs, and unrelated work with their actual loads and zero completed output. Disclose the status and load breakdown. For a broader scenario that uses this service dataset, account for any separately documented unsuccessful-attempt burden once using a declared attempt basis."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: shared_load
+    applies_to: "workshop_electricity"
+    rule: "Deduct separately metered loads covered by each matched facility meter before distributing the residual. Use a documented causal driver for each remaining pool, such as occupied powered bench time for residual bench loads. Include every user of the pool, including unsuccessful and out-of-scope jobs, and identify idle and unrelated loads where measurable. Disclose driver evidence and unresolved remainder."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: customer_custody_and_disposition
+    applies_to: "tv_power_repair"
+    rule: "Allocate repair resources to the service, with the returned set recorded as custody. Record removed-module ownership, quantity, transfer and use status. An evidenced non-waste core transferred for repair or reuse requires separately declared modelling and justified allocation. Waste transfer or supplier return alone provides no recovery credit."
+    source_ids:
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "tv_power_repair"
+      flow_role: "Event, acceptance and custody ledger"
+      record_type: "work_order"
+      raw_fields: "Event key, linked tickets, protected serial key, ownership, model and set configuration, intake time, confirmed fault, fitted module reference, acceptance procedure and check results, status, acceptance and release dates and recipient class"
+      collection_method: "Reconcile intake, qualified technician sign-off, linked attempts, actual checks and handback evidence. Retain each other case status and identify duplicate or reopened tickets."
+      unit: "Item(s)"
+      frequency: "Each event, attempt and status change"
+      temporal_coverage: "Declared release period with complete event histories, including operations before the window where applicable"
+      site_scope: "Identified workshop and authorized recipient"
+      aggregation_rule: "Count unique accepted releases in the matched cohort and retain distinct outcome tallies"
+      quality_evidence: "Signed fault and acceptance record and documented same-set custody trail"
+    - protocol_id: cp_parts
+      process_id: "tv_power_repair"
+      flow_role: "Stock, new modules and packaging ledger"
+      record_type: "material_record"
+      raw_fields: "Event and stock keys, module part and revision, compatibility confirmation, condition, provider, quantities issued, fitted, consumed or returned, packaging material, net mass and upstream coverage"
+      collection_method: "Match supplier data and stock issue and return records to workshop observations. Weigh packaging or use applicable supplier net weights."
+      unit: "Item(s), kg"
+      frequency: "Each part movement or traceable package batch"
+      temporal_coverage: "Full matched events and linked stock and packaging batches"
+      site_scope: "Workshop inventory and evidenced supplier or customer-supplied part"
+      aggregation_rule: "Aggregate net modules consumed, distinguish installed and rework units, sum independent packaging supplies"
+      quality_evidence: "Supplier or customer part record, compatibility and fit evidence, issue and return slips, calibrated scale record, linked supply documentation"
+    - protocol_id: cp_energy
+      process_id: "tv_power_repair"
+      flow_role: "Bench, test and shared meter ledger"
+      record_type: "meter_record"
+      raw_fields: "Event and run keys, equipment or meter identifier, interval and timestamps, operating and test states, integrated kWh or start and end readings, covered loads, other direct loads, provider and causal driver observations"
+      collection_method: "Log actual meter readings or integrated logged power for each bench and check interval, separate overlapping scopes and reconcile to facility records. Record other jobs in the same shared pool."
+      unit: "kWh, measured driver units"
+      frequency: "Each bench and test run and relevant facility interval"
+      temporal_coverage: "Full matched event history and all complete shared-meter windows contributing to the event"
+      site_scope: "Actual workshop meters and provider-specific loads"
+      aggregation_rule: "Sum direct bench and test loads and other direct use, then allocate the residual once across matching users"
+      quality_evidence: "Meter calibration and resolution, reading logs, interval and coverage map, utility statement and allocation worksheet"
+    - protocol_id: cp_residuals
+      process_id: "tv_power_repair"
+      flow_role: "Removed-module and packaging disposition ledger"
+      record_type: "transfer_record"
+      raw_fields: "Event or documented batch, identity, count, net mass and condition, owner, classification, storage, transfer date, recipient, actual route and signed receipt"
+      collection_method: "Trace physical modules and material batches from generation to first documented handoff or closing stock. Match measurements to receiver records and distinguish unknown treatment."
+      unit: "Item(s), kg"
+      frequency: "Each removal, storage change and carrier or recipient handoff"
+      temporal_coverage: "Full matched event history through first transfer or evidenced closing stock"
+      site_scope: "Workshop, customer, parts supplier and named receivers as applicable"
+      aggregation_rule: "Summarize each destination and material separately and reconcile to physical stock and transfers"
+      quality_evidence: "Scale records, stock count, customer or supplier acknowledgements, transfer documents and recipient evidence"
+  calculation_rules:
+    - id: cohort_normalization
+      applies_to: "all inventory rows"
+      rule: "Count N unique first accepted and handed-back eligible repair events in the release period. For each exchange divide the total attributable to those same complete events by positive N once. Retain direct loads from other outcomes separately and keep all linked attempts in the successful event's history. The count of service output in that numerator is N."
+      inputs:
+        - cp_order
+        - cp_parts
+        - cp_energy
+        - cp_residuals
+      output: "One accepted service output and exchange quantities per reference flow"
+      source_ids:
+        - ghg-product-standard
+        - sony-repair-order
+    - id: electricity_reconciliation
+      applies_to: "workshop_electricity"
+      rule: "For each matching supply interval deduct all measured nonoverlapping loads already accounted for from the enclosing meter. Multiply any causally attributable remaining pool by the cohort's fraction of its total measured driver, then add that share to the cohort's direct bench, check and other direct kWh. Preserve the subtotals. Validate pool coverage and leave unmatched residuals explicit."
+      inputs:
+        - cp_order
+        - cp_energy
+      output: "Attributable provider kWh before normalization"
+      source_ids:
+        - ghg-product-standard
+    - id: module_reconciliation
+      applies_to: "replacement_power_module, discarded_power_module"
+      rule: "Reconcile each part issue to final fitting, measured consumption in rework, unused returns and recorded stock changes. Reconcile each removed module across customer return, supplier transfer, verified recovery, discard and retained stock. For mixed-event batches use measured event-specific net quantities or a documented physical basis within the same material and route. Reconcile waste generation to matched transfers plus closing stock minus opening stock, with evidenced external additions or withdrawals accounted for separately."
+      inputs:
+        - cp_order
+        - cp_parts
+        - cp_residuals
+      output: "Matched consumed-unit count and separate net discard mass before normalization"
+      source_ids:
+        - ghg-product-standard
+        - eu-display-ecodesign
+    - id: carton_reconciliation
+      applies_to: "module_carton, discarded_module_carton"
+      rule: "Verify physical carton input, any included upstream packaging burden, and measured outbound disposition. Reconcile waste generated as matched transfers plus closing stock minus opening stock, adjusted for documented unrelated additions or withdrawals. Track reusable or returned cartons in distinct stock or custody records."
+      inputs:
+        - cp_order
+        - cp_parts
+        - cp_residuals
+      output: "Separate upstream-modelled carton input and net discarded carton mass before normalization"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_acceptance
+      applies_to: "completed_tv_repair"
+      requirement: "Require same protected serial, confirmed module fault, verified compatible new module, passed functional and applicable safety checks and accepted release. Verify evidence of first handback."
+      evidence: "cp_order, cp_parts"
+    - id: dq_electricity
+      applies_to: "workshop_electricity"
+      requirement: "Verify timestamps, meter accuracy and resolution, and coverage of both bench and television under test. Record relevant operating state and corroborate shared meter and driver totals. Identify missing intervals distinctly from observed zero or evidenced absence."
+      evidence: "cp_energy and actual qualified check record"
+    - id: dq_disposition
+      applies_to: "replacement_power_module, discarded_power_module, module_carton, discarded_module_carton"
+      requirement: "Reconcile units and masses to independently traceable records. Record material, holder, condition, receiver, classification and downstream uncertainty. Verify packaging mass and upstream overlap."
+      evidence: "cp_parts, cp_residuals"
+    - id: dq_comparability
+      applies_to: "all inventory rows"
+      requirement: "Segment results by materially different television configurations, workshop procedures, replacement supply, geography and waste routes, or justify pooling. Report outcome mix, sample coverage, uncertainty and gaps."
+      evidence: "Matched ledgers, release and meter coverage reviews and provider records"
+validation_rules:
+  - rule_id: validate_release
+    applies_to: "completed_tv_repair"
+    rule: "Check each counted event identifies an eligible television, a confirmed internal module fault, a compatible new module, documented passed applicable checks and first accepted return of the same serial-numbered set. Verify that swapped sets, independently failed work and duplicate tickets contribute zero completed output."
+    source_ids:
+      - unsd-cpc3-87155
+      - sony-tv-power
+      - sony-repair-order
+      - eu-display-ecodesign
+  - rule_id: validate_matching
+    applies_to: "all inventory rows"
+    rule: "Check positive cohort N, full matched event histories, documented disposition and synchronized metering and allocation membership. Check that separately attributed bench and television test energy appear exactly once and that failed or open cases remain visible."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: validate_links
+    applies_to: "tv_power_repair"
+    rule: "Reconcile replacement-module units, discarded masses, carton quantities and destination evidence to the underlying ledgers. Check provider compatibility and independent packaging overlap. Missing exchange identities, provider or route evidence, and unresolved residuals are incomplete coverage. Retain checks run, evidence, gaps and explicit limits of interpretation."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: validate_claims
+    applies_to: "tv_power_repair"
+    rule: "Assess the documented repair service gate only. Require independent study evidence for ongoing use, product compliance, life extension, avoided manufacture or substitution and any comparison spanning different gates or scopes."
+    source_ids:
+      - unsd-cpc3-87155
+      - eu-display-ecodesign
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "lcd_television_power_module_replacement_service"
+  downstream_use: "One matched repair-service input in a declared television maintenance or life-cycle scenario"
+  allowed_use: "Accepted same-set workshop replacement with compatible television configuration and part condition, release basis, utility geography and waste routes"
+  excluded_use: "Diagnosis alone, all consumer electronics repairs, household appliance repair, whole-set replacement, refurbishment, product manufacture, use electricity, regulatory certification and avoided replacement claims"
+  required_metadata: "Required qualifiers, complete release and outcome accounting, observed check states, allocation drivers, linked module and utility providers, residual routes and audited scope"
+  required_quality_disclosure: "Site and date coverage, retained exclusions and failed-work outcomes, data gaps and uncertain routes, measured and allocated electricity shares, verified or pending exchange identities and absence of representative ranges"
+  update_trigger: "A material change in television configuration, fault or part condition, replacement supply, acceptance procedure, meter scope, allocation drivers or disposition routes"
+data_sources:
+  - id: "unsd-cpc3-87155"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 468–469, subclasses 87151 and 87155. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=469"
+    used_for: "Explicit consumer television repair coverage and separation from electrical household appliance repair"
+  - id: "sony-tv-power"
+    type: "handbook"
+    reference: "Sony Support, My TV doesn't turn on or have power. https://www.sony.com/electronics/support/televisions-projectors-lcd-tvs-android-/xbr-65x900e/articles/00023331"
+    used_for: "Distinction between reported no-power symptom and the need for professional repair"
+  - id: "sony-repair-order"
+    type: "handbook"
+    reference: "Sony Support, Track your product repair. https://www.sony.com/electronics/support/articles/00028053"
+    used_for: "Work-order tracking evidence for professional product repair"
+  - id: "eu-display-ecodesign"
+    type: "official_guidance"
+    reference: "Commission Regulation (EU) 2019/2021, consolidated text of 1 May 2021, Annex II D.5 and Annex III. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02019R2021-20210501"
+    used_for: "Professional availability of the internal power supply as a spare part and distinction between displayed power measurement conditions"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 8–9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Activity-data quality, subdivision, physically causal allocation and explicit handling of recycling boundaries"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:113ad70ee56b10daae27ed607adf7ff5bddda4674cd7e84b49feee12de60b103"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6433"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6433
+          line: 59
+          column: 1
+        end:
+          offset: 9646
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The workshop accepts an identified customer-owned mains-operated consumer LCD television for a reported power fault. Keep intake evidence and confirm the internal module fault before classifying the repair route. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Workshop replacement of one identified set's failed internal power supply module, with a new compatible module and same-set accepted handback |\n| recursive_input_rule | Count continued work on the same event within the original boundary. Identify and link any actual subcontracted constituent task once. A fully outsourced repair, a previously delivered repair service and a customer television under temporary custody are separate events or records. |\n| upstream_dataset_requirement | Link evidenced supply of the new module, separately modelled packaging, attributable parts logistics and electricity to the actual provider and geography. Link waste transport and treatment once to the actual first recipient and confirmed onward route in the connected model. Mark unknown links as gaps. |\n| disclosure | Declare the workshop gate, service-event population, ownership, part condition and source, actual bench and test measurements, overhead drivers, excluded activities, and residual ownership and first destination. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `intake_to_handback` | `tv_power_repair` | Include intake, fault confirmation, replacement, repeated trials and rework before final acceptance, checks and release. Include directly attributable workshop operation and first handling of repair residuals. Keep qualified sign-off and the actual acceptance procedure, check outcomes and handback record. | unsd-cpc3-87155, sony-tv-power, sony-repair-order, eu-display-ecodesign |\n| `customer_set` | `tv_power_repair` | Preserve same-set serial and ownership linkage from receipt to handback. Separate custody from exchanges. Exclude the television's manufacture, past or future use, and subsequent retirement. Include actual new module supply even when the customer supplied it. | unsd-cpc3-87155, ghg-product-standard |\n| `metered_checks` | `workshop_electricity` | Record actual energized bench and test electricity with recorded modes, intervals, test equipment coverage and actual acceptance conditions. Use local qualified acceptance criteria for the work order. The display regulation's compliance conditions, on-mode limits, standby values and presumed lifetimes supply no repair inventory quantities or release criteria. | eu-display-ecodesign, ghg-product-standard |\n| `residual_gate` | `tv_power_repair` | Trace removed modules and associated discarded materials through sorting and storage to the first documented handoff. Record actual return to owner, supplier return, verified material or core recovery, or waste transfer. Use custody records for customer handback and separate model links for independently evidenced non-waste recovery or each actual waste receiver. Preserve the uncertainty of unresolved final treatment. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 304
+              line: 8
+              column: 72
+          text: "# Workshop power supply module replacement for consumer LCD televisions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6433
+              line: 59
+              column: 1
+            end:
+              offset: 6454
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15761"
+      family: "allocation"
+      span:
+        start:
+          offset: 15761
+          line: 191
+          column: 1
+        end:
+          offset: 17361
+          line: 199
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_assignment` | `tv_power_repair` | First separate bundled work and assign metered activities, parts and residuals to events. Include all linked attempts and rework through first accepted handback. Independently reconcile eligible unsuccessful attempts, declined and open jobs, and unrelated work with their actual loads and zero completed output. Disclose the status and load breakdown. For a broader scenario that uses this service dataset, account for any separately documented unsuccessful-attempt burden once using a declared attempt basis. | ghg-product-standard |\n| `shared_load` | `workshop_electricity` | Deduct separately metered loads covered by each matched facility meter before distributing the residual. Use a documented causal driver for each remaining pool, such as occupied powered bench time for residual bench loads. Include every user of the pool, including unsuccessful and out-of-scope jobs, and identify idle and unrelated loads where measurable. Disclose driver evidence and unresolved remainder. | ghg-product-standard |\n| `customer_custody_and_disposition` | `tv_power_repair` | Allocate repair resources to the service, with the returned set recorded as custody. Record removed-module ownership, quantity, transfer and use status. An evidenced non-waste core transferred for repair or reuse requires separately declared modelling and justified allocation. Waste transfer or supplier return alone provides no recovery credit. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 304
+              line: 8
+              column: 72
+          text: "# Workshop power supply module replacement for consumer LCD televisions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15761
+              line: 191
+              column: 1
+            end:
+              offset: 15801
+              line: 191
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25415"
+      family: "validation"
+      span:
+        start:
+          offset: 25415
+          line: 230
+          column: 1
+        end:
+          offset: 27057
+          line: 239
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_release` | `completed_tv_repair` | Check each counted event identifies an eligible television, a confirmed internal module fault, a compatible new module, documented passed applicable checks and first accepted return of the same serial-numbered set. Verify that swapped sets, independently failed work and duplicate tickets contribute zero completed output. | unsd-cpc3-87155, sony-tv-power, sony-repair-order, eu-display-ecodesign |\n| `validate_matching` | all inventory rows | Check positive cohort N, full matched event histories, documented disposition and synchronized metering and allocation membership. Check that separately attributed bench and television test energy appear exactly once and that failed or open cases remain visible. | ghg-product-standard |\n| `validate_links` | `tv_power_repair` | Reconcile replacement-module units, discarded masses, carton quantities and destination evidence to the underlying ledgers. Check provider compatibility and independent packaging overlap. Missing exchange identities, provider or route evidence, and unresolved residuals are incomplete coverage. Retain checks run, evidence, gaps and explicit limits of interpretation. | ghg-product-standard |\n| `validate_claims` | `tv_power_repair` | Assess the documented repair service gate only. Require independent study evidence for ongoing use, product compliance, life extension, avoided manufacture or substitution and any comparison spanning different gates or scopes. | unsd-cpc3-87155, eu-display-ecodesign, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 304
+              line: 8
+              column: 72
+          text: "# Workshop power supply module replacement for consumer LCD televisions"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25415
+              line: 230
+              column: 1
+            end:
+              offset: 25437
+              line: 230
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "intake_to_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_6433"
+      source_span:
+        start:
+          offset: 7934
+          line: 74
+          column: 1
+        end:
+          offset: 8361
+          line: 74
+          column: 428
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "customer_set"
+      identity_kind: "explicit"
+      unit_id: "normative_6433"
+      source_span:
+        start:
+          offset: 8362
+          line: 75
+          column: 1
+        end:
+          offset: 8702
+          line: 75
+          column: 341
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "metered_checks"
+      identity_kind: "explicit"
+      unit_id: "normative_6433"
+      source_span:
+        start:
+          offset: 8703
+          line: 76
+          column: 1
+        end:
+          offset: 9157
+          line: 76
+          column: 455
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6433"
+      source_span:
+        start:
+          offset: 9158
+          line: 77
+          column: 1
+        end:
+          offset: 9644
+          line: 77
+          column: 487
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_15761"
+      source_span:
+        start:
+          offset: 15874
+          line: 195
+          column: 1
+        end:
+          offset: 16452
+          line: 195
+          column: 579
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_load"
+      identity_kind: "explicit"
+      unit_id: "normative_15761"
+      source_span:
+        start:
+          offset: 16453
+          line: 196
+          column: 1
+        end:
+          offset: 16928
+          line: 196
+          column: 476
+    - pointer: "/allocation_rules/2"
+      rule_id: "customer_custody_and_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_15761"
+      source_span:
+        start:
+          offset: 16929
+          line: 197
+          column: 1
+        end:
+          offset: 17359
+          line: 197
+          column: 431
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_release"
+      identity_kind: "explicit"
+      unit_id: "normative_25415"
+      source_span:
+        start:
+          offset: 25510
+          line: 234
+          column: 1
+        end:
+          offset: 25955
+          line: 234
+          column: 446
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_matching"
+      identity_kind: "explicit"
+      unit_id: "normative_25415"
+      source_span:
+        start:
+          offset: 25956
+          line: 235
+          column: 1
+        end:
+          offset: 26288
+          line: 235
+          column: 333
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_links"
+      identity_kind: "explicit"
+      unit_id: "normative_25415"
+      source_span:
+        start:
+          offset: 26289
+          line: 236
+          column: 1
+        end:
+          offset: 26722
+          line: 236
+          column: 434
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_25415"
+      source_span:
+        start:
+          offset: 26723
+          line: 237
+          column: 1
+        end:
+          offset: 27055
+          line: 237
+          column: 333
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6433"
+      source_span:
+        start:
+          offset: 6433
+          line: 59
+          column: 1
+        end:
+          offset: 6454
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6433"
+      source_span:
+        start:
+          offset: 6482
+          line: 63
+          column: 1
+        end:
+          offset: 7861
+          line: 70
+          column: 229
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15761"
+      source_span:
+        start:
+          offset: 15761
+          line: 191
+          column: 1
+        end:
+          offset: 15801
+          line: 191
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25415"
+      source_span:
+        start:
+          offset: 25415
+          line: 230
+          column: 1
+        end:
+          offset: 25437
+          line: 230
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:113ad70ee56b10daae27ed607adf7ff5bddda4674cd7e84b49feee12de60b103"
+  generated_content_sha256: "sha256:2b482d4204c3801c8604e76a479984ee0a1f0ea69a7a6ca192eab9853323967e"

@@ -1,10 +1,1242 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88183"
-  title: "Malt and malt liquor manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.malt-and-malt-liquor-manufacturing-services"
+  classification_refs: "CPC 3.0 88183, Malt and malt liquor manufacturing services, narrower route under the Division 88 ownership and fee criteria. See the canonical classification mapping for the applicable acceptance decision."
+  covered_products: "Paid conversion of a traceable customer-owned raw barley lot into the same customer's segregated dry brewing barley malt"
+  excluded_products: "Standalone grain and seed services, own-account malt goods, mixed lots, other crops, green malt, downstream processing and beverage manufacture"
+  representative_product: "Toll malting service measured by conforming net bulk brewing malt at first accepted release"
+  production_route: "Intake and segregated holding, in-line cleaning as applicable, steeping, germination, kilning, rootlet separation, inspection and net-weighed release"
+  market_state: "Identifiable toll fee and customer-owned dry, unmilled, unflavoured bulk barley malt at the malting site release gate"
+functional_unit:
+  what: "Complete paid conversion of the declared customer raw barley lot to traceable, conforming brewing barley malt"
+  how_much: "Service for 1 kg net accepted brewing barley malt as released"
+  how_well: "Customer-specified brewing grade and physical state, verified release moisture with test method and basis, and any acceptance test specified by the order with its actual value, method and reporting basis"
+  how_long_or_cycle: "Completed lot or matched release cohort from processing intake through first accepted bulk release, including attributable rework and carried stock"
+  reference_flow_link: "malting_service"
+system_boundary:
+  rules:
+    - rule_id: gate_and_title
+      applies_to: "Commercial and physical gates"
+      rule: "Require documentary linkage of customer title, an actual separate conversion fee and the admitted raw lot with first accepted net-weighed release of its own malt. If custody is lost, grain is substituted or title transfers to the processor, the service falls outside the scope."
+      source_ids:
+        - unsd-cpc3-2025
+        - molson-coors-2007-10k
+        - the-swaen-toll
+        - bairds-toll-malt
+        - blacklands-ttab-exhibit
+    - rule_id: site_activities
+      applies_to: "Attributable foreground"
+      rule: "Include segregated receiving and internal holding, in-line grain cleaning, steeping, germination, kilning and separation, on-site movement, sampling, release testing, weighing and necessary on-site cleaning and controls. Use actual recorded facility activity for utilities and releases."
+      source_ids:
+        - jrc-fdm-bref-2019
+        - the-swaen-toll
+        - asbc-malt-methods
+    - rule_id: post_gate
+      applies_to: "Activities outside the service"
+      rule: "Keep cultivation, independent grain handling and external transport in the relevant separate systems. End before malt milling or further processing. Distinguish plain brewing malt from beer, malt liquor, cider, fruit beverage and distilled spirit production."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic5
+        - admiral-malt-guide
+    - rule_id: environmental_edges
+      applies_to: "Physical exits from the site"
+      rule: "Distinguish drain collection, internal treatment, transfer to sewer or an off-site facility and discharge to the environment. Trace each physical discharge at its actual exit and assign on-site emissions only to operations in the site boundary."
+      source_ids:
+        - jrc-fdm-bref-2019
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned raw malting barley of one declared cultivar and supply lot admitted into site processing custody with traceable intake condition and net mass"
+  starting_condition_role: "Physical movement of customer input into processing custody"
+  product_classification_scope: "Separately charged, identity-preserving conversion into first accepted bulk brewing barley malt before milling, beverage production or shipment"
+  recursive_input_rule: "Model underlying barley and returned malt as distinct customer material movements. Keep green malt, intermediate stocks and same-lot rework inside the site ledger without a recursive service input."
+  upstream_dataset_requirement: "Link the site's attributed utility, consumable and controlled treatment burdens to the service once. Where a customer product life cycle is studied, link upstream barley and external transport through the customer system once."
+  disclosure: "Record approved order, fee and title evidence, gates, stock cutoffs, segregated batches and transfers, support and shared meter basis, wastewater and residual ownership and fate, direct releases and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll malting service for customer-owned barley into dry brewing malt"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "site and line"
+    - "dated intake and release cohort"
+    - "customer title and separately identified fee evidence"
+    - "barley species and declared cultivar"
+    - "crop year and supply lot or origin identifier"
+    - "custody and split-lot links"
+    - "intake net mass and moisture method and basis"
+    - "release lot and unmilled dry bulk state"
+    - "contracted brewing grade and supporting tests with method and basis"
+    - "release moisture with method and basis"
+    - "calibrated net mass and first acceptance"
+    - "rework and residual disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "Malting service and accepted malt movement"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use calibrated net release mass in the actual as-released state or subtract actual tare from gross on the same weighing basis. Exclude vehicles, containers, held or rejected product and repeat release entries. Retain scale, native unit, gross, tare and net evidence, weighing time and release ID."
+  - id: moisture_basis
+    applies_to: "Intake barley, accepted malt, residues and stocks"
+    required_property_ref:
+      name: "Mass and moisture fraction"
+      uuid: ""
+    required_unit: "kg and declared moisture basis"
+    rule: "Keep the original as-weighed mass, sample interval, matrix, method and whether moisture is expressed per wet mass or per dry solids. Use moisture-corrected dry mass for comparable material reconciliation and retain the as-released denominator. Extract or protein on a dry basis is a quality result, independent of the moisture measurement."
+  - id: energy_units
+    applies_to: "Electricity, fuel and metered purchased heat"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ, retaining original units"
+    rule: "Retain each carrier and original meter unit. Convert kWh by 3.6 MJ per kWh. For gas use metered normalisation conditions and actual supplier calorific evidence with higher or lower heating value identified. For purchased steam use metered heat or validated mass with delivered-minus-return enthalpy. Include each delivery path once."
+process_map:
+  - id: toll_malting
+    name: "Segregated malting and first release"
+    inclusion: "required"
+    inclusion_condition: "All in-scope material movements, operations and attributable support from intake to first qualified release"
+    role: "Track service performance, physical custody, resources, treatment and actual direct releases"
+    quantitative_reference: "1 kg reference flow"
+process_inventory:
+  - id: toll_malting
+    label: "Segregated malting and first release"
+    inputs:
+      product:
+        - row_id: raw_barley
+          role: "Customer-owned raw malting barley"
+          name: "Customer-owned raw malting barley"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the calibrated net intake weight in its as-received state with the customer custody, cultivar and moisture evidence for the admitted lot. Keep earlier supply-system burdens separate."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - the-swaen-toll
+                - cgc-barley-methods
+            ranges: []
+        - row_id: grid_electricity
+          role: "Grid electricity delivered to the malting site"
+          name: "Grid electricity delivered to the malting site"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record the measured grid draw attributable to covered stages and support. Retain supply voltage, region and interval. Separate any on-site generation and corresponding fuel from delivered grid supply."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: natural_gas
+          role: "Pipeline natural gas delivered for on-site thermal use"
+          name: "Pipeline natural gas delivered for on-site thermal use"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include only pipeline gas delivered for installed site combustion and attributable to the cohort. Retain original meter and heating-value evidence. Apply calc_malt_gas_supply to supply, actual burn and documented attributable nonburn losses and calc_malt_gas_release to direct exhaust."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: purchased_steam
+          role: "Purchased process steam delivered to the malting site"
+          name: "Purchased process steam delivered to the malting site"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include when steam is purchased across the site boundary and metered for covered thermal duty. Document net transferred heat and keep the supplier combustion in the background system."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: municipal_water
+          role: "Municipal supply water delivered to the malting site"
+          name: "Municipal supply water delivered to the malting site"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Collect metered fresh municipal supply attributable to process and in-scope support. Track internal reuse separately without adding it again to external intake. Separate non-municipal water by actual source and exchange type."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: malting_service
+          role: "Toll malting service for customer-owned barley into dry brewing malt"
+          name: "Toll malting service for customer-owned barley into dry brewing malt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Quantify the service by first accepted as-released net mass, tied to a unique release and actual conversion charge. This row expresses service performance."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-2025
+                - molson-coors-2007-10k
+                - riverbend-toll
+            ranges: []
+        - row_id: returned_brewing_malt
+          role: "Customer-owned dry unmilled brewing barley malt"
+          name: "Customer-owned dry unmilled brewing barley malt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report the same net accepted physical malt mass as a customer custody return, with no second quantitative reference or duplicate service burden."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - the-swaen-toll
+                - riverbend-toll
+            ranges: []
+        - row_id: useful_malt_rootlets
+          role: "Malt rootlets accepted for feed use"
+          name: "Malt rootlets accepted for feed use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only measured rootlets segregated as a distinct material with a verified feed recipient and use. Retain owner and acceptance evidence and separately account for any discarded share."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: useful_barley_screenings
+          role: "Raw malting barley screenings accepted for feed use"
+          name: "Raw malting barley screenings accepted for feed use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include separately identified screenings removed from this customer's raw barley before malting when the actual recipient documents accepted feed grade and use. Keep rootlets, later malt fines, discarded screenings and unverified destinations separate."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_barley_screenings
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        - row_id: discarded_malt_rootlets
+          role: "Discarded malt rootlets"
+          name: "Discarded malt rootlets"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for the weighed fraction routed as waste with traceable owner, collector and actual treatment. Keep held or unverified material separately unresolved."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_barley_screenings
+          role: "Discarded raw barley screenings"
+          name: "Discarded raw barley screenings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed in-scope intake screenings sent to waste. Track any verified useful outlet as its own physical exchange."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_offgrade_malt
+          role: "Discarded nonconforming brewing barley malt"
+          name: "Discarded nonconforming brewing barley malt"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only a verified terminal waste exit for off-grade malt. Keep same-lot rework internal and document any other distinct terminal custody movement separately."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: malting_wastewater_transfer
+          role: "Malting-site process wastewater transferred for external treatment"
+          name: "Malting-site process wastewater transferred for external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record metered effluent leaving for an identified external treatment provider and keep separate quantities by outlet if physically split. Assign actual treatment once. Represent actual direct discharges by substance and compartment."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        - row_id: fossil_carbon_dioxide
+          role: "Fossil carbon dioxide released to air"
+          name: "Fossil carbon dioxide released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report direct fossil carbon dioxide from installed site equipment only when monitoring or an actual fuel-activity calculation supports it. Do not add emissions from purchased electricity or steam generation to this row."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: gas_methane_air
+          role: "Methane from actual onsite gas firing"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use representative measured actual firing exhaust or a compatible factor. Track unburned gas loss and its evidenced fate separately."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_malt_gas_firing
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_nitrous_oxide_air
+          role: "Nitrous oxide from actual onsite gas firing"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include representative measured N2O or a factor matched to the actual device, duty and controls. Keep N2O separate from NOx."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_malt_gas_firing
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: biogenic_carbon_dioxide
+          role: "Biogenic carbon dioxide released to air"
+          name: "Biogenic carbon dioxide released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record directly released process biogenic carbon dioxide where supported by a relevant measurement or documented site-specific calculation. Keep it distinct from fossil carbon dioxide and from any upstream carbon accounting."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: nitrogen_oxides_air
+          role: "Nitrogen oxides as nitrogen dioxide released to air"
+          name: "Nitrogen oxides as nitrogen dioxide released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record this release only when the site monitoring or documented calculation uses the stated reported species basis. Preserve the actual discharge compartment and reporting method."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: particulates_pm10_air
+          role: "Particulate matter of aerodynamic diameter at most 10 micrometres released to air"
+          name: "Particulate matter of aerodynamic diameter at most 10 micrometres released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use an actual PM10 measurement or a compatible activity-and-factor model for releases after controls. Do not relabel total particulate matter as PM10."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: ammonium_to_freshwater
+          role: "Ammonium ions discharged directly to freshwater"
+          name: "Ammonium ions discharged directly to freshwater"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for monitored direct freshwater discharge on a matching ammonium mass basis. Distinguish results expressed as nitrogen from ammonium mass and document any conversion. Keep sewer transfers in the waste route."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+allocation_rules:
+  - rule_id: separate_custody
+    applies_to: "Customer barley and malt"
+    rule: "Disclose customer material movements without allocating on barley value, malt value or toll revenue. Assign the measured malting burden once when linking the customer's malt system."
+    source_ids:
+      - unsd-cpc3-2025
+      - molson-coors-2007-10k
+  - rule_id: allocate_shared_supply
+    applies_to: "Shared assets and support loads"
+    rule: "Prefer subdivision or direct measurement. For a remaining shared interval, use a verified physical driver tied to demand, such as matched metered circuit use or equipment operating time under comparable load. Reconcile allocated shares to the whole measured load across all beneficiaries. Record the rationale, coverage and uncertainty."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: residual_fate
+    applies_to: "Rootlets, screenings and rejects"
+    rule: "Track quantity, ownership and fate by lot, receiver and transfer. Classify rootlets and raw barley screenings as distinct useful outputs only with documented acceptance and use. Treat waste as waste with its actual treatment. Keep unverified fate open. Count each physical amount once, with separate quantities when a stream is split."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: joint_burdens
+    applies_to: "Confirmed useful residual"
+    rule: "Subdivide separately identifiable burdens first. If a genuine joint output receives any inseparable site burden, require a justified causal allocation and sensitivity disclosure, preserving the total. If the evidence cannot justify the share, disclose the unresolved allocation and limit use. Apply no avoided-product, recovery or waste-treatment credits."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: stock_and_failures
+    applies_to: "Work in progress, repeats and failed lots"
+    rule: "Carry stock and its attributable burdens by lot across dates. Charge same-lot rework once with no new accepted output until actual release. Keep non-released jobs and rejects in the records, including attributable costs of failed attempts for a qualifying job and site-level failure burdens that demonstrably support the reported pool. Account separately for unrelated failed orders. A failed-only job has no per-kg service result."
+    source_ids:
+      - the-swaen-toll
+      - jrc-fdm-bref-2019
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_title_intake
+      process_id: "toll_malting"
+      flow_role: "Order eligibility and physical intake"
+      record_type: "Executed order, settlement and intake ticket"
+      raw_fields: "customer and processor, title clauses, fee line and currency, intake ID, cultivar, crop year, supply lot, timestamp, gross, tare, net, scale, moisture sample"
+      collection_method: "Match the actual conversion charge and ownership documents to the intake scales and lot receipt."
+      unit: "kg, original fee currency and record IDs"
+      frequency: "Each order and intake transfer"
+      temporal_coverage: "Admission through matching release"
+      site_scope: "Named intake scales and receiving location"
+      aggregation_rule: "Retain a chain of custody for each lot and sum each admitted net weight once."
+      quality_evidence: "Executed contract, invoice or settlement, custody evidence and calibrated scale ticket"
+    - protocol_id: cp_lot_stock
+      process_id: "toll_malting"
+      flow_role: "Batch segregation, rework and stock"
+      record_type: "Lot genealogy, stock and incident register"
+      raw_fields: "intake and run IDs, split and parent IDs, locations and stages, timestamps, opening and closing stock, measured amounts and moisture basis, reject, retry and correction links"
+      collection_method: "Reconcile physical location and genealogy at stage transfers, including holds and returns to processing."
+      unit: "kg as handled and kg dry solids where supported"
+      frequency: "Each movement and reporting cutoff"
+      temporal_coverage: "All runs serving the release cohort, with open stock carried across periods"
+      site_scope: "Segregated intake, process equipment, buffers and release points"
+      aggregation_rule: "Offset internal transfers. Retain stock and burden carryover and identify terminal exits once."
+      quality_evidence: "Movement log, lot segregation evidence, incident records and clearance at release"
+    - protocol_id: cp_moisture_grade
+      process_id: "toll_malting"
+      flow_role: "Intake, release and solids reconciliation"
+      record_type: "Sample register and laboratory result"
+      raw_fields: "sample ID, linked lot, sampling point and time, matrix, method, reported moisture value and basis, stated brewing grade and required quality results with units and bases"
+      collection_method: "Use representative linked intake and release samples and match any residue or stock moisture used in balance. Record official methods used by the site and accepted order criteria."
+      unit: "Moisture fraction or percent with basis, quality test units as reported"
+      frequency: "Each admitted lot and released sublot, and each material included in dry-mass reconciliation as supported"
+      temporal_coverage: "Matched to actual weighing and release, including changes during a hold"
+      site_scope: "Responsible lab and named lot sampling points"
+      aggregation_rule: "Pair mass and moisture by material and state. Retain lot-level results and use measured mass weights for any aggregation."
+      quality_evidence: "Lab trail, controlled specification, method and sample identity"
+    - protocol_id: cp_release
+      process_id: "toll_malting"
+      flow_role: "First accepted bulk malt release"
+      record_type: "Release decision and net-weighing record"
+      raw_fields: "release ID, parent lot, receiver, state and grade, test record, time, gross, tare, net, native unit, scale ID, authorisation, reversals"
+      collection_method: "Match each first acceptance and weighed handoff to the original batch and effective release decision."
+      unit: "kg as released"
+      frequency: "Each accepted or reversed release"
+      temporal_coverage: "All eligible releases from the declared cohort"
+      site_scope: "Site bulk release gate"
+      aggregation_rule: "Sum valid unique positive net masses, removing corrected, repeated and cancelled entries."
+      quality_evidence: "Signed acceptance or equivalent audit trail, traceable weights and custody confirmation"
+    - protocol_id: cp_energy
+      process_id: "toll_malting"
+      flow_role: "Electricity and thermal loads"
+      record_type: "Submeter, supplier and deployment records"
+      raw_fields: "carrier, original readings and unit, interval, supplier, gas basis, steam heat or return evidence, supported jobs, physical drivers"
+      collection_method: "Record separate carrier totals and link directly measured or causally shared usage to actual activities and site support."
+      unit: "MJ with original meter units retained"
+      frequency: "Each meter interval and billing period"
+      temporal_coverage: "Full runtime and support coverage of the cohort, including rework"
+      site_scope: "Metered site circuits, thermal plant and purchased service boundary"
+      aggregation_rule: "Convert by physical carrier and reconcile direct plus allocated loads to observed supply."
+      quality_evidence: "Meter calibration, invoices and interval reconciliation"
+    - protocol_id: cp_water
+      process_id: "toll_malting"
+      flow_role: "Supply, internal reuse and discharge"
+      record_type: "Meter, drainage, discharge and treatment records"
+      raw_fields: "water supply and outlet IDs, use and receiving path, volumes, meter interval, treatment responsibility, effluent test result and units, stock and evaporation evidence"
+      collection_method: "Record incoming fresh water and actual exit paths. Track internal reuse separately and match any discharge sample to the same volume window."
+      unit: "m3 by stream and substance concentration in recorded native units"
+      frequency: "Each supply and discharge interval or transfer"
+      temporal_coverage: "Entire matched cohort, including cleaning and attributable treatment"
+      site_scope: "Supply meters, reuse loops, treatment boundary and physical outlets"
+      aggregation_rule: "Reconcile by distinct route and interval, counting an external exit once and retaining unmeasured terms as gaps."
+      quality_evidence: "Meter or tanker tickets, drainage record, treatment receipt and discharge monitoring"
+    - protocol_id: cp_residuals
+      process_id: "toll_malting"
+      flow_role: "Rootlets and other residual exits"
+      record_type: "Disposition and weight records"
+      raw_fields: "residual material and lot, net mass and moisture basis, owner and custody, receiver and declared use, waste record, date and fate"
+      collection_method: "Weigh or trace individual residual lots and obtain receiving documentation for claimed recovery, paid sale, return or disposal."
+      unit: "kg by material and fate"
+      frequency: "Each separation, cutoff and transfer"
+      temporal_coverage: "Cohort interval with unresolved or held residual tracked forward"
+      site_scope: "Rootlet removal, other collection points and affected receiving facilities"
+      aggregation_rule: "Reconcile segregated quantities by fate and count each terminal transfer once."
+      quality_evidence: "Weigh ticket, title record, receiver acknowledgement and actual use or waste treatment evidence"
+    - protocol_id: cp_direct
+      process_id: "toll_malting"
+      flow_role: "Actual direct releases"
+      record_type: "Facility monitoring or approved inventory calculation"
+      raw_fields: "substance, compartment and source, controls, test date and method, matched activity, factor and basis if used, quantity and uncertainty"
+      collection_method: "Capture site monitoring or the documented calculation for the actual equipment and discharge route."
+      unit: "kg per distinct substance and compartment"
+      frequency: "Monitoring interval and each inventory calculation period"
+      temporal_coverage: "Cohort-attributed operating and exit intervals"
+      site_scope: "Installed combustion, process vents and environmental outlets"
+      aggregation_rule: "Sum each substance by compartment with its appropriate share, separating fossil from biogenic carbon dioxide."
+      quality_evidence: "Monitoring records or activity-and-factor evidence with matching periods"
+    - protocol_id: cp_malt_gas_firing
+      process_id: "toll_malting"
+      flow_role: "Malting gas supply, fuel burned and air release"
+      record_type: "Supplier and meter records, firing and monitored release or factor documentation"
+      raw_fields: "fuel grade and composition and carbon origin, equipment, outlet and cohort, reference gas conditions or heating value, firing, duty, controls, nonburn fates and emissions coverage or factor class"
+      collection_method: "Reconcile metering with firing and nonburn paths. Match measurements or compatible factors to actual emissions and timing."
+      unit: "MJ or reference m³, and kg emitted"
+      frequency: "Each firing and monitoring interval"
+      temporal_coverage: "Matched release, rework and carryover"
+      site_scope: "Actual malting heat devices and outlets"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Fuel, calibration, operation and release evidence"
+    - protocol_id: cp_barley_screenings
+      process_id: "toll_malting"
+      flow_role: "Useful raw barley screenings"
+      record_type: "Weighing, lot and receiver records"
+      raw_fields: "source lot and screen stage, net mass and moisture, grade specification and evidence, owner, recipient, signed acceptance and feed destination"
+      collection_method: "Match actual pre-malting screens to the source lot and reconcile stored, discarded and accepted amounts through transfer."
+      unit: "kg"
+      frequency: "Each separation, stock change and handoff"
+      temporal_coverage: "Same first-accepted malt cohort and carryover"
+      site_scope: "Raw barley intake screens, segregated stock and dispatch"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Weighing, lot, feed recipient acceptance and use records"
+  calculation_rules:
+    - id: calc_net_release
+      applies_to: "malting_service"
+      rule: "For each effective first release obtain net mass as gross less actual tare or use verified direct net readings. Sum unique positive conforming lot releases after applying cancellations or corrections."
+      inputs:
+        - cp_release
+        - cp_title_intake
+        - cp_lot_stock
+        - cp_moisture_grade
+      output: "Positive cohort net accepted as-released malt mass in kg"
+      source_ids:
+        - molson-coors-2007-10k
+        - the-swaen-toll
+        - asbc-malt-methods
+    - id: calc_solids_balance
+      applies_to: "Barley, malt, residuals and stocks"
+      rule: "Multiply each compatible as-weighed mass by one minus its wet-basis moisture fraction. When moisture is reported as a dry-basis fraction, convert it to wet basis by dividing by one plus the dry-basis fraction. Inspect opening dry stock plus admitted dry solids against closing dry stock, released malt, residuals, sampled solids and documented transformation or loss on a compatible basis. Record the difference and uncertainty. Do not substitute carbon dioxide mass for grain dry-solids loss."
+      inputs:
+        - cp_title_intake
+        - cp_lot_stock
+        - cp_moisture_grade
+        - cp_release
+        - cp_residuals
+        - cp_direct
+      output: "Dry-solids reconciliation and disclosed difference, alongside original as-weighed masses"
+      source_ids:
+        - cgc-barley-methods
+        - asbc-malt-methods
+        - jrc-fdm-bref-2019
+    - id: calc_shared
+      applies_to: "Shared interval use"
+      rule: "Subtract measured direct portions from the parent interval total if it includes them. Multiply the remaining shared total by the cohort driver's share of the driver total across all beneficiaries of that remainder, using matched units. Verify that allocated shares and measured direct portions account for the observed interval. Carry forward attributable burdens with held material and include any opening carried burdens upon release."
+      inputs:
+        - cp_lot_stock
+        - cp_energy
+        - cp_water
+        - cp_direct
+        - cp_release
+      output: "Attributed resource and release totals with stock carryover"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_water_balance
+      applies_to: "Water and reported direct discharge loads"
+      rule: "Reconcile fresh supply, moisture entering and leaving with solids, storage change, actual wastewater exit, evaporation and other supported changes on a consistent water mass basis using documented density when needed. Track internal recirculation as an internal movement. For a monitored substance in a direct discharge, multiply matched volume in m3 by representative concentration in mg/L and by 0.001 to obtain kg. Report unknown balance terms and gaps separately from measured discharge."
+      inputs:
+        - cp_water
+        - cp_moisture_grade
+        - cp_lot_stock
+        - cp_title_intake
+        - cp_release
+        - cp_residuals
+        - cp_direct
+      output: "Water balance and substance-specific direct release quantities when supported"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_inventory
+      applies_to: "Inventory per reference flow"
+      rule: "Divide each reconciled and attributed cohort exchange by the same positive cohort net accepted as-released malt mass. Keep each numerator in its documented unit, with any conversions explicit. Record physical malt return once per service unit with no extra burden. Report no normalized result when the accepted release mass is zero or unresolved."
+      inputs:
+        - cp_release
+        - cp_title_intake
+        - cp_lot_stock
+        - cp_energy
+        - cp_water
+        - cp_residuals
+        - cp_direct
+      output: "Inventory per 1 kg reference flow"
+      source_ids:
+        - unsd-cpc3-2025
+        - jrc-fdm-bref-2019
+    - id: calc_useful_screenings
+      applies_to: "useful_barley_screenings"
+      rule: "Match the raw barley lot, verified net handoff weights, title, receiving grade, documented acceptance and feed use. Reconcile useful dispatch, waste, stock and rework once by actual fate. Apply residual_fate and joint_burdens to recognition and attribution. Normalize under calc_inventory by positive accepted as-released malt mass of the same cohort."
+      inputs:
+        - cp_barley_screenings
+        - cp_title_intake
+        - cp_residuals
+        - cp_release
+      output: "Verified net useful screenings in kg for the cohort"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_malt_gas_supply
+      applies_to: "natural_gas; purchased_steam"
+      rule: "Reconcile supply and opening stocks with actual burn, other uses, documented nonburn losses, returns and ending stock by equipment on a common basis. Use burner readings as burned fuel only during evidenced firing and with downstream purge, bypass, return and nonburn paths resolved. Supply covers actual burn and documented attributable losses. Trace the actual loss fate separately. Keep site-generated steam internal and net purchased steam at the external delivery boundary."
+      inputs:
+        - cp_malt_gas_firing
+        - cp_energy
+        - calc_shared
+      output: "Attributable gas supply MJ and actual burn by equipment"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-fdm-bref-2019
+    - id: calc_malt_gas_release
+      applies_to: "Actual onsite gas combustion releases"
+      rule: "Prefer representative measured mass for the same species, outlet and interval or integrate concentration, flow and time with compatible wet or dry, reference conditions and applicable oxygen bases. Multiply only uncovered actual burn by a factor matched to device, fuel, duty and controls and align standard volume or higher/lower heating value. Keep germination CO2 and combustion origins separate and count species or particle fractions covered by shared outlet measurements once. Trace nonburn gas fate separately and use supply-only background when direct onsite firing is modelled separately. Normalize under calc_inventory."
+      inputs:
+        - cp_malt_gas_firing
+        - cp_direct
+        - calc_malt_gas_supply
+      output: "Attributed emitted kg by species, device and interval"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-fdm-bref-2019
+  data_quality_requirements:
+    - id: dq_custody_title
+      applies_to: "Service eligibility"
+      requirement: "Establish continuous customer title and actual separately charged work plus one declared barley cultivar and supply lot per processing order. Trace every split to the same parent lot and confirm segregation throughout."
+      evidence: "Executed agreement, ledger and service fee evidence, intake, routing and first release records"
+    - id: dq_release_measurement
+      applies_to: "Functional unit"
+      requirement: "Require a positive calibrated net mass and release evidence matching the eligible lot. Record dry unmilled state, actual moisture with stated basis and method, contracted brewing grade and actual required test results."
+      evidence: "Sample-to-lot audit trail, controlled specification, calibrated scale record and release authorisation"
+    - id: dq_matched_inventory
+      applies_to: "Quantity coverage"
+      requirement: "Reconcile stock, failures and resource coverage to matched cutoffs. Report uncertainty, missing periods and any site-derived estimates with method. An unknown quantity, identity, fate or unsupported zero requires disclosure and incomplete coverage."
+      evidence: "Meter and stock reconciliation, allocation basis, evidence ledger and gap report"
+    - id: dq_verified_exits
+      applies_to: "Residuals and emissions"
+      requirement: "Verify each terminal handling path and keep actual treatment and direct discharge separate. Confirm useful rootlet classification with documented destination and use."
+      evidence: "Transfer and receipt, waste or recovery record, site monitoring and treatment responsibility"
+    - id: dq_normalization
+      applies_to: "Dataset usability"
+      requirement: "Preserve original readings and conversions, identify recovered corrections, and link every inventory denominator to the same valid release set. No external benchmark may replace missing activity, nor may results be extrapolated to other products, sites or ownership models."
+      evidence: "Calculation ledger, source record crosswalk and comparability disclosure"
+validation_rules:
+  - rule_id: validate_eligible_service
+    applies_to: "Ownership, payment and segregation"
+    rule: "Require actual documentary evidence of customer title for raw barley and dry malt through first release, an identifiable paid service and a single declared barley cultivar and supply lot tied through production to receipt by the customer or its nominee. Exclude mixed, substituted and own-account production."
+    source_ids:
+      - unsd-cpc3-2025
+      - molson-coors-2007-10k
+      - the-swaen-toll
+  - rule_id: validate_accepted_kg
+    applies_to: "Reference amount and unit"
+    rule: "Check one 1 kg as-released service reference, a supported positive cohort denominator and a separately traced physical return. Reject gross weights, assumed moisture, repeat releases and unaccepted outputs from the denominator. Check the order's brewing-grade criteria against actual sample and approval records."
+    source_ids:
+      - asbc-malt-methods
+      - cgc-barley-methods
+      - riverbend-toll
+  - rule_id: validate_balance
+    applies_to: "Material and utility inventory"
+    rule: "Check cohort and interval links, opening and closing stock, rework, carryover, measured moisture and conversions, carrier-specific totals and reconciled shares. Investigate unexplained differences against a documented uncertainty allowance. Report missing or incompatible evidence as incomplete."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - cgc-barley-methods
+  - rule_id: validate_destinations
+    applies_to: "Residual treatment and direct releases"
+    rule: "Check the owner, mass and final disposition of rootlets and other residuals and actual wastewater outlet routes. Reject double-counted transfers and treatment, unsupported recovery claims and avoided credits. Mark unresolved actual exits and unverified native flow compatibility."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: validate_limits
+    applies_to: "Report and dataset use"
+    rule: "State the service boundary, unresolved identity or evidence, uncertainty and excluded downstream activities. Use site data only within its demonstrated sampling and route coverage. Release documentation establishes the reported acceptance for the lot and supplies no independent food-compliance finding."
+    source_ids:
+      - unsd-cpc3-2025
+      - asbc-malt-methods
+      - jrc-fdm-bref-2019
+published_dataset_profile:
+  dataset_role: "secondary_dataset once independently qualified for a comparable gate-to-gate toll malting service"
+  downstream_use: "Link the service once in a customer's brewing-malt system. Link eligible barley supply and external freight separately where included in the study."
+  allowed_use: "Segregated, independently verified customer-barley service with comparable grade and release basis, route, site technology, energy mix, water system and residue fates"
+  excluded_use: "Merchant malt goods proxy, generic malting or beverage production, malt with a different intended route or material, full brewing-malt life cycle, extrapolation to other sites or proof of regulatory compliance"
+  required_metadata: "Site and study period, contract title and charge, raw and accepted lot linkage, scale and test methods and bases, quality and acceptance, utility and stock basis, allocation and verified exit routes"
+  required_quality_disclosure: "Measurement and attribution coverage, documented route and scope exclusions, balance differences and uncertainty, affected releases or stock, unverified flow identities and missing evidence"
+  update_trigger: "Change in contract or title, cultivar or eligible material, segregation, release grade or moisture basis, facility or utility supply, stock treatment, residual ownership or disposal route"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473, 475"
+    used_for: "Division 88 title and processing fee criteria and subclass 88183 scope"
+  - id: "unsd-isic5"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Revision 5 Explanatory Notes](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC5_Exp_Notes_11Mar2024.pdf), pp. 41–42, classes 1101–1105"
+    used_for: "Distinguishes malt manufacture from beer, other fermented beverages, distillation and soft drinks. Used as activity context."
+  - id: "molson-coors-2007-10k"
+    type: "literature"
+    reference: "[Molson Coors Brewing Company FY2007 Form 10-K](https://www.sec.gov/Archives/edgar/data/24545/000104746908001563/a2182586z10-k.htm), p. 13, Brewing Raw Materials"
+    used_for: "First-party filed evidence of customer-purchased barley and a conversion fee to a vendor for external brewing malt"
+  - id: "riverbend-toll"
+    type: "extension_guidance"
+    reference: "[Riverbend Malt House, Capturing the Taste of Home with Contract Malting](https://riverbendmalt.com/capturing-the-taste-of-home-with-contract-malting/), Pretoria Fields project"
+    used_for: "Maltster and customer account of a completed project malting estate-grown barley for brewing"
+  - id: "the-swaen-toll"
+    type: "extension_guidance"
+    reference: "[The Swaen, Toll malting](https://theswaen.com/our-craft/toll-malting/), description of segregated processing"
+    used_for: "Operator description of keeping customer grain apart and returning the resulting malt. Its separately offered grain supplementation is outside this PCR."
+  - id: "bairds-toll-malt"
+    type: "extension_guidance"
+    reference: "[Bairds Malt, Toll Malt](https://www.bairds-malt.co.uk/other-malts/toll-malt/), service description and customer account"
+    used_for: "Operator and customer evidence of actual traceable processing of customer-provided barley. The named distilling application supports the tolling model only."
+  - id: "admiral-malt-guide"
+    type: "extension_guidance"
+    reference: "[Admiral Maltings, Product Guide](https://d1237yf7h6llog.cloudfront.net/wp-content/uploads/2024/05/03130753/Admiral_ProductBrochure_SS_Release_LT_May_2024.pdf), p. 02"
+    used_for: "First-party listing distinguishing tolling of customer grain from milling, custom malting and other grain offerings"
+  - id: "blacklands-ttab-exhibit"
+    type: "extension_guidance"
+    reference: "[Blacklands Malt purchase page filed with USPTO TTAB](https://ttabvue.uspto.gov/ttabvue/ttabvue-91243647-OPP-26.pdf), proceeding 91243647, entry 26, PDF p. 13"
+    used_for: "Historical first-party offer to malt customer-provided grain to specification. A marketing exhibit only."
+  - id: "asbc-malt-methods"
+    type: "standard"
+    reference: "[American Society of Brewing Chemists, Malt Methods](https://www.asbcnet.org/methods/malt-methods), Malt 1, Malt 3 and Malt 4"
+    used_for: "Representative lot sampling, moisture method and distinction between as-is and dry-basis extract"
+  - id: "cgc-barley-methods"
+    type: "official_guidance"
+    reference: "[Canadian Grain Commission, Malting barley methods used to measure quality](https://www.canada.ca/en/grain-commission/services/science/methods/methods-tests-barley.html), moisture and reporting-basis entries"
+    used_for: "Distinct barley and malt moisture evidence and explicit analytical reporting basis"
+  - id: "epa-ap42-natural-gas-combustion"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2"
+    used_for: "Species and factor basis. Verify actual malting equipment and duty."
+  - id: "jrc-fdm-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission JRC118627, Food, Drink and Milk Industries BREF](https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries), section 16.9"
+    used_for: "Identifies malting-site separation, thermal and electrical demand, water uses and exits, rootlets, dust and combustion sources. Site records determine eligible quantities and fates."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:bfab3dcc2af7dbbb4818c1482e8b6e6d0398981eb5e3329a77dcde0cb3940618"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7069"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7069
+          line: 59
+          column: 1
+        end:
+          offset: 9949
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned raw malting barley of one declared cultivar and supply lot admitted into site processing custody with traceable intake condition and net mass |\n| starting_condition_role | Physical movement of customer input into processing custody |\n| product_classification_scope | Separately charged, identity-preserving conversion into first accepted bulk brewing barley malt before milling, beverage production or shipment |\n| recursive_input_rule | Model underlying barley and returned malt as distinct customer material movements. Keep green malt, intermediate stocks and same-lot rework inside the site ledger without a recursive service input. |\n| upstream_dataset_requirement | Link the site's attributed utility, consumable and controlled treatment burdens to the service once. Where a customer product life cycle is studied, link upstream barley and external transport through the customer system once. |\n| disclosure | Record approved order, fee and title evidence, gates, stock cutoffs, segregated batches and transfers, support and shared meter basis, wastewater and residual ownership and fate, direct releases and exclusions. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `gate_and_title` | Commercial and physical gates | Require documentary linkage of customer title, an actual separate conversion fee and the admitted raw lot with first accepted net-weighed release of its own malt. If custody is lost, grain is substituted or title transfers to the processor, the service falls outside the scope. | `unsd-cpc3-2025`, `molson-coors-2007-10k`, `the-swaen-toll`, `bairds-toll-malt`, `blacklands-ttab-exhibit` |\n| `site_activities` | Attributable foreground | Include segregated receiving and internal holding, in-line grain cleaning, steeping, germination, kilning and separation, on-site movement, sampling, release testing, weighing and necessary on-site cleaning and controls. Use actual recorded facility activity for utilities and releases. | `jrc-fdm-bref-2019`, `the-swaen-toll`, `asbc-malt-methods` |\n| `post_gate` | Activities outside the service | Keep cultivation, independent grain handling and external transport in the relevant separate systems. End before malt milling or further processing. Distinguish plain brewing malt from beer, malt liquor, cider, fruit beverage and distilled spirit production. | `unsd-cpc3-2025`, `unsd-isic5`, `admiral-malt-guide` |\n| `environmental_edges` | Physical exits from the site | Distinguish drain collection, internal treatment, transfer to sewer or an off-site facility and discharge to the environment. Trace each physical discharge at its actual exit and assign on-site emissions only to operations in the site boundary. | `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 62
+          text: "# Toll malting of customer-owned barley into dry brewing malt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7069
+              line: 59
+              column: 1
+            end:
+              offset: 7090
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25493"
+      family: "allocation"
+      span:
+        start:
+          offset: 25493
+          line: 388
+          column: 1
+        end:
+          offset: 27694
+          line: 398
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_custody` | Customer barley and malt | Disclose customer material movements without allocating on barley value, malt value or toll revenue. Assign the measured malting burden once when linking the customer's malt system. | `unsd-cpc3-2025`, `molson-coors-2007-10k` |\n| `allocate_shared_supply` | Shared assets and support loads | Prefer subdivision or direct measurement. For a remaining shared interval, use a verified physical driver tied to demand, such as matched metered circuit use or equipment operating time under comparable load. Reconcile allocated shares to the whole measured load across all beneficiaries. Record the rationale, coverage and uncertainty. | `jrc-fdm-bref-2019` |\n| `residual_fate` | Rootlets, screenings and rejects | Track quantity, ownership and fate by lot, receiver and transfer. Classify rootlets and raw barley screenings as distinct useful outputs only with documented acceptance and use. Treat waste as waste with its actual treatment. Keep unverified fate open. Count each physical amount once, with separate quantities when a stream is split. | `jrc-fdm-bref-2019` |\n| `joint_burdens` | Confirmed useful residual | Subdivide separately identifiable burdens first. If a genuine joint output receives any inseparable site burden, require a justified causal allocation and sensitivity disclosure, preserving the total. If the evidence cannot justify the share, disclose the unresolved allocation and limit use. Apply no avoided-product, recovery or waste-treatment credits. | `jrc-fdm-bref-2019` |\n| `stock_and_failures` | Work in progress, repeats and failed lots | Carry stock and its attributable burdens by lot across dates. Charge same-lot rework once with no new accepted output until actual release. Keep non-released jobs and rejects in the records, including attributable costs of failed attempts for a qualifying job and site-level failure burdens that demonstrably support the reported pool. Account separately for unrelated failed orders. A failed-only job has no per-kg service result. | `the-swaen-toll`, `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 62
+          text: "# Toll malting of customer-owned barley into dry brewing malt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25493
+              line: 388
+              column: 1
+            end:
+              offset: 25533
+              line: 388
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_43010"
+      family: "validation"
+      span:
+        start:
+          offset: 43010
+          line: 438
+          column: 1
+        end:
+          offset: 45165
+          line: 448
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_service` | Ownership, payment and segregation | Require actual documentary evidence of customer title for raw barley and dry malt through first release, an identifiable paid service and a single declared barley cultivar and supply lot tied through production to receipt by the customer or its nominee. Exclude mixed, substituted and own-account production. | `unsd-cpc3-2025`, `molson-coors-2007-10k`, `the-swaen-toll` |\n| `validate_accepted_kg` | Reference amount and unit | Check one 1 kg as-released service reference, a supported positive cohort denominator and a separately traced physical return. Reject gross weights, assumed moisture, repeat releases and unaccepted outputs from the denominator. Check the order's brewing-grade criteria against actual sample and approval records. | `asbc-malt-methods`, `cgc-barley-methods`, `riverbend-toll` |\n| `validate_balance` | Material and utility inventory | Check cohort and interval links, opening and closing stock, rework, carryover, measured moisture and conversions, carrier-specific totals and reconciled shares. Investigate unexplained differences against a documented uncertainty allowance. Report missing or incompatible evidence as incomplete. | `jrc-fdm-bref-2019`, `cgc-barley-methods` |\n| `validate_destinations` | Residual treatment and direct releases | Check the owner, mass and final disposition of rootlets and other residuals and actual wastewater outlet routes. Reject double-counted transfers and treatment, unsupported recovery claims and avoided credits. Mark unresolved actual exits and unverified native flow compatibility. | `jrc-fdm-bref-2019` |\n| `validate_limits` | Report and dataset use | State the service boundary, unresolved identity or evidence, uncertainty and excluded downstream activities. Use site data only within its demonstrated sampling and route coverage. Release documentation establishes the reported acceptance for the lot and supplies no independent food-compliance finding. | `unsd-cpc3-2025`, `asbc-malt-methods`, `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 214
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 62
+          text: "# Toll malting of customer-owned barley into dry brewing malt"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 43010
+              line: 438
+              column: 1
+            end:
+              offset: 43032
+              line: 438
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "gate_and_title"
+      identity_kind: "explicit"
+      unit_id: "normative_7069"
+      source_span:
+        start:
+          offset: 8417
+          line: 76
+          column: 1
+        end:
+          offset: 8858
+          line: 76
+          column: 442
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "site_activities"
+      identity_kind: "explicit"
+      unit_id: "normative_7069"
+      source_span:
+        start:
+          offset: 8859
+          line: 77
+          column: 1
+        end:
+          offset: 9256
+          line: 77
+          column: 398
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "post_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7069"
+      source_span:
+        start:
+          offset: 9257
+          line: 78
+          column: 1
+        end:
+          offset: 9621
+          line: 78
+          column: 365
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "environmental_edges"
+      identity_kind: "explicit"
+      unit_id: "normative_7069"
+      source_span:
+        start:
+          offset: 9622
+          line: 79
+          column: 1
+        end:
+          offset: 9947
+          line: 79
+          column: 326
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_25493"
+      source_span:
+        start:
+          offset: 25606
+          line: 392
+          column: 1
+        end:
+          offset: 25883
+          line: 392
+          column: 278
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_25493"
+      source_span:
+        start:
+          offset: 25884
+          line: 393
+          column: 1
+        end:
+          offset: 26307
+          line: 393
+          column: 424
+    - pointer: "/allocation_rules/2"
+      rule_id: "residual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_25493"
+      source_span:
+        start:
+          offset: 26308
+          line: 394
+          column: 1
+        end:
+          offset: 26721
+          line: 394
+          column: 414
+    - pointer: "/allocation_rules/3"
+      rule_id: "joint_burdens"
+      identity_kind: "explicit"
+      unit_id: "normative_25493"
+      source_span:
+        start:
+          offset: 26722
+          line: 395
+          column: 1
+        end:
+          offset: 27149
+          line: 395
+          column: 428
+    - pointer: "/allocation_rules/4"
+      rule_id: "stock_and_failures"
+      identity_kind: "explicit"
+      unit_id: "normative_25493"
+      source_span:
+        start:
+          offset: 27150
+          line: 396
+          column: 1
+        end:
+          offset: 27692
+          line: 396
+          column: 543
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible_service"
+      identity_kind: "explicit"
+      unit_id: "normative_43010"
+      source_span:
+        start:
+          offset: 43105
+          line: 442
+          column: 1
+        end:
+          offset: 43546
+          line: 442
+          column: 442
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_accepted_kg"
+      identity_kind: "explicit"
+      unit_id: "normative_43010"
+      source_span:
+        start:
+          offset: 43547
+          line: 443
+          column: 1
+        end:
+          offset: 43978
+          line: 443
+          column: 432
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_43010"
+      source_span:
+        start:
+          offset: 43979
+          line: 444
+          column: 1
+        end:
+          offset: 44376
+          line: 444
+          column: 398
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_destinations"
+      identity_kind: "explicit"
+      unit_id: "normative_43010"
+      source_span:
+        start:
+          offset: 44377
+          line: 445
+          column: 1
+        end:
+          offset: 44749
+          line: 445
+          column: 373
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_43010"
+      source_span:
+        start:
+          offset: 44750
+          line: 446
+          column: 1
+        end:
+          offset: 45163
+          line: 446
+          column: 414
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7069"
+      source_span:
+        start:
+          offset: 7069
+          line: 59
+          column: 1
+        end:
+          offset: 7090
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7069"
+      source_span:
+        start:
+          offset: 7118
+          line: 63
+          column: 1
+        end:
+          offset: 8324
+          line: 70
+          column: 228
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25493"
+      source_span:
+        start:
+          offset: 25493
+          line: 388
+          column: 1
+        end:
+          offset: 25533
+          line: 388
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_43010"
+      source_span:
+        start:
+          offset: 43010
+          line: 438
+          column: 1
+        end:
+          offset: 43032
+          line: 438
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:bfab3dcc2af7dbbb4818c1482e8b6e6d0398981eb5e3329a77dcde0cb3940618"
+  generated_content_sha256: "sha256:26239fed2b0cf2515e83fde27693e57467e9688cb8329585b7ef7ebfb5f1b929"

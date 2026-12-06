@@ -1,37 +1,99 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.electric-motor-generator-transformer-and-electricity-distribution-and-control-apparatus-42e81c72
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.electric-motor-generator-transformer-and-electricity-distribution-and-control-apparatus-42e81c72"
 title:
-  en-US: "Electric motor, generator, transformer and electricity distribution and control apparatus manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract manufacture of new industrial induction motor stators from customer-owned stock"
+  zh-CN: "使用客户自有物料的新制工业感应电动机定子代加工服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88751"
     title: "Electric motor, generator, transformer and electricity distribution and control apparatus manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "The modeled CPC 3.0 88751 subset is separately paid manufacture of an identifiable complete new stator for a civilian stationary industrial induction motor, from customer-owned new principal core and conductor stock with continuous customer title through first accepted gate handback. Accepted relationships and their decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Verify a native product-flow identity for the completed fee-based conversion service and its compatibility with the verified Number of items property and unit-group. The physical stator transfer is a separate exchange."
+  unresolved_quantity_evidence:
+    - "No retrieved primary public record establishes a completed transaction meeting all eligibility criteria. Require matched site order, ownership of both principal stocks and complete output, paid conversion fee, and signed first acceptance and handback."
+    - "Site-specific measurements are required for matched stock, net handback mass, electricity, waste, residual destinations, rework and closed-cohort count. The public sources establish no numeric ranges or allocation shares for the scoped route."
+    - "For epoxylite_c234_hardener_in, discarded_unmixed_c234_hardener and discarded_cured_epoxy_drips, primary documents identify the supplied C 234 and E 234 pairing but no transferable quantities, waste ranges or releases. Collect actual system specification, labels and SDSs, separate measured issues, waste transfer and first accepted stator count."
+  unresolved_inventory_flow_candidates:
+    - row_id: "customer_core_in"
+      candidate: "Customer-owned new laminated electrical-steel stator core"
+      rejection_reason: "Confirm a dedicated new preformed core and native mass support for the customer custody input."
+    - row_id: "customer_conductor_in"
+      candidate: "Customer-owned new enamelled copper winding wire"
+      rejection_reason: "Confirm the insulated conductor product and mass basis including enamel and excluding spools."
+    - row_id: "epoxy_insulation_in"
+      candidate: "Electrical insulating epoxy resin"
+      rejection_reason: "Confirm the recorded supply formulation and mass support when present."
+    - row_id: "grid_power_in"
+      candidate: "Purchased grid electricity"
+      rejection_reason: "Confirm the energy property and MJ support of a flow matching the actual supply grid and delivery level."
+    - row_id: "completed_stator_service"
+      candidate: "Contract stator conversion service for one first-accepted complete new stator"
+      rejection_reason: "Confirm a dedicated service product flow supporting the Number of items property and native item unit."
+    - row_id: "accepted_stator_transfer"
+      candidate: "New complete stationary industrial induction motor stator"
+      rejection_reason: "Confirm a physical new finished stator product identity and mass compatibility, independent of the service."
+    - row_id: "unused_core_return"
+      candidate: "Unused laminated electrical-steel stator core"
+      rejection_reason: "Confirm the corresponding core product identity and mass support for unused material returned in custody."
+    - row_id: "unused_conductor_return"
+      candidate: "Unused enamelled copper winding wire"
+      rejection_reason: "Confirm the corresponding unused wire product identity and mass support for the custody return."
+    - row_id: "wire_offcut_waste"
+      candidate: "Discarded enamelled copper winding wire offcuts"
+      rejection_reason: "Confirm waste status, offcut composition and mass-compatible waste identity for the actual destination."
+    - row_id: "steel_core_waste"
+      candidate: "Discarded laminated electrical-steel core scrap"
+      rejection_reason: "Confirm the distinct steel-core waste identity, mass support and documented treatment route."
+    - row_id: "discarded_stator_waste"
+      candidate: "Discarded nonconforming complete induction motor stator"
+      rejection_reason: "Confirm a suitable intact mixed-material waste identity and mass support where dispatched intact."
+    - row_id: "epoxy_residual_waste"
+      candidate: "Discarded uncured electrical insulating epoxy resin"
+      rejection_reason: "Confirm a distinct uncured epoxy waste identity and mass support for the actual formulation and disposition."
+    - row_id: "epoxylite_c234_hardener_in"
+      candidate: "Epoxylite C 234 electrical-insulating epoxy hardener"
+      rejection_reason: "Verify C 234 hardener identity with actual supplied label and specification, and native kg support for this product."
+    - row_id: "discarded_unmixed_c234_hardener"
+      candidate: "Separately discarded unmixed Epoxylite C 234 hardener"
+      rejection_reason: "Verify that the actual unmixed C 234 is separate waste and confirm its receiver and native mass support."
+    - row_id: "discarded_cured_epoxy_drips"
+      candidate: "Segregated cured electrical-insulating epoxy residue"
+      rejection_reason: "Verify the actual separately collected cured formulation, receiver and native mass support."
+updated_at_utc: "2026-11-30T11:57:12.362Z"

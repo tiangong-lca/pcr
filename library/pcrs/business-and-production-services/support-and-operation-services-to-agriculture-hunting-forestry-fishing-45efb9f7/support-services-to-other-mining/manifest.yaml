@@ -1,37 +1,72 @@
 schema_version: 1
-id: pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-other-mining
+id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-other-mining"
 title:
-  en-US: "Support services to other mining"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract electric pit-sump dewatering at open-pit metal mines"
+  zh-CN: "露天金属矿集水坑受托电力抽排服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "86219"
     title: "Support services to other mining"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Verify the native contract dewatering service identity and its compatibility with the confirmed Volume property and m3 unit group before binding. The transferred mine water is a separate custody flow."
+  unresolved_quantity_evidence:
+    - "Collect site-specific accepted receiving volume, attributable electricity, pump duty, water quality, stock changes, rework, losses and actual residual quantities. The sources do not establish transferable quantitative ranges or factors for this service."
+  unresolved_inventory_flow_candidates:
+    - row_id: "grid_electricity"
+      candidate: "Grid electricity supplied to the pumping installation"
+      rejection_reason: "Confirm an exact native electricity flow for applicable geography, voltage and Energy support."
+    - row_id: "bearing_grease"
+      candidate: "Pump bearing lubricating grease"
+      rejection_reason: "Confirm the actual grease formulation and compatible native Mass support when used by the assigned pumps."
+    - row_id: "sump_water_intake"
+      candidate: "Untreated pit-sump mine water"
+      rejection_reason: "Verify a native waste-flow identity and Volume support for incoming customer water under the managed custody scenario."
+    - row_id: "accepted_dewatering_service"
+      candidate: "Contract electric pit-sump dewatering service"
+      rejection_reason: "Verify the compatible native service flow and its m3-of-accepted-transfer basis independently of the transferred water."
+    - row_id: "mine_water_handoff"
+      candidate: "Untreated pit-sump mine water"
+      rejection_reason: "Verify a native waste-flow identity and Volume support for the outgoing transfer to the identified managed receiver."
+    - row_id: "spent_bearing_grease"
+      candidate: "Spent pump bearing lubricating grease"
+      rejection_reason: "Verify the actual separately collected spent grease and a compatible native waste-flow identity with Mass support."
+    - row_id: "screened_sediment"
+      candidate: "Wet mineral sediment captured at the pit-sump pump intake screen"
+      rejection_reason: "Verify characterization of the screened material, the handling route and a compatible native waste-flow identity with wet Mass support."
+updated_at_utc: "2026-11-29T07:52:23.542Z"

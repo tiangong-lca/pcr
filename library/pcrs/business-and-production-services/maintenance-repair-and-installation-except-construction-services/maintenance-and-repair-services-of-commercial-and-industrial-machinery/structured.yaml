@@ -1,10 +1,1067 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87156"
-  title: "Maintenance and repair services of commercial and industrial machinery"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-commercial-and-industrial-machinery"
+  classification_refs: "CPC 3.0 87156, narrower workshop pump repair subset (unsd-cpc3-pump-repair-2025)"
+  covered_products: "Fee-based workshop restoration of an identifiable customer-owned industrial centrifugal clean-water pump with a confirmed mechanical-seal failure"
+  excluded_products: "Standalone motor work, new and exchange pumps, wider overhaul, remote and site work, pump installation and commissioning, and ongoing pumping"
+  representative_product: "Completed workshop mechanical-seal repair service for one pump that passed the recorded test and was returned as the same asset"
+  production_route: "Custody intake and confirmation of failure, bounded workshop repair, recorded hydraulic and seal-leakage review, first valid acceptance, and authorized same-pump handback"
+  market_state: "Accepted repair service delivered at the repair plant gate through authorized pickup or carrier handover"
+functional_unit:
+  what: "Completed workshop mechanical-seal repair for one identifiable customer-owned centrifugal clean-water pump"
+  how_much: "1 accepted repair service item with the same pump returned at the workshop gate"
+  how_well: "Recorded hydraulic performance at the applicable ordered duty and documented seal-leakage result meet the identified job criteria on the same pump. The final decision is authorized and traceable to a calibrated test record."
+  how_long_or_cycle: "One repair episode from workshop intake to first valid bench acceptance followed by authorized same-pump handback, including all attributable pre-handoff rework and retests"
+  reference_flow_link: "completed_seal_repair_service"
+system_boundary:
+  rules:
+    - rule_id: bound_workshop_job
+      applies_to: "Foreground episode"
+      rule: "Include gate receipt, fault confirmation, as-performed seal-related work, wash or handling support actually used, bench acceptance, and preparation and authorized handback at the workshop gate. Include relevant failed work and retests. Segregate any separately ordered electrical work, wider overhaul, installation, and operating-stage activity using the job scopes and measured attribution."
+      source_ids:
+        - unsd-cpc3-pump-repair-2025
+        - sulzer-workshop-pump-repair
+        - sulzer-water-pump-service
+    - rule_id: bound_bench_acceptance
+      applies_to: "Bench release"
+      rule: "Preserve the applicable written job criteria or approved OEM/customer basis and the linked measured hydraulic duty and recorded seal-leakage result. Preserve instrument identification, calibration validity, setup identity, date and approver. Use the existing test record to assess eligibility. The PCR sets no operating conditions, leakage limits or acceptance grades. Cite a standard or grade for a job only if its contract and records substantiate it."
+      source_ids:
+        - iso-9906-2012
+        - magalies-sondela-seal-rfq-2026
+        - mke-ksb-pump-repair-2023
+    - rule_id: bound_test_loop
+      applies_to: "Water and electricity at the bench"
+      rule: "Treat captured water recirculating within the workshop boundary as an internal transfer. Record actual external inputs, opening and closing stock, measured releases to sewer or collection, and supported losses or other transfer destinations separately. Attribute power for any bench or hired skid to the served jobs with observed loads and the measured supply boundary."
+      source_ids:
+        - iso-9906-2012
+        - ghgp-product-standard-2011
+    - rule_id: bound_logistics_and_fates
+      applies_to: "Transport and affected materials"
+      rule: "Foreground ends at the workshop gate. Account once as supporting exchanges for inbound, outbound and waste transport arranged under the repairer's order where actually incurred and assigned to the service. Disclose customer-arranged legs and account for duplication with supplied datasets. Track unused kit returns, removed seals, separate residues and failed pumps to confirmed destinations. Use an owner-authorized or otherwise documented disposition for unrepaired pump disposal."
+      source_ids:
+        - sulzer-storm-pump-overhaul-case
+        - mke-ksb-pump-repair-2023
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Existing customer-owned pump for clean-water duty entering repair-plant custody under a paid or payable order. Record the incoming condition and confirm the mechanical-seal fault before treating an episode as this route."
+  starting_condition_role: "Customer asset in temporary custody. Existing manufacture and prior use remain outside the repair service inventory."
+  product_classification_scope: "Fee-based, same-pump industrial centrifugal clean-water pump workshop service from intake through valid hydraulic and leakage acceptance and authorized handoff at the workshop gate"
+  recursive_input_rule: "Identify the incoming pump and same returned pump through linked custody records. Carry no inherited pump production or prior repair burden into the service via this transfer, and do not link the asset to another repair service based solely on its physical identity."
+  upstream_dataset_requirement: "Link representative upstream datasets for attributable, consumed parts, water, energy, and other supplies and for assigned logistics and treatment. Link actual customer-furnished materials once and state who supplies and accounts for them. Disclose site, technology, provenance, process-boundary assumptions, and unavailable compatible datasets."
+  disclosure: "State workshop and cohort dates, ownership, fee and repair boundary, incoming fault, bench and gate criteria, approved release and asset match, direct and allocated inputs, transport legs and parties, residual destinations, and evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed workshop mechanical-seal repair service for a customer-owned industrial centrifugal clean-water pump"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "commercial repair order and retained customer title"
+    - "pump serial or verified permanent asset ID and linked repair episode"
+    - "make and model and clean-water duty and driver boundary"
+    - "confirmed mechanical-seal fault"
+    - "ordered and actual repair with seal-kit specification and provenance when used"
+    - "repair workshop and cohort dates"
+    - "approving party and applicability of agreed test criteria"
+    - "test ID and date with calibration trace and observed duty and seal-leakage results and decision"
+    - "first valid acceptance linked to authorized same-pump gate handoff"
+    - "declared transport and residual responsibilities"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_repairs
+    applies_to: "Accepted same-pump service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one valid accepted release per asset and repair episode with a matched authorized gate handback. Include a retest or a correction before handback in that episode. A superseded or withdrawn pass, an open job, a failed episode, or another pump contributes zero accepted items."
+  - id: retain_actual_bench_energy
+    applies_to: "Repair, testing and attributable shop electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Keep observed electricity by meter boundary and interval, including actual power drawn by any workshop or hired test skid serving the job. If the linked dataset uses MJ, apply 1 kWh = 3.6 MJ. Reconcile subprocess and parent meters before adding their quantities. Pump nameplate power, shaft power and hydraulic power are not readings of purchased electricity."
+  - id: reconcile_external_test_water
+    applies_to: "Bench water intake and disposition"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Track external fills and makeup, internal stock, and each outgoing or loss pathway on the same volume basis. Convert recorded litres to m3 by dividing by 1,000. Do not use circulating volume or the product of bench flow and runtime as external water use."
+  - id: document_part_basis
+    applies_to: "Seal assembly and residues"
+    required_property_ref:
+      name: "Number of items and mass"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Count fitted assemblies and preserve each issued kit's actual contents. Convert count to mass only with a matched specification and measured or traceable unit mass. Use tare-corrected net mass for solid residues. Preserve count and mass as different properties."
+process_map:
+  - id: custody_intake
+    name: "Receipt and fault confirmation"
+    inclusion: "required"
+    inclusion_condition: "Every qualifying episode"
+    role: "Establish charge, asset identity, custody, original duty and confirmed fault"
+    quantitative_reference: "1 item reference flow"
+  - id: workshop_restoration
+    name: "Seal-related workshop restoration"
+    inclusion: "required"
+    inclusion_condition: "Include attributable attempts and corrections for the cohort"
+    role: "Capture actual restoration work, consumed parts, support, rework and materials removed"
+    quantitative_reference: "1 item reference flow"
+  - id: bench_acceptance
+    name: "Recorded hydraulic and seal-leakage acceptance"
+    inclusion: "required"
+    inclusion_condition: "Every actual test attempt; release requires valid acceptance"
+    role: "Track instrument evidence, draw of power, water inputs, water stock and outlet fates"
+    quantitative_reference: "1 item reference flow"
+  - id: gate_release
+    name: "Gate handback and material disposition"
+    inclusion: "required"
+    inclusion_condition: "Match custody for successful and unsuccessful closures"
+    role: "Count accepted service, record physical asset return and confirm ancillary logistics and disposition"
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: custody_intake
+    label: "Receipt and fault confirmation"
+    inputs:
+      product:
+        - row_id: received_customer_pump
+          role: "Received customer-owned centrifugal clean-water pump"
+          name: "Received customer-owned centrifugal clean-water pump"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the existing pump on logged workshop receipt. Check its serial or permanent asset marker, configuration and initial condition against the work order. Track any subsequent custody transfer to the same asset."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-pump-repair-2025
+                - sulzer-storm-pump-overhaul-case
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: workshop_restoration
+    label: "Seal-related workshop restoration"
+    inputs:
+      product:
+        - row_id: workshop_grid_electricity
+          role: "Grid electricity for workshop repair"
+          name: "Grid electricity for workshop repair"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record attributable grid electricity for diagnosis, handling and actual restoration, including failed repairs. Allocate only the relevant share of genuinely shared draw and reconcile its boundary with the test-stage meter data."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sulzer-workshop-pump-repair
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: purchased_mechanical_seal
+          role: "Provider-purchased mechanical shaft-seal assembly"
+          name: "Provider-purchased mechanical shaft-seal assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count actual assemblies consumed by this cohort, including those used in failed repairs. Record specification, supplier, issue, actual fit or consumption, and unused stock returns. Record the actual contents of a seal kit and split separately identified material exchanges. Avoid duplicating a complete assembly and its already embodied components."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - magalies-sondela-seal-rfq-2026
+                - mke-ksb-pump-repair-2023
+            ranges: []
+        - row_id: customer_furnished_mechanical_seal
+          role: "Customer-furnished mechanical shaft-seal assembly"
+          name: "Customer-furnished mechanical shaft-seal assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record any consumed customer-furnished assembly separately. Preserve part specification and issue/fate, identify the supply and modelling party, and reconcile upstream coverage with that party."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - magalies-sondela-seal-rfq-2026
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: bench_acceptance
+    label: "Recorded hydraulic and seal-leakage acceptance"
+    inputs:
+      product:
+        - row_id: bench_grid_electricity
+          role: "Grid electricity for hydraulic bench testing"
+          name: "Grid electricity for hydraulic bench testing"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Retain the measured draw of the actual test installation, including pumps, bench driver and controls when attributable, and failed attempts and retests. Reconcile loads of rented equipment and the shop supply so the same draw appears once."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iso-9906-2012
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: supplied_bench_water
+          role: "Water supplied by public network for bench testing"
+          name: "Water supplied by public network for bench testing"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure actual public-supply water crossing the workshop boundary for fills or makeup, including attributable water used in failed runs. If there is another source, distinguish its actual external input. Any reuse within the workshop is a transfer from internal stock."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iso-9906-2012
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: bench_water_to_sewer
+          role: "Spent bench-test water sent to sewer"
+          name: "Spent bench-test water sent to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record only actual wastewater transferred to the sewer, by measured outlet volume or a documented balance supported by routing evidence. Preserve quality and receiving system evidence, and link the applicable treatment once."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: bench_water_to_offsite_treatment
+          role: "Spent bench-test water collected for off-site treatment"
+          name: "Spent bench-test water collected for off-site treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Enter volume only for water actually withdrawn from the bench system, separately collected, and handed to a treatment contractor. Retained, recirculating or transferred reusable water stays in the stock or transfer ledger until its actual destination is known."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        - row_id: bench_evaporated_water
+          role: "Water vapour released from the test loop to air"
+          name: "Water vapour released from the test loop to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report an elementary exchange only for a separately measured or defensibly estimated evaporative loss supported by site evidence. Convert volume using measured or justified density if needed. The unexplained water balance remainder must stay a discrepancy."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+  - id: gate_release
+    label: "Gate handback and material disposition"
+    inputs:
+      product:
+        - row_id: contracted_pump_road_freight
+          role: "Purchased road freight for the customer pump"
+          name: "Purchased road freight for the customer pump"
+          flow_type: "product"
+          property_unit: "Transport work / t·km"
+          description: "Count covered purchased haulage of the pump when contracted by and assigned to the repair service. Track each loaded leg separately by actual payload and distance. Handle dedicated and empty vehicle travel using a documented vehicle-activity basis where necessary and disclose which legs the selected datasets already include."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sulzer-storm-pump-overhaul-case
+                - mke-ksb-pump-repair-2023
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: contracted_residual_road_freight
+          role: "Purchased road freight for repair residues"
+          name: "Purchased road freight for repair residues"
+          flow_type: "product"
+          property_unit: "Transport work / t·km"
+          description: "Track separately contracted waste freight only for actual loads attributable to this cohort and not included by the relevant treatment boundary. Keep recipient, measured transported load and distance, and substitute a recorded vehicle-activity basis where it represents the movement."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_seal_repair_service
+          role: "Completed workshop mechanical-seal repair service for a customer-owned industrial centrifugal clean-water pump"
+          name: "Completed workshop mechanical-seal repair service for a customer-owned industrial centrifugal clean-water pump"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count 1 item per reference flow, once for the same pump and episode after verified bench acceptance and authorized gate handback."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-pump-repair-2025
+                - iso-9906-2012
+                - magalies-sondela-seal-rfq-2026
+            ranges: []
+        - row_id: accepted_pump_custody_out
+          role: "Accepted customer-owned centrifugal clean-water pump returned in custody"
+          name: "Accepted customer-owned centrifugal clean-water pump returned in custody"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the same accepted physical pump once on lawful gate handback to its owner or authorized carrier. Identify it by the matching asset and custody records."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-pump-repair-2025
+                - sulzer-storm-pump-overhaul-case
+            ranges: []
+        - row_id: failed_pump_custody_out
+          role: "Unrepaired customer-owned centrifugal clean-water pump returned in custody"
+          name: "Unrepaired customer-owned centrifugal clean-water pump returned in custody"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual handback of an unrepaired customer pump as a custody return, without counting an accepted repair item. A pump still awaiting disposition remains in the custody ledger."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sulzer-storm-pump-overhaul-case
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: removed_seal_custody_out
+          role: "Removed mechanical shaft-seal assembly returned as an article"
+          name: "Removed mechanical shaft-seal assembly returned as an article"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record a removed assembly transferred back to the customer, or sent to a supplier as an identified returnable part, only with documented recipient and purpose. Internal reuse or stock stays in the ledger until actual boundary crossing. Record disposal separately."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - magalies-sondela-seal-rfq-2026
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        - row_id: discarded_mechanical_seal
+          role: "Discarded mechanical shaft-seal assembly"
+          name: "Discarded mechanical shaft-seal assembly"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record net mass, actual composition or contamination status, waste recipient and disposition for assemblies actually discarded. Preserve the link to the work order and distinguish separately routed components and other affected residues as separate exchanges."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - magalies-sondela-seal-rfq-2026
+                - mke-ksb-pump-repair-2023
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: discarded_pump_with_authority
+          role: "Discarded unrepaired centrifugal clean-water pump"
+          name: "Discarded unrepaired centrifugal clean-water pump"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only on a documented legal disposition and confirmed waste handover. Weigh or use traceable net mass for the actual configuration and track which party takes responsibility. No accepted service item or disposal tonnage is inferred from an open or returned repair job."
+          amount:
+            expression: "Attributable recorded amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_measured_shared_load
+    applies_to: "Shared workshop and test infrastructure"
+    rule: "Attribute direct measurements and separate work orders first. Allocate only the residual measured load over the matched observation interval using a causal physical driver, such as measured state-specific electrical draw weighted by occupied time or an observed water-meter share. Include attributable setup, standby and failures, and reconcile assigned, unrelated and unexplained shares to the total. Disclose any unresolved shared loads and do not divide shared energy or water equally across dissimilar jobs without physical support."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: allocate_same_service_once
+    applies_to: "Accepted service, pre-release rework and custody"
+    rule: "Place in-scope failed attempts, resolved rework, and closed failed episodes on the matching service cohort. Match the customer asset transfers by identity without assigning a separate product burden or credit. Link the delivered service once in downstream modelling and avoid duplicating part, logistics or treatment datasets already carried by it."
+    source_ids:
+      - unsd-cpc3-pump-repair-2025
+      - ghgp-product-standard-2011
+  - rule_id: allocate_documented_residual_fates
+    applies_to: "Repair by-products and waste"
+    rule: "Return of an owner's removed part and authorized waste transfer each retain their actual identity and purpose. Keep internal reuse as a stock movement. Only a separately demonstrated marketed recovery output requires application and disclosure of the study's multifunctionality method. Use the actual treatment route and report no automatic virgin pump, seal or recycling credit."
+    source_ids:
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_and_custody
+      process_id: "custody_intake"
+      flow_role: "Charged job, fault scope and asset custody ledger"
+      record_type: "Order, fee and receiving/custody records"
+      raw_fields: "Workshop, customer title and fee basis, job ID, serial or permanent asset tag, model, clean-water duty, driver boundary, fault confirmed, received condition and date, custody entry and final fate"
+      collection_method: "Match the signed order to receipt, confirm fault against the diagnostic record, and trace the same permanent asset identifier to every change of custody"
+      unit: "item, date"
+      frequency: "Each intake, diagnostic decision, custody change and closure"
+      temporal_coverage: "Declared intake cohort and traced carryover through closure cutoff"
+      site_scope: "Repair workshop receiving point, stores and gate transfer area"
+      aggregation_rule: "Deduplicate the asset-episode pairing and reconcile custody for each status"
+      quality_evidence: "Traceable work order and commercial evidence, intake receipt, diagnostic finding and custody record"
+    - protocol_id: cp_repair_and_parts
+      process_id: "workshop_restoration"
+      flow_role: "Attributable repair attempts, part consumption and removals"
+      record_type: "Job traveler, part specification, purchase, stock and disposition ledger"
+      raw_fields: "Asset/job and attempt IDs, act and time, seal assembly SKU and kit contents, supplier or owner, item count and any traceable net mass, issuing, fit, failed installation, reuse, withdrawal, unused returns and removed parts"
+      collection_method: "Match order, as-performed traveler and stock journal. Retain failed attempts and follow each issued or removed item to fit, reuse, stock, transfer or documented disposal. Reconcile physical stock with records."
+      unit: "item, kg, h"
+      frequency: "Each issue, fit, removal, attempt and transfer, and at cohort closure"
+      temporal_coverage: "All activities matched to the cohort, including pre-release rework and any recorded carryover"
+      site_scope: "Repair benches and related issue and return stores"
+      aggregation_rule: "Sum each actually consumed item once by specification and provenance and normalize with the same accepted service denominator"
+      quality_evidence: "Traceable part identity, job traveler, stock and measured mass records, dispositions"
+    - protocol_id: cp_bench_and_handoff
+      process_id: "bench_acceptance"
+      flow_role: "Hydraulic and seal-leakage outcomes and valid release"
+      record_type: "Bench sheet, calibration, sign-off, and handoff record"
+      raw_fields: "Asset/job/test IDs and configuration, date, applicable criteria and source, measured flow and head or differential pressure for the agreed duty, seal leakage observation or measurement and unit, instrument IDs and calibration dates, outcome, approval, supersessions and authorized gate handoff"
+      collection_method: "Read the actual recorded performance and seal-leakage results and compare with the declared job criteria. Check calibration validity for the measurement, resolve holds or withdrawn approvals, and match the valid release to the handoff evidence."
+      unit: "item, date, reported hydraulic and leakage units"
+      frequency: "Each test and retest, decision and gate handback"
+      temporal_coverage: "All matched tests and dispositions through the closure cutoff"
+      site_scope: "Covered workshop test facility and workshop gate"
+      aggregation_rule: "Count at most one first valid approved release with authorized handback for each eligible asset and episode; preserve failures outside the accepted count"
+      quality_evidence: "Dated job criteria and test record, valid calibration documentation, authenticated sign-off and same-asset gate receipt"
+    - protocol_id: cp_energy_intervals
+      process_id: "bench_acceptance"
+      flow_role: "Repair and bench electricity and sharing evidence"
+      record_type: "Submeter or verified power logger, supply and activity records"
+      raw_fields: "Supply type, parent and submeter IDs, reading endpoints and interval, observed kWh or measured input kW by state and duration, rented skid loads, jobs and shared time, standby, retests, overlap and unexplained residual"
+      collection_method: "Use contemporaneous metered kWh or integrate observed electrical input over the matched intervals. Attribute the direct share first, apply recorded physical drivers to any measured shared residual and reconcile to the supply boundary."
+      unit: "kWh, kW, h"
+      frequency: "Each matched meter interval or work event"
+      temporal_coverage: "Matched cohort activities through closure, with parent intervals and unrelated loads retained"
+      site_scope: "Repair bays, workshop bench and applicable hired skid/supply"
+      aggregation_rule: "Aggregate attributable electrical energy once by stage and supply and normalize by the same accepted count"
+      quality_evidence: "Meter coverage and calibration, supply invoices, bench and job logs and attribution worksheet"
+    - protocol_id: cp_water_balance
+      process_id: "bench_acceptance"
+      flow_role: "External water, internal recirculation, and actual outlet fates"
+      record_type: "Water meter, bench tank stock, sewer or collection transfer records"
+      raw_fields: "Meter IDs and times, supply source, metered fills and makeup, loop opening and closing volumes, internal reuse transfers, captured test leakage, actual sewer and external collection volumes, authorized reuse transfers, evidenced loss, and destination"
+      collection_method: "Reconcile the supplying meter, bench volume and receiving records. Count captured leakage returned to the loop as internal. Retain pass and fail intervals, external outlet evidence and an unexplained remainder separately."
+      unit: "m3, L, kg for separately supported evaporated water"
+      frequency: "Each fill or makeup, observed drain or transfer, and matched start/end stock reading"
+      temporal_coverage: "Same cohort test periods with matched water-stock reconciliation"
+      site_scope: "Supply meter, bench system, return loop, sewer or actual receiving provider"
+      aggregation_rule: "Retain external inputs and fates by supply and recipient separately per reference service. Do not sum internal circulation as a second input."
+      quality_evidence: "Meter and tank verification, outlet volume evidence, route acceptance or treatment records, water balance"
+    - protocol_id: cp_dispatch_and_residuals
+      process_id: "gate_release"
+      flow_role: "Gate transfers, dispatch materials, haulage and waste fate"
+      record_type: "Transfer receipt, weighing sheet, carrier and waste records"
+      raw_fields: "Asset/job or removed part ID, stream and condition, owner approval if applicable, net/tare weight, receiver and treatment, packing materials, leg origin/destination, distance, vehicle, load, control, and overlapping dataset coverage"
+      collection_method: "Link gate transfers to asset records; verify closure of residual ledger against actual receiver or internal stock. Separate responsibility by leg, matching measured load and route with carrier evidence and comparing covered dataset stages."
+      unit: "item, kg, km, t·km or evidenced vehicle-km"
+      frequency: "Each pack issue, gate transfer, waste movement and transport leg"
+      temporal_coverage: "Same intake cohort, matched closure and actual associated transfers"
+      site_scope: "Workshop gate and attributable support logistics and receiving routes"
+      aggregation_rule: "Sum only matched assigned movements and treatment by stream or leg, then normalize to the same accepted count"
+      quality_evidence: "Gate signature, recipient receipt, authorization, verified weighing, carrier manifest and treatment boundary"
+  calculation_rules:
+    - id: normalize_matched_repairs
+      applies_to: "Service and every attributable exchange"
+      rule: "Set N to the number of distinct eligible asset and episode pairs whose first valid approved test is matched to authorized same-pump handback in the closed intake cohort. Divide the attributable total for each exchange for that cohort by N. Include eligible closed failures and all their attributable work and pre-handoff rework in the numerator. Retain pending jobs and burdens in the carryover ledger until closure, and withhold normalized values if N is zero or material carryover is unresolved."
+      inputs:
+        - cp_order_and_custody
+        - cp_bench_and_handoff
+        - "dated closure and carryover ledger"
+        - "each attributable quantity"
+      output: "Inventory quantities per 1 item of accepted repair service"
+      source_ids:
+        - unsd-cpc3-pump-repair-2025
+        - iso-9906-2012
+        - ghgp-product-standard-2011
+    - id: reconcile_measured_energy
+      applies_to: "Repair and bench electricity"
+      rule: "Sum billable supply electricity measured directly for covered work and its verified share of remaining metered shared draw. If the meter provides observed input power, integrate kW over recorded hours for matched states. Avoid summing parent and child meter readings for the same load. Report unexplained balance separately and convert to MJ only when needed by the linked dataset."
+      inputs:
+        - cp_energy_intervals
+        - "direct measurements"
+        - "shared meter residual and physical drivers"
+      output: "Attributable kWh and reconciliation by stage for normalization"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: close_bench_water_balance
+      applies_to: "Bench system and external water exchanges"
+      rule: "On a common m3 basis, compare opening stock plus all actual external supply and separately evidenced transfers into this bench subsystem with closing stock plus measured sewer discharge, separately collected water, verified transfers out, and supported losses. Cancel internal circulation and match transfers to avoid duplication at the workshop boundary. Convert separately evidenced loss to kg only with documented density when the relevant flow is mass based. Carry the difference as unresolved and report measured external supply and confirmed fates independently."
+      inputs:
+        - cp_water_balance
+        - "supplier readings"
+        - "opening/closing stock and confirmed outlet or loss evidence"
+      output: "Supply, net stock change, actual outlets and any separately supported loss or unresolved imbalance"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: trace_parts_and_moves
+      applies_to: "As-performed seal work, residual handling and transport"
+      rule: "Reconcile part issues to fitted and consumed parts, returns, withdrawals, transfers, and stock change by lot or component. Subtract tare from weighed residues. For a compatible loaded-leg freight basis, multiply measured tonnes by actual kilometres on each included leg. Use separate documented vehicle activity where transport includes an attributable empty leg or tonne-kilometres do not represent the movement. Link treatment and haulage once."
+      inputs:
+        - cp_repair_and_parts
+        - cp_dispatch_and_residuals
+        - "stock and carrier records"
+        - "treatment scope"
+      output: "Net quantities by exchange and attributable transport activity for the matched cohort"
+      source_ids:
+        - mke-ksb-pump-repair-2023
+        - sulzer-storm-pump-overhaul-case
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: quality_same_pump_release
+      applies_to: "Scope and outcomes"
+      requirement: "Require documented commercial repair, retained title, seal fault, actual bounded work, valid measured hydraulic duty and recorded leakage outcome against identified job criteria, approved release and authorized same-asset handoff. A photo, invoice or unsourced pass mark alone is insufficient."
+      evidence: "Purchase order, as-performed job traveler, calibrated bench record, authorization and custody match"
+    - id: quality_closed_cohort
+      applies_to: "Numerator and denominator"
+      requirement: "Declare intake dates, site, scope and closure cutoff. Trace jobs crossing the window back to the same episode and classify accepted, failed closed and open outcomes explicitly. Exclude unrelated work by evidenced separation. Report the cohort counts, carryover, included activity and any material gaps to avoid a success-only sample or mixing calendar totals with a different service population."
+      evidence: "Dated intake list, job histories, withdrawal and retest records, measured activity allocation, closing custody reconciliation"
+    - id: quality_measurement_and_balance
+      applies_to: "Equipment records and water, electricity and materials"
+      requirement: "Retain instrument/calibration scope, actual measurement windows and units, conversion and uncertainty evidence, and reconcile affected stocks and meters. Where limits are missing, stock changes or measured totals cannot be reconciled, or missing/estimated values are material, disclose the limitation and withhold a complete result."
+      evidence: "Calibration validity and settings as recorded in job evidence, source readings, water and material balances, uncertainty and attribution record"
+    - id: quality_destinations_and_links
+      applies_to: "Logistics, parts custody and residues"
+      requirement: "Keep actual destinations and responsibilities traceable for each outcome. Record recipient, classification, mass or volume and how the linked datasets cover the transport and treatment legs. Distinguish documented absence from unobserved or unverified exchanges."
+      evidence: "Supplier and carrier records, customer custody receipt, waste acceptance, compatible dataset scope and gap register"
+validation_rules:
+  - rule_id: validate_route_and_reference
+    applies_to: "Service count and gate"
+    rule: "Require 1 item as the declared service basis. Verify a unique in-scope asset and episode, valid calibrated performance and leakage evidence against the applicable ordered criteria, sign-off and authorized same-pump gate handback for each counted service. Reject installation, separately supplied motors, remote work, broader overhaul and substitute pumps from this profile."
+    source_ids:
+      - unsd-cpc3-pump-repair-2025
+      - iso-9906-2012
+      - sulzer-water-pump-service
+  - rule_id: validate_coverage_and_units
+    applies_to: "Cohort and measurement result"
+    rule: "Verify that all numerator quantities match the cohort and contain the attributable failed work and retests. Verify that N is positive for normalized reporting, units and conversions are declared, and purchased energy is observed and assigned once. Compare recorded stock change, external water and documented external fates. Escalate material unexplained differences and report incomplete coverage."
+    source_ids:
+      - iso-9906-2012
+      - ghgp-product-standard-2011
+  - rule_id: validate_ownership_and_fate
+    applies_to: "Flows, parts and responsibility"
+    rule: "Verify that the reference is the delivered service and that original and returned customer assets are traceable separately. Reconcile fitted and removed seals and actual waste fate, verify every native flow link and declare unresolved ones. Confirm transport and treatment coverage once without hypothetical avoided production credits."
+    source_ids:
+      - unsd-cpc3-pump-repair-2025
+      - magalies-sondela-seal-rfq-2026
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Workshop-gate repair service input for the same confirmed fault in a customer pump maintenance or life-cycle model after suitable study and methodology review"
+  allowed_use: "Matched ordinary industrial centrifugal clean-water duty, ordered seal-repair boundary and evidence of representative workshop and gate acceptance. Apply the result per accepted item and model excluded life-cycle stages separately."
+  excluded_use: "Pump or motor manufacture, retail spare parts, exchange and wider refurbishment routes, installation or remote repair, wastewater or hazardous duty, pumping energy after release, pump lifetime or avoided new pump claims, and test certification"
+  required_metadata: "Stable PCR and source version context, service order, retained ownership, asset and repair scope, workshop and dates, cohort and counts, qualifying bench and release criteria, evidence of performance and handoff, metering, shared load and logistics responsibilities, and actual residual pathways"
+  required_quality_disclosure: "Calibration and uncertainty, time and site representativeness, coverage of water and electricity, cohort carryover and denominator, rework, dataset links, attribution, omitted exchanges and unresolved IDs, and any material missing measurements"
+  update_trigger: "Change in workshop or meter boundary, pump or duty scope, seal kit or its provenance, acceptance evidence, material carrying or treatment routes, or responsibility for substantial inputs"
+data_sources:
+  - id: "unsd-cpc3-pump-repair-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 468–469](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=469)"
+    used_for: "Authoritative pump-repair inclusion within the class and separation from electrical motor repair and rewinding."
+  - id: "sulzer-workshop-pump-repair"
+    type: "extension_guidance"
+    reference: "[Sulzer, Pump repair and overhaul services](https://www.sulzer.com/en/shared/services/repair-and-overhaul-services)"
+    used_for: "Commercial workshop repair, diagnosis and performance testing as distinct scopes from field repair and commissioning."
+  - id: "sulzer-water-pump-service"
+    type: "extension_guidance"
+    reference: "[Sulzer, Service for water and wastewater pumps](https://www.sulzer.com/en/shared/services/service-for-water-and-wastewater-pumps)"
+    used_for: "Shows standalone options for replacement equipment, optimization, and electrical or mechanical installation and commissioning."
+  - id: "sulzer-storm-pump-overhaul-case"
+    type: "extension_guidance"
+    reference: "[Sulzer, Quick response maintenance service beats OEM support](https://www.sulzer.com/en/shared/case-studies/quick-response-maintenance-service-beats-oem-support)"
+    used_for: "Actual project shows pump and motor as separately handled assets in an overall package, with service-center movement and later site reinstallation. Its broader stormwater overhaul is excluded here."
+  - id: "agi-shop-seal-service"
+    type: "extension_guidance"
+    reference: "[AGI Industries, Service and Repair, Shop Service by Pump Type and Mechanical Seal Service](https://agiindustries.com/services/)"
+    used_for: "Separate provider corroborates shop seal-failure diagnosis, replacement and documented hydro-testing. The product scope and test values must come from the job records."
+  - id: "magalies-sondela-seal-rfq-2026"
+    type: "official_guidance"
+    reference: "[Magalies Water, RFQ 10026243 for Sondela pump mechanical seal replacement, 9 June 2026, p. 1](https://magalieswater.co.za/wp-content/uploads/2026/06/SONDELA-MECHANICAL-SEALL.pdf#page=1)"
+    used_for: "Purchaser's paid-scope specification for mechanical-seal replacement on an identified water pump and documented leak and operation checks. It provides no completed workshop test or quantity data."
+  - id: "mke-ksb-pump-repair-2023"
+    type: "extension_guidance"
+    reference: "[MKE Engineering Group, KSB Pump Repairs, 8 November 2023](https://www.mke.co.uk/case-studies/pump-repair)"
+    used_for: "Actual workshop case records condition, seal kit, separate electrical and other work, test bay, and readiness for return. Use the distinctions without taking its broader repair route or settings."
+  - id: "iso-9906-2012"
+    type: "standard"
+    reference: "[ISO 9906:2012, Rotodynamic pumps — Hydraulic performance acceptance tests](https://www.iso.org/standard/41202.html)"
+    used_for: "Public abstract supports recorded hydraulic acceptance at a test facility for rotodynamic pumps on clean-water-like liquids. It does not set a mandatory grade or seal-leakage threshold for this PCR."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol, Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/product-standard)"
+    used_for: "Inventory boundary, activity evidence, subdivision, physical attribution and transparent recovery treatment."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ea82ca912c520a8ffb3598b1f74cad9155380d213b368062a5c5d90133561f18"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7814"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7814
+          line: 60
+          column: 1
+        end:
+          offset: 11758
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing customer-owned pump for clean-water duty entering repair-plant custody under a paid or payable order. Record the incoming condition and confirm the mechanical-seal fault before treating an episode as this route. |\n| starting_condition_role | Customer asset in temporary custody. Existing manufacture and prior use remain outside the repair service inventory. |\n| product_classification_scope | Fee-based, same-pump industrial centrifugal clean-water pump workshop service from intake through valid hydraulic and leakage acceptance and authorized handoff at the workshop gate |\n| recursive_input_rule | Identify the incoming pump and same returned pump through linked custody records. Carry no inherited pump production or prior repair burden into the service via this transfer, and do not link the asset to another repair service based solely on its physical identity. |\n| upstream_dataset_requirement | Link representative upstream datasets for attributable, consumed parts, water, energy, and other supplies and for assigned logistics and treatment. Link actual customer-furnished materials once and state who supplies and accounts for them. Disclose site, technology, provenance, process-boundary assumptions, and unavailable compatible datasets. |\n| disclosure | State workshop and cohort dates, ownership, fee and repair boundary, incoming fault, bench and gate criteria, approved release and asset match, direct and allocated inputs, transport legs and parties, residual destinations, and evidence gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `bound_workshop_job` | Foreground episode | Include gate receipt, fault confirmation, as-performed seal-related work, wash or handling support actually used, bench acceptance, and preparation and authorized handback at the workshop gate. Include relevant failed work and retests. Segregate any separately ordered electrical work, wider overhaul, installation, and operating-stage activity using the job scopes and measured attribution. | `unsd-cpc3-pump-repair-2025`, `sulzer-workshop-pump-repair`, `sulzer-water-pump-service` |\n| `bound_bench_acceptance` | Bench release | Preserve the applicable written job criteria or approved OEM/customer basis and the linked measured hydraulic duty and recorded seal-leakage result. Preserve instrument identification, calibration validity, setup identity, date and approver. Use the existing test record to assess eligibility. The PCR sets no operating conditions, leakage limits or acceptance grades. Cite a standard or grade for a job only if its contract and records substantiate it. | `iso-9906-2012`, `magalies-sondela-seal-rfq-2026`, `mke-ksb-pump-repair-2023` |\n| `bound_test_loop` | Water and electricity at the bench | Treat captured water recirculating within the workshop boundary as an internal transfer. Record actual external inputs, opening and closing stock, measured releases to sewer or collection, and supported losses or other transfer destinations separately. Attribute power for any bench or hired skid to the served jobs with observed loads and the measured supply boundary. | `iso-9906-2012`, `ghgp-product-standard-2011` |\n| `bound_logistics_and_fates` | Transport and affected materials | Foreground ends at the workshop gate. Account once as supporting exchanges for inbound, outbound and waste transport arranged under the repairer's order where actually incurred and assigned to the service. Disclose customer-arranged legs and account for duplication with supplied datasets. Track unused kit returns, removed seals, separate residues and failed pumps to confirmed destinations. Use an owner-authorized or otherwise documented disposition for unrepaired pump disposal. | `sulzer-storm-pump-overhaul-case`, `mke-ksb-pump-repair-2023`, `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 93
+          text: "# Workshop mechanical-seal repair of customer-owned industrial centrifugal clean-water pumps"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7814
+              line: 60
+              column: 1
+            end:
+              offset: 7835
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27896"
+      family: "allocation"
+      span:
+        start:
+          offset: 27896
+          line: 367
+          column: 1
+        end:
+          offset: 29639
+          line: 375
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_measured_shared_load` | Shared workshop and test infrastructure | Attribute direct measurements and separate work orders first. Allocate only the residual measured load over the matched observation interval using a causal physical driver, such as measured state-specific electrical draw weighted by occupied time or an observed water-meter share. Include attributable setup, standby and failures, and reconcile assigned, unrelated and unexplained shares to the total. Disclose any unresolved shared loads and do not divide shared energy or water equally across dissimilar jobs without physical support. | `ghgp-product-standard-2011` |\n| `allocate_same_service_once` | Accepted service, pre-release rework and custody | Place in-scope failed attempts, resolved rework, and closed failed episodes on the matching service cohort. Match the customer asset transfers by identity without assigning a separate product burden or credit. Link the delivered service once in downstream modelling and avoid duplicating part, logistics or treatment datasets already carried by it. | `unsd-cpc3-pump-repair-2025`, `ghgp-product-standard-2011` |\n| `allocate_documented_residual_fates` | Repair by-products and waste | Return of an owner's removed part and authorized waste transfer each retain their actual identity and purpose. Keep internal reuse as a stock movement. Only a separately demonstrated marketed recovery output requires application and disclosure of the study's multifunctionality method. Use the actual treatment route and report no automatic virgin pump, seal or recycling credit. | `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 93
+          text: "# Workshop mechanical-seal repair of customer-owned industrial centrifugal clean-water pumps"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27896
+              line: 367
+              column: 1
+            end:
+              offset: 27936
+              line: 367
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_42276"
+      family: "validation"
+      span:
+        start:
+          offset: 42276
+          line: 408
+          column: 1
+        end:
+          offset: 43901
+          line: 416
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route_and_reference` | Service count and gate | Require 1 item as the declared service basis. Verify a unique in-scope asset and episode, valid calibrated performance and leakage evidence against the applicable ordered criteria, sign-off and authorized same-pump gate handback for each counted service. Reject installation, separately supplied motors, remote work, broader overhaul and substitute pumps from this profile. | `unsd-cpc3-pump-repair-2025`, `iso-9906-2012`, `sulzer-water-pump-service` |\n| `validate_coverage_and_units` | Cohort and measurement result | Verify that all numerator quantities match the cohort and contain the attributable failed work and retests. Verify that N is positive for normalized reporting, units and conversions are declared, and purchased energy is observed and assigned once. Compare recorded stock change, external water and documented external fates. Escalate material unexplained differences and report incomplete coverage. | `iso-9906-2012`, `ghgp-product-standard-2011` |\n| `validate_ownership_and_fate` | Flows, parts and responsibility | Verify that the reference is the delivered service and that original and returned customer assets are traceable separately. Reconcile fitted and removed seals and actual waste fate, verify every native flow link and declare unresolved ones. Confirm transport and treatment coverage once without hypothetical avoided production credits. | `unsd-cpc3-pump-repair-2025`, `magalies-sondela-seal-rfq-2026`, `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 248
+              line: 8
+              column: 1
+            end:
+              offset: 340
+              line: 8
+              column: 93
+          text: "# Workshop mechanical-seal repair of customer-owned industrial centrifugal clean-water pumps"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 42276
+              line: 408
+              column: 1
+            end:
+              offset: 42298
+              line: 408
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "bound_workshop_job"
+      identity_kind: "explicit"
+      unit_id: "normative_7814"
+      source_span:
+        start:
+          offset: 9520
+          line: 75
+          column: 1
+        end:
+          offset: 10050
+          line: 75
+          column: 531
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "bound_bench_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_7814"
+      source_span:
+        start:
+          offset: 10051
+          line: 76
+          column: 1
+        end:
+          offset: 10631
+          line: 76
+          column: 581
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_test_loop"
+      identity_kind: "explicit"
+      unit_id: "normative_7814"
+      source_span:
+        start:
+          offset: 10632
+          line: 77
+          column: 1
+        end:
+          offset: 11110
+          line: 77
+          column: 479
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "bound_logistics_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7814"
+      source_span:
+        start:
+          offset: 11111
+          line: 78
+          column: 1
+        end:
+          offset: 11756
+          line: 78
+          column: 646
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_measured_shared_load"
+      identity_kind: "explicit"
+      unit_id: "normative_27896"
+      source_span:
+        start:
+          offset: 28009
+          line: 371
+          column: 1
+        end:
+          offset: 28656
+          line: 371
+          column: 648
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_same_service_once"
+      identity_kind: "explicit"
+      unit_id: "normative_27896"
+      source_span:
+        start:
+          offset: 28657
+          line: 372
+          column: 1
+        end:
+          offset: 29152
+          line: 372
+          column: 496
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_documented_residual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_27896"
+      source_span:
+        start:
+          offset: 29153
+          line: 373
+          column: 1
+        end:
+          offset: 29637
+          line: 373
+          column: 485
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_route_and_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_42276"
+      source_span:
+        start:
+          offset: 42371
+          line: 412
+          column: 1
+        end:
+          offset: 42883
+          line: 412
+          column: 513
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_coverage_and_units"
+      identity_kind: "explicit"
+      unit_id: "normative_42276"
+      source_span:
+        start:
+          offset: 42884
+          line: 413
+          column: 1
+        end:
+          offset: 43398
+          line: 413
+          column: 515
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_ownership_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_42276"
+      source_span:
+        start:
+          offset: 43399
+          line: 414
+          column: 1
+        end:
+          offset: 43899
+          line: 414
+          column: 501
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7814"
+      source_span:
+        start:
+          offset: 7814
+          line: 60
+          column: 1
+        end:
+          offset: 7835
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7814"
+      source_span:
+        start:
+          offset: 7863
+          line: 64
+          column: 1
+        end:
+          offset: 9447
+          line: 71
+          column: 260
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27896"
+      source_span:
+        start:
+          offset: 27896
+          line: 367
+          column: 1
+        end:
+          offset: 27936
+          line: 367
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_42276"
+      source_span:
+        start:
+          offset: 42276
+          line: 408
+          column: 1
+        end:
+          offset: 42298
+          line: 408
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ea82ca912c520a8ffb3598b1f74cad9155380d213b368062a5c5d90133561f18"
+  generated_content_sha256: "sha256:b8491fd06098fe1d1ee952a666bd8ee23ab0e5abb8bb5038f2ed2852282eca4d"

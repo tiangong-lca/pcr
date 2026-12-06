@@ -1,10 +1,852 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88768"
-  title: "Power-driven hand tool manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.power-driven-hand-tool-manufacturing-services"
+  classification_refs: "See the manifest and canonical mapping for the CPC 3.0 service relation and decision. CPC 3.0 44232 and HS 8467.21 identify the physical drill family only."
+  covered_products: "Paid initial factory assembly from customer-owned principal prepared motor-drive and housing articles into a complete new ordinary non-impact handheld electric drill, with continuing customer title."
+  excluded_products: "Goods sales, other powered hand tools, hammer or impact drills, drill parts and accessories alone, stationary drilling equipment, battery manufacture or processing, repair, engineering design, downstream use and packing or inspection alone."
+  representative_product: "New complete non-impact handheld drill with integral electric motor in the declared configuration at first accepted factory handback."
+  production_route: "Receipt of customer stock, physical conversion into a complete drill, conforming inspection and first workshop handback under one fee-paid order."
+  market_state: "Completed, accepted and returned factory conversion service on a new complete drill prior to downstream use."
+functional_unit:
+  what: "Completed paid factory assembly service for a new customer-owned ordinary non-impact handheld electric drill."
+  how_much: "Service for one distinct complete drill of the declared configuration first accepted and physically handed back at the factory."
+  how_well: "An authorized acceptance record confirms a conforming complete new tool and joins to the actual custody transfer for the same order and serial or uniquely attributable lot."
+  how_long_or_cycle: "One closed, site-specific cohort of comparable paid conversion work from receipt through linked first acceptance and handback with reconciled inputs, resource use and dispositions."
+  reference_flow_link: "drill_conversion_service"
+system_boundary:
+  rules:
+    - rule_id: scope_order
+      applies_to: "Same conversion order and lot"
+      rule: "Apply when the same closed order and lot have records of title to both principal articles, work in progress and the complete drill, a separately paid conversion fee, complete new drill classification and first accepted physical handback. Use signed order terms and consistent issue, acceptance, settlement and custody records to establish those facts. An eligible mixed supply order may include separately recorded incidental shop purchases if the customer still supplies both principal articles and always owns the completed tool. Where the provider owns the completed article pending a goods sale, exclude the order. Where the title, fee or handback facts are uncertain, treat eligibility as unresolved."
+      source_ids:
+        - unsd-cpc30-notes-2025
+        - biazet-assembly-service
+        - biazet-customs-ownership
+        - wco-hs2022-ch84
+    - rule_id: gate_to_gate
+      applies_to: "Recorded factory activities"
+      rule: "Include receipt and internal handling, assembly activity, recorded inspection and factory verification, attributable setup and idle, same-order rework, and recorded handback materials and other outputs through the factory gate. Exclude upstream part manufacture, transport outside that gate, field work, installation and consumption in use from the foreground. Link separately modelled logistics and upstream supply where the goal requires them."
+      source_ids:
+        - biazet-power-tools
+        - biazet-assembly-service
+        - jrc-ilcd-2010
+    - rule_id: actual_fates
+      applies_to: "Gate-crossing materials"
+      rule: "Record usable returns, finished goods custody, rejects and collected residual streams according to measured state and actual destination. Keep in-shop rework and quarantine inventory internal until final disposition. Link downstream treatment separately from the workshop and record emissions only at their actual release boundary."
+      source_ids:
+        - kangping-ipo-2020
+        - jrc-ilcd-2010
+boundary_abstraction:
+  declared_starting_condition: "Traceable receipt of new customer-owned prepared motor-drive and housing articles at the assembly factory under the paid conversion order."
+  starting_condition_role: "Receipt opens the foreground custody ledger. The upstream supply of those articles remains a separate background interface."
+  product_classification_scope: "Fee-paid factory conversion of owner-held principal parts into a new complete ordinary non-impact handheld electric drill with integrated electric motor, through first accepted physical factory handback."
+  recursive_input_rule: "Treat in-shop transfers and eligible rework of the same order as internal. A separately contracted conversion stage requires a non-overlapping boundary and linked scope evidence."
+  upstream_dataset_requirement: "Keep principal-stock and other purchased goods quantities, inbound freight and background supply linkable from the actual boundary. In a linked product study count each upstream supply or treatment once."
+  disclosure: "Record owner and order basis, date and site span, model revision and actual power arrangement, acceptance and handback evidence, record exclusions, uncertain material fates and background interface coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract assembly service for an accepted customer-owned handheld electric drill"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "customer order and paid conversion record"
+    - "title and receipt identifiers for principal motor-drive and housing articles"
+    - "factory and dates"
+    - "accepted model revision and power-supply configuration"
+    - "continuous customer ownership from principal articles through finished tool including work in progress"
+    - "serials or deduplicated lot counts"
+    - "linked first factory acceptance and physical handback"
+    - "included accessories or separate transfers"
+    - "cohort coverage with stock reconciliation and utility attribution"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_reference
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Use one distinct complete drill at matched first acceptance and physical factory handback. Remove duplicate records and assign each accepted physical unit to one cohort."
+  - id: mass_for_custody
+    applies_to: "Physical goods and off-gate material accounts"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Record attributable net mass separately from accepted count. Use calibrated weighing or traceable measured mass and the actual tare. Remove separate shipping packaging and loose accessories from drill net mass and account for them separately if they cross the gate."
+  - id: energy_units
+    applies_to: "Purchased grid electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ"
+    rule: "Preserve original readings and attributable electricity in kWh. Convert to MJ by multiplying by 3.6 once if MJ is the declared reporting unit."
+  - id: same_cohort
+    applies_to: "Per-item reporting"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Use the positive, deduplicated accepted handback count and associated material, utilities and disposition account for the same closed site, period and model revision and configuration."
+process_map:
+  - id: drill_order
+    name: "Contract factory conversion of a handheld electric drill"
+    inclusion: "required"
+    inclusion_condition: "One eligible customer-owned order or closed cohort of eligible orders of the same site, model revision and configuration."
+    role: "Environmental foreground and linked custody ledger."
+    quantitative_reference: "1 item of matched first accepted and physically handed-back drill conversion service"
+process_inventory:
+  - id: drill_order
+    label: "Contract factory conversion of a handheld electric drill"
+    inputs:
+      product:
+        - row_id: motor_drive_in
+          role: "Customer-owned prepared electric drill motor-drive assembly"
+          name: "Customer-owned prepared electric drill motor-drive assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace ownership and receipt of the prepared motor-drive unit issued to the order. If the actual motor and drive arrive as separate goods, preserve their distinct exchange identities in the site dataset."
+          amount:
+            expression: "Net motor-drive assembly mass received in the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - biazet-assembly-service
+            ranges: []
+        - row_id: housing_in
+          role: "Customer-owned prepared molded drill housing assembly"
+          name: "Customer-owned prepared molded drill housing assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace the separately received prepared housing article to the same order. Identify the actual material and distinguish separate gate-crossing housing parts if applicable."
+          amount:
+            expression: "Net housing assembly mass received in the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - biazet-assembly-service
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity at the assembly workshop"
+          name: "Purchased grid electricity at the assembly workshop"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual grid supply serving the eligible activities. Identify the supply region and voltage and reconcile metered disjoint intervals or loads before attribution."
+          amount:
+            expression: "Direct and physically attributed metered grid electricity divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: carton_in
+          role: "Corrugated shipping box supplied to the workshop"
+          name: "Corrugated shipping box supplied to the workshop"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when supported by receipt and issue records. Account for boxes brought with incoming material and boxes purchased for handback by their actual origin. Track reusable boxes by stock and actual transfers."
+          amount:
+            expression: "Measured net box mass entering the cohort account divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: drill_conversion_service
+          role: "Contract assembly service for an accepted customer-owned handheld electric drill"
+          name: "Contract assembly service for an accepted customer-owned handheld electric drill"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "This is the sole quantitative reference. Match first acceptance, new complete tool identity, custody handback and actual conversion fee."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-notes-2025
+            ranges: []
+        - row_id: drill_custody_out
+          role: "Accepted customer-owned complete handheld electric drill"
+          name: "Accepted customer-owned complete handheld electric drill"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual customer custody transfer once. This companion physical ledger supports mass closure. Mark the relationship to the service reference and prevent a second reference or co-product charge."
+          amount:
+            expression: "Net mass of accepted and handed-back drills in the cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc30-notes-2025
+            ranges: []
+        - row_id: motor_drive_return
+          role: "Unused customer-owned prepared electric drill motor-drive assembly"
+          name: "Unused customer-owned prepared electric drill motor-drive assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include where unused prepared units are returned to the owner in usable condition. Preserve the original lot, and separately account for rejects by their actual fate."
+          amount:
+            expression: "Net mass of evidenced usable motor-drive assemblies returned divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - kangping-ipo-2020
+            ranges: []
+        - row_id: housing_return
+          role: "Unused customer-owned prepared molded drill housing assembly"
+          name: "Unused customer-owned prepared molded drill housing assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include where unused prepared housings are returned to the owner as usable stock. Check the net weight and lot against actual returns."
+          amount:
+            expression: "Net mass of evidenced usable housing assemblies returned divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - kangping-ipo-2020
+            ranges: []
+        - row_id: carton_out
+          role: "Corrugated shipping box handed back with the drill"
+          name: "Corrugated shipping box handed back with the drill"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Account only for corrugated boxes physically transferred with accepted drills. Report disposal or return of empty cartons and each other packaging article on its own evidenced line."
+          amount:
+            expression: "Net mass of boxes transferred with accepted handbacks divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        - row_id: rejected_drill_waste
+          role: "Discarded complete handheld electric drill"
+          name: "Discarded complete handheld electric drill"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include a terminally rejected intact drill only where gate transfer as waste is documented. Keep repairable work in progress, usable returns and dismantled material fractions in their separate accounts. Where records establish an additional cross-boundary exchange, add a separately named atomic row for the actual article, consumable, utility, waste or elementary flow. Account for each separately received or transferred component, including a separately transferred battery pack if present as an accessory. Where an installed article belongs to the accepted configuration, include its measured mass in the tool's net mass without repeating it as a physical output. One shared activity record may support several distinct quantities. Document evidenced absence separately from missing evidence. The available sources supply no transferable data ranges for this route."
+          amount:
+            expression: "Net mass of discarded complete drills transferred as waste divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: shared_resources
+    applies_to: "Each disjoint shared pool"
+    rule: "Use for each disjoint utility or shared resource pool covering qualifying and other work in the measured interval. Prefer separate measurements and independently traceable issues. If a shared pool remains, define its physical causal driver with site evidence and divide by the total driver across all work actually served, including unrelated jobs. Use load-weighted logged time for a shared electrical activity only where measured load and time support the attribution. Keep sign, units, direct readings, setup, idle and test coverage auditable. Where meter and scope do not reconcile or a supported driver is absent, record unresolved coverage. Fees and tool prices do not allocate energy."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: rework_and_rejects
+    applies_to: "Associated failed work and rework"
+    rule: "Keep all eligible cohort attempts, attributable rework and verification, by lot, in the resource numerator. Use only the distinct first accepted handback count as denominator. Retain and qualify failed cohort costs where relevant, and leave normalization unresolved if the cohort has no accepted tool."
+    source_ids:
+      - jrc-ilcd-2010
+      - kangping-ipo-2020
+  - rule_id: custody_and_recovery
+    applies_to: "Physical handback, usable returns and waste"
+    rule: "The owner's drill and unused stock are physical custody outputs. Retain their quantities without co-product allocation. Record treatment or recovery by actual fate without an assumed credit. If a genuine additional commercial output is evidenced, hold this single-service profile for a separate multifunctionality decision."
+    source_ids:
+      - unsd-cpc30-notes-2025
+      - jrc-ilcd-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "drill_order"
+      flow_role: "Reference eligibility and count"
+      record_type: "Contract, material custody, paid fee and gate record"
+      raw_fields: "order and lot IDs, ownership clauses, receipts and issues by article, model revision, supply configuration, acceptance ID and time, unit or mutually exclusive lot count, physical handback and recipient, invoice allocation and matched settlement"
+      collection_method: "Join signed order records to paid conversion, first accepted units and authorized actual first physical handback. Reconcile canceled, duplicated and corrected records."
+      unit: "item"
+      frequency: "Each order, lot and gate event"
+      temporal_coverage: "From receipt through paid settlement and reconciled handback"
+      site_scope: "One assembly factory and its physical handback gate"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Signed agreement and receipt, goods-versus-service evidence, first acceptance and linked custody proof, settlement trace"
+    - protocol_id: cp_material
+      process_id: "drill_order"
+      flow_role: "Principal, supplementary and packaging articles and physical outputs"
+      record_type: "Material, weighing and custody ledger"
+      raw_fields: "lot, article, owner, disposition, quantities and units, opening and closing stocks including work in progress, gross, tare, calibrated net readings, measured constituent linkage if used"
+      collection_method: "Check calibrated or independently traceable net mass by article and state and reconcile intake, shop issue, installation in the accepted configuration and gate movements. Keep packaging, loose accessories and reusable stock separate."
+      unit: "kg"
+      frequency: "Each receipt, issue, weighing or disposition and cohort close"
+      temporal_coverage: "Same order dates or supported period closing with carryover"
+      site_scope: "Workshop stores, internal activity, release and handback gate"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Scale calibration, lot and article records, tare proof and distinct stock/disposition evidence"
+    - protocol_id: cp_electricity
+      process_id: "drill_order"
+      flow_role: "Actual purchased grid electricity"
+      record_type: "Meter, activity and verification records"
+      raw_fields: "supply region and voltage, main and submeter IDs, disjoint load/interval IDs, kWh readings, qualifying and other jobs, directly assigned kWh, driver values, setup, standby, and factory verification coverage"
+      collection_method: "Reconcile assigned direct loads and residual shared pool to the electricity account. Associate actual production, failed work and factory-verification activity with the appropriate pool or direct reading."
+      unit: "kWh"
+      frequency: "For each shift or decision interval with matching jobs and meter coverage"
+      temporal_coverage: "Measured job intervals and common shared intervals of the same cohort"
+      site_scope: "Workshop, factory verification and measured auxiliaries"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Meter identity and calibration, overlap check, supply evidence and documented driver support"
+    - protocol_id: cp_disposition
+      process_id: "drill_order"
+      flow_role: "Repairable quarantine, returns and residual fates"
+      record_type: "Nonconformance, weigh and gate-transfer ledger"
+      raw_fields: "order, articles and lots, status and disposition, authorized rework linkage, net mass, receiver, transfer date, handling destination, measured release and receiving compartment where relevant"
+      collection_method: "Identify distinct gate events and reconcile waste receipts, reusable returns and workshop residuals to actual documented fates. Recover pending stock from the closing inventory."
+      unit: "kg by measured article or waste stream"
+      frequency: "Each failed attempt, disposition or stock close"
+      temporal_coverage: "Reconciled period for included work and actual disposition"
+      site_scope: "Workshop and actual handback or waste gate"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Rework and rejection records, weigh evidence, receiver documents and actual fate, cross-check against custody ledger"
+    - protocol_id: cp_coverage
+      process_id: "drill_order"
+      flow_role: "Remaining foreground activities and releases"
+      record_type: "Coverage and environmental measurement register"
+      raw_fields: "activity and supply identifier, measured quantity and unit, period, inclusion/absence/unresolved status, boundary, receiving compartment or treatment destination, coverage and uncertainty"
+      collection_method: "Cross-check site accounts and actual activity records. Identify each material, utility and elementary exchange separately where present. Distinguish documented absence from missing or inadequate measurements."
+      unit: "Original measured exchange unit"
+      frequency: "Each cohort and any material boundary change"
+      temporal_coverage: "Matched accounting and monitoring window"
+      site_scope: "Assembly workshop, identified utilities and actual release points"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Provenance, coverage and instrument evidence, detection limits where applicable and stated omissions"
+  calculation_rules:
+    - id: unique_accepted_count
+      applies_to: "Reference conversion service"
+      rule: "N is the count of distinct eligible drills with both first acceptance and actual physical factory handback. For lot-only records require unique, mutually exclusive lot counts validated across first releases and reversals. A repeated test, rework or split handback cannot add another unit."
+      inputs:
+        - "Matched title record"
+        - "paid charge"
+        - "material receipt"
+        - "accepted new configuration"
+        - "acceptance record"
+        - "transfer record"
+      output: "Positive N of the closed cohort in item"
+      source_ids:
+        - unsd-cpc30-notes-2025
+    - id: attribute_pool
+      applies_to: "Each proved shared pool"
+      rule: "Attribute measured residual pool quantity multiplied by the qualifying measured driver divided by the positive sum of the driver for all jobs served. Close direct and allocated quantities to the complete meter or stock and record unsupported attribution as unresolved."
+      inputs:
+        - "Reconciled residual pool"
+        - "job activity"
+        - "validated driver across all served work"
+      output: "Attributable amount in the original measured unit"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: normalize_item
+      applies_to: "All inventory rows"
+      rule: "Divide reconciled attributable quantities by positive N. Retain original numerator units. If electricity is reported in MJ, convert the attributable kWh with factor 3.6 once. Keep the custody mass and count separate."
+      inputs:
+        - "Attributable direct and shared quantities"
+        - N
+        - "metered units"
+        - "recorded conversion"
+      output: "Exchange quantities per 1 item reference flow"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: reconcile_materials
+      applies_to: "Physical custody balance"
+      rule: "Opening stock plus receipts equals accepted net articles, usable returns, other documented physical exits, verified losses and closing stock including pending units. Reconcile by article and lot before balancing the whole configuration. Use traceable constituent records to assign component amounts inside accepted tools only where available. Track packaging apart from net drill mass. Compare the residual against documented weighing uncertainty and investigate discrepancies without assuming a waste fate."
+      inputs:
+        - "Net measurements"
+        - issues
+        - custody
+        - "component relationships"
+        - packaging
+        - "nonconformance record"
+        - "stock records"
+      output: "Reconciled physical mass account with an independently disclosed balance difference"
+      source_ids:
+        - kangping-ipo-2020
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: qualify_order
+      applies_to: "Each included order and lot"
+      requirement: "Match documented continuous customer title, both principal owner-stock articles, actual separate payment, complete declared drill configuration and authorized first accepted physical handback."
+      evidence: "Contract and receipt, issue and stock ledger, paid invoice and transaction, conformance and gate record"
+    - id: match_period
+      applies_to: "All recorded stocks, resources and dispositions"
+      requirement: "Match each item to the cohort, account for opening and closing balances and cross-period records, and document unmatched observations, sampling and uncertainty."
+      evidence: "Order and cohort reconciliation, dated meter interval map, material and disposition ledgers"
+    - id: disclose_gaps
+      applies_to: "Reported zero, exclusion or missing estimate"
+      requirement: "Establish absence from affirmative evidence. Mark missing data unresolved, and disclose scope, representativeness, measurement uncertainty and unverified exchange identities."
+      evidence: "Evidence register, calibration and provenance, uncertainty basis and bounded coverage report"
+validation_rules:
+  - rule_id: validate_acceptance
+    applies_to: "Each first accepted physical handback"
+    rule: "Validate the reference from title, settlement, first acceptance and actual physical handback evidence for the same complete new tool and cohort. Check both principal articles, work-in-progress and finished title, separate paid charge, configuration and the deduplicated count. Reject provider-owned goods sales, repair return, inspection-only or packing-only lots. Hold uncertain title, charges or links for review. Check that a test repeat, amended acceptance record or physical split shipment contributes at most one unit per unique accepted drill."
+    source_ids:
+      - unsd-cpc30-notes-2025
+      - biazet-customs-ownership
+  - rule_id: validate_resources
+    applies_to: "Unit and meter coverage"
+    rule: "Check a single positive N and same-cohort ratios, consistent units, full meter and driver coverage and no overlap between direct and shared quantities. Report unresolved results when evidence is incomplete or materially inconsistent."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: validate_material_closure
+    applies_to: "Physical balance and fate"
+    rule: "Verify disjoint net stock, incoming and outgoing amounts, pending units, rework, returns and recorded waste. Check calibrated tare, actual packaging and whether discrepancies exceed the documented uncertainty. Confirm actual receiver fate and distinguish custody from a modeled co-product."
+    source_ids:
+      - kangping-ipo-2020
+      - jrc-ilcd-2010
+  - rule_id: validate_completeness
+    applies_to: "Dataset completion and use"
+    rule: "Disclose checks performed, omissions and material evidence gaps. A dataset with disputed eligibility, unresolved material balances, unsupported pool attribution or unidentified required flows remains incomplete for native or linked-study use."
+    source_ids:
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "Site-specific unit-process foreground for a paid conversion service with a separate physical custody account."
+  downstream_use: "Link an eligible owner-held drill study to the assembly service and trace compatible upstream components and downstream activities separately."
+  allowed_use: "Attributional environmental accounting for evidenced new standard non-impact hand-drill orders with matched fee, title, acceptance and handback."
+  excluded_use: "Other drill configurations pooled without subdivision, provider-owned goods, sector-average drill manufacture, full product life cycle, conformity certification, engineering or operating instructions."
+  required_metadata: "Declared site and time, qualified order, model revision and power configuration, accepted count, ownership and paid settlement provenance, acceptance and handback supporting evidence."
+  required_quality_disclosure: "Coverage, disjoint meter attribution and driver, material balance and closures, included retries, receipts and fate, measured uncertainty and unresolved identity or linked-activity gaps."
+  update_trigger: "New owner arrangement, source route, power configuration, test or acceptance gate, site, meter attribution, dispositions or measurement coverage that materially changes the account."
+data_sources:
+  - id: "unsd-cpc30-notes-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 232, 473, 483"
+    used_for: "Division 88 ownership and service fee boundary, subclass 88768, and subclass 44232 for the physical tool"
+  - id: "unsd-isic4-2818"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Revision 4 class 2818](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2818)"
+    used_for: "Activity class includes powered hand drills"
+  - id: "wco-hs2022-ch84"
+    type: "official_guidance"
+    reference: "[World Customs Organization, HS 2022 Chapter 84](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1684_2022e.pdf?la=en), 8467.21"
+    used_for: "Exact drill subheading under tools with a self-contained electric motor, as physical goods context"
+  - id: "biazet-power-tools"
+    type: "extension_guidance"
+    reference: "[Biazet, Power Tools](https://www.biazet.pl/en/elektronarzedzia/)"
+    used_for: "Listed drill implementations and power-tool activity, with illustrative examples and no order-level title evidence"
+  - id: "biazet-assembly-service"
+    type: "extension_guidance"
+    reference: "[Biazet, Usługa montażu](https://www.biazet.pl/usluga-montazu/)"
+    used_for: "Full assembly and verification service offer using customer parts, contrasted with turnkey or mixed supply"
+  - id: "biazet-customs-ownership"
+    type: "extension_guidance"
+    reference: "[Biazet, Customs Services](https://www.biazet.pl/en/uslugi-celne/)"
+    used_for: "Standard provider title through goods sale and possible variation by contract"
+  - id: "manufacturing-partners-assembly"
+    type: "extension_guidance"
+    reference: "[Manufacturing Partners, Electromechanical Assembly](https://manufacturing.partners/en/electromechanical-assembly/)"
+    used_for: "Independent commercial offer of complete electromechanical assembly and testing from supplied customer parts, without a specific drill order"
+  - id: "fumax-power-tool-supply"
+    type: "extension_guidance"
+    reference: "[Fumax, Customer-Supplied Components in EMS Manufacturing](https://fumaxtech.com/customer-supplied-components-ems/)"
+    used_for: "Actual hybrid customer supply for power tools, without a qualifying drill title and fee chain"
+  - id: "kangping-ipo-2020"
+    type: "literature"
+    reference: "[Kangping Technology (Suzhou) Co., Ltd., IPO prospectus](https://disc.static.szse.cn/disc/disk02/finalpage/2020-10-30/31730ac8-9e4d-4747-a3ee-5160394ad690.PDF), p. 1-1-102"
+    used_for: "Actual fee-paid consigned processing at part level, with issue, inspection and closure records"
+  - id: "jrc-ilcd-2010"
+    type: "handbook"
+    reference: "[European Commission JRC, ILCD Handbook General Guide for Life Cycle Assessment, Detailed Guidance](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf), sections 7.4–7.9"
+    used_for: "Subdivision, physically supported attribution, foreground collection and inventory reconciliation principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:abc7b4625cbe0bb9e2cd1db9603d65665bdeaf4fab4c007637e958d8b143a596"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7665"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7665
+          line: 60
+          column: 1
+        end:
+          offset: 10926
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable receipt of new customer-owned prepared motor-drive and housing articles at the assembly factory under the paid conversion order. |\n| starting_condition_role | Receipt opens the foreground custody ledger. The upstream supply of those articles remains a separate background interface. |\n| product_classification_scope | Fee-paid factory conversion of owner-held principal parts into a new complete ordinary non-impact handheld electric drill with integrated electric motor, through first accepted physical factory handback. |\n| recursive_input_rule | Treat in-shop transfers and eligible rework of the same order as internal. A separately contracted conversion stage requires a non-overlapping boundary and linked scope evidence. |\n| upstream_dataset_requirement | Keep principal-stock and other purchased goods quantities, inbound freight and background supply linkable from the actual boundary. In a linked product study count each upstream supply or treatment once. |\n| disclosure | Record owner and order basis, date and site span, model revision and actual power arrangement, acceptance and handback evidence, record exclusions, uncertain material fates and background interface coverage. |\n\n### Eligibility and ownership\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_order` | Same conversion order and lot | Apply when the same closed order and lot have records of title to both principal articles, work in progress and the complete drill, a separately paid conversion fee, complete new drill classification and first accepted physical handback. Use signed order terms and consistent issue, acceptance, settlement and custody records to establish those facts. An eligible mixed supply order may include separately recorded incidental shop purchases if the customer still supplies both principal articles and always owns the completed tool. Where the provider owns the completed article pending a goods sale, exclude the order. Where the title, fee or handback facts are uncertain, treat eligibility as unresolved. | `unsd-cpc30-notes-2025`, `biazet-assembly-service`, `biazet-customs-ownership`, `wco-hs2022-ch84` |\n| `gate_to_gate` | Recorded factory activities | Include receipt and internal handling, assembly activity, recorded inspection and factory verification, attributable setup and idle, same-order rework, and recorded handback materials and other outputs through the factory gate. Exclude upstream part manufacture, transport outside that gate, field work, installation and consumption in use from the foreground. Link separately modelled logistics and upstream supply where the goal requires them. | `biazet-power-tools`, `biazet-assembly-service`, `jrc-ilcd-2010` |\n| `actual_fates` | Gate-crossing materials | Record usable returns, finished goods custody, rejects and collected residual streams according to measured state and actual destination. Keep in-shop rework and quarantine inventory internal until final disposition. Link downstream treatment separately from the workshop and record emissions only at their actual release boundary. | `kangping-ipo-2020`, `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 63
+          text: "# Contract assembly of customer-owned handheld electric drills"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7665
+              line: 60
+              column: 1
+            end:
+              offset: 7686
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18995"
+      family: "allocation"
+      span:
+        start:
+          offset: 18995
+          line: 243
+          column: 1
+        end:
+          offset: 20759
+          line: 253
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n### Shop utilities and shared resources\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `shared_resources` | Each disjoint shared pool | Use for each disjoint utility or shared resource pool covering qualifying and other work in the measured interval. Prefer separate measurements and independently traceable issues. If a shared pool remains, define its physical causal driver with site evidence and divide by the total driver across all work actually served, including unrelated jobs. Use load-weighted logged time for a shared electrical activity only where measured load and time support the attribution. Keep sign, units, direct readings, setup, idle and test coverage auditable. Where meter and scope do not reconcile or a supported driver is absent, record unresolved coverage. Fees and tool prices do not allocate energy. | `jrc-ilcd-2010` |\n| `rework_and_rejects` | Associated failed work and rework | Keep all eligible cohort attempts, attributable rework and verification, by lot, in the resource numerator. Use only the distinct first accepted handback count as denominator. Retain and qualify failed cohort costs where relevant, and leave normalization unresolved if the cohort has no accepted tool. | `jrc-ilcd-2010`, `kangping-ipo-2020` |\n| `custody_and_recovery` | Physical handback, usable returns and waste | The owner's drill and unused stock are physical custody outputs. Retain their quantities without co-product allocation. Record treatment or recovery by actual fate without an assumed credit. If a genuine additional commercial output is evidenced, hold this single-service profile for a separate multifunctionality decision. | `unsd-cpc30-notes-2025`, `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 63
+          text: "# Contract assembly of customer-owned handheld electric drills"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18995
+              line: 243
+              column: 1
+            end:
+              offset: 19035
+              line: 243
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29060"
+      family: "validation"
+      span:
+        start:
+          offset: 29060
+          line: 284
+          column: 1
+        end:
+          offset: 30876
+          line: 295
+          column: 1
+      markdown: "## 9. Validation Rules\n\n### First qualifying handback\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_acceptance` | Each first accepted physical handback | Validate the reference from title, settlement, first acceptance and actual physical handback evidence for the same complete new tool and cohort. Check both principal articles, work-in-progress and finished title, separate paid charge, configuration and the deduplicated count. Reject provider-owned goods sales, repair return, inspection-only or packing-only lots. Hold uncertain title, charges or links for review. Check that a test repeat, amended acceptance record or physical split shipment contributes at most one unit per unique accepted drill. | `unsd-cpc30-notes-2025`, `biazet-customs-ownership` |\n| `validate_resources` | Unit and meter coverage | Check a single positive N and same-cohort ratios, consistent units, full meter and driver coverage and no overlap between direct and shared quantities. Report unresolved results when evidence is incomplete or materially inconsistent. | `jrc-ilcd-2010` |\n| `validate_material_closure` | Physical balance and fate | Verify disjoint net stock, incoming and outgoing amounts, pending units, rework, returns and recorded waste. Check calibrated tare, actual packaging and whether discrepancies exceed the documented uncertainty. Confirm actual receiver fate and distinguish custody from a modeled co-product. | `kangping-ipo-2020`, `jrc-ilcd-2010` |\n| `validate_completeness` | Dataset completion and use | Disclose checks performed, omissions and material evidence gaps. A dataset with disputed eligibility, unresolved material balances, unsupported pool attribution or unidentified required flows remains incomplete for native or linked-study use. | `jrc-ilcd-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 278
+              line: 8
+              column: 63
+          text: "# Contract assembly of customer-owned handheld electric drills"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29060
+              line: 284
+              column: 1
+            end:
+              offset: 29082
+              line: 284
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_order"
+      identity_kind: "explicit"
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 9085
+          line: 77
+          column: 1
+        end:
+          offset: 9942
+          line: 77
+          column: 858
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "gate_to_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 9943
+          line: 78
+          column: 1
+        end:
+          offset: 10506
+          line: 78
+          column: 564
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "actual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 10507
+          line: 79
+          column: 1
+        end:
+          offset: 10924
+          line: 79
+          column: 418
+    - pointer: "/allocation_rules/0"
+      rule_id: "shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_18995"
+      source_span:
+        start:
+          offset: 19149
+          line: 249
+          column: 1
+        end:
+          offset: 19911
+          line: 249
+          column: 763
+    - pointer: "/allocation_rules/1"
+      rule_id: "rework_and_rejects"
+      identity_kind: "explicit"
+      unit_id: "normative_18995"
+      source_span:
+        start:
+          offset: 19912
+          line: 250
+          column: 1
+        end:
+          offset: 20315
+          line: 250
+          column: 404
+    - pointer: "/allocation_rules/2"
+      rule_id: "custody_and_recovery"
+      identity_kind: "explicit"
+      unit_id: "normative_18995"
+      source_span:
+        start:
+          offset: 20316
+          line: 251
+          column: 1
+        end:
+          offset: 20757
+          line: 251
+          column: 442
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_29060"
+      source_span:
+        start:
+          offset: 29186
+          line: 290
+          column: 1
+        end:
+          offset: 29858
+          line: 290
+          column: 673
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_29060"
+      source_span:
+        start:
+          offset: 29859
+          line: 291
+          column: 1
+        end:
+          offset: 30163
+          line: 291
+          column: 305
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_material_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_29060"
+      source_span:
+        start:
+          offset: 30164
+          line: 292
+          column: 1
+        end:
+          offset: 30554
+          line: 292
+          column: 391
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_completeness"
+      identity_kind: "explicit"
+      unit_id: "normative_29060"
+      source_span:
+        start:
+          offset: 30555
+          line: 293
+          column: 1
+        end:
+          offset: 30874
+          line: 293
+          column: 320
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 7665
+          line: 60
+          column: 1
+        end:
+          offset: 7686
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7665"
+      source_span:
+        start:
+          offset: 7714
+          line: 64
+          column: 1
+        end:
+          offset: 8981
+          line: 71
+          column: 225
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18995"
+      source_span:
+        start:
+          offset: 18995
+          line: 243
+          column: 1
+        end:
+          offset: 19035
+          line: 243
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29060"
+      source_span:
+        start:
+          offset: 29060
+          line: 284
+          column: 1
+        end:
+          offset: 29082
+          line: 284
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:abc7b4625cbe0bb9e2cd1db9603d65665bdeaf4fab4c007637e958d8b143a596"
+  generated_content_sha256: "sha256:0d470890132440a4698dc3935c9a00d73d85c4a66561e347ee6df411350d9f52"

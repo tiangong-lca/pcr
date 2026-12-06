@@ -1,10 +1,1284 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88165"
-  title: "Cocoa, chocolate and sugar confectionery manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.cocoa-chocolate-and-sugar-confectionery-manufacturing-services"
+  classification_refs: "CPC 3.0 88165, Cocoa, chocolate and sugar confectionery manufacturing services, narrower route under the Division 88 ownership and service-fee test. See the canonical classification mapping for the applicable acceptance decision."
+  covered_products: "Paid service producing one customer-traceable lot of unsweetened, non-alkalized and non-defatted cocoa mass from that customer's eligible dried whole beans"
+  excluded_products: "Upstream cultivation and post-harvest conditioning, provider-owned goods, purchased nib processing, pressed cocoa products, formulated chocolate and standalone testing or packaging"
+  representative_product: "Toll cocoa-mass processing service quantified by net accepted cocoa mass at first release"
+  production_route: "Receipt and lot segregation, cleaning and recorded order of roasting and shell separation, nib grinding and any required refining, release testing, conditioning and net weighing"
+  market_state: "Separately charged processing service and customer-owned bulk cocoa mass in the documented liquid or solid release state"
+functional_unit:
+  what: "Convert eligible customer-owned beans into traceable unsweetened cocoa mass meeting the customer's release specification"
+  how_much: "Service for 1 kg net accepted cocoa mass as released"
+  how_well: "Batch-specific acceptance of cocoa-only composition, reported native cocoa-butter fraction and basis, moisture, particle fineness with test method, and physical state at release"
+  how_long_or_cycle: "A completed lot or matched completed release cohort, including its processing attempts, carried stock and support operations from intake to first accepted net-weighed release"
+  reference_flow_link: "cocoa_toll_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_custody
+      applies_to: "Eligibility and release"
+      rule: "Verify the executed charge for the conversion and continuous customer title to beans and finished mass. Match IDs through intake, production and first accepted weighed release. Keep the service amount and underlying goods transfers as separate exchanges."
+      source_ids:
+        - unsd-cpc3-2025
+        - moka-origins-toll-grinding
+        - cbi-cocoa-processing-2018
+    - rule_id: boundary_operations
+      applies_to: "Covered cocoa line"
+      rule: "Include on-site segregated holding, bean cleaning, roasting and shell separation in the order used, grinding and refining, release sampling, necessary conditioning and temporary holding, loading or bulk containment for first release, and attributable setup, shutdown and cleaning. Use the site route and releases as evidence for included activities."
+      source_ids:
+        - pronatec-cocoa-mass
+        - codex-cxs141
+        - jrc-fdm-bref-2019
+    - rule_id: boundary_external
+      applies_to: "Excluded operations"
+      rule: "Exclude beans' field/post-harvest preparation and pre-gate freight, later distribution and chocolate production, independent tests and packing services, and routes that buy or take ownership of the beans or sell their own mass. Link the customer's upstream bean and transport datasets through the goods system when modelling the full product."
+      source_ids:
+        - unsd-cpc3-2025
+        - unsd-isic4-1073
+        - cbi-cocoa-processing-2018
+    - rule_id: boundary_residuals
+      applies_to: "Residuals and direct releases"
+      rule: "At each actual exit, record ownership, quantity and fate of shell, fines, rejects, cleaning effluent and directly released pollutants where applicable. Distinguish off-site waste transfers from elementary emissions to the environment and attach the attributable treatment once. Attribute on-site combustion only to the site that actually burns the fuel."
+      source_ids:
+        - jrc-fdm-bref-2019
+boundary_abstraction:
+  declared_starting_condition: "Adequately dried whole cocoa beans accepted into processing custody at the declared site, with known customer ownership, intake condition and lot ID"
+  starting_condition_role: "Physical custody receipt of customer material for external processing"
+  product_classification_scope: "Fee-based conversion of the customer's existing beans to the customer's own cocoa mass through first accepted weighed release"
+  recursive_input_rule: "Preserve incoming beans and outgoing cocoa mass as customer material exchanges. Track recirculated nibs and mass by lot inside the service boundary and prevent a recursive service input."
+  upstream_dataset_requirement: "Link provider electricity, purchased heat, fuel, water, bulk containment consumables and applicable residue treatment once. The customer goods system separately links bean production, prior fermentation and drying, and externally arranged transport once."
+  disclosure: "Declare equipment and operation sequence, site gates, owner and fee evidence, lots and cohort cutoffs, energy sources, release state, stock, direct emissions, residual ownership and treatment, shared load mapping and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll conversion service for customer-owned cocoa beans into unsweetened cocoa mass"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "processing site and dated cohort"
+    - "owner and bean lot identifiers with origin and intake dryness acceptance"
+    - "executed title and service fee evidence"
+    - "production route and release lot identifier"
+    - "cocoa-only composition and native cocoa-butter fraction with reporting basis"
+    - "intake and release moisture with method and basis"
+    - "release particle fineness with method and units"
+    - "liquid or solid release state and weighing temperature when relevant"
+    - "calibrated net weighing and first signed acceptance"
+    - "rework and residual ownership and disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "Toll service"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Measure positive net as-released mass by calibrated transfer scale or traceable gross minus actual tare. Exclude the container, liner and pallet, unreleased product and repeat release entries. Preserve original weights, unit, scale and release event."
+  - id: mass_state_basis
+    applies_to: "Beans, cocoa mass and cocoa residuals"
+    required_property_ref:
+      name: "Mass and mass fraction"
+      uuid: ""
+    required_unit: "kg and % by mass"
+    rule: "Report each stock and transfer in its as-handled state and retain matrix, sampling, moisture method and wet or dry basis. Use comparable dry solids for a cocoa material reconciliation when moisture differs. The service denominator remains the as-released mass."
+  - id: energy_basis
+    applies_to: "Electricity and thermal supply"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ by carrier"
+    rule: "Preserve original meter units and reconcile to invoices. Convert kWh to MJ only as a stated conversion of 3.6 MJ per kWh. Convert fuel volume using documented metering conditions and heating value for the actual fuel and state the value basis. For steam use metered net heat or matched mass and delivered-minus-return enthalpy. Keep electricity, purchased steam and combusted fuel separate."
+process_map:
+  - id: cocoa_conversion
+    name: "Custody receipt, bean conversion and accepted release"
+    inclusion: "required"
+    inclusion_condition: "All covered lots from intake to first accepted release and their attributable processing attempts"
+    role: "Physical transfers, lot conversion, utilities and service performance"
+    quantitative_reference: "1 kg reference flow"
+  - id: line_support
+    name: "Line cleaning and wastewater handling"
+    inclusion: "required"
+    inclusion_condition: "Cleaning and associated waste handling that serve the cohort. Document dry cleaning and whether wet work occurs."
+    role: "Segregated support burdens and actual routes"
+    quantitative_reference: "1 kg reference flow"
+process_inventory:
+  - id: cocoa_conversion
+    label: "Custody receipt, bean conversion and accepted release"
+    inputs:
+      product:
+        - row_id: dried_cocoa_beans
+          role: "Customer-owned dried whole cocoa beans"
+          name: "Customer-owned dried whole cocoa beans"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the admitted bean lot in its actual intake state and match its custody and moisture record."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - moka-origins-toll-grinding
+                - pronatec-cocoa-mass
+            ranges: []
+        - row_id: conversion_electricity
+          role: "Low-voltage electricity for conversion"
+          name: "Low-voltage electricity for conversion"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured or causally attributed low-voltage draw serving the recorded line. If the supply specification differs, select the appropriate distinct electricity exchange."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: roaster_natural_gas
+          role: "Natural gas supplied to site"
+          name: "Natural gas supplied to site"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "If site gas serves the cohort through a roaster, boiler or thermal oxidizer, account for the upstream supply of gas actually burned plus evidenced attributable non-combustion losses. Record the losses and their fate separately. Leave unused stock, returns and gas used by other customers outside this amount. Link supply once and account for the site's direct combustion separately. Purchased steam carries off-site generation through its supplier dataset, while site-generated steam is an internal transfer."
+          amount:
+            expression: "Divide the documented cohort gas supply energy in MJ by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gas_combustion
+              source_ids:
+                - jrc-fdm-bref-2019
+                - ipcc-2006-stationary-combustion
+            ranges: []
+        - row_id: supplied_steam
+          role: "Purchased process steam"
+          name: "Purchased process steam"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "When used, record purchased steam serving the cohort from documented net energy delivered. Site-produced steam is an internal transfer."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: bulk_pe_liner
+          role: "Polyethylene bulk container liner"
+          name: "Polyethylene bulk container liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If this material is used for the first release, record the measured or evidenced issued mass separately from container tare. Use a separate specific row where the actual material differs."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: cocoa_toll_service
+          role: "Toll conversion service for customer-owned cocoa beans into unsweetened cocoa mass"
+          name: "Toll conversion service for customer-owned cocoa beans into unsweetened cocoa mass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count the agreed transformation at the first documented accepted net-weighed release. This is the single quantitative reference."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-2025
+                - moka-origins-toll-grinding
+                - pronatec-cocoa-mass
+            ranges: []
+        - row_id: returned_cocoa_mass
+          role: "Customer-owned unsweetened unpressed cocoa mass"
+          name: "Customer-owned unsweetened unpressed cocoa mass"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the same accepted net quantity as a physical return under continuous customer title, without a second reference or ordinary joint-product credit."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - codex-cxs141
+                - pronatec-cocoa-mass
+            ranges: []
+        - row_id: useful_cocoa_shell
+          role: "Separated cocoa bean shell accepted as a useful output"
+          name: "Separated cocoa bean shell accepted as a useful output"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately weighed shell transfer with documented owner and positively evidenced useful destination. Use the waste route for documented discards."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: useful_cocoa_fines
+          role: "Recovered cocoa nib fines accepted as a useful output"
+          name: "Recovered cocoa nib fines accepted as a useful output"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separately identified nib fines that exit for a documented useful destination. Keep internal rework in stock records and document ownership at separation and transfer."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        - row_id: discarded_cocoa_shell
+          role: "Discarded cocoa bean shell"
+          name: "Discarded cocoa bean shell"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh shells sent for waste management and document ownership, receiving entity and ultimate treatment. Separate waste shell from any useful shell transfers."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_cocoa_fines
+          role: "Discarded cocoa nib fines"
+          name: "Discarded cocoa nib fines"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure nib fines sent to waste treatment. Keep their quantity, owner and treatment distinct from shell waste, saleable fines and internal rework."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: discarded_offspec_mass
+          role: "Discarded off-specification cocoa mass"
+          name: "Discarded off-specification cocoa mass"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record nonconforming cocoa mass routed to treatment at terminal exit. Track retained mass, samples and all rejects and rework in the lot ledger. Add the specific physical exchange if unprocessed rejected beans leave custody."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - pronatec-cocoa-mass
+            ranges: []
+      elementary:
+        - row_id: onsite_fossil_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify CO₂ from the fossil-carbon fraction of gas burned by installed stationary equipment that serves the cohort. A mixed roaster or oxidizer stack may also carry cocoa-derived CO₂. Use an evidenced carbon-origin split before assigning the mixed outlet result to this fossil flow."
+          amount:
+            expression: "Divide the fossil share of emitted CO₂ in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gas_combustion
+              source_ids:
+                - ipcc-2006-stationary-combustion
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: onsite_biogenic_co2
+          role: "Biogenic carbon dioxide to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for combustion CO₂ only if the delivered fuel's biogenic carbon fraction is physically evidenced. Record that fraction separately from fossil CO₂. For a mixed outlet with evidenced cocoa-derived CO₂, identify its process contribution separately before combining non-overlapping masses in the matching elementary flow."
+          amount:
+            expression: "Divide the independently supported biogenic share of emitted CO₂ in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_direct_release
+              source_ids:
+                - ipcc-2006-stationary-combustion
+                - pa-dep-blommer-cocoa-roast-ract
+            ranges: []
+        - row_id: onsite_combustion_methane
+          role: "Methane to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify methane in actual exhaust from installed gas combustion, including attributable startup and shutdown where relevant. Track separately any methane in documented on-site gas leakage or unburned purges released to air, using the measured loss and the gas composition. Check each outlet and interval for overlap before reporting both contributions under the appropriate native methane identity."
+          amount:
+            expression: "Divide attributed methane mass measured or calculated for the applicable source in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gas_combustion
+              source_ids:
+                - ipcc-2006-stationary-combustion
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: onsite_combustion_nitrous_oxide
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify nitrous oxide from actual stationary gas combustion. Match any factor to the installed equipment and controls, including burner design and relevant duty. Record the species mass in kg."
+          amount:
+            expression: "Divide attributed nitrous oxide mass in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_gas_combustion
+              source_ids:
+                - ipcc-2006-stationary-combustion
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: onsite_carbon_monoxide
+          role: "Carbon monoxide to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "When material, quantify carbon monoxide using representative outlet monitoring or a compatible factor for the combustion equipment, control configuration and actual duty. Include a separately supported roast contribution only if the chosen mass basis leaves it uncovered."
+          amount:
+            expression: "Divide attributed carbon monoxide mass in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_direct_release
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: onsite_nitric_oxide
+          role: "Nitric oxide to air"
+          name: "Nitric oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report nitric oxide when material and supported by actual outlet speciation or a transferable species-specific factor for the installed source. A total NOₓ result expressed as NO₂ equivalent provides no nitric oxide mass by itself."
+          amount:
+            expression: "Divide attributed mass of nitric oxide in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_direct_release
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: onsite_nitrogen_dioxide
+          role: "Nitrogen dioxide to air"
+          name: "Nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report nitrogen dioxide when material and supported by actual outlet speciation or a transferable species-specific factor for the installed source. Retain any separate total NOₓ result as supporting evidence without converting it to this species mass."
+          amount:
+            expression: "Divide attributed mass of nitrogen dioxide in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_direct_release
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: roast_acetic_acid
+          role: "Acetic acid to air"
+          name: "Acetic acid to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Cocoa heating can release acetic acid. Use a representative acetic-acid result from the actual discharge downstream of controls, including any separately documented bypass, or a compound-specific factor demonstrably compatible with that roast configuration and outlet. Bean acid content, pre-control observations and total volatile organic compounds (VOC) provide no acetic acid discharge mass."
+          amount:
+            expression: "Divide attributed mass of acetic acid emitted in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_direct_release
+              source_ids:
+                - pa-dep-blommer-cocoa-roast-ract
+            ranges: []
+        - row_id: process_pm10
+          role: "Particulate matter with aerodynamic diameter at most 10 µm released to air"
+          name: "Particulate matter with aerodynamic diameter at most 10 µm released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record this size fraction from representative monitoring or a compatible calculation at the actual outlet. Include any material combustion contribution only on a common particle-size and filterable or condensable basis. For a combined outlet measured as PM₁₀, use its measured mass once or sum only demonstrated non-overlapping contributions. Collected dust remains a physical residue."
+          amount:
+            expression: "Divide the supported, non-overlapping PM₁₀ mass in kg by the matched positive net kg of accepted cocoa mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_direct_release
+              source_ids:
+                - jrc-fdm-bref-2019
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+  - id: line_support
+    label: "Line cleaning and wastewater handling"
+    inputs:
+      product:
+        - row_id: cleaning_electricity
+          role: "Low-voltage electricity for line cleaning"
+          name: "Low-voltage electricity for line cleaning"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Take the separately measured or apportioned draw of cleanup equipment serving the cohort. Exclude electricity already assigned to conversion or treatment."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: cleaning_water
+          role: "Treated municipal supply water"
+          name: "Treated municipal supply water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "If municipal water is used for wet cleaning, record metered or attributable intake. Record any different actual supply as its own atomic flow."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cleaning_wastewater
+          role: "Cocoa-line cleaning wastewater transferred for treatment"
+          name: "Cocoa-line cleaning wastewater transferred for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "When a collected stream crosses the treatment boundary, document measured or defensibly determined volume and receiving wastewater treatment. For on-site treatment, model the actual linked treatment and direct discharge separately."
+          amount:
+            expression: "Measured or documented cohort amount"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_subdivision
+    applies_to: "Dedicated and shared operation"
+    rule: "Subdivide by site, meter, line and lot first. Allocate an indivisible shared load using a documented causal driver such as run time weighted by measured load or measured utility duty, with all jobs using that load represented. Allocate cohort support once. Reconcile shares to the parent meter and report a sensitivity check if the driver materially affects results."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: allocation_service_transfer
+    applies_to: "Service and returned goods"
+    rule: "Assign attributable provider burdens to the service. Record customer bean and cocoa-mass custody quantities separately so the customer's product model can compose bean production and purchased service once. Exclude the cocoa mass's market value and the processing fee as allocation drivers for the physical service/material pair."
+    source_ids:
+      - unsd-cpc3-2025
+      - moka-origins-toll-grinding
+  - rule_id: allocation_rework
+    applies_to: "Holds, rejects and rework"
+    rule: "Assign attempted processing, testing, transport within the site and residue treatment to the originating jobs. Retain rework in the same lot genealogy, carry its mass and attributable burdens through stock cutoffs, and count released mass once. Attribute permanently failed lots to the supported campaign only when their causal link is documented. A stand-alone zero-acceptance cohort has no normalizable service output."
+    source_ids: []
+  - rule_id: allocation_residuals
+    applies_to: "Separated shells and fines"
+    rule: "A residual's transfer to an owner or handler supplies custody evidence. Require documented useful output specification, actual destination and either verified acceptance as a useful product or another observed use before treating it as a joint product. Apply subdivision first, then an evidenced physical or other causal relationship for genuine joint production, disclose residual treatment and test sensitivity to alternatives. No default substitution or avoided-product credit applies."
+    source_ids:
+      - jrc-fdm-bref-2019
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "cocoa_conversion"
+      flow_role: "Customer beans and candidate service"
+      record_type: "Executed order, fee and intake ledger"
+      raw_fields: "site, customer, contract ID, bean lot, origin, title clause, moisture, receipt event and time, gross, tare, net, service charge and settlement ID"
+      collection_method: "Cross-check order, settlement record and custody transfer against batch issue documents"
+      unit: "kg, currency"
+      frequency: "Each intake and charge or correction"
+      temporal_coverage: "From first intake through settlement for each matched cohort"
+      site_scope: "Declared processor site and same customer for each lot"
+      aggregation_rule: "Sum unique physical receipt events by lot. Verify the charged service separately."
+      quality_evidence: "Executed contract, actual fee record, lot receipt and calibrated scale record"
+    - protocol_id: cp_release
+      process_id: "cocoa_conversion"
+      flow_role: "Accepted cocoa mass and service denominator"
+      record_type: "QA release and weigh docket"
+      raw_fields: "lot genealogy, composition and cocoa-butter basis, moisture and method, fineness and method, physical state, temperature as applicable, gross and tare or net transfer, event time, acceptance status and approver"
+      collection_method: "Match signed or auditable electronic first acceptance with calibrated net transfer by batch and sublot"
+      unit: "kg, % by mass, specification test unit, °C as applicable"
+      frequency: "Each candidate release and reversal"
+      temporal_coverage: "Cohort's lot intake through uniquely accepted release events, including later records needed to close the cohort"
+      site_scope: "Processor gate"
+      aggregation_rule: "Sum positive net accepted releases once after netting corrections."
+      quality_evidence: "Scale calibration, sample lineage, specification, test results and signed release with change history"
+    - protocol_id: cp_stock
+      process_id: "cocoa_conversion"
+      flow_role: "Cocoa material and burden carry"
+      record_type: "Batch and inventory ledger"
+      raw_fields: "lot, timestamp, cutoff, opening and closing mass by material state, intake, transfers, rework, reject, measured moisture, processing time and linked burdens"
+      collection_method: "Trace lots through equipment logs, stock counts and split or merge records"
+      unit: "kg, % by mass, h"
+      frequency: "Each material movement and cohort cutoff"
+      temporal_coverage: "Covers inventory at both cutoffs and the same intake-to-release cohort"
+      site_scope: "Same custody and production perimeter"
+      aggregation_rule: "Reconcile material and burdens by lot. Deduplicate internal transfers and retain carry across adjacent periods."
+      quality_evidence: "Inventory counts and mass-method basis, genealogy and meter-to-run crosswalk"
+    - protocol_id: cp_utilities
+      process_id: "cocoa_conversion"
+      flow_role: "Energy by carrier"
+      record_type: "Meter, operating log, fuel or heat invoice"
+      raw_fields: "meter ID, carrier, interval, start and end readings, units, run and lot IDs, conditioning and idle times, heating value or steam enthalpy, shared users and their driver values"
+      collection_method: "Reconcile dedicated meters to site supply and separate metered or apportioned shared loads by carrier and stage"
+      unit: "kWh, MJ and invoice units"
+      frequency: "Each run and utility interval"
+      temporal_coverage: "Same cohort and attributable startup, shutdown and hold windows, including prior carried work"
+      site_scope: "Production equipment and shared services used by the line"
+      aggregation_rule: "Sum by actual carrier and allocate shared loads using the documented causal driver."
+      quality_evidence: "Meter calibration, supplier invoice, heat conversion evidence and reconciled share ledger"
+    - protocol_id: cp_support
+      process_id: "line_support"
+      flow_role: "Cleaning supplies and effluent"
+      record_type: "Cleaning log, utility record and wastewater transfer or discharge record"
+      raw_fields: "cleaning cycle, lot link, meter IDs and readings, water source, electrical load, specific cleaning agent and amount, effluent volume or mass, route and treatment custody, verified discharge species and compartment when applicable"
+      collection_method: "Join each dry or wet cycle to beneficiaries and reconcile metering and treatment records"
+      unit: "kWh, m3, kg"
+      frequency: "Per cycle and effluent transfer or measurement interval"
+      temporal_coverage: "Attributable setup, changeover, shutdown and treatment for the same cohort"
+      site_scope: "Processing line and identified treatment boundary"
+      aggregation_rule: "Aggregate by cycle, actual substance and destination. Assign only the attributable support load."
+      quality_evidence: "Sanitation record, readings and actual manifests or discharge monitoring"
+    - protocol_id: cp_residuals
+      process_id: "cocoa_conversion"
+      flow_role: "Separated shells, fines and off-specification materials"
+      record_type: "Weigh ticket, disposition register and waste or product receipt"
+      raw_fields: "parent lot, separate material identity, wet or dry basis, moisture, mass, owner, first transfer, carrier, receiving entity, end destination and reason for classification"
+      collection_method: "Weigh segregated material and match retained stock, internal rework or external routing to signed disposition evidence"
+      unit: "kg and % by mass"
+      frequency: "Each segregation or transfer"
+      temporal_coverage: "Same cohort, including retained residual stock at both cutoffs"
+      site_scope: "Site separation and verified downstream receiver"
+      aggregation_rule: "Group by material, lot and fate. Distinguish retained stock from transfers and count a terminal transfer once."
+      quality_evidence: "Calibrated weights, contracts, transfer receipts and downstream disposition evidence"
+    - protocol_id: cp_gas_combustion
+      process_id: "cocoa_conversion"
+      flow_role: "Actual stationary gas supply, firing and losses"
+      record_type: "Burner meter and operating log, fuel specification, invoice, loss and outlet records"
+      raw_fields: "burner and outlet ID, direct or indirect firing, boiler or oxidizer service, controls including bypass, fuel grade and composition, carbon origin, meter ID, meter location and interval, evidenced active firing time or state, downstream unburned purge, fuel bypass and unused return quantities and destinations, volume temperature and pressure or energy basis, higher or lower heating value, stock and transfers where applicable, burned quantity, evidenced loss quantity and fate, lot and run IDs, shared-service driver"
+      collection_method: "Reconcile supply to evidenced active firing and actual losses for the matched cohort. Match meter intervals to burner operating records and verify downstream gas paths. Compare site monitoring to applicable stationary factors by unit, fuel, technology, duty and control. Track service allocations between users and map gas-fired equipment to its actual exhaust outlets."
+      unit: "MJ, standard m3, kg by substance"
+      frequency: "Each meter interval and associated operating state"
+      temporal_coverage: "Same processing cohort including attributable startup, idle, shutdown and prior carried work"
+      site_scope: "Installed gas-fired roaster, boiler or oxidizer serving the line"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrated readings, fuel assay or supplier specification, loss documentation, run crosswalk, matched factor and monitoring evidence"
+    - protocol_id: cp_direct_release
+      process_id: "cocoa_conversion"
+      flow_role: "Actual air releases from cocoa processing and installed combustion"
+      record_type: "Outlet monitoring, control and activity logs, site-specific emission estimate"
+      raw_fields: "species, compartment, source and outlet ID, roast or firing phase, roast feed and duty, control or bypass state, wet or dry and reference flow conditions, species mass or concentration and flow, representativeness, interval, factor basis and uncertainty"
+      collection_method: "Match each outlet and operating period to its serving operations and cohort. Identify combined, separate, controlled and bypass vents. Retain sample methods and both overlapping and separate coverage so each emitted mass can be counted once."
+      unit: "kg by substance and compartment, compatible mass concentration and exhaust flow"
+      frequency: "Each monitored or modeled operating interval"
+      temporal_coverage: "All attributable states and durations for the same cohort"
+      site_scope: "Actual final outlets and documented bypasses serving the line"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Outlet map, representative species monitoring or applicable factors, calibration, control data and lot crosswalk"
+  calculation_rules:
+    - id: calc_accepted_mass
+      applies_to: "Service denominator"
+      rule: "For a gross reading subtract measured tare in matching units. Sum the positive as-released net masses for unique accepted events, using corrected records where an acceptance entry was reversed or replaced."
+      inputs:
+        - cp_release
+      output: "Total positive net accepted cocoa mass in kg"
+      source_ids:
+        - pronatec-cocoa-mass
+    - id: calc_cohort_stock
+      applies_to: "Material and attributable burden"
+      rule: "Opening stock plus admitted beans equals closing stock plus physical accepted release, non-service exits and documented mass losses on a common mass basis. Document processing moisture loss separately from cocoa solids and from sanitation water. Compare dry solids using wet mass times one minus the wet-basis moisture fraction where the records support that conversion. Track differences against a documented uncertainty allowance and investigate unexplained differences. Reconcile prior and current attributable burdens into released, closed-failure and carried-stock totals."
+      inputs:
+        - cp_custody
+        - cp_stock
+        - cp_release
+        - cp_residuals
+        - cp_utilities
+        - cp_support
+        - cp_direct_release
+      output: "Matched stock and movement reconciliation with carried burdens and balance reconciliation"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_shared_load
+      applies_to: "Shared utilities or cleaning"
+      rule: "Multiply the measured shared total by the target cohort's driver divided by the total driver for all supported jobs in the same interval. Preserve both driver quantities and confirm allocated shares sum to the measured total."
+      inputs:
+        - cp_utilities
+        - cp_support
+        - cp_stock
+      output: "Attributed quantities by carrier, substance or support flow"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_gas_supply
+      applies_to: "Attributed gas energy and fuel burned"
+      rule: "Use burner-meter quantities as burned gas only for intervals with evidenced active firing and after reconciling downstream unburned paths. Exclude metered gas purged without combustion, diverted through a fuel bypass, returned unused or otherwise unburned. If direct metering cannot isolate firing, use a documented fuel reconciliation on a consistent quantity basis. Add relevant opening stock to receipts and subtract closing stock, unused returns, unrelated uses and all other separately evidenced unburned diversions and losses to establish the burned amount. For supply add documented attributable non-combustion losses to the burned amount and resolve each loss fate separately. Convert gas mass or standard volume using the actual compatible heating value and reference conditions. Investigate unexplained meter differences."
+      inputs:
+        - cp_gas_combustion
+        - cp_utilities
+        - cp_stock
+      output: "Separately tracked gas energy for supply and combustion, with documented loss and fate"
+      source_ids:
+        - ipcc-2006-stationary-combustion
+        - jrc-fdm-bref-2019
+    - id: calc_stationary_release
+      applies_to: "Installed gas combustion and separate gas losses"
+      rule: "Use representative species-resolved discharged mass or multiply actually burned fuel by a compatible stationary emission factor for the fuel grade, combustion equipment, operating duty and controls. Match mass, standard volume, or energy units and the higher or lower heating-value basis. For example, MJ burned times kg species per MJ gives kg species. Split CO₂ by supported carbon origin. For a documented unburned loss to air, use the lost gas mass times the measured or documented gas constituent mass fraction. Apply the actual service share for each interval before normalizing."
+      inputs:
+        - cp_gas_combustion
+        - cp_direct_release
+        - cp_release
+      output: "Attributed mass in kg by substance and source, with unburned losses distinct"
+      source_ids:
+        - ipcc-2006-stationary-combustion
+        - epa-ap42-natural-gas-combustion
+    - id: calc_outlet_release
+      applies_to: "Roast and combustion outlet reconciliation"
+      rule: "For each species, outlet and operating interval, use measured discharge mass or integrate representative concentration times corresponding exhaust flow over the actual duration, using consistent dry or wet and temperature/pressure conditions and converting to kg. Alternatively multiply actual relevant activity by a compatible species-specific factor for the final outlet and control state. At a common outlet use one representative measured species total within its covered fraction and time, or sum independently supported non-overlapping contributions. Count an evidenced bypass or uncovered interval once. Do not add modeled burner or cocoa-process mass to a total already covering that contribution. Use calc_shared_load for attributable shared intervals and retain the split if different native identity or carbon origin is required. Leave unresolved species, origin or quantity as an evidence gap."
+      inputs:
+        - cp_direct_release
+        - cp_gas_combustion
+        - cp_utilities
+        - cp_release
+      output: "Non-overlapping species masses in kg assigned to the accepted cohort"
+      source_ids:
+        - pa-dep-blommer-cocoa-roast-ract
+        - epa-ap42-natural-gas-combustion
+    - id: calc_normalize
+      applies_to: "Reference-flow inventory"
+      rule: "Divide each verified cohort exchange total by the matched positive net accepted cocoa mass in kg. Use the burden of earlier stock when it is released and carry quantities and burden associated with future releases forward. Apply equivalent accounting to any documented allocation of genuine joint outputs."
+      inputs:
+        - cp_release
+        - cp_stock
+        - cp_utilities
+        - cp_support
+        - cp_residuals
+        - cp_direct_release
+        - cp_gas_combustion
+        - cp_custody
+      output: "Inventory per 1 kg reference flow"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_title_trace
+      applies_to: "Permitted contract"
+      requirement: "Show customer title for input beans and released cocoa mass without an intervening transfer of title to the processor. Tie an actual service charge to the executed processing terms and show the lot chain through first release."
+      evidence: "Executed agreement, invoice or settlement, intake and release linkage"
+    - id: dq_release_spec
+      applies_to: "Eligible source and output"
+      requirement: "Record evidence that the incoming beans were already sufficiently dried under the intake specification and that released material meets the applicable customer specification and site food-compliance controls. Retain test methods, results, physical state and acceptance, plus disposition of nonconforming lots."
+      evidence: "Intake checks, controlled spec and batch QA decision with lot test results"
+    - id: dq_completeness
+      applies_to: "Cohort inventory"
+      requirement: "Show a calibrated positive net release mass, reconciled stocks and burden coverage with evidence for estimates or gaps, actual transport or treatment boundary, and individual reporting of relevant directly released substances. Treat missing traceable activity evidence as unresolved."
+      evidence: "Scale records, inventory and meter logs, operating/treatment records and completeness statement"
+    - id: dq_residual_fate
+      applies_to: "Shells, fines and rejects"
+      requirement: "Disclose who owns each material on separation, who takes custody and the documented end destination. Keep wastewater separate and require evidence before treating any residual stream as useful output."
+      evidence: "Lot disposition register, receiving records and treatment or recovery documentation"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "Contract and goods identity"
+    rule: "Require verified customer ownership before and throughout processing and after release, a genuine service fee, dried whole-bean input and a traceable cocoa-only mass release inside the stated route. Route merchant cocoa mass, pressed cocoa products and formulated dark chocolate elsewhere."
+    source_ids:
+      - unsd-cpc3-2025
+      - codex-cxs141
+      - moka-origins-toll-grinding
+      - pronatec-cocoa-mass
+  - rule_id: validate_reference
+    applies_to: "Denominator and qualifiers"
+    rule: "Require exactly one service reference of 1 kg net accepted cocoa mass and at least one supported, positive net release for the cohort. Check net weights against unique acceptance, test, composition, moisture, fineness and state records. Reject denominator sums that include unaccepted mass, rework counted twice or packaging tare."
+    source_ids:
+      - pronatec-cocoa-mass
+  - rule_id: validate_cohort
+    applies_to: "Material and utility reconciliation"
+    rule: "Check matching beneficiary lots and temporal cutoffs for numerator and denominator. Reconcile opening and closing stock, reasoned treatment of failures, material and utility records and shared shares. An unsubstantiated zero or out-of-cohort utility total leaves coverage incomplete."
+    source_ids:
+      - jrc-fdm-bref-2019
+  - rule_id: validate_routing
+    applies_to: "Outgoing custody and environmental flows"
+    rule: "Check separate owners and destinations for shells and fines, signed transfers and actual treatments. Check any direct emissions at the discharge point and reject double counting of service and cocoa mass burdens, internal rework or duplicate residue transfer and treatment."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-fdm-bref-2019
+  - rule_id: validate_air_inventory
+    applies_to: "Gas supply, combustion and roast releases"
+    rule: "Verify actual gas burned against active firing and downstream gas path records. Account separately for attributable non-combustion losses. Require the fuel and outlet coverage claimed for each species, including operating state and any carbon-origin split. Check that an aggregate mixed-outlet measurement and its source components do not overlap in the inventory and that VOC totals are not reported as named species. Document a verified all-electric or externally supplied heat configuration where gas combustion is inapplicable. Missing source data is unresolved."
+    source_ids:
+      - ipcc-2006-stationary-combustion
+      - epa-ap42-natural-gas-combustion
+      - pa-dep-blommer-cocoa-roast-ract
+  - rule_id: validate_claims
+    applies_to: "Dataset interpretation"
+    rule: "Bind site criteria and test methods to the actual qualified lot. The reported LCA inventory and these checks provide no independent food compliance determination. Disclose evidence gaps, uncertainty, comparisons constrained by product state and sources of non-comparability."
+    source_ids:
+      - codex-cxs141
+      - pronatec-cocoa-mass
+published_dataset_profile:
+  dataset_role: "secondary_dataset once qualified for a comparable gate-to-gate processing service"
+  downstream_use: "Link as toll conversion in a customer cocoa mass life cycle alongside the bean supply and the customer's separate logistics"
+  allowed_use: "Match eligible bean input, documented title and fee, process equipment and thermal supply, reported release form and quality basis, site context and study boundary"
+  excluded_use: "Merchant cocoa goods proxy, full cocoa mass life cycle, cocoa-derived product substitution, generic chocolate processing or proof of food compliance"
+  required_metadata: "Site and period, contract scope, underlying ownership and release qualifiers, lot boundary and stock treatment, equipment, suppliers, utility allocation and residual fates"
+  required_quality_disclosure: "Completeness by exchange and route, missing activity and identity evidence, measured versus allocated utilities, repair or correction history, data uncertainty and exclusions"
+  update_trigger: "Change to title or service terms, incoming material eligibility, release specification or condition, line or energy supply, meter or stock accounting, or residual ownership or fate"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473–474"
+    used_for: "Division 88 tests for physical input and output ownership and service fee, and subclass 88165 scope"
+  - id: "unsd-isic4-1073"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Revision 4 class 1073](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1073)"
+    used_for: "Related cocoa, chocolate and confectionery manufacturing activities for the wider class"
+  - id: "moka-origins-toll-grinding"
+    type: "extension_guidance"
+    reference: "[Moka Origins, Chocolate and Coffee Contract Manufacturing Services](https://mokaorigins.com/pages/manufacturing-services), Toll Grinding"
+    used_for: "First-party evidence that the provider offers conversion of customer-owned ingredients to cocoa mass, separately from provider-sourced production"
+  - id: "pronatec-cocoa-mass"
+    type: "extension_guidance"
+    reference: "[PRONATEC, Organic cocoa mass](https://pronatec.com/en/cocoa-processing/organic-cocoa-mass/), Tolling and specification testing"
+    used_for: "First-party evidence of processing customers' own beans, traceable batch production and release based on product specification, and solid or liquid delivery states"
+  - id: "cbi-cocoa-processing-2018"
+    type: "official_guidance"
+    reference: "[CBI, A guide to product development for cocoa exporters, 27 June 2018](https://www.cbi.eu/market-information/cocoa-cocoa-products/joint-product-development)"
+    used_for: "Context for external processing fees and differentiation of origin preparation from manufacturing"
+  - id: "codex-cxs141"
+    type: "standard"
+    reference: "[Codex Alimentarius CXS 141-1983, amended 2025](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/ro/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B141-1983%252FCXS_141e.pdf), sections 1–2"
+    used_for: "Terminology and distinction between cocoa mass from nibs and fat-removed cocoa cake. Covered scope is limited to its stated single-ingredient route."
+  - id: "jrc-fdm-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Best Available Techniques Reference Document for the Food, Drink and Milk Industries, 2019](https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries), JRC118627"
+    used_for: "Sector-wide methods for identifying and monitoring utilities, material losses, waste and treatment. Site records determine cocoa-service quantities."
+  - id: "epa-ap42-natural-gas-combustion"
+    type: "official_guidance"
+    reference: "[US EPA AP-42, Natural Gas Combustion, October 2026](<https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf>), §§ 1.4.2–1.4.4, Tables 1.4-1 and 1.4-2"
+    used_for: "Stationary boiler and furnace emissions, control and activity basis. Apply factors only where equipment, gas and operating conditions are compatible with the actual source. The NOₓ factors alone cannot resolve NO and NO₂."
+  - id: "ipcc-2006-stationary-combustion"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 2, Stationary Combustion](<https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf>), §§ 2.3.1.1–2.3.1.3 and 2.3.3.4"
+    used_for: "Verified fuel burned times a compatible factor and carbon-origin accounting for blended fuels. No site quantity or transferred default factor."
+  - id: "pa-dep-blommer-cocoa-roast-ract"
+    type: "official_guidance"
+    reference: "[Pennsylvania DEP, Blommer Chocolate Greenville Plant RACT III review](<https://files.dep.state.pa.us/Air/AirQuality/AQPortalFiles/Permits/RACT/RACT%20II%20is%20RACT%20III/Blommer%20Chocolate%20Co%20Greenville%20Plant/RACT%202%20equals%20R3%20Review%20memo%20Blommer%208.1.2023%20%28updated%29%20JR.pdf#page=13>), process-related VOC discussion and historical stack testing for source 109"
+    used_for: "Identifies acetic acid among cocoa volatiles, process release during heating and testing for aggregate VOC. The other plant's monitoring and permit calculations provide no site-specific acetic acid quantity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:aa466a0871a6253b0b2716e22f959455e257124a2b7f54a57f10507b8767b616"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6217"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6217
+          line: 57
+          column: 1
+        end:
+          offset: 9322
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Adequately dried whole cocoa beans accepted into processing custody at the declared site, with known customer ownership, intake condition and lot ID |\n| starting_condition_role | Physical custody receipt of customer material for external processing |\n| product_classification_scope | Fee-based conversion of the customer's existing beans to the customer's own cocoa mass through first accepted weighed release |\n| recursive_input_rule | Preserve incoming beans and outgoing cocoa mass as customer material exchanges. Track recirculated nibs and mass by lot inside the service boundary and prevent a recursive service input. |\n| upstream_dataset_requirement | Link provider electricity, purchased heat, fuel, water, bulk containment consumables and applicable residue treatment once. The customer goods system separately links bean production, prior fermentation and drying, and externally arranged transport once. |\n| disclosure | Declare equipment and operation sequence, site gates, owner and fee evidence, lots and cohort cutoffs, energy sources, release state, stock, direct emissions, residual ownership and treatment, shared load mapping and exclusions. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_custody` | Eligibility and release | Verify the executed charge for the conversion and continuous customer title to beans and finished mass. Match IDs through intake, production and first accepted weighed release. Keep the service amount and underlying goods transfers as separate exchanges. | `unsd-cpc3-2025`, `moka-origins-toll-grinding`, `cbi-cocoa-processing-2018` |\n| `boundary_operations` | Covered cocoa line | Include on-site segregated holding, bean cleaning, roasting and shell separation in the order used, grinding and refining, release sampling, necessary conditioning and temporary holding, loading or bulk containment for first release, and attributable setup, shutdown and cleaning. Use the site route and releases as evidence for included activities. | `pronatec-cocoa-mass`, `codex-cxs141`, `jrc-fdm-bref-2019` |\n| `boundary_external` | Excluded operations | Exclude beans' field/post-harvest preparation and pre-gate freight, later distribution and chocolate production, independent tests and packing services, and routes that buy or take ownership of the beans or sell their own mass. Link the customer's upstream bean and transport datasets through the goods system when modelling the full product. | `unsd-cpc3-2025`, `unsd-isic4-1073`, `cbi-cocoa-processing-2018` |\n| `boundary_residuals` | Residuals and direct releases | At each actual exit, record ownership, quantity and fate of shell, fines, rejects, cleaning effluent and directly released pollutants where applicable. Distinguish off-site waste transfers from elementary emissions to the environment and attach the attributable treatment once. Attribute on-site combustion only to the site that actually burns the fuel. | `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 76
+          text: "# Toll processing of customer-owned cocoa beans into unsweetened cocoa mass"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6217
+              line: 57
+              column: 1
+            end:
+              offset: 6238
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29928"
+      family: "allocation"
+      span:
+        start:
+          offset: 29928
+          line: 460
+          column: 1
+        end:
+          offset: 31985
+          line: 469
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | Dedicated and shared operation | Subdivide by site, meter, line and lot first. Allocate an indivisible shared load using a documented causal driver such as run time weighted by measured load or measured utility duty, with all jobs using that load represented. Allocate cohort support once. Reconcile shares to the parent meter and report a sensitivity check if the driver materially affects results. | `jrc-fdm-bref-2019` |\n| `allocation_service_transfer` | Service and returned goods | Assign attributable provider burdens to the service. Record customer bean and cocoa-mass custody quantities separately so the customer's product model can compose bean production and purchased service once. Exclude the cocoa mass's market value and the processing fee as allocation drivers for the physical service/material pair. | `unsd-cpc3-2025`, `moka-origins-toll-grinding` |\n| `allocation_rework` | Holds, rejects and rework | Assign attempted processing, testing, transport within the site and residue treatment to the originating jobs. Retain rework in the same lot genealogy, carry its mass and attributable burdens through stock cutoffs, and count released mass once. Attribute permanently failed lots to the supported campaign only when their causal link is documented. A stand-alone zero-acceptance cohort has no normalizable service output. | |\n| `allocation_residuals` | Separated shells and fines | A residual's transfer to an owner or handler supplies custody evidence. Require documented useful output specification, actual destination and either verified acceptance as a useful product or another observed use before treating it as a joint product. Apply subdivision first, then an evidenced physical or other causal relationship for genuine joint production, disclose residual treatment and test sensitivity to alternatives. No default substitution or avoided-product credit applies. | `jrc-fdm-bref-2019` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 76
+          text: "# Toll processing of customer-owned cocoa beans into unsweetened cocoa mass"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29928
+              line: 460
+              column: 1
+            end:
+              offset: 29968
+              line: 460
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_46558"
+      family: "validation"
+      span:
+        start:
+          offset: 46558
+          line: 505
+          column: 1
+        end:
+          offset: 49358
+          line: 516
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | Contract and goods identity | Require verified customer ownership before and throughout processing and after release, a genuine service fee, dried whole-bean input and a traceable cocoa-only mass release inside the stated route. Route merchant cocoa mass, pressed cocoa products and formulated dark chocolate elsewhere. | `unsd-cpc3-2025`, `codex-cxs141`, `moka-origins-toll-grinding`, `pronatec-cocoa-mass` |\n| `validate_reference` | Denominator and qualifiers | Require exactly one service reference of 1 kg net accepted cocoa mass and at least one supported, positive net release for the cohort. Check net weights against unique acceptance, test, composition, moisture, fineness and state records. Reject denominator sums that include unaccepted mass, rework counted twice or packaging tare. | `pronatec-cocoa-mass` |\n| `validate_cohort` | Material and utility reconciliation | Check matching beneficiary lots and temporal cutoffs for numerator and denominator. Reconcile opening and closing stock, reasoned treatment of failures, material and utility records and shared shares. An unsubstantiated zero or out-of-cohort utility total leaves coverage incomplete. | `jrc-fdm-bref-2019` |\n| `validate_routing` | Outgoing custody and environmental flows | Check separate owners and destinations for shells and fines, signed transfers and actual treatments. Check any direct emissions at the discharge point and reject double counting of service and cocoa mass burdens, internal rework or duplicate residue transfer and treatment. | `unsd-cpc3-2025`, `jrc-fdm-bref-2019` |\n| `validate_air_inventory` | Gas supply, combustion and roast releases | Verify actual gas burned against active firing and downstream gas path records. Account separately for attributable non-combustion losses. Require the fuel and outlet coverage claimed for each species, including operating state and any carbon-origin split. Check that an aggregate mixed-outlet measurement and its source components do not overlap in the inventory and that VOC totals are not reported as named species. Document a verified all-electric or externally supplied heat configuration where gas combustion is inapplicable. Missing source data is unresolved. | `ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`, `pa-dep-blommer-cocoa-roast-ract` |\n| `validate_claims` | Dataset interpretation | Bind site criteria and test methods to the actual qualified lot. The reported LCA inventory and these checks provide no independent food compliance determination. Disclose evidence gaps, uncertainty, comparisons constrained by product state and sources of non-comparability. | `codex-cxs141`, `pronatec-cocoa-mass` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 233
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 76
+          text: "# Toll processing of customer-owned cocoa beans into unsweetened cocoa mass"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 46558
+              line: 505
+              column: 1
+            end:
+              offset: 46580
+              line: 505
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 7584
+          line: 74
+          column: 1
+        end:
+          offset: 7967
+          line: 74
+          column: 384
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 7968
+          line: 75
+          column: 1
+        end:
+          offset: 8427
+          line: 75
+          column: 460
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_external"
+      identity_kind: "explicit"
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 8428
+          line: 76
+          column: 1
+        end:
+          offset: 8885
+          line: 76
+          column: 458
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 8886
+          line: 77
+          column: 1
+        end:
+          offset: 9320
+          line: 77
+          column: 435
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_subdivision"
+      identity_kind: "explicit"
+      unit_id: "normative_29928"
+      source_span:
+        start:
+          offset: 30041
+          line: 464
+          column: 1
+        end:
+          offset: 30493
+          line: 464
+          column: 453
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_service_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_29928"
+      source_span:
+        start:
+          offset: 30494
+          line: 465
+          column: 1
+        end:
+          offset: 30937
+          line: 465
+          column: 444
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_29928"
+      source_span:
+        start:
+          offset: 30938
+          line: 466
+          column: 1
+        end:
+          offset: 31414
+          line: 466
+          column: 477
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_29928"
+      source_span:
+        start:
+          offset: 31415
+          line: 467
+          column: 1
+        end:
+          offset: 31983
+          line: 467
+          column: 569
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_46558"
+      source_span:
+        start:
+          offset: 46653
+          line: 509
+          column: 1
+        end:
+          offset: 47083
+          line: 509
+          column: 431
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_46558"
+      source_span:
+        start:
+          offset: 47084
+          line: 510
+          column: 1
+        end:
+          offset: 47494
+          line: 510
+          column: 411
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_46558"
+      source_span:
+        start:
+          offset: 47495
+          line: 511
+          column: 1
+        end:
+          offset: 47862
+          line: 511
+          column: 368
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_routing"
+      identity_kind: "explicit"
+      unit_id: "normative_46558"
+      source_span:
+        start:
+          offset: 47863
+          line: 512
+          column: 1
+        end:
+          offset: 48244
+          line: 512
+          column: 382
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_air_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_46558"
+      source_span:
+        start:
+          offset: 48245
+          line: 513
+          column: 1
+        end:
+          offset: 48992
+          line: 513
+          column: 748
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_46558"
+      source_span:
+        start:
+          offset: 48993
+          line: 514
+          column: 1
+        end:
+          offset: 49356
+          line: 514
+          column: 364
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 6217
+          line: 57
+          column: 1
+        end:
+          offset: 6238
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6217"
+      source_span:
+        start:
+          offset: 6266
+          line: 61
+          column: 1
+        end:
+          offset: 7491
+          line: 68
+          column: 246
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29928"
+      source_span:
+        start:
+          offset: 29928
+          line: 460
+          column: 1
+        end:
+          offset: 29968
+          line: 460
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_46558"
+      source_span:
+        start:
+          offset: 46558
+          line: 505
+          column: 1
+        end:
+          offset: 46580
+          line: 505
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:aa466a0871a6253b0b2716e22f959455e257124a2b7f54a57f10507b8767b616"
+  generated_content_sha256: "sha256:b05a23aa78fde3b1adbacda3dbf10a37125fc4e2833bd8a436eb63a7f60c122e"

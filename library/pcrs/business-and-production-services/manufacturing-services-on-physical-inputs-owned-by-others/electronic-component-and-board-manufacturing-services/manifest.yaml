@@ -1,37 +1,113 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.electronic-component-and-board-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.electronic-component-and-board-manufacturing-services"
 title:
-  en-US: "Electronic component and board manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Full-consignment surface-mount assembly of industrial sensor boards"
+  zh-CN: "工业传感器电路板全客供表面贴装服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88741"
     title: "Electronic component and board manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "CPC 3.0 88741 narrower subset for paid surface-mount assembly of one conventional low-voltage wired industrial sensor PCB revision, from customer-owned finished bare boards and principal components to first accepted factory release of individual populated boards under retained customer title. Accepted relationships and their decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Native reference support confirms Number of items and Item(s). A dedicated native assembly service product flow and its count compatibility require verification independently of the physical board."
+  unresolved_quantity_evidence:
+    - "Collect actual service order, lot and individual release records, attributable meter and auxiliary material records, and actual disposition and direct release evidence for a matched site and revision. The official and first-party examples provide no transferable service-specific quantity ranges."
+    - "Verify actual paste or separately issued flux formulation, authorized rework, outlet and control coverage, capture media or residues, named environmental releases and quantity ranges for the matched site, line and accepted board revision."
+  unresolved_inventory_flow_candidates:
+    - row_id: "consigned_bare_pcb_in"
+      candidate: "Consigned finished bare PCB"
+      rejection_reason: "Verify the finished bare-board identity for the declared specification and its compatible count basis."
+    - row_id: "consigned_sensor_ic_in"
+      candidate: "Consigned surface-mount silicon sensor integrated circuit"
+      rejection_reason: "Verify the specific silicon sensor IC and count property from the actual order and native record."
+    - row_id: "consigned_chip_resistor_in"
+      candidate: "Consigned thick-film chip resistor"
+      rejection_reason: "Verify a single actual thick-film chip resistor specification and supported count identity."
+    - row_id: "consigned_ceramic_capacitor_in"
+      candidate: "Consigned multilayer ceramic chip capacitor"
+      rejection_reason: "Verify a single actual multilayer ceramic chip capacitor specification and compatible count property."
+    - row_id: "unused_bare_pcb_return"
+      candidate: "Unused conforming bare PCB returned to its owner"
+      rejection_reason: "Confirm the original bare-board identity and compatible count property in the qualifying return state."
+    - row_id: "unused_sensor_ic_return"
+      candidate: "Unused consigned surface-mount silicon sensor integrated circuit returned to its owner"
+      rejection_reason: "Confirm original component identity and compatible count basis for the returned specification."
+    - row_id: "grid_electricity_in"
+      candidate: "Purchased grid electricity"
+      rejection_reason: "Confirm the actual consumed electricity identity, network geography, voltage and compatible energy property."
+    - row_id: "tin_silver_copper_paste_in"
+      candidate: "Tin–silver–copper solder paste"
+      rejection_reason: "Verify the documented solder paste formulation and mass flow, separately from solder bar or neat alloy."
+    - row_id: "tap_water_in"
+      candidate: "Industrial tap water"
+      rejection_reason: "Verify actual industrial water supply, source, region and volumetric property if used."
+    - row_id: "separate_reflow_flux_in"
+      candidate: "Separately issued surface-mount flux"
+      rejection_reason: "Verify the actual separately issued flux formulation and native mass exchange without counting paste vehicle twice."
+    - row_id: "reflow_flux_condensate_out"
+      candidate: "Captured reflow flux residue sent to treatment"
+      rejection_reason: "Verify the removed flux residue's actual physical state, exact waste exchange and manifested treatment path."
+    - row_id: "reflow_spent_capture_media_out"
+      candidate: "Spent reflow capture media sent to treatment"
+      rejection_reason: "Verify the actual used capture medium and documented receiver, separately from independently transferred condensate or solid residue."
+    - row_id: "spent_solder_paste_out"
+      candidate: "Spent tin–silver–copper solder paste"
+      rejection_reason: "Verify the spent paste waste identity and actual receiving treatment for the documented formulation."
+    - row_id: "panel_rail_scrap_out"
+      candidate: "Discarded bare circuit-board panel rails"
+      rejection_reason: "Confirm the actual laminate-based panel-rail waste identity and its documented destination."
+    - row_id: "water_to_treatment_out"
+      candidate: "Assembly support wastewater sent to treatment"
+      rejection_reason: "Verify the separately identifiable wastewater stream, native volume basis and actual treatment provider."
+    - row_id: "shielding_bag_in"
+      candidate: "Static-shielding bag for board release"
+      rejection_reason: "Verify the actual bag construction, count basis and packaging flow identity."
+    - row_id: "completed_board_assembly_service"
+      candidate: "Full-consignment surface-mount assembly service for a conforming industrial sensor board"
+      rejection_reason: "Verify a fee-based assembly service flow with a native Number of items property and separation from the customer-owned populated board."
+    - row_id: "accepted_populated_pcb_transfer"
+      candidate: "Conforming customer-owned populated sensor PCB"
+      rejection_reason: "Verify the physical populated board specification and count identity independently of the toll service."
+    - row_id: "nonconforming_pcb_owner_return"
+      candidate: "Nonconforming populated sensor PCB returned under retained customer ownership"
+      rejection_reason: "Confirm board identity, count basis and actual non-waste ownership disposition from the job documents."
+    - row_id: "rejected_populated_pcb_waste"
+      candidate: "Discarded populated industrial sensor PCB"
+      rejection_reason: "Verify actual rejected populated board waste identity and treatment route from site records."
+updated_at_utc: "2026-11-30T02:04:46.842Z"

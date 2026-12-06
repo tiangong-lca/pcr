@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-fabricated-metal-products-except-machinery-and-equipment
 title:
-  en-US: "Maintenance and repair services of fabricated metal products, except machinery and equipment"
-  zh-CN: null
-status: scaffold
+  en-US: "On-site rolling-function repair of fabricated-steel supermarket carts"
+  zh-CN: "钢制超市购物车行走功能现场维修"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,97 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "87110"
     title: "Maintenance and repair services of fabricated metal products, except machinery and equipment"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: "Paid on-site restoration of rolling function in a customer-owned nonpowered fabricated-steel supermarket cart removed from service for a wheel or caster fault. Require first authorized handoff of the same cart after effective rolling and safety checks. The UNSD explanatory note expressly includes shopping cart repair. See classifications/mappings/cpc-3.0-to-pcr.yaml for any linked acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    compatibility: "Verify a dedicated service product flow compatible with the native Number of items property and Item(s) unit group. The modelling token item counts one accepted same-cart repair service."
+  unresolved_quantity_evidence:
+    - "Actual vehicle, source activity, fuel grade and blend, supplier coverage, unburned loss fate and local exhaust remain cohort-specific. No transferable per-repair quantities or ranges are established."
+  unresolved_inventory_flows:
+    - row_id: dispatch_diesel
+      candidate: "Diesel fuel"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Volume / L basis before formal linkage."
+    - row_id: dispatch_petrol
+      candidate: "Motor gasoline"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Volume / L basis before formal linkage."
+    - row_id: dispatch_charging
+      candidate: "Low-voltage grid electricity for service-vehicle charging"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Energy / kWh basis before formal linkage."
+    - row_id: dispatch_fossil_co2
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Confirm the native elementary flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: dispatch_methane
+      candidate: "Methane to air from vehicle exhaust"
+      rejection_reason: "Confirm the native elementary flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: dispatch_nitrous_oxide
+      candidate: "Nitrous oxide to air from vehicle exhaust"
+      rejection_reason: "Confirm the native elementary flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: cart_for_repair
+      candidate: "Failed customer-owned fabricated-steel supermarket cart"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Number of items / item basis before formal linkage."
+    - row_id: replacement_wheel
+      candidate: "Passive replacement shopping-cart wheel"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: replacement_caster
+      candidate: "Complete passive shopping-cart swivel caster"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: replacement_axle
+      candidate: "Steel shopping-cart wheel axle"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: replacement_bearing
+      candidate: "Steel wheel ball bearing"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: repair_electricity
+      candidate: "Low-voltage grid electricity for repair tools"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Energy / kWh basis before formal linkage."
+    - row_id: repair_service
+      candidate: "On-site rolling-function repair of a fabricated-steel supermarket cart"
+      rejection_reason: "Confirm a dedicated service identity compatible with the verified item-count basis. A cart goods flow would describe the custodial asset."
+    - row_id: cart_released
+      candidate: "Accepted customer-owned fabricated-steel supermarket cart"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Number of items / item basis before formal linkage."
+    - row_id: cart_returned_failed
+      candidate: "Unaccepted customer-owned fabricated-steel supermarket cart returned in custody"
+      rejection_reason: "Confirm the native product flow for this specific exchange and its Number of items / item basis before formal linkage."
+    - row_id: removed_wheel
+      candidate: "Discarded passive shopping-cart wheel"
+      rejection_reason: "Confirm the native waste flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: removed_caster
+      candidate: "Discarded passive shopping-cart swivel caster"
+      rejection_reason: "Confirm the native waste flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: ferrous_part_scrap
+      candidate: "Ferrous scrap from separated cart running-gear components"
+      rejection_reason: "Confirm the native waste flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: terminal_cart_waste
+      candidate: "Discarded fabricated-steel supermarket cart"
+      rejection_reason: "Confirm the native waste flow for this specific exchange and its Mass / kg basis before formal linkage."
+    - row_id: dispatch_biogenic_co2
+      candidate: "Biogenic carbon dioxide from road tailpipe to air"
+      rejection_reason: "Verify the native Mass / kg flow for the observed species or size cut, mass convention and receiving compartment."
+    - row_id: dispatch_carbon_monoxide
+      candidate: "Carbon monoxide from road tailpipe to air"
+      rejection_reason: "Verify the native Mass / kg flow for the observed species or size cut, mass convention and receiving compartment."
+    - row_id: dispatch_nox
+      candidate: "Nitrogen oxides from road tailpipe to air"
+      rejection_reason: "Verify the native Mass / kg flow for the observed species or size cut, mass convention and receiving compartment."
+    - row_id: dispatch_exhaust_pm25
+      candidate: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+      rejection_reason: "Verify the native Mass / kg flow for the observed species or size cut, mass convention and receiving compartment."
+    - row_id: dispatch_sulfur_dioxide
+      candidate: "Sulfur dioxide from road tailpipe to air"
+      rejection_reason: "Verify the native Mass / kg flow for the observed species or size cut, mass convention and receiving compartment."

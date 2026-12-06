@@ -1,10 +1,986 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86141"
-  title: "Forestry and logging services on inputs owned by others"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.forestry-and-logging-services-on-inputs-owned-by-others"
+  classification_refs: "CPC 3.0 Forestry and logging services on inputs owned by others, narrower scope. See the manifest and unsd-cpc3-2025."
+  covered_products: "Paid operation of one existing softwood timber plantation management unit over one qualified operating year, with acceptance by the rights holder."
+  excluded_products: "Task-only support, greenfield establishment, operation of natural or non-softwood stands, independent sale of timber or land, separately purchased post-handoff transport, milling and carbon-credit services."
+  representative_product: "One complete operating programme for a declared softwood plantation unit, measured by the distinct managed area accepted at period close."
+  production_route: "Assign continued operation of the mapped unit, execute and document the approved programme, reconcile actual work and custody, and obtain signed acceptance."
+  market_state: "Service delivered at first signed acceptance of the complete period. The rights holder retains land and timber rights throughout the service."
+functional_unit:
+  what: "Fee-based operation of one declared existing softwood timber plantation unit under a complete operating programme."
+  how_much: "Service covering 1 ha of verified, uniquely counted managed area."
+  how_well: "Meet the programme and contractual acceptance criteria for the declared area, with reconciled completion records and rights-holder sign-off."
+  how_long_or_cycle: "One complete operating year with documented start and end dates, or a contract-defined period shown by the approved programme and closeout evidence to cover one equivalent complete annual cycle."
+  reference_flow_link: "annual_plantation_operation_service"
+system_boundary:
+  rules:
+    - rule_id: b_operator_period
+      applies_to: "assigned unit and programme"
+      rule: "Include attributable planning, site visits, equipment use, programme execution and supervision, monitoring, completion evidence and correction required for first signed period acceptance. Join work and supporting resources by unit, stand or activity and period. Include documented service-generated waste handoff and treatment as linked burdens of the originating period."
+      source_ids:
+        - unsd-cpc3-2025
+        - sec-hancock-simons-2002
+        - fao-forest-contracts-2001
+    - rule_id: b_asset_and_timber_custody
+      applies_to: "land and timber"
+      rule: "Preserve owner title and distinguish operator custody of removed timber from a change in title. Record actual on-unit timber removals, owner inventory and first documented handoff on the owner's behalf, with standing and handed-off quantities separate. Exclude post-handoff haulage of timber and processing from this service. Keep independently marketed timber in its own product system."
+      source_ids:
+        - unsd-cpc3-2025
+        - sec-stv-claw-2005
+        - sec-hancock-simons-2002
+    - rule_id: b_land_and_climate
+      applies_to: "managed landscape and elementary exchanges"
+      rule: "Report the land-use type, prior state, measured area and dates, and distinguish any documented transformation and affected area from continuing occupation. Only enter a land or other elementary exchange with a supported identity, quantity and assessment boundary. Disclose unevaluated carbon pools, stock changes and actual disturbances. Stand area, apparent growth and custody of harvested wood supply no basis for default uptake, loss, sequestration, permanence, avoided emissions or credits."
+      source_ids:
+        - ec-pef-2021
+        - fao-forest-contracts-2001
+    - rule_id: b_residual_custody
+      applies_to: "operational residues and waste"
+      rule: "Distinguish residues left in place, owner-retained transfers, separately shipped waste and evidenced direct releases. Use measured quantities with dates, location, custody and route for actual fates. Carry missing destination, receipt, release quantity or receiving compartment as a gap."
+      source_ids:
+        - ec-pef-2021
+        - fao-forest-contracts-2001
+boundary_abstraction:
+  declared_starting_condition: "Existing softwood plantation in a defined unit with dated opening condition, mapped stand register, continuing land and timber rights, signed operator responsibility and approved period programme."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower contract operation of an existing softwood forestry unit for another rights holder."
+  recursive_input_rule: "Keep existing land, standing stock, access infrastructure and pre-period work as starting context. Subdivide attributable operations or account for each retained supplier component once and resolve overlap with direct site records."
+  upstream_dataset_requirement: "Link actual attributable fuel, purchased power, materials, consumed services and documented waste routes to compatible supply, transport or treatment data. Include the part of an outsourced activity attributable to this service only once."
+  disclosure: "Report authority and title, unit perimeter and stand state, period, actual programme and acceptance, omitted area and activities, resource attribution and coverage, custody and fate, land-use boundary, and evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract annual operation of an existing softwood timber plantation unit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-19da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-18da-a746-0800200c9a66"
+  reference_unit: "ha"
+  required_qualifiers:
+    - "Contract and assigned operating role"
+    - "rights holder and timber title"
+    - "unit and stand IDs"
+    - "softwood species or stand composition"
+    - "stand development and opening state"
+    - "period dates and annual equivalence evidence when applicable"
+    - "approved work and acceptance criteria"
+    - "mapped geometry and area convention"
+    - "completion and correction status"
+    - "signed period acceptance and area"
+    - "attributable resource and subcontract coverage"
+    - "timber and residue custody"
+    - "evidence gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: qualified_annual_area
+    applies_to: "annual_plantation_operation_service"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "ha"
+    rule: "Use georeferenced polygons from the approved unit boundary and the rights holder's area acceptance record. Calculate horizontal planimetric area with a documented area-capable coordinate system or geodesic method. Intersect assigned and accepted eligible geometry, remove holes and excluded or unresolved parcels, and dissolve overlaps before measuring. Convert m2 to ha by dividing by 10000. A stand under evidenced ongoing management may qualify without harvesting or treatment in that period when the programme and acceptance cover it. [sec-hancock-simons-2002; fao-forest-contracts-2001]"
+  - id: qualified_period
+    applies_to: "accepted annual operating cohort"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "operating year"
+    rule: "Use the actual recorded period dates and complete annual obligations. A differently dated closeout period qualifies only with evidence of a complete equivalent annual cycle, including responsibility continuity and programme coverage. Withhold the normalized result for partial-year jobs, unsupported equivalence, absent acceptance or zero qualifying area. Repeated visits, changing work intensity and temporary stoppages do not multiply area. [fao-forest-contracts-2001]"
+  - id: observed_units
+    applies_to: "site records"
+    required_property_ref:
+      name: "Recorded exchange property"
+      uuid: ""
+    required_unit: "native quantity unit"
+    rule: "Preserve the original reading and unit. When required multiply kWh by 3.6 to obtain MJ. Convert fuel or oil volume to mass only with recorded density for the actual material and compatible temperature or reference basis. Subtract measured tare from gross waste mass. Keep timber quantities in their documented scaling units with any original moisture or condition basis."
+  - id: matched_cohort
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Reference area"
+      uuid: ""
+    required_unit: "ha"
+    rule: "Normalize actual attributable quantities to the same positive Q ha of accepted managed area in that operating period. Reconcile excluded parcels, incomplete work and unmatched quantities explicitly. Report treatment event area and stand-time, if collected, separately from Q. [ec-pef-2021; fao-forest-contracts-2001]"
+process_map:
+  - id: annual_plantation_operation
+    name: "Contract plantation operation and closeout"
+    inclusion: "required"
+    inclusion_condition: "Existing mapped softwood management unit, assigned whole-unit operation, complete qualified annual programme, and signed acceptance of identified managed area."
+    role: "foreground"
+    quantitative_reference: "annual_plantation_operation_service"
+process_inventory:
+  - id: annual_plantation_operation
+    label: "Contract plantation operation and closeout"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use documented purchased use in the declared period for attributable site and operating activities. Identify the connection, geography, reading interval and unit share."
+          amount:
+            expression: "Attributable metered use A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: petroleum_diesel
+          role: "Petroleum diesel"
+          name: "Petroleum diesel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report the documented petroleum diesel grade actually burned for the qualified programme plus its attributable documented unburned handling or stock loss. Reconcile receipts, issues, opening and closing stock, transfers and unused returns. Exclude unused stock and transfers to other activities. Keep the amount and actual fate of any loss separate and retain unexplained differences. Combustion uses the burned portion alone."
+          amount:
+            expression: "Attributable burned petroleum diesel plus documented attributable unburned losses, divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: mineral_hydraulic_oil
+          role: "Mineral hydraulic oil"
+          name: "Mineral hydraulic oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used, count measured oil issued to equipment for the in-scope activities, adjusted for returns, and distinguish other lubricant types."
+          amount:
+            expression: "Attributable measured use A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: mineral_chain_oil
+          role: "Mineral chain oil with additives"
+          name: "Mineral chain oil with additives"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only an actual in-programme issue of documented mineral chain oil with additives. Verify product, batch and composition against the delivery documentation and applicable supplier formulation. Subtract unused returns and stock carried forward. Record actual custody or fate for separately recovered quantities and distinguish this material from mineral hydraulic oil and different lubricant formulations."
+          amount:
+            expression: "Documented attributable net issued mass A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - husqvarna-chain-oil-sds
+                - ec-pef-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: annual_plantation_operation_service
+          role: "Accepted annual plantation operation service"
+          name: "Contract annual operation of an existing softwood timber plantation unit"
+          flow_type: "product"
+          property_unit: "Area / ha"
+          description: "The service is delivered through signed acceptance. Retain timber quantities and custody records separately from the service output."
+          amount:
+            expression: "1 ha"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - sec-hancock-simons-2002
+                - fao-forest-contracts-2001
+            ranges: []
+      waste:
+        - row_id: spent_mineral_hydraulic_oil
+          role: "Spent mineral hydraulic oil"
+          name: "Spent mineral hydraulic oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When generated, keep the documented service-origin mass, stock or transfer status and receiving route. Purchased oil consumption does not establish waste generation or transfer mass."
+          amount:
+            expression: "Attributable measured net mass A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+            ranges: []
+      elementary:
+        - row_id: carbon_dioxide_fossil_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for direct fossil CO2 from verified actual fuel burn, separated by source and interval. Use a compatible origin-resolved measurement or an applicable fuel factor with the verified fossil share. Record a verified biogenic fraction in its own row. Keep supported total CO2 and disclose any unresolved split where the origin of blended fuel is unknown."
+          amount:
+            expression: "Attributable supported direct emission A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-2021
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: diesel_methane_air
+          role: "Methane from diesel combustion to air"
+          name: "Methane from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the applicable direct exhaust methane mass by source and interval. Use an individually measured or factor-derived CH4 value."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: diesel_n2o_air
+          role: "Nitrous oxide from diesel combustion to air"
+          name: "Nitrous oxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the applicable direct exhaust N2O mass on the matched engine and emissions-control basis. Keep N2O separate from NOx."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: diesel_co_air
+          role: "Carbon monoxide from diesel combustion to air"
+          name: "Carbon monoxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record direct exhaust CO by applicable source duty and interval. Use an actual measurement or a factor compatible with the equipment and the documented activity basis."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_nox_air
+          role: "Nitrogen oxides from diesel combustion to air"
+          name: "Nitrogen oxides from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record direct exhaust NOx using the mass convention supported by the observation or factor, such as NO2-equivalent mass. Confirm the convention of the selected flow. Keep the covered NOx aggregate and its components mutually exclusive."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_exhaust_pm25_air
+          role: "Primary diesel exhaust particulate matter ≤ 2.5 µm to air"
+          name: "Primary diesel exhaust particulate matter ≤ 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the PM2.5 exhaust mass on a size-cut basis compatible with the measurement or factor. Keep non-exhaust dust separate and avoid adding the same particulate mass via another size fraction or total."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_so2_air
+          role: "Sulfur dioxide from diesel combustion to air"
+          name: "Sulfur dioxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a matched exhaust measurement, a compatible SO2 factor, or a fuel-sulfur balance with an evidenced gaseous sulfur fraction and conversion from S to SO2. For factor or balance estimates verify the actual fuel sulfur basis and separate any sulfur retained or already represented in particulate matter."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+            ranges: []
+        - row_id: diesel_biogenic_co2_air
+          role: "Biogenic carbon dioxide from blended diesel combustion to air"
+          name: "Biogenic carbon dioxide from blended diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "If the burned fuel contains evidenced biogenic carbon, report the matching biogenic share of direct carbon dioxide. Use documented carbon content and origin or a compatible origin-resolved exhaust result. Preserve total CO2 and the origin gap where the split lacks evidence."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct_first
+    applies_to: "attributable service activities"
+    rule: "Subdivide by measured activity and assign dedicated use directly. For pooled equipment or field support, use asset-specific run or operator hours only where verified as proportional to use under comparable loads. For pooled electricity use metering or supported demand and usage. Use the same interval and full shared pool for numerator and denominator and reconcile totals. Disclose sensitivities for consequential shares."
+    source_ids:
+      - ec-pef-2021
+  - rule_id: a_exception_rework
+    applies_to: "incomplete work and programme correction"
+    rule: "Retain resources for repeat visits, rejected operations corrected by closeout and integral failed attempts for the accepted service cohort. Separate physically traceable work for excluded parcels or independently commissioned tasks. If a rejected or abandoned part shares inseparable burdens, disclose it and retain attributable effort in the delivered cohort where justified. Withhold a comparable result when the split is material and unresolved. Do not earn additional area for rework."
+    source_ids:
+      - ec-pef-2021
+      - fao-forest-contracts-2001
+  - rule_id: a_owner_timber
+    applies_to: "standing stock, removals and subcontracted operations"
+    rule: "Owner-held timber is a custody and reconciliation record at the service boundary and receives no service co-product split or avoided burden credit. Where the rights holder models the timber separately, link the measured service burden once. Use either a verified supplier inventory for a purchased operational component or its equivalent disaggregated activities and resources. Reconcile exclusions to prevent double counting."
+    source_ids:
+      - unsd-cpc3-2025
+      - sec-hancock-simons-2002
+      - ec-pef-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_duty_and_closeout
+      process_id: "annual_plantation_operation"
+      flow_role: "operating responsibility and accepted delivery"
+      record_type: "Signed agreement, work programme and closeout register"
+      raw_fields: "Rights holder and title, unit and stand IDs, fee basis, effective dates, scheduled activities and responsibilities, day and stand for each actual event, deviations and corrections, first signed year-end acceptance and attached map revision"
+      collection_method: "Reconcile operator and subcontract work logs to the applicable approved programme. Obtain the rights holder's dated sign-off on actual delivered operations, eligible areas and material exceptions. Keep missing and waived items distinguishable under the contract."
+      unit: "Record IDs, dates, activity hours where measured"
+      frequency: "At delegation or amendment, per work event and at closeout"
+      temporal_coverage: "Opening date to first signed closeout for the qualified operating year"
+      site_scope: "One declared plantation management unit"
+      aggregation_rule: "Join by unit, stand, activity and period. Keep active supervision and no-work periods with their evidence. Keep unresolved obligations out of accepted totals."
+      quality_evidence: "Executed contract, proof of rights and fee, programme revision log, actual dated work records and signed closeout"
+    - protocol_id: cp_area_geometry
+      process_id: "annual_plantation_operation"
+      flow_role: "accepted managed area"
+      record_type: "Spatial stand register, opening and acceptance maps"
+      raw_fields: "Stand and polygon IDs, softwood and stand state, geometry version and source, survey or GIS date, coordinate system and area method, exclusions, acceptance markers and uncertainty"
+      collection_method: "Verify surveyed or traceable GIS boundaries against the executed scope and signed closeout. Record overlapping parcels, holes, boundary changes and exclusions. Confirm qualification for the entire declared period."
+      unit: "m2, ha, dates"
+      frequency: "At opening, boundary change and acceptance"
+      temporal_coverage: "Entire qualified operating year"
+      site_scope: "Declared unit, stand polygons and exceptions"
+      aggregation_rule: "Intersect eligible assigned and accepted footprints and measure the deduplicated horizontal union. Keep treatment and transit footprints separate."
+      quality_evidence: "GIS/survey provenance, projection check, topology check, reconciliation to registry and signed acceptance"
+    - protocol_id: cp_site_use
+      process_id: "annual_plantation_operation"
+      flow_role: "site resource and activity quantities"
+      record_type: "Meter, field equipment, fuel, material and supplier ledgers"
+      raw_fields: "Period, event, stand, asset, original grade and unit, meter start and end, density when needed, opening and closing stock, issues, returns, operating or staff hours, travel records, supplier coverage and competing activity"
+      collection_method: "Use meters or equipment and material issue logs supported by receipts and stock checks. Match field time and travel to work events. Reconcile subcontractor resource or dataset scope to the operator's own ledger. For each included task and documented resource, distinguish actual forestry machinery duty, included road support and supplier operations. Record the actual chain oil product, issue, unused stock and returns."
+      unit: "kWh, MJ, kg, L, hours and km as recorded"
+      frequency: "Per reading, issue, trip, work event or supplier statement"
+      temporal_coverage: "Matched annual operating period and attributable service corrections"
+      site_scope: "In-scope stands and attributable travel, operational support and purchased activities"
+      aggregation_rule: "Assign dedicated activity directly and allocate pooled physical use only with supported drivers. Reconcile total across all uses. Keep distinct inputs and missing readings separate."
+      quality_evidence: "Meter checks, asset and issue logs, stock reconciliation, supplier statement and allocation record"
+    - protocol_id: cp_timber_and_waste
+      process_id: "annual_plantation_operation"
+      flow_role: "timber and residue custody"
+      record_type: "Owner timber and operational waste ledgers"
+      raw_fields: "Rights holder, stand and event, stock or lot ID, identity, status, quantity and scaling convention or measured gross and tare, time and receiver, custody and destination, documents for residual fate"
+      collection_method: "Match removal and load records to the owner register and first handoff. Record stand residues, pending stock and outbound waste separately. Obtain receiving evidence for documented external routes. For task-specific consumables such as confirmed chain oil, record verified recovered material retained on site, accepted by a waste receiver, or actually released. Identify recipient or receiving compartment and support the quantity independently of the amount issued. Keep missing portions open."
+      unit: "m3 or kg on documented basis, dates and record IDs"
+      frequency: "Per stock count, load, removal event or waste handoff"
+      temporal_coverage: "Opening stock through closeout and confirmed linked receiving records"
+      site_scope: "Declared stands, on-unit storage, first owner or authorized receiver and documented waste receiver"
+      aggregation_rule: "Reconcile opening plus inflow or generation with closing stock plus outgoing custody and other supported fates by material on the same basis. Keep unknown fates open."
+      quality_evidence: "Scaling tickets, stock counts, measured tare, receiver signature or manifest, and resolution log"
+    - protocol_id: cp_direct_and_land
+      process_id: "annual_plantation_operation"
+      flow_role: "direct emissions and land observations"
+      record_type: "Direct measurement, fuel and land-status evidence"
+      raw_fields: "Time and location, stand or source asset, measured quantity, substance and compartment, fuel and factor documentation, opening and closing mapped land state, known disturbances, monitoring gaps and uncertainty"
+      collection_method: "Match measured or calculated emissions to actual sources and intervals. Reconcile area and dates for documented land condition and changes. Track scope and comparability of any independent stock observations. For combustion, match the actual source ID, equipment/engine class, duty and control characteristics, fuel and carbon origin, fuel sulfur where relevant, activity units and supplier coverage. For direct material releases retain the individual substance, amount and actual receiving compartment."
+      unit: "kg, ha and dates as applicable"
+      frequency: "Per observation, event or supported calculation interval"
+      temporal_coverage: "Evidence-bearing intervals in the qualified period"
+      site_scope: "Declared unit and attributable emission sources and receiving compartments"
+      aggregation_rule: "Sum attributable supported quantities by substance and compartment, keep inventory evidence of land status by mapped period, and carry unobserved events and pools as gaps."
+      quality_evidence: "Measurement or factor documentation, fuel reconciliation, mapped land observations and coverage record"
+  calculation_rules:
+    - id: c_area
+      applies_to: "annual_plantation_operation_service"
+      rule: "Q = S / 10000, where S is the horizontal union area in m2 of eligible assigned and accepted polygons after exclusions. Check programme acceptance and period before using positive Q."
+      inputs:
+        - "Signed programme and closeout"
+        - "stable polygon IDs and geometry"
+        - "exclusions and overlap check"
+      output: "Distinct accepted managed area Q in ha"
+      source_ids:
+        - sec-hancock-simons-2002
+        - fao-forest-contracts-2001
+    - id: c_inventory
+      applies_to: "All inventory rows"
+      rule: "For each non-reference exchange report A_i / Q, with A_i measured or transparently derived for the matched eligible cohort on the exchange's native quantity basis. Retain the absolute quantities and calculation records."
+      inputs:
+        - "Positive Q"
+        - "direct and attributed annual totals"
+        - "original units and conversion evidence"
+      output: "Each exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-2021
+    - id: c_shared_use
+      applies_to: "Pooled inputs"
+      rule: "For a validated common driver, A_share = A_pool × U_unit / U_total. Require the same resource and interval and a complete positive pool driver U_total. Document the alternative split or gap when those conditions fail."
+      inputs:
+        - "Total actual pool use A_pool and matched driver for the unit U_unit and full pool U_total"
+      output: "Attributed share by resource and period"
+      source_ids:
+        - ec-pef-2021
+    - id: c_combustion
+      applies_to: "carbon_dioxide_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air"
+      rule: "For each species and actual source use a compatible measurement of emitted mass, or sum the matched activity × applicable source-specific factor for disjoint intervals. Use actual burn for fuel-based factors. Where energy is required, convert verified volume to mass with the actual fuel density and mass to energy with the applicable net calorific value. For other factor bases preserve documented duty time, work or distance, as applicable. Keep forest machinery and included road support separate and match the actual fuel and controls. Use an exhaust-specific value for exhaust rows. Where the factor also covers evaporative releases, resolve coverage or keep the combined result separately with its actual boundary. Use a fuel-supply-only dataset plus calculated foreground exhaust, or the complete fuel-and-use activity for the same covered source. Reconcile integrated supplier coverage to avoid duplicate supply or direct emissions. Keep possible unquantified emissions unresolved and zero only with evidence of absence."
+      inputs:
+        - cp_direct_and_land
+        - cp_site_use
+      output: "Supported kg by species and actual air compartment before division by Q"
+      source_ids:
+        - ipcc-mobile-combustion
+        - epa-moves-nonroad
+        - epa-moves6-overview
+        - ec-pef-2021
+    - id: c_custody_reconciliation
+      applies_to: "Actual material or waste records"
+      rule: "For each material on a common quantity and condition basis, opening stock plus generation or inward custody must reconcile to ending stock plus outgoing quantities and supported other fates within documented uncertainty. Identify other sources, open stock, differences and unavailable fates separately."
+      inputs:
+        - "Opening and closing stock"
+        - "generated or inward amounts"
+        - "documented onward custody"
+        - "condition and receipt records"
+      output: "Traceable stock and custody balance by material"
+      source_ids:
+        - sec-hancock-simons-2002
+        - ec-pef-2021
+  data_quality_requirements:
+    - id: dq_operator
+      applies_to: "Service scope and delivery"
+      requirement: "Establish the rights holder, fee, operator's ongoing whole-unit responsibility and actual completion of the annual programme, with accepted area linked to signing."
+      evidence: "Signed contract and programme, rights record, activity ledger and signed closeout"
+    - id: dq_area
+      applies_to: "Geometry and denominator"
+      requirement: "Establish one positive qualifying Q, coordinate/area method, boundary version and measurement uncertainty. Resolve duplicate or changed polygons, exclusions and non-equivalent periods."
+      evidence: "GIS or survey register, traceable analysis, period records and signed area acceptance"
+    - id: dq_quantity_join
+      applies_to: "Foreground exchanges"
+      requirement: "Identify source, grade, unit, dates, activity ID and method for each measured or calculated quantity. Show the split of direct and shared equipment, utilities and purchased components. Distinguish evidenced zeros, absent activities and unavailable data."
+      evidence: "Asset and meter records, allocation working, reconciliation and supplier coverage"
+    - id: dq_custody_climate
+      applies_to: "Ownership, residuals and environmental claims"
+      requirement: "Require custody and recipient records for actual transfers, direct-flow provenance and land boundary disclosure. Flag material unverified fates or carbon stock and land changes without assigning unsupported quantities."
+      evidence: "Timber and waste registers, receiving records, source and emission evidence, mapped land-state records"
+validation_rules:
+  - rule_id: v_scope_and_acceptance
+    applies_to: "Reference service"
+    rule: "Reject a task-only job, own-account forestry, changed operator timber title or a file lacking evidenced whole-unit assignment, annual coverage, completed programme and first rights-holder acceptance."
+    source_ids:
+      - unsd-cpc3-2025
+      - sec-hancock-simons-2002
+      - fao-forest-contracts-2001
+  - rule_id: v_denominator
+    applies_to: "Reference and inventory"
+    rule: "Require one positive deduplicated Q and the same declared operating cohort for each numerator. Reject event-area totals, acreage inferred from fee alone, unverified area or prorated partial years as the reference. Document measurement uncertainty and area exceptions."
+    source_ids:
+      - sec-stv-claw-2005
+      - fao-forest-contracts-2001
+      - ec-pef-2021
+  - rule_id: v_burden_and_fate
+    applies_to: "Foreground evidence"
+    rule: "Reconcile measured/shared use, failed attempts and documented custody including residuals. Detect overlap between supplier modules and metered inputs and distinguish missing values, supported zeros and scope exclusions. Material missing evidence leaves the result incomplete for comparison."
+    source_ids:
+      - ec-pef-2021
+      - sec-hancock-simons-2002
+  - rule_id: v_combustion_and_task_fate
+    applies_to: "Machinery, included support and task material fate"
+    rule: "Match equipment and covered intervals to the signed annual programme. Verify the applicable exhaust definition and cross-check that supplier, road and forestry equipment quantities and species are treated once. Require actual material identity and verified handoff or receiving compartment before describing an evidenced fate. Screen for product-form differences and keep unknown quantities unresolved."
+    source_ids:
+      - ipcc-mobile-combustion
+      - epa-moves-nonroad
+      - epa-moves6-overview
+      - sec-hancock-simons-2002
+      - husqvarna-chain-oil-sds
+      - ec-pef-2021
+  - rule_id: v_native_and_claims
+    applies_to: "Native exchange links and interpretation"
+    rule: "Require verified flow, property and unit compatibility before using a native exchange. Demand attribution and measurement or a qualified documented method before posting elementary flows. Keep the service result separate from a timber footprint, causal forestry performance assertion or carbon claim."
+    source_ids:
+      - ec-pef-2021
+      - ipcc-mobile-combustion
+      - fao-forest-contracts-2001
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset only after documented technical and scientific review and sufficient evidence of use fitness"
+  downstream_use: "Operation-service input to a separate land or timber system when the rights-holder relationship, service scope, stand type, work programme, period, service area and site context are compatible."
+  allowed_use: "Inventory of a documented contracted complete operating year for an existing softwood timber plantation unit, on accepted managed hectares and within the declared geography and site conditions."
+  excluded_use: "Default proxy for site establishment, individual tasks, natural forest management, timber yield or footprint, forest growth, later logistics and milling, climate performance or credit issuance."
+  required_metadata: "Rights and custody model, stand and area convention, period dates and equivalence basis, work and completion scope, acceptance support, geography, normalized and absolute quantities, version and source provenance."
+  required_quality_disclosure: "Report measured versus calculated quantities, allocation and sensitivity, direct and subcontract coverage, uncertainty, rework and exceptions, waste and timber custody, climate and land boundary, and remaining unresolved exchanges or data. The external evidence supplies no transferable quantity ranges for area-normalized resources, wastes, timber or carbon."
+  update_trigger: "Review changes to stand or rights boundaries, operating responsibility, period or acceptance basis, allocation, supplier coverage, resource and residual profile, or data currency."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 464](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=464)"
+    used_for: "Fee-based forestry unit operation and distinction from separately bought support activities."
+  - id: "sec-stv-claw-2005"
+    type: "literature"
+    reference: "[Southern Timber Venture, LLC, 2004 and 2003 audited financial statements, SEC Exhibit 99.2, Note 7, p. 12](https://www.sec.gov/Archives/edgar/data/75677/000110465905014271/a05-5653_1ex99d2.htm)"
+    used_for: "Observed annual area-based management fee and paid timberland management, separate from timber sales and land commissions."
+  - id: "sec-hancock-simons-2002"
+    type: "literature"
+    reference: "[Hancock–Simons Master Timber Management Agreement, effective 1998, SEC Exhibit 10.11, sections 1, 5.03–5.05 and 8](https://www.sec.gov/Archives/edgar/data/784011/000110465902001282/j3165_ex10d11.htm)"
+    used_for: "Actual property operating and subcontract obligations, management records, scope controls and retained title to property and timber."
+  - id: "fao-forest-contracts-2001"
+    type: "official_guidance"
+    reference: "[FAO, Governance principles for concessions and contracts in public forests, 2001, chapter 7, annual contractor report](https://www.fao.org/4/y1398e/y1398e07.htm)"
+    used_for: "Evidence structure for a contract area, operating work programme and annual completion reporting."
+  - id: "ec-pef-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.4–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Resource inventory, documented land and waste flows, attribution by subdivision or relevant physical relationship, and support for primary data."
+  - id: "ipcc-mobile-combustion"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Vol. 2, Ch. 3, §§3.2–3.3, Table 3.3.1 (PDF p. 36)](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=36)"
+    used_for: "Differentiated actual on-road and off-road activity, separate forest machinery CO2, CH4 and N2O, factor scope and fuel-carbon origin."
+  - id: "epa-moves-nonroad"
+    type: "method_factor"
+    reference: "[US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, EPA-420-R-21-021, §§2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Scope, duty and pollutant bases for actual non-road compression-ignition engines, including exhaust PM2.5 and sulfur partition."
+  - id: "epa-moves6-overview"
+    type: "official_guidance"
+    reference: "[US EPA, Overview of EPA’s Motor Vehicle Emission Simulator (MOVES6), EPA-420-R-26-005, §§3.1 and 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Distinguish the mobile source classes and road/non-road modelling boundaries. Select a matched local emissions method before use."
+  - id: "husqvarna-chain-oil-sds"
+    type: "literature"
+    reference: "[Husqvarna Chain Oil Australia SDS 942743, v03, 28 November 2025, §§1 and 3, p. 1](https://www-static-nw.husqvarna.com/hbd/tdrdownload/v2/pub000091720/doc000218595/SDS/vYl1Kq1mhnu-YONM6ClwTZu3YmY?httproute=True#page=1)"
+    used_for: "Identifies one commercial mineral chain oil with additives. Match actual supplier and formulation before use."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ed633d95184749d69b6756182b50e0479264d11e6d060570bcbf8c04648928d4"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7969"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7969
+          line: 65
+          column: 1
+        end:
+          offset: 11291
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing softwood plantation in a defined unit with dated opening condition, mapped stand register, continuing land and timber rights, signed operator responsibility and approved period programme. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower contract operation of an existing softwood forestry unit for another rights holder. |\n| recursive_input_rule | Keep existing land, standing stock, access infrastructure and pre-period work as starting context. Subdivide attributable operations or account for each retained supplier component once and resolve overlap with direct site records. |\n| upstream_dataset_requirement | Link actual attributable fuel, purchased power, materials, consumed services and documented waste routes to compatible supply, transport or treatment data. Include the part of an outsourced activity attributable to this service only once. |\n| disclosure | Report authority and title, unit perimeter and stand state, period, actual programme and acceptance, omitted area and activities, resource attribution and coverage, custody and fate, land-use boundary, and evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_operator_period | assigned unit and programme | Include attributable planning, site visits, equipment use, programme execution and supervision, monitoring, completion evidence and correction required for first signed period acceptance. Join work and supporting resources by unit, stand or activity and period. Include documented service-generated waste handoff and treatment as linked burdens of the originating period. | unsd-cpc3-2025; sec-hancock-simons-2002; fao-forest-contracts-2001 |\n| b_asset_and_timber_custody | land and timber | Preserve owner title and distinguish operator custody of removed timber from a change in title. Record actual on-unit timber removals, owner inventory and first documented handoff on the owner's behalf, with standing and handed-off quantities separate. Exclude post-handoff haulage of timber and processing from this service. Keep independently marketed timber in its own product system. | unsd-cpc3-2025; sec-stv-claw-2005; sec-hancock-simons-2002 |\n| b_land_and_climate | managed landscape and elementary exchanges | Report the land-use type, prior state, measured area and dates, and distinguish any documented transformation and affected area from continuing occupation. Only enter a land or other elementary exchange with a supported identity, quantity and assessment boundary. Disclose unevaluated carbon pools, stock changes and actual disturbances. Stand area, apparent growth and custody of harvested wood supply no basis for default uptake, loss, sequestration, permanence, avoided emissions or credits. | ec-pef-2021; fao-forest-contracts-2001 |\n| b_residual_custody | operational residues and waste | Distinguish residues left in place, owner-retained transfers, separately shipped waste and evidenced direct releases. Use measured quantities with dates, location, custody and route for actual fates. Carry missing destination, receipt, release quantity or receiving compartment as a gap. | ec-pef-2021; fao-forest-contracts-2001 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 287
+              line: 9
+              column: 1
+            end:
+              offset: 361
+              line: 9
+              column: 75
+          text: "# Contract annual operation of an existing softwood timber plantation unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7969
+              line: 65
+              column: 1
+            end:
+              offset: 7990
+              line: 65
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22774"
+      family: "allocation"
+      span:
+        start:
+          offset: 22774
+          line: 311
+          column: 1
+        end:
+          offset: 24538
+          line: 319
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_first | attributable service activities | Subdivide by measured activity and assign dedicated use directly. For pooled equipment or field support, use asset-specific run or operator hours only where verified as proportional to use under comparable loads. For pooled electricity use metering or supported demand and usage. Use the same interval and full shared pool for numerator and denominator and reconcile totals. Disclose sensitivities for consequential shares. | ec-pef-2021 |\n| a_exception_rework | incomplete work and programme correction | Retain resources for repeat visits, rejected operations corrected by closeout and integral failed attempts for the accepted service cohort. Separate physically traceable work for excluded parcels or independently commissioned tasks. If a rejected or abandoned part shares inseparable burdens, disclose it and retain attributable effort in the delivered cohort where justified. Withhold a comparable result when the split is material and unresolved. Do not earn additional area for rework. | ec-pef-2021; fao-forest-contracts-2001 |\n| a_owner_timber | standing stock, removals and subcontracted operations | Owner-held timber is a custody and reconciliation record at the service boundary and receives no service co-product split or avoided burden credit. Where the rights holder models the timber separately, link the measured service burden once. Use either a verified supplier inventory for a purchased operational component or its equivalent disaggregated activities and resources. Reconcile exclusions to prevent double counting. | unsd-cpc3-2025; sec-hancock-simons-2002; ec-pef-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 287
+              line: 9
+              column: 1
+            end:
+              offset: 361
+              line: 9
+              column: 75
+          text: "# Contract annual operation of an existing softwood timber plantation unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22774
+              line: 311
+              column: 1
+            end:
+              offset: 22814
+              line: 311
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35910"
+      family: "validation"
+      span:
+        start:
+          offset: 35910
+          line: 350
+          column: 1
+        end:
+          offset: 38126
+          line: 360
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_and_acceptance | Reference service | Reject a task-only job, own-account forestry, changed operator timber title or a file lacking evidenced whole-unit assignment, annual coverage, completed programme and first rights-holder acceptance. | unsd-cpc3-2025; sec-hancock-simons-2002; fao-forest-contracts-2001 |\n| v_denominator | Reference and inventory | Require one positive deduplicated Q and the same declared operating cohort for each numerator. Reject event-area totals, acreage inferred from fee alone, unverified area or prorated partial years as the reference. Document measurement uncertainty and area exceptions. | sec-stv-claw-2005; fao-forest-contracts-2001; ec-pef-2021 |\n| v_burden_and_fate | Foreground evidence | Reconcile measured/shared use, failed attempts and documented custody including residuals. Detect overlap between supplier modules and metered inputs and distinguish missing values, supported zeros and scope exclusions. Material missing evidence leaves the result incomplete for comparison. | ec-pef-2021; sec-hancock-simons-2002 |\n| v_combustion_and_task_fate | Machinery, included support and task material fate | Match equipment and covered intervals to the signed annual programme. Verify the applicable exhaust definition and cross-check that supplier, road and forestry equipment quantities and species are treated once. Require actual material identity and verified handoff or receiving compartment before describing an evidenced fate. Screen for product-form differences and keep unknown quantities unresolved. | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; sec-hancock-simons-2002; husqvarna-chain-oil-sds; ec-pef-2021 |\n| v_native_and_claims | Native exchange links and interpretation | Require verified flow, property and unit compatibility before using a native exchange. Demand attribution and measurement or a qualified documented method before posting elementary flows. Keep the service result separate from a timber footprint, causal forestry performance assertion or carbon claim. | ec-pef-2021; ipcc-mobile-combustion; fao-forest-contracts-2001 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 287
+              line: 9
+              column: 1
+            end:
+              offset: 361
+              line: 9
+              column: 75
+          text: "# Contract annual operation of an existing softwood timber plantation unit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35910
+              line: 350
+              column: 1
+            end:
+              offset: 35932
+              line: 350
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_operator_period"
+      identity_kind: "explicit"
+      unit_id: "normative_7969"
+      source_span:
+        start:
+          offset: 9302
+          line: 80
+          column: 1
+        end:
+          offset: 9796
+          line: 80
+          column: 495
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_asset_and_timber_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7969"
+      source_span:
+        start:
+          offset: 9797
+          line: 81
+          column: 1
+        end:
+          offset: 10296
+          line: 81
+          column: 500
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_land_and_climate"
+      identity_kind: "explicit"
+      unit_id: "normative_7969"
+      source_span:
+        start:
+          offset: 10297
+          line: 82
+          column: 1
+        end:
+          offset: 10902
+          line: 82
+          column: 606
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_residual_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7969"
+      source_span:
+        start:
+          offset: 10903
+          line: 83
+          column: 1
+        end:
+          offset: 11289
+          line: 83
+          column: 387
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_first"
+      identity_kind: "explicit"
+      unit_id: "normative_22774"
+      source_span:
+        start:
+          offset: 22887
+          line: 315
+          column: 1
+        end:
+          offset: 23379
+          line: 315
+          column: 493
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_exception_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_22774"
+      source_span:
+        start:
+          offset: 23380
+          line: 316
+          column: 1
+        end:
+          offset: 23977
+          line: 316
+          column: 598
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_owner_timber"
+      identity_kind: "explicit"
+      unit_id: "normative_22774"
+      source_span:
+        start:
+          offset: 23978
+          line: 317
+          column: 1
+        end:
+          offset: 24536
+          line: 317
+          column: 559
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope_and_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_35910"
+      source_span:
+        start:
+          offset: 36005
+          line: 354
+          column: 1
+        end:
+          offset: 36322
+          line: 354
+          column: 318
+    - pointer: "/validation_rules/1"
+      rule_id: "v_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_35910"
+      source_span:
+        start:
+          offset: 36323
+          line: 355
+          column: 1
+        end:
+          offset: 36696
+          line: 355
+          column: 374
+    - pointer: "/validation_rules/2"
+      rule_id: "v_burden_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_35910"
+      source_span:
+        start:
+          offset: 36697
+          line: 356
+          column: 1
+        end:
+          offset: 37072
+          line: 356
+          column: 376
+    - pointer: "/validation_rules/3"
+      rule_id: "v_combustion_and_task_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_35910"
+      source_span:
+        start:
+          offset: 37073
+          line: 357
+          column: 1
+        end:
+          offset: 37689
+          line: 357
+          column: 617
+    - pointer: "/validation_rules/4"
+      rule_id: "v_native_and_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_35910"
+      source_span:
+        start:
+          offset: 37690
+          line: 358
+          column: 1
+        end:
+          offset: 38124
+          line: 358
+          column: 435
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7969"
+      source_span:
+        start:
+          offset: 7969
+          line: 65
+          column: 1
+        end:
+          offset: 7990
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7969"
+      source_span:
+        start:
+          offset: 8018
+          line: 69
+          column: 1
+        end:
+          offset: 9229
+          line: 76
+          column: 238
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22774"
+      source_span:
+        start:
+          offset: 22774
+          line: 311
+          column: 1
+        end:
+          offset: 22814
+          line: 311
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35910"
+      source_span:
+        start:
+          offset: 35910
+          line: 350
+          column: 1
+        end:
+          offset: 35932
+          line: 350
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ed633d95184749d69b6756182b50e0479264d11e6d060570bcbf8c04648928d4"
+  generated_content_sha256: "sha256:b6bcbfc5c6bc93d7eef51679609507ce30073b496f0d247fdf5155798a4fd311"

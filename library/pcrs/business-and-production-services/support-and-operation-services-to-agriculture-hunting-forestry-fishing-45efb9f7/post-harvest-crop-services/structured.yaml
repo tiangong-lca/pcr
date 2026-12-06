@@ -1,10 +1,1103 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86111"
-  title: "Post-harvest crop services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.post-harvest-crop-services"
+  classification_refs: "CPC 3.0 86111, narrower service route within Post-harvest crop services"
+  covered_products: "Contract drying and mechanical cleaning service for customer-owned shelled maize for food or feed"
+  excluded_products: "Propagation seed conditioning, cotton ginning, other crops, other fuel or dryer configurations, standalone drying or cleaning, storage, growing and harvesting, shelling, grain resale, milling, manufactured food or feed"
+  representative_product: "Bulk maize drying and cleaning service at the provider's dispatch gate"
+  production_route: "Receive and weigh shelled wet maize, dry in a direct-fired pipeline natural-gas dryer, cool, mechanically screen, inspect and release in bulk"
+  market_state: "Contract service completed upon acceptance of conforming bulk grain for return to the customer or its designated recipient"
+functional_unit:
+  what: "Contract drying and mechanical cleaning service for a customer's shelled maize for food or feed"
+  how_much: "Treatment associated with 1 kg net accepted conditioned maize as dispatched, at measured dispatch moisture"
+  how_well: "Meets the declared customer acceptance specification for intended use, wet-basis moisture, broken corn and foreign material, and any applicable lot release criteria"
+  how_long_or_cycle: "One completed intake-to-dispatch service cycle, including any rework necessary for acceptance"
+  reference_flow_link: "maize_conditioning_service"
+system_boundary:
+  rules:
+    - rule_id: gate_to_gate
+      applies_to: "contracted service"
+      rule: "Include lot receipt and sampling, on-site unloading, wet buffer and any short-term aeration needed for conditioning, dryer warm-up and operation, cooling, screening and dust control, rework, lot release and bulk load-out. End at the provider's accepted dispatch gate. Exclude separate commercial storage, road transport on either side of the gate, and downstream transformation."
+      source_ids:
+        - codex-cxc-51-cereals
+        - epa-ap42-grain-elevators
+    - rule_id: customer_custody
+      applies_to: "intake and dispatch grain"
+      rule: "Keep measured intake and conditioned return as two custody transfers of the same customer lot. The standalone service includes provider operations and their supporting inputs. Where native inventory links would import crop burdens through custody rows, retain the transfers in the lot balance and link upstream grain only in the customer's integrated study."
+      source_ids:
+        - un-cpc-3-0-86111
+        - ec-pef-method-2021
+    - rule_id: operational_emissions
+      applies_to: "dryer, screens and handling"
+      rule: "Include on-site combustion, grain-derived evaporated moisture, and escaped dust. Track captured dust as transferred waste. Reconcile grain particulate by release point and size definition to avoid overlap between dust-control records and air releases. Include any additionally applicable material exchange as its own flow and justify any capital or minor operating cut-off."
+      source_ids:
+        - epa-ap42-grain-elevators
+        - epa-ap42-natural-gas
+        - ec-pef-method-2021
+    - rule_id: quality_release
+      applies_to: "accepted service output"
+      rule: "Document lot identity and acceptance against the contracted food or feed specification and applicable release requirements. Record the sampling and test methods at intake and dispatch. Use the recorded limits for each market and lot to establish accepted mass."
+      source_ids:
+        - codex-cxc-51-cereals
+        - usda-fgis-corn-grading
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned shelled maize accepted at the provider's receiving gate, with lot and ownership records, net weigh-in and representative wet-basis moisture"
+  starting_condition_role: "Customer material transfer recorded for physical reconciliation and linked to the customer's grain inventory"
+  product_classification_scope: "CPC 3.0 86111, contract primary-market conditioning of shelled maize using the specified route"
+  recursive_input_rule: "Link grid electricity, gas supply and applicable waste treatment to suitable datasets. Link upstream crop and third-party grain transport in the customer product system."
+  upstream_dataset_requirement: "In an integrated grain study retain upstream crop and transport burdens once at the quantity physically fed to conditioning, including grain lost during service. Use utility supply datasets ending before on-site use."
+  disclosure: "Disclose service-only gate, custody and handoff records, matched quality and moisture basis, utility supply, direct emissions, treatment destinations, study cut-offs and coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract drying and mechanical cleaning service for shelled maize"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Customer ownership and service contract"
+    - "maize form and food or feed end use"
+    - facility
+    - "season and reporting interval"
+    - "intake and dispatch gates"
+    - "lot traceability"
+    - "measured intake and dispatch wet-basis moisture"
+    - "contracted moisture and broken corn and foreign material limits and test methods"
+    - "lot acceptance decision and any additional release criteria"
+    - "natural-gas dryer and dust-control configuration"
+    - "handling of rejected maize and residues"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_dispatch_basis
+    applies_to: "service reference and all inventory amounts"
+    required_property_ref:
+      name: "Net mass of accepted conditioned maize served"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Normalize completed campaign totals to measured conforming dispatch net mass at actual dispatch moisture. Exclude tare, rejects, captured residues, and invoiced or moisture-standardized mass from the denominator."
+  - id: wet_basis_fraction
+    applies_to: "lot and side-stream balances"
+    required_property_ref:
+      name: "Water per mass of sampled material"
+      uuid: ""
+    required_unit: "kg/kg"
+    rule: "Use wet-basis water mass fraction, with a wet-basis percentage divided by 100. The sample basis must represent the weighed stream, including material measured as part of that stream. Use separate masses and moisture measurements when grain and foreign material are tested separately."
+  - id: fuel_energy_basis
+    applies_to: "pipeline natural gas"
+    required_property_ref:
+      name: "Fuel energy on a lower heating value basis"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve metered quantity, reference temperature and pressure for measured volume, and the supplier heating-value basis. Convert with documented supplier data and record any conversion from higher to lower heating value."
+  - id: electricity_basis
+    applies_to: "grid electricity"
+    required_property_ref:
+      name: "Metered electrical energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record purchased electricity in kWh and gas in MJ as separate exchanges."
+process_map:
+  - id: maize_conditioning
+    name: "Contract maize conditioning"
+    inclusion: "required"
+    inclusion_condition: "Combined drying and mechanical screening at the declared site"
+    role: "Receipt, warm-up, drying, cooling, screening, dust control and bulk dispatch recorded separately when assigning activity, with one service output"
+    quantitative_reference: "maize_conditioning_service per 1 kg accepted conditioned maize served"
+process_inventory:
+  - id: maize_conditioning
+    label: "Contract maize conditioning"
+    inputs:
+      product:
+        - row_id: maize_wet_intake
+          role: "Intake moisture and customer material"
+          name: "Customer-owned wet shelled maize"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Accepted wet grain enters the provider's custody for treatment and remains the customer's property."
+          amount:
+            expression: "Net mass weighed at receiving for the accepted service cohort. Retain the intake moisture and lot custody record."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-3-0-86111
+                - usda-fgis-corn-grading
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased electricity"
+          name: "Grid electricity at the service site"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Electricity supplies the site's motors, fans and controls."
+          amount:
+            expression: "Metered and attributable electricity from handling, drying fans, cooling, screening, dust collection and load-out, including closure of shared meters."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-grain-elevators
+                - ec-pef-method-2021
+            ranges: []
+        - row_id: pipeline_natural_gas
+          role: "Dryer fuel"
+          name: "Pipeline natural gas at the dryer"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Pipeline gas feeds the dryer burner inside the service boundary."
+          amount:
+            expression: "Dryer gas consumption on a lower heating value basis, including attributed preheat and service-related restarts."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-natural-gas
+                - ec-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: maize_conditioning_service
+          role: "Completed contract service"
+          name: "Contract drying and mechanical cleaning service for shelled maize"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The provider delivers a completed service when the lot passes release and leaves the dispatch gate."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-3-0-86111
+                - usda-fgis-corn-grading
+            ranges: []
+        - row_id: maize_conditioned_return
+          role: "Conforming customer material returned"
+          name: "Customer-owned dried and mechanically cleaned shelled maize"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Custody of the conditioned grain returns to the client or its nominated receiver at bulk dispatch."
+          amount:
+            expression: "Record actual custody transfer at the accepted bulk dispatch weight and measured moisture. This physical mass also measures the amount of service delivered."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-3-0-86111
+                - codex-cxc-51-cereals
+                - usda-fgis-corn-grading
+            ranges: []
+      waste:
+        - row_id: maize_screenings
+          role: "Discarded screening fraction"
+          name: "Discarded maize screenings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Screening separates a physically distinct fraction for disposal in this route."
+          amount:
+            expression: "Net weight of the screening fraction transferred to documented waste treatment. Retain moisture evidence for the balance."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - codex-cxc-51-cereals
+                - epa-ap42-grain-elevators
+            ranges: []
+        - row_id: maize_collected_dust
+          role: "Collected grain dust"
+          name: "Captured maize grain dust for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Dust retained by filtration or collection exits the process through a waste transfer."
+          amount:
+            expression: "Net mass collected by dust control and sent to treatment. Account for dust merged into screenings at disposition only once."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-grain-elevators
+                - ec-pef-method-2021
+            ranges: []
+        - row_id: maize_rejected_grain
+          role: "Discarded off-spec grain"
+          name: "Rejected shelled maize for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Grain that fails the acceptance criteria and is discarded exits through the waste gate."
+          amount:
+            expression: "When an in-process lot is rejected and discarded, retain net mass, moisture and treatment transfer. Reworked grain only crosses the gate when dispatched."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - codex-cxc-51-cereals
+                - usda-fgis-corn-grading
+                - ec-pef-method-2021
+            ranges: []
+      elementary:
+        - row_id: maize_evaporated_water
+          role: "Grain water removed"
+          name: "Water vapour from maize drying, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Water removed from grain leaves the dryer as vapour in the exhaust stream."
+          amount:
+            expression: "Estimate grain water transferred to exhaust from the lot water balance. Exclude incoming air humidity and combustion-generated water from this exchange."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - nch-61-maize-shrink
+            ranges: []
+        - row_id: maize_fugitive_particulate
+          role: "Escaped grain particulate"
+          name: "Fugitive maize grain particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for evidenced fugitive grain particles that reach outdoor air during the in-scope handling, cleaning, cooling, drying or bulk dispatch. Map actual escape points. Count ducted grain particulate through its separate measured route and leave captured material on its actual stock or waste account."
+          amount:
+            expression: "Use the attributable fraction that escapes at independently identified outdoor fugitive points. If using size fractions, model only mutually exclusive fractions."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "external_source"
+              source_ids:
+                - epa-ap42-grain-elevators
+            ranges: []
+        - row_id: dryer_fossil_carbon_dioxide
+          role: "Fossil carbon dioxide"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66)"
+          description: "The dryer burner releases fossil carbon dioxide from fuel combustion."
+          amount:
+            expression: "Use direct burner emissions or derive the released mass using attributable fuel on the matching basis and documented combustion carbon data."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "external_source"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - epa-ap42-natural-gas
+            ranges: []
+        - row_id: dryer_fossil_methane
+          role: "Fossil methane"
+          name: "methane (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66)"
+          description: "Unoxidized methane released at the burner forms a separate air exchange."
+          amount:
+            expression: "Use a compatible direct measurement or a documented burner and fuel-specific factor."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "external_source"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - epa-ap42-natural-gas
+            ranges: []
+        - row_id: dryer_nitrous_oxide
+          role: "Nitrous oxide"
+          name: "nitrous oxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66)"
+          description: "Nitrous oxide released by the burner forms a separate greenhouse-gas exchange."
+          amount:
+            expression: "Use a compatible direct measurement or a documented factor matched to burner operation and control configuration."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "external_source"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - epa-ap42-natural-gas
+            ranges: []
+        - row_id: dryer_nitrogen_oxides
+          role: "Nitrogen oxides"
+          name: "Nitrogen oxides as nitrogen dioxide equivalent, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record burner nitrogen oxides in the same equivalent basis as the selected elementary flow."
+          amount:
+            expression: "Use direct burner results or a justified factor for the burner and its controls, retaining the nitrogen dioxide equivalent basis."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "external_source"
+              source_ids:
+                - epa-ap42-natural-gas
+            ranges: []
+        - row_id: dryer_carbon_monoxide
+          role: "Carbon monoxide"
+          name: "carbon monoxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66)"
+          description: "Carbon monoxide is a separate burner exhaust species."
+          amount:
+            expression: "Use direct burner results or a justified factor for fossil fuel combustion under representative conditions. Exclude carbon monoxide from other sources from this fossil exchange."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "external_source"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - epa-ap42-natural-gas
+            ranges: []
+        - row_id: dryer_sulfur_dioxide
+          role: "Sulfur dioxide"
+          name: "sulfur dioxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac48-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66)"
+          description: "Sulfur in the burner fuel can give rise to sulfur dioxide in the exhaust."
+          amount:
+            expression: "Use direct results or a justified factor consistent with the measured or specified sulfur content of supplied gas."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "external_source"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - epa-ap42-natural-gas
+            ranges: []
+        - row_id: maize_ducted_particulate
+          role: "Ducted maize grain particulate to air"
+          name: "Ducted maize grain particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for the filterable grain-origin fraction attributable to an actual external duct or dryer outlet after any installed capture and control. Identify the source and tested fraction. Where mixed with combustion particulate, use a supported source-resolved grain fraction. Captured solids stay on their recorded stock or waste fate."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - epa-ap42-grain-elevators
+                - us-epa-method-5
+            ranges: []
+        - row_id: dryer_burner_filterable_pm
+          role: "Filterable particulate from dryer fuel combustion to air"
+          name: "Filterable particulate from dryer fuel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a supported, separately identifiable filterable combustion particulate fraction actually released by the direct-fired dryer. Quantify the attributed burner fraction at the atmospheric crossing. Exclude grain solids, condensable particulate and captured mass from this row."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - epa-ap42-natural-gas
+                - us-epa-method-5
+            ranges: []
+        - row_id: dryer_burner_condensable_pm
+          role: "Condensable particulate from dryer fuel combustion to air"
+          name: "Condensable particulate from dryer fuel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where the condensable particulate release has been determined for the actual source under a compatible method and is separably attributable to fuel combustion. Keep it distinct from filterable particles, condensed moisture and any separately quantified organic species with overlapping coverage."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air_release
+              source_ids:
+                - epa-ap42-natural-gas
+                - us-epa-method-202
+            ranges: []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "utilities, operation and rework"
+    rule: "Subdivide and assign lot or line records first. Include attributable warm-up, downtime needed to complete service, and rework. Include consumed resources and discarded outputs from failed in-scope runs in the campaign total even when those runs contribute no accepted mass."
+    source_ids:
+      - ec-pef-method-2021
+  - rule_id: shared_meter
+    applies_to: "unresolved shared utility totals"
+    rule: "Use a physically supported driver for each load within its meter interval. For the same dryer configuration under comparable conditions, use documented effective drying duty based on grain water removed for operating heat. Assign warm-up or idle energy by recorded dryer time and load. Use motor power times working time for shared electric loads, or handled mass only with evidence of comparable load and operating intensity. Reconcile all assigned and excluded loads to each meter total. Hold the result for review if a material shared load has no defensible driver."
+    source_ids:
+      - ec-pef-method-2021
+      - nch-61-maize-shrink
+  - rule_id: single_service
+    applies_to: "customer grain and waste destinations"
+    rule: "Assign the included burdens to the service and retain custody and waste balances. Customer grain return retains the customer's material function. Document actual treatment burdens with no avoided-product credits in this service dataset. If the provider or customer intentionally supplies a marketable residue or uses it as a useful feed output, stop applying this single-output route to that campaign and establish the multifunctionality treatment separately."
+    source_ids:
+      - un-cpc-3-0-86111
+      - ec-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_lot_custody
+      process_id: "maize_conditioning"
+      flow_role: "process cohort and release data"
+      record_type: "scale tickets, custody log, sampling and lab records"
+      raw_fields: "lot_id, job_id, owner, intended use, timestamp, gross and tare, test method, intake and dispatch moisture, broken corn and foreign material results and thresholds, acceptance, rerun identifiers, inventory reconciliation"
+      collection_method: "Match receipt and bulk load-out to a single customer lot, using calibrated net weighing and representative wet-basis moisture sampling. Record moisture and impurity sample definitions and release acceptance. Link rework to the first receipt."
+      unit: "kg, kg/kg"
+      frequency: "Each delivery and dispatch or disposal, with any rework linked"
+      temporal_coverage: "Ongoing over the whole declared service season or complete declared campaign"
+      site_scope: "Same site and equipment route"
+      aggregation_rule: "Sum unique accepted dispatch net weights from closed jobs to obtain the reference denominator. Reconcile corresponding intake and all dispositions."
+      quality_evidence: "Signed job and acceptance record, scale and moisture calibration, sample and test documentation"
+    - protocol_id: cp_utility_reconciliation
+      process_id: "maize_conditioning"
+      flow_role: "operational and meter evidence"
+      record_type: "meter exports, supplier records, dryer log and equipment load record"
+      raw_fields: "meter identifier, interval, readings, fuel basis, heating value and conditions, voltage and grid region, dryer and motor operating periods and loads, starts, downtime, work order, other users"
+      collection_method: "Submeter when possible and align meter intervals with work orders. Reconcile shared loads and meter totals with supplier bills and disclose residuals and exclusions."
+      unit: "kWh, MJ, volume at stated conditions, h, kW"
+      frequency: "Meter intervals and each service run; reconcile each billing interval"
+      temporal_coverage: "Same interval as the closed job cohort, with justified reconciliation for crossing intervals"
+      site_scope: "Eligible equipment and all users of shared meters"
+      aggregation_rule: "Sum and attribute same-cohort quantities, then normalize per 1 kg reference flow."
+      quality_evidence: "Meter calibration, supplier bills and factors, driver justification and reconciliation"
+    - protocol_id: cp_material_disposition
+      process_id: "maize_conditioning"
+      flow_role: "material balance evidence"
+      record_type: "waste transfer notes, collector and screening records, reject log"
+      raw_fields: "lot and disposition identifier, separate quantity, moisture or justified estimate, weighed residues, collector assignment, stock status, event date, treatment destination"
+      collection_method: "Weigh separate residue streams, trace any merged streams to one final transfer, document spills and rejects, and resolve rework or hold inventory before closing the cohort."
+      unit: "kg, kg/kg"
+      frequency: "Each physical transfer and stock close"
+      temporal_coverage: "Same full campaign"
+      site_scope: "Receipt, drying, screening, dust collection and load-out areas"
+      aggregation_rule: "Sum net losses and dispositions by distinct pathway over the same closed cohort and normalize per 1 kg reference flow."
+      quality_evidence: "Scale records, moisture basis, transfer receipts, stock reconciliation"
+    - protocol_id: cp_air_release
+      process_id: "maize_conditioning"
+      flow_role: "Actual grain, burner and combined release paths"
+      record_type: "Equipment and gas-path diagram, firing and grain-handling logs, source tests and control records"
+      raw_fields: "Facility and lot, direct-fired configuration and equipment ID, fuel grade and actual firing activity and basis, dry and wet gas conditions, duct or fugitive location, control and bypass state, compound identity, filterable or condensable fraction and size basis, measured concentration and discharge volume or mass, test interval, detection limit, factor revision and captured quantity"
+      collection_method: "Verify the burner heats drying air directly and map grain, combustion and combined ducts or fugitive paths to their actual exterior exit. Use suitable source measurements and keep capture records. Use only a documented representative equipment and control factor where justified. Logs distinguish startup, restart, failed runs and ordinary load for the matched campaign."
+      unit: "kg, MJ, m3 of gas and h as recorded"
+      frequency: "Per source, matched operating interval and test"
+      temporal_coverage: "Same declared campaign with applicable startup, normal, rework and failure intervals"
+      site_scope: "Actual dryer, grain handling, control and environmental crossing points"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Source test, method fraction and species, representative equipment and operating state, calibrated basis and control evidence, coverage and non-detects"
+  calculation_rules:
+    - id: dispatch_denominator
+      applies_to: "maize_conditioning_service"
+      rule: "D = sum of net accepted dispatch weights for unique, closed lots on the declared route. D must be positive. Keep failed in-scope runs in the matched numerators and count an accepted quantity only at final dispatch. Treat a wholly failed campaign with no accepted dispatch as ineligible for normalization."
+      inputs:
+        - "Weigh-out and release records"
+        - tare
+        - "lot genealogy"
+      output: "D in kg"
+      source_ids:
+        - usda-fgis-corn-grading
+        - ec-pef-method-2021
+    - id: grain_components
+      applies_to: "intake, return and solids leaving the site"
+      rule: "For each matched stream s, dry matter = m_s × (1 − w_s) and water = m_s × w_s, where m_s is net as-weighed mass and w_s is its wet-basis water mass fraction. Use the sum of each stream's component masses for composites."
+      inputs:
+        - "Same-stream masses"
+        - "water mass fractions"
+        - "lot membership"
+      output: "kg dry matter and kg water by stream"
+      source_ids:
+        - nch-61-maize-shrink
+        - usda-fgis-corn-grading
+    - id: dry_and_water_closure
+      applies_to: "completed lot and campaign"
+      rule: "From the input dry matter subtract dry matter in accepted dispatch, discarded grain, screenings, collected dust and other documented grain-derived solid outputs, including verified nonoverlapping ducted and fugitive grain particles. Exclude combustion particulate and any unattributed fraction of combined exhaust. Compare this residual to the declared uncertainty of weighing, moisture and dust estimates. Estimate grain water removed as input water minus water in all corresponding material outputs and corroborate against drying-stage measurements or operational drying evidence. Use completed jobs with no unmatched grain stock, or resolve stock and its water and dry matter before including the jobs. Keep combustion water and inlet air humidity outside grain water removal."
+      inputs:
+        - Receipt
+        - release
+        - "waste and dust records"
+        - "stock and dryer evidence"
+      output: "Grain dry-matter residual, grain-derived water to air, water-balance uncertainty in kg"
+      source_ids:
+        - nch-61-maize-shrink
+        - epa-ap42-grain-elevators
+    - id: emission_basis
+      applies_to: "Grain and direct-fired burner releases"
+      rule: "Use actual emitted mass or, for a matched interval, multiply measured concentration in mg/m3 by the actual discharged volume in m3 at the same conditions and multiply by 10^-6 for kg. For a justified matched factor use actual grain handling or fired-fuel activity for its own basis and apply control only when not already represented. Preserve fuel volume and calorific bases. Quantify each separately identified organic compound only with suitable actual outlet or fugitive measurement. Retain a measured mixed dryer total as evidence where grain and combustion shares are unresolved. Keep filterable and condensable fractions distinct and retain overlapping total or constituent observations without adding them twice. Use only attributable grain-origin particles in dry-matter closure. Use one representative electricity supply for the metered coverage. Link upstream fuel and attributable combustion once and reconcile any gas-use background already representing that combustion."
+      inputs:
+        - cp_air_release
+        - cp_utility_reconciliation
+        - cp_material_disposition
+        - dispatch_denominator
+      output: "Assigned dryer gas and particulate masses by species and fraction before normalization"
+      source_ids:
+        - epa-ap42-grain-elevators
+        - epa-ap42-natural-gas
+        - us-epa-method-5
+        - us-epa-method-202
+        - us-epa-method-18
+    - id: service_normalization
+      applies_to: "all inventory rows"
+      rule: "Divide each applicable, attributed campaign total by D. Calculate a ratio of totals across matched lots. Preserve split cohorts with different quality specifications or material site configurations. Report kg of water removed per reference kg as supplementary context with intake and dispatch moisture and appropriate uncertainty."
+      inputs:
+        - "D and inventory totals from the same closed cohort"
+      output: "Exchanges per 1 kg reference flow and contextual moisture duty"
+      source_ids:
+        - nch-61-maize-shrink
+        - ec-pef-method-2021
+  data_quality_requirements:
+    - id: custody_and_release
+      applies_to: "receipt, lot and dispatch"
+      requirement: "Demonstrate retained customer ownership and an unbroken lot chain. Track incompatible or mixed lots separately and apply a documented subdivision before including any shared batch."
+      evidence: "Contract or job order, scale tickets, lot or split log, acceptance"
+    - id: balance_uncertainty
+      applies_to: "moisture and mass"
+      requirement: "Carry calibrated instrument accuracy and sampling uncertainty through wet mass, dry matter and lost water. Document particle estimates and assumptions for small side-stream moisture. Investigate negative water removed, outlying dry-matter residuals, and unexplained unclosed stocks before using the dataset."
+      evidence: "Calibration, sample methods, residue records, balance with uncertainty and corrective evidence"
+    - id: campaign_coverage
+      applies_to: "site and declared reporting window"
+      requirement: "Cover a complete campaign for the declared route and show whether inlet moisture, weather, throughput, rework and capture controls represent the intended reuse. Document the effects of partial meter and release coverage."
+      evidence: "Cohort and source coverage, utility and operating logs, emission data quality and uncertainty"
+validation_rules:
+  - rule_id: check_service_identity
+    applies_to: "applicability and flow"
+    rule: "Confirm the reference is the contracted primary-market maize conditioning service measured by net accepted dispatch mass, and demonstrate equivalent custody transfers with the same lot records at both gates. Mark studies for other crops, seed propagation, different dryer routes, or useful residue production outside this route."
+    source_ids:
+      - un-cpc-3-0-86111
+      - codex-cxc-51-cereals
+  - rule_id: check_acceptance
+    applies_to: "release and denominator"
+    rule: "Require representative moisture and cleanliness tests and recorded approval under the declared specification. Verify that only conforming net dispatch mass contributes to the denominator and that internal rework never contributes a second time."
+    source_ids:
+      - codex-cxc-51-cereals
+      - usda-fgis-corn-grading
+  - rule_id: check_balance
+    applies_to: "grain material and outputs"
+    rule: "Require matching intake, dispatch, waste and emitted grain material, and declared uncertainty for wet and dry balance evidence. Hold the record for review if material residuals exceed the justified tolerance, water removal is unexplained, or an affected lot remains open. Posted shrink coefficients and invoice discounts cannot close the balance."
+    source_ids:
+      - nch-61-maize-shrink
+      - epa-ap42-grain-elevators
+  - rule_id: check_utility_coverage
+    applies_to: "gas and electricity"
+    rule: "Verify activity periods, physical attribution, site and energy units. Confirm the recorded heating-value and volume bases match any gas conversion or factor. Resolve unexplained material gaps before release."
+    source_ids:
+      - epa-ap42-natural-gas
+      - ec-pef-method-2021
+  - rule_id: check_emissions_and_treatment
+    applies_to: "Elementary and waste outputs"
+    rule: "Verify actual direct firing, source and operating coverage, grain versus combustion contribution, ducted and fugitive paths, control and destination. Require a test or applicable basis for each measured particulate fraction and independent chemistry and mass evidence for each reported organic species. Boiler, grain processing or other configuration factors cannot transfer without evidence. Mark unresolved mixed release, unknown material species and any incomplete after-control or captured fate evidence explicitly. Require compatible native identity before linking a measured quantity."
+    source_ids:
+      - epa-ap42-grain-elevators
+      - epa-ap42-natural-gas
+      - us-epa-method-5
+      - us-epa-method-202
+      - us-epa-method-18
+  - rule_id: check_external_links
+    applies_to: "composition with customer crop study"
+    rule: "Confirm upstream crop and off-site logistics are linked once in the customer model on the measured intake basis. Include the direct burner emission and the upstream gas supply only at their respective boundaries."
+    source_ids:
+      - un-cpc-3-0-86111
+      - ec-pef-method-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset after methodology and data review"
+  downstream_use: "Attach the qualified single-site service process to an equivalent customer maize conditioning step and retain measured custody and yield information when constructing the grain product system."
+  allowed_use: "Same crop, contract function, quality and declared moisture duty, dryer fuel and technology, utility geography, campaign coverage and residue disposition."
+  excluded_use: "Whole maize life cycle or grain product dataset, propagation seed, crop production, commercial storage, other conditioning routes, or campaigns generating a marketable co-product."
+  required_metadata: "Service contract and ownership, acceptance limits and methods, measured intake and dispatch moisture and lot quantities, dryer controls, utility and emission bases, treatment destinations, site, reference campaign and allocation."
+  required_quality_disclosure: "Custody coverage, accepted quantity and mass-balance residuals, sample and meter uncertainty, shared-load drivers, material exclusions, proxy and factor applicability, representativeness, and unresolved identity and quantity gaps."
+  update_trigger: "Change in service contract boundary, crop grade or acceptance specification, heating technology or gas basis, electricity geography, emission control, shared-resource attribution or residue disposition."
+data_sources:
+  - id: "un-cpc-3-0-86111"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, subclasses 86111 and 86112, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Primary-market preparation and adjacent propagation-seed scope"
+  - id: "codex-cxc-51-cereals"
+    type: "standard"
+    reference: "Codex Alimentarius Commission, Code of Practice for the Prevention and Reduction of Mycotoxin Contamination in Cereals, CXC 51-2003, revised 2016 and amended 2017, paragraphs 28–37, https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXC+51-2003%2FCXC_051e.pdf"
+    used_for: "Drying, cleaning, moisture and handling context, with no default contractual thresholds"
+  - id: "usda-fgis-corn-grading"
+    type: "official_guidance"
+    reference: "USDA Agricultural Marketing Service, Grain Inspection Handbook, Book II, Chapter 4, Corn, 1 October 2020, https://www.ams.usda.gov/sites/default/files/media/Book2.pdf"
+    used_for: "Documenting sample basis, moisture, broken corn and foreign material, and lot quality, using a named method suited to the study"
+  - id: "nch-61-maize-shrink"
+    type: "extension_guidance"
+    reference: "National Corn Handbook NCH-61, Calculating Grain Weight Shrinkage in Corn Due to Mechanical Drying, Purdue University Cooperative Extension, https://www.extension.purdue.edu/extmedia/nch/nch-61.html"
+    used_for: "Distinction between grain water and solids, and between physical measurement and commercial shrink"
+  - id: "epa-ap42-grain-elevators"
+    type: "official_guidance"
+    reference: "US EPA, AP-42 §9.9.1 Grain Elevators and Processes, May 2003, sections 9.9.1.1–9.9.1.3 and Table 9.9.1-1, https://www.epa.gov/sites/default/files/2020-10/documents/c9s0909-1.pdf"
+    used_for: "Grain receiving, handling, drying, cleaning and particulate source and control context"
+  - id: "epa-ap42-natural-gas"
+    type: "official_guidance"
+    reference: "US EPA, AP-42 §1.4 Natural Gas Combustion, 1998 with October 2026 corrections, https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf"
+    used_for: "Combustion species and factor applicability checks, with no general boiler factor assigned to this dryer route"
+  - id: "us-epa-method-5"
+    type: "official_guidance"
+    reference: "[US EPA, Method 5, §§1–2, filterable PM](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf)"
+    used_for: "Example of filterable particulate measurement for an appropriate stationary outlet. Source assignment and size-class identity require separate evidence."
+  - id: "us-epa-method-202"
+    type: "official_guidance"
+    reference: "[US EPA, Method 202, §§1–2, condensable PM](https://www.epa.gov/sites/default/files/2017-08/documents/method_202.pdf)"
+    used_for: "Distinguishes condensable from filterable material and requires an applicable sampling basis. Document actual dryer moisture conditions and method suitability."
+  - id: "us-epa-method-18"
+    type: "official_guidance"
+    reference: "[US EPA, Method 18, §§1–2, gaseous organic compounds](https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf)"
+    used_for: "Example of compound-specific stationary outlet testing where the analyte, matrix and method limits are compatible."
+  - id: "ec-pef-method-2021"
+    type: "official_guidance"
+    reference: "European Commission, Recommendation (EU) 2021/2279, Annex I §4.5, https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Background overlap, process subdivision, physical allocation and data-quality principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e2440541279aef98aa96b7dc224292870be9d84b8dd31154d7fce43f2cf79e98"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5479"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5479
+          line: 58
+          column: 1
+        end:
+          offset: 8528
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned shelled maize accepted at the provider's receiving gate, with lot and ownership records, net weigh-in and representative wet-basis moisture |\n| starting_condition_role | Customer material transfer recorded for physical reconciliation and linked to the customer's grain inventory |\n| product_classification_scope | CPC 3.0 86111, contract primary-market conditioning of shelled maize using the specified route |\n| recursive_input_rule | Link grid electricity, gas supply and applicable waste treatment to suitable datasets. Link upstream crop and third-party grain transport in the customer product system. |\n| upstream_dataset_requirement | In an integrated grain study retain upstream crop and transport burdens once at the quantity physically fed to conditioning, including grain lost during service. Use utility supply datasets ending before on-site use. |\n| disclosure | Disclose service-only gate, custody and handoff records, matched quality and moisture basis, utility supply, direct emissions, treatment destinations, study cut-offs and coverage. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| gate_to_gate | contracted service | Include lot receipt and sampling, on-site unloading, wet buffer and any short-term aeration needed for conditioning, dryer warm-up and operation, cooling, screening and dust control, rework, lot release and bulk load-out. End at the provider's accepted dispatch gate. Exclude separate commercial storage, road transport on either side of the gate, and downstream transformation. | `codex-cxc-51-cereals`, `epa-ap42-grain-elevators` |\n| customer_custody | intake and dispatch grain | Keep measured intake and conditioned return as two custody transfers of the same customer lot. The standalone service includes provider operations and their supporting inputs. Where native inventory links would import crop burdens through custody rows, retain the transfers in the lot balance and link upstream grain only in the customer's integrated study. | `un-cpc-3-0-86111`, `ec-pef-method-2021` |\n| operational_emissions | dryer, screens and handling | Include on-site combustion, grain-derived evaporated moisture, and escaped dust. Track captured dust as transferred waste. Reconcile grain particulate by release point and size definition to avoid overlap between dust-control records and air releases. Include any additionally applicable material exchange as its own flow and justify any capital or minor operating cut-off. | `epa-ap42-grain-elevators`, `epa-ap42-natural-gas`, `ec-pef-method-2021` |\n| quality_release | accepted service output | Document lot identity and acceptance against the contracted food or feed specification and applicable release requirements. Record the sampling and test methods at intake and dispatch. Use the recorded limits for each market and lot to establish accepted mass. | `codex-cxc-51-cereals`, `usda-fgis-corn-grading` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 48
+          text: "# Contract drying and cleaning of shelled maize"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5479
+              line: 58
+              column: 1
+            end:
+              offset: 5500
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23592"
+      family: "allocation"
+      span:
+        start:
+          offset: 23592
+          line: 374
+          column: 1
+        end:
+          offset: 25294
+          line: 382
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_assignment | utilities, operation and rework | Subdivide and assign lot or line records first. Include attributable warm-up, downtime needed to complete service, and rework. Include consumed resources and discarded outputs from failed in-scope runs in the campaign total even when those runs contribute no accepted mass. | `ec-pef-method-2021` |\n| shared_meter | unresolved shared utility totals | Use a physically supported driver for each load within its meter interval. For the same dryer configuration under comparable conditions, use documented effective drying duty based on grain water removed for operating heat. Assign warm-up or idle energy by recorded dryer time and load. Use motor power times working time for shared electric loads, or handled mass only with evidence of comparable load and operating intensity. Reconcile all assigned and excluded loads to each meter total. Hold the result for review if a material shared load has no defensible driver. | `ec-pef-method-2021`, `nch-61-maize-shrink` |\n| single_service | customer grain and waste destinations | Assign the included burdens to the service and retain custody and waste balances. Customer grain return retains the customer's material function. Document actual treatment burdens with no avoided-product credits in this service dataset. If the provider or customer intentionally supplies a marketable residue or uses it as a useful feed output, stop applying this single-output route to that campaign and establish the multifunctionality treatment separately. | `un-cpc-3-0-86111`, `ec-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 48
+          text: "# Contract drying and cleaning of shelled maize"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23592
+              line: 374
+              column: 1
+            end:
+              offset: 23632
+              line: 374
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35231"
+      family: "validation"
+      span:
+        start:
+          offset: 35231
+          line: 413
+          column: 1
+        end:
+          offset: 37937
+          line: 424
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_service_identity | applicability and flow | Confirm the reference is the contracted primary-market maize conditioning service measured by net accepted dispatch mass, and demonstrate equivalent custody transfers with the same lot records at both gates. Mark studies for other crops, seed propagation, different dryer routes, or useful residue production outside this route. | `un-cpc-3-0-86111`, `codex-cxc-51-cereals` |\n| check_acceptance | release and denominator | Require representative moisture and cleanliness tests and recorded approval under the declared specification. Verify that only conforming net dispatch mass contributes to the denominator and that internal rework never contributes a second time. | `codex-cxc-51-cereals`, `usda-fgis-corn-grading` |\n| check_balance | grain material and outputs | Require matching intake, dispatch, waste and emitted grain material, and declared uncertainty for wet and dry balance evidence. Hold the record for review if material residuals exceed the justified tolerance, water removal is unexplained, or an affected lot remains open. Posted shrink coefficients and invoice discounts cannot close the balance. | `nch-61-maize-shrink`, `epa-ap42-grain-elevators` |\n| check_utility_coverage | gas and electricity | Verify activity periods, physical attribution, site and energy units. Confirm the recorded heating-value and volume bases match any gas conversion or factor. Resolve unexplained material gaps before release. | `epa-ap42-natural-gas`, `ec-pef-method-2021` |\n| check_emissions_and_treatment | Elementary and waste outputs | Verify actual direct firing, source and operating coverage, grain versus combustion contribution, ducted and fugitive paths, control and destination. Require a test or applicable basis for each measured particulate fraction and independent chemistry and mass evidence for each reported organic species. Boiler, grain processing or other configuration factors cannot transfer without evidence. Mark unresolved mixed release, unknown material species and any incomplete after-control or captured fate evidence explicitly. Require compatible native identity before linking a measured quantity. | epa-ap42-grain-elevators, epa-ap42-natural-gas, us-epa-method-5, us-epa-method-202, us-epa-method-18 |\n| check_external_links | composition with customer crop study | Confirm upstream crop and off-site logistics are linked once in the customer model on the measured intake basis. Include the direct burner emission and the upstream gas supply only at their respective boundaries. | `un-cpc-3-0-86111`, `ec-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 219
+              line: 8
+              column: 1
+            end:
+              offset: 266
+              line: 8
+              column: 48
+          text: "# Contract drying and cleaning of shelled maize"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35231
+              line: 413
+              column: 1
+            end:
+              offset: 35253
+              line: 413
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "gate_to_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5479"
+      source_span:
+        start:
+          offset: 6736
+          line: 73
+          column: 1
+        end:
+          offset: 7207
+          line: 73
+          column: 472
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "customer_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_5479"
+      source_span:
+        start:
+          offset: 7208
+          line: 74
+          column: 1
+        end:
+          offset: 7659
+          line: 74
+          column: 452
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "operational_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_5479"
+      source_span:
+        start:
+          offset: 7660
+          line: 75
+          column: 1
+        end:
+          offset: 8166
+          line: 75
+          column: 507
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "quality_release"
+      identity_kind: "explicit"
+      unit_id: "normative_5479"
+      source_span:
+        start:
+          offset: 8167
+          line: 76
+          column: 1
+        end:
+          offset: 8526
+          line: 76
+          column: 360
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_23592"
+      source_span:
+        start:
+          offset: 23705
+          line: 378
+          column: 1
+        end:
+          offset: 24059
+          line: 378
+          column: 355
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_meter"
+      identity_kind: "explicit"
+      unit_id: "normative_23592"
+      source_span:
+        start:
+          offset: 24060
+          line: 379
+          column: 1
+        end:
+          offset: 24728
+          line: 379
+          column: 669
+    - pointer: "/allocation_rules/2"
+      rule_id: "single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_23592"
+      source_span:
+        start:
+          offset: 24729
+          line: 380
+          column: 1
+        end:
+          offset: 25292
+          line: 380
+          column: 564
+    - pointer: "/validation_rules/0"
+      rule_id: "check_service_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_35231"
+      source_span:
+        start:
+          offset: 35326
+          line: 417
+          column: 1
+        end:
+          offset: 35753
+          line: 417
+          column: 428
+    - pointer: "/validation_rules/1"
+      rule_id: "check_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_35231"
+      source_span:
+        start:
+          offset: 35754
+          line: 418
+          column: 1
+        end:
+          offset: 36098
+          line: 418
+          column: 345
+    - pointer: "/validation_rules/2"
+      rule_id: "check_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_35231"
+      source_span:
+        start:
+          offset: 36099
+          line: 419
+          column: 1
+        end:
+          offset: 36546
+          line: 419
+          column: 448
+    - pointer: "/validation_rules/3"
+      rule_id: "check_utility_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_35231"
+      source_span:
+        start:
+          offset: 36547
+          line: 420
+          column: 1
+        end:
+          offset: 36852
+          line: 420
+          column: 306
+    - pointer: "/validation_rules/4"
+      rule_id: "check_emissions_and_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_35231"
+      source_span:
+        start:
+          offset: 36853
+          line: 421
+          column: 1
+        end:
+          offset: 37613
+          line: 421
+          column: 761
+    - pointer: "/validation_rules/5"
+      rule_id: "check_external_links"
+      identity_kind: "explicit"
+      unit_id: "normative_35231"
+      source_span:
+        start:
+          offset: 37614
+          line: 422
+          column: 1
+        end:
+          offset: 37935
+          line: 422
+          column: 322
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5479"
+      source_span:
+        start:
+          offset: 5479
+          line: 58
+          column: 1
+        end:
+          offset: 5500
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5479"
+      source_span:
+        start:
+          offset: 5528
+          line: 62
+          column: 1
+        end:
+          offset: 6663
+          line: 69
+          column: 197
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23592"
+      source_span:
+        start:
+          offset: 23592
+          line: 374
+          column: 1
+        end:
+          offset: 23632
+          line: 374
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35231"
+      source_span:
+        start:
+          offset: 35231
+          line: 413
+          column: 1
+        end:
+          offset: 35253
+          line: 413
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e2440541279aef98aa96b7dc224292870be9d84b8dd31154d7fce43f2cf79e98"
+  generated_content_sha256: "sha256:0b7c086b4304e5e06443a04395312194d1d7100541acdf05df51a55ae6d8589e"

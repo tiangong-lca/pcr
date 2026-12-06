@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-forestry-and-logging
+version: "0.1.0"
 title:
-  en-US: "Support services to forestry and logging"
-  zh-CN: null
-status: scaffold
+  en-US: Contract fixed-area field inventory of forest stands
+  zh-CN: 林分固定面积样地外业调查承包服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +29,66 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "86142"
-    title: "Support services to forestry and logging"
-    mapping_type: exact
+    title: Support services to forestry and logging
+    mapping_type: narrower
+review_metadata:
+  mapping_scope: The UNSD explanatory notes explicitly include forestry inventories. This record covers the subset of contracted non-destructive fixed-area field inventories through delivery of accepted plot data and quality evidence. The associated acceptance decision is maintained in the canonical CPC 3.0 mapping.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending_independent_review
+  unresolved_range_evidence:
+    - "field_diesel needs actual grade, fuel stock and supply, burned quantities, evidenced attributable unburned loss and actual fate."
+    - "field_motor_gasoline needs actual grade and blend specification, stock reconciliation, burned quantities, evidenced attributable unburned loss and actual fate."
+    - "field_fossil_co2_air needs actual attributed burn and fossil carbon basis or origin-resolved measurement with matched cohort and true factor applicability."
+    - "field_biogenic_co2_air needs actual burned blend/carbon origin with matched factors or resolved measurement and actual represented survey duty."
+    - "field_ch4_air needs actual engine class, vintage, fuel, aftertreatment, mode and matched CH4 measurement or rate and origin."
+    - "field_n2o_air needs actual engine class, vintage, fuel, control, modes and matched N2O measurement or rate."
+  unresolved_flow_identities:
+    - row_id: field_diesel
+      reason: Verify actual diesel grade, supplied region and volume property compatibility.
+    - row_id: field_motor_gasoline
+      reason: Verify actual motor gasoline blend, supplied region and volume property compatibility.
+    - row_id: purchased_field_road_transport
+      reason: Verify contracted vehicle class, transport quantity property and whether the provider dataset includes deadheading and fuel.
+    - row_id: field_charging_electricity
+      reason: Verify the actual charging supply region, voltage and compatible electricity property.
+    - row_id: office_grid_electricity
+      reason: Verify the actual office supply region, voltage and compatible electricity property.
+    - row_id: field_gnss_receiver
+      reason: Verify the actual receiver configuration and compatible native count property.
+    - row_id: field_tablet
+      reason: Verify actual field tablet configuration and compatible native count property.
+    - row_id: office_workstation
+      reason: Verify actual workstation configuration and compatible native count property.
+    - row_id: alkaline_aa_cell
+      reason: Verify the actual single-use cell chemistry and compatible native count property.
+    - row_id: aluminum_plot_tag
+      reason: Verify actual tag composition, supply state and compatible native count property.
+    - row_id: accepted_plot_inventory
+      reason: The exact accepted inventory service flow and its compatibility with the verified standalone native count property and unit group remain unverified.
+    - row_id: spent_alkaline_aa_cell
+      reason: Verify actual segregated spent-cell chemistry and documented treatment route.
+    - row_id: discarded_aluminum_plot_tag
+      reason: Verify actual discarded tag state and documented treatment route.
+    - row_id: field_fossil_co2_air
+      reason: Verify elementary flow identity, receiving compartment and actual fuel-specific emission basis.
+    - row_id: "field_biogenic_co2_air"
+      name: "Biogenic carbon dioxide from survey vehicle combustion"
+      reason: "Verify native biogenic fuel CO2 and the receiving air compartment."
+    - row_id: "field_ch4_air"
+      name: "Methane from survey vehicle combustion"
+      reason: "Verify native CH4 and receiving compartment with actual fossil/biogenic coverage."
+    - row_id: "field_n2o_air"
+      name: "Nitrous oxide from survey vehicle combustion"
+      reason: "Verify native nitrous oxide and the receiving air compartment."
+  blocking_findings:
+    - The exact accepted inventory service flow and its compatible reference property chain remain unverified.
+    - No site records were supplied to confirm a closed plot cohort, actual sampled footprint, field and office burdens, or residuals and destinations.
+  external_evidence_limits: Classification and field manuals establish scope, sampling examples and data quality practices. They supply no transferable foreground resource or direct emission ranges per accepted plot inventory.
+updated_at_utc: "2026-12-04T19:41:14Z"

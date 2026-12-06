@@ -1,10 +1,790 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87151"
-  title: "Maintenance and repair services of electrical household appliances"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-electrical-household-appliances"
+  classification_refs: "CPC 3.0 87151 (narrower)"
+  covered_products: "Completed workshop replacement of a failed drain pump in a customer-owned standalone household electric washing machine with no drying function"
+  excluded_products: "Standalone diagnosis, unsuccessful jobs, other component work, commercial washers, washer-dryers, field service, installation and appliances prepared as goods for resale"
+  representative_product: "One completed, accepted drain-pump replacement and same-machine return by the independent repair workshop"
+  production_route: "Workshop acceptance and fault confirmation → compatible replacement drain pump installed → recorded drain, leak and applicable functional checks → same-unit release, with traceable removed-part disposition"
+  market_state: "Accepted repair service for a customer-owned machine returned to customer custody"
+functional_unit:
+  what: "Restore the drain function of one identified washing machine by replacing its failed drain pump at a workshop"
+  how_much: "One completed and accepted repair order covering one washing machine"
+  how_well: "The shop records a confirmed drain-pump failure, a compatible replacement, successful drain and leak checks, and the outcome of all other checks required for release under the site's applicable model-specific procedure. The same serial-numbered machine is released after the required checks pass."
+  how_long_or_cycle: "One repair cycle from workshop acceptance through documented final release, with workshop management of attributable residuals tracked through the first documented transfer"
+  reference_flow_link: "completed_repair"
+system_boundary:
+  rules:
+    - rule_id: intake_to_release
+      applies_to: "drain_pump_repair"
+      rule: "Include intake and fault confirmation for the accepted job, pump replacement, service-related trials and rework through final acceptance, cleanup and release of the same machine. Record the repair method identifier, service provider and outcomes as evidence. Qualified staff apply model-appropriate instructions and applicable requirements. This method specifies inventory and documentation."
+      source_ids:
+        - unsd-cpc3-87151
+        - eu-washer-ecodesign-2019
+        - jrc-washer-repairability-2019
+    - rule_id: appliance_custody
+      applies_to: "drain_pump_repair"
+      rule: "Record the same in/out serial linkage and customer custody. Omit the pre-existing washer's manufacture, prior use and upstream burdens from transferred custody. Include actual replacement inputs regardless of whether the customer or workshop supplied them. Exclude the customer's delivery, pickup, installation and post-release use from the workshop service."
+      source_ids:
+        - unsd-cpc3-87151
+    - rule_id: residual_destinations
+      applies_to: "removed_pump_waste, repair_wastewater, pump_carton_waste"
+      rule: "Include attributable on-site segregation, temporary storage and first transfer, even if the batch transfer follows appliance release. Record actual holder, route and destination. Link onward transport and treatment once when modelling the connected life cycle. A sewer discharge is a transfer to a receiving system. If the site discharges directly to the environment, account for the actual elementary releases separately with supporting evidence."
+      source_ids: []
+    - rule_id: scope_of_overhead
+      applies_to: "drain_pump_repair"
+      rule: "Include attributable operating energy and materials. Disclose fixed workshop and test-equipment capital separately. Where the study includes capital, use a separate declared module."
+      source_ids:
+        - ghg-product-inventory
+boundary_abstraction:
+  declared_starting_condition: "An identified customer-owned household electric washing machine with no drying function is accepted at the workshop gate with an unresolved drain fault. The workshop confirms a failed drain pump before assigning the covered route. Record arrival condition and any retained liquid."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "One successful drain-pump replacement service plus same-machine release, within electrical household appliance repair"
+  recursive_input_rule: "Separate unrelated bundled tasks. If a constituent service is subcontracted, declare its actual gate and linked inventory once and disclose the transfer. A fully outsourced repair or a repair with an unverified site boundary falls outside this workshop dataset."
+  upstream_dataset_requirement: "Link actual replacement part and relevant packaging supply, attributable inbound part logistics, electricity and water providers, and evidenced waste collection and treatment beyond the workshop handoff. Document an unresolved link as a coverage gap."
+  disclosure: "State repair gate, fault confirmation, appliance custody, model-specific acceptance record, workshop location and reporting period, part source and condition, test conditions, utility allocation, residual routes and any separate capital treatment."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed household washing machine drain-pump replacement service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Workshop and observation period"
+    - "repair-event identifier and protected serial linkage"
+    - "manufacturer and model with household washer configuration and no drying function"
+    - "customer ownership and handoff"
+    - "confirmed drain-pump fault"
+    - "pump identifier and condition"
+    - "check record and applicable acceptance criteria"
+    - "intake and release dates"
+    - "allocation and test-media basis"
+    - "removed-part disposition and wastewater destination"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_completed
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count each qualifying completed repair event once after acceptance and release of the same appliance. Reconcile duplicate tickets or attempted fixes to the event. Use the count only for the matched cohort of eligible repairs."
+  - id: electricity_basis
+    applies_to: "workshop_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Retain metered kWh and convert to MJ by multiplying by 3.6 only when required by the linked dataset. Reconcile test and overhead readings with their matching meter windows."
+  - id: water_basis
+    applies_to: "test_tap_water, repair_wastewater"
+    required_property_ref:
+      name: "Volume"
+      uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+    required_unit: "m3"
+    rule: "Convert measured litres to m3 by dividing by 1,000. Track supplied and discharged water separately. Reconcile intake residual liquid, retained liquid, collected spills and other documented water balance terms on the same basis."
+  - id: pump_disposition_basis
+    applies_to: "replacement_pump, removed_pump_waste"
+    required_property_ref:
+      name: "Number of items for part reconciliation and mass for waste"
+      uuid: ""
+    required_unit: "Item(s), kg"
+    rule: "Preserve actual pump issue, installation, return and removal counts. Use measured net pump waste mass for the waste exchange. Count and mass are separate observations unless a compatible measured unit mass supports conversion."
+process_map:
+  - id: drain_pump_repair
+    name: "Workshop drain-pump repair, checks and same-machine release"
+    inclusion: "required"
+    inclusion_condition: "Identified in-scope washer and same-unit custody, confirmed fault, replacement and documented successful checks and release"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: drain_pump_repair
+    label: "Workshop drain-pump repair, checks and same-machine release"
+    inputs:
+      product:
+        - row_id: replacement_pump
+          role: "Replacement drain pump"
+          name: "Household washing machine replacement drain pump"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Identify the actual compatible drain-pump assembly and record whether it is new or recovered. Treat materially different supply conditions separately."
+          amount:
+            expression: "Count net pumps consumed on matched repair events. Exclude unused returns to stock and retain replacements consumed in same-event rework."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-washer-ecodesign-2019
+                - jrc-washer-repairability-2019
+            ranges: []
+        - row_id: workshop_electricity
+          role: "Attributable workshop electricity"
+          name: "Low-voltage workshop grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter diagnosis and check runs, including repeated trials, as an identified subtotal. Keep the subtotal distinct from other direct and allocated workshop power within this single provider exchange."
+          amount:
+            expression: "Sum attributable test and non-test electricity and the supported share of the residual meter pool once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: test_tap_water
+          role: "Supplied tap water for workshop checks"
+          name: "Municipal tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record municipal tap water supplied for diagnostic, drain and other functional checks when used. Record other actual water sources as separate exchanges."
+          amount:
+            expression: "Sum observed supplied water, including repeated tests, and convert from litres as needed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: pump_carton
+          role: "Corrugated replacement-pump carton"
+          name: "Corrugated fibreboard carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this carton only when provided for the installed pump and not already included in the linked part supply burden. Account for any physical discard regardless of that upstream modelling choice."
+          amount:
+            expression: "Use the actual net mass attributable to the cohort's pumps from weighing or verified supplier packaging records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_repair
+          role: "Completed workshop service"
+          name: "Completed household washing machine drain-pump replacement service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The delivered output is the completed repair. Use the acceptance record to count one service and record appliance handback in the custody ledger."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-87151
+                - eu-washer-ecodesign-2019
+                - ghg-product-inventory
+            ranges: []
+      waste:
+        - row_id: removed_pump_waste
+          role: "Discarded drain pump"
+          name: "Discarded household washing machine drain pump"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track each removed pump's custody. Record this exchange for discarded pumps handed to a waste receiver. Record customer handback or supplier return as its actual custody route and model the verified downstream route, where known."
+          amount:
+            expression: "Use the net mass of attributable discarded pumps, excluding packaging and separately measured liquid. Include a pump removed in rework if discarded to the same stream."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: repair_wastewater
+          role: "Workshop washer wastewater to sewer"
+          name: "Household washing machine repair wastewater discharged to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Include washer test wastewater and identified intake residual liquid if sent to the same sewer. Record each different receiving route as a distinct exchange where applicable."
+          amount:
+            expression: "Use measured discharge or a disclosed balance based on observed service water, intake liquid, retention, spills and other relevant terms. Count each discharge once."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: pump_carton_waste
+          role: "Discarded corrugated carton"
+          name: "Discarded corrugated fibreboard carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only discarded corrugated packaging attributable to pump replacement. Document a different physical material or receiving route separately. Record any other observed attributable exchange, such as a separately supplied gasket, as its own concrete flow. Record site evidence of absent, measured-zero and missing exchanges distinctly. This workshop profile has no default quantity range, discharge composition or test consumption factor."
+          amount:
+            expression: "Use the attributable net mass discarded, reconciled to observed carton disposal and any separately evidenced reuse or return."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "drain_pump_repair"
+    rule: "First subdivide bundled work and directly assign metered quantities, consumed parts, attributable waste and check runs to each event. Keep diagnosis-only, failed, open or unrelated jobs in separate records with their own loads. Include all linked trials and rework before final release in the accepted event. Disclose the observed outcome breakdown with the successful-service profile."
+    source_ids:
+      - ghg-product-inventory
+      - jrc-washer-repairability-2019
+  - rule_id: shared_workshop
+    applies_to: "workshop_electricity"
+    rule: "Deduct measured and separately attributable loads from the matched facility meter pool before distributing the remainder. Use a documented causal driver, such as occupied bay time for a supported bay load, across all users of that pool, including ineligible jobs and any separately evidenced idle or non-repair share. Disclose the evidence and unallocated remainder."
+    source_ids:
+      - ghg-product-inventory
+  - rule_id: no_coproduct_credit
+    applies_to: "completed_repair, removed_pump_waste"
+    rule: "Attribute repair resources to the service. Returned customer equipment and documented waste or returned parts are custody or residual transfers. Retain physical amounts and actual destinations. A separate recovery allocation or counterfactual scenario needs its own evidence and boundary."
+    source_ids:
+      - ghg-product-inventory
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "drain_pump_repair"
+      flow_role: "Repair-event and custody ledger"
+      record_type: "work_order"
+      raw_fields: "Protected serial key, event and linked tickets, model and type, intake and ownership, fault finding, part confirmation, check criteria and results, status and release recipient/date"
+      collection_method: "Reconcile intake, technician sign-off, complete check evidence and same-unit release record. Retain counts of outcomes and the release cohort."
+      unit: "Item(s)"
+      frequency: "Every event and status change"
+      temporal_coverage: "Declared release period with full event histories, including activity before the reporting window where applicable"
+      site_scope: "Identified workshop"
+      aggregation_rule: "Count unique qualifying accepted releases in the declared cohort"
+      quality_evidence: "Sample linked work orders, completed check records and handoff receipts"
+    - protocol_id: cp_parts
+      process_id: "drain_pump_repair"
+      flow_role: "Part and packaging ledger"
+      record_type: "material_record"
+      raw_fields: "Event key, part number and condition, units issued, fitted, rejected or returned, source, carton mass and included supplier burden"
+      collection_method: "Match stock issue and return to technician and supplier records. Weigh packaging or use traceable supplier net weights."
+      unit: "Item(s), kg"
+      frequency: "Every part movement or metered batch"
+      temporal_coverage: "Actual activity for matched released events"
+      site_scope: "Workshop stock and documented part suppliers"
+      aggregation_rule: "Sum matched net part use and separately reported packaging"
+      quality_evidence: "Issue and return slips, final fitted part identifier, receipts and scale records"
+    - protocol_id: cp_utilities
+      process_id: "drain_pump_repair"
+      flow_role: "Utility and driver ledger"
+      record_type: "meter_record"
+      raw_fields: "Event and test run key, time, meter and interval, workshop loads and drivers, kWh, supplied water volume, supply source, discharge volume or balance terms"
+      collection_method: "Record actual run measurements, match site meters and identify nonoverlapping pools, corroborate water volumes and discharge routes. Use calibrated metering or traceable volumetric records."
+      unit: "kWh, L or m3, driver units"
+      frequency: "Each run, plus every relevant facility metering interval"
+      temporal_coverage: "All use by matched events and the complete shared-meter windows that contain it"
+      site_scope: "Named workshop and relevant providers"
+      aggregation_rule: "Sum direct use and supported residual shares for the same cohort"
+      quality_evidence: "Meter checks, timestamp and unit reconciliation, allocation worksheet and provider records"
+    - protocol_id: cp_residuals
+      process_id: "drain_pump_repair"
+      flow_role: "Residual and custody ledger"
+      record_type: "transfer_record"
+      raw_fields: "Event or attributable batch, stream identity, condition, net mass or volume, storage stock, holder, receiver, destination and transfer date"
+      collection_method: "Reconcile measured residuals to transfers and opening and closing storage. Link recipient and final treatment where evidenced."
+      unit: "kg, L or m3"
+      frequency: "Each event or documented transfer batch"
+      temporal_coverage: "Actual event generation through first documented transfer or substantiated closing stock"
+      site_scope: "Workshop, sewer operator and identified recipients"
+      aggregation_rule: "Summarize cohort generation by atomic stream and evidenced destination"
+      quality_evidence: "Scale and volume records, stock ledger, return slips, transfer receipts and route evidence"
+  calculation_rules:
+    - id: cohort_normalization
+      applies_to: "all inventory rows"
+      rule: "For each exchange divide the matched cohort total by its positive count N of accepted released repair events once. Assign full event history to the final release cohort and match partial meter or stock intervals by the underlying event or documented allocation. An open, declined or unsuccessful event has zero completed output and its separate loads stay outside the successful-service numerator. Preserve matched pre-release rework."
+      inputs:
+        - cp_order
+        - cp_parts
+        - cp_utilities
+        - cp_residuals
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ghg-product-inventory
+    - id: electricity_reconciliation
+      applies_to: "workshop_electricity"
+      rule: "For each meter interval retain the directly attributed diagnosis and check kWh as a separate subtotal. Add the other directly attributed kWh and the matched residual kWh multiplied by the cohort's share of the causal driver. Deduct all separately counted kWh before apportioning the residual. Report the reconciled total once for this provider."
+      inputs:
+        - cp_order
+        - cp_utilities
+      output: "Attributable kWh before normalization"
+      source_ids:
+        - ghg-product-inventory
+    - id: liquid_reconciliation
+      applies_to: "test_tap_water, repair_wastewater"
+      rule: "Retain measured supplied and drained volumes when available. If discharge is calculated, reconcile supplied water plus intake liquid released with measured retention, losses or diverted collection in the same event. Document any unresolved difference and the receiving route."
+      inputs:
+        - cp_order
+        - cp_utilities
+        - cp_residuals
+      output: "Distinct supplied and discharged volumes before normalization"
+      source_ids: []
+    - id: part_and_waste_reconciliation
+      applies_to: "replacement_pump, removed_pump_waste, pump_carton, pump_carton_waste"
+      rule: "Reconcile pump issues to fitted units, pumps consumed in rework and unused returns. Reconcile each removed pump across discard, return or retained custody. For batched waste reconcile attributable generation with transfers plus closing stock minus opening stock, after removing documented external additions. Verify nonoverlapping weighings for pumps and carton."
+      inputs:
+        - cp_order
+        - cp_parts
+        - cp_residuals
+      output: "Matched part counts and net waste mass before normalization"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_release
+      applies_to: "completed_repair"
+      requirement: "Keep traceable fault confirmation, fitted part identity, successful drain, leak and other required check results, and same-machine release before counting an event."
+      evidence: "cp_order, cp_parts"
+    - id: dq_utility_windows
+      applies_to: "workshop_electricity, test_tap_water, repair_wastewater"
+      requirement: "Document meter scope, timing, calibration and any supported allocation or balance. Identify an uncovered interval and distinguish an evidenced zero from missing data. Product-label consumption or ecodesign test values give no repair test quantity."
+      evidence: "cp_utilities, cp_residuals"
+    - id: dq_custody
+      applies_to: "removed_pump_waste, repair_wastewater, pump_carton_waste"
+      requirement: "Record the custody and receiving route or an explicit destination gap. Keep wastewater sent to a receiver distinct from elementary discharge."
+      evidence: "cp_residuals"
+    - id: dq_comparability
+      applies_to: "all inventory rows"
+      requirement: "Separate or justify pooling of materially different washer types, pump conditions, test procedures, sites and utility or treatment conditions. State sampling coverage and exclusions."
+      evidence: "Event register, provider records and data quality assessment"
+validation_rules:
+  - rule_id: validate_completed_service
+    applies_to: "completed_repair"
+    rule: "Verify one counted service per unique eligible order, with the same customer-owned household washer at both gates, confirmed drain-pump failure, compatible replacement, passed drain and leak checks and all other required checks evidenced before final release. Exclude diagnosis-only, non-qualifying or unsuccessful jobs from the count."
+    source_ids:
+      - unsd-cpc3-87151
+      - eu-washer-ecodesign-2019
+      - jrc-washer-repairability-2019
+  - rule_id: validate_cohort
+    applies_to: "all inventory rows"
+    rule: "Verify N is positive, exchange totals and N refer to the same qualifying releases, records span each full job, repeated work is not counted twice, and each shared driver covers the matching meter pool. Flag a missing denominator or unresolved residual allocation."
+    source_ids:
+      - ghg-product-inventory
+  - rule_id: validate_physical_balance
+    applies_to: "replacement_pump, removed_pump_waste, test_tap_water, repair_wastewater, pump_carton_waste"
+    rule: "Check recorded pump counts and net waste masses, liquid balance and transfers against the independent intake, issue, meter and waste records. Review the actual recipient and any unknown treatment."
+    source_ids: []
+  - rule_id: validate_model_claims
+    applies_to: "drain_pump_repair"
+    rule: "Report checks completed, exclusions and unresolved identities, providers, applicable exchanges and destinations. Stop short of complete linked inventory if evidence is missing. The acceptance record supports the service gate. Product certification, useful-life, avoided manufacture, ongoing use and broad subclass claims require separate evidence and study boundaries."
+    source_ids:
+      - unsd-cpc3-87151
+      - eu-washer-ecodesign-2019
+      - jrc-washer-repairability-2019
+published_dataset_profile:
+  dataset_role: "household_washing_machine_drain_pump_replacement_service"
+  downstream_use: "An identified repair-service input in an appliance use-phase or maintenance scenario"
+  allowed_use: "One compatible workshop replacement with matched equipment and pump condition, applicable acceptance, geography, utilities and residual routes"
+  excluded_use: "All household appliance repairs, standalone diagnostics, failed repairs, appliance or pump manufacturing, on-site installation, whole appliance life, product certification or lifetime extension claims"
+  required_metadata: "Required qualifiers, released cohort and status breakdown, collection and allocation basis, site/provider and recipient links, retained and unresolved scope and data-quality evidence"
+  required_quality_disclosure: "Site and period coverage, uncertainty and missing ranges, evidence status of exchange and provider identities, measured and calculated shares, any excluded resources and unknown treatment routes"
+  update_trigger: "Changed washer configuration, pump condition or supply, test and release criteria, workshop meter or allocation, water discharge or waste destination, or evidence that changes route coverage"
+data_sources:
+  - id: "unsd-cpc3-87151"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed p. 468, subclass 87151. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Household clothes washer repair context and scope of the parent subclass"
+  - id: "eu-washer-ecodesign-2019"
+    type: "official_guidance"
+    reference: "Commission Regulation (EU) 2019/2023, Article 2 and Annex II point 8(1) and (3). https://eur-lex.europa.eu/eli/reg/2019/2023/oj/eng"
+    used_for: "Separate equipment definitions, pumps as spare parts and use of model-specific professional repair information. The EU rules provide technical context for this profile."
+  - id: "jrc-washer-repairability-2019"
+    type: "literature"
+    reference: "European Commission Joint Research Centre, Analysis and development of a scoring system for repair and upgrade of products, JRC114337, 2019, sections 3.4.2 and 3.4.3.3. https://publications.jrc.ec.europa.eu/repository/bitstream/JRC114337/jrc114337_report_repair_scoring_system_final_report_v3.2_pubsy_clean.pdf"
+    used_for: "Drain-pump failure and diagnostic evidence context for household washers. Adopt no repair frequency, test quantity or performance estimate from the study."
+  - id: "ghg-product-inventory"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapter 8, sections 8.2 and 8.3.1, and chapter 9, tables 9.1 and 9.2. https://ghgprotocol.org/product-standard"
+    used_for: "Site-specific activity records and data-quality documentation, subdivision, causal physical allocation and separate recovery modelling"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:719c8a8e7f231dd748f416e151c2984efe8c39e5b5cb4682c59b93f04ad0bb10"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6543"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6543
+          line: 60
+          column: 1
+        end:
+          offset: 9791
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified customer-owned household electric washing machine with no drying function is accepted at the workshop gate with an unresolved drain fault. The workshop confirms a failed drain pump before assigning the covered route. Record arrival condition and any retained liquid. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | One successful drain-pump replacement service plus same-machine release, within electrical household appliance repair |\n| recursive_input_rule | Separate unrelated bundled tasks. If a constituent service is subcontracted, declare its actual gate and linked inventory once and disclose the transfer. A fully outsourced repair or a repair with an unverified site boundary falls outside this workshop dataset. |\n| upstream_dataset_requirement | Link actual replacement part and relevant packaging supply, attributable inbound part logistics, electricity and water providers, and evidenced waste collection and treatment beyond the workshop handoff. Document an unresolved link as a coverage gap. |\n| disclosure | State repair gate, fault confirmation, appliance custody, model-specific acceptance record, workshop location and reporting period, part source and condition, test conditions, utility allocation, residual routes and any separate capital treatment. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `intake_to_release` | `drain_pump_repair` | Include intake and fault confirmation for the accepted job, pump replacement, service-related trials and rework through final acceptance, cleanup and release of the same machine. Record the repair method identifier, service provider and outcomes as evidence. Qualified staff apply model-appropriate instructions and applicable requirements. This method specifies inventory and documentation. | unsd-cpc3-87151, eu-washer-ecodesign-2019, jrc-washer-repairability-2019 |\n| `appliance_custody` | `drain_pump_repair` | Record the same in/out serial linkage and customer custody. Omit the pre-existing washer's manufacture, prior use and upstream burdens from transferred custody. Include actual replacement inputs regardless of whether the customer or workshop supplied them. Exclude the customer's delivery, pickup, installation and post-release use from the workshop service. | unsd-cpc3-87151 |\n| `residual_destinations` | `removed_pump_waste`, `repair_wastewater`, `pump_carton_waste` | Include attributable on-site segregation, temporary storage and first transfer, even if the batch transfer follows appliance release. Record actual holder, route and destination. Link onward transport and treatment once when modelling the connected life cycle. A sewer discharge is a transfer to a receiving system. If the site discharges directly to the environment, account for the actual elementary releases separately with supporting evidence. | |\n| `scope_of_overhead` | `drain_pump_repair` | Include attributable operating energy and materials. Disclose fixed workshop and test-equipment capital separately. Where the study includes capital, use a separate declared module. | ghg-product-inventory |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 65
+          text: "# Workshop drain-pump replacement for household washing machines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6543
+              line: 60
+              column: 1
+            end:
+              offset: 6564
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16719"
+      family: "allocation"
+      span:
+        start:
+          offset: 16719
+          line: 214
+          column: 1
+        end:
+          offset: 18146
+          line: 222
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_assignment` | `drain_pump_repair` | First subdivide bundled work and directly assign metered quantities, consumed parts, attributable waste and check runs to each event. Keep diagnosis-only, failed, open or unrelated jobs in separate records with their own loads. Include all linked trials and rework before final release in the accepted event. Disclose the observed outcome breakdown with the successful-service profile. | ghg-product-inventory, jrc-washer-repairability-2019 |\n| `shared_workshop` | `workshop_electricity` | Deduct measured and separately attributable loads from the matched facility meter pool before distributing the remainder. Use a documented causal driver, such as occupied bay time for a supported bay load, across all users of that pool, including ineligible jobs and any separately evidenced idle or non-repair share. Disclose the evidence and unallocated remainder. | ghg-product-inventory |\n| `no_coproduct_credit` | `completed_repair`, `removed_pump_waste` | Attribute repair resources to the service. Returned customer equipment and documented waste or returned parts are custody or residual transfers. Retain physical amounts and actual destinations. A separate recovery allocation or counterfactual scenario needs its own evidence and boundary. | ghg-product-inventory |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 65
+          text: "# Workshop drain-pump replacement for household washing machines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16719
+              line: 214
+              column: 1
+            end:
+              offset: 16759
+              line: 214
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25055"
+      family: "validation"
+      span:
+        start:
+          offset: 25055
+          line: 253
+          column: 1
+        end:
+          offset: 26773
+          line: 262
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_completed_service` | `completed_repair` | Verify one counted service per unique eligible order, with the same customer-owned household washer at both gates, confirmed drain-pump failure, compatible replacement, passed drain and leak checks and all other required checks evidenced before final release. Exclude diagnosis-only, non-qualifying or unsuccessful jobs from the count. | unsd-cpc3-87151, eu-washer-ecodesign-2019, jrc-washer-repairability-2019 |\n| `validate_cohort` | all inventory rows | Verify N is positive, exchange totals and N refer to the same qualifying releases, records span each full job, repeated work is not counted twice, and each shared driver covers the matching meter pool. Flag a missing denominator or unresolved residual allocation. | ghg-product-inventory |\n| `validate_physical_balance` | replacement_pump, removed_pump_waste, test_tap_water, repair_wastewater, pump_carton_waste | Check recorded pump counts and net waste masses, liquid balance and transfers against the independent intake, issue, meter and waste records. Review the actual recipient and any unknown treatment. | |\n| `validate_model_claims` | `drain_pump_repair` | Report checks completed, exclusions and unresolved identities, providers, applicable exchanges and destinations. Stop short of complete linked inventory if evidence is missing. The acceptance record supports the service gate. Product certification, useful-life, avoided manufacture, ongoing use and broad subclass claims require separate evidence and study boundaries. | unsd-cpc3-87151, eu-washer-ecodesign-2019, jrc-washer-repairability-2019 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 308
+              line: 8
+              column: 65
+          text: "# Workshop drain-pump replacement for household washing machines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25055
+              line: 253
+              column: 1
+            end:
+              offset: 25077
+              line: 253
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "intake_to_release"
+      identity_kind: "explicit"
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 8051
+          line: 75
+          column: 1
+        end:
+          offset: 8565
+          line: 75
+          column: 515
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "appliance_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 8566
+          line: 76
+          column: 1
+        end:
+          offset: 8990
+          line: 76
+          column: 425
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "residual_destinations"
+      identity_kind: "explicit"
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 8991
+          line: 77
+          column: 1
+        end:
+          offset: 9535
+          line: 77
+          column: 545
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "scope_of_overhead"
+      identity_kind: "explicit"
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 9536
+          line: 78
+          column: 1
+        end:
+          offset: 9789
+          line: 78
+          column: 254
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_16719"
+      source_span:
+        start:
+          offset: 16832
+          line: 218
+          column: 1
+        end:
+          offset: 17320
+          line: 218
+          column: 489
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_workshop"
+      identity_kind: "explicit"
+      unit_id: "normative_16719"
+      source_span:
+        start:
+          offset: 17321
+          line: 219
+          column: 1
+        end:
+          offset: 17760
+          line: 219
+          column: 440
+    - pointer: "/allocation_rules/2"
+      rule_id: "no_coproduct_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_16719"
+      source_span:
+        start:
+          offset: 17761
+          line: 220
+          column: 1
+        end:
+          offset: 18144
+          line: 220
+          column: 384
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_completed_service"
+      identity_kind: "explicit"
+      unit_id: "normative_25055"
+      source_span:
+        start:
+          offset: 25150
+          line: 257
+          column: 1
+        end:
+          offset: 25616
+          line: 257
+          column: 467
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_25055"
+      source_span:
+        start:
+          offset: 25617
+          line: 258
+          column: 1
+        end:
+          offset: 25949
+          line: 258
+          column: 333
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_25055"
+      source_span:
+        start:
+          offset: 25950
+          line: 259
+          column: 1
+        end:
+          offset: 26275
+          line: 259
+          column: 326
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_model_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_25055"
+      source_span:
+        start:
+          offset: 26276
+          line: 260
+          column: 1
+        end:
+          offset: 26771
+          line: 260
+          column: 496
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 6543
+          line: 60
+          column: 1
+        end:
+          offset: 6564
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6543"
+      source_span:
+        start:
+          offset: 6592
+          line: 64
+          column: 1
+        end:
+          offset: 7978
+          line: 71
+          column: 265
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16719"
+      source_span:
+        start:
+          offset: 16719
+          line: 214
+          column: 1
+        end:
+          offset: 16759
+          line: 214
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25055"
+      source_span:
+        start:
+          offset: 25055
+          line: 253
+          column: 1
+        end:
+          offset: 25077
+          line: 253
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:719c8a8e7f231dd748f416e151c2984efe8c39e5b5cb4682c59b93f04ad0bb10"
+  generated_content_sha256: "sha256:a46b94ef25e062928d31383a69890d3780f6c98f126559392cd083071f9cb93a"

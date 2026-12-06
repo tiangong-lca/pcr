@@ -1,10 +1,929 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88311"
-  title: "Wood manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.wood-manufacturing-services"
+  classification_refs: "CPC 3.0 Wood manufacturing services; narrower; see manifest and unsd-cpc3-2025"
+  covered_products: "Fee-based planing of already-dry, customer-owned rough solid-softwood lumber into unfinished dimensioned stock."
+  excluded_products: "Own-account lumber sales; sawing primary stock; drying; hardwood and engineered wood; veneer and panels; carpentry and joinery; profiling, treatment and finishing; transport packaging and dispatch."
+  representative_product: "Contract planing at one declared site, for identified softwood, target dimensions, acceptance criteria and release moisture condition."
+  production_route: "Accept dry rough boards; set up and feed planer; plane to specification; trim ends as needed; manage dust and residues; inspect and release."
+  market_state: "Completed service at the first positive quality release, with unfinished dimensioned boards available to the customer."
+functional_unit:
+  what: "Complete the contracted planing service on customer-owned dry rough solid-softwood boards, evidenced by accepted dimensioned unfinished stock."
+  how_much: "Service for 1 m3 of net solid-wood volume of conforming boards at first release, using actual finished dimensions at the measured release moisture condition."
+  how_well: "Meet the declared species or mix, actual finished dimensional tolerances, surfaced faces and surface quality, and agreed acceptance and moisture criteria under identified measurement methods. [corrim-pnw-lumber-2020; usda-fpl-wood-moisture-2021]"
+  how_long_or_cycle: "Intake of already-dry stock through first positive release, including setup, tests and attributable rework. No service life is assigned."
+  reference_flow_link: "planing_service"
+system_boundary:
+  rules:
+    - rule_id: b_intake
+      applies_to: "planing"
+      rule: "Include intake checks, related in-plant handling and staging of conforming dry lots, setup and trials, feeding and planing, any in-line end trimming, dust extraction, inspection and internal rework before accepted release. Record wet or otherwise out-of-scope incoming lots and segregate any drying and other preparation beyond this route."
+      source_ids:
+        - unsd-cpc3-2025
+        - corrim-pnw-lumber-2020
+    - rule_id: b_first_release
+      applies_to: "planing_service; planed_lumber_return"
+      rule: "End at documented first positive release ahead of transport packaging, finished stock storage after release, truck loading and dispatch. Follow associated residues to their documented handoff or treatment boundary. Reconcile already released opening stock and later shipments separately from Q."
+      source_ids:
+        - corrim-pnw-lumber-2020
+    - rule_id: b_custody
+      applies_to: "wood transfers"
+      rule: "Keep ownership evidence for the intake and accepted and nonconforming boards. Include the physical quantities and attributable wood loss when connecting the service to the owner's goods model. Refer to the linked upstream wood supply without duplicating its burdens in the service."
+      source_ids:
+        - unsd-cpc3-2025
+    - rule_id: b_actual_exchanges
+      applies_to: "planing"
+      rule: "Record any additional attributable electricity source, fuel, water, consumable, waste or elementary release individually, supported by actual site use, material or compartment and units. Record co-located drying and primary sawing in separate meter or allocation ledgers. Support absence with route evidence."
+      source_ids:
+        - corrim-pnw-lumber-2020
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned, already-dry rough solid-softwood lumber accepted into plant custody and suitable for the declared planing route. Record lot, moisture, ownership, receipt, and any rejection."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower coverage of CPC 3.0 wood manufacturing services, for fee-based planing of already-dry rough solid-softwood lumber owned by the customer."
+  recursive_input_rule: "Begin with dry rough boards. Retain internal passes and reinspection within the same order and carry their burdens into the release cohort once."
+  upstream_dataset_requirement: "Link logging, primary sawing, drying of incoming wood and external transport on the owner's side when covered by the product study. Link actual upstream supply for electricity and other operator-purchased inputs to the service. Count each upstream wood and service burden once in a combined lumber model."
+  disclosure: "Disclose site, starting and release conditions, custody and residue ownership, physical transfers, scope exclusions, plant and meter boundaries, stock/WIP reconciliation, actual residue treatment and timing."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll softwood planing service measured by accepted dimensioned stock"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+  reference_unit: "m3"
+  required_qualifiers:
+    - "customer ownership of incoming and processed boards"
+    - "service order and fee basis"
+    - "site and reporting period"
+    - "linked lots and first-release identifiers"
+    - "softwood species or mix and incoming stock condition"
+    - "planing configuration and surfaced faces"
+    - "actual finished dimensions with tolerances and volume method"
+    - "intake and release moisture with measurement basis and method plus agreed limits"
+    - "quality specification with sampling and release disposition"
+    - "Q cohort with stock and WIP changes and utility attribution"
+    - "residue ownership and fate with the linked material boundary"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_volume
+    applies_to: "planing_service; planed_lumber_return"
+    required_property_ref:
+      name: "Volume"
+      uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+    required_unit: "m3"
+    rule: "Use the sum of actual length × width × thickness in metres for conforming rectangular boards at first release. For like-size strata, count accepted boards and use representative measured member dimensions or measured individual volumes, with sampling and uncertainty documented. Use actual solid cross-sectional area where minor geometry variation matters and record its measured basis. Exclude air gaps, packaging and all unaccepted stock. Never use nominal dimensions, green-size board feet, gross bundle cube or an assumed density in Q. [corrim-pnw-lumber-2020]"
+  - id: wood_moisture
+    applies_to: "wood receipts, stocks and physical outputs"
+    required_property_ref:
+      name: "Mass and moisture fraction"
+      uuid: ""
+    required_unit: "kg; %"
+    rule: "Measure net mass at the relevant gate or inventory event. Use representative moisture observations for each stage and residue stream. Record meter, settings and species and temperature correction where applicable or an oven-dry sample method. For dry-basis fraction u, dry mass equals measured mass divided by (1 + u). For wet-basis fraction w, dry mass equals measured mass × (1 − w). Convert percentages to fractions. Use measured release moisture with actual dimensions for Q independently of the dry-mass balance. [usda-fpl-wood-moisture-2021]"
+  - id: electrical_units
+    applies_to: "grid_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "kWh; MJ"
+    rule: "Report integrated electrical energy. If converting, apply 1 kWh = 3.6 MJ once and retain the original meter unit. kW describes power and requires integration over operating time for energy. Before linking a native exchange, verify its property and unit. If the native property differs from Energy, require a documented, verified mapping and retain the native property identity. The shared energy unit group establishes unit conversion only."
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Divide attributable raw numerator totals A_i once by positive Q for the same site, route, declared specification and accepted release cohort. Keep the physical custody and dry-mass ledgers separately from any allocation of burdens."
+process_map:
+  - id: planing
+    name: "Toll planing and first quality release"
+    inclusion: "required"
+    inclusion_condition: "Accepted dry rough boards through first conforming release; keep separate receipt, operations, utility, quality and residue ledgers."
+    role: "foreground"
+    quantitative_reference: "planing_service"
+process_inventory:
+  - id: planing
+    label: "Toll planing and first quality release"
+    inputs:
+      product:
+        - row_id: rough_lumber_in
+          role: "Accepted rough lumber at intake"
+          name: "Already-dry rough solid-softwood lumber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net as-weighed intake mass by customer lot with its measured moisture. Keep actual incoming dimensions separately. Exclude pallets, stickers, and packaging tare."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: grid_electricity
+          role: "Electricity at the planing site"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include line drives, infeed and grading equipment, collector fans and attributable auxiliary loads measured at the supply boundary. Separate other suppliers if present and reconcile to the site supply meter."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: stationary_hydraulic_oil
+          role: "Hydraulic oil for stationary equipment"
+          name: "Hydraulic oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where used, use planer_hydraulic_stock_fate to distinguish fresh stores, retained charge, net additions, returns and waste fates. Retain a product-specific measured density and temperature if converting a recorded liquid volume to mass."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - corrim-pnw-lumber-2020
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: planing_service
+          role: "Completed toll planing service"
+          name: "Toll softwood planing service measured by accepted dimensioned stock"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record the fee-based service completed at first accepted release. Use accepted net geometric volume to measure this service and link its custody evidence to the accepted lumber row."
+          amount:
+            expression: "1 m3"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: planed_lumber_return
+          role: "Accepted dimensioned stock for the owner"
+          name: "Dry dimensioned unfinished solid-softwood lumber"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record the owner's accepted boards on the same volume basis as the service. Measure net mass and moisture separately for the balance. Reconcile later dispatch to the positive release without adding a second completed service."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: unused_rough_return
+          role: "Unused rough lumber returned to the owner"
+          name: "Unprocessed dry rough solid-softwood lumber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh unused board stock leaving the gate. Distinguish physical returns from rough stock still held at the site."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+        - row_id: offgrade_planed_return
+          role: "Nonconforming planed boards returned to the owner"
+          name: "Off-grade dry planed solid-softwood lumber"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report identifiable boards the customer takes back outside the original acceptance specification. Keep disposal rows for the material that actually leaves as waste."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: recovered_shavings
+          role: "Dry planer shavings with a verified outlet"
+          name: "Recovered dry softwood planer shavings"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply to separated clean shavings with a verified material outlet and a documented product or customer material transfer. Weigh this share by disposition."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: recovered_sawdust
+          role: "Captured softwood sawdust with a verified outlet"
+          name: "Recovered dry softwood sawdust"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply to separately captured sawdust from in-line end trimming when it has a documented material outlet as a product or custody transfer. Keep container and lot records."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - corrim-pnw-lumber-2020
+            ranges: []
+      waste:
+        - row_id: waste_shavings
+          role: "Dry planer shavings sent as waste"
+          name: "Discarded dry softwood planer shavings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed shavings actually sent for treatment as waste, including waste sent to recovery. Verify the handoff and route."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: waste_sawdust
+          role: "Captured softwood sawdust sent as waste"
+          name: "Captured dry softwood sawdust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately captured fine sawdust from trimming sent to waste treatment. Treat collector transfers as internal movements until final disposition."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: waste_offcuts
+          role: "Unfinished softwood end offcuts sent as waste"
+          name: "Discarded dry solid-softwood end offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record weighed test pieces and end offcuts sent to waste treatment by lot and destination if they are in the same waste stream. Record materially distinct rejected boards or separately transferred offcuts in their own ledger rows."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - corrim-pnw-lumber-2020
+            ranges: []
+        - row_id: used_stationary_hydraulic_oil
+          role: "Used stationary planer hydraulic oil sent for treatment"
+          name: "Used stationary equipment hydraulic oil sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for actual used hydraulic oil drained or demonstrably collected from covered stationary circuits and separately dispatched for treatment or recovery. Record in-machine retention, continued reuse, returns and separately managed mixtures by actual fate."
+          amount:
+            expression: "Divide attributable net used fluid dispatched by positive first-accepted net solid-wood volume of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_planer_hydraulic_fate
+              source_ids:
+                - corrim-pnw-lumber-2020
+                - epa-used-industrial-hydraulic-oil
+            ranges: []
+      elementary:
+        - row_id: wood_dust_to_air
+          role: "Wood dust released to outdoor air"
+          name: "Softwood dust to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify actual atmospheric discharge from in-bound duct outlets or fugitive paths using a route-specific measurement or a documented source calculation. Record size coverage and compartment, resolving overlapping fractions before aggregation. Collected dust remains a physical residual."
+          amount:
+            expression: "Attributable ledger total A_i / Q for the matched cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - corrim-pnw-lumber-2020
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "planing"
+    rule: "Subdivide line, extraction and in-plant handling records first by order and equipment. Assign setup, rejects, rework and run-specific idling to the jobs that cause them. Preserve these burdens when an interval has no release. Scope-matched overhead serving multiple jobs is attributable to all the jobs it serves under an evidenced driver."
+    source_ids:
+      - corrim-pnw-lumber-2020
+  - rule_id: a_shared
+    applies_to: "grid_electricity"
+    rule: "Prefer dedicated, matched submeter data. Where circuits serve multiple lines, multiply actual equipment service time by measured operating-state power, or use synchronized measured extraction airflow with the corresponding fan load and documented pressure conditions. Include all served lines and idle states. Reconcile shares to supply meters and disclose gaps and sensitivity. Use a justified allocation driver only for the unmetered shared part."
+    source_ids:
+      - corrim-pnw-lumber-2020
+  - rule_id: a_material
+    applies_to: "wood transfers and residuals"
+    rule: "Assign planing burdens to the service and retain output boards and unused or off-grade returns as customer custody transfers. Record the quantity, owner, and fate of each separated residual. Where a recovered stream is independently marketed, check separate functions and seek subdivision first. Review any residual allocation using a documented causal relationship or a justified alternative with sensitivity. No automatic displacement credit applies. Preserve the unallocated dry-wood balance."
+    source_ids:
+      - unsd-cpc3-2025
+      - corrim-pnw-lumber-2020
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "planing"
+      flow_role: "receipts and wood stock"
+      record_type: "order and custody ledger"
+      raw_fields: "Contract, fee basis, owner of input and processed boards, species or mix, lot and board or bundle IDs, pre-dried condition, net mass and tare, rough dimensions, moisture, receipts and returns, opening and closing rough/WIP stock and burdens"
+      collection_method: "Join signed work orders and custody records to material locations, weigh tickets and run IDs. Inspect incoming moisture and confirm supplied condition."
+      unit: "kg; m; %"
+      frequency: "Each lot or movement and period close"
+      temporal_coverage: "Same release cohort including traceable carry-in"
+      site_scope: "Intake and staging through release"
+      aggregation_rule: "Record gross-minus-tare amounts and state-specific stock and transfers for each order; isolate unrelated and already released stock"
+      quality_evidence: "Signed custody records, calibrated scale, moisture and instrument records, stock and WIP reconciliation"
+    - protocol_id: cp_release
+      process_id: "planing"
+      flow_role: "acceptance and volume"
+      record_type: "finished board inspection and release ledger"
+      raw_fields: "Lot, board or homogeneous stratum, actual dimension readings, accepted piece count, faced surfaces, defects and acceptance disposition, first release timestamp, acceptance limits, sampling, moisture, net mass and tare"
+      collection_method: "Measure actual finished dimensions with calibrated instruments; record sampling frame and tests. Link release, reinspection, rejection and dispatch without duplicating the first acceptance."
+      unit: "m; m3; kg; %"
+      frequency: "Each release and contract sampling event"
+      temporal_coverage: "All positively released stock for the study cohort"
+      site_scope: "Planer line inspection and release gate"
+      aggregation_rule: "Sum measured conforming board volumes for Q; retain finished mass and moisture for reconciliation"
+      quality_evidence: "Instrument ID and calibration, sizing and moisture method, tolerances, raw dimensions and counts, first-release proof"
+    - protocol_id: cp_operations
+      process_id: "planing"
+      flow_role: "energy and purchased inputs"
+      record_type: "metering and issue ledger"
+      raw_fields: "Equipment, line, run, timestamps, load/idle states, electrical readings, relevant branch airflows and pressure conditions, stock issues and returns, supplier inputs, revenue-grade supply total"
+      collection_method: "Integrate synchronized meter intervals and stocks; record equipment-specific load tests where needed for attribution. Check against supply and purchase records."
+      unit: "kWh; h; m3/h; kg"
+      frequency: "Each run, metered interval or input issue"
+      temporal_coverage: "Setup, runs, rework and idle intervals associated with matched orders including WIP carry-in"
+      site_scope: "Planer, extraction system and in-bound auxiliaries; shared meters with all users identified"
+      aggregation_rule: "Attribute raw quantities to the matched release cohort; identify dedicated and shared load and reconcile to supply"
+      quality_evidence: "Meter schematic, coverage, calibration, inventory/audit trail and shared-load residual"
+    - protocol_id: cp_residues
+      process_id: "planing"
+      flow_role: "wood balance, residues and air discharge"
+      record_type: "residue and emissions ledger"
+      raw_fields: "Source, materials, owner, container and lot IDs, net weights, moisture, retained and exiting stocks, date, disposition and recipient; discharge location, particle definition, concentration or estimate basis, air volume and operating time"
+      collection_method: "Weigh at collection and handoff with tare and stock reconciliation. Match direct air measurements or source calculations to operating and extraction states; track captured and released quantities."
+      unit: "kg; %; mg/m3; m3; h"
+      frequency: "Each movement and period close; representative emissions intervals by operating state"
+      temporal_coverage: "Whole matched cohort including stock changes"
+      site_scope: "Planer and dust system to external air, custody or treatment handoff"
+      aggregation_rule: "Sum attributable net quantities by material and actual fate; match discharge intervals without reusing captured dust"
+      quality_evidence: "Weigh evidence, custody/treatment receipts, monitored coverage and uncertainty, balance residual"
+    - protocol_id: cp_planer_hydraulic_fate
+      process_id: "planing"
+      flow_role: "Stationary hydraulic circuit charge and fluid fate"
+      record_type: "Equipment and service records, fluid specification, stores, weighing and receiving receipts"
+      raw_fields: "circuit, oil grade and batch, volume temperature and density, opening and closing supply and circuit charge, additions, returns, reuse, drains, collected losses, net mass, receiver and fate, jobs and allocation driver"
+      collection_method: "Reconcile stores and circuit charge on a consistent basis. Verify each fate, conversion, period carryover and any residual."
+      unit: "kg with original volume, temperature and density"
+      frequency: "Each top-up, service, actual transfer and stock close"
+      temporal_coverage: "Equipment service interval matched to accepted cohort"
+      site_scope: "Fixed hydraulic equipment used in this planing route and actual waste interface"
+      aggregation_rule: "per 1 m3 reference flow"
+      quality_evidence: "Verified fluid and circuit, measurement basis and receiving evidence"
+  calculation_rules:
+    - id: first_release_volume
+      applies_to: "planing_service; planed_lumber_return"
+      rule: "Q equals the sum of actual net lengths × widths × thicknesses for uniquely first-accepted rectangular pieces at the release gate, or accepted count times supported representative measured volumes by stratum. For material departures from a rectangular profile use measured net cross-sectional area times measured length under a documented method or confirm route eligibility. Use positive Q. If an order yields zero Q, retain measurable impacts against the causal order or documented loss cohort for justified reporting; no per-m3 result is available for that order."
+      inputs:
+        - cp_custody
+        - cp_release
+      output: "Q in m3"
+      source_ids:
+        - corrim-pnw-lumber-2020
+    - id: dry_wood_balance
+      applies_to: "physical wood transfers and residues"
+      rule: "Reconcile opening stock plus receipts against closing stock plus accepted wood, unused and off-grade returns, recovered outputs, wastes and separately quantified wood loss. Convert each mass to oven-dry equivalent on its own supported moisture basis and maintain raw values. Attribute prepared wood and associated burdens of opening/closing WIP once; exclude any internal recirculation. Treat moisture change separately from missing dry wood. Investigate the dry-wood residual against justified site measurement uncertainty and disclose unresolved differences."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_residues
+      output: "Dry-mass balance, accounted yield and residual in kg"
+      source_ids:
+        - usda-fpl-wood-moisture-2021
+        - corrim-pnw-lumber-2020
+    - id: attribute_utilities
+      applies_to: "grid_electricity and measured operating inputs"
+      rule: "Sum dedicated use and the documented share of unmetered asset totals for matched operating and idle intervals. If allocating a shared meter interval, sum compatible measured demand indicators for all served users and apply the cohort's fraction only to that measured total. Resolve zero-demand intervals by causal tracing or documented common overhead so no energy disappears. Reconcile demand and total consumption."
+      inputs:
+        - cp_custody
+        - cp_operations
+      output: "Attributable original-unit totals and reconciliation"
+      source_ids:
+        - corrim-pnw-lumber-2020
+    - id: normalize_once
+      applies_to: "all inventory rows"
+      rule: "After stock and meter reconciliation, divide each attributable numerator A_i by Q exactly once. Keep numerator, Q, units, coverage and uncertainty. Accepted board volume transfer is numerically 1 m3 per reference flow at the same gate. The service reference is still one distinct exchange."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_operations
+        - cp_residues
+      output: "Inventory amount per 1 m3 reference flow"
+      source_ids: []
+    - id: planer_hydraulic_stock_fate
+      applies_to: "stationary_hydraulic_oil; used_stationary_hydraulic_oil"
+      rule: "Reconcile fresh stocks separately from circuit opening and closing charge, actual net additions, recovery and reuse, returns and drains. Record documented captured leaks or other fates and unresolved residuals. Convert liquid volume using density for the actual product and temperature. Carry retained fluid and assigned burden across periods, and use an evidenced physical driver for shared service. Record verified actual used oil transfer once and keep mixed waste separately. Do not infer environmental releases from additions or a balance residual. Normalize by positive accepted net solid-wood volume for the same cohort."
+      inputs:
+        - cp_planer_hydraulic_fate
+        - cp_operations
+        - cp_residues
+        - cp_release
+      output: "Attributable net fluid supply and waste kg by fate"
+      source_ids:
+        - corrim-pnw-lumber-2020
+        - epa-used-industrial-hydraulic-oil
+  data_quality_requirements:
+    - id: dq_match
+      applies_to: "all inventory rows"
+      requirement: "Match inputs, utilities, rejects and residues to the same actual site, owner order or documented compatible pool, specifications, route and release period. Preserve stock and WIP as quantities and carried burdens."
+      evidence: "Work orders, lot/board history, inventory register and matched meter data"
+    - id: dq_moisture
+      applies_to: "rough_lumber_in; planed_lumber_return; wood residues"
+      requirement: "Record measured moisture at intake and release and representative moisture for each mass balance stream; disclose method, species, corrections, timing and variability. Use comparable measurements for the specified condition and grade."
+      evidence: "Calibrated device or oven-dry results, method and sampling record"
+    - id: dq_defaults
+      applies_to: "all inventory rows"
+      requirement: "Collect site-specific electricity, yield, wood moisture, other inputs, residues and emissions. The observed PNW values cover integrated regional mills, with a wider gate, allocation conventions and input volume conversions. They do not establish site ranges, quality limits, yield, or default quantities for this service."
+      evidence: "Site records and declared representativeness, uncertainty, gaps and justified non-applicability"
+    - id: dq_residues
+      applies_to: "recovered wood, waste and air"
+      requirement: "Verify product, waste or emission treatment by evidence of actual fate. Prevent simultaneous transfer, waste and emission claims on the same quantity. For mixed capture, verify composition and record one actual stream until fractions have been physically separated and evidenced."
+      evidence: "Container and mass records, treatment tickets and atmospheric measurement or calculation evidence"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "dataset"
+    rule: "Verify fee, customer ownership of rough and planed wood, incoming dry softwood state, route, physical outputs and first-release gate. Reject use for merchant lumber, drying, panels, article manufacture or an inseparable integrated mill inventory."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-wood-planing
+      - corrim-pnw-lumber-2020
+  - rule_id: v_reference
+    applies_to: "planing_service"
+    rule: "Require one service reference of 1 m3 of accepted actual solid volume, a positive measured Q and all qualifiers. Reject nominal-size, dispatch or gross bundle volume, repeated acceptance, and rejected or rework stock outside first positive release."
+    source_ids:
+      - corrim-pnw-lumber-2020
+  - rule_id: v_reconcile
+    applies_to: "physical wood, energy and residues"
+    rule: "Verify site, stock, period, order and release linkage. Reconcile attributable energy to supply, dry wood to recorded fates and residual, and first-release Q to accepted custody transfer. Review residuals exceeding justified site measurement uncertainty or uncovered periods. Enforce evidence-backed absence and consistent attribution with the upstream customer model."
+    source_ids:
+      - corrim-pnw-lumber-2020
+      - usda-fpl-wood-moisture-2021
+  - rule_id: v_native
+    applies_to: "inventory and references"
+    rule: "Verify any eventual native service UUID separately from wood goods and confirm reference volume support; verify inventory UUID, unit and flow type per exchange before claiming native linkage. Report unresolved identity, quantity, attribution, and coverage where relevant. A finite structure or unit check alone leaves site evidence and methodology subject to review."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use an independently qualified service contribution in a linked customer-owned softwood model accounting separately for incoming dried lumber and later stages."
+  allowed_use: "Same ownership model, dry solid-softwood input, route and gate with documented dimensions, moisture, quality, geography and period."
+  excluded_use: "Complete merchant lumber production, upstream forestry or drying, other product routes or ownership, or extrapolation of integrated-mill coefficients without support."
+  required_metadata: "All reference qualifiers, order and custody evidence, positive release gate and period, utility and physical data linkages, supply and residue handling."
+  required_quality_disclosure: "Data coverage, dimensional and moisture uncertainty, changes in stock and WIP, allocations, residual dispositions, native linkage gaps and omitted or unverified checks."
+  update_trigger: "Change in input condition or ownership, site or route, dimensions or acceptance specification, supply or extraction, outlet, gate, or representativeness of evidence."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473 and 477; [wood manufacturing services subclass](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88311)"
+    used_for: "Division 88 fee and ownership basis, applicable wood service subclass, and separate veneer, panel and carpentry service subclasses."
+  - id: "unsd-isic4-wood-planing"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4, Sawmilling and planing of wood](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/1610), explanatory note"
+    used_for: "Planing as a wood manufacturing activity and distinction from panel manufacture. The activity class also includes drying; the applicable service scope follows the CPC and the declared gate."
+  - id: "epa-used-industrial-hydraulic-oil"
+    type: "official_guidance"
+    reference: "[US EPA, what is used oil, reference table](https://www.epa.gov/hw/reference-table-question-what-used-oil)"
+    used_for: "Managed used industrial hydraulic fluid example. Verify actual site classification and receiver."
+  - id: "corrim-pnw-lumber-2020"
+    type: "literature"
+    reference: "[Milota, revised by Puettmann, CORRIM/AWC, Life cycle assessment for the production of Pacific Northwest softwood lumber, March 2020](https://corrim.org/wp-content/uploads/2020/06/CORRIM-AWC-PNW-Lumber.pdf), § 5.3.7, planing inventory on p. 36 (Table 10 in the list of tables; Table 11 on the page)"
+    used_for: "Separating the planing stage, first-quality route operations, actual dimensions, wood balance and moisture conventions, extraction and residue categories. The reported integrated mill quantities and wider packaging/dispatch gate are contextual."
+  - id: "usda-fpl-wood-moisture-2021"
+    type: "handbook"
+    reference: "[Bergman, USDA Forest Products Laboratory, Wood Handbook, FPL-GTR-282, chapter 13](https://research.fs.usda.gov/treesearch/62261), 2021, Determination of Moisture Content"
+    used_for: "Interpreting dry and wet moisture bases, oven-dry measurement, and electrical meter species and temperature corrections."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:30e8fe2d6848f68658432b68fdb661acb131c96c425e650eb5f09fe2ea2a5634"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7125"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7125
+          line: 59
+          column: 1
+        end:
+          offset: 9960
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned, already-dry rough solid-softwood lumber accepted into plant custody and suitable for the declared planing route. Record lot, moisture, ownership, receipt, and any rejection. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower coverage of CPC 3.0 wood manufacturing services, for fee-based planing of already-dry rough solid-softwood lumber owned by the customer. |\n| recursive_input_rule | Begin with dry rough boards. Retain internal passes and reinspection within the same order and carry their burdens into the release cohort once. |\n| upstream_dataset_requirement | Link logging, primary sawing, drying of incoming wood and external transport on the owner's side when covered by the product study. Link actual upstream supply for electricity and other operator-purchased inputs to the service. Count each upstream wood and service burden once in a combined lumber model. |\n| disclosure | Disclose site, starting and release conditions, custody and residue ownership, physical transfers, scope exclusions, plant and meter boundaries, stock/WIP reconciliation, actual residue treatment and timing. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake | planing | Include intake checks, related in-plant handling and staging of conforming dry lots, setup and trials, feeding and planing, any in-line end trimming, dust extraction, inspection and internal rework before accepted release. Record wet or otherwise out-of-scope incoming lots and segregate any drying and other preparation beyond this route. | unsd-cpc3-2025; corrim-pnw-lumber-2020 |\n| b_first_release | planing_service; planed_lumber_return | End at documented first positive release ahead of transport packaging, finished stock storage after release, truck loading and dispatch. Follow associated residues to their documented handoff or treatment boundary. Reconcile already released opening stock and later shipments separately from Q. | corrim-pnw-lumber-2020 |\n| b_custody | wood transfers | Keep ownership evidence for the intake and accepted and nonconforming boards. Include the physical quantities and attributable wood loss when connecting the service to the owner's goods model. Refer to the linked upstream wood supply without duplicating its burdens in the service. | unsd-cpc3-2025 |\n| b_actual_exchanges | planing | Record any additional attributable electricity source, fuel, water, consumable, waste or elementary release individually, supported by actual site use, material or compartment and units. Record co-located drying and primary sawing in separate meter or allocation ledgers. Support absence with route evidence. | corrim-pnw-lumber-2020 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 9
+              column: 1
+            end:
+              offset: 280
+              line: 9
+              column: 44
+          text: "# Toll planing of dry solid-softwood lumber"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7125
+              line: 59
+              column: 1
+            end:
+              offset: 7146
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21075"
+      family: "allocation"
+      span:
+        start:
+          offset: 21075
+          line: 300
+          column: 1
+        end:
+          offset: 22672
+          line: 308
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | planing | Subdivide line, extraction and in-plant handling records first by order and equipment. Assign setup, rejects, rework and run-specific idling to the jobs that cause them. Preserve these burdens when an interval has no release. Scope-matched overhead serving multiple jobs is attributable to all the jobs it serves under an evidenced driver. | corrim-pnw-lumber-2020 |\n| a_shared | grid_electricity | Prefer dedicated, matched submeter data. Where circuits serve multiple lines, multiply actual equipment service time by measured operating-state power, or use synchronized measured extraction airflow with the corresponding fan load and documented pressure conditions. Include all served lines and idle states. Reconcile shares to supply meters and disclose gaps and sensitivity. Use a justified allocation driver only for the unmetered shared part. | corrim-pnw-lumber-2020 |\n| a_material | wood transfers and residuals | Assign planing burdens to the service and retain output boards and unused or off-grade returns as customer custody transfers. Record the quantity, owner, and fate of each separated residual. Where a recovered stream is independently marketed, check separate functions and seek subdivision first. Review any residual allocation using a documented causal relationship or a justified alternative with sensitivity. No automatic displacement credit applies. Preserve the unallocated dry-wood balance. | unsd-cpc3-2025; corrim-pnw-lumber-2020 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 9
+              column: 1
+            end:
+              offset: 280
+              line: 9
+              column: 44
+          text: "# Toll planing of dry solid-softwood lumber"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21075
+              line: 300
+              column: 1
+            end:
+              offset: 21115
+              line: 300
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32958"
+      family: "validation"
+      span:
+        start:
+          offset: 32958
+          line: 341
+          column: 1
+        end:
+          offset: 34589
+          line: 350
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | dataset | Verify fee, customer ownership of rough and planed wood, incoming dry softwood state, route, physical outputs and first-release gate. Reject use for merchant lumber, drying, panels, article manufacture or an inseparable integrated mill inventory. | unsd-cpc3-2025; unsd-isic4-wood-planing; corrim-pnw-lumber-2020 |\n| v_reference | planing_service | Require one service reference of 1 m3 of accepted actual solid volume, a positive measured Q and all qualifiers. Reject nominal-size, dispatch or gross bundle volume, repeated acceptance, and rejected or rework stock outside first positive release. | corrim-pnw-lumber-2020 |\n| v_reconcile | physical wood, energy and residues | Verify site, stock, period, order and release linkage. Reconcile attributable energy to supply, dry wood to recorded fates and residual, and first-release Q to accepted custody transfer. Review residuals exceeding justified site measurement uncertainty or uncovered periods. Enforce evidence-backed absence and consistent attribution with the upstream customer model. | corrim-pnw-lumber-2020; usda-fpl-wood-moisture-2021 |\n| v_native | inventory and references | Verify any eventual native service UUID separately from wood goods and confirm reference volume support; verify inventory UUID, unit and flow type per exchange before claiming native linkage. Report unresolved identity, quantity, attribution, and coverage where relevant. A finite structure or unit check alone leaves site evidence and methodology subject to review. | |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 237
+              line: 9
+              column: 1
+            end:
+              offset: 280
+              line: 9
+              column: 44
+          text: "# Toll planing of dry solid-softwood lumber"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32958
+              line: 341
+              column: 1
+            end:
+              offset: 32980
+              line: 341
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7125"
+      source_span:
+        start:
+          offset: 8470
+          line: 74
+          column: 1
+        end:
+          offset: 8875
+          line: 74
+          column: 406
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_first_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7125"
+      source_span:
+        start:
+          offset: 8876
+          line: 75
+          column: 1
+        end:
+          offset: 9257
+          line: 75
+          column: 382
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7125"
+      source_span:
+        start:
+          offset: 9258
+          line: 76
+          column: 1
+        end:
+          offset: 9589
+          line: 76
+          column: 332
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_actual_exchanges"
+      identity_kind: "explicit"
+      unit_id: "normative_7125"
+      source_span:
+        start:
+          offset: 9590
+          line: 77
+          column: 1
+        end:
+          offset: 9958
+          line: 77
+          column: 369
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_21075"
+      source_span:
+        start:
+          offset: 21188
+          line: 304
+          column: 1
+        end:
+          offset: 21577
+          line: 304
+          column: 390
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_21075"
+      source_span:
+        start:
+          offset: 21578
+          line: 305
+          column: 1
+        end:
+          offset: 22085
+          line: 305
+          column: 508
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_material"
+      identity_kind: "explicit"
+      unit_id: "normative_21075"
+      source_span:
+        start:
+          offset: 22086
+          line: 306
+          column: 1
+        end:
+          offset: 22670
+          line: 306
+          column: 585
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_32958"
+      source_span:
+        start:
+          offset: 33053
+          line: 345
+          column: 1
+        end:
+          offset: 33389
+          line: 345
+          column: 337
+    - pointer: "/validation_rules/1"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_32958"
+      source_span:
+        start:
+          offset: 33390
+          line: 346
+          column: 1
+        end:
+          offset: 33699
+          line: 346
+          column: 310
+    - pointer: "/validation_rules/2"
+      rule_id: "v_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_32958"
+      source_span:
+        start:
+          offset: 33700
+          line: 347
+          column: 1
+        end:
+          offset: 34176
+          line: 347
+          column: 477
+    - pointer: "/validation_rules/3"
+      rule_id: "v_native"
+      identity_kind: "explicit"
+      unit_id: "normative_32958"
+      source_span:
+        start:
+          offset: 34177
+          line: 348
+          column: 1
+        end:
+          offset: 34587
+          line: 348
+          column: 411
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7125"
+      source_span:
+        start:
+          offset: 7125
+          line: 59
+          column: 1
+        end:
+          offset: 7146
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7125"
+      source_span:
+        start:
+          offset: 7174
+          line: 63
+          column: 1
+        end:
+          offset: 8397
+          line: 70
+          column: 225
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21075"
+      source_span:
+        start:
+          offset: 21075
+          line: 300
+          column: 1
+        end:
+          offset: 21115
+          line: 300
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32958"
+      source_span:
+        start:
+          offset: 32958
+          line: 341
+          column: 1
+        end:
+          offset: 32980
+          line: 341
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:30e8fe2d6848f68658432b68fdb661acb131c96c425e650eb5f09fe2ea2a5634"
+  generated_content_sha256: "sha256:ed8982381a4a92127ddf468598b8e01653443d9a8f4e39b46a6844b42c0e3337"

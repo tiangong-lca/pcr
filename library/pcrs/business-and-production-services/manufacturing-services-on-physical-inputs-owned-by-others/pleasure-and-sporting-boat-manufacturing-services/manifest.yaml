@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.pleasure-and-sporting-boat-manufacturing-services
 title:
-  en-US: "Pleasure and sporting boat manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Fee-based manufacture of a new recreational sailboat from a customer-owned plywood hull kit"
+  zh-CN: "使用客户自有胶合板船体套件建造全新休闲帆船的收费服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,97 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88822"
     title: "Pleasure and sporting boat manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "The service covers first manufacture of a complete small non-inflatable civilian recreational sailboat from the customer's previously acquired, identified plywood hull kit for a distinct fee, with continuous customer title and first accepted workshop handback. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and their decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Confirm a native flow for the separately charged first-manufacture service and verify its compatibility with the native item reference property and unit group. Keep the physical sailboat distinct."
+  unresolved_quantity_evidence:
+    - "The named completed Leilu build supports route plausibility. The public records lack same-order documentation of title, paid conversion, and first accepted workshop handback. Separate historical commercial offers do not establish those facts."
+    - "Obtain matched quantitative site records for each modeled cohort, including material balances, measured electricity and other actual energy, pre-release rework and failure attribution, residual dispositions and any evidenced release by receiving medium. No transferable quantitative ranges, service emission factors or allocation shares are available."
+  unresolved_inventory_flow_candidates:
+    - row_id: plywood_hull_panels_in
+      candidate: "Pre-cut marine plywood hull panel"
+      rejection_reason: "Verify a specific pre-cut plywood item with mass support and a stated grade and receipt condition."
+    - row_id: solid_wood_spar_stock_in
+      candidate: "Solid spruce spar stock"
+      rejection_reason: "Verify actual timber species, supply form and native mass support."
+    - row_id: epoxy_resin_in
+      candidate: "Unmixed epoxy resin component"
+      rejection_reason: "Verify unmixed resin component, actual formulation and native mass support."
+    - row_id: epoxy_hardener_in
+      candidate: "Amine epoxy hardener"
+      rejection_reason: "Verify the actual separate hardener chemistry and native mass support."
+    - row_id: glass_reinforcement_in
+      candidate: "Woven E-glass fabric"
+      rejection_reason: "Verify actual fabric, reinforcement identity and native mass support."
+    - row_id: stainless_wood_screw_in
+      candidate: "Stainless-steel wood screw"
+      rejection_reason: "Verify actual fastener material and form with native mass support."
+    - row_id: woven_polyester_sail_in
+      candidate: "Finished woven-polyester sail"
+      rejection_reason: "Verify the separate sail goods identity, textile composition and native mass support."
+    - row_id: acrylic_topcoat_in
+      candidate: "Waterborne acrylic topcoat"
+      rejection_reason: "Verify actual coating formulation and native mass support."
+    - row_id: workshop_grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify geographic and voltage-specific supply identity and native energy unit support."
+    - row_id: plywood_sailboat_build_service
+      candidate: "Fee-based first manufacture service for a complete customer-owned recreational plywood sailboat"
+      rejection_reason: "Verify the dedicated manufacturing service flow and native item support."
+    - row_id: accepted_sailboat_transfer
+      candidate: "Complete recreational plywood sailboat"
+      rejection_reason: "Verify a specifically matching physical custody output and native mass support separately from the service."
+    - row_id: unused_plywood_return
+      candidate: "Unused marine plywood hull panel"
+      rejection_reason: "Verify the actual reusable returned panel identity and native mass support."
+    - row_id: clean_plywood_offcut
+      candidate: "Uncoated marine plywood offcut waste"
+      rejection_reason: "Verify the measured waste composition, native mass support and actual treatment linkage."
+    - row_id: clean_plywood_dust
+      candidate: "Captured uncoated plywood dust waste"
+      rejection_reason: "Verify the measured waste composition, native mass support and actual treatment linkage."
+    - row_id: solid_spruce_offcut
+      candidate: "Uncoated solid spruce offcut waste"
+      rejection_reason: "Verify the measured waste composition, native mass support and actual treatment linkage."
+    - row_id: cured_epoxy_waste
+      candidate: "Discarded cured epoxy residue"
+      rejection_reason: "Verify the measured waste composition, native mass support and actual treatment linkage."
+    - row_id: glass_epoxy_dust
+      candidate: "Captured glass-fibre epoxy composite sanding dust waste"
+      rejection_reason: "Verify the measured waste composition, native mass support and actual treatment linkage."
+    - row_id: coated_plywood_rework_waste
+      candidate: "Acrylic-coated plywood rework scrap"
+      rejection_reason: "Verify the measured waste composition, native mass support and actual treatment linkage."
+    - row_id: uncured_epoxy_resin_waste
+      candidate: "Discarded uncured unmixed epoxy resin"
+      rejection_reason: "Verify the actual separate uncured resin formulation, measured transfer and treatment-facing native identity."
+    - row_id: uncured_epoxy_hardener_waste
+      candidate: "Discarded unmixed amine epoxy hardener"
+      rejection_reason: "Verify the actual separate amine hardener formulation, measured transfer and treatment-facing native identity."
+    - row_id: epoxy_cleanup_liquid_waste
+      candidate: "Spent cleaning liquid from epoxy work"
+      rejection_reason: "Verify the actual carrier and observed mixture or constituents, net dispatch and documented treatment."
+    - row_id: uncoated_wood_pm10_air
+      candidate: "Filterable PM10 from uncoated wood machining to air"
+      rejection_reason: "Verify independent attributable outlet mass, substrate, particle basis, native identity and outdoor compartment. No default range is established."
+    - row_id: glass_epoxy_sanding_pm10_air
+      candidate: "Filterable PM10 from cured glass-fibre epoxy sanding to air"
+      rejection_reason: "Verify independent attributable outlet mass, actual substrate and particle basis, native identity and outdoor compartment. No default range is established."
+    - row_id: liquid_acrylic_coating_waste
+      candidate: "Discarded waterborne acrylic coating liquid"
+      rejection_reason: "Verify the measured waste composition, native mass support and actual treatment linkage."

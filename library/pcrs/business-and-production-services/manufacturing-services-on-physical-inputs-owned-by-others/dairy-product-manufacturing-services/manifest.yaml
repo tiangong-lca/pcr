@@ -1,37 +1,96 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.dairy-product-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.dairy-product-manufacturing-services"
 title:
-  en-US: "Dairy product manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract HTST pasteurization of customer-owned cow milk"
+  zh-CN: "客户自有牛乳的高温短时巴氏杀菌服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88150"
     title: "Dairy product manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  unresolved_inventory_flows:
+    - row_id: "raw_whole_cow_milk"
+      candidate: "Raw whole cow milk"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "htst_electricity"
+      candidate: "Low-voltage electricity"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "htst_delivered_steam"
+      candidate: "Delivered process steam"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "htst_cooling_water_makeup"
+      candidate: "Treated municipal supply water"
+      rejection_reason: "Verify the source-specific water product identity for the metered fresh cooling circuit makeup volume."
+    - row_id: "htst_ammonia_makeup"
+      candidate: "Anhydrous ammonia refrigerant"
+      rejection_reason: "Verify the native R717 supply product for the actual refrigeration grade, independently of the elementary air release."
+    - row_id: "pasteurization_service"
+      candidate: "Contract HTST pasteurization service for customer-owned cow milk"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "bulk_pasteurized_cow_milk_return"
+      candidate: "Chilled bulk pasteurized whole cow milk"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "discarded_offspec_cow_milk"
+      candidate: "Discarded off-specification cow milk"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "refrigeration_ammonia_to_air"
+      candidate: "Ammonia to air"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "cip_electricity"
+      candidate: "Low-voltage electricity"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "cip_delivered_steam"
+      candidate: "Delivered process steam"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "cip_makeup_water"
+      candidate: "Treated municipal supply water"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "cip_sodium_hydroxide_solution"
+      candidate: "Aqueous sodium hydroxide solution"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "cip_nitric_acid_solution"
+      candidate: "Aqueous nitric acid solution"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "milk_rich_first_rinse"
+      candidate: "Milk-rich first-rinse wastewater"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+    - row_id: "spent_cip_effluent"
+      candidate: "Spent dairy CIP wastewater"
+      rejection_reason: "A Tiangong flow UUID for this exchange has not been verified."
+updated_at_utc: "2026-11-29T07:16:35.323Z"

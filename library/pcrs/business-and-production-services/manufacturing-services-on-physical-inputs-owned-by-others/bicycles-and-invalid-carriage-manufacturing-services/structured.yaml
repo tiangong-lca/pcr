@@ -1,10 +1,1315 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88827"
-  title: "Bicycles and invalid carriage manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.bicycles-and-invalid-carriage-manufacturing-services"
+  classification_refs: "CPC 3.0 Bicycles and invalid carriage manufacturing services, narrower scope. The manifest records the classification reference."
+  covered_products: "Fee-based complete assembly of a new conventional adult pedal bicycle from the owner's previously finished frame and separate new principal components."
+  excluded_products: "Own-account finished cycle or parts sales, frame fabrication, final setup of an already assembled bicycle, repair and upgrades, donor-bike rebuilds, separately commissioned wheel building, powered cycles, disability carriages, and child, tandem and cargo cycles."
+  representative_product: "Workshop assembly of a conventional adult unassisted pedal bicycle from new customer-owned parts to first authorized acceptance."
+  production_route: "Documented intake and compatibility review, complete workshop assembly, checks and attributable pre-release correction, then first approved workshop handback or release into the owner's custody."
+  market_state: "First accepted complete unpowered bicycle at the workshop gate with an itemized settled service fee and continuous customer title."
+functional_unit:
+  what: "Complete fee-based workshop assembly of a new conventional adult pedal bicycle from the customer's previously finished frame and separate principal parts."
+  how_much: "One workshop service for one uniquely identified bicycle first accepted complete."
+  how_well: "Conform to the agreed unpowered build specification. Record the authorized workshop review of identity, completeness, fit, compatibility and functional check results, closure of pre-release exceptions and customer or authorized recipient acceptance."
+  how_long_or_cycle: "From documented intake of separate parts into workshop custody through the first accepted workshop release. Include attributable pre-release rework and recorded checks. Fee settlement qualifies retrospective counting. There is no in-use duration."
+  reference_flow_link: "bicycle_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: b_intake_title
+      applies_to: "bicycle_assembly"
+      rule: "Match a signed contract or equivalent order and title evidence to received part IDs and a distinct build charge. Include activities from documented intake such as verification, staging and unpacking for the build. Reject already assembled intake and provider ownership of principal parts or the resulting bicycle."
+      source_ids:
+        - unsd-cpc3-2025
+        - laneway-builds
+        - labikewrench-builds
+    - rule_id: b_first_release
+      applies_to: "bicycle_assembly_service"
+      rule: "Include shop integration of the supplied components, attributable utility use, consumed supplies, recorded checks and required pre-release correction. A responsible mechanic must record conformity against the agreed revision and close any holds. Use the first complete and approved output with a timestamp, documented acceptance by the owner or authorized recipient, and documented handback or availability for collection at the workshop. Conditional delivery without qualifying acceptance remains a hold. Subsequent use, free tune-ups and separately ordered fitting, shipping, repair or delivery lie outside."
+      source_ids:
+        - labikewrench-builds
+        - bikeclinique-builds
+        - surrey-builds
+    - rule_id: b_waste_custody
+      applies_to: "bicycle_assembly"
+      rule: "Keep the completed bicycle, unused or rejected owner parts, reusable packaging and residuals distinct. Record removal, storage, return, recovery or disposal through the first verified disposition. Include attributable handling and assigned treatment once. Track stored items and undocumented outlets as open. Inventory observed utilities, purchased supplies, wastewater and elementary emissions separately by actual flow if relevant."
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+    - rule_id: b_assembly_fluids
+      applies_to: "bicycle_assembly"
+      rule: "Include independently documented first-use hydraulic fill or bleed and tubeless setup within the accepted owner-parts job when performed. Distinguish mechanical brakes, assemblies already filled at receipt and tube-equipped wheels. Describe each actual configuration and separately issued fluid from the work records. Exclude subsequent maintenance and replacement."
+      source_ids:
+        - labikewrench-builds
+        - shimano-brake-oil
+        - sram-hydraulic-brake-fluids
+        - schwalbe-tubeless-latex
+boundary_abstraction:
+  declared_starting_condition: "One work order receives its owner's separate, new finished frame and required new principal components, with identities and condition checked against the accepted specification."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "A narrower fee-based complete-build service on customer-owned physical inputs. The completed adult pedal bicycle remains customer property."
+  recursive_input_rule: "Record internal moves, repeated checks, reissues and corrective work under the original job or documented recipient job. Transfer associated burdens once. New component manufacture and separate wheel building are upstream of eligible intake."
+  upstream_dataset_requirement: "In a combined bicycle model link upstream owner components and their actual losses once using the custody ledger, then add the workshop service. Treat the owner inputs and bicycle return rows as a physical custody schedule in the fee dataset. Attach their upstream production only in the linked bicycle model. Within the service model include the upstream burden of operator inputs it actually consumes and the waste treatment assigned to the service once."
+  disclosure: "Declare the start and release evidence, owner and fee, configuration and site, work period and attribution rules, utilities and measurement gaps, returns, rejected work and observed waste routes."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee-based assembly service for an accepted new adult pedal bicycle"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "order and bicycle IDs"
+    - "separately settled fee and continuous owner title"
+    - "workshop and reporting period"
+    - "documented separate intake and new component condition"
+    - "declared frame and principal component configuration"
+    - "unassisted propulsion"
+    - "authorized acceptance and custody record"
+    - "treatment of exceptions and work in progress"
+    - "observed residual destinations and measurement coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "bicycle_assembly_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one first accepted workshop output per unique order and bicycle ID after settlement of the separately stated build fee has been verified. A deposit, invoice alone, workshop check without acceptance, later pickup or repeat check cannot count as a separate service."
+  - id: net_mass
+    applies_to: "Physical goods, consumables and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Measure net as-received or as-transferred mass and relevant tare using a suitable scale. Keep the material state, packaged weight if measured, and the asset count separate. Preserve native counts only as reconciliation evidence and use no nominal mass to convert counts to kilograms."
+  - id: energy_units
+    applies_to: "grid_electricity_in"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Use metered energy over documented intervals. When needed, convert 1 kWh to 3.6 MJ once, preserving the original reading and boundary."
+  - id: matched_units
+    applies_to: "All attributable inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Sum each applicable numerator on its own measured basis for the same release cohort, then divide by the positive qualified service count. Never substitute labour charges, time on the bench or bicycle mass for that count."
+process_map:
+  - id: bicycle_assembly
+    name: "Customer-owned bicycle assembly and first workshop acceptance"
+    inclusion: "required"
+    inclusion_condition: "At one declared workshop with attributable intake, assembly, check, rework, release and residual records for the matched cohort."
+    role: "foreground"
+    quantitative_reference: "bicycle_assembly_service"
+process_inventory:
+  - id: bicycle_assembly
+    label: "Customer-owned bicycle assembly and first workshop acceptance"
+    inputs:
+      product:
+        - row_id: finished_bare_frame_in
+          role: "Finished bare adult bicycle frame"
+          name: "Finished bare adult bicycle frame"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match the frame ID and net intake mass to the owner's receipt and confirm that no complete bicycle is received."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: finished_fork_in
+          role: "Finished bicycle fork"
+          name: "Finished bicycle fork"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net incoming mass when the fork is received as a distinct part. A fork already in the declared measured frame assembly belongs to that intake identity only."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: front_wheel_in
+          role: "Assembled front bicycle wheel"
+          name: "Assembled front bicycle wheel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net incoming front wheel assembly and disclose whether its measured mass includes a fitted tyre. Include any separately received tyre on its own row."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: rear_wheel_in
+          role: "Assembled rear bicycle wheel"
+          name: "Assembled rear bicycle wheel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the net incoming rear wheel assembly with its component boundary. Keep separate components out of the assembly mass if reported independently."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: crankset_in
+          role: "Bicycle crankset"
+          name: "Bicycle crankset"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the owner's crankset and measured net mass distinct from the other drivetrain constituents. Add each separately received part under its own identity."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: front_brake_assembly_in
+          role: "Front bicycle brake assembly"
+          name: "Front bicycle brake assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the received complete front brake assembly. If the site receives its constituents separately, disaggregate at intake and avoid overlapping the constituent masses."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: rear_brake_assembly_in
+          role: "Rear bicycle brake assembly"
+          name: "Rear bicycle brake assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the received complete rear brake assembly with its effective assembly boundary, or record separately received parts individually."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: chain_in
+          role: "Bicycle drive chain"
+          name: "Bicycle drive chain"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the identified new drive chain with net intake mass, separately from the crankset and any trimmed chain pieces."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: handlebar_in
+          role: "Bicycle handlebar"
+          name: "Bicycle handlebar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual handlebar net mass at intake, separately from any independently inventoried cockpit component."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: saddle_in
+          role: "Bicycle saddle"
+          name: "Bicycle saddle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the owner's individual saddle separately from an individually received seatpost."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: left_pedal_in
+          role: "Left bicycle pedal"
+          name: "Left bicycle pedal"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separate left pedal based on actual intake. Match the identifier and measured quantity to the works order."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: right_pedal_in
+          role: "Right bicycle pedal"
+          name: "Right bicycle pedal"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separate right pedal based on actual intake. Match the identifier and measured quantity to the works order."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: steel_brake_cable_in
+          role: "Steel bicycle brake inner cable"
+          name: "Steel bicycle brake inner cable"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a physically separate steel inner cable issued at the site. If it arrived already within a measured brake assembly, retain the assembly's documented component boundary and avoid counting twice."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - laneway-builds
+                - labikewrench-builds
+                - surrey-builds
+            ranges: []
+        - row_id: owner_corrugated_box_in
+          role: "Customer's incoming corrugated fibreboard box"
+          name: "Customer's incoming corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the owner's empty incoming box as a custody quantity separately from any newly purchased workshop packaging. Record its actual return, internal reuse or waste fate."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record when the shop draws from the grid. Document the actual supply region and reconcile exclusive and shared measured use, including attributable lighting and electrical check or auxiliary loads."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: assembly_grease_in
+          role: "Lithium-soap lubricating grease"
+          name: "Lithium-soap lubricating grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when supplier documentation verifies this product identity. Determine net use by job from actual issues or container mass change after subtracting usable returns. A different grease requires a distinct flow."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: corrugated_box_in
+          role: "Corrugated fibreboard box"
+          name: "New corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record new workshop boxes actually issued and consumed for in-boundary work. Exclude new packaging used solely for downstream dispatch. Internal reuse is a movement event with no new purchase."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: brake_fluid_mineral_in
+          role: "Mineral oil bicycle hydraulic brake fluid"
+          name: "Mineral oil bicycle hydraulic brake fluid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for documented first fill, bleed or attributable pre-release correction using mineral oil issued for the actual new bicycle brake system. Verify the supplied product and brake model with the job record. Keep fluid already contained in the incoming brake assembly in its custody mass."
+          amount:
+            expression: "Stock-adjusted supplied product mass attributable to the accepted cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assembly_fluids
+              source_ids:
+                - shimano-brake-oil
+                - labikewrench-builds
+            ranges: []
+        - row_id: brake_fluid_dot4_in
+          role: "DOT 4 bicycle hydraulic brake fluid"
+          name: "DOT 4 bicycle hydraulic brake fluid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for documented first fill, bleed or attributable pre-release correction using DOT 4 fluid issued for the actual new bicycle brake system. Verify the supplied product and brake model with the job record. Keep fluid already contained in the incoming brake assembly in its custody mass."
+          amount:
+            expression: "Stock-adjusted supplied product mass attributable to the accepted cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assembly_fluids
+              source_ids:
+                - sram-hydraulic-brake-fluids
+                - labikewrench-builds
+            ranges: []
+        - row_id: brake_fluid_dot51_in
+          role: "DOT 5.1 bicycle hydraulic brake fluid"
+          name: "DOT 5.1 bicycle hydraulic brake fluid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for documented first fill, bleed or attributable pre-release correction using DOT 5.1 fluid issued for the actual new bicycle brake system. Verify the supplied product and brake model with the job record. Keep fluid already contained in the incoming brake assembly in its custody mass."
+          amount:
+            expression: "Stock-adjusted supplied product mass attributable to the accepted cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assembly_fluids
+              source_ids:
+                - sram-hydraulic-brake-fluids
+                - labikewrench-builds
+            ranges: []
+        - row_id: tubeless_natural_latex_sealant_in
+          role: "Natural latex-based tubeless bicycle tire sealant"
+          name: "Natural latex-based tubeless bicycle tire sealant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual added sealant only where the new tire is set up tubeless in the qualifying job and the product is confirmed as natural latex-based. Include separately evidenced attributable setup and rework. Identify other formulations individually and keep sealant already in incoming wheels separate."
+          amount:
+            expression: "Stock-adjusted supplied sealant mass attributable to the accepted cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assembly_fluids
+              source_ids:
+                - schwalbe-tubeless-latex
+                - labikewrench-builds
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: bicycle_assembly_service
+          role: "Fee-based assembly service for an accepted new adult pedal bicycle"
+          name: "Fee-based assembly service for an accepted new adult pedal bicycle"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count only the separately settled build service at the first qualifying workshop acceptance of one unique bicycle from customer-owned parts."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - laneway-builds
+                - labikewrench-builds
+            ranges: []
+        - row_id: accepted_bicycle_transfer
+          role: "Accepted conventional adult pedal bicycle"
+          name: "Accepted conventional adult pedal bicycle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the complete physical bicycle without transport packaging or unrelated accessories at the recorded handback. Keep it as owner custody evidence, with no second service count, allocation or additional product burden linked inside the fee inventory."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - unsd-cpc3-cycle-goods
+            ranges: []
+        - row_id: unused_fork_return
+          role: "Unused finished bicycle fork"
+          name: "Unused finished bicycle fork"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When returned unused, record the identified owner's fork, net mass and signed return. Record different unused items on distinct rows and document rejected parts by their actual material and disposition."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+            ranges: []
+      waste:
+        - row_id: corrugated_box_waste
+          role: "Discarded corrugated fibreboard box"
+          name: "Discarded corrugated fibreboard box"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh segregated discarded boxes after removing any unrelated material. Match net mass and lot to the recorded recipient and actual recovery or disposal route. Keep any boxes held for reuse or return in the custody balance."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: steel_brake_cable_offcut
+          role: "Discarded steel bicycle brake-cable offcut"
+          name: "Discarded steel bicycle brake-cable offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only if the declared configuration generates this identified steel offcut. Record net mass and actual recipient. Separate any different material, and do not infer generation for other brake configurations."
+          amount:
+            expression: "Attributable amount A_i / Q for the matched acceptance cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: spent_brake_fluid_mineral
+          role: "Spent mineral oil bicycle hydraulic brake fluid"
+          name: "Spent mineral oil bicycle hydraulic brake fluid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately managed mineral oil collected from first assembly, brake bleeding or documented attributable rework. Track any drained incoming prefill as part of the incoming component balance. Record the actual handoff and any contamination. A documented combined waste is one exchange, with its constituents tracked in the ledger."
+          amount:
+            expression: "Verified segregated waste fluid mass transferred for the accepted cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assembly_fluids
+              source_ids:
+                - shimano-brake-oil
+                - labikewrench-builds
+            ranges: []
+        - row_id: spent_brake_fluid_dot4
+          role: "Spent DOT 4 bicycle hydraulic brake fluid"
+          name: "Spent DOT 4 bicycle hydraulic brake fluid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately managed DOT 4 fluid collected from first assembly, brake bleeding or documented attributable rework. Track any drained incoming prefill as part of the incoming component balance. Record the actual handoff and any contamination. A documented combined waste is one exchange, with its constituents tracked in the ledger."
+          amount:
+            expression: "Verified segregated waste fluid mass transferred for the accepted cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assembly_fluids
+              source_ids:
+                - sram-hydraulic-brake-fluids
+                - labikewrench-builds
+            ranges: []
+        - row_id: spent_brake_fluid_dot51
+          role: "Spent DOT 5.1 bicycle hydraulic brake fluid"
+          name: "Spent DOT 5.1 bicycle hydraulic brake fluid"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately managed DOT 5.1 fluid collected from first assembly, brake bleeding or documented attributable rework. Track any drained incoming prefill as part of the incoming component balance. Record the actual handoff and any contamination. A documented combined waste is one exchange, with its constituents tracked in the ledger."
+          amount:
+            expression: "Verified segregated waste fluid mass transferred for the accepted cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assembly_fluids
+              source_ids:
+                - sram-hydraulic-brake-fluids
+                - labikewrench-builds
+            ranges: []
+        - row_id: spent_tubeless_natural_latex_sealant
+          role: "Spent natural latex-based tubeless bicycle tire sealant"
+          name: "Spent natural latex-based tubeless bicycle tire sealant"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when separately collected excess or spent natural latex-based sealant from initial setup or attributable rework is actually transferred as waste. Distinguish retained sealant in wheels, usable fluid returned to stock, liquid waste and separately handled contaminated solids."
+          amount:
+            expression: "Verified segregated waste sealant mass transferred for the accepted cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assembly_fluids
+              source_ids:
+                - schwalbe-tubeless-latex
+                - labikewrench-builds
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct_shared
+    applies_to: "Workshop utilities and supplies"
+    rule: "Identify the method and measure direct job use first. Subdivide shared supply and distribute only the remainder using observed causal demand, such as measured power by occupied state and matching bench intervals for the relevant branch. Include observed setup, shared lighting and idle only to the extent attributable. Reconcile attributed, unrelated and unresolved amounts to the same meter total. Where a material share is unresolved, disclose the gap and test supported alternatives."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: a_owner_material
+    applies_to: "Accepted output, returns and waste"
+    rule: "Attribute conversion burdens to the fee service. The physical bicycle and usable owner returns remain custody transfers and receive no co-product allocation or credit. Keep associated losses and assigned treatment in the linked product and service model once. Record actual residual fates and responsibility. No default salvage value, displacement or avoided virgin-production credit applies. If a genuine saleable co-output is demonstrated, subdivide where possible and document its separate function and the applicable allocation method before use."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-protocol-product-2011
+  - rule_id: a_rework
+    applies_to: "Release cohort and failures"
+    rule: "Link retries and consumed quantities to the same original job, or trace the physical input and any carried burden to a recipient job. Jobs surviving a hold earn one first acceptance at closure. Keep open WIP outside the accepted denominator. Attribute irrecoverable failed jobs to demonstrated causal orders or to an explicit covered loss pool within the homogeneous route cohort. Report separate cancellations, out-of-scope jobs and losses without a defensible attribution, retaining their burdens as a disclosed account."
+    source_ids:
+      - ghg-protocol-product-2011
+      - labikewrench-builds
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "bicycle_assembly"
+      flow_role: "Order qualification, owner parts and custody"
+      record_type: "Signed terms, receiving and movement ledger"
+      raw_fields: "Order and bicycle or frame ID, separately stated assembly fee, receipt and settlement reference, owner and in-custody party, part IDs and condition, net mass and tare, opening and closing stock and WIP, reissues and recipient"
+      collection_method: "Join accepted job terms and payment evidence to receipt and part movements. Weigh physical transfers and track changes of condition, title and custody."
+      unit: "item, kg"
+      frequency: "Each order, receipt, movement and close"
+      temporal_coverage: "Matched intake, moves, carry-in work and closure"
+      site_scope: "Declared receiving and workbench area"
+      aggregation_rule: "Summarize by order, component, owner, condition and movement. Offset internal changes without double counting."
+      quality_evidence: "Signed order, settlement evidence, scale record, movement reconciliation and custody confirmation"
+    - protocol_id: cp_release
+      process_id: "bicycle_assembly"
+      flow_role: "First accepted service and finished custody output"
+      record_type: "Inspection, release and acceptance register"
+      raw_fields: "Bicycle and order IDs, specification revision, completeness and functional check results, checker, date and time, hold and rework closure, acceptance by owner or authorized recipient, net unboxed bicycle mass"
+      collection_method: "Match the responsible mechanic's signed release and the recipient's recorded acceptance to the actual first complete bicycle and payment record. Keep later repeat events traceable."
+      unit: "item, kg"
+      frequency: "Each approval, exception, reinspection and release"
+      temporal_coverage: "All attempted and accepted jobs linked to cohort, including earlier intake and work"
+      site_scope: "Workshop release gate"
+      aggregation_rule: "Deduplicate first accepted bicycles linked to settled qualifying orders. Sum custody mass separately and retain failed or held jobs."
+      quality_evidence: "Signed acceptance, gate and exception logs, observed custody exit, verified scale and fee settlement evidence"
+    - protocol_id: cp_electricity
+      process_id: "bicycle_assembly"
+      flow_role: "Direct and shared electrical energy"
+      record_type: "Meter and occupancy log"
+      raw_fields: "Site and branch IDs, meter start and end readings, supply source, timestamp and job, operating or idle state, observed attributable load and occupied time"
+      collection_method: "Use job or branch readings and measure the remainder's causal load by state and time. Remove subtractable submetered amounts before allocation and reconcile to total supply."
+      unit: "kWh, h"
+      frequency: "Each work and meter interval including setup and rework"
+      temporal_coverage: "Matched activities including earlier attributable intervals"
+      site_scope: "Workshop and identified workshop utility branches"
+      aggregation_rule: "Total measured job use and the causally justified shares in the cohort."
+      quality_evidence: "Synchronized meter and job logs, calibration or verification, reconciliation and uncertainty"
+    - protocol_id: cp_consumables
+      process_id: "bicycle_assembly"
+      flow_role: "Workshop consumables and packing"
+      record_type: "Supply, material and stock ledger"
+      raw_fields: "Job, supplier product, stock and lot, issued and usable returned quantity, net mass and tare, opening and closing stock, package material, ownership, waste event"
+      collection_method: "Verify the actual material against supplier records. Weigh or reconcile traceable stock issues and usable returns. Record actual retained and discarded fractions separately where measured."
+      unit: "kg"
+      frequency: "Each issue, return and inventory close"
+      temporal_coverage: "Matched activities and linked inventory changes"
+      site_scope: "Workshop material stores, benches and on-site packaging"
+      aggregation_rule: "Sum actual net use by documented material and assign each lost and carried quantity once."
+      quality_evidence: "Traceable product and lot evidence, scale and stock records, reconciled material and residue amounts"
+    - protocol_id: cp_residue
+      process_id: "bicycle_assembly"
+      flow_role: "Returns, rejects, waste, discharge and disposition"
+      record_type: "Return, waste movement and treatment register"
+      raw_fields: "IDs and ownership, material, net mass and tare, container stock, separation, generation and exit date, recipient, fate, treatment evidence, measured species and compartment if applicable"
+      collection_method: "Join measured quantities to actual return or receiver evidence. Review storage changes, and separate reused, returned, managed waste and directly released amounts."
+      unit: "item, kg"
+      frequency: "Each event and cohort close, plus evidenced emission sampling if applicable"
+      temporal_coverage: "Matched generation, storage and downstream records for exits"
+      site_scope: "Benches, on-site waste points and first documented recipients"
+      aggregation_rule: "Sum by material, owner and actual fate and reconcile generation and exits without treating stored waste as recovered."
+      quality_evidence: "Scale and tare, waste or return receipt, receiver and treatment evidence, reconciled custody or emission records"
+    - protocol_id: cp_assembly_fluids
+      process_id: "bicycle_assembly"
+      flow_role: "First build brake fluid and tubeless sealant"
+      record_type: "Setup and stock ledger with waste disposition trace"
+      raw_fields: "job, wheel and brake hardware IDs, configuration, product and lot and verified formulation, existing fluid in received components where known, tare and quantities by issue, usable return, change in bench/tool hold-up, installed retention, collected residual, spills, contaminated solids, actual recipient and evidence"
+      collection_method: "Distinguish fluid already contained in the received owner components from separate shop or owner supply. Weigh or reconcile traceable quantities by product and lot. For volume records use verified density at the measurement basis. Track recovery, collected residue, storage and transfer by actual fate. Record evidenced releases separately through cp_residue, with formulation and actual receiving compartment."
+      unit: "kg by actual formulated material or waste"
+      frequency: "each included first setup, rework, stock change, spill or transfer"
+      temporal_coverage: "matched accepted cohort, carryovers and documented subsequent fate"
+      site_scope: "included workshop benches, stock and actual receiving points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "work order, supplier formulation record, calibrated stock/waste amounts, receiver evidence and uncertainty"
+  calculation_rules:
+    - id: accepted_jobs
+      applies_to: "bicycle_assembly_service"
+      rule: "Q is the distinct count of bicycles with a first qualifying workshop acceptance, matched work order and continuous title, and settled separate build fee. Post-release settlement confirms eligibility at the original acceptance, and never changes the gate date. Record outstanding payment separately. When Q is zero, report the event balances and any attributable or unresolved burdens with no per-reference result."
+      inputs:
+        - cp_custody
+        - cp_release
+      output: "Q in item and custody output register"
+      source_ids:
+        - unsd-cpc3-2025
+        - laneway-builds
+        - labikewrench-builds
+        - bikeclinique-builds
+    - id: custody_balance
+      applies_to: "Physical inputs and output dispositions"
+      rule: "Reconcile opening stock and WIP plus external receipts to measured completed transfers, unused and rejected returns, waste and evidenced releases plus closing stock and WIP. Include recorded retained consumables and separate packaging. Track internal reissue and any cross-period movement once. Report an unexplained difference with measurement uncertainty."
+      inputs:
+        - cp_custody
+        - cp_release
+        - cp_consumables
+        - cp_residue
+      output: "Matched material totals and unexplained balance in kg"
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+    - id: shared_electricity
+      applies_to: "grid_electricity_in"
+      rule: "Add direct metered quantities and shared remainder times justified job demand fractions per interval. Use measured state-specific demand and matched occupancy where valid, reconcile fractions and measured supply, and preserve any unrelated or unresolved share separately."
+      inputs:
+        - cp_electricity
+        - cp_custody
+        - cp_release
+      output: "Cohort electricity in kWh and unresolved share"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: calc_assembly_fluid_fates
+      applies_to: "Brake fluid and tubeless sealant separately by formulation"
+      rule: "For each formulation, calculate net separately supplied use from opening usable job stock plus new issues to the job, less usable returns and closing usable job stock. Count each supply only once across jobs. Reconcile this net use plus any documented incoming prefill and inherited used fluid to fluid in accepted or separately returned components, actual waste transfers, closing residual and work-in-progress stocks, and supported release or other disposition. Track incoming prefill only on the component side; reconcile carryovers without charging their supply again. Record a mixed waste handoff once. Identify unverified paths and unresolved differences before applying normalize_exchange once."
+      inputs:
+        - cp_assembly_fluids
+        - cp_custody
+        - cp_residue
+        - cp_release
+      output: "matched supplied, retained, held, managed and released amounts by material in kg"
+      source_ids:
+        - labikewrench-builds
+        - shimano-brake-oil
+        - sram-hydraulic-brake-fluids
+        - schwalbe-tubeless-latex
+    - id: normalize_exchange
+      applies_to: "All non-reference inventory rows"
+      rule: "For each atomic exchange total the reconciled attributable amount A_i for the selected site, route and accepted cohort. Report A_i / Q once in its actual numerator unit. Include allocated causal failures and pre-release rework once and carry open jobs to their own cohort."
+      inputs:
+        - accepted_jobs
+        - custody_balance
+        - shared_electricity
+        - calc_assembly_fluid_fates
+        - cp_consumables
+        - cp_residue
+      output: "Quantity of each exchange per accepted service item"
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: dq_job
+      applies_to: "Fee, ownership and first acceptance"
+      requirement: "Join original signed job terms, separately settled fee, identified customer property, actual operating scope, responsible mechanic's release and recipient's acceptance. Investigate any unmatched stage or repeated release event."
+      evidence: "Order and settlement evidence, custody ledger, signed check and release evidence"
+    - id: dq_measured
+      applies_to: "Materials and operating data"
+      requirement: "Document representativeness and uncertainty by site, period and configuration. Show scale verification, tare, meter coverage, sources of data by exchange, tested causal allocations and unknown balances. Record any excluded flow with a significance assessment."
+      evidence: "Raw measurement and stock records, meter reconciliation, and allocation and uncertainty records"
+    - id: dq_rework
+      applies_to: "Cohort, unsuccessful jobs and material fates"
+      requirement: "Reconcile the actual intake, partly assembled jobs, retries and completed denominator. Use signed recipient or receiver records for disposition. Track open stock, outstanding fees and unknown fates without credit."
+      evidence: "Job and WIP IDs, hold and rework records, stock and fate ledger, owner or treatment records"
+    - id: dq_identifiers
+      applies_to: "Native exchange data and quantities"
+      requirement: "Resolve each chosen native service or physical identity and verify its property and unit support before a definitive exchange-based result. Report unknown quantities or unsupported native links explicitly, and distinguish missing from evidenced zero."
+      evidence: "Native identity and support records, actual supplier or receiver documents, complete inventory coverage statement"
+validation_rules:
+  - rule_id: v_eligibility
+    applies_to: "Applicability and title"
+    rule: "Confirm intake in discrete new owner parts, continuing title of the same owner, unassisted adult bicycle configuration, actual complete-build activity and settled separate fee. Exclude unproven eligibility and work on an existing complete bicycle."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-cycle-goods
+      - unsd-isic4-3092
+      - laneway-builds
+      - labikewrench-builds
+  - rule_id: v_gate_count
+    applies_to: "bicycle_assembly_service"
+    rule: "Reproduce the unique first acceptance count, check signer authority and closure of each hold, verify fee and custody links and test for duplicate checks, retroactive settlement and unrelated handbacks. Require positive Q, one service item and separate physical output."
+    source_ids:
+      - unsd-cpc3-2025
+      - bikeclinique-builds
+      - surrey-builds
+  - rule_id: v_amounts
+    applies_to: "Normalized inventory"
+    rule: "Independently reproduce sample normalized rows and reconcile meters, material custody and first disposition, actual numerator units, WIP boundary and attributable retries or losses. Flag unmatched allocations, unknown identities, unverified disposal, hidden credits and material unknown quantities as incomplete."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: v_claim
+    applies_to: "Dataset limits"
+    rule: "Reject extrapolation to whole bicycle production, safety certification, output based on fee amount or a generic labour or bicycle-weight proxy. Report measurement limits and exclude unrelated work."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "Gate-to-gate foreground inventory for one eligible adult pedal bicycle build service, subject to verified site data and native exchange identities."
+  downstream_use: "Pair one service item with the matched bicycle and link measured upstream owner materials once in the complete product model. Retain physical custody and treatment records independently."
+  allowed_use: "The same customer-owned new build route, declared configuration, responsible release gate, and representative shared resources and residual handling."
+  excluded_use: "Full bicycle product LCA, retail and distribution, used-bicycle repair or retrofit, powered or disability cycle, certification, and numerical defaults for unmeasured jobs."
+  required_metadata: "Order, component and frame IDs, ownership and fee evidence, site, period and configuration, first acceptance and exceptions, count and numerator basis, WIP tracking, measured coverage and allocation, and waste responsibility and destination."
+  required_quality_disclosure: "Evidence coverage by exchange, treatment and custody, justified attribution, uncaptured shared loads, metering and material uncertainty, incomplete balances and unresolved exchange identities."
+  update_trigger: "Change in intake state, owner or fee structure, build configuration, treatment route, workshop metering and allocation, or exchange identity and evidence."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 276, 471, 473 and 484](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Service ownership and fee in Division 88, bicycle manufacturing and repair services, unpowered bicycle and parts goods scope."
+  - id: "unsd-cpc3-cycle-goods"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Version 3.0, non-motorized bicycles and other cycles](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/49921)"
+    used_for: "Identifies the complete bicycle as physical goods separate from the manufacturing service."
+  - id: "unsd-isic4-3092"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, ISIC Rev. 4 class 3092](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/3092)"
+    used_for: "Manufacturing activity for non-motorized bicycles within a class also covering products excluded by this PCR."
+  - id: "laneway-builds"
+    type: "literature"
+    reference: "[Laneway Cyclery, Custom Bike Builds, owner-supplied tier and deposit to handover](https://lanewaycyclery.au/pages/custom-builds)"
+    used_for: "Commercial complete build from parts brought in by the owner with a distinct build price. Additional fit work and follow-up are possible."
+  - id: "labikewrench-builds"
+    type: "literature"
+    reference: "[LABikeWrench, Customer-Supplied Frame-Up Build](https://thelabikewrench.com/new-page-1)"
+    used_for: "Independent separately priced complete build from customer frame and components, final workshop check and separately described optional and corrective work."
+  - id: "bikeclinique-builds"
+    type: "literature"
+    reference: "[Bike Clinique, Custom Bike Build London](https://bikeclinique.com/pages/custom-bike-build-london)"
+    used_for: "First-party sequence of agreement, compatibility assessment, assembly, checks and handover, with separate owner-parts and supplier-sourcing options."
+  - id: "surrey-builds"
+    type: "literature"
+    reference: "[Surrey Bike Repair Co., featured completed custom carbon mountain-bike build](https://www.surreybikerepair.co.uk/specialist-services/custom-bike-builds)"
+    used_for: "Observed new frame-up assembly with electronic shifting and workshop checks, evidence of physical work and gate context. The published example does not disclose job settlement or title."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Boundary setting, representative primary data, subdivision, causal allocation and uncertainty, adapted to the workshop service inventory."
+  - id: "shimano-brake-oil"
+    type: "handbook"
+    reference: "[Shimano, Dealer's Manual DM-GN0001-27, hydraulic disc brakes, pp. 78–79 and 115](https://si.shimano.com/en/pdfs/dm/GN0001/DM-GN0001.pdf#page=78)"
+    used_for: "Documents specified mineral oil brake fluid, bleeding and separately drained liquid. Covers the specified hardware only. No oil amount or later maintenance activity is transferred."
+  - id: "sram-hydraulic-brake-fluids"
+    type: "handbook"
+    reference: "[SRAM, Hydraulic Road Disc Brake Hose Shortening and Bleed Manual, safety instructions and Hydraulic Brake Fluid](https://docs.sram.com/en-US/publications/2wamQedjkGP8QebD5HQiiC)"
+    used_for: "Distinguishes documented DOT 4, DOT 5.1 and mineral-oil brake systems and identifies their bleed operation. Verify product compatibility and as-supplied composition from the actual model and lot."
+  - id: "schwalbe-tubeless-latex"
+    type: "handbook"
+    reference: "[Schwalbe, Tubeless FAQ, Sustainable sealing fluid and causes of poor sealing](https://www.schwalbe.com/en/technology-faq/tubeless/)"
+    used_for: "Identifies a natural latex-based tubeless sealant and distinguishes it from synthetic latex-based formulations. It does not establish the modeled setup, amount or waste."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:34fec2baa335129a82a48e3d130bb35901eb8c721af9732a4508f914fedd3f73"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7307"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7307
+          line: 61
+          column: 1
+        end:
+          offset: 11020
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One work order receives its owner's separate, new finished frame and required new principal components, with identities and condition checked against the accepted specification. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | A narrower fee-based complete-build service on customer-owned physical inputs. The completed adult pedal bicycle remains customer property. |\n| recursive_input_rule | Record internal moves, repeated checks, reissues and corrective work under the original job or documented recipient job. Transfer associated burdens once. New component manufacture and separate wheel building are upstream of eligible intake. |\n| upstream_dataset_requirement | In a combined bicycle model link upstream owner components and their actual losses once using the custody ledger, then add the workshop service. Treat the owner inputs and bicycle return rows as a physical custody schedule in the fee dataset. Attach their upstream production only in the linked bicycle model. Within the service model include the upstream burden of operator inputs it actually consumes and the waste treatment assigned to the service once. |\n| disclosure | Declare the start and release evidence, owner and fee, configuration and site, work period and attribution rules, utilities and measurement gaps, returns, rejected work and observed waste routes. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake_title | bicycle_assembly | Match a signed contract or equivalent order and title evidence to received part IDs and a distinct build charge. Include activities from documented intake such as verification, staging and unpacking for the build. Reject already assembled intake and provider ownership of principal parts or the resulting bicycle. | unsd-cpc3-2025, laneway-builds, labikewrench-builds |\n| b_first_release | bicycle_assembly_service | Include shop integration of the supplied components, attributable utility use, consumed supplies, recorded checks and required pre-release correction. A responsible mechanic must record conformity against the agreed revision and close any holds. Use the first complete and approved output with a timestamp, documented acceptance by the owner or authorized recipient, and documented handback or availability for collection at the workshop. Conditional delivery without qualifying acceptance remains a hold. Subsequent use, free tune-ups and separately ordered fitting, shipping, repair or delivery lie outside. | labikewrench-builds, bikeclinique-builds, surrey-builds |\n| b_waste_custody | bicycle_assembly | Keep the completed bicycle, unused or rejected owner parts, reusable packaging and residuals distinct. Record removal, storage, return, recovery or disposal through the first verified disposition. Include attributable handling and assigned treatment once. Track stored items and undocumented outlets as open. Inventory observed utilities, purchased supplies, wastewater and elementary emissions separately by actual flow if relevant. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| b_assembly_fluids | bicycle_assembly | Include independently documented first-use hydraulic fill or bleed and tubeless setup within the accepted owner-parts job when performed. Distinguish mechanical brakes, assemblies already filled at receipt and tube-equipped wheels. Describe each actual configuration and separately issued fluid from the work records. Exclude subsequent maintenance and replacement. | labikewrench-builds, shimano-brake-oil, sram-hydraulic-brake-fluids, schwalbe-tubeless-latex |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 9
+              column: 1
+            end:
+              offset: 336
+              line: 9
+              column: 75
+          text: "# Fee-based assembly of new adult pedal bicycles from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7307
+              line: 61
+              column: 1
+            end:
+              offset: 7328
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34801"
+      family: "allocation"
+      span:
+        start:
+          offset: 34801
+          line: 531
+          column: 1
+        end:
+          offset: 36758
+          line: 539
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Workshop utilities and supplies | Identify the method and measure direct job use first. Subdivide shared supply and distribute only the remainder using observed causal demand, such as measured power by occupied state and matching bench intervals for the relevant branch. Include observed setup, shared lighting and idle only to the extent attributable. Reconcile attributed, unrelated and unresolved amounts to the same meter total. Where a material share is unresolved, disclose the gap and test supported alternatives. | ghg-protocol-product-2011 |\n| a_owner_material | Accepted output, returns and waste | Attribute conversion burdens to the fee service. The physical bicycle and usable owner returns remain custody transfers and receive no co-product allocation or credit. Keep associated losses and assigned treatment in the linked product and service model once. Record actual residual fates and responsibility. No default salvage value, displacement or avoided virgin-production credit applies. If a genuine saleable co-output is demonstrated, subdivide where possible and document its separate function and the applicable allocation method before use. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_rework | Release cohort and failures | Link retries and consumed quantities to the same original job, or trace the physical input and any carried burden to a recipient job. Jobs surviving a hold earn one first acceptance at closure. Keep open WIP outside the accepted denominator. Attribute irrecoverable failed jobs to demonstrated causal orders or to an explicit covered loss pool within the homogeneous route cohort. Report separate cancellations, out-of-scope jobs and losses without a defensible attribution, retaining their burdens as a disclosed account. | ghg-protocol-product-2011, labikewrench-builds |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 9
+              column: 1
+            end:
+              offset: 336
+              line: 9
+              column: 75
+          text: "# Fee-based assembly of new adult pedal bicycles from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34801
+              line: 531
+              column: 1
+            end:
+              offset: 34841
+              line: 531
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_47705"
+      family: "validation"
+      span:
+        start:
+          offset: 47705
+          line: 571
+          column: 1
+        end:
+          offset: 49210
+          line: 580
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligibility | Applicability and title | Confirm intake in discrete new owner parts, continuing title of the same owner, unassisted adult bicycle configuration, actual complete-build activity and settled separate fee. Exclude unproven eligibility and work on an existing complete bicycle. | unsd-cpc3-2025, unsd-cpc3-cycle-goods, unsd-isic4-3092, laneway-builds, labikewrench-builds |\n| v_gate_count | bicycle_assembly_service | Reproduce the unique first acceptance count, check signer authority and closure of each hold, verify fee and custody links and test for duplicate checks, retroactive settlement and unrelated handbacks. Require positive Q, one service item and separate physical output. | unsd-cpc3-2025, bikeclinique-builds, surrey-builds |\n| v_amounts | Normalized inventory | Independently reproduce sample normalized rows and reconcile meters, material custody and first disposition, actual numerator units, WIP boundary and attributable retries or losses. Flag unmatched allocations, unknown identities, unverified disposal, hidden credits and material unknown quantities as incomplete. | ghg-protocol-product-2011 |\n| v_claim | Dataset limits | Reject extrapolation to whole bicycle production, safety certification, output based on fee amount or a generic labour or bicycle-weight proxy. Report measurement limits and exclude unrelated work. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 262
+              line: 9
+              column: 1
+            end:
+              offset: 336
+              line: 9
+              column: 75
+          text: "# Fee-based assembly of new adult pedal bicycles from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 47705
+              line: 571
+              column: 1
+            end:
+              offset: 47727
+              line: 571
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake_title"
+      identity_kind: "explicit"
+      unit_id: "normative_7307"
+      source_span:
+        start:
+          offset: 8871
+          line: 76
+          column: 1
+        end:
+          offset: 9278
+          line: 76
+          column: 408
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_first_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7307"
+      source_span:
+        start:
+          offset: 9279
+          line: 77
+          column: 1
+        end:
+          offset: 9995
+          line: 77
+          column: 717
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_waste_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7307"
+      source_span:
+        start:
+          offset: 9996
+          line: 78
+          column: 1
+        end:
+          offset: 10514
+          line: 78
+          column: 519
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_assembly_fluids"
+      identity_kind: "explicit"
+      unit_id: "normative_7307"
+      source_span:
+        start:
+          offset: 10515
+          line: 79
+          column: 1
+        end:
+          offset: 11018
+          line: 79
+          column: 504
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_34801"
+      source_span:
+        start:
+          offset: 34914
+          line: 535
+          column: 1
+        end:
+          offset: 35484
+          line: 535
+          column: 571
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_owner_material"
+      identity_kind: "explicit"
+      unit_id: "normative_34801"
+      source_span:
+        start:
+          offset: 35485
+          line: 536
+          column: 1
+        end:
+          offset: 36139
+          line: 536
+          column: 655
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_34801"
+      source_span:
+        start:
+          offset: 36140
+          line: 537
+          column: 1
+        end:
+          offset: 36756
+          line: 537
+          column: 617
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_47705"
+      source_span:
+        start:
+          offset: 47800
+          line: 575
+          column: 1
+        end:
+          offset: 48187
+          line: 575
+          column: 388
+    - pointer: "/validation_rules/1"
+      rule_id: "v_gate_count"
+      identity_kind: "explicit"
+      unit_id: "normative_47705"
+      source_span:
+        start:
+          offset: 48188
+          line: 576
+          column: 1
+        end:
+          offset: 48555
+          line: 576
+          column: 368
+    - pointer: "/validation_rules/2"
+      rule_id: "v_amounts"
+      identity_kind: "explicit"
+      unit_id: "normative_47705"
+      source_span:
+        start:
+          offset: 48556
+          line: 577
+          column: 1
+        end:
+          offset: 48935
+          line: 577
+          column: 380
+    - pointer: "/validation_rules/3"
+      rule_id: "v_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_47705"
+      source_span:
+        start:
+          offset: 48936
+          line: 578
+          column: 1
+        end:
+          offset: 49208
+          line: 578
+          column: 273
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7307"
+      source_span:
+        start:
+          offset: 7307
+          line: 61
+          column: 1
+        end:
+          offset: 7328
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7307"
+      source_span:
+        start:
+          offset: 7356
+          line: 65
+          column: 1
+        end:
+          offset: 8798
+          line: 72
+          column: 213
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34801"
+      source_span:
+        start:
+          offset: 34801
+          line: 531
+          column: 1
+        end:
+          offset: 34841
+          line: 531
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_47705"
+      source_span:
+        start:
+          offset: 47705
+          line: 571
+          column: 1
+        end:
+          offset: 47727
+          line: 571
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:34fec2baa335129a82a48e3d130bb35901eb8c721af9732a4508f914fedd3f73"
+  generated_content_sha256: "sha256:80019c04ee1f61943e20574f9975933af9d90e96277be200599f4c2fa9f88d17"

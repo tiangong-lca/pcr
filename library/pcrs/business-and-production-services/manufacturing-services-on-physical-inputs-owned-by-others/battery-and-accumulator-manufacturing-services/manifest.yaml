@@ -1,37 +1,125 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.battery-and-accumulator-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.battery-and-accumulator-manufacturing-services"
 title:
-  en-US: "Battery and accumulator manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract assembly of customer-owned stationary backup battery packs"
+  zh-CN: "客户自有固定式备用电池包委托组装服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88752"
     title: "Battery and accumulator manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  classification_scope_note: "Paid first factory assembly of one model of a new stationary civil backup battery pack from customer-owned sealed commercial cells and other customer-owned principal components, through first authorized complete-pack acceptance under continuous customer title. The canonical mapping owns the acceptance decision.\n"
+  scientific_review: "pending"
+  evidence_limits:
+    - "Prime Energy and Taimatsu support the offered backup-pack, customer-supplied-cell route. The Tongrun filings substantiate comparable stationary module contract processing and fees only."
+    - "Public sources do not supply one executed and accepted complete backup-pack order with full principal-input and output title, distinct paid fee, and closed site inventory. A modeled job must substantiate these from its own linked records."
+    - "Public sources supply no representative site inventory ranges on the exact fee-service and first-acceptance basis."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved:
+    reference_flow_uuid: "The compatible count-based Tiangong flow for the exact accepted paid assembly service is unverified."
+    inventory_flow_uuids:
+      - row_id: "issued_sealed_cells"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing customer-owned commercially manufactured sealed cells."
+      - row_id: "issued_pack_enclosure"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing customer-owned pack enclosure for the declared model."
+      - row_id: "purchased_electricity"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing purchased electricity attributed to factory assembly."
+      - row_id: "accepted_pack_assembly_service"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing fee-based assembly service for one accepted stationary backup battery pack."
+      - row_id: "accepted_pack_transfer"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing accepted customer-owned stationary backup battery pack."
+      - row_id: "returned_sealed_cells"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing unused sealed commercial cells returned as usable stock."
+      - row_id: "returned_pack_enclosure"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing unused pack enclosure returned as usable stock."
+      - row_id: "returned_rejected_pack"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing rejected assembled stationary backup pack returned to customer custody as material."
+      - row_id: "discarded_sealed_cells"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing discarded sealed cells from the assembly order."
+      - row_id: "discarded_pack_enclosure"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing discarded pack enclosure from the assembly order."
+      - row_id: "discarded_rejected_pack"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "No compatible native identity has been verified for the exchange representing discarded rejected assembled stationary backup pack."
+      - row_id: "issued_pack_bms"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "Verify the actual pack-level BMS hardware assembly, installed configuration and kg-compatible product flow. The native flow search requires authentication."
+      - row_id: "issued_bare_cu_etp_busbar"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "Verify the issued bare Cu-ETP conductor part, surface finish and native mass support. The native flow search requires authentication."
+      - row_id: "returned_pack_bms"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "Verify the actual separate return article, customer receipt and native product mass support. The native flow search requires authentication."
+      - row_id: "returned_bare_cu_etp_busbar"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "Verify the separate return, conductor grade, finish, customer receipt and native mass support. The native flow search requires authentication."
+      - row_id: "discarded_pack_bms"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "Verify the actual electronic assembly waste, its receiver and native mass support. The native flow search requires authentication."
+      - row_id: "discarded_bare_cu_etp_busbar"
+        reason_code: "tiangong_cli_unavailable"
+        explanation: "Verify the separate copper stream, material and finish, first receiving route and native mass support. The native flow search requires authentication."
+    range_evidence_needs:
+      - range_id: "stationary_backup_pack_assembly_per_accepted_item"
+        affected_row_ids:
+          - "issued_sealed_cells"
+          - "issued_pack_enclosure"
+          - "purchased_electricity"
+          - "accepted_pack_transfer"
+          - "returned_sealed_cells"
+          - "returned_pack_enclosure"
+          - "returned_rejected_pack"
+          - "discarded_sealed_cells"
+          - "discarded_pack_enclosure"
+          - "discarded_rejected_pack"
+        explanation: "Collect same-site, same-model closed cohort quantities and uncertainty for the exact assembly service."
+      - range_id: "pack_level_electronics_and_bare_cu_etp_busbars_per_accepted_item"
+        affected_row_ids:
+          - "issued_pack_bms"
+          - "issued_bare_cu_etp_busbar"
+          - "returned_pack_bms"
+          - "returned_bare_cu_etp_busbar"
+          - "discarded_pack_bms"
+          - "discarded_bare_cu_etp_busbar"
+        explanation: "Source evidence supports actual component and material types, with no matched per-item mass range. Collect the approved model BOM, separate physical issue, matched cohort weights, actual returns or disposal and first approved complete-pack acceptance count."
+updated_at_utc: "2026-11-30T11:44:33.685Z"

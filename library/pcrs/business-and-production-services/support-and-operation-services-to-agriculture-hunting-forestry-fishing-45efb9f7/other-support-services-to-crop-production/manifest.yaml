@@ -1,13 +1,13 @@
 schema_version: 1
-id: pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.other-support-services-to-crop-production
+id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.other-support-services-to-crop-production"
 title:
-  en-US: "Other support services to crop production"
-  zh-CN: null
-status: scaffold
+  en-US: "Contract combine harvesting of grain maize"
+  zh-CN: "籽粒玉米受托联合收获服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,55 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "86119"
     title: "Other support services to crop production"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scope_note: "Operator-included diesel combine harvesting of grower-owned standing conventional grain maize up to accepted direct field-edge unload. Consult the canonical CPC 3.0 mapping for the acceptance decision."
+  scientific_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Confirm a native contract combine harvesting service identity that supports kg of net accepted grain served at 15.5% wet-basis moisture. Retained mass-property and unit-group records establish the generic units."
+  unresolved_quantity_evidence:
+    - "Site-bound load mass and moisture calibration, field loss and residue data, fuel and dispatch attribution, and equipment-specific exhaust and fugitive release evidence are required for a concrete dataset. The cited surveys and trials supply no transferable site consumption or quantitative range."
+    - "Actual combine source tests or matched nonroad factors, actual fuel burned and supplier sulfur and carbon evidence, reagent dose and source coverage are needed for CO, SO2, biogenic fuel CO2 and SCR-derived CO2. Published guidance provides no transferable matched quantity ranges."
+  unresolved_inventory_flow_candidates:
+    - row_id: standing_maize_crop
+      candidate: "Standing conventional grain maize crop"
+      rejection_reason: "Confirm a custody input identity for a standing crop with declared biomass component and moisture support."
+    - row_id: combine_def
+      candidate: "Aqueous urea solution for diesel exhaust aftertreatment"
+      rejection_reason: "Confirm the aftertreatment reagent identity, solution specification and mass support."
+    - row_id: maize_combine_service
+      candidate: "Contract combine harvesting service for grain maize"
+      rejection_reason: "Confirm a native service exchange distinct from the customer grain material and consistent with the reference moisture basis."
+    - row_id: maize_grain_handoff
+      candidate: "Customer-owned freshly combined shelled maize"
+      rejection_reason: "Confirm the material identity for bulk freshly shelled grain and the actual-moisture mass basis at field-edge transfer."
+    - row_id: combine_nox
+      candidate: "Nitrogen oxides as nitrogen dioxide equivalent to air"
+      rejection_reason: "Confirm the nitrogen oxide aggregate, air compartment and nitrogen dioxide equivalent basis."
+    - row_id: combine_exhaust_pm25
+      candidate: "Diesel exhaust particulate matter at most 2.5 µm to air"
+      rejection_reason: "Confirm the particulate size class, air compartment and quantity support. Keep the exhaust contribution separate from field dust during measurement."
+    - row_id: combine_co
+      candidate: "Carbon monoxide from combine exhaust to air"
+      rejection_reason: "Verify CO identity, actual air compartment and native mass support."
+    - row_id: combine_so2
+      candidate: "Sulfur dioxide from combine fuel combustion to air"
+      rejection_reason: "Verify SO2 identity, sulfur basis and mass support in the actual air compartment."
+    - row_id: combine_biogenic_co2
+      candidate: "Biogenic carbon dioxide from combine fuel combustion to air"
+      rejection_reason: "Verify a distinct biogenic carbon dioxide emission identity, actual air compartment and native mass support."
+    - row_id: combine_scr_urea_co2
+      candidate: "Carbon dioxide from combine SCR urea to air"
+      rejection_reason: "Verify actual reagent carbon origin and compatible carbon dioxide identity, receiving air compartment and native mass support."

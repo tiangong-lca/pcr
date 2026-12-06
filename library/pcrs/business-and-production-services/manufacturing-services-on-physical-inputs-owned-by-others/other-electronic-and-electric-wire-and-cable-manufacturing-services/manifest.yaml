@@ -1,37 +1,127 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-electronic-and-electric-wire-and-cable-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-electronic-and-electric-wire-and-cable-manufacturing-services"
 title:
-  en-US: "Other electronic and electric wire and cable manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Toll insulation of customer-owned copper wire"
+  zh-CN: "客供铜导线绝缘代加工"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88754"
     title: "Other electronic and electric wire and cable manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "A native product flow for a paid, accepted length of toll insulation of customer-owned copper wire has not been established."
+  measurement_support:
+    status: "verified_retained_native_records"
+    source: "docs/reviews/cpc3-additional34-20261029/native-identity-evidence.json"
+    source_sha256: "4b0ab931920b8df5643a6d41355f35aa582f9186ee08267238e1c0d5fb17abfd"
+    flow_property_pointer: "/flow_properties/53"
+    flow_property_uuid: "838aaa23-0117-11db-92e3-0800200c9a66"
+    unit_group_pointer: "/unit_groups/6"
+    unit_group_uuid: "838aaa22-0117-11db-92e3-0800200c9a66"
+    verified_chain: "Length references Units of length, whose reference slot 0 is m at 1.0."
+  classification_scope: "Narrower service boundary. See classifications/mappings/cpc-3.0-to-pcr.yaml for the corresponding acceptance status."
+  unresolved_flow_identities:
+    - row_id: "bare_copper"
+      name: "Already-drawn bare copper conductor"
+      reason: "Native flow for the owner-issued drawn conductor construction and material basis is unverified."
+    - row_id: "pvc_insulation"
+      name: "Ready-to-use PVC wire insulation compound"
+      reason: "Native flow for the actual owner-issued precompounded insulation grade and mass basis is unverified."
+    - row_id: "grid_electricity"
+      name: "Purchased grid electricity delivered to the wire insulation site"
+      reason: "Native delivered electricity flow and provider at the site's supply voltage are unverified."
+    - row_id: "mains_water"
+      name: "Mains water supplied for line cooling"
+      reason: "Native product water flow and provider at the supplied site are unverified."
+    - row_id: "plywood_spool"
+      name: "Plywood wire dispatch spool"
+      reason: "Native packing flow and ownership or usable service-life basis for the actual spool are unverified."
+    - row_id: "reference_product"
+      name: "Accepted toll insulation service for customer-owned copper wire"
+      reason: "Native service product flow compatible with verified Length support is unverified."
+    - row_id: "accepted_wire_transfer"
+      name: "Accepted single-conductor insulated copper wire returned to its owner"
+      reason: "Native physical wire flow is unverified for the declared grade and measured net mass."
+    - row_id: "unused_copper_return"
+      name: "Unused pre-drawn bare copper conductor returned to its owner"
+      reason: "Native material identity and accounting treatment for returned usable owner copper are unverified."
+    - row_id: "unused_pvc_return"
+      name: "Unused ready-to-use PVC wire insulation compound returned to its owner"
+      reason: "Native material identity and accounting treatment for the returned usable PVC compound are unverified."
+    - row_id: "bare_copper_scrap"
+      name: "Uncoated copper conductor scrap from insulation conversion"
+      reason: "Native waste identity and outlet for uncoated conductor scrap are unverified."
+    - row_id: "pvc_purge_scrap"
+      name: "PVC insulation compound purge scrap"
+      reason: "Native waste identity and outlet for segregated PVC insulation compound purge are unverified."
+    - row_id: "insulated_wire_scrap"
+      name: "Rejected insulated copper wire scrap"
+      reason: "Native waste identity and outlet for mixed copper and insulation scrap are unverified."
+    - row_id: "cooling_wastewater"
+      name: "Wire line cooling wastewater sent to treatment"
+      reason: "Native identity and treatment provider for the actual cooling wastewater are unverified."
+    - row_id: "mek_wire_marking_ink"
+      name: "2-Butanone-based PVC wire marking ink"
+      reason: "Confirm the actual formulated wire marking ink and compatible native product flow."
+    - row_id: "mek_marking_cleaner"
+      name: "2-Butanone-based wire marker cleaning fluid"
+      reason: "Confirm the actual as-supplied 2-butanone-based cleaner and compatible native product flow."
+    - row_id: "mek_marking_makeup"
+      name: "2-Butanone-based wire marking makeup fluid"
+      reason: "Confirm the separately supplied makeup formulation and compatible native product flow."
+    - row_id: "spent_mek_marking_ink"
+      name: "Discarded 2-butanone-based PVC wire marking ink"
+      reason: "Confirm the separately managed waste ink identity and actual treatment receiver."
+    - row_id: "spent_mek_marking_cleaner"
+      name: "Spent 2-butanone cleaning liquid from wire marking"
+      reason: "Confirm spent cleaner identity, composition and the actual waste receiver."
+    - row_id: "pvc_extrusion_nmvoc_air"
+      name: "Non-methane volatile organic compounds from PVC wire insulation to air"
+      reason: "Confirm a compatible native NMVOC flow in actual compound mass and the site's receiving-air compartment."
+    - row_id: "marking_mek_air"
+      name: "2-Butanone from wire marking to air"
+      reason: "Confirm the native 2-butanone flow, actual substance mass basis and receiving-air compartment."
+  unresolved_range_evidence:
+    - "mek_wire_marking_ink needs repeat stock-reconciled ink use matched to positive accepted-metre cohorts and verified printer formulation."
+    - "mek_marking_cleaner needs separate cleanup use and accepted lengths by actual formulation and included operation."
+    - "mek_marking_makeup needs separate stock-reconciled makeup use and accepted lengths from representative matched printer runs."
+    - "spent_mek_marking_ink needs representative net weights of actual segregated ink waste for a matched cohort."
+    - "spent_mek_marking_cleaner needs representative verified transfers associated with the same included cleaning activity and accepted lengths."
+    - "pvc_extrusion_nmvoc_air needs representative grade- and run-state-specific exhaust evidence, controls and coverage of distinct fugitive paths for accepted-metre cohorts."
+    - "marking_mek_air needs matched 2-butanone marking and cleanup material and final outlet records with actual constituent coverage and positive accepted lengths."
+updated_at_utc: "2026-12-04T18:00:25Z"

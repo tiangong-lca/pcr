@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fur-apparel-manufacturing-services
 title:
-  en-US: "Fur apparel manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Custom manufacture of lined furskin mittens from customer-owned furskin"
+  zh-CN: "客户自有毛皮来料定制带衬连指手套服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -22,16 +22,53 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88222"
     title: "Fur apparel manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  translation_review: pending
+  unresolved_flow_identities:
+    - row_id: furskin_in
+      reason: "Confirm actual species, garment-dressed state, lot identity and Mass/kg for the physical custody input."
+    - row_id: polyester_fleece_lining
+      reason: "Verify the actual polyester fleece specification and Mass/kg if used."
+    - row_id: polyester_sewing_thread
+      reason: "Verify the actual polyester thread specification and Mass/kg if used."
+    - row_id: grid_electricity
+      reason: "Verify the site's electricity geography, supply voltage and native energy unit chain."
+    - row_id: corrugated_box
+      reason: "Verify the actual corrugated board packaging specification and Mass/kg if used."
+    - row_id: mitten_service
+      reason: "Confirm a dedicated manufacturing-service product flow supporting the native Number of items group. A mittens goods flow is unsuitable."
+    - row_id: mitten_pair_return
+      reason: "Confirm a matched-pair goods custody flow and compatibility with Number of items."
+    - row_id: unused_furskin_return
+      reason: "Confirm the same original garment-dressed stock flow and Mass/kg for its return."
+    - row_id: furskin_offcuts_return
+      reason: "Verify the identity and Mass/kg of returned offcuts documented as material for use."
+    - row_id: furskin_cutting_waste
+      reason: "Verify the dressed furskin waste flow, Mass/kg and actual treatment."
+    - row_id: rejected_lined_mitten_waste
+      reason: "Confirm the actual composite waste identity, Mass/kg and recorded treatment."
+  unresolved_foreground_evidence:
+    - The actual separately charged order, continuous title, documented legal material provenance and first accepted return of the matched pair must be established for the site. Require the order component specification, lot linkage for furskin backs and palms, and handback verification of actual palm construction and material.
+    - Obtain matched site material, energy, acceptance, rework and residual records. There are no transferable quantitative ranges, yields, treatments or emissions factors for this defined service.
+    - Physical furskin custody and the goods transfer are distinct from the service. Native count support does not establish a verified service flow identity.
+  source_limitations:
+    - USA Foxx's current fee offer establishes a sewing service on supplied dressed furskin, with palm construction unspecified. Its legacy order form illustrates tagged stock and leftover handling. The separately listed beaver mittens with buckskin palms are an excluded construction.
+    - Volk Furs describes project eligibility, incoming material assessment and agreement-specific leftover return. ZenoFurs documents lined natural-furskin mitten construction with a furskin palm. A particular case requires actual service, title, component, acceptance and inventory records.

@@ -89,10 +89,30 @@ const zh: Readonly<Record<string,string>> = {
   "tobacco-products": "烟草制品",
   "wastes-or-scraps": "废物或废料",
   "yarn-and-thread-woven-and-tufted-textile-fabrics": "纱线、机织和簇绒织物",
+  "maintenance-repair-and-installation-except-construction-services":
+    "维护、修理和安装服务（建筑施工除外）",
+  "other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72":
+    "其他制造服务、出版印刷与复制服务及材料回收服务",
+  "sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207":
+    "污水和废物的收集、处理和处置及其他环境保护服务",
+  "support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7":
+    "农业、狩猎、林业、渔业、采矿和公用事业的支持及运营服务",
+  "manufacturing-services-on-physical-inputs-owned-by-others":
+    "使用他人拥有的实物投入提供的制造服务",
 };
 const en: Readonly<Record<string,string>> = {
   "professional-technical-and-business-services-except-research-developmen-146375cf":
     "Professional, technical and business services (except research, development, legal and accounting services)",
+  "maintenance-repair-and-installation-except-construction-services":
+    "Maintenance, repair and installation (except construction) services",
+  "other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72":
+    "Other manufacturing services; publishing, printing and reproduction services; materials recovery services",
+  "sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207":
+    "Sewage and waste collection, treatment and disposal and other environmental protection services",
+  "support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7":
+    "Support and operation services to agriculture, hunting, forestry, fishing, mining and utilities",
+  "manufacturing-services-on-physical-inputs-owned-by-others":
+    "Manufacturing services on physical inputs owned by others",
 };
 export function categoryTitle(slug: string, language: string) {
   if (language === "zh-CN" && zh[slug]) return zh[slug]!;

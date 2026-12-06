@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-other-equipment
 title:
-  en-US: "Maintenance and repair services of other equipment"
-  zh-CN: null
-status: scaffold
+  en-US: "Single-deck-board repair and return of customer-owned wood pallets"
+  zh-CN: "客户自有木托盘单块铺板更换及返还服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +22,63 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "87159"
     title: "Maintenance and repair services of other equipment"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope: >-
+    Fixed-site, separately charged single-deck-board repair and accepted return of an individually
+    traceable original reusable solid-wood distribution pallet owned by the customer. The current
+    classification mapping file records the associated acceptance decision when made.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  unresolved_flow_identities:
+    - row_id: replacement_deck_board
+      reason: No verified product-flow identity matches the as-purchased solid-wood deck board condition and applicable mass basis.
+    - row_id: repair_electricity
+      reason: Electricity identity needs the actual declared site, supply geography, voltage and compatible energy property.
+    - row_id: handling_lpg
+      reason: LPG supply and any integrated handling inventory need direct verification of fuel, equipment and release boundaries.
+    - row_id: accepted_pallet_repair
+      reason: No verified product-flow identity represents the accepted repair-and-return service on the native count basis.
+    - row_id: deck_board_waste
+      reason: The waste identity and downstream compatibility need the actual discarded board state, including embedded fasteners where applicable.
+    - row_id: steel_nail_waste
+      reason: The matching waste-flow identity and linked treatment require the actual separated nail condition and recipient.
+    - row_id: failed_pallet_waste
+      reason: A corresponding waste-flow identity and compatible treatment for an intact discarded pallet are unverified.
+    - row_id: handling_fossil_co2
+      reason: When modeled directly, an elementary identity for the declared fossil carbon dioxide release compartment needs verification.
+    - row_id: handling_methane
+      reason: Verify the exact elementary Mass / kg flow, applicable mass convention and supported receiving air compartment for the actual LPG engine species.
+    - row_id: handling_nitrous_oxide
+      reason: Verify the exact elementary Mass / kg flow, applicable mass convention and supported receiving air compartment for the actual LPG engine species.
+    - row_id: handling_carbon_monoxide
+      reason: Verify the exact elementary Mass / kg flow, applicable mass convention and supported receiving air compartment for the actual LPG engine species.
+    - row_id: handling_nox
+      reason: Verify the exact elementary Mass / kg flow, applicable mass convention and supported receiving air compartment for the actual LPG engine species.
+    - row_id: captured_solid_wood_dust_waste
+      reason: Verify the waste identity for independently weighed solid wood dust, including moisture basis, condition and the actual receiver.
+    - row_id: wood_dust_filterable_pm10_air
+      reason: Verify the native Mass / kg elementary flow for filterable PM10 from the independently evidenced wood process release and receiving air compartment.
+  evidence_limitations:
+    - A retained native Product flow supports the broad steel fastener identity on a mass basis when restricted to one actual pallet nail specification. Supplier LCI compatibility is a separate check.
+    - Native item property and unit group support the declared count basis. Product-flow identity and compatibility for the service remain unresolved.
+    - Public operator evidence supports commercial applicability, including separately priced repair work and tracked original stock, and does not establish the facility's actual closed-cohort records.
+    - Actual custody, metering, fuel releases, shared activity, residual destinations and linked LCI require matched site or supplier evidence.
+  unresolved_range_evidence:
+    - No basis-matched quantitative ranges are available for materials, energy, fuel, releases, residues or rework per accepted repair service. The 2018 US repair and remanufacturing survey is used to identify exchange classes.
+    - Match actual LPG burn and fuel losses, verified engine and control evidence, and any separately captured or directly emitted wood dust to the accepted intake cohort. Available studies do not establish corresponding per-repair ranges.

@@ -1,37 +1,88 @@
 schema_version: 1
-id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-personal-computers-and-peripheral-equipment
+id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-personal-computers-and-peripheral-equipment"
 title:
-  en-US: "Installation services of personal computers and peripheral equipment"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Onsite installation of a customer-owned desktop PC and wired peripherals"
+  zh-CN: "客户自有台式个人电脑及有线外设的现场安装"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "87332"
     title: "Installation services of personal computers and peripheral equipment"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Verify the dedicated physical installation service flow and its quantitative compatibility with the verified Number of items property and Units of items group. The hardware flows do not represent the service."
+  unresolved_quantity_evidence:
+    - "No customer job cohort, metered activity, attributable trips or measured packaging dispositions were available. There is no supported site-independent energy, fuel, job duration, failure rate, waste quantity, acceptance threshold or allocation factor."
+    - "Dell identifies a possible molded paper pulp monitor cushion. No eligible job has supplied its actual material, disposition, traceable net waste mass or a supported quantity range."
+  unresolved_inventory_flow_candidates:
+    - row_id: "travel_gasoline"
+      candidate: "Motor gasoline"
+      rejection_reason: "Verify the actual grade, supplied fuel boundary and volume unit support for a contractor-operated vehicle."
+    - row_id: "travel_diesel"
+      candidate: "Road diesel"
+      rejection_reason: "Verify the actual diesel grade, supplied fuel boundary and volume unit support for a contractor-operated vehicle."
+    - row_id: "travel_charging_electricity"
+      candidate: "Electricity supplied at the road vehicle charging point"
+      rejection_reason: "Verify the applicable charging supply geography, charging boundary and compatible energy unit for the actual vehicle."
+    - row_id: "travel_car_service"
+      candidate: "Contracted passenger transport by road passenger car"
+      rejection_reason: "Verify the purchased transport mode, representative supplier boundary and basis for vehicle distance and occupancy."
+    - row_id: "travel_fossil_co2"
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Verify the specific native elementary flow and compartment, compatible mass basis and scope of separately inventoried contractor-operated combustion."
+    - row_id: "onsite_bench_electricity"
+      candidate: "Low-voltage grid electricity"
+      rejection_reason: "Verify the actual supply at the handling or bench meter, including voltage, geography and energy unit support."
+    - row_id: "onsite_acceptance_electricity"
+      candidate: "Low-voltage grid electricity"
+      rejection_reason: "Verify the actual supply at the acceptance meter, including voltage, geography and energy unit support."
+    - row_id: "onsite_nylon_tie"
+      candidate: "Nylon cable tie"
+      rejection_reason: "Verify the consumed tie material, actual supply and native mass basis."
+    - row_id: "accepted_installation"
+      candidate: "Onsite physical desktop PC and wired peripheral installation service"
+      rejection_reason: "Verify a dedicated service product compatible with one accepted installation on the native count basis."
+    - row_id: "closeout_corrugated_board"
+      candidate: "Corrugated paperboard packaging waste"
+      rejection_reason: "Verify the segregated material, receiving route and native net mass basis."
+    - row_id: "closeout_ldpe_film"
+      candidate: "Low-density polyethylene packaging film waste"
+      rejection_reason: "Verify the identified segregated film, receiving route and native net mass basis."
+    - row_id: "closeout_molded_pulp_cushion"
+      candidate: "Molded paper pulp packaging cushion waste"
+      rejection_reason: "Verify the actual molded paper pulp cushion, documented receiving route and compatible net waste mass basis. Keep it distinct from corrugated board and plastic film."
+updated_at_utc: "2026-11-29T14:58:57.399Z"

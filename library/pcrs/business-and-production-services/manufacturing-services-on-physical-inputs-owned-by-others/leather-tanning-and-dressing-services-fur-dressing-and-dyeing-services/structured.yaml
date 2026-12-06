@@ -1,10 +1,1621 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88231"
-  title: "Leather tanning and dressing services; fur dressing and dyeing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.leather-tanning-and-dressing-services-fur-dressing-and-dyeing-services"
+  classification_refs: "Narrower scope within the CPC 3.0 leather tanning and dressing and fur services subclass recorded in the manifest. See unsd-cpc3-2025."
+  covered_products: "Paid vegetable tanning and dressing of eligible, customer-owned salt-preserved bovine hides through accepted dry, flexible hair-off finished grain leather for return to the same owner."
+  excluded_products: "Material sale or substitution, standalone finishing, fur and textile work, mineral or mixed tanning routes, luggage and other later manufacture, and post-release distribution."
+  representative_product: "The accepted conversion service for the measured area of one declared finished leather grade and finish."
+  production_route: "Identified preserved-hide receipt, recorded conversion and dressing to the specified final state, conditioning, inspection, actual area measurement and first accepted release."
+  market_state: "Released dry, flexible finished leather at the named service gate. Customer title continues through receipt, processing, subcontract transfers and release."
+functional_unit:
+  what: "Fee-based vegetable tanning and dressing of the customer's identified bovine hides through accepted finished grain leather."
+  how_much: "Conversion service for 1 m2 of unique, first accepted, conditioned finished leather surface in the declared grade and finish."
+  how_well: "Match the signed or traceable order specification for hair-off bovine grain leather, vegetable-tanning route, dry flexible state, finish, thickness and grade, with same-hide lineage and measured accepted area."
+  how_long_or_cycle: "From intake of eligible preserved hides at the first named site to first documented acceptance for release at the final named site, including pre-acceptance rework."
+  reference_flow_link: "tanning_service"
+system_boundary:
+  rules:
+    - rule_id: b_gates
+      applies_to: "tanning_job"
+      rule: "Include intake and attributable accepted-hide storage, preparation, vegetable tanning, drying and finishing, conditioning, grading, measurement, required line cleaning and rework through first authorized release accepted under the order. Include documented subcontract finishing and transport between in-scope sites. Exclude inbound movement before the first gate, post-release delivery and downstream articles."
+      source_ids:
+        - unsd-cpc3-2025
+        - pergamena-tan-return-route
+        - cotmarsh-tan-return
+        - jrc-tanning-bref-2013
+    - rule_id: b_title
+      applies_to: "customer materials and contract"
+      rule: "Keep incoming and returned materials, rejects and residual transfers traceable through split and custody events. Treat the commercial fee as consideration for conversion. Count physical transfers and the service separately, with the conversion burden attached only once in the customer model."
+      source_ids:
+        - unsd-cpc3-2025
+        - pergamena-tan-return-faq
+        - british-pasture-traceability
+    - rule_id: b_waste
+      applies_to: "effluent and solid residuals"
+      rule: "Classify each residual from its observed material state and destination. Track actual treatment transfers, separately evidenced final direct releases, and on-site treatment inputs and outputs without duplicating intermediate wastewater. Keep residual treatment attributable after the service gate when evidenced."
+      source_ids:
+        - jrc-tanning-bref-2013
+        - ec-pef-primary-data
+boundary_abstraction:
+  declared_starting_condition: "Identified customer-owned salt-preserved bovine hides accepted into custody at the contracted first site, with eligibility, net as-received mass and condition recorded against the fee order."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Fee tanning and dressing of eligible hides through acceptance of dry, flexible finished grain leather in the declared grade and finish."
+  recursive_input_rule: "Record actual net incoming hide and finished leather quantities as distinct linked physical exchanges with continuing title. Keep upstream animal production, slaughter, hide removal and pre-gate preservation in the customer material system. Place the conversion burden once on the service and reuse that burden once at the customer product boundary."
+  upstream_dataset_requirement: "Link attributable purchased water, electricity, fuel, heat, actual consumables, included transport and supported waste treatment. Match each utility's geography and supply, and a waste route's actual receiver and process. Do not pull a whole-leather production inventory into a toll-service line."
+  disclosure: "Record the two gates, actual route and sites, order and title, receiving and release lot condition, grading and area method, activity period, unfinished stock, attempts, allocations, actual waste destinations and known evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract vegetable tanning and dressing service for customer-owned bovine hides"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-19da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-18da-a746-0800200c9a66"
+  reference_unit: "m2"
+  required_qualifiers:
+    - "Fee order and title terms"
+    - "customer and contractor roles"
+    - "named site chain"
+    - "preservation and intake eligibility"
+    - "hide and child-piece lineage"
+    - "actual vegetable-tanning and dressing route"
+    - "single dry flexible finish and grade with thickness and acceptance criteria"
+    - "conditioning and area method"
+    - "first accepted unique area and event"
+    - "observation period and work-in-progress"
+    - rework
+    - "shared burdens"
+    - "material and residual destinations"
+    - "limits and gaps"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_leather_area
+    applies_to: "tanning_service"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "m2"
+    rule: "Measure each conforming finished piece in its documented conditioned dry, flexible state by the electronic leather surface method of ISO 19076:2023. Record one surface per piece, the actual accepted outline using the stated method and any excluded area under the agreed grade rule. Where acceptance is partial, separate and measure the accepted pieces or use a traceable accepted-area determination on that same measured outline. Count only accepted area once. [iso-leather-area-2023]"
+  - id: area_traceability
+    applies_to: "accepted piece and release record"
+    required_property_ref:
+      name: "Area"
+      uuid: ""
+    required_unit: "m2"
+    rule: "Store raw area and unit, instrument ID, calibration and check results, conditioning state, outline and exclusion basis, piece ID, method revision and acceptance record. Convert actual ft2 by multiplying by 0.09290304. Area inferred from tape length multiplied by width, shipping dimensions, raw-hide mass, piece count or nominal trade area cannot supply Q. Tape can document local dimensions or exclusions on a verified outline. Alternate methods require separate equivalence evidence for the same class of irregular conditioned pieces and cannot be merged by unit conversion alone. [iso-leather-area-2023]"
+  - id: actual_stream_quantity
+    applies_to: "material, utility and residual entries"
+    required_property_ref:
+      name: "Native exchange property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Keep original readings and convert once. Record pre-tare and net material weights on their actual states and moisture bases. Convert kWh to MJ by multiplying by 3.6 and L to m3 by dividing by 1000 where required. Use documented, basis-matched density for volume-to-mass conversion. Water intake, effluent, work-in-progress and mass changes each need their own evidence. [jrc-tanning-bref-2013]"
+  - id: matched_service_basis
+    applies_to: "all inventory"
+    required_property_ref:
+      name: "Native exchange property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Normalize each attributable native-unit quantity A_i to the same positive first accepted area Q in m2. Bring forward linked work-in-progress and rework once. A rejected or replaced release revision generates no additional Q. [iso-leather-area-2023; ec-pef-primary-data]"
+process_map:
+  - id: tanning_job
+    name: "Contract bovine-hide conversion and acceptance"
+    inclusion: "required"
+    inclusion_condition: "One identified paid route from eligible salt-preserved bovine hides to first accepted hair-off vegetable-tanned finished grain leather with continuing customer title."
+    role: "foreground"
+    quantitative_reference: "tanning_service"
+process_inventory:
+  - id: tanning_job
+    label: "Contract bovine-hide conversion and acceptance"
+    inputs:
+      product:
+        - row_id: preserved_bovine_hide
+          role: "Salt-preserved bovine hide"
+          name: "Salt-preserved bovine hide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record one actual input on its net as-received salt-preserved basis and identify the order and hide. Exclude container tare. Reconcile separately removed salt by its actual mass. Preserve moisture and preservation evidence. Attribute earlier material burdens at the customer product boundary."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the actual site supply and meter interval. Include attributable storage, operation, finishing, drying and measurement and reconcile shared or independently supplied electricity."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+                - ec-pef-primary-data
+            ranges: []
+        - row_id: mains_water
+          role: "Mains water"
+          name: "Mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use actual water supply readings at each covered site. Keep purchased mains water, other evidenced source water, internal recirculation and actual effluent volumes distinct."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: natural_gas
+          role: "Purchased natural gas"
+          name: "Purchased natural gas"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the actual gas supplied for the work on the supplier's verified meter basis. Reconcile actual burned quantity and independently evidenced unburned losses. Keep fuel supply, actual combustor releases and any separately purchased heat disjoint."
+          amount:
+            expression: "Attributable gas burned plus independently evidenced eligible unburned losses in m3 / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+                - ec-pef-primary-data
+            ranges: []
+        - row_id: purchased_heat
+          role: "Purchased delivered heat"
+          name: "Purchased delivered heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Where heat is purchased by energy, use its measured delivered quantity and supplier boundary. Separate purchased steam tracked as a physical exchange where applicable and reconcile overlapping inventory."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+                - ec-pef-primary-data
+            ranges: []
+        - row_id: chestnut_tannin_extract
+          role: "Chestnut tanning extract"
+          name: "Chestnut tanning extract"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card only for actual consumption of the identified chestnut extract. Record delivery and net issue after documented unused returns, with supplier identity and supplied basis. Record other actual tanning agents or auxiliaries individually."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: corrugated_carton
+          role: "Corrugated fibreboard carton"
+          name: "Corrugated fibreboard carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record this separately where an actual carton is consumed for an in-gate transfer or forms part of the specified accepted release. Keep tare separate from the retained leather mass."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ec-pef-primary-data
+            ranges: []
+        - row_id: hydrated_lime_in
+          role: "Hydrated lime for recorded beamhouse use"
+          name: "Hydrated lime for recorded beamhouse use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separately issued product on its supplied basis only with verified actual lime grade and supplied physical state. Identify Ca(OH)2 and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate."
+          amount:
+            expression: "Attributed net issue of actual Ca(OH)2 product kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_chemicals
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: sodium_sulfide_in
+          role: "Sodium sulfide for recorded beamhouse use"
+          name: "Sodium sulfide for recorded beamhouse use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separately issued product on its supplied basis only with verified actual sodium sulfide grade and hydration or solution basis. Identify Na2S and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate."
+          amount:
+            expression: "Attributed net issue of actual Na2S product kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_chemicals
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: sodium_hydrosulfide_in
+          role: "Sodium hydrosulfide for recorded beamhouse use"
+          name: "Sodium hydrosulfide for recorded beamhouse use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separately issued product on its supplied basis only with verified sodium hydrosulfide grade and solution or solid basis. Identify NaHS and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate."
+          amount:
+            expression: "Attributed net issue of actual NaHS product kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_chemicals
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: ammonium_sulfate_in
+          role: "Ammonium sulfate for recorded deliming"
+          name: "Ammonium sulfate for recorded deliming"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separately issued product on its supplied basis only with verified deliming formulation and actual active ingredient. Identify (NH4)2SO4 and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate."
+          amount:
+            expression: "Attributed net issue of actual (NH4)2SO4 product kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_chemicals
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: ammonium_chloride_in
+          role: "Ammonium chloride for recorded deliming"
+          name: "Ammonium chloride for recorded deliming"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separately issued product on its supplied basis only with verified deliming formulation and actual active ingredient. Identify NH4Cl and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate."
+          amount:
+            expression: "Attributed net issue of actual NH4Cl product kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_chemicals
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: emulsifiable_fatliquor_in
+          role: "Supplier-identified emulsifiable fatliquor"
+          name: "Supplier-identified emulsifiable fatliquor"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the actual supplied product only where the finished-leather route has documented fatliquoring and verified emulsifiable formulation. Record supplied mixture as one compatible product or independently purchased constituents with disjoint coverage. Exclude internal emulsion circulation and unused stock."
+          amount:
+            expression: "Attributed net issue of supplied fatliquor kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_chemicals
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: ethyl_acetate_finishing_in
+          role: "Separately purchased ethyl acetate for leather finishing"
+          name: "Separately purchased ethyl acetate for leather finishing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only independently issued and supplier-identified ethyl acetate in an actual included finishing job. Where it is only a constituent of purchased formulated coating keep it in that product exchange instead. Use the actual supplied grade and net issue."
+          amount:
+            expression: "Attributed net issue of supplied ethyl acetate kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_chemicals
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: abstracted_groundwater
+          role: "Groundwater abstracted on site"
+          name: "Groundwater abstracted on site"
+          flow_type: "elementary"
+          property_unit: "Volume / m3"
+          description: "Record only measured actual abstraction with named groundwater source and flow meter. Do not duplicate abstraction already carried by purchased water or count internal reuse as new abstraction."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+    outputs:
+      product:
+        - row_id: tanning_service
+          role: "Contract vegetable tanning and dressing service for customer-owned bovine hides"
+          name: "Contract vegetable tanning and dressing service for customer-owned bovine hides"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "One reference flow represents the service delivered for 1 m2 of first accepted conditioned finished grain leather. Preserve the documented charge and original owner-hide to accepted piece cross-reference."
+          amount:
+            expression: "1 m2"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - iso-leather-area-2023
+            ranges: []
+        - row_id: accepted_finished_leather
+          role: "Returned dry finished vegetable-tanned bovine grain leather"
+          name: "Returned dry finished vegetable-tanned bovine grain leather"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actual unwrapped net mass of the accepted pieces, with their lot, state, grade and linked area. The material remains the customer’s property. Record the modeled physical handoff while assigning the conversion only once."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - iso-leather-area-2023
+            ranges: []
+        - row_id: returned_bovine_split
+          role: "Returned vegetable-tanned bovine leather split"
+          name: "Returned vegetable-tanned bovine leather split"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If a separately useful tanned split is returned, weigh it and record its state, use, title and destination. Keep it out of the reference-grade area and separately review any genuine co-product treatment."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+                - ec-pef-primary-data
+            ranges: []
+        - row_id: returned_rejected_leather
+          role: "Rejected finished bovine leather returned in custody"
+          name: "Rejected finished bovine leather returned in custody"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only when a rejected customer piece is physically returned as material with continuing title. Weigh it separately, preserve the rejection and return records and keep its area out of Q."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - jrc-tanning-bref-2013
+            ranges: []
+      waste:
+        - row_id: removed_preservation_salt
+          role: "Spent hide-preservation salt"
+          name: "Spent hide-preservation salt"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure separately collected discarded salt and its actual material condition and receiver. Where dissolved, the documented liquid route accounts for it and the solid entry is absent."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: untanned_hide_trimmings
+          role: "Untanned bovine hide trimmings"
+          name: "Untanned bovine hide trimmings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the actual untanned trimmings as collected, keep wet basis and tare and trace the receiver. Keep this material separate from fleshings and tanned trimmings."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: bovine_fleshings
+          role: "Bovine hide fleshings"
+          name: "Bovine hide fleshings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh this stream separately when generated. Record physical state, measured tare and actual receiving or treatment record."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: removed_bovine_hair
+          role: "Recovered bovine hair residual"
+          name: "Recovered bovine hair residual"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately captured hair where present, with measured moisture basis and actual destination. Disclose hair carried in the evidenced effluent route separately from collected solids."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: tanned_leather_trimmings
+          role: "Vegetable-tanned leather trimmings"
+          name: "Vegetable-tanned leather trimmings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual solid trimmings by their stated tanned and finish state, measured mass and documented recipient. Quantify usable returns under their identified material exchanges."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: tanned_leather_shavings
+          role: "Vegetable-tanned leather shavings"
+          name: "Vegetable-tanned leather shavings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where separately generated and retained, weigh shavings as their own residual with condition and custody. Reconcile separately held inventory before assuming off-site treatment."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: buffing_dust
+          role: "Collected leather buffing dust"
+          name: "Collected leather buffing dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record collected dust separately when such an operation is in the declared route. Establish any direct air release through separate evidence."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: discarded_finished_leather
+          role: "Discarded rejected finished bovine leather"
+          name: "Discarded rejected finished bovine leather"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record rejected finished leather actually discarded and its receiving evidence, independently of returned rejects, trimming, or still-open rework."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: tannery_wastewater_transfer
+          role: "Tannery wastewater sent to treatment"
+          name: "Tannery wastewater sent to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use measured volume at the covered site’s actual external treatment transfer, with receiver and any treatment already performed identified. Keep internal routing in the site ledger. For an in-scope treatment unit record its inputs and evidenced final outputs."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: tannery_treatment_sludge
+          role: "Tannery wastewater treatment sludge"
+          name: "Tannery wastewater treatment sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When generated by in-scope treatment, measure net mass and report as-weighed moisture basis. Link the actual site, receiver and fate, and avoid duplicating treatment already included in the other system."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+      elementary:
+        - row_id: chloride_surface_water
+          role: "Chloride directly released to surface water"
+          name: "Chloride directly released to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only for a verified in-boundary final surface-water release of this constituent, use measured load or matching volume and representative concentration. Keep transfer to external treatment and the receiving-water release distinct."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: fossil_co2_air
+          role: "Fossil carbon dioxide released to air"
+          name: "Fossil carbon dioxide released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record evidenced direct fossil combustion releases from covered assets with matching measurement or a separately reviewed factor and fuel quantity. Disclose any missing coverage and preserve the fuel supplier boundary."
+          amount:
+            expression: "Attributable measured quantity A_i / Q for the matched service cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-tanning-bref-2013
+                - ec-pef-primary-data
+            ranges: []
+        - row_id: beamhouse_hydrogen_sulfide_air
+          role: "Hydrogen sulfide from included tannery process sources"
+          name: "Hydrogen sulfide from included tannery process sources"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible post-control measurements or independently justified actual release for verified beamhouse, in-boundary effluent handling or treatment. Separate contained, scrubbed and external treatment quantities. Odour observations and charged sulfide do not establish air mass."
+          amount:
+            expression: "Attributed kg of direct H2S to air / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_process_air
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: beamhouse_ammonia_air
+          role: "Ammonia from included tannery process sources"
+          name: "Ammonia from included tannery process sources"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only evidence matched to actual deliming or other identified included process and its ambient outlet, with actual controls. Keep ammonium salt supply, retained liquor and final air release disjoint."
+          amount:
+            expression: "Attributed kg of direct NH3 to air / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_process_air
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: buffing_filterable_dust_air
+          role: "Filterable dust from actual leather buffing emitted to air"
+          name: "Filterable dust from actual leather buffing emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual outlet filterable particulate mass for the eligible buffing stage after any installed control. Exclude dust captured for waste and distinguish total filterable mass from narrower size cuts or condensables."
+          amount:
+            expression: "Attributed kg of direct filterable buffing dust to air / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_process_air
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: finishing_ethyl_acetate_air
+          role: "Ethyl acetate from included coating or drying released to air"
+          name: "Ethyl acetate from included coating or drying released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a species-resolving outlet measurement or independently attributed release balance with actual covered controls, capturing and retained leather/solvent state. Keep total VOC evidence separate and do not infer species from an aggregate, label alone or solvent purchase."
+          amount:
+            expression: "Attributed kg of direct ethyl acetate to air / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_process_air
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: ammoniacal_nitrogen_surface_water
+          role: "Ammoniacal nitrogen as N directly released to surface water"
+          name: "Ammoniacal nitrogen as N directly released to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only compatible measured NH3/NH4 aggregate on its N mass basis at the actual direct surface-water outlet. Preserve laboratory coverage and keep any total-N or single-species representation disjoint."
+          amount:
+            expression: "Attributed kg of direct ammoniacal nitrogen as N / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_water_loads
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: sulfide_as_s_surface_water
+          role: "Sulfide as sulfur directly released to surface water"
+          name: "Sulfide as sulfur directly released to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the actual assay-defined sulfide result on its verified sulfur mass basis and sampling conditions at the final direct outlet. Keep gaseous H2S, sulfate and aggregate or constituent overlaps separate, and do not infer sulfide from purchased sulfur chemicals."
+          amount:
+            expression: "Attributed kg of direct sulfide as S / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_water_loads
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: sulfate_surface_water
+          role: "Sulfate directly released to surface water"
+          name: "Sulfate directly released to surface water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured direct-outfall sulfate on a documented molecular or convertible sulfur basis. Do not treat total sulfur, captured solids or wastewater transfer as ambient sulfate."
+          amount:
+            expression: "Attributed kg of direct sulfate / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_water_loads
+              source_ids:
+                - jrc-tanning-bref-2013
+            ranges: []
+        - row_id: gas_combustion_methane_air
+          role: "Methane from included natural-gas combustion"
+          name: "Methane from included natural-gas combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual burner exhaust, with compatible fuel, technology, run and start/stop condition. Keep unburned distribution leakage and any process-treatment methane separate, with verified origin where applicable."
+          amount:
+            expression: "Attributed kg of direct combustion CH4 / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_combustion
+              source_ids:
+                - epa-tannery-natural-gas
+            ranges: []
+        - row_id: gas_combustion_n2o_air
+          role: "Nitrous oxide from included natural-gas combustion"
+          name: "Nitrous oxide from included natural-gas combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only actual combustion measurement or a factor for the matched firing unit, fuel and operation. Keep in-boundary process or biological sources separate."
+          amount:
+            expression: "Attributed kg of direct combustion N2O / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_combustion
+              source_ids:
+                - epa-tannery-natural-gas
+            ranges: []
+        - row_id: gas_combustion_nox_air
+          role: "Nitrogen oxides expressed as nitrogen dioxide from included natural-gas combustion"
+          name: "Nitrogen oxides expressed as nitrogen dioxide from included natural-gas combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a verified compatible NO2-equivalent aggregate with documented species coverage and actual combustor load and controls. Keep measured molecular constituents disjoint if used."
+          amount:
+            expression: "Attributed kg of direct NOx as NO2 / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_combustion
+              source_ids:
+                - epa-tannery-natural-gas
+            ranges: []
+        - row_id: gas_combustion_co_air
+          role: "Carbon monoxide from included natural-gas combustion"
+          name: "Carbon monoxide from included natural-gas combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Match actual combustor category, control and firing load. Use direct measured CO or compatible rates with the represented start, stop and running coverage."
+          amount:
+            expression: "Attributed kg of direct combustion CO / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_combustion
+              source_ids:
+                - epa-tannery-natural-gas
+            ranges: []
+        - row_id: gas_biogenic_co2_air
+          role: "Biogenic carbon dioxide from included verified supply-gas combustion"
+          name: "Biogenic carbon dioxide from included verified supply-gas combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for verified biogenic carbon in gas actually burned in the declared equipment, with a matching carbon-origin balance or resolved measurement. Separate fossil carbon and any total that already includes these masses."
+          amount:
+            expression: "Attributed direct gas-origin biogenic CO2 kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tanning_combustion
+              source_ids:
+                - epa-tannery-natural-gas
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "job-specific input, activity and loss"
+    rule: "Assign directly measured quantities, attributable line cleaning, storage and pre-acceptance work to the recorded jobs and subdivide site activities before sharing. Link a subcontractor's actual attributable exchanges or a boundary-matched supplied service dataset once, and reconcile any overlapping material or utility lines."
+    source_ids:
+      - ec-pef-primary-data
+      - jrc-tanning-bref-2013
+  - rule_id: a_shared
+    applies_to: "shared resources and labor"
+    rule: "For each shared resource and meter interval choose the observed physical driver that explains use, such as logged energy demand or equipment occupancy with comparable load for shared equipment. Use time records to assign dedicated labor and justify shared labor with the logged work driver. Keep labor hours as activity evidence and as a utility driver only where the measured demand independently supports it. Reconcile cohort, other jobs, idle use and residual unassigned amounts to the measured total."
+    source_ids:
+      - ec-pef-primary-data
+      - jrc-tanning-bref-2013
+  - rule_id: a_rework
+    applies_to: "revisions, failed starts and unfinished stock"
+    rule: "Count only first accepted unique pieces of the declared grade. Charge recorded in-gate failed attempts and rework to the order they served. Carry open orders and related resources forward, linking them exactly once. Preserve closed zero-output orders and justify the attribution of their burdens to the cohort they served or disclose them separately. Establish the cohort and assignment before calculating intensity."
+    source_ids:
+      - ec-pef-primary-data
+      - iso-leather-area-2023
+  - rule_id: a_residual
+    applies_to: "returned material, other grades and residual streams"
+    rule: "A returned finished piece is the customer's material. Track useful splits or other saleable outputs individually with verified title, quantity and destination. When a genuine co-product or a separately accepted grade shares burdens, subdivide first. Document and review any remaining allocation under the applicable study method. Leave unresolved shares visible and withhold a complete intensity when material. Scrap or recovery manifests alone confer no credit."
+    source_ids:
+      - unsd-cpc3-2025
+      - jrc-tanning-bref-2013
+      - ec-pef-primary-data
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "tanning_job"
+      flow_role: "Scope, fee and continuous title"
+      record_type: "Contract and custody register"
+      raw_fields: "Order and customer IDs, charge, title clause, supplier roles, hide and child-piece IDs, dated transfers, receiving state, permitted material evidence, refusal and acceptance events"
+      collection_method: "Link the signed or electronically confirmed fee order to intake inspection, marks or equivalent piece identifiers and every custody transfer and release. Preserve parent-child lineage for splits and replacements."
+      unit: "record"
+      frequency: "Each intake, transfer and disposition"
+      temporal_coverage: "Complete order from first receipt through final disposition"
+      site_scope: "Each named site and carrier between them"
+      aggregation_rule: "One closed lineage per physical piece, aligned to the order and versions"
+      quality_evidence: "Fee invoice or equivalent, terms, receiving records and signed or system-audited transfer receipts"
+    - protocol_id: cp_area
+      process_id: "tanning_job"
+      flow_role: "Denominator and accepted physical output"
+      record_type: "Raw electronic area and acceptance log"
+      raw_fields: "Lot, piece, grade, thickness, finish, conditioning, machine ID and check, acceptance status, revision, raw area and unit, measured accepted outline and first release event"
+      collection_method: "Apply the stated electronic method and record the agreed accepted area on a verified outline. Reconcile the measurement to the inspection and first accepted release and supersede older measurement revisions."
+      unit: "m2"
+      frequency: "Each finished piece, measuring revision and release event"
+      temporal_coverage: "First conditioned release for each closed eligible order"
+      site_scope: "Final acceptance site"
+      aggregation_rule: "Sum current verified area for unique first accepted pieces of the declared grade"
+      quality_evidence: "Machine records, calibration, raw area file, grading log, release evidence and repeat-check results"
+    - protocol_id: cp_material
+      process_id: "tanning_job"
+      flow_role: "Hide, finished leather and individually recorded consumables"
+      record_type: "Scale, stock and issue ledger"
+      raw_fields: "Order, hide or piece, material identity, site, mass unit, gross, tare, net, basis, state, moisture evidence, opening and closing stock, issue and return references"
+      collection_method: "Weigh each incoming hide and accepted output lot or piece on identified scales. Weigh or read each actual material issue and unused return on a matched unit and identify its supply. Keep materials in distinct ledger rows."
+      unit: "kg or native unit"
+      frequency: "Each lot receipt, material movement, issue, return and release"
+      temporal_coverage: "All matched batches including unfinished stock"
+      site_scope: "Storage, tannery and any contracted finisher"
+      aggregation_rule: "Aggregate net use and physical transfers by exchange, actual state and matched order"
+      quality_evidence: "Calibrated scale tickets, stock records, material identity, supplier evidence and documented stock adjustments"
+    - protocol_id: cp_utilities
+      process_id: "tanning_job"
+      flow_role: "Utilities, labor and shared resources"
+      record_type: "Site meter and activity log"
+      raw_fields: "Site, asset, meter ID, start and end, original unit, readings, supply, run and batch IDs, actual load, labor minutes, driver and unassigned share"
+      collection_method: "Join dated meter and delivery records to the jobs. Subdivide direct reads and record in-scope carrier distances and loads separately. Use driver data for unresolved shared measurements only when causal and evidenced."
+      unit: "kWh, MJ, m3, kg, labor h or transport unit as applicable"
+      frequency: "Each attributable run, charge or meter interval"
+      temporal_coverage: "Include storage, processing, cleaning, rework and inter-site activity attributable to the closed cohort"
+      site_scope: "Each site and any in-scope carrier"
+      aggregation_rule: "Reconcile direct and shared totals, idle and unexplained to original measurements"
+      quality_evidence: "Meter calibration, tariffs or fuel issue records, run and time logs, carrier records and allocation checks"
+    - protocol_id: cp_residual
+      process_id: "tanning_job"
+      flow_role: "Actual residual and effluent fate"
+      record_type: "Stream, discharge and receiving register"
+      raw_fields: "Site, batch, stream ID, mass, tare, moisture or liquid volume, pathway, transfer or discharge point, sampling dates and units, receiver, disposition, opening and closing stores"
+      collection_method: "Tare and weigh each separate solid stream, read actual effluent volume independently and match treatment or discharge records to the measured interval. Record constituent and compartment for any supported direct release."
+      unit: "kg or m3; mg/L where measured"
+      frequency: "Each transfer and representative discharge measurement interval"
+      temporal_coverage: "Keep production, stock changes and downstream handoff linked to the matched cohort"
+      site_scope: "Each generation and treatment or release point"
+      aggregation_rule: "Aggregate by actual state, destination and consistent measurement basis, retaining unknowns"
+      quality_evidence: "Weigh tickets, liquid meters, laboratory records, receiving manifests, stock reconciliation and direct-release evidence"
+    - protocol_id: cp_tanning_chemicals
+      process_id: "tanning_job"
+      flow_role: "Actual individually identified process chemistry"
+      record_type: "Supplier formulation, weigh, stock and job use ledger"
+      raw_fields: "Site and stage ID, hide lot and batch, product, supplier and documented active components, supplied grade and physical state, received, issued, returned, density where used, inventory and shared duty, linked supplier scope"
+      collection_method: "Cross-check actual ingredient formulation and delivered-state measurement. Join materials to actual beamhouse, deliming, dressing or finishing jobs and record whether each is formulated or independently supplied."
+      unit: "kg supplied product by grade, retained original units"
+      frequency: "Each lot receipt and each issue/return/run"
+      temporal_coverage: "Same eligible closed order through accepted area including retries"
+      site_scope: "Eligible sites, job bath or finishing station only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Check identified actual purchases, mass units, repeat work, overlap and unresolved composition."
+    - protocol_id: cp_tanning_process_air
+      process_id: "tanning_job"
+      flow_role: "Actual process air outlets"
+      record_type: "Stack or outdoor source test and operating logs"
+      raw_fields: "Site, process and outlet source, batch, controls and bypass, air flow and runtime, compound and filterable or size fraction, analytical method and state, limits, gas basis, uncertainty and modeled supplier coverage"
+      collection_method: "Match measured or independently supported source- and stage-specific release to actual outdoor outlet and job interval. Keep capture and distinct transferred-treatment operations separate."
+      unit: "mg/m3 or original rate basis, m3 or compatible flow and hours, kg by constituent"
+      frequency: "Each valid sampled or otherwise represented interval"
+      temporal_coverage: "In-boundary process stages and closed order only"
+      site_scope: "Identified outdoor outlets and supported fugitive paths"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verify oxygen, temperature, pressure and moisture volume conventions if relevant, actual post-control operation and unresolved measurement windows."
+    - protocol_id: cp_tanning_water_loads
+      process_id: "tanning_job"
+      flow_role: "Actual direct final surface-water loads"
+      record_type: "Route, flow meter and laboratory evidence"
+      raw_fields: "Discharge point and receiving compartment, batch and volume/interval, treatment stage and bypass, actual analytical method and analyte identity, molecular or element mass basis, detection limits and overlaps"
+      collection_method: "Pair real environmental outlet and representative sample period with measured discharge volume. Separate wastewater sent to third parties and actual retained solids."
+      unit: "m3, mg/L and original units or verified equivalent"
+      frequency: "Each supported discharge interval and sample"
+      temporal_coverage: "Same closed eligible cohort and attributable site treatment"
+      site_scope: "Final direct surface-water point only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Preserve actual sampling, scope and state, technical metrics and overlapping compound totals separately."
+    - protocol_id: cp_tanning_combustion
+      process_id: "tanning_job"
+      flow_role: "Actual gas combustion, supply and matched outlet"
+      record_type: "Fuel bill, metered use, combustor and source measurement"
+      raw_fields: "Site and asset, burner/load and controls, supply and meter grade/basis, actual burned volume and heat basis, relevant leakage or unburned loss, carbon origin, temperature-pressure basis, outlet and represented periods, linked heat coverage"
+      collection_method: "Reconcile actual burner use against upstream meter and split off verified unburned loss, returns or other user loads. Match measurement or verified factor to actual burn and control."
+      unit: "m3 at documented conditions, MJ and kg by actual species"
+      frequency: "By actual fuel interval and burner outlet or firing mode"
+      temporal_coverage: "Same matched order and attributable heat duties"
+      site_scope: "In-scope burners or verified separately supplied heat"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Keep purchased heat and fuel production, in-house burn and linked full-use coverage disjoint. Document unknown grades or controls and actual separate loss fate."
+  calculation_rules:
+    - id: c_accepted_area
+      applies_to: "tanning_service"
+      rule: "Q is the sum of current verified single-face areas of unique first accepted pieces in the one declared grade and route. Preserve split lineage and superseded readings. Include only the released portion when acceptance is partial. Require Q greater than zero."
+      inputs:
+        - cp_order
+        - cp_area
+        - "piece lineage"
+        - "accepted-outline evidence and release records"
+      output: "Matched accepted output Q in m2"
+      source_ids:
+        - iso-leather-area-2023
+        - pergamena-tan-return-faq
+    - id: c_reconcile_lots
+      applies_to: "material receipts, stock, rework and outputs"
+      rule: "Balance evidenced receipts and actual in-gate stock movements against releases and residuals by lot and stream. Calculate net mass as gross minus measured tare. Reconcile material and water quantities where comparable with the recorded states, moisture and stock changes. Report measured or unresolved differences, including retention or evaporation, without forcing a balance by converting preserved-hide mass into finished area or by treating the difference as effluent."
+      inputs:
+        - cp_order
+        - cp_material
+        - cp_utilities
+        - cp_residual
+        - "moisture and stock evidence"
+        - "acceptance and exception records"
+      output: "Reconciled physical material and water ledgers, with unresolved differences recorded"
+      source_ids:
+        - jrc-tanning-bref-2013
+    - id: c_shared
+      applies_to: "resource and activity quantities"
+      rule: "For a shared quantity add direct use to each measured shared total times the eligible cohort's fraction of the evidenced driver for that same interval. Check the sum of assigned, idle and unresolved shares against the measured total."
+      inputs:
+        - cp_utilities
+        - "direct and shared readings"
+        - driver
+        - work-in-progress
+        - "run and failed-attempt records"
+      output: "Attributable quantity A_i per actual exchange"
+      source_ids:
+        - ec-pef-primary-data
+        - jrc-tanning-bref-2013
+    - id: c_tanning_chemicals
+      applies_to: "actual process chemical exchanges for the eligible job"
+      rule: "Reconcile supplied material in actual physical state by opening stock plus receipts = closing stock plus returns, actual issues, other use and separately documented loss. Attribute actual eligible net issues, counting independently evidenced attributable product loss only when it is outside the measured issue. Keep documented purity and supplier formulation basis, with chemical mixtures and their separately inventoried components disjoint. Only use recipe or batch records to verify actual separately issued quantities."
+      inputs:
+        - cp_tanning_chemicals
+        - "matched supplier"
+        - "scale and stock records"
+      output: "Raw kg by actual product and measured state before division by Q"
+      source_ids:
+        - jrc-tanning-bref-2013
+    - id: c_tanning_process_air
+      applies_to: "actual process air emissions by source"
+      rule: "Use compatible measured mass or match representative concentration in mg/m3 to actual discharged air volume in m3 on the same moisture, standard-condition and oxygen basis and multiply by 0.000001 kg/mg. If volume is derived, use matched flow rate times evidenced runtime. Sum only eligible post-control windows and independently evidenced fugitives, segregating recovery and other routes. For a separately supported balance retain the chemical identity and actual outgoing fates. Do not use indoor air concentration, odour, captured dust or total VOC as a proxy for individual outdoor load."
+      inputs:
+        - cp_tanning_process_air
+        - "source data"
+        - "measured abatement and runtime"
+      output: "Raw ambient air mass in kg by constituent and source prior to Q"
+      source_ids:
+        - jrc-tanning-bref-2013
+    - id: c_tanning_combustion
+      applies_to: "actual gas supply, combustion and fossil or biogenic carbon"
+      rule: "Reconcile supplied gas and meter scope to actual burner gas consumed, separately evidenced loss, other recipient, or stock. Include actual burn plus independently evidenced attributable unburned loss once for upstream supply and record actual loss fate. Calculate actual exhaust mass by measurement or matched pollutant-specific actual burned volume or heat × applicable factor. Match exact meter conditions and factor energy basis, gas composition and origin, burner class, load, controls and represented starts/idle/running. Keep purchased heat or full operation coverage disjoint. Record separate evidenced process or noncombustion release and unresolved burner species rather than entering unsupported zeros."
+      inputs:
+        - cp_tanning_combustion
+        - cp_utilities
+        - "documented meter basis"
+        - "actual factors and coverage"
+      output: "Attributable raw gas supply and emitted masses by source and species"
+      source_ids:
+        - epa-tannery-natural-gas
+    - id: c_direct_load
+      applies_to: "separately evidenced final direct surface-water releases"
+      rule: "Match direct volume V in m3 and representative concentration C in mg/L for each eligible outlet and interval. Sum V × C × 0.001 kg by independently measured compound or stated elemental assay basis. Verify molecular or as-element conversions only for known constituents, and keep totals and any included species disjoint. Keep COD and BOD as separately characterized analytical evidence without assigning molecular identities. Actual retained sludge and transferred wastewater are separate fates, and exclude unmeasured intervals or report limits from claimed coverage."
+      inputs:
+        - cp_residual
+        - cp_tanning_water_loads
+        - "actual discharge volumes"
+        - "matched assays and receiving compartment"
+      output: "Raw compatible compound or elemental mass in kg for each verified path before Q"
+      source_ids:
+        - jrc-tanning-bref-2013
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "For each exchange report its matched attributable quantity A_i divided by Q per reference flow. The service output is 1 m2. Trace the physical leather output separately by its own measured net mass and matching piece-area record. Carry the resources of attributable attempts and rework once."
+      inputs:
+        - Q
+        - A_i
+        - "qualified site ledgers and documented missing data"
+      output: "Actual normalized exchange quantities by original identity and output basis"
+      source_ids:
+        - iso-leather-area-2023
+        - ec-pef-primary-data
+  data_quality_requirements:
+    - id: q_eligibility
+      applies_to: "Work order and piece lineage"
+      requirement: "Prove the charge for conversion, eligibility and actual intake state, title continuity, named sites and for each accepted piece its exact owner-hide lineage."
+      evidence: "Order, fee receipt, title terms, hide marks, split ledger and dated custody handoffs"
+    - id: q_area
+      applies_to: "Finished release"
+      requirement: "Check instrument condition and calibration, raw area and method, grade, finish, thickness, conditioning, accepted outlines and first release. Recompute Q by unique pieces and reconcile revisions and partial acceptance."
+      evidence: "Calibration results, raw readings and units, piece and grade log, supersession evidence and first release record"
+    - id: q_match
+      applies_to: "All measured quantities"
+      requirement: "Match time, site and cohort boundaries including open stock, storage, multi-site work, failed attempts and rework. Reconcile shared driver and idle-use totals and flag material gaps."
+      evidence: "Dated meters, scale tickets, stock checks, run logs, labor and transfer evidence, reconciliation and exception ledger"
+    - id: q_fate
+      applies_to: "Residuals and wastewater"
+      requirement: "Verify measurement basis, distinct quantity, treatment or release path and documented fate. Flag incompatible concentration and volume windows and record missing quantities separately from supported zero and inapplicable."
+      evidence: "Calibrated scale or meter data, representative tests, transfer and receiver records, compartment and uncertainty"
+    - id: q_native
+      applies_to: "Native flow compatibility and limitations"
+      requirement: "Verify the service UUID and its area property linkage and separately verify each exchange identity, unit and direction before native dataset qualification. Publish measured coverage and uncertainties relevant to comparative use."
+      evidence: "Native flow records and unit relationships, provenance and coverage review, explicit evidence gaps"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "each service order"
+    rule: "Reject use when the fee, eligibility, continuous customer title, actual route, grade or first accepted gate is unverified. Reject substitution, undocumented pooling and merchant purchase. For shared sites reconcile each accepted piece to the identified customer hide and every transfer."
+    source_ids:
+      - unsd-cpc3-2025
+      - pergamena-tan-return-faq
+      - british-pasture-traceability
+  - rule_id: v_area
+    applies_to: "area and downstream basis"
+    rule: "Independently rebuild Q from verified unique accepted pieces on the stated conditioned basis. Flag nominal areas, unsupported equivalence, duplicate sides or revisions, rejected grade and unverified partial acceptance. Withhold an intensity where Q is missing, nonfinite or nonpositive."
+    source_ids:
+      - iso-leather-area-2023
+  - rule_id: v_match
+    applies_to: "attributable quantities, partial acceptance and rework"
+    rule: "Verify each measured amount is finite, nonnegative for its exchange direction, converted once, and has matching site, cohort and coverage. Reconcile work-in-progress, closed failures, allocations and member orders, and prevent duplicated transport, subcontract or treatment."
+    source_ids:
+      - jrc-tanning-bref-2013
+      - ec-pef-primary-data
+  - rule_id: v_fate
+    applies_to: "separately tracked materials and residuals"
+    rule: "Review receipt, returned material, actual residuals, and each disposal, recovery or direct release evidence trail. Flag missing quantities, receiving or release scope and unknowns presented as zero. Link direct loads only to evidenced receiving compartments."
+    source_ids:
+      - jrc-tanning-bref-2013
+      - ec-pef-primary-data
+  - rule_id: v_native
+    applies_to: "native dataset"
+    rule: "Flag unresolved identities, incompatible flow properties and material evidence gaps. Withhold native dataset qualification while those conditions remain. Compare service results only where the route, gate, period, basis and accepted grade are compatible."
+    source_ids:
+      - iso-leather-area-2023
+      - ec-pef-primary-data
+published_dataset_profile:
+  dataset_role: "Site-specific gate-to-gate contract service inventory after foreground evidence, native exchange verification and applicable independent review."
+  downstream_use: "Match the service once to eligible accepted area in the customer's leather system. Carry upstream hide and material burden on that system's verified starting inventory and reconcile physical transfers once."
+  allowed_use: "Retrospective environmental inventory of a separately paid, same-hide return route within the specified sites, material condition and release grade."
+  excluded_use: "Generic finished-leather product footprint, farm or abattoir operation, tanning instructions, fur or textile work, compliance certification, later leather article manufacture or automatic recovery credits."
+  required_metadata: "Title and fee order evidence, site chain, cohort and observation windows, receipt and release conditions, lineage, area and grading method, acceptance and rework, quantities, resource sharing and documented destinations."
+  required_quality_disclosure: "State uncertainty and coverage for metering, mass, conditioning and area, actual allocation and its basis, evidence for verified fates, unmatched periods, unknown quantities and unresolved native identities."
+  update_trigger: "Changes to custody terms, preservation or tanning route, contracted sites, grade or conditioning, accepted area method, measured resource attribution or residual destination."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 476–477](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=473)"
+    used_for: "Fee and ownership tests, narrower subclass scope and separation from luggage and footwear manufacture."
+  - id: "pergamena-tan-return-faq"
+    type: "literature"
+    reference: "[Pergamena, tan-and-return customer FAQ](https://www.pergamena.net/new-page-34)"
+    used_for: "Order, deposit, identification, same-hide return and separately charged return shipping as commercial evidence."
+  - id: "pergamena-tan-return-route"
+    type: "literature"
+    reference: "[Pergamena, traceable tanning process](https://www.pergamena.net/tnrprocess)"
+    used_for: "Intake inspection, order confirmation, vegetable-tanning route and finish options for a return order."
+  - id: "pergamena-bovine-leather"
+    type: "literature"
+    reference: "[Pergamena, leather and available finishes](https://www.pergamena.net/leather)"
+    used_for: "Actual hair-off, vegetable-tanned leather production and finished bovine options."
+  - id: "cotmarsh-tan-return"
+    type: "literature"
+    reference: "[Cotmarsh Tannery CIC, hide enquiry](https://www.cotmarshtannery.co.uk/hide-enquiry)"
+    used_for: "Cattle tan-and-return offer with outside batch finishing, distinguished from the separate hide purchase offer."
+  - id: "british-pasture-farm-service"
+    type: "literature"
+    reference: "[British Pasture Leather, service for farms](https://britishpastureleather.com/work-with-us/service-for-farms)"
+    used_for: "Actual multi-site vegetable tanning and finished leather return for farm orders."
+  - id: "british-pasture-traceability"
+    type: "literature"
+    reference: "[British Pasture Leather, FAQs](https://britishpastureleather.com/faqs)"
+    used_for: "Farm-batch traceability limits in the general supply. Group identification cannot verify same-hide return."
+  - id: "jrc-tanning-bref-2013"
+    type: "official_guidance"
+    reference: "[EC Joint Research Centre, Tanning of Hides and Skins, JRC83005, chapters 2–3, especially §§ 3.4–3.7 and 3.9](https://publications.jrc.ec.europa.eu/repository/handle/JRC83005)"
+    used_for: "Tannery foreground activity, separate water and wastewater, energy, solids, treatment and emission categories. Industrial observations apply to their own plants and bases."
+  - id: "iso-leather-area-2023"
+    type: "standard"
+    reference: "[ISO 19076:2023, Leather — Measurement of leather surface — Electronic techniques](https://www.iso.org/standard/84414.html)"
+    used_for: "Electronic piece-surface measurement for flexible finished dry leather. Site method, conditioning and acceptance evidence are required."
+  - id: "ec-pef-primary-data"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, PEF method, § 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Prioritize activity subdivision and physically justified burden sharing with traceable site evidence."
+  - id: "epa-tannery-natural-gas"
+    type: "method_factor"
+    reference: "[U.S. EPA AP-42 §1.4, Natural Gas Combustion, October 2026 correction, §1.4.3 and Tables 1.4-1–2](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf)"
+    used_for: "Separates actual firing equipment, fuel volume and mode, and carbon dioxide, non-CO2 gases and criteria pollutants. A general gas factor is not a tannery-site release quantity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9f604f88c61991c5dce6a887c0a1c7c2eed88d3ae6d82a0a96eb1cfa807b0e95"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8159"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8159
+          line: 61
+          column: 1
+        end:
+          offset: 11065
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified customer-owned salt-preserved bovine hides accepted into custody at the contracted first site, with eligibility, net as-received mass and condition recorded against the fee order. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee tanning and dressing of eligible hides through acceptance of dry, flexible finished grain leather in the declared grade and finish. |\n| recursive_input_rule | Record actual net incoming hide and finished leather quantities as distinct linked physical exchanges with continuing title. Keep upstream animal production, slaughter, hide removal and pre-gate preservation in the customer material system. Place the conversion burden once on the service and reuse that burden once at the customer product boundary. |\n| upstream_dataset_requirement | Link attributable purchased water, electricity, fuel, heat, actual consumables, included transport and supported waste treatment. Match each utility's geography and supply, and a waste route's actual receiver and process. Do not pull a whole-leather production inventory into a toll-service line. |\n| disclosure | Record the two gates, actual route and sites, order and title, receiving and release lot condition, grading and area method, activity period, unfinished stock, attempts, allocations, actual waste destinations and known evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_gates | tanning_job | Include intake and attributable accepted-hide storage, preparation, vegetable tanning, drying and finishing, conditioning, grading, measurement, required line cleaning and rework through first authorized release accepted under the order. Include documented subcontract finishing and transport between in-scope sites. Exclude inbound movement before the first gate, post-release delivery and downstream articles. | unsd-cpc3-2025; pergamena-tan-return-route; cotmarsh-tan-return; jrc-tanning-bref-2013 |\n| b_title | customer materials and contract | Keep incoming and returned materials, rejects and residual transfers traceable through split and custody events. Treat the commercial fee as consideration for conversion. Count physical transfers and the service separately, with the conversion burden attached only once in the customer model. | unsd-cpc3-2025; pergamena-tan-return-faq; british-pasture-traceability |\n| b_waste | effluent and solid residuals | Classify each residual from its observed material state and destination. Track actual treatment transfers, separately evidenced final direct releases, and on-site treatment inputs and outputs without duplicating intermediate wastewater. Keep residual treatment attributable after the service gate when evidenced. | jrc-tanning-bref-2013; ec-pef-primary-data |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 280
+              line: 9
+              column: 1
+            end:
+              offset: 352
+              line: 9
+              column: 73
+          text: "# Contract vegetable tanning and dressing of customer-owned bovine hides"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8159
+              line: 61
+              column: 1
+            end:
+              offset: 8180
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_44832"
+      family: "allocation"
+      span:
+        start:
+          offset: 44832
+          line: 727
+          column: 1
+        end:
+          offset: 47088
+          line: 736
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | job-specific input, activity and loss | Assign directly measured quantities, attributable line cleaning, storage and pre-acceptance work to the recorded jobs and subdivide site activities before sharing. Link a subcontractor's actual attributable exchanges or a boundary-matched supplied service dataset once, and reconcile any overlapping material or utility lines. | ec-pef-primary-data; jrc-tanning-bref-2013 |\n| a_shared | shared resources and labor | For each shared resource and meter interval choose the observed physical driver that explains use, such as logged energy demand or equipment occupancy with comparable load for shared equipment. Use time records to assign dedicated labor and justify shared labor with the logged work driver. Keep labor hours as activity evidence and as a utility driver only where the measured demand independently supports it. Reconcile cohort, other jobs, idle use and residual unassigned amounts to the measured total. | ec-pef-primary-data; jrc-tanning-bref-2013 |\n| a_rework | revisions, failed starts and unfinished stock | Count only first accepted unique pieces of the declared grade. Charge recorded in-gate failed attempts and rework to the order they served. Carry open orders and related resources forward, linking them exactly once. Preserve closed zero-output orders and justify the attribution of their burdens to the cohort they served or disclose them separately. Establish the cohort and assignment before calculating intensity. | ec-pef-primary-data; iso-leather-area-2023 |\n| a_residual | returned material, other grades and residual streams | A returned finished piece is the customer's material. Track useful splits or other saleable outputs individually with verified title, quantity and destination. When a genuine co-product or a separately accepted grade shares burdens, subdivide first. Document and review any remaining allocation under the applicable study method. Leave unresolved shares visible and withhold a complete intensity when material. Scrap or recovery manifests alone confer no credit. | unsd-cpc3-2025; jrc-tanning-bref-2013; ec-pef-primary-data |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 280
+              line: 9
+              column: 1
+            end:
+              offset: 352
+              line: 9
+              column: 73
+          text: "# Contract vegetable tanning and dressing of customer-owned bovine hides"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 44832
+              line: 727
+              column: 1
+            end:
+              offset: 44872
+              line: 727
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_63718"
+      family: "validation"
+      span:
+        start:
+          offset: 63718
+          line: 777
+          column: 1
+        end:
+          offset: 65646
+          line: 787
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | each service order | Reject use when the fee, eligibility, continuous customer title, actual route, grade or first accepted gate is unverified. Reject substitution, undocumented pooling and merchant purchase. For shared sites reconcile each accepted piece to the identified customer hide and every transfer. | unsd-cpc3-2025; pergamena-tan-return-faq; british-pasture-traceability |\n| v_area | area and downstream basis | Independently rebuild Q from verified unique accepted pieces on the stated conditioned basis. Flag nominal areas, unsupported equivalence, duplicate sides or revisions, rejected grade and unverified partial acceptance. Withhold an intensity where Q is missing, nonfinite or nonpositive. | iso-leather-area-2023 |\n| v_match | attributable quantities, partial acceptance and rework | Verify each measured amount is finite, nonnegative for its exchange direction, converted once, and has matching site, cohort and coverage. Reconcile work-in-progress, closed failures, allocations and member orders, and prevent duplicated transport, subcontract or treatment. | jrc-tanning-bref-2013; ec-pef-primary-data |\n| v_fate | separately tracked materials and residuals | Review receipt, returned material, actual residuals, and each disposal, recovery or direct release evidence trail. Flag missing quantities, receiving or release scope and unknowns presented as zero. Link direct loads only to evidenced receiving compartments. | jrc-tanning-bref-2013; ec-pef-primary-data |\n| v_native | native dataset | Flag unresolved identities, incompatible flow properties and material evidence gaps. Withhold native dataset qualification while those conditions remain. Compare service results only where the route, gate, period, basis and accepted grade are compatible. | iso-leather-area-2023; ec-pef-primary-data |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 280
+              line: 9
+              column: 1
+            end:
+              offset: 352
+              line: 9
+              column: 73
+          text: "# Contract vegetable tanning and dressing of customer-owned bovine hides"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 63718
+              line: 777
+              column: 1
+            end:
+              offset: 63740
+              line: 777
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_8159"
+      source_span:
+        start:
+          offset: 9718
+          line: 76
+          column: 1
+        end:
+          offset: 10246
+          line: 76
+          column: 529
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_title"
+      identity_kind: "explicit"
+      unit_id: "normative_8159"
+      source_span:
+        start:
+          offset: 10247
+          line: 77
+          column: 1
+        end:
+          offset: 10660
+          line: 77
+          column: 414
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_8159"
+      source_span:
+        start:
+          offset: 10661
+          line: 78
+          column: 1
+        end:
+          offset: 11063
+          line: 78
+          column: 403
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_44832"
+      source_span:
+        start:
+          offset: 44945
+          line: 731
+          column: 1
+        end:
+          offset: 45371
+          line: 731
+          column: 427
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_44832"
+      source_span:
+        start:
+          offset: 45372
+          line: 732
+          column: 1
+        end:
+          offset: 45965
+          line: 732
+          column: 594
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_44832"
+      source_span:
+        start:
+          offset: 45966
+          line: 733
+          column: 1
+        end:
+          offset: 46490
+          line: 733
+          column: 525
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_44832"
+      source_span:
+        start:
+          offset: 46491
+          line: 734
+          column: 1
+        end:
+          offset: 47086
+          line: 734
+          column: 596
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_63718"
+      source_span:
+        start:
+          offset: 63813
+          line: 781
+          column: 1
+        end:
+          offset: 64207
+          line: 781
+          column: 395
+    - pointer: "/validation_rules/1"
+      rule_id: "v_area"
+      identity_kind: "explicit"
+      unit_id: "normative_63718"
+      source_span:
+        start:
+          offset: 64208
+          line: 782
+          column: 1
+        end:
+          offset: 64559
+          line: 782
+          column: 352
+    - pointer: "/validation_rules/2"
+      rule_id: "v_match"
+      identity_kind: "explicit"
+      unit_id: "normative_63718"
+      source_span:
+        start:
+          offset: 64560
+          line: 783
+          column: 1
+        end:
+          offset: 64950
+          line: 783
+          column: 391
+    - pointer: "/validation_rules/3"
+      rule_id: "v_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_63718"
+      source_span:
+        start:
+          offset: 64951
+          line: 784
+          column: 1
+        end:
+          offset: 65312
+          line: 784
+          column: 362
+    - pointer: "/validation_rules/4"
+      rule_id: "v_native"
+      identity_kind: "explicit"
+      unit_id: "normative_63718"
+      source_span:
+        start:
+          offset: 65313
+          line: 785
+          column: 1
+        end:
+          offset: 65644
+          line: 785
+          column: 332
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8159"
+      source_span:
+        start:
+          offset: 8159
+          line: 61
+          column: 1
+        end:
+          offset: 8180
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8159"
+      source_span:
+        start:
+          offset: 8208
+          line: 65
+          column: 1
+        end:
+          offset: 9645
+          line: 72
+          column: 251
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_44832"
+      source_span:
+        start:
+          offset: 44832
+          line: 727
+          column: 1
+        end:
+          offset: 44872
+          line: 727
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_63718"
+      source_span:
+        start:
+          offset: 63718
+          line: 777
+          column: 1
+        end:
+          offset: 63740
+          line: 777
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9f604f88c61991c5dce6a887c0a1c7c2eed88d3ae6d82a0a96eb1cfa807b0e95"
+  generated_content_sha256: "sha256:eda8053a58b75bba2641bdceb0fb06939488bfbd37b84ac0d7fc26ad9b791bb6"

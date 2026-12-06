@@ -1,37 +1,86 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.tobacco-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.tobacco-manufacturing-services"
 title:
-  en-US: "Tobacco manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Toll processing of customer-owned flue-cured tobacco leaf"
+  zh-CN: "客户自有烤烟叶委托加工服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
+  - "dataset"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88190"
     title: "Tobacco manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  classification_scope_note: "Retrospective accounting for one separately paid U.S. industrial stemming-and-redrying route from already cured and factory-unprocessed flue-cured leaf to first authorized factory release of one accepted packed processed leaf grade under continuous customer title. See the canonical classification mapping for any accepted relation and its decision evidence."
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  native_physical_transfer_limitations: "Raw tobacco identifies the physical received leaf only. Its native harvest-and-curing description and mass basis do not establish flue-cured grade, order scope, provider, customer title, first release or conversion service."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "grid_electricity"
+        reason_code: "lookup_unavailable"
+        explanation: "A compatible grid electricity flow requires the actual delivery boundary, voltage and region."
+      - row_id: "corrugated_carton"
+        reason_code: "lookup_unavailable"
+        explanation: "The actual carton type, fibre profile and supply at the studied site have not been verified."
+      - row_id: "leaf_toll_service"
+        reason_code: "lookup_unavailable"
+        explanation: "No compatible native flow was verified for a separately charged conversion service measured by first released net leaf mass."
+      - row_id: "released_processed_leaf"
+        reason_code: "lookup_unavailable"
+        explanation: "The native cured leaf candidate describes a farm-gate state and the manufactured tobacco candidates have different product states. The accepted packed industrial leaf output remains unresolved."
+      - row_id: "unused_leaf_return"
+        reason_code: "lookup_unavailable"
+        explanation: "A compatible native flow for the returned material requires confirmation of its physical state and receiving boundary."
+      - row_id: "stem_waste"
+        reason_code: "lookup_unavailable"
+        explanation: "No independently compatible stem-only waste identity was confirmed for the actual waste and receiving treatment."
+      - row_id: "rejected_leaf_waste"
+        reason_code: "lookup_unavailable"
+        explanation: "The actual rejected leaf waste state and receiving treatment require a separate verified identity."
+      - row_id: "captured_leaf_dust"
+        reason_code: "lookup_unavailable"
+        explanation: "A compatible separated captured dust waste flow and receiving treatment remain unverified."
+      - row_id: "direct_pm10_air"
+        reason_code: "lookup_unavailable"
+        explanation: "The actual particulate definition, receiving-air compartment and outlet monitoring scope require verification before resolving an elementary flow."
+      - row_id: "leaf_conditioning_water"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm actual conditioning-water source and supply grade and compatible volumetric product flow. No verified native identity retained."
+  evidence_limits:
+    - "Historical filings establish a fee-based U.S. processing route and packing of customer-owned leaf. Actual prior curing, exact eligible grade, input and output title, independent fee and authorized first release require matched order and lot documents."
+    - "No site grade-specific material, utility, yield, residual or direct emission ranges are established. Unverified exchange rows have no formal protocol links. Scientific and independent translation review are pending."
+    - "Actual conditioning-water source and volume, redrying heat carrier and outlet characterization require matched plant records. Published sector interviews supply no transferable cohort quantity."
+updated_at_utc: "2026-11-30T10:49:45.856Z"

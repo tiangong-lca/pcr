@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-rubber-product-manufacturing-services
 title:
-  en-US: "Other rubber product manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll compounding of customer-owned materials into uncured non-tyre SBR sheet
+  zh-CN: 客户所有物料的非轮胎用未硫化丁苯橡胶片材委托混炼服务
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,60 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88512"
-    title: "Other rubber product manufacturing services"
-    mapping_type: exact
+    title: Other rubber product manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - row_id: customer_sbr
+      reason: Match the exact customer SBR grade and supplied state to a native product flow.
+    - row_id: customer_carbon_black
+      reason: Verify the supplied filler grade and native carbon black product flow.
+    - row_id: customer_zinc_oxide
+      reason: Verify the supplied zinc oxide grade and exclude substitution of formulated dispersion without a matching flow.
+    - row_id: customer_sulfur
+      reason: Verify the actual delivered solid grade and native product flow.
+    - row_id: grid_electricity
+      reason: Confirm the supplied voltage and grid region against a native electricity flow.
+    - row_id: cooling_makeup_water
+      reason: Confirm supply grade and receiving cooling loop before selecting a native water flow.
+    - row_id: toll_compounding_service
+      reason: Verify a native fee-service product flow with Mass and its kg reference unit, distinct from the returned physical compound.
+    - row_id: returned_sbr_compound
+      reason: Match the accepted uncured sheet grade and its physical state to a native material product flow.
+    - row_id: returned_unused_sbr
+      reason: Confirm the returned raw SBR identity against its received product flow and recorded lot condition.
+    - row_id: discarded_uncured_compound
+      reason: Verify the compound waste classification and uncured state against the actual destination and a native waste flow.
+    - row_id: captured_mixing_dust
+      reason: Confirm measured dust composition, waste classification and native flow for the documented receiver route.
+    - row_id: cooling_blowdown_to_treatment
+      reason: Verify the thermally or chemically affected wastewater and its actual treatment destination against a native waste flow.
+    - row_id: released_filterable_particulate
+      reason: Resolve the measured size or sampling fraction and receiving air compartment before selecting a native elementary flow.
+    - row_id: released_particulate_zinc_as_zn
+      reason: "Resolve the exact measured particulate fraction, air compartment, and native mass flow supporting zinc as Zn. Do not substitute a zinc oxide or metallic zinc flow."
+  evidence_limitations:
+    - UNSD evidence supports the service-versus-goods boundary. The commercial disclosures establish mixing routes and service arrangements but do not prove ownership continuity or qualification for an individual order.
+    - EPA material supports possible control, emissions and residual routes. No transferable recipe, release specification, utility range, yield, release factor or operating parameter is assumed. Obtain site records for the declared grade and route.
+    - Retained native data support the Mass property and its kg reference unit. Service, material, utility, residual and emissions flow identities require individual direct verification against the actual site route.
+    - "For released_particulate_zinc_as_zn, the source documentation establishes possible particulate-bound zinc and a suitable as-Zn measurement basis. It supplies no eligible order measurement or transferable range. Require the actual stage and control match, particulate-fraction zinc result, gas basis and receiving air compartment. Exact ZnO or other zinc compounds remain unverified unless independently established for the actual release."

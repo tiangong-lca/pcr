@@ -1,37 +1,92 @@
 schema_version: 1
-id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.imitation-jewellery-manufacturing-services
+id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.imitation-jewellery-manufacturing-services"
 title:
-  en-US: "Imitation jewellery manufacturing services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Fee-based manufacture of new costume necklaces from customer-owned wooden beads"
+  zh-CN: "使用客户自有木珠制作全新仿首饰项链的收费服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "88903"
     title: "Imitation jewellery manufacturing services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  methodology_review: "pending"
+  classification_scope: "Fee-based first manufacture of a complete ordinary wooden-bead costume necklace from the customer's previously loose finished beads with nonprecious carrier and closure, through the owner's first signed acceptance and actual release. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted relationships and decision references."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Resolve a dedicated fee-based wooden-bead costume necklace manufacturing service with native Number of items and item support. The separately documented complete necklace is a physical custody transfer."
+  unresolved_quantity_evidence:
+    - "The public wooden-bead job establishes actual new physical manufacture from customer beads. The other providers establish separate fee, acceptance and supply arrangements, without identifying the actual commercial terms, exact hardware composition or signed release for that public example. Verify these independently for every dataset job."
+    - "No transferable measured material, yield, utility, reject, emission or residual factor is available from the commercial evidence. Obtain site-specific measurements and report any gaps."
+  unresolved_inventory_flow_candidates:
+    - row_id: "owner_wood_beads_in"
+      candidate: "Loose finished wooden beads"
+      rejection_reason: "Confirm the exact bead identity, wood and finish represented, and native mass support. The broad completed imitation jewellery category cannot identify an incoming bead."
+    - row_id: "stainless_wire_in"
+      candidate: "Stainless-steel stringing wire"
+      rejection_reason: "A generic metal wire can represent an intermediate stock without confirming the actual grade, construction, supply or native mass support of the selected wire."
+    - row_id: "brass_clasp_in"
+      candidate: "Brass necklace clasp"
+      rejection_reason: "Confirm the actual clasp as an individually supplied component and its material identity and mass support."
+    - row_id: "corrugated_box_in"
+      candidate: "Corrugated fibreboard box"
+      rejection_reason: "Confirm the actual packaging article and its native mass support."
+    - row_id: "grid_electricity_in"
+      candidate: "Grid electricity"
+      rejection_reason: "The actual grid region, delivery level and compatible energy support require site evidence. A generic electricity match cannot establish the selected exchange."
+    - row_id: "necklace_manufacturing_service"
+      candidate: "Fee-based manufacturing service for one first-accepted new wooden-bead costume necklace"
+      rejection_reason: "Confirm a dedicated fee-based manufacturing service flow with native Number of items and item support. A goods flow does not establish this service identity."
+    - row_id: "necklace_custody_out"
+      candidate: "Accepted complete wooden-bead costume necklace"
+      rejection_reason: "Confirm the complete wooden-bead article and native mass support independently of the service flow."
+    - row_id: "owner_unused_wood_beads_out"
+      candidate: "Returned unused wooden beads"
+      rejection_reason: "Resolve the actual bead identity and measured amount as a documented usable owner return."
+    - row_id: "owner_rejected_necklace_out"
+      candidate: "Rejected assembled wooden-bead necklace returned to owner"
+      rejection_reason: "Confirm the rejected article in its actual condition and native mass support for the documented return."
+    - row_id: "corrugated_box_out"
+      candidate: "Released corrugated fibreboard box"
+      rejection_reason: "Confirm the actual transferred packaging article and mass support."
+    - row_id: "discarded_wood_beads"
+      candidate: "Discarded wooden beads"
+      rejection_reason: "Verify actual identity and finish, waste classification, receiving route and native mass support."
+    - row_id: "discarded_stainless_wire"
+      candidate: "Discarded stainless-steel wire offcuts"
+      rejection_reason: "Verify the actual wire waste composition, receiver, treatment and compatible mass support."
+    - row_id: "discarded_corrugated_box"
+      candidate: "Discarded corrugated fibreboard box"
+      rejection_reason: "Confirm actual segregated packaging waste, receiving treatment and compatible mass support."
+updated_at_utc: "2026-11-30T08:56:02.763Z"

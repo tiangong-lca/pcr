@@ -1,10 +1,809 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86219"
-  title: "Support services to other mining"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.support-services-to-other-mining"
+  classification_refs: "CPC 3.0 86219, narrower route within Support services to other mining"
+  covered_products: "Fee-based grid-electric transfer of accumulated pit-sump water at an operating non-coal open-pit metal mine to a documented managed receiving interface"
+  excluded_products: "Whole-mine operation, oil and gas support, well-based dewatering, drilling, site development, exploration, geophysical services, ore beneficiation, stand-alone treatment, remediation, water supply and direct environmental discharge routes"
+  representative_product: "Completed contract electric pit-sump dewatering service"
+  production_route: "Pump from the assigned sump intake through the documented grid-powered pump train and line, including any inline break tanks or booster stages, to the accepted receiving gate"
+  market_state: "Contract service complete on recorded acceptance at the managed pond inlet or separate treatment intake"
+functional_unit:
+  what: "Contract electric pit-sump dewatering service at one open-pit metal mine"
+  how_much: "Service associated with 1 m3 of net accepted mine water transferred at the specified receiving gate"
+  how_well: "Delivered to the designated interface and accepted against documented route, receipt and applicable handoff water-quality requirements"
+  how_long_or_cycle: "One reconciled reporting cohort of completed transfers on the same route, with the duty range, operating conditions and any linked cross-period work declared"
+  reference_flow_link: "accepted_dewatering_service"
+system_boundary:
+  rules:
+    - rule_id: dewatering_gate
+      applies_to: "contracted service"
+      rule: "Include assigned intake screening, pumping and boosting, controls, priming, standby, service cleaning and routine maintenance, internal staging, service-induced retries and receiving checks. End at documented physical acceptance by the managed pond or treatment intake. Subdivide separate treatment, pond operation after receipt, unrelated mine work or direct environmental-discharge routes."
+      source_ids:
+        - un-cpc-3-0-86219
+        - wa-dwer-koolan-2025
+        - us-doe-pumping-sourcebook-2006
+    - rule_id: custody_and_water_accounting
+      applies_to: "customer mine water"
+      rule: "Preserve custody and physical water balance. The intake is accumulated mine water at the declared sump; the gate transfer is to another managed operation. Trace any mine-level groundwater or surface-water abstraction, drawdown and final fate to the responsible inventory. Do not infer an elementary withdrawal, consumptive use or an environmental emission from a pump total or managed handoff."
+      source_ids:
+        - wa-dwer-koolan-2025
+        - vic-mine-water-guidelines
+    - rule_id: residues_and_releases
+      applies_to: "contractor operations"
+      rule: "Inventory service-generated wastes by actual material and recipient. Document and quantify direct losses within the service boundary where they occur. For an actual environmental release, identify the receiving compartment and distinct applicable substances or water flows from incident records and representative analyses. Do not treat concentration alone as a mass or copy limits as emitted quantities. Disclose unquantified losses and prevent double counting of released and recovered material."
+      source_ids:
+        - wa-dwer-koolan-2025
+        - vic-mine-water-guidelines
+    - rule_id: supporting_equipment
+      applies_to: "consumables and assets"
+      rule: "Include material service consumables and replacements attributable to the route. Disclose treatment of service pump, controls, and pipe capital under the governing study method; document materiality, lifetime and attributed use when those assets are modelled. Separate pre-existing mine and receiver infrastructure with no attributable service use."
+      source_ids:
+        - ec-pef-method-2021
+    - rule_id: handoff_evidence
+      applies_to: "managed receiving interface"
+      rule: "Retain the receiver's time, location, route, quality records and acceptance status. An accepted handoff documents the completed contract service. Applicable site approvals and independent environmental release conditions remain separately evidenced by the responsible operator."
+      source_ids:
+        - wa-dwer-koolan-2025
+        - vic-mine-water-guidelines
+boundary_abstraction:
+  declared_starting_condition: "Accumulated mine water is present at the designated sump intake of an operating open-pit metal mine under an identified pumping contract"
+  starting_condition_role: "Existing customer mine water accepted into the pumping circuit for physical reconciliation; the mine retains ownership and management responsibility"
+  product_classification_scope: "One sump-to-managed-receiver electric pumping service within CPC 3.0 86219"
+  recursive_input_rule: "Link compatible grid supply, service consumables and contractor-residual treatment once. Preserve incoming and outgoing customer water in the transfer ledger if linking a native exchange would introduce mine production or downstream operation into the standalone service."
+  upstream_dataset_requirement: "Select utility supply for the declared grid, voltage and period and match actual consumables and contractor-waste destinations. In the integrated mine inventory, retain any attributable abstraction and related water impacts at their originating boundary and model downstream handling at the actual receiver."
+  disclosure: "Declare meter and custody gates, receiver and acceptance criteria, grid and pump duty, included operation and maintenance, direct releases, treatment links, material equipment treatment, coverage and gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract electric pit-sump dewatering service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a3c8-12da-a746-0800200c9a66"
+  reference_unit: "m3"
+  required_qualifiers:
+    - "Site and mine type"
+    - "work order and reporting cohort"
+    - "sump intake and receiving interface identifiers"
+    - "mine responsibility and receiver acceptance evidence"
+    - "pump stages and line configuration"
+    - "total dynamic head and duty envelope"
+    - "wet- or dry-season and storm operation coverage"
+    - "water characteristics and handoff criteria with methods"
+    - "grid region and supply voltage"
+    - "treatment or containment destination"
+    - meter
+    - loss
+    - "rejection and return coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_receipt_volume
+    applies_to: "reference product and all inventory amounts"
+    required_property_ref:
+      name: "Volume of net accepted pit-sump water at the receiving gate"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Use actual liquid volume measured at the gate and matched to acceptance. Sum accepted forward increments less linked returns already counted in those increments. Exclude internal circulation, rejected or misrouted volume, spills, and water remaining within the service boundary. Convert litres to m3 by dividing by 1000."
+  - id: electricity_basis
+    applies_to: "grid electricity"
+    required_property_ref:
+      name: "Active electrical energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve meter readings and account for documented meter multipliers. If the selected energy basis is MJ, use 1 kWh = 3.6 MJ and retain the original kWh."
+  - id: head_duty_basis
+    applies_to: "each pump stage and operating interval"
+    required_property_ref:
+      name: "Total dynamic head and measured flow rate"
+      uuid: ""
+    required_unit: "m; m3/h"
+    rule: "Derive head from the measured suction and discharge states with elevation and velocity corrections where relevant. Record simultaneous flow and pump configuration. Static lift, nameplate flow and operating time alone cannot establish transferred volume or consumed electricity."
+process_map:
+  - id: sump_to_receiver
+    name: "Contract sump-to-receiver pumping"
+    inclusion: "required"
+    inclusion_condition: "Declared electric pumping train and documented managed gate"
+    role: "Capture oversight, intake, pumping stages, energy, maintenance, exceptional runs and handoff in one service process"
+    quantitative_reference: "accepted_dewatering_service, per 1 m3 reference flow"
+process_inventory:
+  - id: sump_to_receiver
+    label: "Contract sump-to-receiver pumping"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Grid electricity supplied to the pumping installation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the grid connection and voltage serving the pumps and dedicated auxiliaries. Meter service electricity including service-related standby and unsuccessful transfer attempts."
+          amount:
+            expression: "Cohort electricity attributable to pumping and dedicated controls divided by accepted receiving volume."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-doe-pumping-sourcebook-2006
+                - ec-pef-method-2021
+            ranges: []
+        - row_id: bearing_grease
+          role: "Bearing maintenance grease"
+          name: "Pump bearing lubricating grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record grease issued and consumed only where the in-scope pump equipment uses grease."
+          amount:
+            expression: "Attributable grease consumed, reconciled to maintenance issues and stock, divided by accepted receiving volume."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-doe-pumping-sourcebook-2006
+            ranges: []
+      waste:
+        - row_id: sump_water_intake
+          role: "Customer mine water entering the circuit"
+          name: "Untreated pit-sump mine water"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Track the accumulated water entering from the declared sump for managed handling. Isolate fresh circuit intake from water returned within the circuit. Where a native linkage would import additional processes, preserve the custody transfer in the site ledger."
+          amount:
+            expression: "Net metered sump intake for the same cohort, including intake used in attempted transfers, divided by accepted receiving volume."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - wa-dwer-koolan-2025
+                - vic-mine-water-guidelines
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_dewatering_service
+          role: "Accepted contract pumping service"
+          name: "Contract electric pit-sump dewatering service"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "The reference quantity is the service corresponding to accepted gate volume. Customer water is a separate physical transfer."
+          amount:
+            expression: "1 m3"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - un-cpc-3-0-86219
+                - wa-dwer-koolan-2025
+            ranges: []
+      waste:
+        - row_id: mine_water_handoff
+          role: "Mine water transferred to the managed gate"
+          name: "Untreated pit-sump mine water"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record the physical transfer to the declared receiver separately from the service. Identify any nonconforming water accepted into a different managed destination as a separate custody transfer with its actual fate."
+          amount:
+            expression: "Net water transferred to the specified receiving interface for the same cohort divided by accepted receiving volume. Reconcile unaccepted transfers separately with their destinations."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - wa-dwer-koolan-2025
+                - vic-mine-water-guidelines
+            ranges: []
+        - row_id: spent_bearing_grease
+          role: "Collected spent bearing grease"
+          name: "Spent pump bearing lubricating grease"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When separately collected, report spent grease passed to a documented waste handler. If mixed with other material, characterize the actual collected stream before creating its native exchange."
+          amount:
+            expression: "Attributable spent grease transferred to waste handling divided by accepted receiving volume."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - us-doe-pumping-sourcebook-2006
+                - ec-pef-method-2021
+            ranges: []
+        - row_id: screened_sediment
+          role: "Captured sediment from service intake screening"
+          name: "Wet mineral sediment captured at the pit-sump pump intake screen"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record mineral sediment physically captured and removed by the service intake screen if present. Sediment collected in later pond or treatment operations belongs to that operation."
+          amount:
+            expression: "Wet mass of removed sediment sent for managed handling divided by accepted receiving volume."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - wa-dwer-koolan-2025
+                - vic-mine-water-guidelines
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_assignment
+    applies_to: "dedicated assets and metered energy"
+    rule: "Attribute directly by service circuit, submeter, job and time. Include time attributable to priming, standby, failed delivery and repeat pumping for the matched cohort. In the integrated mine inventory, replace an existing duplicate pumping estimate with the attributed service burden."
+    source_ids:
+      - us-doe-pumping-sourcebook-2006
+      - ec-pef-method-2021
+  - rule_id: shared_load_assignment
+    applies_to: "shared power or assets"
+    rule: "Subdivide shared equipment using synchronized submeter or logged active power by operating state where available. For inseparable pumping loads, use interval hydraulic work shares only within demonstrated similar drive, efficiency and fluid regimes. Derive work from stage-specific measured volume, dynamic head and applicable density. Assign separately characterized fixed demand by attributable time only if stable demand is evidenced. Close the assigned totals to the common meter and retain unexplained energy as a gap."
+    source_ids:
+      - us-doe-pumping-sourcebook-2006
+      - ec-pef-method-2021
+  - rule_id: no_water_coproduct
+    applies_to: "transferred water and wastes"
+    rule: "Keep the water and residuals as managed physical transfers without co-product allocation or avoided-water credit. A route contracted to produce useful supply water requires a different scope and documented allocation decision."
+    source_ids:
+      - un-cpc-3-0-86219
+      - ec-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: log_transfer
+      process_id: "sump_to_receiver"
+      flow_role: "Volume, custody and acceptance reconciliation"
+      record_type: "Meter, route and receiver records"
+      raw_fields: "Job, line, start/end time, meter ID, direction, beginning and ending counters, resets, calibration, receiver, acceptance and return IDs, diversion or rejection, internal line and tank storage at boundaries"
+      collection_method: "Use suitable calibrated totalizers at intake and receiving gate, or integrate verified metered flow at the receiving gate over intervals. Check valve states and receiver acceptance. Use intake or intermediate stage data for closure rather than as a substitute for receiving evidence."
+      unit: "m3"
+      frequency: "Log each transfer interval and all route, meter or status changes"
+      temporal_coverage: "Complete matched reporting cohort; capture normal, storm, interrupted and rework operation within scope"
+      site_scope: "One sump, pump train and identified gate"
+      aggregation_rule: "Obtain positive net accepted receiving volume V_acc and close the full water balance including other destinations and stock change"
+      quality_evidence: "Meter calibration and clock checks, valve and routing log, signed or electronic receiver acceptance and rework trace"
+    - protocol_id: log_power_duty
+      process_id: "sump_to_receiver"
+      flow_role: "Power and hydraulic duty"
+      record_type: "Active electrical meter and duty records"
+      raw_fields: "Meter ID, start/end energy, multiplier, time, pump stage, line, operating mode, flow, suction/discharge pressure, elevation and applicable fluid density, grid region and voltage"
+      collection_method: "Submeter pump train and dedicated loads. Synchronize with transfer and runtime logs. Measure head and duty by stage, logging normal pumping, standby, starting, blocked lines, diversion and rework."
+      unit: "kWh, m, m3/h"
+      frequency: "Time-aligned intervals covering each operating state and change"
+      temporal_coverage: "Same transfer cohort plus traced enabling operation, including cross-period work allocated once"
+      site_scope: "Declared pump train, controls and shared metered loads"
+      aggregation_rule: "Sum attributable electricity E_cohort and reconcile to shared meter by operating mode"
+      quality_evidence: "Meter verification, counter-reset records, time alignment, reconciliation and operating-point plausibility"
+    - protocol_id: log_quality_release
+      process_id: "sump_to_receiver"
+      flow_role: "Water quality, receipt and incident fate"
+      record_type: "Receiver, sample and incident records"
+      raw_fields: "Receipt time, sample point, sample time and method, required parameters and limits, measured values, acceptance, leak or spill location, actual recipient, estimated or measured quantity, recovered portion and treatment"
+      collection_method: "Sample representative water at the handoff as required by the actual criteria, linking records to route and cohort. Record incidents and diversions with measured or defensibly bounded volumes and analysis."
+      unit: "Parameter-specific; m3; mass of each released substance"
+      frequency: "As required for normal acceptance, with targeted sampling after relevant water changes and incidents"
+      temporal_coverage: "Same cohort, including rejection and resubmission"
+      site_scope: "Receiving gate and any actual release points of the service"
+      aggregation_rule: "Confirm acceptance record for counted volume and disclose each loss, recovery or uncertain fate"
+      quality_evidence: "Calibrated or accredited methods as applicable, sample chain of custody, detection limits and receiver acknowledgement"
+    - protocol_id: log_maintenance
+      process_id: "sump_to_receiver"
+      flow_role: "Materials and contractor residuals"
+      record_type: "Maintenance, stock and transfer records"
+      raw_fields: "Pump or screen ID, intervention, date, grease issued/returned, sediment or grease wet mass, carrier and destination, equipment replacements"
+      collection_method: "Reconcile stock and work orders to actual use, and use measured transferred masses or validated handler records."
+      unit: "kg"
+      frequency: "Each service or waste transfer; opening and closing stock snapshot where relevant"
+      temporal_coverage: "Same cohort or documented attributable maintenance interval"
+      site_scope: "Assigned equipment and documented waste handler"
+      aggregation_rule: "Sum attributable material inputs and each waste separately"
+      quality_evidence: "Asset log, stock reconciliation, weigh records and recipient evidence"
+  calculation_rules:
+    - id: derive_accepted_volume
+      applies_to: "receiving-gate cohort"
+      rule: "V_acc = sum of accepted forward volumes minus linked returns of previously included water. Compute increments from corrected totalizer differences or integrated directional flow. Count final acceptance of a reprocessed volume once and require V_acc > 0. Keep rejected, diverted or unfinished volumes identifiable."
+      inputs:
+        - log_transfer
+        - log_quality_release
+      output: "V_acc in m3"
+      source_ids:
+        - wa-dwer-koolan-2025
+    - id: reconcile_water
+      applies_to: "service circuit"
+      rule: "Compare net external intake with net managed transfers to all destinations, direct and collected losses, and closing less opening water held in pipes or tanks. Show separately measured additions if any. Internal recirculation and intermediate stage flow cancel as internal transfers. Resolve the residual against meter and stock uncertainty; reject unexplained material imbalances."
+      inputs:
+        - log_transfer
+        - log_quality_release
+      output: "Water-balance residual and uncertainty in m3"
+      source_ids:
+        - wa-dwer-koolan-2025
+        - vic-mine-water-guidelines
+    - id: allocate_shared_energy
+      applies_to: "shared pumping where direct records are insufficient"
+      rule: "For eligible shared variable pumping loads, the hydraulic work per duty is the sum of density × gravitational acceleration × volume × dynamic head over matched stages and intervals. Use each duty's share of total hydraulic work only under demonstrated comparable efficiency. Add evidenced separate fixed loads and reconcile to metered total. Hydraulic work is a driver and plausibility check, not a replacement for electrical consumption."
+      inputs:
+        - log_power_duty
+        - log_transfer
+      output: "E_cohort in kWh and shared meter residual"
+      source_ids:
+        - us-doe-pumping-sourcebook-2006
+        - ec-pef-method-2021
+    - id: normalize_operation
+      applies_to: "all site-derived exchanges"
+      rule: "Divide the attributed cohort quantity in its native unit by the same positive V_acc. Sum site quantities first and divide once. Carry traced work and linked corrections between reporting windows only once. Keep numerator charges from rework that enables delivered service and from unsuccessful in-scope operation within the same cohort."
+      inputs:
+        - V_acc
+        - E_cohort
+        - log_transfer
+        - log_quality_release
+        - log_maintenance
+      output: "Each exchange per 1 m3 reference flow"
+      source_ids:
+        - wa-dwer-koolan-2025
+        - us-doe-pumping-sourcebook-2006
+    - id: quantify_release_load
+      applies_to: "actual direct releases within the service gate"
+      rule: "When a sample represents an incident or release interval, multiply its concentration by the matching volume that reached the receiving environment. Track interception before release and recovery after release separately. For mg/L and m3 multiply by 0.001 to obtain kg of that constituent. Preserve the sampling basis, compartment, uncertainty and handling of non-detects."
+      inputs:
+        - log_quality_release
+        - log_transfer
+      output: "kg by identified substance and receiving compartment"
+      source_ids:
+        - wa-dwer-koolan-2025
+        - vic-mine-water-guidelines
+  data_quality_requirements:
+    - id: linked_gate_records
+      applies_to: "volume and cohort"
+      requirement: "Identify matched service jobs, receiver records, meter ranges and route changes. Retain coverage gaps, clock alignment, calibration, measurement uncertainty and handling of estimated quantities."
+      evidence: "Gate and valve mapping, meter file, timing checks, receiver acceptance, rework/return log"
+    - id: distinguish_conditions
+      applies_to: "head, power and receiving water"
+      requirement: "Describe variation in pumping head, duty and receiving criteria across the reporting season. Subdivide routes with different receiver, materially different hydraulic design or incompatible acceptance conditions."
+      evidence: "Duty profile, weather and pit water records, pump diagrams, quality and acceptance records"
+    - id: closure_before_reuse
+      applies_to: "water, power and residuals"
+      requirement: "Close the cohort water and electrical balances against declared, evidence-backed tolerances. Retain excluded periods, unquantified losses, shared-load sensitivity and residual destinations. No transferable range for energy intensity, duty, losses or quality is established for this route."
+      evidence: "Residual and allocation ledgers, sensitivity notes, meter uncertainty and waste transfer receipts"
+validation_rules:
+  - rule_id: validate_gate_and_scope
+    applies_to: "dataset and reference flow"
+    rule: "Reject a missing or incompatible route, mine type, intake or named managed receiver, or a reference that represents mine water or ore rather than a pumping service. Require one 1 m3 reference and evidence tying it to accepted receiving volume."
+    source_ids:
+      - un-cpc-3-0-86219
+      - wa-dwer-koolan-2025
+  - rule_id: validate_volume_closure
+    applies_to: "measurement and transfers"
+    rule: "Reject a nonpositive, reconstructed without direct receiving evidence, or untraceable acceptance denominator. Reconcile returns, retries, bypass, meter reversals or resets, storage and losses. Record incomplete evidence when uncertainty prevents closure or acceptance confirmation."
+    source_ids:
+      - wa-dwer-koolan-2025
+      - vic-mine-water-guidelines
+  - rule_id: validate_power_basis
+    applies_to: "electricity and shared loads"
+    rule: "Require energy and volume for the same cohort. Reconcile metered energy, auxiliary use and attribution, and check for implausible duty, unjustified allocation or duplicated mine power. A nameplate calculation alone cannot meet this rule."
+    source_ids:
+      - us-doe-pumping-sourcebook-2006
+      - ec-pef-method-2021
+  - rule_id: validate_actual_fate
+    applies_to: "quality, residual and elementary exchanges"
+    rule: "Require actual receiver and applicable contractual acceptance evidence. Separate transferred mine water, contractor wastes and actual direct releases. Disclose a missing sample or unquantified incident without assigning a default emission or zero. Check links for double counting of abstraction, treatment or eventual discharge."
+    source_ids:
+      - wa-dwer-koolan-2025
+      - vic-mine-water-guidelines
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset where an independently qualified matched route supports the use"
+  downstream_use: "Attributable mine-support operation in an integrated inventory that places abstraction, receiving treatment and final fate in their corresponding operations"
+  allowed_use: "Single-site route matching for grid-electric contracted sump dewatering at comparable head, staging, on-site controls, water characteristics and receiving conditions"
+  excluded_use: "Default comparison across unmatched heads or destinations; coal or oil and gas sites; direct environmental-discharge routes; water footprint or treatment claims from pump volume alone; mine construction, operations as a whole, remediation and closure"
+  required_metadata: "Reference basis, declaration of service and custody, site, period, sump and receiving gate, pump train, duty and quality conditions, electricity market, allocation, omissions, treatment responsibility"
+  required_quality_disclosure: "Cohort coverage, meter and sampling reliability, seasonal variation, shared-load sensitivity, closure residuals, measured versus estimated values, unquantified losses, dataset and native identity limitations"
+  update_trigger: "Change in sump or pipe stage, material change of head or pump or grid supply, changed receiver or acceptance requirements, materially different seasonal duty, or improved route measurement or inventory coverage"
+data_sources:
+  - id: "un-cpc-3-0-86219"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, printed p. 465. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=465"
+    used_for: "Mine pumping within the wider subclass and distinction from oil and gas support, exploration, geophysics and operation of a mining unit."
+  - id: "wa-dwer-koolan-2025"
+    type: "official_guidance"
+    reference: "Western Australia Department of Water and Environmental Regulation, Koolan Iron Ore Mine and Port Facility, Amendment Report L8148/2006/4, 3 June 2025, printed pp. 1–3 and 20. https://der.wa.gov.au/images/documents/our-work/licences-and-works-approvals/Decisions_/L8148/L8148%20-%20AR%20-%202025.06.04.pdf"
+    used_for: "Observed sump, break-tank and pond routing, flow records and distinction between routine and contingency destinations. Local quantities and discharge conditions apply to that case."
+  - id: "us-doe-pumping-sourcebook-2006"
+    type: "handbook"
+    reference: "U.S. Department of Energy and Hydraulic Institute, Improving Pumping System Performance, second edition, 2006, §§1, 3 and Appendix B. https://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/pump.pdf"
+    used_for: "Flow and dynamic head, electrical power measurement, maintenance, operating-point checks and separation of bypass or recirculation from useful duty."
+  - id: "vic-mine-water-guidelines"
+    type: "official_guidance"
+    reference: "Resources Victoria, Guidelines for the management of water in mines and quarries, §§3–6. https://resources.vic.gov.au/legislation-and-regulations/guidelines-and-codes-of-practice/guidelines-management-of-water-in-mines-and-quarries"
+    used_for: "Mine water balance, receiving waters, storage and treatment distinction, and testing for actual receiving conditions."
+  - id: "ec-pef-method-2021"
+    type: "official_guidance"
+    reference: "European Commission, Recommendation (EU) 2021/2279, Annex I §§4.4–4.6. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
+    used_for: "Inventory coverage, process subdivision, physically supported allocation and disclosure."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:448efce22ea39e0a07d002077205a3edb5765731739fac49e604e07941929e19"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5548"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5548
+          line: 58
+          column: 1
+        end:
+          offset: 9455
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accumulated mine water is present at the designated sump intake of an operating open-pit metal mine under an identified pumping contract |\n| starting_condition_role | Existing customer mine water accepted into the pumping circuit for physical reconciliation; the mine retains ownership and management responsibility |\n| product_classification_scope | One sump-to-managed-receiver electric pumping service within CPC 3.0 86219 |\n| recursive_input_rule | Link compatible grid supply, service consumables and contractor-residual treatment once. Preserve incoming and outgoing customer water in the transfer ledger if linking a native exchange would introduce mine production or downstream operation into the standalone service. |\n| upstream_dataset_requirement | Select utility supply for the declared grid, voltage and period and match actual consumables and contractor-waste destinations. In the integrated mine inventory, retain any attributable abstraction and related water impacts at their originating boundary and model downstream handling at the actual receiver. |\n| disclosure | Declare meter and custody gates, receiver and acceptance criteria, grid and pump duty, included operation and maintenance, direct releases, treatment links, material equipment treatment, coverage and gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| dewatering_gate | contracted service | Include assigned intake screening, pumping and boosting, controls, priming, standby, service cleaning and routine maintenance, internal staging, service-induced retries and receiving checks. End at documented physical acceptance by the managed pond or treatment intake. Subdivide separate treatment, pond operation after receipt, unrelated mine work or direct environmental-discharge routes. | `un-cpc-3-0-86219`, `wa-dwer-koolan-2025`, `us-doe-pumping-sourcebook-2006` |\n| custody_and_water_accounting | customer mine water | Preserve custody and physical water balance. The intake is accumulated mine water at the declared sump; the gate transfer is to another managed operation. Trace any mine-level groundwater or surface-water abstraction, drawdown and final fate to the responsible inventory. Do not infer an elementary withdrawal, consumptive use or an environmental emission from a pump total or managed handoff. | `wa-dwer-koolan-2025`, `vic-mine-water-guidelines` |\n| residues_and_releases | contractor operations | Inventory service-generated wastes by actual material and recipient. Document and quantify direct losses within the service boundary where they occur. For an actual environmental release, identify the receiving compartment and distinct applicable substances or water flows from incident records and representative analyses. Do not treat concentration alone as a mass or copy limits as emitted quantities. Disclose unquantified losses and prevent double counting of released and recovered material. | `wa-dwer-koolan-2025`, `vic-mine-water-guidelines` |\n| supporting_equipment | consumables and assets | Include material service consumables and replacements attributable to the route. Disclose treatment of service pump, controls, and pipe capital under the governing study method; document materiality, lifetime and attributed use when those assets are modelled. Separate pre-existing mine and receiver infrastructure with no attributable service use. | `ec-pef-method-2021` |\n| handoff_evidence | managed receiving interface | Retain the receiver's time, location, route, quality records and acceptance status. An accepted handoff documents the completed contract service. Applicable site approvals and independent environmental release conditions remain separately evidenced by the responsible operator. | `wa-dwer-koolan-2025`, `vic-mine-water-guidelines` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 327
+              line: 9
+              column: 64
+          text: "# Contract electric pit-sump dewatering at open-pit metal mines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5548
+              line: 58
+              column: 1
+            end:
+              offset: 5569
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15996"
+      family: "allocation"
+      span:
+        start:
+          offset: 15996
+          line: 207
+          column: 1
+        end:
+          offset: 17476
+          line: 215
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_assignment | dedicated assets and metered energy | Attribute directly by service circuit, submeter, job and time. Include time attributable to priming, standby, failed delivery and repeat pumping for the matched cohort. In the integrated mine inventory, replace an existing duplicate pumping estimate with the attributed service burden. | `us-doe-pumping-sourcebook-2006`, `ec-pef-method-2021` |\n| shared_load_assignment | shared power or assets | Subdivide shared equipment using synchronized submeter or logged active power by operating state where available. For inseparable pumping loads, use interval hydraulic work shares only within demonstrated similar drive, efficiency and fluid regimes. Derive work from stage-specific measured volume, dynamic head and applicable density. Assign separately characterized fixed demand by attributable time only if stable demand is evidenced. Close the assigned totals to the common meter and retain unexplained energy as a gap. | `us-doe-pumping-sourcebook-2006`, `ec-pef-method-2021` |\n| no_water_coproduct | transferred water and wastes | Keep the water and residuals as managed physical transfers without co-product allocation or avoided-water credit. A route contracted to produce useful supply water requires a different scope and documented allocation decision. | `un-cpc-3-0-86219`, `ec-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 327
+              line: 9
+              column: 64
+          text: "# Contract electric pit-sump dewatering at open-pit metal mines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15996
+              line: 207
+              column: 1
+            end:
+              offset: 16036
+              line: 207
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25976"
+      family: "validation"
+      span:
+        start:
+          offset: 25976
+          line: 246
+          column: 1
+        end:
+          offset: 27619
+          line: 255
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_gate_and_scope | dataset and reference flow | Reject a missing or incompatible route, mine type, intake or named managed receiver, or a reference that represents mine water or ore rather than a pumping service. Require one 1 m3 reference and evidence tying it to accepted receiving volume. | `un-cpc-3-0-86219`, `wa-dwer-koolan-2025` |\n| validate_volume_closure | measurement and transfers | Reject a nonpositive, reconstructed without direct receiving evidence, or untraceable acceptance denominator. Reconcile returns, retries, bypass, meter reversals or resets, storage and losses. Record incomplete evidence when uncertainty prevents closure or acceptance confirmation. | `wa-dwer-koolan-2025`, `vic-mine-water-guidelines` |\n| validate_power_basis | electricity and shared loads | Require energy and volume for the same cohort. Reconcile metered energy, auxiliary use and attribution, and check for implausible duty, unjustified allocation or duplicated mine power. A nameplate calculation alone cannot meet this rule. | `us-doe-pumping-sourcebook-2006`, `ec-pef-method-2021` |\n| validate_actual_fate | quality, residual and elementary exchanges | Require actual receiver and applicable contractual acceptance evidence. Separate transferred mine water, contractor wastes and actual direct releases. Disclose a missing sample or unquantified incident without assigning a default emission or zero. Check links for double counting of abstraction, treatment or eventual discharge. | `wa-dwer-koolan-2025`, `vic-mine-water-guidelines` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 264
+              line: 9
+              column: 1
+            end:
+              offset: 327
+              line: 9
+              column: 64
+          text: "# Contract electric pit-sump dewatering at open-pit metal mines"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25976
+              line: 246
+              column: 1
+            end:
+              offset: 25998
+              line: 246
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "dewatering_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5548"
+      source_span:
+        start:
+          offset: 7026
+          line: 73
+          column: 1
+        end:
+          offset: 7538
+          line: 73
+          column: 513
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "custody_and_water_accounting"
+      identity_kind: "explicit"
+      unit_id: "normative_5548"
+      source_span:
+        start:
+          offset: 7539
+          line: 74
+          column: 1
+        end:
+          offset: 8042
+          line: 74
+          column: 504
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "residues_and_releases"
+      identity_kind: "explicit"
+      unit_id: "normative_5548"
+      source_span:
+        start:
+          offset: 8043
+          line: 75
+          column: 1
+        end:
+          offset: 8645
+          line: 75
+          column: 603
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "supporting_equipment"
+      identity_kind: "explicit"
+      unit_id: "normative_5548"
+      source_span:
+        start:
+          offset: 8646
+          line: 76
+          column: 1
+        end:
+          offset: 9069
+          line: 76
+          column: 424
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "handoff_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_5548"
+      source_span:
+        start:
+          offset: 9070
+          line: 77
+          column: 1
+        end:
+          offset: 9453
+          line: 77
+          column: 384
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_15996"
+      source_span:
+        start:
+          offset: 16109
+          line: 211
+          column: 1
+        end:
+          offset: 16513
+          line: 211
+          column: 405
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_load_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_15996"
+      source_span:
+        start:
+          offset: 16514
+          line: 212
+          column: 1
+        end:
+          offset: 17148
+          line: 212
+          column: 635
+    - pointer: "/allocation_rules/2"
+      rule_id: "no_water_coproduct"
+      identity_kind: "explicit"
+      unit_id: "normative_15996"
+      source_span:
+        start:
+          offset: 17149
+          line: 213
+          column: 1
+        end:
+          offset: 17474
+          line: 213
+          column: 326
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_gate_and_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 26071
+          line: 250
+          column: 1
+        end:
+          offset: 26417
+          line: 250
+          column: 347
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_volume_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 26418
+          line: 251
+          column: 1
+        end:
+          offset: 26810
+          line: 251
+          column: 393
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_power_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 26811
+          line: 252
+          column: 1
+        end:
+          offset: 27163
+          line: 252
+          column: 353
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_actual_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 27164
+          line: 253
+          column: 1
+        end:
+          offset: 27617
+          line: 253
+          column: 454
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5548"
+      source_span:
+        start:
+          offset: 5548
+          line: 58
+          column: 1
+        end:
+          offset: 5569
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5548"
+      source_span:
+        start:
+          offset: 5597
+          line: 62
+          column: 1
+        end:
+          offset: 6953
+          line: 69
+          column: 223
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15996"
+      source_span:
+        start:
+          offset: 15996
+          line: 207
+          column: 1
+        end:
+          offset: 16036
+          line: 207
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 25976
+          line: 246
+          column: 1
+        end:
+          offset: 25998
+          line: 246
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:448efce22ea39e0a07d002077205a3edb5765731739fac49e604e07941929e19"
+  generated_content_sha256: "sha256:459d348adfafb7c128e66db0e7d55e16de3aa2c4299b03e57ac14ed7bb84f3b7"

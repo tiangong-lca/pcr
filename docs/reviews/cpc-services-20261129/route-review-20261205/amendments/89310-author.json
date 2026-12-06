@@ -1,0 +1,77 @@
+{
+  "code": "89310",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "directory": "library/pcrs/business-and-production-services/other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72/iron-and-steel-casting-services",
+  "authorCommit": "ba98faa485778409daeaccf15fac572885fd97bf",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "fileSha256": {
+    "manifest.yaml": "fad1be526e1b7b5819e53cd86a20bb40d6ed4e314aed31a445a0c1fb4b9d80df",
+    "pcr.en-US.md": "bf18efc04908ca7ac5ffbb343ce7ea43e18fc52b227c019eb0b6b351b41f1b7b",
+    "pcr.zh-CN.md": "3f3e1d6238fd26e13b6c108d2dd486056261d62ede61bca4f5f55509bfcff93a",
+    "structured.yaml": "89b9887310b6c9ba3df606ccaae30b4e1f3ce17e6e2969b832bae63f9e63b7bc"
+  },
+  "sources": [
+    {
+      "id": "epa-ap42-natural-gas-combustion",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+      "locator": "AP-42 §1.4.3, §1.4.5 and Tables 1.4-1 and 1.4-2",
+      "judgment": "Identifies natural gas CH4, N2O, NOx, CO and CO2, and shows distinct equipment, load and control categories as well as standard volume factor units. Boiler/furnace factors need source matching and are not assigned by default to a foundry burner."
+    },
+    {
+      "id": "eu-foundries-bat-2024",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202402974#page=46",
+      "locator": "BAT 27 Table 1.9 footnotes 2 and 3, and BAT 12",
+      "judgment": "Shows downstream lost-mould analyte monitoring scope; formaldehyde is relevance-conditioned and phenol BAT-AEL is limited to phenolic binders. That phenol condition is outside this uncored clay-bonded route. No BAT level is used as an inventory factor."
+    },
+    {
+      "id": "epa-iron-foundry-pcs-2012",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101H8DZ.TXT",
+      "locator": "Draft Emission Estimation Protocol §5.3.1 Table 5-3, Green Sand Molds column and Example 5-3",
+      "judgment": "EPA draft identifies phenol and formaldehyde in a distinct green-sand profile, separate from cored/resin conditions. Supports analyte screening only. Actual representative mass evidence is required and published fractions are not used."
+    }
+  ],
+  "projection": {
+    "calculationRules": [
+      "calc_ancillary_gas_balance",
+      "calc_ancillary_gas_release",
+      "calc_green_sand_species"
+    ],
+    "collectionProtocols": [
+      "site_ancillary_gas",
+      "site_green_sand_species"
+    ],
+    "inventoryRows": [
+      "gas_combustion_methane",
+      "gas_combustion_nitrous_oxide",
+      "gas_combustion_nox",
+      "green_sand_formaldehyde",
+      "green_sand_phenol"
+    ]
+  },
+  "evidenceGaps": [
+    "No site list of gas-fired auxiliary devices or active operating modes, fuel grades, reliable burner balance, site factor correspondence, source-specific green-sand measurements, or eligible cohort quantity ranges was supplied.",
+    "Native identity search for all five new emission concepts returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ],
+  "reviewNotes": [
+    "The original uncored clay-bonded green-sand, coreless electric-induction route, custody and first accepted net kg remain. Auxiliary fuel is conditional on actual ancillary operation.",
+    "Table 1.9's phenol limit is phenolic-binder-specific. The separate EPA draft green-sand column establishes relevant analyte screening, and site-specific observations exclusively govern both new organic cards.",
+    "Gas quantities and release use separate accounting bases. Nonburn loss fate and common-outlet overlap are tracked. Existing representative measured CO remains separate from any duplicate combustion add-on."
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "89310-author-check.json",
+    "checkReceiptSha256": "55e22bb262cfc7222200ee2dce29750493f5cf7b75bcdd0e3256aeb66dd19d08",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 58,
+      "performed": 102,
+      "skipped": 0
+    },
+    "warnings": 29,
+    "amountRangeWarnings": 29
+  }
+}

@@ -1,10 +1,1350 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88731"
-  title: "Metal treatment and coating services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.metal-treatment-and-coating-services"
+  classification_refs: "CPC 3.0 Metal treatment and coating services, narrower. See the manifest and canonical mapping for the acceptance decision."
+  covered_products: "Fee batch hot-dip galvanizing of one declared class of new, uncoated, already fabricated ordinary carbon-steel parts continuously owned by the customer, through first conforming handback."
+  excluded_products: "Steelmaking, part fabrication or machining, continuous coatings, other coating methods, standalone pretreatment or stripping, field coating, installation and processor-owned coated goods."
+  representative_product: "Batch hot-dip galvanizing service for one order-defined class of newly fabricated plain carbon-steel brackets."
+  production_route: "At-site custody, integral surface preparation and batch coating burdens, inspection and first conforming handback."
+  market_state: "Separately charged completed coating service with documented acceptance and return of the customer's coated parts at the galvanizer's gate."
+functional_unit:
+  what: "Deliver the ordered batch hot-dip galvanizing service through first conforming handback of the customer's fabricated steel parts."
+  how_much: "Service for 1 kg of net first-accepted coated parts, including the deposited coating and excluding packaging, fixtures and other tare."
+  how_well: "Meet the declared order and revision for the part class, coating and acceptance. Retain the cited applicable standard or agreed criteria, inspection lot, sampling coverage, required measurements such as thickness and coverage where specified, disposition and signed acceptance. [gaa-performance; signum-galvanizing-terms]"
+  how_long_or_cycle: "One matched order and release cohort from site intake to first conforming handback, including attributable attempts and rework within the gate."
+  reference_flow_link: "galvanizing_service"
+system_boundary:
+  rules:
+    - rule_id: b_route
+      applies_to: "batch_galvanizing"
+      rule: "Include attributable onsite handling, integral surface preparation, coating, inspection, return staging to handback, energy, water, consumables, pollution controls and onsite treatment. Record measured site-specific exchanges even when omitted from the example inventory cards, using one exchange per substance or commodity."
+      source_ids:
+        - jrc-ferrous-bref-2022
+    - rule_id: b_title
+      applies_to: "customer property and service"
+      rule: "Verify continuing customer title, physical custody and a separable service fee from the actual order. Link the returned coated parts and the separately delivered service without assigning an additional sale of steel."
+      source_ids:
+        - unsd-cpc3-2025
+        - bhel-galvanizing-2020
+        - signum-galvanizing-terms
+        - erlen-galvanizing-terms
+    - rule_id: b_gate
+      applies_to: "galvanizing_service"
+      rule: "Start at the site's intake and stop for each qualifying item or sublot at its first conforming handback. Require linked inspection clearance, acceptance and return custody. Include attributable failed attempts before acceptance and documented final reject dispositions for closed qualifying orders. Keep later storage, transport, field work, warranty and subsequent use outside. Reserve open work and burdens for documented final disposition."
+      source_ids:
+        - signum-galvanizing-terms
+        - gaa-performance
+    - rule_id: b_outlets
+      applies_to: "site emissions and residuals"
+      rule: "Distinguish internal loops, captured material, offsite waste transfers and actual environmental releases. Place offsite waste treatment beyond the site gate and link its verified route in the broader inventory. Record no on-site discharge only with evidence of the particular pathway and period."
+      source_ids:
+        - jrc-ferrous-bref-2022
+boundary_abstraction:
+  declared_starting_condition: "New fabricated uncoated ordinary carbon-steel parts received at the galvanizer under a fee order with traceable title, custody, item class, net mass and initial state."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "Narrower than metal treatment and coating services, limited to the declared toll workshop batch coating and conforming handback."
+  recursive_input_rule: "Received fabricated steel is an upstream owner material. Internal work in process, attributed rework and onsite recirculation carry their quantities and burdens within the same service. Track any separately purchased service as an identified input only when inside the declared boundary and independently evidenced."
+  upstream_dataset_requirement: "In the linked product model include the owner's documented steel and fabrication burdens, associated losses and inbound transport once, alongside actual utility and consumable supplier burdens and external treatment."
+  disclosure: "State the physical and contract boundaries, included line and support operations, sampling and attribution coverage, opening and closing work in process, owner-material links, and residual outlets."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll batch hot-dip galvanizing service for first-accepted coated steel parts"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "site and line"
+    - "period and cohort keys"
+    - "item class and ordinary carbon-steel grade or documented material designation"
+    - "new uncoated condition"
+    - "commissioned batch coating and separable fee basis"
+    - "customer title and custody"
+    - "acceptance specification and inspection record"
+    - "matched receipt and first conforming handback"
+    - "incoming and coated net masses and their respective states"
+    - "actual tare"
+    - "rejected and reworked disposition"
+    - "stock and WIP"
+    - "utility and release coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use calibrated net mass of the coated, drained and visibly dry parts at first accepted handback. Record the observed weighing state and subtract actual packaging, fixture and other tare. Record segregated accepted sublots separately when a batch is partly accepted."
+  - id: measured_states
+    applies_to: "matched substrate and coated parts"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh uncoated input and coated handback independently for the same keyed parts or physically segregated sublots. Preserve actual receipt and return states, surface contamination where observed, scale identity, gross and tare, and any non-coating mass changes. Treat a gross or incomparable paired difference as unresolved."
+  - id: commercial_basis
+    applies_to: "service billing"
+    required_property_ref:
+      name: "Declared billing basis and measured net mass"
+      uuid: ""
+    required_unit: "kg for the reference"
+    rule: "Preserve quoted, billed, issued-stock and weighed quantities with their original basis. ASI records weighing after galvanizing and negotiated unit prices. Hereford describes a pre-coating quote and a post-coating billed weight. BHEL identifies issued-stock accounting weights for billing. Use direct accepted net weights as the service denominator in each case. [asi-galv-cost-2018; hereford-galv-cost; bhel-galvanizing-2020]"
+  - id: cohort_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Sum unique eligible net first-accepted coated masses to positive Q for the same declared order, part class, line and site. Divide attributable cohort quantities by Q once."
+process_map:
+  - id: batch_galvanizing
+    name: "Toll batch galvanizing and accepted handback"
+    inclusion: "required"
+    inclusion_condition: "Declared workshop line and matched order cohort, with separate evidence for custody, coating, supporting operations, inspection, release and outlets."
+    role: "foreground"
+    quantitative_reference: "galvanizing_service"
+process_inventory:
+  - id: batch_galvanizing
+    label: "Toll batch galvanizing and accepted handback"
+    inputs:
+      product:
+        - row_id: steel_in
+          role: "Uncoated fabricated carbon-steel part"
+          name: "Uncoated fabricated carbon-steel part"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use traced net customer material attributable to the closed cohort. Account for issue, unused return, unaccepted return, losses and stock separately."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-galvanizing-2020
+            ranges: []
+        - row_id: grid_power
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured purchased electricity for the line and attributable support. Reconcile dedicated and shared metering without overlap."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: natural_gas
+          role: "Natural gas at site supply"
+          name: "Natural gas at site supply"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use recorded gas volume and matching reference state and heating value for net attributable external supply. Include evidenced in-gate nonburn losses after returns, retransfers and unconsumed stock. Verify actual combustion separately."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: supplied_water
+          role: "Supplied tap water"
+          name: "Supplied tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record metered withdrawal from the network and allocate shared uses. Track recirculation apart from external make-up. Add separately identified water sources if present."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: zinc_metal
+          role: "Zinc metal ingot"
+          name: "Zinc metal ingot"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile recorded external ingot supply and issues against inventory and bath stock change. Track separately any externally supplied recovered metal and internal returns."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: hydrochloric_acid
+          role: "Aqueous hydrochloric acid"
+          name: "Aqueous hydrochloric acid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If recorded as purchased and consumed, track its as-supplied mass and the documented reporting basis independently of other purchased substances."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: zinc_chloride
+          role: "Zinc chloride"
+          name: "Zinc chloride"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record independently issued zinc chloride only when separately identified by purchasing and issue records. A purchased mixed preparation requires its own specific identity and basis."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: ammonium_chloride
+          role: "Ammonium chloride"
+          name: "Ammonium chloride"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record independently issued ammonium chloride only when separately identified by purchasing and issue records. Avoid duplicate accounting with any purchased preparation."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: wood_pallet
+          role: "Wooden pallet"
+          name: "Wooden pallet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual pallet provision attributable through handback. Record transferred and reusable pallets by issue and actual reuse, excluding pallet tare from the reference."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: galvanizing_service
+          role: "Toll batch hot-dip galvanizing service for first-accepted coated steel parts"
+          name: "Toll batch hot-dip galvanizing service for first-accepted coated steel parts"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only positive net coated mass that has cleared inspection and first accepted handback; the physical custody transfer is a separate row."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - signum-galvanizing-terms
+                - gaa-performance
+            ranges: []
+        - row_id: coated_return
+          role: "Accepted hot-dip galvanized carbon-steel part"
+          name: "Accepted hot-dip galvanized carbon-steel part"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the same accepted mass Q in the custody ledger, including deposited coating. The transfer records the customer property at the gate."
+          amount:
+            expression: "Q / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-galvanizing-2020
+                - signum-galvanizing-terms
+            ranges: []
+        - row_id: uncoated_return
+          role: "Unused uncoated fabricated carbon-steel part"
+          name: "Unused uncoated fabricated carbon-steel part"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual unused returns as customer property and preserve the separate uncoated state."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-galvanizing-2020
+            ranges: []
+        - row_id: coated_reject_return
+          role: "Rejected galvanized carbon-steel part returned to owner"
+          name: "Rejected galvanized carbon-steel part returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual net return mass and ownership records for rejected parts returned as customer property. Exclude this mass from qualifying handback."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - signum-galvanizing-terms
+                - bhel-galvanizing-2020
+            ranges: []
+      waste:
+        - row_id: coated_steel_scrap
+          role: "Discarded galvanized carbon-steel part"
+          name: "Discarded galvanized carbon-steel part"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use measured scrap mass with evidence for coating state, owner authorization and outlet. Record uncoated scrap separately if it occurs."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: zinc_dross
+          role: "Zinc dross from batch galvanizing"
+          name: "Zinc dross from batch galvanizing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track segregated net dross sent offsite and its verified outlet. A documented recovered product requires a separate justified identity and modelling decision."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: zinc_ash
+          role: "Zinc ash skimmings from batch galvanizing"
+          name: "Zinc ash skimmings from batch galvanizing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured skimmings sent offsite separately from dross and onsite stock returns."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: spent_acid
+          role: "Spent hydrochloric pickling liquor"
+          name: "Spent hydrochloric pickling liquor"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where transferred for external treatment or recovery, record actual net liquor mass, measured composition when needed, transport and recipient."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: filter_dust
+          role: "Captured zinc-bearing filter dust"
+          name: "Captured zinc-bearing filter dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track weighed dust removed from onsite controls to its documented outlet. Capture quantities and environmental emissions are different ledger entries."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: water_sludge
+          role: "Galvanizing wastewater treatment sludge"
+          name: "Galvanizing wastewater treatment sludge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Report net sludge mass with its measured condition and destination. Use separate composition data for metal balances."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: effluent_transfer
+          role: "Galvanizing wastewater conveyed for external treatment"
+          name: "Galvanizing wastewater conveyed for external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record actual volume sent offsite for treatment and link receiving treatment evidence. Keep sewer transfers distinct from direct environmental discharge."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+      elementary:
+        - row_id: fossil_co2_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For onsite fossil combustion use matched emitted mass or a documented calculation using actual burned fuel, compatible calorific basis and evidence. Exclude upstream supplier emissions from this direct row."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: heater_fossil_methane_air
+          role: "Fossil methane from actual heater combustion to air"
+          name: "Fossil methane from actual heater combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use matching source measurement or compatible factor for actual fired activity. Track independently verified unburned-gas loss by its actual outlet and composition."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - ipcc-stationary-fuel-2006
+            ranges: []
+        - row_id: heater_nitrous_oxide_air
+          role: "Nitrous oxide from actual heater combustion to air"
+          name: "Nitrous oxide from actual heater combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include only for an evidenced fuel-fired in-gate unit with a matching chemical measurement or applicable factor."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - ipcc-stationary-fuel-2006
+            ranges: []
+        - row_id: heater_carbon_monoxide_air
+          role: "Carbon monoxide from actual heater combustion to air"
+          name: "Carbon monoxide from actual heater combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use matching post-control data or a compatible factor where the actual heater combustion source supports material CO."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+            ranges: []
+        - row_id: heater_nitrogen_oxides_air
+          role: "Heater nitrogen oxides reported as NO₂ to air"
+          name: "Heater nitrogen oxides reported as NO₂ to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material aggregate NOₓ on a verified NO₂-equivalent basis where the actual burner and outlet are supported. Distinguish any separately resolved species and prevent overlap."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+            ranges: []
+        - row_id: hcl_air
+          role: "Hydrogen chloride to air"
+          name: "Hydrogen chloride to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record site-evidenced environmental release from the relevant monitored outlet and explicitly assess unmeasured fugitive coverage."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: dust_air
+          role: "Total particulate matter to air"
+          name: "Total particulate matter to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this row for site monitoring reported as total particulate matter at a documented outlet. Retain the measurement method and add separately measured size classes only when needed, with their distinct identities and reviewed overlap."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: kettle_zinc_particulate_air
+          role: "Zinc in kettle particulate to air, as Zn"
+          name: "Zinc in kettle particulate to air, as Zn"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual identified post-control zinc in discharged kettle or flux particulate. Record mass as Zn and separately verify any named compound and its mass basis."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-hot-dip-galvanizing-study
+            ranges: []
+        - row_id: flux_ammonium_chloride_air
+          role: "Ammonium chloride in flux particulate to air"
+          name: "Ammonium chloride in flux particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual flux or finishing event and final discharge evidence establish ammonium chloride as a measured or otherwise verified particulate compound. Track gas-phase chemistry separately."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-hot-dip-galvanizing-study
+            ranges: []
+        - row_id: zinc_water
+          role: "Zinc to receiving water"
+          name: "Zinc to receiving water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use matched measured zinc fraction and discharged water volume for a documented direct release. For indirect transfer, keep the load as a wastewater characterization and attribute any receiving-water release to treatment once."
+          amount:
+            expression: "Attributed measured or derived cohort amount / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ferrous-bref-2022
+            ranges: []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "batch_galvanizing"
+    rule: "Use subdivision and direct meter, material and job records first. Attribute identifiable setup, idle, failed runs and rework to the causing orders. Keep open material and its attributable burdens with the eventual disposition. Include order-attributable terminal failures in the burdens of an otherwise qualifying closed order. A wholly failed order has zero service output and requires separate disclosure and an explicit study treatment."
+    source_ids:
+      - jrc-ilcd-2010
+  - rule_id: a_shared
+    applies_to: "shared utilities, stocks and controls"
+    rule: "Reconcile shared resources by time window and meter or stock boundary across all served orders and lines. Use an evidenced physical driver suited to the burden, such as observed hours times measured equipment load or documented heating demand. Use processed mass as a driver only after demonstrating it explains the shared burden across the served classes and states. Attribute idle, check sum of shares, and disclose unassigned quantities and sensitivity."
+    source_ids:
+      - jrc-ilcd-2010
+      - jrc-ferrous-bref-2022
+  - rule_id: a_custody
+    applies_to: "customer material"
+    rule: "Treat inbound substrate, returned articles and authorized losses as physical custody or fate records. Keep purchased zinc, consumables and applied-service burdens traceable to the service. In a linked product model count owner upstream fabrication and any attributable losses once. The fee and steel value do not partition environmental burdens."
+    source_ids:
+      - unsd-cpc3-2025
+      - bhel-galvanizing-2020
+      - jrc-ilcd-2010
+  - rule_id: a_recovery
+    applies_to: "zinc residues and scrap"
+    rule: "Track internal return as a closed loop with its stock change and actual attributable burdens. For material crossing the site gate document amount, composition if used, owner, recipient and final known treatment. Treat a demonstrable independently useful output as multifunctional only with evidence of quality, destination and use, and review subdivision or a justified allocation under the study method. A recycling receipt alone gives no substitution or avoided-treatment credit."
+    source_ids:
+      - jrc-ilcd-2010
+      - jrc-ferrous-bref-2022
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "batch_galvanizing"
+      flow_role: "order, title and substrate reconciliation"
+      record_type: "fee order and custody ledger"
+      raw_fields: "Order, accepted part class and grade designation, supplier and owner, lot and trace keys, issued net mass and state, actual gross and tare, stock movement, pricing basis, reject and return keys, WIP and carried burdens"
+      collection_method: "Join signed job terms, the owner's issues and the site intake, inspection and return records by order and part or segregated sublot"
+      unit: "kg, item for reconciliation"
+      frequency: "Each intake, issue, disposition or period close"
+      temporal_coverage: "Receipt through returned or other documented final disposition, including carry-in"
+      site_scope: "At-site receiving, custody and handback"
+      aggregation_rule: "Reconcile all unique custody quantities by key and state. Keep invoice and measured intake and handback mass separately"
+      quality_evidence: "Signed terms, custody tickets, calibrated scale, material journal and disposition records"
+    - protocol_id: cp_acceptance
+      process_id: "batch_galvanizing"
+      flow_role: "inspection, claim resolution and first accepted handback"
+      record_type: "inspection results, weigh and handback record"
+      raw_fields: "Part or sublot IDs, grade and item class, gross and observed tare, scale, coated weighing state, coating specification and revision, required inspection results, sampling coverage, failed attempts, reservations and final accepted time and handback signature"
+      collection_method: "Match weighed coated parts and inspection findings to signed acceptance and handback. Weigh segregated accepted parts if only part of a lot qualifies"
+      unit: "kg, item for checks, inspection-specific units"
+      frequency: "Each eligible handback and related retest"
+      temporal_coverage: "Declared closure window plus earlier attempts attributable to that cohort"
+      site_scope: "Inspection and outbound gate at the galvanizer"
+      aggregation_rule: "Count first eligible accepted coated net mass once for each eligible key. Maintain records for held, rejected and returned-uncoated states"
+      quality_evidence: "Calibration, signed acceptance and return, traceable inspection records and uncertainty"
+    - protocol_id: cp_heater_flux
+      process_id: "batch_galvanizing"
+      flow_role: "Actual heater firing and flux fume"
+      record_type: "Branch meter, unit and job logs, final outlet sampling"
+      raw_fields: "unit and outlet, gas grade, reference state and heating value, net supply and active firing state and interval, nonburn paths and fates, duty and control, wet or dry flux arrangement and actual grade, immersion and finishing events, aerosol or gaseous species, capture and control, exhaust or fugitive volume and compatible sampling basis"
+      collection_method: "Separate actual fuel-fired kettle, drying or auxiliary units from pickling, fluxing, immersion and finishing outlets. Match firing, actual material and control coverage to the relevant job and interval."
+      unit: "kg, reference m3, MJ and kg per pollutant"
+      frequency: "Each relevant operating mode, actual control or release event and interval"
+      temporal_coverage: "Matched cohort including attributable start, stop, upset and rework"
+      site_scope: "In-gate heater, pickle, flux and kettle sources and their actual final outlets"
+      aggregation_rule: "Reconciled supply, actual burn, nonburn fate and nonoverlapping species releases"
+      quality_evidence: "Meter and fuel basis, work and material records, actual control and outlet evidence"
+    - protocol_id: cp_utilities
+      process_id: "batch_galvanizing"
+      flow_role: "energy, water and shared site support"
+      record_type: "utility, fuel and time logs"
+      raw_fields: "Utility type, meter location and opening and closing readings, reading time, period losses and nested meters, measured load, duration, served job keys, gas conditions and heating value, water source, recirculation and stock"
+      collection_method: "Synchronize line, site and branch measurements with the covered workload. Check meter hierarchy, representativeness and time-matched physical drivers"
+      unit: "kWh, MJ, m3, h, kW"
+      frequency: "Each measured interval, job and statement period"
+      temporal_coverage: "Operating, standby and attributable failed and reworked operations of the cohort, including carry-in"
+      site_scope: "Declared line and common site infrastructure within the gate"
+      aggregation_rule: "Attribute direct data first. Distribute shared measured amounts across all causal users, reconcile to source totals and retain unassigned differences"
+      quality_evidence: "Meter map and calibration, invoices, gas basis, operating logs and physical-driver measurements"
+    - protocol_id: cp_materials
+      process_id: "batch_galvanizing"
+      flow_role: "consumables, coating and zinc stock"
+      record_type: "receipts, issues, inventories and material evidence"
+      raw_fields: "Consumable identity, supplier and lot, as-supplied mass and basis, jobs served, opening and closing stock and bath estimates, metallic zinc additions, internal returns, available coating and residue zinc mass fractions and non-coating mass changes"
+      collection_method: "Reconcile deliveries, inventories and issues. Use validated composition data and paired masses where supported. Keep accounting entries separate from internal recirculation"
+      unit: "kg, kg/kg"
+      frequency: "Each delivery, issue, linked work batch and inventory close"
+      temporal_coverage: "Stock and consumption intervals covering the same service and shared users"
+      site_scope: "Consumable stores, line, identifiable onsite circuits and held residue stock"
+      aggregation_rule: "Compute net attributable external use and matched stock changes by material. Track internal returns separately and avoid double counting"
+      quality_evidence: "Supplier and stock records, scale evidence, composition analyses and estimated stock uncertainty"
+    - protocol_id: cp_outlets
+      process_id: "batch_galvanizing"
+      flow_role: "residuals, external treatment and direct releases"
+      record_type: "weigh manifests and air or water monitoring"
+      raw_fields: "Stream identity and physical state, opening and closing held mass, gross and tare, recipient and route, source or outfall, compartment, measurement duration and flow, matched concentration, reference conditions and detection limits, applicable fuel data"
+      collection_method: "Link actual physical movements to manifests and receipts. Match site monitoring or supported estimate to the source and period. Identify captured, direct, indirect, unobserved and absent pathways separately"
+      unit: "kg, m3, mg/m3 or mg/L as recorded, h"
+      frequency: "Each transfer and monitoring interval or reporting period"
+      temporal_coverage: "Complete matched cohort on an evidenced allocation basis"
+      site_scope: "Declared control equipment, stack or fugitive source, sewer connection and actual discharge boundary"
+      aggregation_rule: "Sum attributable net transfers and release mass once by stream and compartment. Keep captured residues separate from releases"
+      quality_evidence: "Weigh tickets, outlet and receiver records, monitoring and laboratory evidence and period linkage"
+  calculation_rules:
+    - id: c_reference
+      applies_to: "galvanizing_service"
+      rule: "For each unique qualifying handback subtract observed tare from measured coated gross mass. Sum first-accepted net masses in the matched closed cohort to Q greater than zero. Failed, pending, repeated or uncoated returns contribute no service output."
+      inputs:
+        - cp_custody
+        - cp_acceptance
+      output: "Positive Q in kg of net accepted coated parts and its constituent keys"
+      source_ids:
+        - signum-galvanizing-terms
+        - bhel-galvanizing-2020
+        - gaa-performance
+    - id: c_substrate
+      applies_to: "substrate custody and coating uptake"
+      rule: "Reconcile unique incoming parts and opening WIP with accepted, held, returned and scrapped dispositions in a custody ledger. Compare paired incoming and outgoing net masses only on matching keys and compatible measurement states. Report their difference as net mass change. Quantify deposited zinc separately from verified composition or a validated balance that accounts for substrate and contamination loss, residual moisture and other mass changes with uncertainties."
+      inputs:
+        - cp_custody
+        - cp_acceptance
+        - cp_materials
+        - cp_outlets
+      output: "Count-based custody closure, matched measured masses, evidence-qualified zinc deposition and unexplained difference"
+      source_ids:
+        - bhel-galvanizing-2020
+        - jrc-ferrous-bref-2022
+    - id: c_zinc
+      applies_to: "zinc balance"
+      rule: "At a common site boundary and period compare external zinc-bearing inputs plus opening zinc stock with zinc in finished, rejected or otherwise returned items, external residue transfers, direct releases and closing stock. Convert stream mass to zinc mass only with traceable composition and basis. Treat internal recovery as an internal movement. Report unresolved terms and the balance difference without forcing closure."
+      inputs:
+        - cp_custody
+        - cp_acceptance
+        - cp_materials
+        - cp_outlets
+      output: "Zinc reconciliation by compartment and stream with uncertainty and gaps"
+      source_ids:
+        - jrc-ferrous-bref-2022
+    - id: c_share
+      applies_to: "attributable utilities, material and outlets"
+      rule: "For each compatible interval add directly traced amounts and each unduplicated shared total multiplied by the target cohort's supported driver share of all users. Reconcile all shares, idle and unattributed amounts to the measured or reconciled source total."
+      inputs:
+        - cp_custody
+        - cp_utilities
+        - cp_materials
+        - cp_outlets
+      output: "Per-stream attributed quantities and closure checks"
+      source_ids:
+        - jrc-ilcd-2010
+    - id: c_heater_firing
+      applies_to: "Actual fuel-fired kettle, dryer and other relevant in-gate units"
+      rule: "Reconcile net external fuel supply, actual burn and nonburn fate. Use burner metering for actual burn only with verified active firing and after reconciling meter-downstream bypass, purge, recovery, returns and other unburned gas paths. Use matched net release measurement or actual burned activity times a species factor compatible with gas grade, equipment, mode, controls and units. Link external fuel and purchased heat once in their respective pathways. Trace unburned gas by actual species and fate."
+      inputs:
+        - cp_heater_flux
+        - cp_utilities
+        - c_share
+      output: "Actual device burn and attributable species releases by source"
+      source_ids:
+        - epa-ap42-natural-gas-combustion-supplement
+        - ipcc-stationary-fuel-2006
+    - id: c_flux_species
+      applies_to: "Actual flux, immersion and finishing fume"
+      rule: "Record actual wet or dry flux, immersion and finishing conditions and match ducted or fugitive final outlets and controls. Use matched species mass, or compatible concentration times discharged volume converted to kg. Without independent chemical evidence retain total chlorides, total PM, captured zinc dust and flux composition as evidence only. Trace measured particulate Zn and any separately resolved compound against their reporting bases and total particle coverage to avoid duplication. Keep kettle fume distinct from fired exhaust and pickling HCl, and use any common monitoring once for its covered sources."
+      inputs:
+        - cp_heater_flux
+        - cp_outlets
+        - c_zinc
+      output: "Attributable fume mass by actual species, phase and outlet"
+      source_ids:
+        - epa-hot-dip-galvanizing-study
+        - jrc-ferrous-bref-2022
+    - id: c_release
+      applies_to: "direct environmental release"
+      rule: "Derive released mass for each monitored substance and matched interval from concentration times measured discharge volume in compatible units. Use representative coverage or a documented site calculation when direct measured mass is unavailable. For fuel factors retain factor scope, heating convention and unit conversion. Keep independently assessed fugitive coverage and detection-limit treatment explicit."
+      inputs:
+        - cp_utilities
+        - cp_outlets
+        - c_heater_firing
+        - c_flux_species
+      output: "Attributable discharge by substance and compartment with coverage and uncertainty"
+      source_ids:
+        - jrc-ferrous-bref-2022
+    - id: c_normalize
+      applies_to: "all inventory rows"
+      rule: "Divide each attributable numerator by Q in kg once, retaining source values and units. Keep the service at 1 kg and return custody at Q divided by Q. Include closed-order reject and rework burdens and exclude open WIP burdens from this cohort until resolved."
+      inputs:
+        - cp_custody
+        - cp_acceptance
+        - cp_utilities
+        - cp_materials
+        - cp_outlets
+        - cp_heater_flux
+        - c_heater_firing
+        - c_flux_species
+      output: "Service inventory and a separately auditable chain of material custody"
+      source_ids:
+        - jrc-ilcd-2010
+  data_quality_requirements:
+    - id: dq_applicability
+      applies_to: "order, title and gate"
+      requirement: "Demonstrate an identifiable fee, retained title, specified part class and site-specific batch coating with contract-conforming handback."
+      evidence: "Executed order, signed custody reconciliation, linked job, inspection and first handback records"
+    - id: dq_mass
+      applies_to: "reference and inventory"
+      requirement: "Require positive mass, actual tare and same-key paired states. Record scale range and calibration, linkage coverage, actual sampling and site-justified uncertainty. Investigate material differences before reporting quantitative claims."
+      evidence: "Scale tickets, order keys, material evidence, inspection reports and uncertainty record"
+    - id: dq_closure
+      applies_to: "cohort, utilities and zinc"
+      requirement: "Retain all in-scope attempts and dispositions, opening and closing stocks, measurement period alignment and shared-user and idle coverage. Explain significant differences and disclose unmatched terms."
+      evidence: "Inventory and WIP journals, utility reconciliation, allocation record, material balances and uncertainty"
+    - id: dq_fate
+      applies_to: "treatment, recovery and emissions"
+      requirement: "Support waste and recovery with destination evidence and emissions with source and period coverage. Distinguish measured, estimated, below detection, evidenced absence and missing. Record material gaps as unresolved."
+      evidence: "Outlet and treatment receipts, source maps, site monitoring, calculation evidence, methods and detection limits"
+validation_rules:
+  - rule_id: v_fit
+    applies_to: "dataset applicability"
+    rule: "Verify the executed fee and customer property, new uncoated fabricated part class, identified batch route and first conforming onsite handback. Stop applicability review if the coating contribution cannot be separated from fabrication, field work or sale of parts."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-2592
+      - bhel-galvanizing-2020
+      - signum-galvanizing-terms
+  - rule_id: v_basis
+    applies_to: "galvanizing_service"
+    rule: "Confirm one fixed 1 kg service reference normalized by positive and unique first-accepted coated net Q. Require mass and tare evidence for the accepted part or segregated sublot. Reject invoice, gross or estimated zinc-adjusted weights as substitutes."
+    source_ids:
+      - asi-galv-cost-2018
+      - hereford-galv-cost
+      - bhel-galvanizing-2020
+  - rule_id: v_reconcile
+    applies_to: "attribution and traceability"
+    rule: "Check common boundaries between the cohort and each allocated source interval. Require closure of custody and shared totals with documented differences and uncertainty. Check that internal returns, WIP, direct releases and separately linked upstream burdens are counted once."
+    source_ids:
+      - jrc-ilcd-2010
+      - jrc-ferrous-bref-2022
+  - rule_id: v_fate
+    applies_to: "emission and residual evidence"
+    rule: "Check that paired weighing differences are not asserted as zinc deposition without supporting evidence and that residue destinations, composition and monitoring coverage justify any quantified releases or recovery treatment. Review all consequential gaps before declaring completeness."
+    source_ids:
+      - jrc-ferrous-bref-2022
+  - rule_id: v_identity
+    applies_to: "native reuse and comparison"
+    rule: "Verify each required native exchange identity and its compatibility before constructing a linked native dataset. Require equivalent part class, acceptance basis, cohort scope, metering, allocation and fate treatment before comparisons."
+    source_ids:
+      - jrc-ilcd-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Use a qualified galvanizing-service dataset as one attributed stage in an owner's coated-part inventory or a study of the same service. Link the actual substrate, transport, later use and end-of-life on their own evidence where required."
+  allowed_use: "An evidenced match of batch route, part class, net accepted coated reference, gate, site and period representativeness, and modelling rules."
+  excluded_use: "Complete coated steel article inventory, steel manufacturing, installation, coating durability claims, other treatment routes and unverified cross-class comparisons."
+  required_metadata: "All reference qualifiers and key links, selected rule versions, records and period coverage, disaggregation and allocation basis, exclusions, compartment boundaries, upstream links and fate."
+  required_quality_disclosure: "Disclose gaps in measurement, balance and monitoring coverage, identities, uncertainty and review topics. The evidence cited here does not establish a numerical consumption, zinc uptake, yield, emission or recovery range on the selected matched net coated and accepted handback basis. Record actual values and preserve the original basis of any external comparators."
+  update_trigger: "Change in contractual title or acceptance, substrate class, route or site, denominator or boundary, utility supply, pollution control, attribution or residue outlet."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 481](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee boundary, metal treatment and coating subclass and adjacent machining exclusion."
+  - id: "unsd-isic4-2592"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4, class 2592](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2592)"
+    used_for: "Independent activity context for metal surface treatment and machining."
+  - id: "erlen-galvanizing-terms"
+    type: "handbook"
+    reference: "[ERLEN, general terms and conditions of the work contract, §§4–7](https://www.erlen.cz/wp-content/uploads/2024/ERLEN_GTC_EN.pdf)"
+    used_for: "Provider terms on supply of workpieces, fee and acceptance."
+  - id: "signum-galvanizing-terms"
+    type: "handbook"
+    reference: "[SIGNUM, terms and conditions for hot dip galvanizing, §§3–6](https://signumcz.com/wp-content/uploads/Terms_and_conditions_for_hot_dip_galvanizing.pdf)"
+    used_for: "Customer material, service fee, billing basis, written handback and acceptance."
+  - id: "bhel-galvanizing-2020"
+    type: "handbook"
+    reference: "[BHEL Ranipet, tender 650002E for annual rate contract, 2020–21, Section V §3](https://www.bhel.com/sites/default/files/arc-galvanizing-2020-21-1601471569.pdf)"
+    used_for: "Buyer-issued material, return, declared accounting weights for billing and documented retention of title."
+  - id: "asi-galv-cost-2018"
+    type: "extension_guidance"
+    reference: "[Australian Steel Institute, Cost factors for hot dip galvanised coatings INGALSM3, 2018](https://www.steel.org.au/resources/elibrary/resources/cost-factors-for-hot-dip-galvanised-coatings-ingal/)"
+    used_for: "Coated weighing and negotiated per-unit pricing context."
+  - id: "hereford-galv-cost"
+    type: "extension_guidance"
+    reference: "[Hereford & Shropshire Galvanizers, How much will my hot dip galvanizing cost?](https://galvanizers.co.uk/faq/how-much-will-my-hot-dip-galvanizing-cost/)"
+    used_for: "Distinction between pre-coating quotation and application of the rate to coated weight."
+  - id: "gaa-performance"
+    type: "extension_guidance"
+    reference: "[Galvanizers Association of Australia, Statement of Performance](https://gaa.com.au/statement-of-performance/)"
+    used_for: "Sample-based inspection and reporting of measured coating thickness when agreed."
+  - id: "jrc-ferrous-bref-2022"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Best Available Techniques Reference Document for the Ferrous Metals Processing Industry, 2022, §§6.2–6.3 and 9.10](https://publications.jrc.ec.europa.eu/repository/handle/JRC131649)"
+    used_for: "Batch route and measured environmental stream categories, consumption and emission coverage, capture, residues and discharge pathways."
+  - id: "epa-hot-dip-galvanizing-study"
+    type: "official_guidance"
+    reference: "[US EPA, Emissions from Hot-Dip Galvanizing Processes, 1976](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94001BY2.TXT), §§1.2, 1.3, 3.2, 4 and 5"
+    used_for: "Fume and control from documented flux, immersion and optional chloride finishing. Actual site and chemically compatible evidence determine species and amounts."
+  - id: "epa-ap42-natural-gas-combustion-supplement"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2"
+    used_for: "Conditional combustion species where actual fuel, equipment, mode and control match."
+  - id: "ipcc-stationary-fuel-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2 Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Equation 2.3"
+    used_for: "Actual burned activity and compatible technology greenhouse gas factors."
+  - id: "jrc-ilcd-2010"
+    type: "official_guidance"
+    reference: "[European Commission JRC, ILCD Handbook, General Guide for Life Cycle Assessment, Detailed Guidance, 2010, §§7.4 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
+    used_for: "LCI system documentation, subdivision and physical allocation, treatment of multifunctionality and evidence quality."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:13e417ef5af5f312d6ec103a55dede49289bf12a9217efd3978ec1dd1b30cabe"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6698"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6698
+          line: 59
+          column: 1
+        end:
+          offset: 9704
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | New fabricated uncoated ordinary carbon-steel parts received at the galvanizer under a fee order with traceable title, custody, item class, net mass and initial state. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower than metal treatment and coating services, limited to the declared toll workshop batch coating and conforming handback. |\n| recursive_input_rule | Received fabricated steel is an upstream owner material. Internal work in process, attributed rework and onsite recirculation carry their quantities and burdens within the same service. Track any separately purchased service as an identified input only when inside the declared boundary and independently evidenced. |\n| upstream_dataset_requirement | In the linked product model include the owner's documented steel and fabrication burdens, associated losses and inbound transport once, alongside actual utility and consumable supplier burdens and external treatment. |\n| disclosure | State the physical and contract boundaries, included line and support operations, sampling and attribution coverage, opening and closing work in process, owner-material links, and residual outlets. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_route | batch_galvanizing | Include attributable onsite handling, integral surface preparation, coating, inspection, return staging to handback, energy, water, consumables, pollution controls and onsite treatment. Record measured site-specific exchanges even when omitted from the example inventory cards, using one exchange per substance or commodity. | jrc-ferrous-bref-2022 |\n| b_title | customer property and service | Verify continuing customer title, physical custody and a separable service fee from the actual order. Link the returned coated parts and the separately delivered service without assigning an additional sale of steel. | unsd-cpc3-2025; bhel-galvanizing-2020; signum-galvanizing-terms; erlen-galvanizing-terms |\n| b_gate | galvanizing_service | Start at the site's intake and stop for each qualifying item or sublot at its first conforming handback. Require linked inspection clearance, acceptance and return custody. Include attributable failed attempts before acceptance and documented final reject dispositions for closed qualifying orders. Keep later storage, transport, field work, warranty and subsequent use outside. Reserve open work and burdens for documented final disposition. | signum-galvanizing-terms; gaa-performance |\n| b_outlets | site emissions and residuals | Distinguish internal loops, captured material, offsite waste transfers and actual environmental releases. Place offsite waste treatment beyond the site gate and link its verified route in the broader inventory. Record no on-site discharge only with evidence of the particular pathway and period. | jrc-ferrous-bref-2022 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 59
+          text: "# Toll batch hot-dip galvanizing of fabricated steel parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6698
+              line: 59
+              column: 1
+            end:
+              offset: 6719
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30275"
+      family: "allocation"
+      span:
+        start:
+          offset: 30275
+          line: 521
+          column: 1
+        end:
+          offset: 32432
+          line: 530
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | batch_galvanizing | Use subdivision and direct meter, material and job records first. Attribute identifiable setup, idle, failed runs and rework to the causing orders. Keep open material and its attributable burdens with the eventual disposition. Include order-attributable terminal failures in the burdens of an otherwise qualifying closed order. A wholly failed order has zero service output and requires separate disclosure and an explicit study treatment. | jrc-ilcd-2010 |\n| a_shared | shared utilities, stocks and controls | Reconcile shared resources by time window and meter or stock boundary across all served orders and lines. Use an evidenced physical driver suited to the burden, such as observed hours times measured equipment load or documented heating demand. Use processed mass as a driver only after demonstrating it explains the shared burden across the served classes and states. Attribute idle, check sum of shares, and disclose unassigned quantities and sensitivity. | jrc-ilcd-2010; jrc-ferrous-bref-2022 |\n| a_custody | customer material | Treat inbound substrate, returned articles and authorized losses as physical custody or fate records. Keep purchased zinc, consumables and applied-service burdens traceable to the service. In a linked product model count owner upstream fabrication and any attributable losses once. The fee and steel value do not partition environmental burdens. | unsd-cpc3-2025; bhel-galvanizing-2020; jrc-ilcd-2010 |\n| a_recovery | zinc residues and scrap | Track internal return as a closed loop with its stock change and actual attributable burdens. For material crossing the site gate document amount, composition if used, owner, recipient and final known treatment. Treat a demonstrable independently useful output as multifunctional only with evidence of quality, destination and use, and review subdivision or a justified allocation under the study method. A recycling receipt alone gives no substitution or avoided-treatment credit. | jrc-ilcd-2010; jrc-ferrous-bref-2022 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 59
+          text: "# Toll batch hot-dip galvanizing of fabricated steel parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30275
+              line: 521
+              column: 1
+            end:
+              offset: 30315
+              line: 521
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_45643"
+      family: "validation"
+      span:
+        start:
+          offset: 45643
+          line: 567
+          column: 1
+        end:
+          offset: 47494
+          line: 577
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_fit | dataset applicability | Verify the executed fee and customer property, new uncoated fabricated part class, identified batch route and first conforming onsite handback. Stop applicability review if the coating contribution cannot be separated from fabrication, field work or sale of parts. | unsd-cpc3-2025; unsd-isic4-2592; bhel-galvanizing-2020; signum-galvanizing-terms |\n| v_basis | galvanizing_service | Confirm one fixed 1 kg service reference normalized by positive and unique first-accepted coated net Q. Require mass and tare evidence for the accepted part or segregated sublot. Reject invoice, gross or estimated zinc-adjusted weights as substitutes. | asi-galv-cost-2018; hereford-galv-cost; bhel-galvanizing-2020 |\n| v_reconcile | attribution and traceability | Check common boundaries between the cohort and each allocated source interval. Require closure of custody and shared totals with documented differences and uncertainty. Check that internal returns, WIP, direct releases and separately linked upstream burdens are counted once. | jrc-ilcd-2010; jrc-ferrous-bref-2022 |\n| v_fate | emission and residual evidence | Check that paired weighing differences are not asserted as zinc deposition without supporting evidence and that residue destinations, composition and monitoring coverage justify any quantified releases or recovery treatment. Review all consequential gaps before declaring completeness. | jrc-ferrous-bref-2022 |\n| v_identity | native reuse and comparison | Verify each required native exchange identity and its compatibility before constructing a linked native dataset. Require equivalent part class, acceptance basis, cohort scope, metering, allocation and fate treatment before comparisons. | jrc-ilcd-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 246
+              line: 9
+              column: 1
+            end:
+              offset: 304
+              line: 9
+              column: 59
+          text: "# Toll batch hot-dip galvanizing of fabricated steel parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 45643
+              line: 567
+              column: 1
+            end:
+              offset: 45665
+              line: 567
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 8077
+          line: 74
+          column: 1
+        end:
+          offset: 8459
+          line: 74
+          column: 383
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_title"
+      identity_kind: "explicit"
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 8460
+          line: 75
+          column: 1
+        end:
+          offset: 8813
+          line: 75
+          column: 354
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 8814
+          line: 76
+          column: 1
+        end:
+          offset: 9335
+          line: 76
+          column: 522
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_outlets"
+      identity_kind: "explicit"
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 9336
+          line: 77
+          column: 1
+        end:
+          offset: 9702
+          line: 77
+          column: 367
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_30275"
+      source_span:
+        start:
+          offset: 30388
+          line: 525
+          column: 1
+        end:
+          offset: 30878
+          line: 525
+          column: 491
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_30275"
+      source_span:
+        start:
+          offset: 30879
+          line: 526
+          column: 1
+        end:
+          offset: 31429
+          line: 526
+          column: 551
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_30275"
+      source_span:
+        start:
+          offset: 31430
+          line: 527
+          column: 1
+        end:
+          offset: 31866
+          line: 527
+          column: 437
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_recovery"
+      identity_kind: "explicit"
+      unit_id: "normative_30275"
+      source_span:
+        start:
+          offset: 31867
+          line: 528
+          column: 1
+        end:
+          offset: 32430
+          line: 528
+          column: 564
+    - pointer: "/validation_rules/0"
+      rule_id: "v_fit"
+      identity_kind: "explicit"
+      unit_id: "normative_45643"
+      source_span:
+        start:
+          offset: 45738
+          line: 571
+          column: 1
+        end:
+          offset: 46121
+          line: 571
+          column: 384
+    - pointer: "/validation_rules/1"
+      rule_id: "v_basis"
+      identity_kind: "explicit"
+      unit_id: "normative_45643"
+      source_span:
+        start:
+          offset: 46122
+          line: 572
+          column: 1
+        end:
+          offset: 46473
+          line: 572
+          column: 352
+    - pointer: "/validation_rules/2"
+      rule_id: "v_reconcile"
+      identity_kind: "explicit"
+      unit_id: "normative_45643"
+      source_span:
+        start:
+          offset: 46474
+          line: 573
+          column: 1
+        end:
+          offset: 46837
+          line: 573
+          column: 364
+    - pointer: "/validation_rules/3"
+      rule_id: "v_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_45643"
+      source_span:
+        start:
+          offset: 46838
+          line: 574
+          column: 1
+        end:
+          offset: 47193
+          line: 574
+          column: 356
+    - pointer: "/validation_rules/4"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_45643"
+      source_span:
+        start:
+          offset: 47194
+          line: 575
+          column: 1
+        end:
+          offset: 47492
+          line: 575
+          column: 299
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 6698
+          line: 59
+          column: 1
+        end:
+          offset: 6719
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6698"
+      source_span:
+        start:
+          offset: 6747
+          line: 63
+          column: 1
+        end:
+          offset: 8004
+          line: 70
+          column: 215
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30275"
+      source_span:
+        start:
+          offset: 30275
+          line: 521
+          column: 1
+        end:
+          offset: 30315
+          line: 521
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_45643"
+      source_span:
+        start:
+          offset: 45643
+          line: 567
+          column: 1
+        end:
+          offset: 45665
+          line: 567
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:13e417ef5af5f312d6ec103a55dede49289bf12a9217efd3978ec1dd1b30cabe"
+  generated_content_sha256: "sha256:44b1412c14a68a9f667d2e7d59156f795a8448c50dd6439acd6edd31f3b52e86"

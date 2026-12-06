@@ -1,10 +1,870 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88140"
-  title: "Vegetable and animal oil and fat manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.vegetable-and-animal-oil-and-fat-manufacturing-services"
+  classification_refs: "CPC 3.0 88140. This customer-owned rapeseed route is narrower than the vegetable and animal oil and fat manufacturing services subclass. See the canonical mapping for the decision record."
+  covered_products: "Fee-based screw pressing and coarse filtration of prepared customer-owned food-grade rapeseed to accepted bulk unrefined oil"
+  excluded_products: "Own-account oil goods, other feedstocks, separate market preparation, solvent extraction, refining, and bottling"
+  representative_product: "Completed contract conversion measured by bulk unrefined rapeseed oil accepted under customer title"
+  production_route: "Prepared seed intake, mechanical screw pressing, primary coarse filtration, segregated holding, and bulk release"
+  market_state: "Unrefined filtered oil at first signed bulk release, with separate cake and residue records"
+functional_unit:
+  what: "Completed toll mechanical pressing and coarse filtration of customer-owned food-grade rapeseed"
+  how_much: "Service for 1 kg net accepted bulk unrefined rapeseed oil at measured release moisture"
+  how_well: "Meet one declared food-grade contract specification with traceable oil moisture and coarse filtration acceptance results, such as insoluble matter where specified"
+  how_long_or_cycle: "One matched work order and lot or segregated campaign from intake through the first accepted bulk release, including attributable handling before that release"
+  reference_flow_link: "rapeseed_pressing_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_toll_title
+      applies_to: "Contract and customer material"
+      rule: "Verify title and separately identified service fee against contract and release records. Keep customer seed and useful oil/cake quantities in the custody balance. If the dataset keeps customer material in an accompanying ledger, preserve the physical quantities there and keep customer seed production in the customer's material chain."
+      source_ids:
+        - unsd-cpc3-manufacturing-services-2025
+        - eu-pef-method-2021
+    - rule_id: boundary_press_filter
+      applies_to: "Route and release"
+      rule: "Include attributable intake handling, segregation, screw pressing, crude oil transfer, declared coarse filtration, bulk holding and loading, associated cleaning, and eligible start-up, run-out and rework. Close the service with a positive signed release of the declared unrefined oil. Track all cake and residues through their custody or treatment interfaces regardless of the oil acceptance date."
+      source_ids:
+        - jrc-fdm-bref-2019
+        - iveagh-rapeseed-oil-spec
+    - rule_id: boundary_waste
+      applies_to: "Residue and treatment interfaces"
+      rule: "Preserve separate transfers of useful cake, discarded cake, rejected oil and collected filtration solids. Locate treatment physically and document who links it. Where observed, show site treatment inputs and outputs separately from external treatment transfers. Record direct elementary releases at the environment interface only."
+      source_ids:
+        - jrc-fdm-bref-2019
+        - eu-pef-method-2021
+boundary_abstraction:
+  declared_starting_condition: "Accepted prepared, cleaned and dried food-grade rapeseed under customer title, at intake before pressing"
+  starting_condition_role: "Measured physical custody input; seed cultivation, upstream preparation and upstream transport remain in the customer's material chain"
+  product_classification_scope: "Fee-based transformation into unrefined filtered bulk oil; oil and cake are separately tracked customer material transfers"
+  recursive_input_rule: "Cancel internal pressed-oil transfers, recirculation and rework on consolidation; link this conversion service once in the downstream material model"
+  upstream_dataset_requirement: "Link actual utilities, in-scope consumables and assigned treatment once at their interfaces; reconcile responsibility for seed supply and treatment with the customer and receiver"
+  disclosure: "State contract scope, title, site, line, period, intake and release gates, mass and moisture records, cake and residue destinations, treatment responsibility and shared-load drivers"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll mechanical pressing and coarse filtration service for rapeseed oil"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - customer_title
+    - fee_scope
+    - prepared_seed_grade
+    - press_filter_route
+    - oil_acceptance_spec
+    - net_release_moisture
+    - release_gate
+    - matched_lot_period
+    - cake_fate
+    - residue_treatment_responsibility
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_release
+    applies_to: "Service reference and released oil"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Measure gross release mass and actual vessel tare with calibrated equipment. Count each accepted release once, including only the accepted fraction of a split lot. Exclude rejected oil, rework still in process and oil held in stock from the denominator."
+  - id: measure_moisture
+    applies_to: "Seed, released oil, press cake and relevant seed/oil residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg; wet-basis mass fraction"
+    rule: "Pair each as-weighed net mass W with a representative moisture fraction w for its actual condition and lot. Report dry mass as W × (1 − w) for reconciliation. Retain wet as-released oil mass for the reference."
+  - id: measure_electricity
+    applies_to: "Electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "kWh; MJ"
+    rule: "Retain original meter units and convert 1 kWh = 3.6 MJ if needed."
+  - id: measure_liquids
+    applies_to: "Applicable cleaning water or effluent"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg; m3"
+    rule: "Where a mass balance requires it, convert liquid volume to mass using supported density under the measured conditions. Preserve the original quantity, density source and unit conversion."
+process_map:
+  - id: intake_press
+    name: "Intake and mechanical screw pressing"
+    inclusion: "required"
+    inclusion_condition: "Every eligible lot"
+    role: "Seed custody, pressing and cake separation"
+    quantitative_reference: "kg net seed and separately measured crude oil and cake at separation"
+  - id: filter_release
+    name: "Coarse filtration and accepted bulk release"
+    inclusion: "required"
+    inclusion_condition: "Every eligible release"
+    role: "Filtration, holding, quality acceptance and bulk handover"
+    quantitative_reference: "1 kg reference flow"
+  - id: line_support
+    name: "Line utilities, cleaning and residual routing"
+    inclusion: "required"
+    inclusion_condition: "Actual attributable operation, cleaning and residual handling"
+    role: "Meter attribution and treatment interface"
+    quantitative_reference: "Exchanges per 1 kg reference flow"
+process_inventory:
+  - id: intake_press
+    label: "Intake and mechanical screw pressing"
+    inputs:
+      product:
+        - row_id: prepared_rapeseed_in
+          role: "Prepared food-grade rapeseed"
+          name: "Prepared food-grade rapeseed"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh and sample accepted seed before conversion and keep the customer's supply and transport links with the material chain."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iveagh-rapeseed-oil-spec
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unchanged_rapeseed_return
+          role: "Returned unpressed rapeseed"
+          name: "Returned unpressed rapeseed"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net unchanged seed returned to the customer once when a signed receipt confirms its identity, condition and handover."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iveagh-rapeseed-oil-spec
+            ranges: []
+        - row_id: useful_press_cake_out
+          role: "Rapeseed press cake for verified use"
+          name: "Rapeseed press cake for verified use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net cake transferred under customer title with evidence of actual function and receiver acceptance. Keep unresolved fate in the ledger pending evidence."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        - row_id: discarded_press_cake_out
+          role: "Discarded rapeseed press cake"
+          name: "Discarded rapeseed press cake"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately when cake is directed to treatment and retain net mass, moisture, recipient and destination. Keep this mass outside the useful-cake transfer."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        []
+  - id: filter_release
+    label: "Coarse filtration and accepted bulk release"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: rapeseed_pressing_service_out
+          role: "Toll mechanical pressing and coarse filtration service for rapeseed oil"
+          name: "Toll mechanical pressing and coarse filtration service for rapeseed oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Declare the completed service against the unique accepted bulk oil release under the fee-based work order."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-manufacturing-services-2025
+            ranges: []
+        - row_id: unrefined_rapeseed_oil_custody_out
+          role: "Bulk unrefined filtered rapeseed oil"
+          name: "Bulk unrefined filtered rapeseed oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record measured net accepted oil and its release moisture as a customer custody transfer distinct from the service reference."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iveagh-rapeseed-oil-spec
+            ranges: []
+      waste:
+        - row_id: discarded_rapeseed_oil_out
+          role: "Discarded rejected rapeseed oil"
+          name: "Discarded rejected rapeseed oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure rejected oil sent to treatment. Internal rework remains in the process ledger and eligible material enters the reference only on its first accepted release."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: rapeseed_filter_solids_out
+          role: "Oily rapeseed filtration solids"
+          name: "Oily rapeseed filtration solids"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh separated filter solids sent to treatment. If solids are collected with another stream, represent the observed combined treatment stream once and keep internal capture records."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iveagh-rapeseed-oil-spec
+            ranges: []
+      elementary:
+        []
+  - id: line_support
+    label: "Line utilities, cleaning and residual routing"
+    inputs:
+      product:
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use measured or causally attributed supply for the covered press, filter line, pumps, holding, and their supporting equipment. Identify the actual electricity supply and keep alternative sources separate."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: supplied_cleaning_water_in
+          role: "Supplied potable water for equipment cleaning"
+          name: "Supplied potable water for equipment cleaning"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record metered potable supply only when the actual sanitation route draws it. Keep internal recirculation in the cleaning ledger."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: external_cleaning_wastewater_out
+          role: "Rapeseed line cleaning wastewater sent to external treatment"
+          name: "Rapeseed line cleaning wastewater sent to external treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only where wastewater is sent to external treatment. Preserve measured amount and paired pollutant samples where relevant. Distinguish actual site discharges and the receiver's emissions."
+          amount:
+            expression: "Attributable measured amount per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_order
+    applies_to: "Single fee-based service"
+    rule: "Include all attributable operations once within the one service ordered, including required cake segregation and handling before custody release. Use the fee to identify the service. Keep separate physical oil and cake transfers in the custody ledger and exclude automatic avoided-product, avoided-fertiliser or avoided-treatment credits."
+    source_ids:
+      - unsd-cpc3-manufacturing-services-2025
+      - eu-pef-method-2021
+  - rule_id: allocate_shared_load
+    applies_to: "Shared electrical, cleaning and handling loads"
+    rule: "Subdivide using the actual line, device or meter interval first. For unmetered shared electricity use measured operating power by state and matched occupied time when representative; for shared cleaning use actual task time and measured resource use where supported. Reconcile allocated and unassigned loads against the matching parent meter or supply record."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - eu-pef-method-2021
+  - rule_id: allocate_joint_products
+    applies_to: "Separate customer oil and useful cake models"
+    rule: "Verify the cake's accepted function, recipient and use. Assign oil-only filtration and cake-only handling directly. If joint pressing remains and both outputs supply a verified function, document the causal relationship for each joint load and evidence for the proxy. Test a dry-mass split only where it reasonably represents that load, report sensitivity, and route unresolved allocation to review. Exclude discarded material from the co-product allocation denominator. Link either the combined service once before customer allocation or the documented assigned shares once."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - iveagh-rapeseed-oil-spec
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: record_seed_intake
+      process_id: "intake_press"
+      flow_role: "Seed intake and unchanged returns"
+      record_type: "Contract, scale tickets and intake sample"
+      raw_fields: "Work order, customer title, fee, seed grade, lot, gross, tare, wet-basis moisture, acceptance and return status"
+      collection_method: "Verify custody and acceptance, weigh at intake and return, and associate representative samples with the material's actual condition"
+      unit: "kg; wet-basis mass fraction"
+      frequency: "Each feed receipt or return"
+      temporal_coverage: "From first accepted intake to the closing stocktake"
+      site_scope: "Intake scales and segregated seed storage"
+      aggregation_rule: "Sum unique linked net movements by stream and retain opening and closing stocks"
+      quality_evidence: "Signed intake and return records, scale calibration, sample identity"
+    - protocol_id: record_cake_fate
+      process_id: "intake_press"
+      flow_role: "Cake at separation and handover"
+      record_type: "Batch weighings, moisture tests, receiver evidence"
+      raw_fields: "Lot, net cake mass, moisture, storage changes, receiver, acceptance, actual use or treatment, receipt date"
+      collection_method: "Weigh and sample at declared points; reconcile the difference between separation and custody release or treatment against cake holding"
+      unit: "kg; wet-basis mass fraction"
+      frequency: "Each pressed lot and external transfer"
+      temporal_coverage: "From cake separation to verified handover or treatment"
+      site_scope: "Press discharge, cake storage and documented receiver interface"
+      aggregation_rule: "Sum unique transfers by use, discard and pending stock; reconcile with production quantities"
+      quality_evidence: "Representative moisture sample, scale check, receipt specifying use or treatment"
+    - protocol_id: record_oil_release
+      process_id: "filter_release"
+      flow_role: "Filtered oil, release and rework"
+      record_type: "Bulk weigh tickets, tank log, acceptance test and sign-off"
+      raw_fields: "Work order, input and split lot IDs, tank ID, crude oil movements, release ID and time, gross, vessel tare, oil moisture, test method and result, held/rejected/reworked status"
+      collection_method: "Match gross and tare at the gate and pair each release with site tests; reconcile split quantities and returns from rework against preceding held stock"
+      unit: "kg; wet-basis mass fraction; contract test units"
+      frequency: "Each custody release or stock movement"
+      temporal_coverage: "From pressing through first accepted bulk release and matched stock cutoff"
+      site_scope: "Filter line, bulk tanks and calibrated gate scale"
+      aggregation_rule: "Sum accepted net weights once by unique release ID and retain other material movements separately"
+      quality_evidence: "Traceable sample, signed release, tare and calibration, matched tank ledger"
+    - protocol_id: record_residue_fate
+      process_id: "filter_release"
+      flow_role: "Oil rejected to treatment and collected filter solids"
+      record_type: "Waste tickets, residual weighings and branch records"
+      raw_fields: "Stream identity, lot, net mass, moisture or solids when material, accumulation, rework and destination, receipt and treatment responsibility"
+      collection_method: "Weigh separately at capture and transfer; record any documented return to process, and match each external quantity to receiver evidence"
+      unit: "kg; wet-basis mass fraction where applicable"
+      frequency: "Each residue generation record and transfer"
+      temporal_coverage: "During matched production, cleanout and disposition"
+      site_scope: "Filter, bulk holding and segregated waste points"
+      aggregation_rule: "Distinguish internal recovery from outgoing treatment and reconcile stock movements"
+      quality_evidence: "Calibrated records, destination receipt, distinct stream IDs and waste responsibilities"
+    - protocol_id: record_power
+      process_id: "line_support"
+      flow_role: "Line electricity and shared loads"
+      record_type: "Meter, device power and operating log"
+      raw_fields: "Meter ID and hierarchy, endpoints, supply mix, customers and equipment, measured power, loaded and idle hours, setup, cleanout and rework times"
+      collection_method: "Prefer dedicated meter deltas; otherwise integrate measured state-specific power over matched intervals and reconcile with the upstream meter"
+      unit: "kWh; MJ; kW; h"
+      frequency: "Meter interval or matched operational state"
+      temporal_coverage: "Same production period plus attributable start-up, standby, cleanout and rework"
+      site_scope: "Press, filter, pumps, holdings, handling and shared loads serving them"
+      aggregation_rule: "Sum dedicated energy and evidence-based shared shares, with unexplained remainder disclosed"
+      quality_evidence: "Calibrated meter or load logging, synchronized clocks and signed shared-load reconciliation"
+    - protocol_id: record_cleaning
+      process_id: "line_support"
+      flow_role: "Actual sanitation and wastewater routing"
+      record_type: "Cleaning job sheet, water or effluent meter and receiver receipt"
+      raw_fields: "Route and cleaning task, lot or interval, actual consumable identities, water and effluent readings, density if needed, matched sample concentrations when used, disposal interface"
+      collection_method: "Verify dry-only or wet activity from job logs; measure used amounts and discharge volumes and pair representative effluent samples and flow intervals when modelling pollutant loads"
+      unit: "kg; m3; concentration units as sampled"
+      frequency: "Each relevant cleaning task, matched discharge interval or transfer"
+      temporal_coverage: "Production and chargeable sanitation and treatment periods"
+      site_scope: "In-scope equipment and actual wastewater discharge or transfer points"
+      aggregation_rule: "Sum net supplied inputs and distinct discharges; keep recirculation internal and record material changes in stocks"
+      quality_evidence: "Meter calibration, task log, representative paired samples and receiver or discharge evidence"
+  calculation_rules:
+    - id: calc_accepted_net
+      applies_to: "Matched service denominator"
+      rule: "M = sum of gross less actual tare for each unique eligible accepted release. Require M > 0. Keep all attributable burdens for the matched cohort, including aborts and rework. Keep open lots and unexplained stock separate pending reconciliation."
+      inputs:
+        - "Release IDs and acceptance flags"
+        - "gross and tare"
+        - "cohort boundary and stock records"
+      output: "M in kg of accepted oil at its measured moisture; each kg of M corresponds to 1 kg of the service reference"
+      source_ids:
+        - iveagh-rapeseed-oil-spec
+        - eu-pef-method-2021
+    - id: calc_mass_reconcile
+      applies_to: "Seed-derived material and moisture"
+      rule: "Calculate D = W × (1 − w) for each applicable stream. Reconcile net incoming seed and opening stocks against net accepted oil, all actual cake and residue exits, unchanged seed returns, measured losses and closing stocks on as-weighed and dry bases. Track added cleaning water and sanitation losses in the water balance and separate seed-derived material in effluent where material. Carry unexplained residuals for investigation with the measurement uncertainty."
+      inputs:
+        - "Measured net weights W"
+        - "moisture w"
+        - "stock changes and measured losses by stream"
+        - "cleaning ledger when applicable"
+      output: "Wet and dry reconciliation gaps and measured yields for the matched cohort"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - iveagh-rapeseed-oil-spec
+        - eu-pef-method-2021
+    - id: calc_normalized_load
+      applies_to: "Shared loads and inventory intensity"
+      rule: "For a supported driver d, multiply the shared meter quantity by the order's driver value divided by the sum of all served orders' driver values. Apply only within the measured period and keep dedicated load separate. Divide attributable external exchange Q by M. For electricity use 3.6 MJ/kWh where needed. For a measured pollutant load, pair each concentration and matched volume on compatible units before summing."
+      inputs:
+        - "Measured Q"
+        - "interval meter readings"
+        - "measured loads and occupied duration or other causal driver"
+        - M
+        - "optional sampled concentration and matched discharge volume"
+      output: "Quantity per reference kg and reconciled total, assigned portions and unassigned residual"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - eu-pef-method-2021
+  data_quality_requirements:
+    - id: quality_cohort
+      applies_to: "Title, scale and release gate"
+      requirement: "Join record keys across intake, stock, rework, cake, residues, utilities and accepted oil. Record actual contract grade checks, calibrated tare and measured oil moisture. Quantify missing coverage and avoid extrapolating a partial or mixed lot without a justified review."
+      evidence: "Work order and fee, lot genealogy, dated scale and sampling records and signed acceptance"
+    - id: quality_mass_fate
+      applies_to: "Mass basis, rework and disposition"
+      requirement: "Measure actual seed, oil and cake moisture on representative samples. Declare reconciliation tolerance from instrument, sampling and stock uncertainty. Investigate out-of-tolerance gaps, incomplete fates and stock; missing values require disclosure and review."
+      evidence: "Calibrations, sample chain, mass balances, lot histories and recipient or treatment receipts"
+    - id: quality_loads
+      applies_to: "Load sharing and functional cake"
+      requirement: "Demonstrate that the measured driver tracks the actual load and period. Report unassigned load, cake function evidence, allocation assumptions and sensitivity. Keep each unresolved exchange identity visible until verified."
+      evidence: "Utility reconciliation, device traces, evidence of actual cake use or treatment, allocation record and flow-identity register"
+validation_rules:
+  - rule_id: validate_service
+    applies_to: "Scope and quantitative reference"
+    rule: "Require the fee-based screw pressing and filtration route, eligible prepared customer seed, retained customer title, unique accepted bulk release, positive net accepted kg, recorded oil moisture and signed grade acceptance. Ensure separately tracked material transfers contribute no extra service reference."
+    source_ids:
+      - unsd-cpc3-manufacturing-services-2025
+      - iveagh-rapeseed-oil-spec
+  - rule_id: validate_balance
+    applies_to: "Materials, dispositions and rework"
+    rule: "Reconcile the same cohort on wet and dry bases, and check tare, moisture, stocks, lot splits, and actual measured losses. Verify distinct cake function or treatment evidence and trace each residue to its receiver or processing fate. Reworked oil may contribute to M only at its unique accepted release. Refer unsupported mass-balance adjustments or unresolved fates to review."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - iveagh-rapeseed-oil-spec
+      - eu-pef-method-2021
+  - rule_id: validate_links_loads
+    applies_to: "Causality and boundary links"
+    rule: "Reconcile direct and shared quantities and the period used for M. Check that seed supply, conversion, waste treatment and elementary discharges are each represented at their assigned interfaces once. Verify the basis and identity of each native link before claiming native dataset completeness. Accept a zero only with evidence of absence or a measured zero."
+    source_ids:
+      - jrc-fdm-bref-2019
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for eligible toll conversion after evidence review"
+  downstream_use: "Link conversion once per measured kg of accepted filtered unrefined oil and account for seed supply and treatment once at their assigned interfaces"
+  allowed_use: "The same fee and custody structure, prepared food-grade rapeseed, comparable screw-press and coarse-filter route, oil grade and release basis, with site-specific resources and cake fate"
+  excluded_use: "Merchant or cradle-to-gate oil, separately contracted seed preparation, different feedstocks, solvent extraction, refining, packaged oil, and inferred uses of press cake"
+  required_metadata: "Reference qualifiers, lot and meter periods, scales and moisture bases, gate and product state, cake and residue dispositions, allocation drivers and upstream or treatment responsibility"
+  required_quality_disclosure: "Sample and meter coverage, stock and reconciliation gaps, uncertainty, allocation sensitivity, and unresolved native identities and quantities"
+  update_trigger: "Change in title, fee or gate, feedstock or release specification, pressing or filtration route, utilities, records, actual cake or residue destination, or allocation basis"
+data_sources:
+  - id: "unsd-cpc3-manufacturing-services-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 462, 473–474](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 ownership and fee test, subclass 88140, and separate post-harvest market preparation under 86111"
+  - id: "jrc-fdm-bref-2019"
+    type: "official_guidance"
+    reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, §11.2.1 and adjacent §11.2.2](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf)"
+    used_for: "Pressed oil and cake separation, distinction from solvent extraction and refining, and site evidence context"
+  - id: "iveagh-rapeseed-oil-spec"
+    type: "official_guidance"
+    reference: "[Iveagh Oils, Iveagh Rapeseed Oil product specification, §§3.4–3.5](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/902584/iveagh-rapeseed-oil-spec.pdf)"
+    used_for: "Primary production example of segregated lots, screw pressing, cake separation, primary filtration and bulk holding before bottling; technical route evidence"
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1–3.2.2 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Reference, boundary and multifunctionality principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:83ef3c26861aecc367b25b34e1a319119633e402fac3dbf47ce21c85cee05f70"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6182"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6182
+          line: 62
+          column: 1
+        end:
+          offset: 8779
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted prepared, cleaned and dried food-grade rapeseed under customer title, at intake before pressing |\n| starting_condition_role | Measured physical custody input; seed cultivation, upstream preparation and upstream transport remain in the customer's material chain |\n| product_classification_scope | Fee-based transformation into unrefined filtered bulk oil; oil and cake are separately tracked customer material transfers |\n| recursive_input_rule | Cancel internal pressed-oil transfers, recirculation and rework on consolidation; link this conversion service once in the downstream material model |\n| upstream_dataset_requirement | Link actual utilities, in-scope consumables and assigned treatment once at their interfaces; reconcile responsibility for seed supply and treatment with the customer and receiver |\n| disclosure | State contract scope, title, site, line, period, intake and release gates, mass and moisture records, cake and residue destinations, treatment responsibility and shared-load drivers |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_toll_title` | Contract and customer material | Verify title and separately identified service fee against contract and release records. Keep customer seed and useful oil/cake quantities in the custody balance. If the dataset keeps customer material in an accompanying ledger, preserve the physical quantities there and keep customer seed production in the customer's material chain. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n| `boundary_press_filter` | Route and release | Include attributable intake handling, segregation, screw pressing, crude oil transfer, declared coarse filtration, bulk holding and loading, associated cleaning, and eligible start-up, run-out and rework. Close the service with a positive signed release of the declared unrefined oil. Track all cake and residues through their custody or treatment interfaces regardless of the oil acceptance date. | `jrc-fdm-bref-2019`; `iveagh-rapeseed-oil-spec` |\n| `boundary_waste` | Residue and treatment interfaces | Preserve separate transfers of useful cake, discarded cake, rejected oil and collected filtration solids. Locate treatment physically and document who links it. Where observed, show site treatment inputs and outputs separately from external treatment transfers. Record direct elementary releases at the environment interface only. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 65
+          text: "# Toll mechanical pressing and coarse filtration of rapeseed oil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6182
+              line: 62
+              column: 1
+            end:
+              offset: 6203
+              line: 62
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17731"
+      family: "allocation"
+      span:
+        start:
+          offset: 17731
+          line: 277
+          column: 1
+        end:
+          offset: 19507
+          line: 285
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_order` | Single fee-based service | Include all attributable operations once within the one service ordered, including required cake segregation and handling before custody release. Use the fee to identify the service. Keep separate physical oil and cake transfers in the custody ledger and exclude automatic avoided-product, avoided-fertiliser or avoided-treatment credits. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n| `allocate_shared_load` | Shared electrical, cleaning and handling loads | Subdivide using the actual line, device or meter interval first. For unmetered shared electricity use measured operating power by state and matched occupied time when representative; for shared cleaning use actual task time and measured resource use where supported. Reconcile allocated and unassigned loads against the matching parent meter or supply record. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `allocate_joint_products` | Separate customer oil and useful cake models | Verify the cake's accepted function, recipient and use. Assign oil-only filtration and cake-only handling directly. If joint pressing remains and both outputs supply a verified function, document the causal relationship for each joint load and evidence for the proxy. Test a dry-mass split only where it reasonably represents that load, report sensitivity, and route unresolved allocation to review. Exclude discarded material from the co-product allocation denominator. Link either the combined service once before customer allocation or the documented assigned shares once. | `jrc-fdm-bref-2019`; `iveagh-rapeseed-oil-spec`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 65
+          text: "# Toll mechanical pressing and coarse filtration of rapeseed oil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17731
+              line: 277
+              column: 1
+            end:
+              offset: 17771
+              line: 277
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28543"
+      family: "validation"
+      span:
+        start:
+          offset: 28543
+          line: 316
+          column: 1
+        end:
+          offset: 30051
+          line: 324
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service` | Scope and quantitative reference | Require the fee-based screw pressing and filtration route, eligible prepared customer seed, retained customer title, unique accepted bulk release, positive net accepted kg, recorded oil moisture and signed grade acceptance. Ensure separately tracked material transfers contribute no extra service reference. | `unsd-cpc3-manufacturing-services-2025`; `iveagh-rapeseed-oil-spec` |\n| `validate_balance` | Materials, dispositions and rework | Reconcile the same cohort on wet and dry bases, and check tare, moisture, stocks, lot splits, and actual measured losses. Verify distinct cake function or treatment evidence and trace each residue to its receiver or processing fate. Reworked oil may contribute to M only at its unique accepted release. Refer unsupported mass-balance adjustments or unresolved fates to review. | `jrc-fdm-bref-2019`; `iveagh-rapeseed-oil-spec`; `eu-pef-method-2021` |\n| `validate_links_loads` | Causality and boundary links | Reconcile direct and shared quantities and the period used for M. Check that seed supply, conversion, waste treatment and elementary discharges are each represented at their assigned interfaces once. Verify the basis and identity of each native link before claiming native dataset completeness. Accept a zero only with evidence of absence or a measured zero. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 226
+              line: 8
+              column: 1
+            end:
+              offset: 290
+              line: 8
+              column: 65
+          text: "# Toll mechanical pressing and coarse filtration of rapeseed oil"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28543
+              line: 316
+              column: 1
+            end:
+              offset: 28565
+              line: 316
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_toll_title"
+      identity_kind: "explicit"
+      unit_id: "normative_6182"
+      source_span:
+        start:
+          offset: 7386
+          line: 77
+          column: 1
+        end:
+          offset: 7846
+          line: 77
+          column: 461
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_press_filter"
+      identity_kind: "explicit"
+      unit_id: "normative_6182"
+      source_span:
+        start:
+          offset: 7847
+          line: 78
+          column: 1
+        end:
+          offset: 8344
+          line: 78
+          column: 498
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_6182"
+      source_span:
+        start:
+          offset: 8345
+          line: 79
+          column: 1
+        end:
+          offset: 8777
+          line: 79
+          column: 433
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_order"
+      identity_kind: "explicit"
+      unit_id: "normative_17731"
+      source_span:
+        start:
+          offset: 17844
+          line: 281
+          column: 1
+        end:
+          offset: 18296
+          line: 281
+          column: 453
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_load"
+      identity_kind: "explicit"
+      unit_id: "normative_17731"
+      source_span:
+        start:
+          offset: 18297
+          line: 282
+          column: 1
+        end:
+          offset: 18778
+          line: 282
+          column: 482
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_joint_products"
+      identity_kind: "explicit"
+      unit_id: "normative_17731"
+      source_span:
+        start:
+          offset: 18779
+          line: 283
+          column: 1
+        end:
+          offset: 19505
+          line: 283
+          column: 727
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service"
+      identity_kind: "explicit"
+      unit_id: "normative_28543"
+      source_span:
+        start:
+          offset: 28638
+          line: 320
+          column: 1
+        end:
+          offset: 29075
+          line: 320
+          column: 438
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_28543"
+      source_span:
+        start:
+          offset: 29076
+          line: 321
+          column: 1
+        end:
+          offset: 29586
+          line: 321
+          column: 511
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_links_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_28543"
+      source_span:
+        start:
+          offset: 29587
+          line: 322
+          column: 1
+        end:
+          offset: 30049
+          line: 322
+          column: 463
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6182"
+      source_span:
+        start:
+          offset: 6182
+          line: 62
+          column: 1
+        end:
+          offset: 6203
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6182"
+      source_span:
+        start:
+          offset: 6231
+          line: 66
+          column: 1
+        end:
+          offset: 7313
+          line: 73
+          column: 199
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17731"
+      source_span:
+        start:
+          offset: 17731
+          line: 277
+          column: 1
+        end:
+          offset: 17771
+          line: 277
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28543"
+      source_span:
+        start:
+          offset: 28543
+          line: 316
+          column: 1
+        end:
+          offset: 28565
+          line: 316
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:83ef3c26861aecc367b25b34e1a319119633e402fac3dbf47ce21c85cee05f70"
+  generated_content_sha256: "sha256:b8d30a2ba46cf5297a0d0ec27593e02d35856e2310eb6ea8d13de96d64a274d0"

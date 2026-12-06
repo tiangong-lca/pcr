@@ -1,0 +1,76 @@
+{
+  "code": "86131",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "c214f48f4fc24e9e463f8d34e49ebc7b8b337aba",
+  "directory": "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others",
+  "sha256": {
+    "manifest.yaml": "7b7987b7e4f17d3fb377fac27bb394d682fbb56148a2440830d5bd6a9ed06c08",
+    "pcr.en-US.md": "36178dceccfe23df5f13dbffd90944d2f2b600cd6418026199eaab5e366271a4",
+    "pcr.zh-CN.md": "27e26cfca806a6a74ccaa1da2fb4f2ee831ce15e661a6405139e90a50f3581ff",
+    "structured.yaml": "d3be9b6d95d2bb34915ba458a3b4c75b5418360b0454369ce40f9654b77aff8f"
+  },
+  "changes": [
+    "Updated petroleum diesel supply accounting to include verified attributable unburned losses once and use the burned portion alone in combustion calculations.",
+    "Added separate conditional CH4, N2O, CO, NOx, primary PM2.5, SO2 and origin-resolved biogenic CO2 rows. Reconcile actual equipment/leg, accepted cohort, activity and provider coverage. The first authorized receiver’s accepted net kg basis is unchanged.",
+    "Added due diligence for actual pre-acceptance supplier coverage and water/residual receiving or discharge destination when evidenced, without new operational activities."
+  ],
+  "sources": [
+    {
+      "id": "ipcc-mobile-combustion",
+      "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+      "locator": "Vol. 2, Ch. 3 §§3.2.1–3.2.2, 3.3.1–3.3.2",
+      "judgment": "Actual road versus off-road activity, origin-specific CO2 and individual CH4 and N2O estimation methods."
+    },
+    {
+      "id": "epa-moves-nonroad",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+      "locator": "EPA-420-R-21-021 §§2–9, 11 and Appendix C",
+      "judgment": "Engine-specific nonroad pollutant bases, fuel sulfur partition and particulate size convention. No factor is adopted as a universal local default."
+    },
+    {
+      "id": "epa-moves6-overview",
+      "url": "https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf",
+      "locator": "§§3.1 and 4.1, PDF pp. 16 and 21",
+      "judgment": "Separate on-road and nonroad operating-class coverage."
+    },
+    {
+      "id": "victoria-game-receipt",
+      "url": "https://djsir.vic.gov.au/game-hunting/processing-of-wild-deer",
+      "locator": "Commercial purposes (food and non-food)",
+      "judgment": "The operator, authority and authorized food receiver are separate points of evidence; no rates adopted."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 28,
+      "performed": 47,
+      "skipped": 0
+    },
+    "warningCount": 14,
+    "warnings": [
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Attributable petroleum diesel input\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Purchased grid electricity\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Supplied mains water\" is an important flow (water or liquid waste) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Accepted contracted operation service\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Wild game carcass transferred in custody\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Rejected wild game carcass sent to treatment\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Fossil carbon dioxide emitted to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Methane from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Nitrous oxide from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Carbon monoxide from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Nitrogen oxides from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Primary diesel exhaust particulate matter ≤ 2.5 µm to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Sulfur dioxide from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/hunting-services-on-resources-owned-by-others/pcr.en-US.md: process closed_operation flow \"Biogenic carbon dioxide from blended diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "No specimen matched contract, accepted cohort or supplier and equipment activity was available. Conditional exchange values and ranges remain unresolved until actual source data exist.",
+    "Native flow search returned SUPABASE_OAUTH_LOGIN_REQUIRED. Added no UUIDs."
+  ]
+}

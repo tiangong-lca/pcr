@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.collection-services-of-industrial-hazardous-waste-except-medical-and-other-biohazardous-waste
 title:
-  en-US: "Collection services of industrial hazardous waste (except medical and other biohazardous waste)"
-  zh-CN: null
-status: scaffold
+  en-US: Fee-paid collection of used mineral lubricating oil from stationary manufacturing equipment
+  zh-CN: 固定式制造设备废矿物润滑油有偿收集服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,105 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94212"
-    title: "Collection services of industrial hazardous waste (except medical and other biohazardous waste)"
-    mapping_type: exact
+    title: Collection services of industrial hazardous waste (except medical and other biohazardous waste)
+    mapping_type: narrower
+version: "0.1.0"
+review_metadata:
+  classification_scope: >-
+    Limited to paid, single-stream collection of already classified mineral-based
+    non-chlorinated used lubricating oil from stationary equipment at industrial
+    manufacturing sites, with first authorized receiver acceptance by measured
+    net mass. The canonical mapping records any accepted edge and its decision
+    reference.
+  scientific_review:
+    status: pending
+    pending_evidence: >-
+      Field-test the method with a matched itemized collection order or invoice,
+      classification, dispatch, custody, receiver-scale and fuel records for
+      this exact scope, including a tracked partial reject or retry. Review
+      cohort closure, vehicle duty factor coverage and materiality before reuse.
+      Public sources establish contributing aspects of the service but provide
+      no linked, representative inventory or standalone award for this scope.
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: >-
+      No native flow was verified for the fee-paid collection service measured
+      by accepted net mass. The verified Mass property and kg unit support the
+      measurement basis without establishing compatibility with a service flow.
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    evidence_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    verified_chain: Mass refers to Units of mass and reference slot 0 is kg at factor 1.0.
+  unresolved_range_evidence:
+    - "collection_diesel needs reconciled actual burn, documented noncombustion loss and unused stock, fuel grade and matched service and provider scope."
+    - "diesel_exhaust_fluid needs actual measured supply and unused stock, solution grade and proof of covered aftertreatment duty."
+    - "tailpipe_biogenic_co2 needs verified actual fuel blend and biogenic carbon basis, documented provider scope and same accepted oil cohort kg."
+    - "tailpipe_ch4 needs matched species measurement or road-source compatible factor and actual activity, documented provider scope and same accepted oil cohort kg."
+    - "tailpipe_n2o needs matched species measurement or road-source compatible factor and actual activity, documented provider scope and same accepted oil cohort kg."
+    - "tailpipe_co needs matched species measurement or road-source compatible factor and actual activity, documented provider scope and same accepted oil cohort kg."
+    - "tailpipe_so2 needs actual fuel sulfur and burned amount with compatible partition or measured gaseous SO2, documented provider scope and same accepted oil cohort kg."
+    - "tailpipe_nh3 needs matched actual vehicle control, exhaust species-specific measurement or compatible factor and verified activity plus same accepted oil cohort kg."
+    - "urea_reagent_co2 needs documented solution consumed in eligible aftertreatment, verified solution density and urea mass fraction or reagent-specific direct mass, disjoint tailpipe coverage and accepted oil kg."
+  unresolved_flow_identities:
+    - row_id: collection_diesel
+      name: Road diesel supplied to the collection vehicle
+      reason: Native road fuel product and compatibility for the recorded market grade remain unverified.
+    - row_id: diesel_exhaust_fluid
+      name: Aqueous urea solution for diesel exhaust treatment
+      reason: Native auxiliary product for the vehicle-specific reagent grade remains unverified.
+    - row_id: oil_received_at_pickup
+      name: Mineral-based non-chlorinated used lubricating oil first taken into carrier custody
+      reason: Native waste identity matching the declared industrial stream remains unverified.
+    - row_id: completed_collection
+      name: Fee-paid collection of used mineral lubricating oil from stationary manufacturing equipment
+      reason: Native product identity and accepted net mass linkage remain unverified.
+    - row_id: oil_accepted_at_receiver
+      name: Mineral-based non-chlorinated used lubricating oil accepted at the first receiver
+      reason: Native waste identity matching the accepted industrial stream remains unverified.
+    - row_id: oil_reject_terminal
+      name: Rejected mineral-based non-chlorinated used lubricating oil at terminal handoff
+      reason: Native waste identity for a terminal reject still of the declared grade remains unverified.
+    - row_id: tailpipe_fossil_co2
+      name: Fossil carbon dioxide emitted to air
+      reason: Native elementary-flow identity and receiving air compartment remain unverified.
+    - row_id: tailpipe_nox
+      name: Tailpipe nitrogen oxides to air as nitrogen dioxide equivalent
+      reason: Native elementary-flow identity, reporting convention and air compartment remain unverified.
+    - row_id: tailpipe_pm25
+      name: Tailpipe particulate matter of aerodynamic diameter up to 2.5 micrometres emitted to air
+      reason: Native elementary-flow identity, size fraction and air compartment remain unverified.
+    - row_id: "tailpipe_biogenic_co2"
+      name: "Biogenic carbon dioxide from oil collection vehicle exhaust"
+      reason: "Native elementary biogenic carbon dioxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "tailpipe_ch4"
+      name: "Methane from oil collection vehicle exhaust"
+      reason: "Native elementary methane identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "tailpipe_n2o"
+      name: "Nitrous oxide from oil collection vehicle exhaust"
+      reason: "Native elementary nitrous oxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "tailpipe_co"
+      name: "Carbon monoxide from oil collection vehicle exhaust"
+      reason: "Native elementary carbon monoxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "tailpipe_so2"
+      name: "Sulfur dioxide from oil collection vehicle exhaust"
+      reason: "Native elementary sulfur dioxide identity, compatible mass basis and actual air compartment are unverified."
+    - row_id: "tailpipe_nh3"
+      name: "Ammonia from collection road vehicle exhaust"
+      reason: "Native elementary ammonia flow, actual air compartment and compatible mass basis are unverified."
+    - row_id: "urea_reagent_co2"
+      name: "Carbon dioxide from actual diesel exhaust reagent use"
+      reason: "A native elemental flow matching actual reagent carbon origin, atmospheric compartment, and compatible mass basis is unverified."
+updated_at_utc: "2026-12-04T19:19:33Z"

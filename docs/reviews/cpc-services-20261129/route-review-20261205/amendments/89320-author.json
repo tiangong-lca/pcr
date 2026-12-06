@@ -1,0 +1,66 @@
+{
+  "code": "89320",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "directory": "library/pcrs/business-and-production-services/other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72/non-ferrous-metal-casting-services",
+  "authorCommit": "c0ca90b5eaeb47a1950b6842250c302320319110",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "fileSha256": {
+    "manifest.yaml": "3514077a928b167ea749f033803c5a4673e04b7da1efad581b8e2ec12047045c",
+    "pcr.en-US.md": "716553c0ad82193bddbe5826c9f66859ddd2372819060ddc8e591bed3be51c58",
+    "pcr.zh-CN.md": "50cea02410a3c43f0b90412b02cdfd8dc4635c107600086f8c2d23778dfd0533",
+    "structured.yaml": "deb696066cefbbbdee57bc4426b3dcdfa23282c45941450d9bd3553f0cca91d0"
+  },
+  "sources": [
+    {
+      "id": "epa-ap42-natural-gas-combustion",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+      "locator": "AP-42 §1.4.3, §1.4.5 and Tables 1.4-1 and 1.4-2",
+      "judgment": "Identifies natural gas CH4, N2O, NOx, CO and CO2, and shows distinct equipment, load and control categories as well as standard volume factor units. Boiler/furnace factors need source matching and are not assigned by default to a foundry burner."
+    },
+    {
+      "id": "eu-foundries-bat-2024",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202402974#page=48",
+      "locator": "BAT 12 (NOx, aluminium melting), BAT 29 Table 1.11 (p. 48), BAT 43",
+      "judgment": "Differentiates non-ferrous melting emissions from permanent-mould casting monitored dust and other fields. No BAT levels used as factors."
+    }
+  ],
+  "projection": {
+    "calculationRules": [
+      "reconcile_gas_supply_and_burn",
+      "quantify_actual_gas_release"
+    ],
+    "collectionProtocols": [
+      "cp_actual_gas_firing"
+    ],
+    "inventoryRows": [
+      "gas_combustion_methane",
+      "gas_combustion_nitrous_oxide",
+      "gas_combustion_carbon_monoxide"
+    ]
+  },
+  "evidenceGaps": [
+    "No eligible job records establish gas-fired equipment coverage, fuel grade, active firing, measured or source-matched species values, a traceable gas loss fate or a bucket quantity range.",
+    "Native identity search for all three new emission concepts returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ],
+  "reviewNotes": [
+    "Permanent mould gravity route, customer charge/blank custody and original first release Q preserved. Supplied gas burden differs from fuel actually burned. Verified downstream purges, bypasses, returns and other losses are separated, and nonburn loss fates traced distinctly.",
+    "Shared exhaust uses measured species load once. Compatible factors cover previously uncovered actual burning. Existing melting/casting dust remains source-specific with particulate overlap control."
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "89320-author-check.json",
+    "checkReceiptSha256": "da851b8a5d0abee6abfba4079e8153b9ccd39bf3d763639c33a8df51c0200cdc",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 38,
+      "performed": 68,
+      "skipped": 0
+    },
+    "warnings": 16,
+    "amountRangeWarnings": 16
+  }
+}

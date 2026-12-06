@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.food-beverage-and-tobacco-processing-machinery-manufacturing-services
 title:
-  en-US: "Food, beverage and tobacco processing machinery manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll assembly of new stainless-steel augers for food-processing mixing tanks"
+  zh-CN: "新制食品加工混合罐不锈钢螺旋总成代装服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,69 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88775"
     title: "Food, beverage and tobacco processing machinery manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "Narrower CPC 3.0 88775 subset limited to workshop toll assembly and first accepted handback of a new stainless-steel auger dedicated to a solid-food processing mixing tank, from identified client-owned prepared principal physical inputs and with continuing client title and a distinct fee. Accepted classification relationships and their durable decisions are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify the dedicated toll assembly service flow and its support for the verified item-count property and unit group. The returned physical auger is a separate custody transfer."
+  unresolved_quantity_evidence:
+    - "The case and supplier offers do not establish the exact qualifying single-order fitment, title, fee and gate together or supply attributable site quantities. Require same-order and measured site evidence before producing the inventory."
+  unresolved_inventory_flow_candidates:
+    - row_id: customer_shaft_in
+      candidate: "Customer-owned prepared stainless-steel auger shaft"
+      rejection_reason: "Verify a matching prepared stainless-steel shaft with mass support and actual identified owner-stock specification."
+    - row_id: customer_flight_in
+      candidate: "Customer-owned prepared stainless-steel auger flight section"
+      rejection_reason: "Verify the matching prepared stainless-steel flight section and its mass property."
+    - row_id: provider_fastener_in
+      candidate: "Stainless-steel bolt"
+      rejection_reason: "Verify the actual specific stainless-steel bolt and compatible mass property."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the site's supply market, voltage and energy property against the native flow."
+    - row_id: wood_crate_in
+      candidate: "Wooden shipping crate"
+      rejection_reason: "Verify a matching wooden crate specification and mass property."
+    - row_id: auger_assembly_service_out
+      candidate: "Toll assembly service for a new stainless-steel food-processing mixing-tank auger"
+      rejection_reason: "Verify a dedicated service flow compatible with the released-item count."
+    - row_id: accepted_auger_custody_out
+      candidate: "Accepted stainless-steel mixing-tank auger assembly"
+      rejection_reason: "Verify distinct native physical assembly identity, scope and compatible net mass property."
+    - row_id: unused_shaft_return_out
+      candidate: "Unused prepared stainless-steel auger shaft"
+      rejection_reason: "Verify the actual return property and matching prepared shaft flow with mass support."
+    - row_id: unused_flight_return_out
+      candidate: "Unused prepared stainless-steel auger flight section"
+      rejection_reason: "Verify the actual return property and matching prepared flight-section flow with mass support."
+    - row_id: steel_offcut_waste_out
+      candidate: "Segregated stainless-steel offcut"
+      rejection_reason: "Verify the actual stainless-steel material, waste identity, treatment route and supported mass property."
+    - row_id: joining_argon_in
+      candidate: "Argon"
+      rejection_reason: "Verify actual pure argon delivery, compatible mass property and native supply identity. No amount range is supported."
+    - row_id: stainless_filler_in
+      candidate: "Stainless-steel welding filler metal"
+      rejection_reason: "Verify actual separately issued form and grade, native identity and job quantity. No amount range is supported."
+    - row_id: captured_weld_fume_waste_out
+      candidate: "Captured stainless-steel welding fume solids waste"
+      rejection_reason: "Verify the actual distinct captured waste, net transfer quantity, composition and treatment-facing identity."
+    - row_id: joining_particulate_nickel_air
+      candidate: "Particulate nickel as Ni to air"
+      rejection_reason: "Verify actual outdoor outlet measurements, particle and reporting bases and a matching native compartment. No release range is supported."
+    - row_id: intact_reject_waste_out
+      candidate: "Discarded stainless-steel auger assembly"
+      rejection_reason: "Verify the discarded intact assembly's actual material composition, treatment and supported mass property."

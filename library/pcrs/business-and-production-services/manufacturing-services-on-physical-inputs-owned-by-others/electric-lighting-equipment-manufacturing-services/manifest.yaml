@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.electric-lighting-equipment-manufacturing-services
 title:
-  en-US: "Electric lighting equipment manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll manufacture of table luminaires from customer-owned glass bottles"
+  zh-CN: "客供玻璃瓶有线台灯委托制造"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,80 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88756"
     title: "Electric lighting equipment manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "A native product flow for the accepted paid workshop service with the declared owner-bottle scope and Number of items basis is unverified."
+  measurement_support:
+    status: verified_retained_native_records
+    source: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json"
+    source_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    flow_property_pointer: "/flowproperties/3"
+    flow_property_uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    unit_group_pointer: "/unitgroups/3"
+    unit_group_uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+    verified_chain: "Number of items references Units of items, whose reference slot 0 is Item(s) at factor 1. The PCR unit token is item."
+  classification_scope: "Narrower service boundary. See classifications/mappings/cpc-3.0-to-pcr.yaml for the corresponding acceptance status."
+  unresolved_flow_identities:
+    - row_id: owner_bottle
+      name: "Customer-owned empty glass beverage bottle"
+      reason: "The native flow for the actual owner-transferred glass beverage bottle on the declared net-mass basis is unverified."
+    - row_id: corded_set
+      name: "Purchased cord set supplied with the luminaire"
+      reason: "The native flow for the actual cord-set construction and mass basis is unverified."
+    - row_id: lamp_holder
+      name: "Purchased replaceable-bulb holder"
+      reason: "The native flow for the actual holder and declared stock basis is unverified."
+    - row_id: rubber_bottle_neck_adapter
+      name: "Rubber bottle-neck lamp-holder adapter"
+      reason: "Verify actual exchange identity, supplied grade or measured fate and native units from the documented job."
+    - row_id: wet_glass_municipal_water
+      name: "Municipal water for wet bottle-glass work"
+      reason: "Verify actual exchange identity, supplied grade or measured fate and native units from the documented job."
+    - row_id: glass_drilling_sludge
+      name: "Separated glass-drilling sludge sent to treatment"
+      reason: "Verify actual exchange identity, supplied grade or measured fate and native units from the documented job."
+    - row_id: glass_wet_work_wastewater
+      name: "Glass-drilling wastewater sent to treatment"
+      reason: "Verify actual exchange identity, supplied grade or measured fate and native units from the documented job."
+    - row_id: lamp_shade
+      name: "Purchased table luminaire shade"
+      reason: "The native flow for the actual shade construction and stock basis is unverified."
+    - row_id: packing_carton
+      name: "Single-use corrugated handback carton"
+      reason: "The native flow and provider for the actual carton grade and handback use are unverified."
+    - row_id: site_electricity
+      name: "Purchased grid electricity delivered to the workshop"
+      reason: "Native grid flow, voltage level and provider for the particular workshop are unverified."
+    - row_id: reference_product
+      name: "Accepted customer-bottle table luminaire manufacturing service"
+      reason: "The native service product flow compatible with Number of items and accepted owner-bottle manufacture is unverified."
+    - row_id: accepted_fixture
+      name: "Accepted glass-bottle table luminaire returned to its owner"
+      reason: "The native physical fixture flow for the accepted configuration and mass basis is unverified."
+    - row_id: unconverted_return
+      name: "Usable unconverted glass bottle returned to its owner"
+      reason: "The native flow for the actually returned owner bottle in usable condition is unverified."
+    - row_id: glass_waste
+      name: "Segregated glass residue sent to a waste receiver"
+      reason: "The native waste flow and specific glass waste receiver are unverified."
+    - row_id: electrical_waste
+      name: "Segregated discarded electrical components"
+      reason: "The native waste exchange, composition and actual treatment provider are unverified."
+    - row_id: mixed_fixture_waste
+      name: "Rejected assembled fixture sent to waste treatment"
+      reason: "The native mixed waste identity and treatment route for the assembled rejected unit are unverified."
+updated_at_utc: "2026-11-30T09:36:06.577Z"

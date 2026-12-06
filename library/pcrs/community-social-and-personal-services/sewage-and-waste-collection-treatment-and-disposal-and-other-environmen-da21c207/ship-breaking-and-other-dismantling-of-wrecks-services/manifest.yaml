@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.ship-breaking-and-other-dismantling-of-wrecks-services
 title:
-  en-US: "Ship-breaking and other dismantling of wrecks services"
-  zh-CN: null
-status: scaffold
+  en-US: "Land-based dismantling of surrendered fiberglass recreational vessels"
+  zh-CN: "已交付报废玻璃钢休闲船的陆上拆解服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "community-social-and-personal-services"
 modules:
@@ -28,10 +28,119 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94312"
     title: "Ship-breaking and other dismantling of wrecks services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  classification_scope: "CPC 3.0 94312 includes ship-breaking and material-oriented dismantling. This route covers authorized, surrendered conventional fiberglass recreational vessels at a land-based dismantling site through first documented stream transfer. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted edges and decision references."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "An actual native service product UUID and the mapping to the completed-vessel count must be established separately. Retained native records verify number of items and its unit group."
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    source_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_pointer: /flowproperties/3
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_pointer: /unitgroups/3
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    verified_chain: "Number of items links to Units of items, whose reference slot 0 is Item(s) at factor 1.0."
+  unresolved_quantity_evidence:
+    - "Collect actual accepted vessel and closeout records, job-attributed energy and applicable releases, and measured net intake and output masses with stream-level custody and destination evidence. The public program aggregate provides no transferable per-item ranges or material splits."
+    - "waste_residual_vessel_diesel needs site-specific source and first-receiver net quantities from representative matched accepted vessels."
+    - "waste_oily_bilge_water needs site-specific source and first-receiver net quantities from representative matched accepted vessels."
+    - "polypropylene_oil_cleanup_pad needs representative stock-adjusted measured consumed pads for comparable qualifying work orders."
+    - "waste_oily_polypropylene_pad needs site-specific source and first-receiver net quantities from representative matched accepted vessels."
+    - "captured_gfrp_hull_fines_waste needs site-specific source and first-receiver net quantities from representative matched accepted vessels."
+    - "dismantling_exhaust_biogenic_co2 needs source-specific sampling or applicable factored coverage by actual operation, technology and completed vessel cohort."
+    - "dismantling_exhaust_ch4 needs source-specific sampling or applicable factored coverage by actual operation, technology and completed vessel cohort."
+    - "dismantling_exhaust_n2o needs source-specific sampling or applicable factored coverage by actual operation, technology and completed vessel cohort."
+    - "dismantling_exhaust_co needs source-specific sampling or applicable factored coverage by actual operation, technology and completed vessel cohort."
+    - "dismantling_exhaust_nox needs source-specific sampling or applicable factored coverage by actual operation, technology and completed vessel cohort."
+    - "dismantling_exhaust_so2 needs source-specific sampling or applicable factored coverage by actual operation, technology and completed vessel cohort."
+    - "dismantling_exhaust_pm25 needs source-specific sampling or applicable factored coverage by actual operation, technology and completed vessel cohort."
+    - "gfrp_hull_particulate_air needs source-specific sampling or applicable factored coverage by actual operation, technology and completed vessel cohort."
+  unresolved_flow_identities:
+    - row_id: grid_electricity
+      name: "Purchased grid electricity"
+      reason: "The actual electricity supply and compatible native flow are unverified."
+    - row_id: equipment_diesel
+      name: "Diesel fuel supplied to onsite equipment"
+      reason: "The actual fuel grade, supply and compatible native flow are unverified."
+    - row_id: purchased_outbound_haul
+      name: "Contracted road freight service for first-receiver handoff"
+      reason: "The carrier, route, equipment and compatible native transport activity are unverified."
+    - row_id: surrendered_vessel
+      name: "Surrendered conventional GFRP-hull recreational vessel"
+      reason: "The asset-as-waste classification and compatible native handoff flow are unverified."
+    - row_id: reference_product
+      name: "Land-based dismantling service for a surrendered fiberglass recreational vessel"
+      reason: "No native service product flow has been verified against the completed-vessel count property and unit group."
+    - row_id: gfrp_hull_waste
+      name: "Separated GFRP hull material classified as waste"
+      reason: "The material classification and native waste flow compatible with verified receiver status are unverified."
+    - row_id: carbon_steel_scrap
+      name: "Separated carbon steel scrap classified as waste"
+      reason: "The specific steel grade, waste status and compatible native flow are unverified."
+    - row_id: aluminum_scrap
+      name: "Separated aluminum alloy scrap classified as waste"
+      reason: "The actual aluminum alloy grade, waste status and compatible native flow are unverified."
+    - row_id: spent_engine_oil
+      name: "Waste engine lubricating oil from the accepted vessel"
+      reason: "The accepted waste profile and compatible native waste exchange are unverified."
+    - row_id: lead_acid_battery
+      name: "Spent lead-acid starter battery from the accepted vessel"
+      reason: "The actual battery chemistry, status and compatible native waste flow are unverified."
+    - row_id: fossil_carbon_dioxide
+      name: "Fossil carbon dioxide released to air by onsite diesel equipment"
+      reason: "The equipment and emitting compartment data and compatible native elementary flow are unverified."
+    - row_id: "waste_residual_vessel_diesel"
+      name: "Waste residual marine diesel from the accepted vessel"
+      reason: "Verify the actual waste identity and first authorized receiver, excluding duplicate components in any combined handoff."
+    - row_id: "waste_oily_bilge_water"
+      name: "Waste oily bilge water from the accepted vessel"
+      reason: "Verify the actual waste identity and first authorized receiver, excluding duplicate components in any combined handoff."
+    - row_id: "polypropylene_oil_cleanup_pad"
+      name: "Polypropylene oil sorbent pad for dismantling cleanup"
+      reason: "Verify actual material and compatible supplied-product native flow."
+    - row_id: "waste_oily_polypropylene_pad"
+      name: "Oil-contaminated polypropylene sorbent pad waste"
+      reason: "Verify the actual waste identity and first authorized receiver, excluding duplicate components in any combined handoff."
+    - row_id: "captured_gfrp_hull_fines_waste"
+      name: "Separately transferred dry GFRP hull fines waste"
+      reason: "Verify the actual waste identity and first authorized receiver, excluding duplicate components in any combined handoff."
+    - row_id: "dismantling_exhaust_biogenic_co2"
+      name: "Biogenic carbon dioxide from onsite dismantling equipment exhaust to air"
+      reason: "Verify compatible elementary species or reporting fraction and the actual receiving-air compartment."
+    - row_id: "dismantling_exhaust_ch4"
+      name: "Methane from onsite dismantling equipment exhaust to air"
+      reason: "Verify compatible elementary species or reporting fraction and the actual receiving-air compartment."
+    - row_id: "dismantling_exhaust_n2o"
+      name: "Nitrous oxide from onsite dismantling equipment exhaust to air"
+      reason: "Verify compatible elementary species or reporting fraction and the actual receiving-air compartment."
+    - row_id: "dismantling_exhaust_co"
+      name: "Carbon monoxide from onsite dismantling equipment exhaust to air"
+      reason: "Verify compatible elementary species or reporting fraction and the actual receiving-air compartment."
+    - row_id: "dismantling_exhaust_nox"
+      name: "Nitrogen oxides expressed as nitrogen dioxide from onsite dismantling equipment exhaust to air"
+      reason: "Verify compatible elementary species or reporting fraction and the actual receiving-air compartment."
+    - row_id: "dismantling_exhaust_so2"
+      name: "Sulfur dioxide from onsite dismantling equipment exhaust to air"
+      reason: "Verify compatible elementary species or reporting fraction and the actual receiving-air compartment."
+    - row_id: "dismantling_exhaust_pm25"
+      name: "Exhaust particulate matter no larger than 2.5 micrometres from onsite dismantling equipment exhaust to air"
+      reason: "Verify compatible elementary species or reporting fraction and the actual receiving-air compartment."
+    - row_id: "gfrp_hull_particulate_air"
+      name: "Identified glass-fiber-reinforced hull particulate to air"
+      reason: "Verify compatible elementary species or reporting fraction and the actual receiving-air compartment."
+updated_at_utc: "2026-12-04T18:27:22Z"

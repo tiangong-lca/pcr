@@ -1,0 +1,80 @@
+{
+  "code": "86141",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "a497bb6485a9798c816682007d5531bfcc294da8",
+  "directory": "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others",
+  "sha256": {
+    "manifest.yaml": "b266f79afdafc6adc31e072e036df669e928abaceec8e508ce02cdb27d401714",
+    "pcr.en-US.md": "ed633d95184749d69b6756182b50e0479264d11e6d060570bcbf8c04648928d4",
+    "pcr.zh-CN.md": "07411d5b3dd51b2c01a0bbf27b0b29efe561fbe580376d066c26c73a3841a51c",
+    "structured.yaml": "e5e34f5b40a9778ef81ccc869aaffdd6bb1d4bccb8fab4da3f8fe5ca1066b8fd"
+  },
+  "changes": [
+    "Require actual diesel burn distinct from documented unburned supply losses, unused returns, carryover and unresolved stock differences.",
+    "Expand the actual forest-machinery and included road-support combustion calculation, adding distinct conditional CH4, N2O, CO, NOx, primary PM2.5, SO2 and biogenic CO2 rows tied to matched source, activity, controls, supplier coverage and actual air identity.",
+    "Add a conditional specific mineral chain oil input supported by the manufacturer, matching actual product identity, net issue and any evidenced custody, disposition or receiving compartment. Existing land, owner timber handoff, named programme and accepted hectares are unchanged."
+  ],
+  "sources": [
+    {
+      "id": "ipcc-mobile-combustion",
+      "url": "https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=36",
+      "locator": "Vol. 2, Ch. 3 §§3.2–3.3, Table 3.3.1 (PDF p. 36, diesel forestry row and notes)",
+      "judgment": "Forestry diesel CO2, CH4 and N2O scope, activity bases and cautions on control conditions or combined release coverage."
+    },
+    {
+      "id": "epa-moves-nonroad",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT",
+      "locator": "EPA-420-R-21-021 §§2–9, 11, Appendix C",
+      "judgment": "Emission-factor basis by non-road engine, duty, sulfur partition and particulate-size definition."
+    },
+    {
+      "id": "epa-moves6-overview",
+      "url": "https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf",
+      "locator": "§§3.1 and 4.1; PDF pp. 16 and 21",
+      "judgment": "Separate road versus non-road activity and exhaust bases."
+    },
+    {
+      "id": "husqvarna-chain-oil-sds",
+      "url": "https://www-static-nw.husqvarna.com/hbd/tdrdownload/v2/pub000091720/doc000218595/SDS/vYl1Kq1mhnu-YONM6ClwTZu3YmY?httproute=True#page=1",
+      "locator": "Australia SDS 942743 v03, 2025-11-28, §§1 and 3 p. 1",
+      "judgment": "Commercial additive-containing mineral chain oil is identified by the supplier documents; no use rate, actual programme supply or release stated."
+    },
+    {
+      "id": "sec-hancock-simons-2002",
+      "url": "https://www.sec.gov/Archives/edgar/data/784011/000110465902001282/j3165_ex10d11.htm",
+      "locator": "Agreement §§5.03–5.05",
+      "judgment": "Published contract corroborates in-programme responsibilities and subcontracting; quantities and equipment remain programme-specific."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 28,
+      "performed": 47,
+      "skipped": 0
+    },
+    "warningCount": 12,
+    "warnings": [
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Purchased grid electricity\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Petroleum diesel\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Accepted annual plantation operation service\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Spent mineral hydraulic oil\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Fossil carbon dioxide to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Methane from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Nitrous oxide from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Carbon monoxide from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Nitrogen oxides from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Primary diesel exhaust particulate matter ≤ 2.5 µm to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Sulfur dioxide from diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7/forestry-and-logging-services-on-inputs-owned-by-others/pcr.en-US.md: process annual_plantation_operation flow \"Biogenic carbon dioxide from blended diesel combustion to air\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "Actual stand programme, equipment and emission-covering activity, fuel grades, delivery, chain-oil fate and site data remain unobserved. Primary sources give no transferable per-hectare amount or range.",
+    "Native flow search returned SUPABASE_OAUTH_LOGIN_REQUIRED. Added no UUIDs."
+  ]
+}

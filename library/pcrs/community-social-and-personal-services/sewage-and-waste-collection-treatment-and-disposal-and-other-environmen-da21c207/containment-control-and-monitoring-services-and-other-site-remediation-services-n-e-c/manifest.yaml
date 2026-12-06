@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.containment-control-and-monitoring-services-and-other-site-remediation-services-n-e-c
 title:
-  en-US: "Containment, control and monitoring services and other site remediation services n.e.c."
-  zh-CN: null
-status: scaffold
+  en-US: "Groundwater monitoring for site remediation effectiveness"
+  zh-CN: "场地修复效果地下水监测服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,124 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94420"
     title: "Containment, control and monitoring services and other site remediation services n.e.c."
-    mapping_type: exact
+    mapping_type: narrower
+version: "0.1.0"
+review_metadata:
+  scientific_review: pending
+  classification_scope: "CPC 3.0 94420 includes monitoring site remediation effectiveness. This route covers groundwater monitoring at existing designated wells. See classifications/mappings/cpc-3.0-to-pcr.yaml for accepted edges and their decisions."
+  unresolved_quantity_evidence:
+    - "Collect project-specific counts and acceptance, actual field and analytical effort, travel, materials and custody, and measured purge or washwater transfers with destination evidence. The sources give no transferable service-normalized ranges."
+    - "gasoline_for_monitoring_equipment needs documented eligible equipment, fuel supply and actual burn, noncombustion loss, duty attribution and accepted-event count."
+    - "hydrochloric_acid_sample_preservative needs verified direct acid quantity, method, solution strength, used and returned stock by sample cohort, and accepted events."
+    - "purchased_water_ice_for_sample_cooling needs documented cooling supply, actual net use including replenishment, shared shipment attribution and accepted events."
+    - "monitoring_gasoline_biogenic_co2 needs verified fuel blend, biogenic carbon and actual burn, linked to authorized accepted-event Q."
+    - "monitoring_gasoline_ch4 needs compatible pollutant source data, actual duty and attribution, linked to authorized accepted-event Q."
+    - "monitoring_gasoline_n2o needs compatible pollutant source data, actual duty and attribution, linked to authorized accepted-event Q."
+    - "monitoring_gasoline_co needs compatible pollutant source data, actual duty and attribution, linked to authorized accepted-event Q."
+    - "monitoring_gasoline_nox needs compatible pollutant source data, actual duty and attribution, linked to authorized accepted-event Q."
+    - "monitoring_gasoline_so2 needs actual gasoline sulfur and compatible source measurement or conversion and control, linked to authorized accepted-event Q."
+    - "monitoring_gasoline_pm25 needs source matched particle cut and controls, distinct exhaust only, linked to authorized accepted-event Q."
+    - "monitoring_gasoline_evaporative_nmvoc needs actual evaporation source records and comparable NMVOC-specific factors or measurements with disjoint species and provider coverage, and accepted events."
+    - "monitoring_gasoline_exhaust_nmvoc needs actual exhaust source records and comparable NMVOC-specific factors or measurements with disjoint species and provider coverage, and accepted events."
+    - "field_gasoline needs vehicle duty and grade-specific reconciled actual burn, unused returns and documented attributable noncombustion loss per accepted event."
+    - "fossil_co2 needs measured exhaust or matched source carbon factor, actual burn, fossil fraction and documented eligible duty per accepted event."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "The native service product identity and its compatibility with counting an accepted monitoring well-event require verification. Retained native records verify the number-of-items property and unit group."
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    source_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_pointer: /flowproperties/3
+    flow_property_uuid: 01846770-4cfe-4a25-8ad9-919d8d378345
+    unit_group_pointer: /unitgroups/3
+    unit_group_uuid: 5beb6eed-33a9-47b8-9ede-1dfe8f679159
+    verified_chain: "Number of items links to Units of items, whose reference slot 0 is Item(s) at factor 1.0."
+  unresolved_flow_identities:
+    - row_id: grid_electricity
+      name: Purchased grid electricity
+      reason: "The actual grid supply, provider and compatible energy basis are unverified."
+    - row_id: field_gasoline
+      name: Motor gasoline used in field transport
+      reason: "The native fuel grade, provider and compatible volume basis are unverified."
+    - row_id: polyethylene_tubing
+      name: Polyethylene sample tubing
+      reason: "The material grade, compatible mass flow and supplier are unverified."
+    - row_id: glass_sample_bottle
+      name: Glass groundwater sample bottle
+      reason: "The bottle grade, size and compatible count flow are unverified."
+    - row_id: deionized_water
+      name: Supplied deionized water
+      reason: "The actual water grade, supplier and compatible volume flow are unverified."
+    - row_id: sample_courier
+      name: Groundwater sample courier transport service
+      reason: "A native courier flow with matching mode, freight activity basis and shipment coverage is unverified."
+    - row_id: laboratory_determination
+      name: Subcontracted groundwater laboratory determination service
+      reason: "A native analytical service flow with matching sample matrix, analytical method and provider activity unit is unverified."
+    - row_id: reference_product
+      name: Groundwater monitoring for site remediation effectiveness
+      reason: "The native service product and accepted-well-event compatibility are unverified."
+    - row_id: groundwater_specimen
+      name: Groundwater specimen transferred for laboratory analysis
+      reason: "The actual sample matrix, volume basis and native intermediate exchange are unverified."
+    - row_id: purge_water
+      name: Groundwater monitoring purge water transferred to waste management
+      reason: "The actual waste profile, verified fate and compatible native waste flow are unverified."
+    - row_id: decon_washwater
+      name: Monitoring equipment decontamination washwater transferred to waste management
+      reason: "The waste profile, outlet and compatible native waste flow are unverified."
+    - row_id: spent_tubing
+      name: Discarded polyethylene sample tubing
+      reason: "The actual tubing waste class, receiving arrangement and native waste flow are unverified."
+    - row_id: fossil_co2
+      name: Fossil carbon dioxide released to air from monitoring gasoline combustion
+      reason: "The compatible native emission identity and air compartment are unverified."
+    - row_id: "gasoline_for_monitoring_equipment"
+      name: "Gasoline supplied to onsite monitoring equipment"
+      reason: "Native fuel grade, supply identity and volume link are unverified."
+    - row_id: "hydrochloric_acid_sample_preservative"
+      name: "Hydrochloric acid solution supplied for sample preservation"
+      reason: "Native product grade and solution concentration-compatible mass and provider coverage remain unverified."
+    - row_id: "purchased_water_ice_for_sample_cooling"
+      name: "Purchased water ice for groundwater sample cooling"
+      reason: "Native ice product, mass linkage and exact provider coverage are unverified."
+    - row_id: "monitoring_gasoline_biogenic_co2"
+      name: "Biogenic carbon dioxide from monitoring gasoline combustion"
+      reason: "Native elementary biogenic carbon dioxide identity, compatible mass and air compartment are unverified."
+    - row_id: "monitoring_gasoline_ch4"
+      name: "Methane from monitoring gasoline combustion"
+      reason: "Native elementary methane identity, compatible mass and air compartment are unverified."
+    - row_id: "monitoring_gasoline_n2o"
+      name: "Nitrous oxide from monitoring gasoline combustion"
+      reason: "Native elementary nitrous oxide identity, compatible mass and air compartment are unverified."
+    - row_id: "monitoring_gasoline_co"
+      name: "Carbon monoxide from monitoring gasoline combustion"
+      reason: "Native elementary carbon monoxide identity, compatible mass and air compartment are unverified."
+    - row_id: "monitoring_gasoline_nox"
+      name: "Nitrogen oxides expressed as nitrogen dioxide from monitoring gasoline combustion"
+      reason: "Native elementary nitrogen oxides expressed as nitrogen dioxide identity, compatible mass and air compartment are unverified."
+    - row_id: "monitoring_gasoline_so2"
+      name: "Sulfur dioxide from monitoring gasoline combustion"
+      reason: "Native elementary sulfur dioxide identity, compatible mass and air compartment are unverified."
+    - row_id: "monitoring_gasoline_pm25"
+      name: "Exhaust particulate matter no larger than 2.5 micrometres from monitoring gasoline combustion"
+      reason: "Native elementary exhaust particulate matter no larger than 2.5 micrometres identity, compatible mass and air compartment are unverified."
+    - row_id: "monitoring_gasoline_evaporative_nmvoc"
+      name: "Non-methane volatile organic compounds from gasoline evaporation"
+      reason: "Native elementary NMVOC definition, compatible mass, source coverage and receiving air compartment are unverified."
+    - row_id: "monitoring_gasoline_exhaust_nmvoc"
+      name: "Non-methane volatile organic compounds from gasoline exhaust"
+      reason: "Native elementary NMVOC definition, compatible mass, source coverage and receiving air compartment are unverified."
+updated_at_utc: "2026-12-04T19:02:30Z"

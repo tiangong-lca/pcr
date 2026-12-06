@@ -1,10 +1,1290 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88430"
-  title: "Pharmaceutical product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.pharmaceutical-product-manufacturing-services"
+  classification_refs: "Narrower subset of CPC 3.0 Pharmaceutical product manufacturing services. The UNSD Division 88 note requires another unit’s physical inputs, output outside the provider’s ownership and remuneration for the service. ISIC Rev. 4 class 2100 separately excludes pharmaceutical packaging services from manufacturing."
+  covered_products: "Paid direct compression of customer-owned acetaminophen direct-compression granulate into one uncoated immediate-release bulk tablet presentation with continuing customer title through first accepted factory release."
+  excluded_products: "API or granulate manufacture, coated or modified-release tablets, combination products, retail pack-out, provider-owned goods, and services solely on already finished goods."
+  representative_product: "One documented bulk lot of an established uncoated immediate-release acetaminophen tablet released under a fee order."
+  production_route: "Receipt and issue of release-approved supplied granulate, direct compression, lot quality disposition and bulk packing for first accepted factory release. Account for site utilities, extraction and aqueous cleaning within the same block."
+  market_state: "Finished, uncoated customer-owned tablets in bulk containers at first accepted factory release, before retail packaging or dispatch."
+functional_unit:
+  what: "Completed fee manufacturing service for direct compression of customer-owned acetaminophen granulate into uncoated immediate-release tablets."
+  how_much: "Service corresponding to 1 kg of accepted net finished tablet mass."
+  how_well: "A traceable first factory release of the declared bulk presentation authorized and accepted under the same order."
+  how_long_or_cycle: "One completed order at one site, from receipt of the named granulate through first accepted bulk release for the same lot or reconciled same-presentation lots."
+  reference_flow_link: "accepted_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_qualifying_order
+      applies_to: "factory_service"
+      rule: "Admit a lot only if the customer keeps title to the identified acetaminophen granulate and finished tablets, the same order identifies a fee for completed manufacture, and site batch records establish the declared uncoated immediate-release direct-compression route. Conflicting route or title places the lot outside the method. Unverified evidence leaves eligibility incomplete."
+      source_ids:
+        - unsd-cpc3-pharmaceutical-service
+        - unsd-cpc3-division-88
+        - unsd-isic4-pharmaceutical-manufacture
+        - sec-patheon-manufacture-exhibit-2005
+        - sec-patheon-service-accounting-2011
+        - sec-cadista-title-exhibit-2011
+        - fda-perrigo-acetaminophen-inspection-2006
+    - rule_id: boundary_first_release
+      applies_to: "factory_service"
+      rule: "Open the site boundary at documented granulate receipt. Close it at the first authorized and accepted factory release of finished bulk tablets under the same order. Preserve the separate release event and date. Bulk storage holds, regulatory disposition without documented order acceptance, retail packaging, invoicing, dispatch and delivery do not substitute for the gate."
+      source_ids:
+        - sec-patheon-manufacture-exhibit-2005
+        - sec-patheon-service-accounting-2011
+        - fda-finished-drug-bulk-containers
+    - rule_id: boundary_site_ledger
+      applies_to: "factory_service"
+      rule: "Include attributable stock handling, compression and extraction, in-gate quality sampling, cleaning and bulk packing. Upstream manufacture of granulate and separately procured inputs is outside this foreground block, with their supply links assigned under Section 7 when composing a wider model. Retail pack-out, later storage, transport and use occur after the gate. Follow in-gate residuals to their documented destination with one treatment link."
+      source_ids:
+        - fda-perrigo-acetaminophen-inspection-2006
+        - epa-pharmaceutical-effluent-development-1998
+        - fda-finished-drug-bulk-containers
+        - ghg-protocol-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Receipt into customer-owned custody of a single identified grade of acetaminophen direct-compression granulate tied to the order by supplier item, grade and lot."
+  starting_condition_role: "Named acetaminophen granulate as one physical stock, including constituents delivered in that stock."
+  product_classification_scope: "One established uncoated immediate-release acetaminophen bulk tablet presentation under the retained-title and fee arrangement."
+  recursive_input_rule: "Keep granulate receipts and unused handback as physical custody flows. Use the reconciled order-level granulate consumption in the wider product model, tracking any carryover by material lot until its later consumption or final disposition."
+  upstream_dataset_requirement: "In a wider study use compatible supply datasets for customer granulate and separately supplied factory inputs under the allocation rules below. The granulate dataset covers its preblended constituents. The factory foreground includes the attributable gate exchanges and work."
+  disclosure: "Declare the granulate grade and lot links, actual route and bulk preparation, title, fee and release evidence, metered coverage, stock and residual fates and evidence gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee manufacturing service for accepted uncoated immediate-release acetaminophen tablets"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Declared granulate grade"
+    - "supplier item and lot"
+    - "finished bulk tablet presentation"
+    - "direct compression and no coating"
+    - "pre-release bulk package"
+    - "single site and period"
+    - "same-order and lot links"
+    - "continuing title to granulate and finished tablets"
+    - "distinct fee"
+    - "authorized first accepted bulk release and positive net tablet mass"
+    - "exchange coverage and environmental fate."
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Normalize to 1 kg of accepted net finished tablets at first factory release. Use positive reconciled net mass from traceable weighing records for the same released cohort. Deduct recorded tare where relevant. Exclude packaging, retained stock, rejects and pending quantities from accepted mass."
+process_map:
+  - id: factory_service
+    name: "Direct compression and bulk release"
+    inclusion: "required"
+    inclusion_condition: "One eligible paid order with same-site lot and release evidence."
+    role: "Single foreground accounting block"
+    quantitative_reference: "accepted_service_out"
+process_inventory:
+  - id: factory_service
+    label: "Direct compression and bulk release"
+    inputs:
+      product:
+        - row_id: principal_solid_in
+          role: "Received acetaminophen granulate"
+          name: "Acetaminophen direct-compression granulate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the physical stock by its single documented grade, supplier item, receiving lot and certificate. Match receipt, issue and subsequent disposition under customer title."
+          amount:
+            expression: "Record the net mass actually received by lot, after container tare, as a custody exchange. Calculate cohort consumption separately from reconciled issue, stock and disposition records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - fda-perrigo-acetaminophen-inspection-2006
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: povidone_in
+          role: "Separately issued povidone"
+          name: "Povidone"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the intake and batch issue records verify independent supply of this material to the eligible lot. A label entry or presence in incoming granulate cannot substantiate a separate flow."
+          amount:
+            expression: "Use the reconciled attributable net issued mass and distinct pre-issue loss. The net issue already covers evidenced post-issue losses."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - nlm-perrigo-acetaminophen-tablet-label
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: pregelatinized_maize_starch_in
+          role: "Separately issued pregelatinized maize starch"
+          name: "Pregelatinized maize starch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the intake and batch issue records verify independent supply of this material to the eligible lot. A label entry or presence in incoming granulate cannot substantiate a separate flow."
+          amount:
+            expression: "Use the reconciled attributable net issued mass and distinct pre-issue loss. The net issue already covers evidenced post-issue losses."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - nlm-perrigo-acetaminophen-tablet-label
+                - nlm-acetaminophen-maize-starch-label
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: stearic_acid_in
+          role: "Separately issued stearic acid"
+          name: "Stearic acid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the intake and batch issue records verify independent supply of this material to the eligible lot. A label entry or presence in incoming granulate cannot substantiate a separate flow."
+          amount:
+            expression: "Use the reconciled attributable net issued mass and distinct pre-issue loss. The net issue already covers evidenced post-issue losses."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - nlm-perrigo-acetaminophen-tablet-label
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: croscarmellose_sodium_in
+          role: "Separately issued croscarmellose sodium"
+          name: "Croscarmellose sodium"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the intake and batch issue records verify independent supply of this material to the eligible lot. A label entry or presence in incoming granulate cannot substantiate a separate flow."
+          amount:
+            expression: "Use the reconciled attributable net issued mass and distinct pre-issue loss. The net issue already covers evidenced post-issue losses."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - nlm-perrigo-acetaminophen-tablet-label
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: sodium_starch_glycolate_in
+          role: "Separately issued sodium starch glycolate"
+          name: "Sodium starch glycolate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the intake and batch issue records verify independent supply of this material to the eligible lot. A label entry or presence in incoming granulate cannot substantiate a separate flow."
+          amount:
+            expression: "Use the reconciled attributable net issued mass and distinct pre-issue loss. The net issue already covers evidenced post-issue losses."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - nlm-perrigo-acetaminophen-tablet-label
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Metered grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use readings for the cohort's receiving, compression, extraction, in-gate cleaning and bulk packing within the actual meter perimeter."
+          amount:
+            expression: "Use directly metered attributable kWh or a verified share of the same meter and period."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site_utility
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: mains_water_in
+          role: "Metered mains water"
+          name: "Mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record site mains water attributable to equipment and floor washing and any in-boundary preparation of purified rinse water."
+          amount:
+            expression: "Use attributable readings for the declared supply and meter perimeter. Water purified on site remains an internal transfer."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site_utility
+              source_ids:
+                - epa-pharmaceutical-effluent-development-1998
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: purchased_purified_water_in
+          role: "Externally supplied purified rinse water"
+          name: "Purified water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record only where purified water is bought or supplied from outside the declared site boundary for the recorded rinse. On-site purification does not create a second external water input."
+          amount:
+            expression: "Use the external delivery record and attributed measured use as product water for rinsing."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site_utility
+              source_ids:
+                - epa-pharmaceutical-effluent-development-1998
+                - fda-equipment-cleaning-records
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: proklenz_one_in
+          role: "Aqueous cleaner issued for equipment washing"
+          name: "ProKlenz ONE alkaline cleaner concentrate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this card only where the cleaning log and safety data sheet identify this commercial stock. Treat the concentrate as received, with dilution water recorded under its own supply."
+          amount:
+            expression: "Use reconciled attributable concentrate consumption and distinct stock loss. Retain evidence in concentrate mass units."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_issue
+              source_ids:
+                - epa-proklenz-one-label-2011
+                - fda-equipment-cleaning-records
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: fibre_drum_in
+          role: "Fibreboard bulk drum"
+          name: "Fibreboard drum"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Account for this drum type only when the receipt or pre-release bulk pack record confirms the exact component and material."
+          amount:
+            expression: "Use the reconciled dry component mass. For documented reuse, use the recorded allocated share and keep the physical use and stock ledger."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_packaging
+              source_ids:
+                - fda-finished-drug-bulk-containers
+                - fda-perrigo-acetaminophen-inspection-2006
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: ldpe_liner_in
+          role: "Separate bulk drum liner"
+          name: "Low-density polyethylene drum liner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the supplier or bulk packing record documents this liner polymer and an attributable unit issued or received in the gate."
+          amount:
+            expression: "Use reconciled liner mass, from weighing or verified count times measured unit mass. Account for liner tare separately from drum tare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_packaging
+              source_ids:
+                - fda-container-closure-systems-1999
+                - fda-perrigo-acetaminophen-inspection-2006
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: paper_label_in
+          role: "Bulk lot label issued"
+          name: "Paper lot-identification label"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where the bulk packaging specification and issue ledger show an attributable paper label."
+          amount:
+            expression: "Use reconciled net label issue and separate attributable pre-issue loss. Use weighing or checked counts with measured unit mass. Track label mass separately from drum and liner mass."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_packaging
+              source_ids:
+                - fda-finished-drug-bulk-containers
+                - ghg-protocol-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_service_out
+          role: "Completed fee manufacture"
+          name: "Fee manufacturing service for accepted uncoated immediate-release acetaminophen tablets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the first factory release for the same order and declared bulk presentation as the service reference."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: accepted_tablet_transfer_out
+          role: "Accepted bulk tablet accountability"
+          name: "Uncoated immediate-release acetaminophen tablet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Enter the physically accepted tablet mass for the lots already counted in the service reference. Keep this entry for stock reconciliation without a second service credit."
+          amount:
+            expression: "Use linked first-release weights after subtracting verified full package tare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_order_release
+              source_ids:
+                - fda-perrigo-acetaminophen-inspection-2006
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: principal_solid_return_out
+          role: "Unused acetaminophen granulate handed back"
+          name: "Acetaminophen direct-compression granulate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Require the same stock identity as the received granulate and an evidenced return outside the factory boundary. Internal stock returns remain in the movement ledger."
+          amount:
+            expression: "Use actual net mass on the distinct return/disposition record with recipient acknowledgment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_custody
+              source_ids:
+                - fda-perrigo-acetaminophen-inspection-2006
+                - ghg-protocol-product-standard
+            ranges: []
+      waste:
+        - row_id: intact_tablet_waste_out
+          role: "Discarded intact tablets"
+          name: "Discarded uncoated acetaminophen tablet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate verified discard of whole tablets and discarded solid quality samples from retained samples, assessable stock and internally reused material."
+          amount:
+            expression: "Use net segregated waste mass with the lot or sample ID and destination."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - fda-perrigo-acetaminophen-inspection-2006
+                - epa-pharmaceutical-effluent-development-1998
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: broken_tablet_waste_out
+          role: "Discarded tablet fragments"
+          name: "Discarded acetaminophen tablet fragments"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record segregated tablet fragments on documented discard. Fragments retained or reworked on site remain in the custody ledger until an external disposition occurs."
+          amount:
+            expression: "Use documented weight and disposal receipt."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - epa-pharmaceutical-effluent-development-1998
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: discarded_granulate_out
+          role: "Discarded uncompacted stock"
+          name: "Discarded acetaminophen direct-compression granulate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Separate rejected stock or spilled granulate from intact tablets, extractor dust and unused material returned to the customer."
+          amount:
+            expression: "Use measured discarded mass with the originating lot and the documented receiving destination."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - fda-perrigo-acetaminophen-inspection-2006
+                - epa-pharmaceutical-effluent-development-1998
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: captured_tableting_dust_out
+          role: "Collected dust sent off site"
+          name: "Captured acetaminophen tableting dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count dust collected at compression or handling only when discarded across the boundary. Captured dust retained or reintroduced into the same batch remains an internal movement."
+          amount:
+            expression: "Use weighed net collector waste with the attributable lot/time and verified destination. Keep it separate from air emissions."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - epa-pharmaceutical-effluent-development-1998
+                - epa-pharmaceutical-sector-notebook-1997
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: wastewater_to_treatment_out
+          role: "Equipment washwater transferred to treatment"
+          name: "Acetaminophen tablet equipment wash wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record the spent equipment and floor wash stream when sent to a treatment destination. Separately retain acetaminophen assay results where measured as a property of this wastewater, not as factory-to-water emissions."
+          amount:
+            expression: "Use metered or verified transfer volume and receiving evidence. Identify the pathway and any supported pre-treatment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - epa-pharmaceutical-effluent-development-1998
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: fibre_drum_waste_out
+          role: "Discarded fibreboard drum"
+          name: "Waste fibreboard drum"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for the confirmed used drum leaving the facility as waste. Returned reuse units stay separate from waste."
+          amount:
+            expression: "Reconcile net dry mass with pack records, contamination class and actual disposal or recovery destination."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - fda-finished-drug-bulk-containers
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: ldpe_liner_waste_out
+          role: "Discarded bulk liner"
+          name: "Waste low-density polyethylene drum liner"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for the verified liner stream sent to treatment or recovery. Keep drug residues on the liner visible through contamination and destination evidence."
+          amount:
+            expression: "Use documented net liner waste mass, with residual material mass separately identified where measurable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - fda-container-closure-systems-1999
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: paper_label_waste_out
+          role: "Discarded unused labels"
+          name: "Waste paper lot-identification label"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only when separately discarded. An adhered label already recorded with its drum should remain in the drum disposition record."
+          amount:
+            expression: "Use net mass of the separately collected paper label waste with receiving records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - fda-finished-drug-bulk-containers
+                - ghg-protocol-product-standard
+            ranges: []
+      elementary:
+        - row_id: acetaminophen_air_out
+          role: "Measured acetaminophen from factory exhaust"
+          name: "Acetaminophen"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the air compartment only for documented external exhaust or fugitive release. Room measurements and collector waste do not establish an environmental release."
+          amount:
+            expression: "Use the attributable measured released mass or compute it from compatible analyte concentration and external airflow over the matched period."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_environment
+              source_ids:
+                - epa-pharmaceutical-sector-notebook-1997
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: acetaminophen_water_out
+          role: "Measured acetaminophen at a direct freshwater outfall"
+          name: "Acetaminophen"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this freshwater card only if a release is measured at a documented freshwater outfall in the declared factory inventory. A handoff to a sewer, or an outfall assigned to a separately linked treatment process, belongs outside this card."
+          amount:
+            expression: "Use measured attributable analyte mass or convert matched effluent concentration and discharged volume to kg. Record sampling and censoring limits."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_environment
+              source_ids:
+                - epa-pharmaceutical-effluent-development-1998
+                - ghg-protocol-product-standard
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_direct_attribution
+    applies_to: "factory_service"
+    rule: "Assign dedicated records directly. For a shared meter use the evidenced physical share for the same meter boundary and period only when the numerator and full denominator are comparable, traceable and reconcile with the total. Record the share, its coverage and the unassigned remainder. Hold material shared burdens that lack a supported link to the cohort. A fee, production target or nominal output is insufficient as an allocation proxy."
+    source_ids:
+      - ghg-protocol-product-standard
+  - rule_id: allocation_retained_title
+    applies_to: "factory_service"
+    rule: "Record fee service, customer granulate receipts, accepted physical tablet transfer, unused handback, lot carryover and waste separately. Use each stock or disposition ID once. Physical handback and waste transfer carry no second service output or assumed substitution credit."
+    source_ids:
+      - unsd-cpc3-division-88
+      - ghg-protocol-product-standard
+  - rule_id: allocation_customer_supply
+    applies_to: "factory_service"
+    rule: "In a wider product model the customer product inventory links one grade-compatible upstream granulate dataset to reconciled attributable consumption under derive_granulate_consumption. Keep intrinsic excipients there. Where custody receipt edges are already linked, reconcile them to that basis and count upstream granulate only once. For distinct supplies provided by the customer, record procurement evidence and assign their reconciled upstream quantities to the customer product inventory on the same single-link basis."
+    source_ids:
+      - ghg-protocol-product-standard
+  - rule_id: allocation_converter_supply
+    applies_to: "factory_service"
+    rule: "In a wider product model link converter-procured excipients, cleaner, bulk packaging and purchased utilities to the applicable service inputs using their attributable reconciled quantities. Inspect the service dataset's supplier links. Reuse supported links already present and resolve missing links at the service inputs. Record the owner or supplying party, flow or item identity, attributable quantity, dataset and single insertion point for every link. Leave unknown ownership or missing supplier data explicit."
+    source_ids:
+      - ghg-protocol-product-standard
+  - rule_id: allocation_unaccepted_lots
+    applies_to: "factory_service"
+    rule: "Count eligible finished mass once at its first accepted release. Retain measured burdens of documented rework and rejects that are attributable to the completed cohort. Exclude rejected, pending and returned quantities from accepted mass. Carry separately held work in process and its attributable burdens to its own cohort. Disclose unmatched work separately."
+    source_ids:
+      - ghg-protocol-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_release
+      process_id: "factory_service"
+      flow_role: "Eligibility and reference denominator"
+      record_type: "Order, batch, release and weighing records"
+      raw_fields: "Order and lot links, site, received granulate grade and lot, uncoated direct-compression route, bulk container specification, title, fee, receipt date, release authority, acceptance event, tare and net mass"
+      collection_method: "Match the approved lot genealogy and stock issue through compression, quality disposition, bulk pack and first accepted release. Preserve signed title, fee and acceptance extracts. Sum unique positive accepted net masses. Exclude pending or rejected quantities."
+      unit: "kg"
+      frequency: "Each lot and release event"
+      temporal_coverage: "Receipt to first accepted bulk release"
+      site_scope: "Declared site"
+      aggregation_rule: "Unique accepted net tablet mass / 1 kg reference flow"
+      quality_evidence: "Traceable batch, pack, weighing and authorized signed acceptance records"
+    - protocol_id: cp_custody
+      process_id: "factory_service"
+      flow_role: "Granulate receipts, returns and tablet mass balance"
+      record_type: "Lot-level inventory and weigh records"
+      raw_fields: "Order, item grade, supplier and internal lots, opening and closing stock, receipt, gross issue and unused internal return, unused owner handback, pre-issue loss, inter-order transfers, rework, retained samples, work-in-process carryover, accepted output, tare, dispositions and uncertainty"
+      collection_method: "Match distinct custody movements and terminal dispositions. Record actual receipts and handback as separate exchanges. Reconcile net issue and pre-issue stock loss by lot, and identify unused and in-process carryover by its lot and next recorded disposition."
+      unit: "kg"
+      frequency: "Each movement, disposition and closing balance"
+      temporal_coverage: "Receipt to first accepted bulk release with later evidence of linked dispositions"
+      site_scope: "Declared site stock and custody boundary"
+      aggregation_rule: "Attributable net stock receipts or handback / 1 kg reference flow"
+      quality_evidence: "Supplier grade and lot record or certificate, reconciled opening and closing inventory, movement and disposition IDs, signed returns and weighing verification"
+    - protocol_id: cp_issue
+      process_id: "factory_service"
+      flow_role: "Independently supplied excipients and cleaning concentrate"
+      record_type: "Stock, receipt, issue, return and cleaning logs"
+      raw_fields: "Material item, grade, owner or supplier, supplier lot, opening and closing mass, receipt, issue and return IDs, stock transfers, pre-issue loss ID and quantity, post-issue disposition ID, cohort, cleaning event and material specification"
+      collection_method: "Independently match weighed stock and movements to stock labels or specifications and reconcile under reconcile_supply_stock. Verify separate batch use or actual cleaning. Record concentrate as supplied and keep diluted solution out of its quantity. Reconcile stock loss and its waste disposition with the same event ID."
+      unit: "kg"
+      frequency: "Each stock movement and cleaning event, plus opening and closing reconciliation"
+      temporal_coverage: "Cohort manufacturing and attributable cleaning before release"
+      site_scope: "Declared site"
+      aggregation_rule: "Reconciled attributable mass by material / 1 kg reference flow"
+      quality_evidence: "Verified weighed issue records and material specifications, including cleaning safety data sheet"
+    - protocol_id: cp_site_utility
+      process_id: "factory_service"
+      flow_role: "Site water and electricity"
+      record_type: "Meter, water-delivery and verification records"
+      raw_fields: "Supply, utility and meter ID, equipment and time coverage, units, readings and issued external rinse water volume, batch attribution and shared denominator"
+      collection_method: "Match recorded meter periods or internally reconciled delivery and use records to the cohort. For shared readings, identify the comparable measured physical driver and whole-meter total. Sum and reconcile each attributable utility and supply separately. Count external water supply once."
+      unit: "kWh for electricity and m3 for water"
+      frequency: "Each matched interval or delivery and use"
+      temporal_coverage: "Matched pre-release activity"
+      site_scope: "Declared site and meter perimeter"
+      aggregation_rule: "Attributable quantity by utility / 1 kg reference flow"
+      quality_evidence: "Calibrated readings, delivery records and shared-meter reconciliation"
+    - protocol_id: cp_packaging
+      process_id: "factory_service"
+      flow_role: "Bulk packaging components"
+      record_type: "Stock and pack records, component tare and reuse ledger"
+      raw_fields: "Component item, material and owner or supplier, opening and closing stock, receipts, issues, returns, transfers, pre-issue damage or loss ID, issued waste destination, verified reuse cycles, dry unit tare and released lot"
+      collection_method: "Reconcile the packaging stock and issue by component under reconcile_supply_stock. Use supplier or calibrated component-specific tare. Reconcile reusable packages using the actual use and carryover ledger and the declared reuse allocation. Match packaging leaving with tablets and any waste or returns to their own disposition IDs."
+      unit: "kg"
+      frequency: "Each movement, release and disposition, plus opening and closing reconciliation"
+      temporal_coverage: "Receipt and use before first accepted release, with linked disposition"
+      site_scope: "Declared site"
+      aggregation_rule: "Reconciled attributable mass by component / 1 kg reference flow"
+      quality_evidence: "Supplier component specification and calibrated tare and pack records"
+    - protocol_id: cp_residual
+      process_id: "factory_service"
+      flow_role: "Discarded solids and washwater transfer"
+      record_type: "Batch waste weights, transfer logs and treatment receipts"
+      raw_fields: "Stream identity, lot or period, net amount and unit, waste classification, contamination, receiving site, transfer ID and treatment evidence"
+      collection_method: "Separate physical streams by verified state and pathway. Match waste weights or wastewater transfer volume to a recipient acknowledgment, classifying retained or reused material in the custody ledger. Aggregate each stream with one receiving and treatment link. Reconcile unresolved treatment and unweighed losses as gaps."
+      unit: "kg for solids, m3 for washwater"
+      frequency: "Each transfer and treatment confirmation"
+      temporal_coverage: "In-gate origin through documented receiving disposition"
+      site_scope: "Declared site and verified receiving destination"
+      aggregation_rule: "Attributable quantity by stream / 1 kg reference flow"
+      quality_evidence: "Tare, meter or weigh ticket, transfer and treatment evidence"
+    - protocol_id: cp_environment
+      process_id: "factory_service"
+      flow_role: "Direct release of acetaminophen"
+      record_type: "Air exhaust or outfall monitoring reports"
+      raw_fields: "Outlet, analyte, environmental compartment, sampling method and time coverage, detection/quantification limits, mass or paired measured concentration and air/discharge volume, cohort share and treatment boundary"
+      collection_method: "Verify that the pathway crosses to the stated environment and samples and volumes refer to the same interval and measurement basis. Preserve censored results as such. Sum separately by compartment and outlet. Keep captured dust and sewer transfer in their respective waste ledgers."
+      unit: "kg of acetaminophen by compartment"
+      frequency: "Each verified monitoring interval"
+      temporal_coverage: "Matched attributable release interval"
+      site_scope: "Declared factory emission point only"
+      aggregation_rule: "Attributable acetaminophen release by compartment / 1 kg reference flow"
+      quality_evidence: "Monitoring report, method limits, volume records and verified outlet attribution"
+  calculation_rules:
+    - id: normalize_cohort
+      applies_to: "all inventory rows"
+      rule: "Divide each nonnegative attributable exchange quantity in its recorded unit by the same cohort's positive accepted net tablet mass in kg. For the service numerator use that same accepted net mass."
+      inputs:
+        - cp_order_release
+        - cp_custody
+        - cp_issue
+        - cp_site_utility
+        - cp_packaging
+        - cp_residual
+        - cp_environment
+      output: "Exchange per 1 kg reference flow"
+      source_ids:
+        - ghg-protocol-product-standard
+    - id: reconcile_custody
+      applies_to: "factory_service"
+      rule: "For each granulate lot, reconcile opening stock plus receipts with closing stock, net issue to production, unused owner handback and other documented dispositions. Reconcile production dry input including separately issued excipients with accepted tablets, retained stock and samples, weighed rejects, captured dust and any other measured solids or quantified release across the same boundary. Keep rework and internal stock movements out of external exchanges. Preserve raw as-weighed quantities and use measured or verified moisture corrections where needed for a common dry basis. Record unknown moisture and unexplained mass with documented measurement uncertainty. Washwater volume is not a solids sink. Use evidenced total dissolved or suspended product mass where available. An acetaminophen-only assay supports a constituent balance and cannot stand in for total product solids. Use one destination for each measured loss."
+      inputs:
+        - cp_order_release
+        - cp_custody
+        - cp_issue
+        - cp_residual
+        - cp_environment
+      output: "Per-lot stock and production-solids reconciliation"
+      source_ids:
+        - fda-perrigo-acetaminophen-inspection-2006
+        - epa-pharmaceutical-effluent-development-1998
+        - ghg-protocol-product-standard
+    - id: derive_granulate_consumption
+      applies_to: "factory_service"
+      rule: "Derive customer granulate consumption from the net granulate mass charged to the cohort plus any evidenced, attributable pre-issue stock loss. Subtract unused internal returns, unconsumed quantities held or transferred to other orders and granulate assigned to work in process for a separate future cohort from the gross charge for the completed cohort. Keep unused handback and unused closing stock in their own lot records. Include measured production losses and rejected work attributable to the completed order within its net charge. Use recorded granulate-equivalent mass for a separately held work-in-process lot and carry its original supply record forward. Bring verified earlier carryover into the cohort that uses it once. Match the result to the custody balance and keep unexplained differences open."
+      inputs:
+        - cp_custody
+        - cp_order_release
+        - cp_residual
+      output: "Attributable customer granulate consumption for the wider product model"
+      source_ids:
+        - ghg-protocol-product-standard
+    - id: reconcile_supply_stock
+      applies_to: "factory_service"
+      rule: "For each separate material or packaging item and accountable stock pool, opening plus receipts and inward transfers equals closing plus net issues, external returns, outward transfers and documented pre-issue loss. Define net issues as gross issues less unused internal returns. Use verified cohort attribution. Keep carried, unassigned and externally returned stock in their own dispositions. Deduct previously issued quantities still held unused at the gate from the cohort share and carry those quantities to later use. Add attributable pre-issue loss to the resulting cohort issue once. Loss after issue is already in net issue and receives its single waste or other fate record. For reusable packaging reconcile physical quantities first, then apply the declared allocation to its attributable use. Report unexplained differences separately."
+      inputs:
+        - cp_issue
+        - cp_packaging
+        - cp_residual
+      output: "Cohort quantities and stock carryover or discrepancies by exact identity"
+      source_ids:
+        - ghg-protocol-product-standard
+    - id: reconcile_shared_meter
+      applies_to: "grid_electricity_in, mains_water_in"
+      rule: "Multiply the matched meter total by the evidenced physical share only where direct attribution is unavailable. Reconcile assigned shares and the unassigned remainder to the same total. When purified water is supplied from outside, match delivery, stock and use without treating site-produced water as a second supply."
+      inputs:
+        - cp_site_utility
+      output: "Attributable quantity and remainder by utility"
+      source_ids:
+        - ghg-protocol-product-standard
+    - id: calculate_analyte_release
+      applies_to: "factory_service"
+      rule: "When attributable measured mass is unavailable but paired data support calculation, sum concentration in kg per m3 multiplied by monitored external air or effluent volume in m3 for the same interval, separately by analyte and compartment. Apply only verified attribution. Keep detected, censored and unmeasured periods explicit."
+      inputs:
+        - cp_environment
+      output: "Documented kg released by environmental compartment"
+      source_ids:
+        - epa-pharmaceutical-effluent-development-1998
+        - ghg-protocol-product-standard
+  data_quality_requirements:
+    - id: quality_order_match
+      applies_to: "factory_service"
+      requirement: "Require same-order records for route, verified grade and physical stock, continuous title, distinct fee, first accepted bulk release and positive net mass."
+      evidence: "cp_order_release, cp_custody"
+    - id: quality_utility_match
+      applies_to: "factory_service"
+      requirement: "Document meters and time coverage, material and package identity, separate issue, physical attribution, and any missing material or interval. Unknown quantities remain gaps."
+      evidence: "cp_site_utility, cp_issue, cp_packaging"
+    - id: quality_disposition_match
+      applies_to: "factory_service"
+      requirement: "Require distinct transfers, waste recipients, confirmed treatment or unresolved fate, measurement uncertainty and direct-outlet monitoring evidence. Use a single linkage for each wastewater transfer or residual fate."
+      evidence: "cp_custody, cp_residual, cp_environment"
+validation_rules:
+  - rule_id: validation_exact_order
+    applies_to: "factory_service"
+    rule: "Fail applicability for a mismatched product, direct-compression route, coating or ownership arrangement. Hold as incomplete when grade-to-batch genealogy, retained title, fee, first accepted bulk release, site or lot evidence is unverified. A product label establishes neither the route nor a qualifying order."
+    source_ids:
+      - fda-perrigo-acetaminophen-inspection-2006
+      - fda-finished-drug-bulk-containers
+      - unsd-cpc3-pharmaceutical-service
+      - unsd-cpc3-division-88
+      - sec-patheon-service-accounting-2011
+  - rule_id: validation_positive_mass
+    applies_to: "accepted_service_out"
+    rule: "Fail normalization unless 1 kg of service is scaled to the cohort's positive first-release net tablet mass. Check full pack tare, distinct physical output and service rows, rejected, returned and held lots, and duplicate events."
+    source_ids:
+      - ghg-protocol-product-standard
+  - rule_id: validation_reconciled_inventory
+    applies_to: "factory_service"
+    rule: "Require the same order and period where applicable, traceable atomic exchanges, nonnegative quantities, documented uncertainty for stock and solids balances, and each residual's actual pathway. Report incompleteness for unexplained stock or losses, missing material records, undisclosed meter coverage, unverified fate, duplicated excipients, or unsupported nonoccurrence. Do not count worker-area concentrations, capturable dust or sewer transfers as direct environmental releases."
+    source_ids:
+      - fda-perrigo-acetaminophen-inspection-2006
+      - epa-pharmaceutical-effluent-development-1998
+      - epa-pharmaceutical-sector-notebook-1997
+      - ghg-protocol-product-standard
+  - rule_id: validation_stock_and_supply_links
+    applies_to: "factory_service"
+    rule: "Check the granulate custody and consumption records independently. Verify opening and closing balances for separate supplies, unique stock loss/disposition keys, adjusted reusable packaging and documented carryover. For a wider product model flag missing or duplicate customer and converter supply links or burdens assigned to unconsumed stock as incomplete."
+    source_ids:
+      - ghg-protocol-product-standard
+published_dataset_profile:
+  dataset_role: "Site-specific gate-to-gate inventory for one qualifying paid direct-compression service order for uncoated immediate-release acetaminophen bulk tablets."
+  downstream_use: "In a wider product model link the customer granulate burden using reconciled consumption and link the converter-procured supply burdens through the service inputs. Reconcile both against the actual supply links present in any imported dataset."
+  allowed_use: "Environmental accounting for the matched order, site, period, material grade and finished bulk presentation."
+  excluded_use: "Product manufacturing instructions, product-use guidance, a standalone finished-product footprint, or transfer to other product kinds, sites, periods or transaction models without independent representativeness evidence."
+  required_metadata: "Opaque order and lot keys, material grade and presentation identifier, route and packaging evidence, site and period, title and fee records, first accepted bulk release and net mass, stock and metered exchanges, environmental destinations and compartments."
+  required_quality_disclosure: "Report inventory coverage by material, utility and pathway, measurement uncertainty, and outstanding native-flow, evidence and attribution gaps. The cited sources support identities and accounting boundaries without providing transferable quantity ranges."
+  update_trigger: "Change in granulate grade, route, bulk release and packaging, ownership, fee, site, metered coverage or environmental destination. Reassess before reuse."
+data_sources:
+  - id: "unsd-cpc3-pharmaceutical-service"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 pharmaceutical product manufacturing services](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88430)"
+    used_for: "Official leaf scope and link to the controlling division note."
+  - id: "unsd-cpc3-division-88"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Division 88](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88)"
+    used_for: "Owner inputs, output outside provider title and service fee as the classification basis."
+  - id: "unsd-isic4-pharmaceutical-manufacture"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 2100](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2100)"
+    used_for: "Industry context distinguishing manufacture from standalone packaging."
+  - id: "sec-patheon-manufacture-exhibit-2005"
+    type: "dataset"
+    reference: "[Critical Therapeutics–Patheon signed manufacturing services exhibit (2005), §§3.1–3.2, 4.1 and 5.4–5.6, and Schedule G article 3 and Schedule A](https://www.sec.gov/Archives/edgar/data/1145404/000095013505004696/b55537ctexv10w3.txt)"
+    used_for: "Historical principal-input title, service fees, release documentation and separate shipping risk."
+  - id: "sec-cornerstone-quarterly-2009"
+    type: "dataset"
+    reference: "[Cornerstone Therapeutics Form 10-Q (2009), p. 16](https://www.sec.gov/Archives/edgar/data/1145404/000095013509003667/b75218cte10vq.htm)"
+    used_for: "Prior example of commercial immediate-release tablet manufacture distinct from a separate finishing arrangement. It concerns a different active ingredient."
+  - id: "sec-patheon-service-accounting-2011"
+    type: "dataset"
+    reference: "[Patheon response to SEC staff (2011), pp. 9–10](https://www.sec.gov/Archives/edgar/data/1400431/000119312511096601/filename7.htm)"
+    used_for: "Provider-wide fee accounting, customer title to output and factory completion model."
+  - id: "sec-cadista-title-exhibit-2011"
+    type: "dataset"
+    reference: "[Cadista–Jubilant signed toll manufacturing exhibit (2011), §§2.1, 3.2, 5.1 and 6.1(g)](https://www.sec.gov/Archives/edgar/data/1521762/000114420411040250/v228012_ex10-29.htm)"
+    used_for: "Separate transaction showing that customer materials and fee terms alone do not establish continuing finished-goods title."
+  - id: "ghg-protocol-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Primary-data traceability, boundary documentation and direct attribution before physical allocation."
+  - id: "fda-perrigo-acetaminophen-inspection-2006"
+    type: "official_guidance"
+    reference: "[FDA Perrigo Establishment Inspection Report (2006), pp. 9–10, 22 and 77](https://www.fda.gov/media/79075/download)"
+    used_for: "Commercial acetaminophen direct-compression granulate, receipt and approval, compression, bulk containers, separate coating stage, rejected material and lot links. This is route evidence for the upstream-of-coating operations."
+  - id: "epa-pharmaceutical-effluent-development-1998"
+    type: "official_guidance"
+    reference: "[U.S. EPA Pharmaceutical Manufacturing Effluent Development Document (1998), §3.4.2.4, pp. 3-37–3-38](https://www.epa.gov/sites/default/files/2015-11/documents/pharmaceutical-manufacturing_dd_1998.pdf#page=78)"
+    used_for: "Tableting dust and broken tablets as distinct material pathways, and equipment and floor washing as wastewater sources."
+  - id: "epa-pharmaceutical-sector-notebook-1997"
+    type: "official_guidance"
+    reference: "[U.S. EPA Profile of the Pharmaceutical Industry (1997), §III.B.2, Formulation](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=50000GVZ.TXT)"
+    used_for: "Formulation and packaging particulates and distinct collection for reuse or destruction. This source does not quantify any acetaminophen emission."
+  - id: "fda-finished-drug-bulk-containers"
+    type: "official_guidance"
+    reference: "[FDA CPG §410.100, Finished Dosage Form Drug Products in Bulk Containers](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-410100-finished-dosage-form-drug-products-bulk-containers-applications-current-good)"
+    used_for: "Finished bulk tablets in fibre drums are distinguishable from bulk material inputs and later retail packaging."
+  - id: "fda-container-closure-systems-1999"
+    type: "official_guidance"
+    reference: "[FDA Container Closure Systems for Packaging Human Drugs and Biologics (1999), §§VI.A–B](https://www.fda.gov/downloads/drugs/guidances/ucm070551.pdf#page=42)"
+    used_for: "Bulk container components including LDPE liners for solid stock, and specification requirements for finished bulk drug containers."
+  - id: "nlm-perrigo-acetaminophen-tablet-label"
+    type: "dataset"
+    reference: "[NLM DailyMed, Perrigo Pain Relief Tablets Drug Facts, Inactive Ingredients and Principal Display Panel](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c226205d-7c3c-49af-b3e2-fc7b09ad7857&type=display)"
+    used_for: "Candidate identity evidence for specific tablet excipients appearing in label text or label art. It gives neither the received granulate formulation nor independent use at the press."
+  - id: "nlm-acetaminophen-maize-starch-label"
+    type: "dataset"
+    reference: "[NLM DailyMed, Acetaminophen Regular Strength tablet, Inactive Ingredients](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cc0ab7a1-e535-4dc8-962f-c58949fc1737)"
+    used_for: "Independent commercial label naming pregelatinized maize starch. Require the study lot's stock evidence before using that identity."
+  - id: "fda-equipment-cleaning-records"
+    type: "official_guidance"
+    reference: "[FDA Questions and Answers on Current Good Manufacturing Practice Requirements, Equipment, questions 6–8](https://www.fda.gov/drugs/guidances-drugs/questions-and-answers-current-good-manufacturing-practice-requirements-equipment)"
+    used_for: "Documented equipment cleaning and appropriate residue evidence distinguish cleaning activity from product inventory."
+  - id: "epa-proklenz-one-label-2011"
+    type: "dataset"
+    reference: "[U.S. EPA archived ProKlenz ONE product label (2011), p. 2](https://www3.epa.gov/pesticides/chem_search/ppls/001043-00122-20110122.pdf#page=2)"
+    used_for: "One identified commercial cleaning concentrate for pharmaceutical equipment. The order's actual stock and cleaning records determine applicability."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:db6aba8838ee5fdb51a390ffa15340a4b1fb1d6c9da0e3bbfe2e085756e51026"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6357"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6357
+          line: 59
+          column: 1
+        end:
+          offset: 9670
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt into customer-owned custody of a single identified grade of acetaminophen direct-compression granulate tied to the order by supplier item, grade and lot. |\n| starting_condition_role | Named acetaminophen granulate as one physical stock, including constituents delivered in that stock. |\n| product_classification_scope | One established uncoated immediate-release acetaminophen bulk tablet presentation under the retained-title and fee arrangement. |\n| recursive_input_rule | Keep granulate receipts and unused handback as physical custody flows. Use the reconciled order-level granulate consumption in the wider product model, tracking any carryover by material lot until its later consumption or final disposition. |\n| upstream_dataset_requirement | In a wider study use compatible supply datasets for customer granulate and separately supplied factory inputs under the allocation rules below. The granulate dataset covers its preblended constituents. The factory foreground includes the attributable gate exchanges and work. |\n| disclosure | Declare the granulate grade and lot links, actual route and bulk preparation, title, fee and release evidence, metered coverage, stock and residual fates and evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_qualifying_order` | `factory_service` | Admit a lot only if the customer keeps title to the identified acetaminophen granulate and finished tablets, the same order identifies a fee for completed manufacture, and site batch records establish the declared uncoated immediate-release direct-compression route. Conflicting route or title places the lot outside the method. Unverified evidence leaves eligibility incomplete. | `unsd-cpc3-pharmaceutical-service`, `unsd-cpc3-division-88`, `unsd-isic4-pharmaceutical-manufacture`, `sec-patheon-manufacture-exhibit-2005`, `sec-patheon-service-accounting-2011`, `sec-cadista-title-exhibit-2011`, `fda-perrigo-acetaminophen-inspection-2006` |\n| `boundary_first_release` | `factory_service` | Open the site boundary at documented granulate receipt. Close it at the first authorized and accepted factory release of finished bulk tablets under the same order. Preserve the separate release event and date. Bulk storage holds, regulatory disposition without documented order acceptance, retail packaging, invoicing, dispatch and delivery do not substitute for the gate. | `sec-patheon-manufacture-exhibit-2005`, `sec-patheon-service-accounting-2011`, `fda-finished-drug-bulk-containers` |\n| `boundary_site_ledger` | `factory_service` | Include attributable stock handling, compression and extraction, in-gate quality sampling, cleaning and bulk packing. Upstream manufacture of granulate and separately procured inputs is outside this foreground block, with their supply links assigned under Section 7 when composing a wider model. Retail pack-out, later storage, transport and use occur after the gate. Follow in-gate residuals to their documented destination with one treatment link. | `fda-perrigo-acetaminophen-inspection-2006`, `epa-pharmaceutical-effluent-development-1998`, `fda-finished-drug-bulk-containers`, `ghg-protocol-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 71
+          text: "# Fee-based direct compression of customer-owned acetaminophen tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6357
+              line: 59
+              column: 1
+            end:
+              offset: 6378
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32325"
+      family: "allocation"
+      span:
+        start:
+          offset: 32325
+          line: 491
+          column: 1
+        end:
+          offset: 35033
+          line: 501
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct_attribution` | `factory_service` | Assign dedicated records directly. For a shared meter use the evidenced physical share for the same meter boundary and period only when the numerator and full denominator are comparable, traceable and reconcile with the total. Record the share, its coverage and the unassigned remainder. Hold material shared burdens that lack a supported link to the cohort. A fee, production target or nominal output is insufficient as an allocation proxy. | `ghg-protocol-product-standard` |\n| `allocation_retained_title` | `factory_service` | Record fee service, customer granulate receipts, accepted physical tablet transfer, unused handback, lot carryover and waste separately. Use each stock or disposition ID once. Physical handback and waste transfer carry no second service output or assumed substitution credit. | `unsd-cpc3-division-88`, `ghg-protocol-product-standard` |\n| `allocation_customer_supply` | `factory_service` | In a wider product model the customer product inventory links one grade-compatible upstream granulate dataset to reconciled attributable consumption under `derive_granulate_consumption`. Keep intrinsic excipients there. Where custody receipt edges are already linked, reconcile them to that basis and count upstream granulate only once. For distinct supplies provided by the customer, record procurement evidence and assign their reconciled upstream quantities to the customer product inventory on the same single-link basis. | `ghg-protocol-product-standard` |\n| `allocation_converter_supply` | `factory_service` | In a wider product model link converter-procured excipients, cleaner, bulk packaging and purchased utilities to the applicable service inputs using their attributable reconciled quantities. Inspect the service dataset's supplier links. Reuse supported links already present and resolve missing links at the service inputs. Record the owner or supplying party, flow or item identity, attributable quantity, dataset and single insertion point for every link. Leave unknown ownership or missing supplier data explicit. | `ghg-protocol-product-standard` |\n| `allocation_unaccepted_lots` | `factory_service` | Count eligible finished mass once at its first accepted release. Retain measured burdens of documented rework and rejects that are attributable to the completed cohort. Exclude rejected, pending and returned quantities from accepted mass. Carry separately held work in process and its attributable burdens to its own cohort. Disclose unmatched work separately. | `ghg-protocol-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 71
+          text: "# Fee-based direct compression of customer-owned acetaminophen tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32325
+              line: 491
+              column: 1
+            end:
+              offset: 32365
+              line: 491
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_47882"
+      family: "validation"
+      span:
+        start:
+          offset: 47882
+          line: 534
+          column: 1
+        end:
+          offset: 50012
+          line: 543
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_exact_order` | `factory_service` | Fail applicability for a mismatched product, direct-compression route, coating or ownership arrangement. Hold as incomplete when grade-to-batch genealogy, retained title, fee, first accepted bulk release, site or lot evidence is unverified. A product label establishes neither the route nor a qualifying order. | `fda-perrigo-acetaminophen-inspection-2006`, `fda-finished-drug-bulk-containers`, `unsd-cpc3-pharmaceutical-service`, `unsd-cpc3-division-88`, `sec-patheon-service-accounting-2011` |\n| `validation_positive_mass` | `accepted_service_out` | Fail normalization unless 1 kg of service is scaled to the cohort's positive first-release net tablet mass. Check full pack tare, distinct physical output and service rows, rejected, returned and held lots, and duplicate events. | `ghg-protocol-product-standard` |\n| `validation_reconciled_inventory` | `factory_service` | Require the same order and period where applicable, traceable atomic exchanges, nonnegative quantities, documented uncertainty for stock and solids balances, and each residual's actual pathway. Report incompleteness for unexplained stock or losses, missing material records, undisclosed meter coverage, unverified fate, duplicated excipients, or unsupported nonoccurrence. Do not count worker-area concentrations, capturable dust or sewer transfers as direct environmental releases. | `fda-perrigo-acetaminophen-inspection-2006`, `epa-pharmaceutical-effluent-development-1998`, `epa-pharmaceutical-sector-notebook-1997`, `ghg-protocol-product-standard` |\n| `validation_stock_and_supply_links` | `factory_service` | Check the granulate custody and consumption records independently. Verify opening and closing balances for separate supplies, unique stock loss/disposition keys, adjusted reusable packaging and documented carryover. For a wider product model flag missing or duplicate customer and converter supply links or burdens assigned to unconsumed stock as incomplete. | `ghg-protocol-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 286
+              line: 8
+              column: 71
+          text: "# Fee-based direct compression of customer-owned acetaminophen tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 47882
+              line: 534
+              column: 1
+            end:
+              offset: 47904
+              line: 534
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_qualifying_order"
+      identity_kind: "explicit"
+      unit_id: "normative_6357"
+      source_span:
+        start:
+          offset: 7769
+          line: 74
+          column: 1
+        end:
+          offset: 8463
+          line: 74
+          column: 695
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_first_release"
+      identity_kind: "explicit"
+      unit_id: "normative_6357"
+      source_span:
+        start:
+          offset: 8464
+          line: 75
+          column: 1
+        end:
+          offset: 9005
+          line: 75
+          column: 542
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_site_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_6357"
+      source_span:
+        start:
+          offset: 9006
+          line: 76
+          column: 1
+        end:
+          offset: 9668
+          line: 76
+          column: 663
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_32325"
+      source_span:
+        start:
+          offset: 32438
+          line: 495
+          column: 1
+        end:
+          offset: 32971
+          line: 495
+          column: 534
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_retained_title"
+      identity_kind: "explicit"
+      unit_id: "normative_32325"
+      source_span:
+        start:
+          offset: 32972
+          line: 496
+          column: 1
+        end:
+          offset: 33360
+          line: 496
+          column: 389
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_customer_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_32325"
+      source_span:
+        start:
+          offset: 33361
+          line: 497
+          column: 1
+        end:
+          offset: 33975
+          line: 497
+          column: 615
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_converter_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_32325"
+      source_span:
+        start:
+          offset: 33976
+          line: 498
+          column: 1
+        end:
+          offset: 34581
+          line: 498
+          column: 606
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocation_unaccepted_lots"
+      identity_kind: "explicit"
+      unit_id: "normative_32325"
+      source_span:
+        start:
+          offset: 34582
+          line: 499
+          column: 1
+        end:
+          offset: 35031
+          line: 499
+          column: 450
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_exact_order"
+      identity_kind: "explicit"
+      unit_id: "normative_47882"
+      source_span:
+        start:
+          offset: 47977
+          line: 538
+          column: 1
+        end:
+          offset: 48521
+          line: 538
+          column: 545
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_positive_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_47882"
+      source_span:
+        start:
+          offset: 48522
+          line: 539
+          column: 1
+        end:
+          offset: 48842
+          line: 539
+          column: 321
+    - pointer: "/validation_rules/2"
+      rule_id: "validation_reconciled_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_47882"
+      source_span:
+        start:
+          offset: 48843
+          line: 540
+          column: 1
+        end:
+          offset: 49555
+          line: 540
+          column: 713
+    - pointer: "/validation_rules/3"
+      rule_id: "validation_stock_and_supply_links"
+      identity_kind: "explicit"
+      unit_id: "normative_47882"
+      source_span:
+        start:
+          offset: 49556
+          line: 541
+          column: 1
+        end:
+          offset: 50010
+          line: 541
+          column: 455
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6357"
+      source_span:
+        start:
+          offset: 6357
+          line: 59
+          column: 1
+        end:
+          offset: 6378
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6357"
+      source_span:
+        start:
+          offset: 6406
+          line: 63
+          column: 1
+        end:
+          offset: 7696
+          line: 70
+          column: 190
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32325"
+      source_span:
+        start:
+          offset: 32325
+          line: 491
+          column: 1
+        end:
+          offset: 32365
+          line: 491
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_47882"
+      source_span:
+        start:
+          offset: 47882
+          line: 534
+          column: 1
+        end:
+          offset: 47904
+          line: 534
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:db6aba8838ee5fdb51a390ffa15340a4b1fb1d6c9da0e3bbfe2e085756e51026"
+  generated_content_sha256: "sha256:a1c7d2f5e3d84a091c27883a5947972ff4c0f1cd8c7d14f4abb60a0dc2fd2856"

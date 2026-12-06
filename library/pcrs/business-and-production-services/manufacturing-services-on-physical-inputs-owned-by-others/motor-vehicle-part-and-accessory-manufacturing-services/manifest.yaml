@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.motor-vehicle-part-and-accessory-manufacturing-services
 title:
-  en-US: "Motor vehicle part and accessory manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll assembly of new passive motor vehicle interior trim covers"
+  zh-CN: "新制机动车被动式硬质内饰盖板代装服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,60 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88813"
     title: "Motor vehicle part and accessory manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "Narrower subset of CPC 3.0 88813 for first paid mechanical assembly of complete dedicated passive hard interior trim cover modules from customer-owned principal parts. Accepted classification relationships and their decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a dedicated trim-cover toll assembly service supporting the verified Number of items property and compatible item unit group. The physical cover is a different custody transfer."
+  unresolved_quantity_evidence:
+    - "No public single-order specimen establishes supplier-specific ownership, separate fee, first gate release and attributable inventory amounts for this passive trim cover route. Require the matched order and site evidence before applying it."
+  unresolved_inventory_flow_candidates:
+    - row_id: cover_shell_in
+      candidate: "Prepared hard trim cover shell"
+      rejection_reason: "Verify a native input matching the vehicle fitment, part specification and count property."
+    - row_id: cover_retainer_in
+      candidate: "Prepared trim cover mounting retainer"
+      rejection_reason: "Verify the actual mounting retainer and its native count property."
+    - row_id: unused_cover_shell_return
+      candidate: "Unused hard trim cover shell"
+      rejection_reason: "Verify the matching physical shell exchange for actual return to the owner."
+    - row_id: unused_cover_retainer_return
+      candidate: "Unused trim cover mounting retainer"
+      rejection_reason: "Verify the matching physical retainer exchange for actual return to the owner."
+    - row_id: steel_retaining_clip_in
+      candidate: "Steel trim retaining clip"
+      rejection_reason: "Verify the actual steel clip specification and supported count property."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify site supply, voltage and market geography against the native electricity flow and energy property."
+    - row_id: corrugated_box_in
+      candidate: "Corrugated fibreboard shipping box"
+      rejection_reason: "Verify the actual fibreboard box specification and count property."
+    - row_id: trim_cover_assembly_service_out
+      candidate: "Toll assembly service for a new passive motor vehicle interior trim cover"
+      rejection_reason: "Verify a dedicated service native flow compatible with delivered service count."
+    - row_id: accepted_cover_custody_out
+      candidate: "Accepted passive interior trim cover module"
+      rejection_reason: "Verify the new physical cover module by dedicated fitment and native count property independently of the service flow."
+    - row_id: rejected_cover_shell_waste
+      candidate: "Discarded hard trim cover shell of polypropylene"
+      rejection_reason: "Verify the segregated material and site treatment link before selecting a compatible polypropylene waste."
+    - row_id: rejected_steel_clip_waste
+      candidate: "Discarded steel trim retaining clip"
+      rejection_reason: "Verify separately discarded steel and its applicable treatment flow and mass property."
+    - row_id: rejected_intact_cover_waste
+      candidate: "Discarded intact passive trim cover module"
+      rejection_reason: "Verify the intact identified material combination and documented treatment route without assuming separated polymer waste."

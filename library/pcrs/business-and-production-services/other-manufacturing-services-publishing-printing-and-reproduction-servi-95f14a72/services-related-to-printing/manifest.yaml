@@ -1,37 +1,95 @@
 schema_version: 1
-id: pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.services-related-to-printing
+id: "pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.services-related-to-printing"
 title:
-  en-US: "Services related to printing"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Contract prepress and colour proofing for sheet-fed offset printing"
+  zh-CN: "单张纸胶印合同印前处理与色彩打样服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "89122"
     title: "Services related to printing"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  scope_note: "The provider has no retained usage rights to the customer's electronic layout. This method covers contract prepress for a declared CMYK sheet-fed offset condition through acceptance and handoff of one press-ready file and its matched physical contract proof. Consult classifications/mappings/cpc-3.0-to-pcr.yaml for the authoritative classification decision."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+  identity_evidence:
+    evidence_kind: "historical_authenticated_direct_read"
+    evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/flowproperties/3"
+    unit_group_evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json#/unitgroups/3"
+    fresh_remote_verification: false
+    semantic_basis: "One unique accepted prepress job with a matching final press-ready file and physical proof sheet. Native Number of items links to Units of items, with Item(s) as reference unit. The exact service flow and its compatibility with the property still require verification."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "studio_electricity"
+        reason_code: "manual_review_required"
+        explanation: "Confirm the exact low-voltage grid electricity identity and local provider."
+      - row_id: "coated_proof_paper"
+        reason_code: "manual_review_required"
+        explanation: "Confirm the coated proof paper product flow for the actual paper grade and compatible provider."
+      - row_id: "proof_ink_cyan"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a compatible cyan aqueous proof ink flow for the actual device and supplied formulation."
+      - row_id: "proof_ink_magenta"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a compatible magenta aqueous proof ink flow for the actual device and supplied formulation."
+      - row_id: "proof_ink_yellow"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a compatible yellow aqueous proof ink flow for the actual device and supplied formulation."
+      - row_id: "proof_ink_black"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a compatible black aqueous proof ink flow for the actual device and supplied formulation."
+      - row_id: "proofer_cleaning_water"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a deionized-water product flow when actual equipment and records establish its use."
+      - row_id: "accepted_prepress_job"
+        reason_code: "manual_review_required"
+        explanation: "Confirm a service product flow and its support for the declared native count property and reference unit."
+      - row_id: "rejected_proof_paper"
+        reason_code: "manual_review_required"
+        explanation: "Confirm an exchange for discarded printed proof paper and the evidenced receiver."
+      - row_id: "proof_paper_offcuts"
+        reason_code: "manual_review_required"
+        explanation: "Confirm an unprinted proof-paper offcut flow or the compatible evidenced common receiving flow."
+      - row_id: "liquid_inkjet_waste"
+        reason_code: "manual_review_required"
+        explanation: "Confirm the waste identity of the actual aqueous purge-tank liquid and its receiving route."
+      - row_id: "empty_proof_ink_cartridge"
+        reason_code: "manual_review_required"
+        explanation: "Confirm the waste flow for the spent whole proof-ink cartridge and its actual destination."
+    evidence:
+      - "Actual compatible process and service providers, contracts and accepted file/proof pairs, device electricity and material balances, and residual receiving treatment require site evidence."
+      - "No transferable site-specific electricity, proof-stock, ink, rework or waste quantity ranges have been established."
+updated_at_utc: "2026-11-29T09:18:48.836Z"

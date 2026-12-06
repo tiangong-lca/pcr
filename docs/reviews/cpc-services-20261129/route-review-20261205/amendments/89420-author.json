@@ -1,0 +1,105 @@
+{
+  "code": "89420",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "directory": "library/pcrs/business-and-production-services/other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72/non-metal-waste-and-scrap-recovery-recycling-services-on-a-fee-or-contract-basis",
+  "authorCommit": "04381e12267c3d697d714b34747d15093e60dc56",
+  "author": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "committer": "Candywangx <267346254+Candywangx@users.noreply.github.com>",
+  "fileSha256": {
+    "manifest.yaml": "8c6cfeed9402b052dfc0bdf457b5a911706c104da308902fadda1d7148c5cf26",
+    "pcr.en-US.md": "d227aa76b82fdab4ee5e1233e426e63508423dd55da3a092aba7181c76a318d6",
+    "pcr.zh-CN.md": "cc373c1e888a655a2ece5a4feedc0cd2edbc7762c64d01a8d800028508ea9490",
+    "structured.yaml": "0755fcc33b6d17bf946bb787033aad926aba377254c82466307e278a48729e53"
+  },
+  "sources": [
+    {
+      "id": "primus-rpet-gate-2025",
+      "url": "https://nexus.openlca.org/ws/files/38601#page=4",
+      "locator": "§3 and Table 1, pp. 4–5, material inputs and wastewater treatment",
+      "judgment": "Names polyacrylamide, polyaluminium chloride, hydrochloric acid and other candidates in a gate-to-gate aggregate. Neither assigns each material to a stage or plant nor establishes a direct final effluent discharge or a local dose."
+    },
+    {
+      "id": "faerber-schmid-pet-wash-treatment",
+      "url": "https://www.faerber-schmid.ch/en/unternehmen/news/wastewater-treatment-from-pet-bottles-recycling-processes/",
+      "locator": "Wastewater treatment case, paragraphs describing baseline process and alternative treatment",
+      "judgment": "First-party PET washwater treatment case identifies PAC or ferric chloride, polymer flocculants and hydrochloric acid as a possible pretreatment aid. The alternative eliminated acidification. Requires documented actual chemical, stage and grade."
+    },
+    {
+      "id": "franklin-recycled-resin-2011",
+      "url": "https://petresin.org/wp-content/uploads/2023/03/Franklin-LCI-Recycled-HDPE-and-PET-Resin-2010-rev-2011.pdf#page=34",
+      "locator": "Ch. 2 Table 2-9, p. 2-15 and next-page p. 2-16",
+      "judgment": "Primary PET reclaimer survey separately screens suspended solids, BOD, COD and atmospheric particulates. Aggregate loads provide neither speciation for grinding nor the direct final outfall or eligible site quantity."
+    },
+    {
+      "id": "epa-ap42-natural-gas-combustion",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf",
+      "locator": "AP-42 §1.4.3, §1.4.5 and Tables 1.4-1 and 1.4-2",
+      "judgment": "Identifies natural gas CH4, N2O, NOx, CO and CO2, and shows distinct equipment, load and control categories as well as standard volume factor units. Boiler/furnace factors need source matching and are not assigned by default to a foundry burner."
+    },
+    {
+      "id": "ipcc-2006-off-road-combustion",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=36",
+      "locator": "Vol. 2 Ch. 3 §3.3.1, Eqs. 3.3.1 and 3.3.3, Table 3.3.1",
+      "judgment": "Confirms CH4/N2O for off-road industrial diesel. Pick compatible engine class, vintage, duty, aftertreatment, fuel and whether activity is energy or brake work. Values and defaults are not transferred."
+    },
+    {
+      "id": "pet-shredding-airborne-particles-2024",
+      "url": "https://stacks.cdc.gov/view/cdc/208573/cdc_208573_DS1.pdf",
+      "locator": "Study methods, sampling at the mouth of the shredder; results for PET waste",
+      "judgment": "Experimental particulate generation by PET waste shredding supports screening. Indoor/source number concentrations provide no emitted mass factor or outdoor fraction."
+    }
+  ],
+  "projection": {
+    "calculationRules": [
+      "c_stage_chemical_issue",
+      "c_fuel_supply_vs_burn",
+      "c_combustion_species",
+      "c_direct_water_indicators",
+      "c_grinding_air_release"
+    ],
+    "collectionProtocols": [
+      "cp_stage_chemical_issue",
+      "cp_stationary_and_mobile_fuels",
+      "cp_direct_freshwater_indicators",
+      "cp_grinding_air_release"
+    ],
+    "inventoryRows": [
+      "polyaluminium_chloride_solution",
+      "polyacrylamide_flocculant",
+      "hydrochloric_acid_solution",
+      "boiler_methane_to_air",
+      "boiler_nitrous_oxide_to_air",
+      "handling_methane_to_air",
+      "handling_nitrous_oxide_to_air",
+      "tss_to_freshwater",
+      "bod_to_freshwater",
+      "cod_to_freshwater",
+      "filterable_grinding_pm_to_air"
+    ]
+  },
+  "evidenceGaps": [
+    "Input names in PRIMUS are aggregated and do not establish any eligible plant's dosages, product concentration or operation. Phosphoric acid, PDMS and other survey items require stage and material confirmation. No measured site burn, loss disposition, direct outlet concentrations, fugitive grinding mass or supported quantity ranges were provided.",
+    "Native flow searches for all nine distinct concepts returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ],
+  "reviewNotes": [
+    "PAC solution, actual PAM grade and HCl solution are conditional on separately verified on-site treatment. No site-independent recipe or aggregate allocation.",
+    "Document actual stationary natural gas and nonroad handling diesel, CH4 and N2O measured or source matched by technology/fuel duty. Fuel supply includes documented attributable loss and exhaust factors use actual burn or appropriate measured combustion activity. Check scope of purchased heat, steam and transport links.",
+    "Confirmed direct fresh-water TSS, BOD and COD use independently matched loads. BOD and COD are testing indicators in kg O2, distinct from each other, true compounds and indirect waste routes. Only representative outdoor grinding particulate mass crosses the air boundary, separate from capture and indoor or experimental readings. Original first conforming net pellet Q, feed and handover unchanged."
+  ],
+  "checks": {
+    "repeatOfficialProjectionSyncByteIdentical": true,
+    "gitDiffCheck": "pass",
+    "pcrCheckCurrent": "pass",
+    "checkReceipt": "89420-author-check.json",
+    "checkReceiptSha256": "25ef36ddd3950a2a3d475be8e85309b7af9596f4091583dbb994cd771f0abcd7",
+    "measurement": "pass",
+    "measurementCoverage": {
+      "languages": 2,
+      "inventory_rows": 68,
+      "performed": 129,
+      "skipped": 0
+    },
+    "warnings": 30,
+    "amountRangeWarnings": 30
+  }
+}

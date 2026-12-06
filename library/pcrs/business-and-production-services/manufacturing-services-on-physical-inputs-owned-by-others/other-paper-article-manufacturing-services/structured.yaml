@@ -1,10 +1,1018 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88329"
-  title: "Other paper article manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-paper-article-manufacturing-services"
+  classification_refs: "CPC 3.0 88329 (narrower)"
+  covered_products: "Paid toll cutting and specified perforating or punching of one customer's own declared grade of uncoated graphic paper for a ready-to-use specialty article"
+  excluded_products: "Own-account goods, generic plain stock, mixed-grade orders, base pulp or paper production, corrugated or carton manufacture, printing, coating, laminating, binding, and independent logistics"
+  representative_product: "Accepted toll conversion of one declared grade of uncoated graphic paper into unprinted specialty sheets with a designated line perforation or hole pattern"
+  production_route: "Owner roll receipt and work authorization → mechanical sheeting and specified perforation or punching → inspection and documented accepted handoff"
+  market_state: "Separately paid converting work completed. Conforming specialty sheets are ready for their designated use and released to their continuing owner."
+functional_unit:
+  what: "Paid mechanical cutting and actual specified perforating or punching of a customer's own single grade of uncoated graphic paper to a ready-to-use unprinted paper article"
+  how_much: "Service on 1 kg net of conforming sheets first accepted and handed back, on the declared conditioned or as-handover moisture basis"
+  how_well: "Verify grade and grammage, cut length and width, the actual pattern and position, and applicable tear or hole completeness, alignment and edge or defect criteria against the approved order specification. Use documented sampling and inspection. Keep raw results and disposition by lot."
+  how_long_or_cycle: "From intake acceptance of the owner's roll to first documented qualifying handoff, including linked setups, failed attempts and rework. Track residuals to their evidenced transfer or closing holding."
+  reference_flow_link: "accepted_conversion"
+system_boundary:
+  rules:
+    - rule_id: boundary_qualifying_run
+      applies_to: "toll_sheet_conversion"
+      rule: "Include receiving and staging, setup and setup scrap, sheeting, edge trimming, actual line perforation or punching, applicable in-scope rework, inspection, any in-scope handoff packaging and onsite return staging. Include attributable handling and dust extraction. Preserve the same site's documented equipment and pattern stratum."
+      source_ids:
+        - usitc-uncoated-paper-tolling
+        - doe-pulp-paper-profile
+        - midwest-converting-sheeting
+    - rule_id: boundary_goods_and_handoff
+      applies_to: "toll_sheet_conversion"
+      rule: "Close the service at evidenced qualifying handoff to the owner or its authorized recipient. Keep the paper and core custody quantities distinct from the fee service. Upstream paper manufacture, inbound and outbound transport beyond site handoff, later printing, article use and article end of life have separate boundaries. Preserve physical residual custody, and disclose any downstream waste treatment and transport linked to the actual documented fate."
+      source_ids:
+        - unsd-cpc3-division88
+        - usitc-uncoated-paper-tolling
+        - doe-pulp-paper-profile
+        - ghg-product-standard
+    - rule_id: boundary_dust_paths
+      applies_to: "toll_sheet_conversion"
+      rule: "Identify where each cutter, perforator, punch and extraction system discharges. Distinguish captured solids, indoor recirculation, outdoor point discharge and plausible fugitive outdoor discharge. Record fractions and basis and investigate attributable outdoor paths before claiming zero. The postpress source describes physically similar finishing operations and supplies neither printing operations for this scope nor a paper converting emission factor."
+      source_ids:
+        - epa-postpress-particulate
+        - midwest-converting-sheeting
+    - rule_id: boundary_rework_gate
+      applies_to: "toll_sheet_conversion"
+      rule: "Retain all attempts from eligible orders through terminal closure. Track held work and its inputs forward together, and include terminated attempts with zero accepted mass and their measured resource and waste burdens in the matched closed cohort. Keep off-scope jobs separate."
+      source_ids:
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "The site's receiving record identifies customer-owned manufactured uncoated graphic paper rolls of one declared grade, verified custody, actual roll mass and core tare, separate paid conversion terms and the order-specific cut and perforation or hole drawing."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Separately paid mechanical cutting and perforation or punching of the customer's owned manufactured paper roll to a ready-to-use unprinted specialty article for approved handoff."
+  recursive_input_rule: "Record the owner paper as physical custody and reconcile it separately from the conversion reference. Link actual upstream production of the paper embodied in the conforming output or permanently consumed once in a combined goods study, at its declared boundary. Do not substitute a recursive converting service for the roll supplier or re-add upstream paper in the service unit."
+  upstream_dataset_requirement: "Match linked electricity, included provider-supplied consumables, packaging and treatment to the actual period, geography, technology and boundary. Record paper grade, supplier and production boundary for a combined study, with explicit gaps where unresolved."
+  disclosure: "Report site, observation and closure periods, grade and pattern, selected moisture basis, electricity coverage, capture and exhaust paths, owner input and return quantities, packaging, residual fate and any missing or separately modelled upstream links."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted toll paper converting service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Converter site and order and lot keys"
+    - "evidence of continuous customer title and separate paid fee"
+    - "input grade and grammage"
+    - "sheet dimensions"
+    - "actual perforation or punch geometry and tolerances"
+    - "conditioning or as-handover moisture basis and tare"
+    - "first conformance and qualifying owner handoff"
+    - "eligible closed cohort"
+    - "metering and dust scope"
+    - "residual custody and fates"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_accepted_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh first conforming accepted sheets on a calibrated scale. Remove pallets, wrap and other actual tare and keep rolls, cores, remnants, rejects and waste out of the accepted mass. Keep the measured accepted sheet count for reconciliation only."
+  - id: match_paper_mass_basis
+    applies_to: "paper custody and losses"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record weighing and conditioning conditions, converting grams to kilograms by dividing by 1,000. Use a common declared moisture basis or make a traceable measured adjustment before comparing paper masses. Record actual grammage in g/m2 and cut geometry in mm as qualifiers. Nominal grammage or unperforated face area cannot replace net mass."
+  - id: measure_electricity_and_dust
+    applies_to: "converting_electricity, airborne_paper_particulate"
+    required_property_ref:
+      name: "Energy and Mass"
+      uuid: ""
+    required_unit: "kWh, kg"
+    rule: "Preserve electricity readings in kWh and use kWh × 3.6 only for a compatible MJ dataset. For an outdoor mass calculated from concentration in mg/m3, multiply by the matched gas volume in m3 on the same sampling basis and divide by 1,000,000 for kg. Record fraction, outlet and interval. Keep collected solids and overlapping size metrics distinct from the chosen emission quantity."
+process_map:
+  - id: toll_sheet_conversion
+    name: "Customer paper receiving, mechanical conversion, acceptance and handoff"
+    inclusion: "required"
+    inclusion_condition: "Single site and documented grade, cut and pattern stratum with qualifying owner orders"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: toll_sheet_conversion
+    label: "Customer paper receiving, mechanical conversion, acceptance and handoff"
+    inputs:
+      product:
+        - row_id: owner_paper_roll
+          role: "Customer-owned uncoated graphic paper roll"
+          name: "Customer-owned uncoated graphic paper roll"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The qualifying grade enters in custody. Measure paper separately from the core, wrappings and other tare."
+          amount:
+            expression: "Net paper received by roll and lot on the declared conditioning basis"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usitc-uncoated-paper-tolling
+            ranges: []
+        - row_id: owner_paperboard_core
+          role: "Customer-owned paperboard roll core"
+          name: "Customer-owned paperboard roll core"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the paperboard core if present. It has a separate custody balance and never contributes to paper throughput."
+          amount:
+            expression: "Tared mass of the actual paperboard cores received"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: converting_electricity
+          role: "Grid electricity for conversion"
+          name: "Grid electricity for conversion"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use one non-overlapping site electricity amount. The ledger separates sheeting and perforating or punching, idle or setup, extraction, and other attributable auxiliary duty."
+          amount:
+            expression: "Attributable meter total after reconciling line and support coverage"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - doe-pulp-paper-profile
+                - ghg-product-standard
+            ranges: []
+        - row_id: paper_wrap
+          role: "Kraft paper wrapping"
+          name: "Kraft paper wrapping"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If used for the in-scope handoff, record the actual kraft wrapping consumed, including packing retries. Record other actual materials as separate atomic inputs."
+          amount:
+            expression: "Net kraft wrap issued less unused returns"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usitc-uncoated-paper-tolling
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_conversion
+          role: "Accepted toll paper converting service"
+          name: "Accepted toll paper converting service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This quantitative reference measures qualifying work by the net mass of fully conforming paper first accepted and handed to its owner or authorized recipient. Record the physical paper handoff separately."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-division88
+                - usitc-uncoated-paper-tolling
+            ranges: []
+        - row_id: accepted_owner_sheets
+          role: "Accepted perforated or punched uncoated paper sheets returned to the owner"
+          name: "Accepted perforated or punched uncoated paper sheets returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Carry the actual paper mass separately for custody reconciliation and optional downstream linkage. This physical movement does not confer title on the converter or add another service output."
+          amount:
+            expression: "Net accepted paper mass at first conforming handoff"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-32199
+                - usitc-uncoated-paper-tolling
+            ranges: []
+        - row_id: unused_owner_paper
+          role: "Usable unprocessed uncoated graphic paper returned to the owner"
+          name: "Usable unprocessed uncoated graphic paper returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track customer paper returned unused by lot and record the custody decision. Exclude returns from the service denominator."
+          amount:
+            expression: "Net mass of unused, usable paper returned"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usitc-uncoated-paper-tolling
+                - ghg-product-standard
+            ranges: []
+        - row_id: returned_paperboard_core
+          role: "Reusable paperboard roll core returned to the owner"
+          name: "Reusable paperboard roll core returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a reusable core only with a documented handoff. Close its separate custody balance."
+          amount:
+            expression: "Net mass of usable paperboard cores returned"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: usable_nonconforming_paper
+          role: "Reusable nonconforming uncoated paper returned to the owner"
+          name: "Reusable nonconforming uncoated paper returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where the owner accepts a non-waste use for nonconforming material, track its separate physical return and evidence of that use. This return contributes no accepted service mass."
+          amount:
+            expression: "Net mass of reusable nonconforming paper returned with documented owner disposition"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usitc-uncoated-paper-tolling
+                - ghg-product-standard
+            ranges: []
+      waste:
+        - row_id: paper_trim
+          role: "Uncoated paper edge trim waste"
+          name: "Uncoated paper edge trim waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh segregated edge and setup trim, excluding separately logged punch chads and rejects."
+          amount:
+            expression: "Net mass of irreversibly discarded edge and setup trim"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - doe-pulp-paper-profile
+                - epa-postpress-particulate
+            ranges: []
+        - row_id: paper_punch_chads
+          role: "Uncoated paper punch chad waste"
+          name: "Uncoated paper punch chad waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where a punch removes discrete pieces, weigh the separated chads. For a slit perforation with no detached chads, document absence and still screen for dust."
+          amount:
+            expression: "Net chad mass where generated and separately measured"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usitc-uncoated-paper-tolling
+                - epa-postpress-particulate
+            ranges: []
+        - row_id: paper_rejects
+          role: "Rejected uncoated paper sheet waste"
+          name: "Rejected uncoated paper sheet waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record finally discarded paper from failed work or destroyed test samples, after tracing recoverable in-process rework separately. Count collected paper once."
+          amount:
+            expression: "Net mass of finally discarded nonconforming or test paper"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: spent_paperboard_core
+          role: "Discarded paperboard roll core"
+          name: "Discarded paperboard roll core"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Assign discarded actual paperboard cores to the documented receiving route on the core balance only."
+          amount:
+            expression: "Net mass of discarded paperboard roll cores"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: captured_paper_dust
+          role: "Captured paper particulate waste"
+          name: "Captured paper particulate waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh dust captured within the converter boundary without gross bag, filter or unrelated material mass. Separate it from edge trim and outdoor emissions."
+          amount:
+            expression: "Measured net captured paper dust mass"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-postpress-particulate
+            ranges: []
+      elementary:
+        - row_id: airborne_paper_particulate
+          role: "Total suspended paper particulate released to ambient air"
+          name: "Total suspended paper particulate released to ambient air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record supported outdoor releases only. Preserve size fractions and their measurement boundaries in the dust ledger. Never sum nested metrics or equate indoor recirculation with outdoor release."
+          amount:
+            expression: "Site-supported outdoor total suspended paper particulate mass for the covered intervals"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-postpress-particulate
+                - ghg-product-standard
+            ranges: []
+allocation_rules:
+  - rule_id: assign_direct_conversion
+    applies_to: "toll_sheet_conversion"
+    rule: "Assign grade-specific roll stock, direct materials, line power, setup, rework, inspection and the corresponding residual quantities to their actual orders. For failed eligible orders at terminal closure, keep the burdens in the cohort numerator and count zero accepted mass. Carry held orders and all their burdens to the cohort where they close. Keep other grades, patterns, stages and off-scope orders separately traceable."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: allocate_shared_support
+    applies_to: "converting_electricity"
+    rule: "Use direct submetering first. Subtract separately measured and unrelated loads from the shared parent meter for identical time windows. Share the verified nonnegative remainder across all served jobs by a causal measured driver. Use mode-specific measured active power times logged duration for equipment with changing load. Use running time alone only after documenting comparable demand. Preserve the full meter reconciliation and withhold representative results where coverage or a causal allocation is unresolved."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: exclude_customer_property_credit
+    applies_to: "toll_sheet_conversion"
+    rule: "The single reference is the converting service. Reconcile customer papers and cores in separate custody balances. Record any demonstrated reuse or recycling fate without assigning avoided virgin production or scrap revenue as a credit in this service profile. If an independently marketed co-product exists, separate the route or require case-specific subdivision and documented treatment before reuse."
+    source_ids:
+      - unsd-cpc3-division88
+      - usitc-uncoated-paper-tolling
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_scope
+      process_id: "toll_sheet_conversion"
+      flow_role: "ownership, fee and eligible cohort"
+      record_type: "order, intake and settlement dossier"
+      raw_fields: "order and protected owner keys, roll and grade codes, title and custody terms, work specification revision, converting fee and settlement, recipient authorization, dates and terminal state"
+      collection_method: "Join executed work order, roll receipts, evidence of title before and through handoff, separately settled fee, run tickets and terminal decisions by order. Retain open and excluded order lists."
+      unit: "order, date"
+      frequency: "Every intake, change, handoff and closure"
+      temporal_coverage: "Full history of eligible terminal orders, with open jobs and burdens tracked through carryover"
+      site_scope: "Single converter, documented line and specification stratum"
+      aggregation_rule: "One eligible record per order and distinct closure of all accepted, failed and still-open lots"
+      quality_evidence: "Matched order, material receipt, ownership terms, fee settlement and authorized recipient record"
+    - protocol_id: cp_paper_custody
+      process_id: "toll_sheet_conversion"
+      flow_role: "paper, core and packaging custody"
+      record_type: "weighing, issue and inventory ledger"
+      raw_fields: "lot and roll, grade and grammage, gross and tare, actual paper moisture basis, opening and closing unprocessed stock and work in process, receipts, issues, reusable returns, core receipts and fates, packaging issues"
+      collection_method: "Use verified scales and traced actual tare or separate core weighing. Record the paper conditioning and match bases. Trace within-site transfers, stock and paper laid aside for rework. Record packaging kept on finished goods independently of paper mass."
+      unit: "kg, g/m2"
+      frequency: "Each material receipt, issue, return and stock close"
+      temporal_coverage: "Selected closed order histories and reconciled holding periods"
+      site_scope: "Intake, conversion, stores and handoff at selected site"
+      aggregation_rule: "Reconcile net paper and core balances separately per order and lot with all applicable opening and closing stocks and non-overlapping dispositions"
+      quality_evidence: "Roll tag, verified scale and tare records, stock counts and movement signatures"
+    - protocol_id: cp_acceptance
+      process_id: "toll_sheet_conversion"
+      flow_role: "accepted sheets and service reference"
+      record_type: "inspection, weighing and handoff log"
+      raw_fields: "order and lot, sheet grade and grammage, drawing revision, cut and perforation dimensions and tolerances, instrument, sample plan, raw results, rejects and repeat attempt codes, gross and tare and conditioned net, accepted sheet count, first acceptance and receiver record"
+      collection_method: "Test actual cut and pattern against the approved specification. Weigh conforming accepted output on calibrated scales and match each weighed sublot to first accepted custody transfer. Keep failed lots, withdrawn acceptance records and all repeat inspections."
+      unit: "kg, mm, g/m2, sheet count"
+      frequency: "Each inspection and first accepted sublot handoff"
+      temporal_coverage: "Complete accepted, failed and reworked histories of the closed cohort"
+      site_scope: "Identified inspection station and release point"
+      aggregation_rule: "Sum positive net mass for unique first conforming accepted handoffs. A linked repeat attempt on the same material adds no accepted mass."
+      quality_evidence: "Drawing, calibration and sampling records, raw results, weighing tickets and authorized receipt"
+    - protocol_id: cp_electricity
+      process_id: "toll_sheet_conversion"
+      flow_role: "direct line and auxiliary electricity"
+      record_type: "meter and operating mode ledger"
+      raw_fields: "device and boundary, meter IDs and timestamps, direct and shared kWh, served orders, setups and idle, extraction and handling duty, measured active power, runtimes and unrelated loads"
+      collection_method: "Read submeter intervals and reconcile against the parent meter. If a device lacks a submeter, use measured representative power by run mode and logged time. Identify overlapping loads and unusable gaps."
+      unit: "kWh, W, min"
+      frequency: "Each metered interval and power mode covering selected runs"
+      temporal_coverage: "Entire dated observed window for the eligible closed orders, including attributable setup and retry time"
+      site_scope: "Conversion line, identifiable dust extraction, inspection, handling and onsite packaging support"
+      aggregation_rule: "Attribute direct kWh and physical shares of verified non-overlapping common kWh to the matched cohort"
+      quality_evidence: "Meter boundary diagram, calibration or verification, readouts, runtime and parent-meter reconciliation"
+    - protocol_id: cp_residuals
+      process_id: "toll_sheet_conversion"
+      flow_role: "trim, chads, rejects, dust and cores"
+      record_type: "segregated residual and destination ledger"
+      raw_fields: "order and lot, stream ID, net mass and tare, scale, event date, closing holding, owner direction, recipient and transfer record, actual fate where known"
+      collection_method: "Weigh segregated residuals by stream. Follow custody to first evidenced transfer or closing holding. Separate reusable returned material of any condition, spent cores, and permanently lost paper. Keep unknown destinations and treatment visible."
+      unit: "kg"
+      frequency: "Each stream collection, stock change and transfer"
+      temporal_coverage: "All eligible closed orders and their mass dispositions during the declared tracking window"
+      site_scope: "Conversion and residual collection points at selected site"
+      aggregation_rule: "Reconcile physical residual categories without duplicating internally handled or captured paper"
+      quality_evidence: "Net scale tickets, collection labels, recipient or storage evidence and treatment receipt where available"
+    - protocol_id: cp_dust_paths
+      process_id: "toll_sheet_conversion"
+      flow_role: "captured dust and outdoor particulate"
+      record_type: "equipment, exhaust and dust evidence ledger"
+      raw_fields: "machine or capture ID, run mode, outlet and indoor or outdoor path, report date, covered time, measurement method and particle fraction, net captured mass, concentration and gas volume or directly measured mass, detection limit and uncertainty"
+      collection_method: "Survey exhaust routing and outdoor fugitive paths. Log net captures separately. For an emitting path use supported site measurement or a documented site-specific estimate with coverage and applicability stated. Preserve TSP, PM10 and PM2.5 readings and metadata separately where available."
+      unit: "kg, mg/m3, m3"
+      frequency: "Each applicable stream or mode measurement and whenever the route or controls change"
+      temporal_coverage: "Representative activity-matched intervals with any uncovered portion disclosed"
+      site_scope: "Actually served line, extraction discharge points and plausible attributable fugitive pathways"
+      aggregation_rule: "Aggregate valid non-overlapping intervals for the same particle metric and outdoor boundary. Keep indoor observations and captured mass separately."
+      quality_evidence: "Route diagram, test or measurement report, matched volume and time, detection limits and net captured-mass records"
+  calculation_rules:
+    - id: calc_accepted_mass
+      applies_to: "accepted_conversion, accepted_owner_sheets"
+      rule: "Derive net paper per eligible sublot from its measured gross handoff quantity less actual packaging and other tare. Sum unique first conforming handoffs with continuing owner link and a paid conversion fee to obtain accepted kg for the closed cohort. Failed and repeated handoffs add zero accepted mass. A nonpositive denominator blocks normalization."
+      inputs:
+        - cp_order_scope
+        - cp_paper_custody
+        - cp_acceptance
+      output: "Accepted cohort mass in kg and separately reconciled physical handoff"
+      source_ids:
+        - usitc-uncoated-paper-tolling
+        - ghg-product-standard
+    - id: calc_paper_and_core_balance
+      applies_to: "toll_sheet_conversion"
+      rule: "At the shared declared paper moisture basis, opening paper holding plus receipts equals accepted paper, usable returns, closing paper holding and irreversible paper loss. Track reusable returns after failed conversion on a separate line where present. Loss contains trim, chads, rejected paper, captured paper dust and supported outdoor paper dust, each counted once. Quantify measured inventory changes and disclose the remaining balance difference and uncertainty. Use separate opening, receipts, returns, waste and closing stock terms for cores. Treat rework transfers as internal. Never assign the unexplained difference to air emissions."
+      inputs:
+        - cp_paper_custody
+        - cp_acceptance
+        - cp_residuals
+        - cp_dust_paths
+      output: "Reconciled net paper and core balances, and separately evidenced loss categories and unexplained difference"
+      source_ids:
+        - usitc-uncoated-paper-tolling
+        - epa-postpress-particulate
+        - ghg-product-standard
+    - id: calc_direct_shared_electricity
+      applies_to: "converting_electricity"
+      rule: "Sum non-overlapping attributable direct kWh and shared kWh assigned by the measured driver. Where supported, calculate device kWh as measured average active watts multiplied by operating minutes and divided by 60,000 by mode. Reconcile the shared remainder and all served orders to the matching parent interval."
+      inputs:
+        - cp_electricity
+        - cp_order_scope
+      output: "Attributable closed-cohort electricity, kWh"
+      source_ids:
+        - ghg-product-standard
+    - id: calc_outdoor_paper_dust
+      applies_to: "airborne_paper_particulate, captured_paper_dust"
+      rule: "For each supported outdoor outlet and non-overlapping interval, use the directly measured mass or calculate mass as same-basis concentration times matched gas volume with the unit conversion in section 4. Aggregate only like size metrics for non-overlapping outdoor pathways. Document actual coverage and the basis of any fugitive estimate. Keep captured mass as a waste quantity and report nested size results as companion observations. If the site lacks a supported total metric, disclose the gap."
+      inputs:
+        - cp_dust_paths
+        - cp_residuals
+      output: "Measured captured paper dust, supported outdoor paper particulate by metric, and documented coverage or gap"
+      source_ids:
+        - epa-postpress-particulate
+        - ghg-product-standard
+    - id: calc_cohort_intensity
+      applies_to: "toll_sheet_conversion"
+      rule: "Divide each applicable quantity summed across the eligible closed cohort by that cohort's positive accepted kilograms from calc_accepted_mass. Include repeats, waste and terminal failures for the same cohort in the appropriate numerators. Keep the physical owner paper quantities and upstream link scope as companion balances."
+      inputs:
+        - cp_order_scope
+        - cp_acceptance
+        - cp_paper_custody
+        - cp_electricity
+        - cp_residuals
+        - cp_dust_paths
+      output: "Inventory per 1 kg reference flow and separately identified owner-material records"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_qualifying_toll_order
+      applies_to: "cp_order_scope, cp_acceptance"
+      requirement: "Verify continuing original owner title through release, payment for service, designated ready-use grade and the actual applied pattern. Preserve approved tolerances, sampling and failed observations. Record protected keys that permit independent joins."
+      evidence: "Ownership and work order evidence, proof of fee settlement, signed inspection and handoff documents"
+    - id: dq_cohort_and_paper_closure
+      applies_to: "cp_paper_custody, cp_acceptance, cp_residuals"
+      requirement: "Match grade, site, pattern and conditioning basis throughout the cohort. Define and justify an uncertainty-based balance tolerance before applying closure checks. Report unexplained variance and incomplete stocks. Track counts, packaging and core tare separately from net paper."
+      evidence: "Scale checks, lot joins, calculated balances with tolerance basis, retry and closing holding ledgers"
+    - id: dq_meter_and_dust_coverage
+      applies_to: "cp_electricity, cp_dust_paths"
+      requirement: "Record instrument checks, modeled quantities, missing intervals and uncovered emission pathways. Distinguish demonstrated zero from unknown, non-detect and non-applicable flows. Treat captured paper dust, emitted particulate and particle size fractions as distinct observations."
+      evidence: "Meter and routing diagrams, interval reconciliation, weighing and air test records, detection limits and allocation drivers"
+    - id: dq_actual_fate
+      applies_to: "cp_residuals"
+      requirement: "Confirm physical transfer and recipient by stream where documented. Treat unknown fate and stored material explicitly. Attach treatment only for a verified route and disclose its separate boundary."
+      evidence: "Segregated weighing, inventory and dispatch logs, recipient and treatment receipts where applicable"
+validation_rules:
+  - rule_id: validate_order_scope
+    applies_to: "toll_sheet_conversion"
+    rule: "Require executed evidence of separate payment, continuous customer title, single grade, actual specified perforation or punch, and intended ready-use function. Reject plain stock cutting, paid printing, mixed-grade runs, and conversion on paper that the converter owns during the work. Record missing applicable evidence as inconclusive and withhold representative reuse."
+    source_ids:
+      - unsd-cpc3-88329
+      - unsd-cpc3-division88
+      - unsd-isic4-1709
+      - usitc-uncoated-paper-tolling
+  - rule_id: validate_first_handoff
+    applies_to: "accepted_conversion"
+    rule: "Reconcile positive net kg on the common declared basis with actual tare, release test against the current drawing, documented first conformance and accepted own-property handoff. Reject output counts that duplicate retries or substitute gross stock, purchased weight or nominal geometry."
+    source_ids:
+      - usitc-uncoated-paper-tolling
+      - ghg-product-standard
+  - rule_id: validate_cohort_mass_and_power
+    applies_to: "toll_sheet_conversion"
+    rule: "Verify matched dates, site, grade and pattern; a positive denominator; complete closure and carryover; stock and residual balances within the site's justified tolerance; and traceable non-overlapping line and auxiliary energy. Retain failures and keep owner roll burdens from entering twice in any combined article model."
+    source_ids:
+      - doe-pulp-paper-profile
+      - ghg-product-standard
+  - rule_id: validate_dust_and_fate
+    applies_to: "airborne_paper_particulate, captured_paper_dust, toll_sheet_conversion"
+    rule: "Verify that each included release is a supported outer-boundary air exchange with consistent metric and no overlapping mass. Check segregated captures and disposal, reuse or custody evidence. Record unresolved applicable quantities or routes as incomplete and prevent unsupported environmental assumptions."
+    source_ids:
+      - epa-postpress-particulate
+      - midwest-converting-sheeting
+      - ghg-product-standard
+  - rule_id: validate_downstream_claim
+    applies_to: "toll_sheet_conversion"
+    rule: "Confirm compatible native identity and units and the actual scope of each linked dataset before native export. Record observed zero, applicability and missing evidence separately. This service profile can represent a qualified conversion step. A complete article footprint requires separately matched upstream paper, transport and downstream scenarios."
+    source_ids:
+      - unsd-cpc3-division88
+      - unsd-cpc3-32199
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "secondary_dataset when evidence establishes comparable toll conversion by grade, pattern, equipment, site and data coverage"
+  downstream_use: "Link the verified conversion against the correct mass plus the actual upstream paper consumed once in a combined article study. Follow separately declared packaging, utility and treatment scope to avoid overlapping burdens."
+  allowed_use: "Comparable mechanical sheeting and actual required paper perforation or punching on one customer-owned uncoated paper grade through accepted ready-to-use article handoff"
+  excluded_use: "Whole article footprint in isolation, base paper supply, generic stock cutting, carton manufacture, printing, paperboard, other conversion technologies and unsupported geography, dimensions, patterns or use cases"
+  required_metadata: "Site, observation and cohort closure, input grade and grammage, cut and pattern criteria, title and fee, evidence identifiers, weighing basis, matched denominator, metering coverage, dust pathways, packaging and downstream residual routing"
+  required_quality_disclosure: "Unresolved native identities, actual failed and unfinished orders, mass reconciliation and tolerance, meter method and missing coverage, dust metric and detection boundary, actual versus unverified fates and upstream paper linkage. There are no supported representative conversion yields, kWh, dust factors or waste ranges for this profile."
+  update_trigger: "Evidence changes in grade, perforation or punch, line or control technology, ownership and fee arrangement, acceptance criteria, site, baseline scope or actual measured activity and destinations"
+data_sources:
+  - id: "unsd-cpc3-88329"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, p. 477](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=477)"
+    used_for: "Subclass and adjacent paper manufacturing services"
+  - id: "unsd-cpc3-division88"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, p. 473](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=473)"
+    used_for: "Division 88 ownership and service fee definition"
+  - id: "unsd-cpc3-32199"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, p. 148](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=148)"
+    used_for: "Physical goods cut to size or shape"
+  - id: "unsd-cpc3-3212"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 class 3212](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/3212)"
+    used_for: "Excluded ordinary uncoated graphic paper stock"
+  - id: "unsd-cpc3-891"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 group 891](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/891)"
+    used_for: "Separately classified printing services"
+  - id: "unsd-isic4-1709"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev.4 class 1709](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1709)"
+    used_for: "Ready-to-use printing and writing paper, with distinct bulk paper and printing exclusions"
+  - id: "usitc-uncoated-paper-tolling"
+    type: "official_guidance"
+    reference: "[USITC Publication 4522, March 2015, pp. VI-12–VI-14](https://www.usitc.gov/publications/701_731/pub4522.pdf)"
+    used_for: "Actual toll conversion questionnaire evidence for specialty sizes and perforation or punching, retained ownership, finished return and separate fee"
+  - id: "matthias-paper-toll-cutting"
+    type: "literature"
+    reference: "[Matthias Paper, converting capability](https://matthiaspaper.com/)"
+    used_for: "First-party corroboration of toll sheeting and guillotine cutting capability"
+  - id: "midwest-converting-sheeting"
+    type: "literature"
+    reference: "[Midwest Converting, precision sheeting capabilities](https://www.midwestconverting.com/converting-services/)"
+    used_for: "First-party corroboration of specialty paper sheeting and dust collection capability"
+  - id: "epa-postpress-particulate"
+    type: "official_guidance"
+    reference: "[US EPA Technical Support Document for Title V Permitting of Printing Facilities, Appendix A, p. A-6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101E9VX.txt)"
+    used_for: "Physical finishing analogy for paper dust generation, capture and indoor or outdoor exhaust paths"
+  - id: "doe-pulp-paper-profile"
+    type: "literature"
+    reference: "[US DOE Energy and Environmental Profile of the U.S. Pulp and Paper Industry, section 7.1, pp. 68–69](https://www1.eere.energy.gov/manufacturing/resources/forest/pdfs/pulppaper_profile.pdf)"
+    used_for: "Separation of manufactured paper reel and downstream trimming and sheeting"
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "[WRI and WBCSD GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Attributable scope, site data quality, subdivision and defensible physical allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:e4cde78a94102229ef4917fd96a897e5bcd0cce69f2701f312af8e412be17f32"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7255"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7255
+          line: 63
+          column: 1
+        end:
+          offset: 10942
+          line: 83
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The site's receiving record identifies customer-owned manufactured uncoated graphic paper rolls of one declared grade, verified custody, actual roll mass and core tare, separate paid conversion terms and the order-specific cut and perforation or hole drawing. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Separately paid mechanical cutting and perforation or punching of the customer's owned manufactured paper roll to a ready-to-use unprinted specialty article for approved handoff. |\n| recursive_input_rule | Record the owner paper as physical custody and reconcile it separately from the conversion reference. Link actual upstream production of the paper embodied in the conforming output or permanently consumed once in a combined goods study, at its declared boundary. Do not substitute a recursive converting service for the roll supplier or re-add upstream paper in the service unit. |\n| upstream_dataset_requirement | Match linked electricity, included provider-supplied consumables, packaging and treatment to the actual period, geography, technology and boundary. Record paper grade, supplier and production boundary for a combined study, with explicit gaps where unresolved. |\n| disclosure | Report site, observation and closure periods, grade and pattern, selected moisture basis, electricity coverage, capture and exhaust paths, owner input and return quantities, packaging, residual fate and any missing or separately modelled upstream links. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_qualifying_run` | toll_sheet_conversion | Include receiving and staging, setup and setup scrap, sheeting, edge trimming, actual line perforation or punching, applicable in-scope rework, inspection, any in-scope handoff packaging and onsite return staging. Include attributable handling and dust extraction. Preserve the same site's documented equipment and pattern stratum. | usitc-uncoated-paper-tolling, doe-pulp-paper-profile, midwest-converting-sheeting |\n| `boundary_goods_and_handoff` | toll_sheet_conversion | Close the service at evidenced qualifying handoff to the owner or its authorized recipient. Keep the paper and core custody quantities distinct from the fee service. Upstream paper manufacture, inbound and outbound transport beyond site handoff, later printing, article use and article end of life have separate boundaries. Preserve physical residual custody, and disclose any downstream waste treatment and transport linked to the actual documented fate. | unsd-cpc3-division88, usitc-uncoated-paper-tolling, doe-pulp-paper-profile, ghg-product-standard |\n| `boundary_dust_paths` | toll_sheet_conversion | Identify where each cutter, perforator, punch and extraction system discharges. Distinguish captured solids, indoor recirculation, outdoor point discharge and plausible fugitive outdoor discharge. Record fractions and basis and investigate attributable outdoor paths before claiming zero. The postpress source describes physically similar finishing operations and supplies neither printing operations for this scope nor a paper converting emission factor. | epa-postpress-particulate, midwest-converting-sheeting |\n| `boundary_rework_gate` | toll_sheet_conversion | Retain all attempts from eligible orders through terminal closure. Track held work and its inputs forward together, and include terminated attempts with zero accepted mass and their measured resource and waste burdens in the matched closed cohort. Keep off-scope jobs separate. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 76
+          text: "# Toll cutting and perforating or punching of customer-owned uncoated paper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7255
+              line: 63
+              column: 1
+            end:
+              offset: 7276
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22136"
+      family: "allocation"
+      span:
+        start:
+          offset: 22136
+          line: 317
+          column: 1
+        end:
+          offset: 23897
+          line: 325
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_direct_conversion` | toll_sheet_conversion | Assign grade-specific roll stock, direct materials, line power, setup, rework, inspection and the corresponding residual quantities to their actual orders. For failed eligible orders at terminal closure, keep the burdens in the cohort numerator and count zero accepted mass. Carry held orders and all their burdens to the cohort where they close. Keep other grades, patterns, stages and off-scope orders separately traceable. | ghg-product-standard |\n| `allocate_shared_support` | converting_electricity | Use direct submetering first. Subtract separately measured and unrelated loads from the shared parent meter for identical time windows. Share the verified nonnegative remainder across all served jobs by a causal measured driver. Use mode-specific measured active power times logged duration for equipment with changing load. Use running time alone only after documenting comparable demand. Preserve the full meter reconciliation and withhold representative results where coverage or a causal allocation is unresolved. | ghg-product-standard |\n| `exclude_customer_property_credit` | toll_sheet_conversion | The single reference is the converting service. Reconcile customer papers and cores in separate custody balances. Record any demonstrated reuse or recycling fate without assigning avoided virgin production or scrap revenue as a credit in this service profile. If an independently marketed co-product exists, separate the route or require case-specific subdivision and documented treatment before reuse. | unsd-cpc3-division88, usitc-uncoated-paper-tolling, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 76
+          text: "# Toll cutting and perforating or punching of customer-owned uncoated paper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22136
+              line: 317
+              column: 1
+            end:
+              offset: 22176
+              line: 317
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35755"
+      family: "validation"
+      span:
+        start:
+          offset: 35755
+          line: 357
+          column: 1
+        end:
+          offset: 38152
+          line: 367
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_order_scope` | toll_sheet_conversion | Require executed evidence of separate payment, continuous customer title, single grade, actual specified perforation or punch, and intended ready-use function. Reject plain stock cutting, paid printing, mixed-grade runs, and conversion on paper that the converter owns during the work. Record missing applicable evidence as inconclusive and withhold representative reuse. | unsd-cpc3-88329, unsd-cpc3-division88, unsd-isic4-1709, usitc-uncoated-paper-tolling |\n| `validate_first_handoff` | accepted_conversion | Reconcile positive net kg on the common declared basis with actual tare, release test against the current drawing, documented first conformance and accepted own-property handoff. Reject output counts that duplicate retries or substitute gross stock, purchased weight or nominal geometry. | usitc-uncoated-paper-tolling, ghg-product-standard |\n| `validate_cohort_mass_and_power` | toll_sheet_conversion | Verify matched dates, site, grade and pattern; a positive denominator; complete closure and carryover; stock and residual balances within the site's justified tolerance; and traceable non-overlapping line and auxiliary energy. Retain failures and keep owner roll burdens from entering twice in any combined article model. | doe-pulp-paper-profile, ghg-product-standard |\n| `validate_dust_and_fate` | airborne_paper_particulate, captured_paper_dust, toll_sheet_conversion | Verify that each included release is a supported outer-boundary air exchange with consistent metric and no overlapping mass. Check segregated captures and disposal, reuse or custody evidence. Record unresolved applicable quantities or routes as incomplete and prevent unsupported environmental assumptions. | epa-postpress-particulate, midwest-converting-sheeting, ghg-product-standard |\n| `validate_downstream_claim` | toll_sheet_conversion | Confirm compatible native identity and units and the actual scope of each linked dataset before native export. Record observed zero, applicability and missing evidence separately. This service profile can represent a qualified conversion step. A complete article footprint requires separately matched upstream paper, transport and downstream scenarios. | unsd-cpc3-division88, unsd-cpc3-32199, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 213
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 76
+          text: "# Toll cutting and perforating or punching of customer-owned uncoated paper"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35755
+              line: 357
+              column: 1
+            end:
+              offset: 35777
+              line: 357
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_qualifying_run"
+      identity_kind: "explicit"
+      unit_id: "normative_7255"
+      source_span:
+        start:
+          offset: 8936
+          line: 78
+          column: 1
+        end:
+          offset: 9407
+          line: 78
+          column: 472
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_goods_and_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7255"
+      source_span:
+        start:
+          offset: 9408
+          line: 79
+          column: 1
+        end:
+          offset: 10021
+          line: 79
+          column: 614
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_dust_paths"
+      identity_kind: "explicit"
+      unit_id: "normative_7255"
+      source_span:
+        start:
+          offset: 10022
+          line: 80
+          column: 1
+        end:
+          offset: 10586
+          line: 80
+          column: 565
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_rework_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7255"
+      source_span:
+        start:
+          offset: 10587
+          line: 81
+          column: 1
+        end:
+          offset: 10940
+          line: 81
+          column: 354
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_direct_conversion"
+      identity_kind: "explicit"
+      unit_id: "normative_22136"
+      source_span:
+        start:
+          offset: 22249
+          line: 321
+          column: 1
+        end:
+          offset: 22754
+          line: 321
+          column: 506
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_support"
+      identity_kind: "explicit"
+      unit_id: "normative_22136"
+      source_span:
+        start:
+          offset: 22755
+          line: 322
+          column: 1
+        end:
+          offset: 23352
+          line: 322
+          column: 598
+    - pointer: "/allocation_rules/2"
+      rule_id: "exclude_customer_property_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_22136"
+      source_span:
+        start:
+          offset: 23353
+          line: 323
+          column: 1
+        end:
+          offset: 23895
+          line: 323
+          column: 543
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_order_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_35755"
+      source_span:
+        start:
+          offset: 35850
+          line: 361
+          column: 1
+        end:
+          offset: 36361
+          line: 361
+          column: 512
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_first_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_35755"
+      source_span:
+        start:
+          offset: 36362
+          line: 362
+          column: 1
+        end:
+          offset: 36755
+          line: 362
+          column: 394
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_cohort_mass_and_power"
+      identity_kind: "explicit"
+      unit_id: "normative_35755"
+      source_span:
+        start:
+          offset: 36756
+          line: 363
+          column: 1
+        end:
+          offset: 37187
+          line: 363
+          column: 432
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_dust_and_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_35755"
+      source_span:
+        start:
+          offset: 37188
+          line: 364
+          column: 1
+        end:
+          offset: 37677
+          line: 364
+          column: 490
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_downstream_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_35755"
+      source_span:
+        start:
+          offset: 37678
+          line: 365
+          column: 1
+        end:
+          offset: 38150
+          line: 365
+          column: 473
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7255"
+      source_span:
+        start:
+          offset: 7255
+          line: 63
+          column: 1
+        end:
+          offset: 7276
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7255"
+      source_span:
+        start:
+          offset: 7304
+          line: 67
+          column: 1
+        end:
+          offset: 8863
+          line: 74
+          column: 271
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22136"
+      source_span:
+        start:
+          offset: 22136
+          line: 317
+          column: 1
+        end:
+          offset: 22176
+          line: 317
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35755"
+      source_span:
+        start:
+          offset: 35755
+          line: 357
+          column: 1
+        end:
+          offset: 35777
+          line: 357
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:e4cde78a94102229ef4917fd96a897e5bcd0cce69f2701f312af8e412be17f32"
+  generated_content_sha256: "sha256:79a952e357ac66c8f7c1a6e952a26f6f4d1fb4c23b3164232476c4d9698eaebf"

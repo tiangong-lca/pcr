@@ -13,8 +13,13 @@ const fixtureWorker = new URL(import.meta.url.endsWith('.ts')
 
 function fakeWorkerFactory(scenario: string, children: ChildProcess[], environments: ForkOptions[]) {
   return ((file: string | URL, args: readonly string[], options: ForkOptions) => {
-    environments.push(options);
-    const child = fork(file, args, {...options, env: {...options.env, PCR_VERIFY_POOL_FIXTURE: scenario}});
+    const env: NodeJS.ProcessEnv = {...options.env, PCR_VERIFY_POOL_FIXTURE: scenario};
+    // This excluded fault fixture can be terminated during Node's native V8 flush.
+    // Keep measurement inherited by any real source verification worker.
+    if (file instanceof URL && file.href === fixtureWorker.href) env.NODE_V8_COVERAGE = '';
+    const childOptions = {...options, env};
+    environments.push(childOptions);
+    const child = fork(file, args, childOptions);
     children.push(child);
     return child;
   }) as typeof fork;
@@ -73,7 +78,10 @@ test('out-of-order process replies acknowledge each original position and join c
     createChild: fakeWorkerFactory('valid', children, environments),
   });
   assert.equal(children.length, 2);
-  for (const options of environments) assert.match(options.env?.NODE_OPTIONS ?? '', /(?:^|\s)--max-old-space-size=4096(?:\s|$)/u);
+  for (const options of environments) {
+    assert.match(options.env?.NODE_OPTIONS ?? '', /(?:^|\s)--max-old-space-size=4096(?:\s|$)/u);
+    assert.equal(options.env?.NODE_V8_COVERAGE, '');
+  }
   assertClosed(children);
 });
 
@@ -109,6 +117,7 @@ test('fork creation failure closes workers already created and refuses success',
   let attempts = 0;
   const factory = ((file: string | URL, args: readonly string[], options: ForkOptions) => {
     if (++attempts === 2) throw new Error('fixture fork unavailable');
+    assert.equal(options.env?.NODE_V8_COVERAGE, process.env.NODE_V8_COVERAGE);
     const child = fork(file, args, options);
     children.push(child);
     return child;
@@ -167,9 +176,9 @@ test('child initialization and tasks include only fields consumed by the origina
   Object.assign(fixture.documents[0]!, {unusedAuthoringPayload: 'excluded'});
   const messages: unknown[] = [];
   const children: ChildProcess[] = [];
+  const createFixture = fakeWorkerFactory('valid', children, []);
   const factory = ((file: string | URL, args: readonly string[], options: ForkOptions) => {
-    const child = fork(file, args, {...options, env: {...options.env, PCR_VERIFY_POOL_FIXTURE: 'valid'}});
-    children.push(child);
+    const child = createFixture(file, args, options);
     const originalSend = child.send;
     child.send = ((...sendArgs: unknown[]) => {
       messages.push(structuredClone(sendArgs[0]));

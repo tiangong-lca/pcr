@@ -1,10 +1,997 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88429"
-  title: "Man-made fibre manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.man-made-fibre-manufacturing-services"
+  classification_refs: "Narrower man-made fibre manufacturing service within the stated classification reference. See the manifest and the authoritative classification mapping."
+  covered_products: "Paid melt conversion of customer-owned premanufactured PP pellets into one specified grade of high-tenacity flat, fully drawn, single-bundle continuous PP multifilament on non-retail spools."
+  excluded_products: "Upstream polymer synthesis or separate resin compounding, monofilament, slit tape, staple fibre, staple spinning, further twisting, doubling, cabling, bulk texturing, sewing thread, retail or merchant yarn, fabric, finished textile articles and downstream transport."
+  representative_product: "One kilogram of first-accepted net yarn on an eligible customer job as the basis for quantifying the melt-spinning service."
+  production_route: "Factory custody receipt and lot identification → melt filtration and spinneret formation → quenching, drawing and winding → agreed grade tests, weighing and first authorised factory release. Include verified finish application and in-scope rework."
+  market_state: "First accepted industrial spool of customer-owned yarn released at the processor's gate. Link the job's charged conversion service to the yarn's custody record."
+functional_unit:
+  what: "Complete paid melt-spinning and drawing of customer-owned polypropylene to conforming continuous multifilament yarn, including first authorised factory release."
+  how_much: "Service for 1 kg of accepted net supplied-state yarn, excluding cores and all other packaging."
+  how_well: "One specified flat single-bundle high-tenacity grade, identified by resin grade, yarn linear density, filament count, tenacity, elongation and finish/conditioning state with the order's test methods and criteria. Record actual results and accepted spool identifiers."
+  how_long_or_cycle: "One matched factory lot cohort through its first scoped acceptance. Preserve custody, rework, carryover and subsequently rejected or returned spool records."
+  reference_flow_link: "melt_spinning_service"
+system_boundary:
+  rules:
+    - rule_id: scope_custody
+      applies_to: "Eligible order and ownership"
+      rule: "Match the service agreement, charged conversion line and receiving lot to the plant run, actual grade and first authorised release. Verify the customer's title to the principal feed and resulting yarn continuously. Split independently priced or independently metered excluded operations using actual records. Hold bundled activity for applicability review when no defensible division exists."
+      source_ids:
+        - unsd-cpc-2025
+        - gotawat-pp-jobwork
+        - minifibers-melt-spun
+    - rule_id: plant_gate
+      applies_to: "Covered activity"
+      rule: "Include attributable receipt and storage to the extent used for the job, feed issue, extrusion, melt filtration, spinning, quenching, drawing, winding, any applied finish, integrated inspection and packing, startup and shutdown, in-scope rework, utilities and residual handling. End the service at first authorised acceptance and release at the factory. Link off-site treatment caused by the service on its actual route once."
+      source_ids:
+        - gotawat-pp-jobwork
+        - minifibers-melt-spun
+        - lohia-pp-sdw
+    - rule_id: electricity_perimeter
+      applies_to: "Machine and utility support"
+      rule: "Reconcile metered line and support consumption against a meter-perimeter diagram. If a line meter already includes quench fans, pumps or compressors, count the included load there. Assign separately metered shared chilled water plant, quench air handling or compressed-air plant electricity only for the uncovered contribution. Treat in-house utility circulation as an internal transfer and meter purchased supplies and external make-up separately."
+      source_ids:
+        - lohia-pp-sdw
+        - ibu-pp-bcf
+    - rule_id: destination_evidence
+      applies_to: "Disposition and emissions"
+      rule: "Record a separate fate for unissued pellets, accepted customer yarn, rework stock, rejected yarn, purge, any process water transfers and each characterised direct emission. Contained material and direct release have distinct destinations. Require evidence for every waste, recycling or non-waste transfer and each directly emitted species or particle and its receiving compartment."
+      source_ids:
+        - ibu-pp-bcf
+    - rule_id: related_data_limit
+      applies_to: "Published comparison data"
+      rule: "Use the IBU PP bulked continuous filament declaration to identify inventory topics such as energy, auxiliaries, waste, wastewater and packaging. Establish actual boundary, attribution, emission characterisation and all quantities independently for the owner-supplied flat yarn service."
+      source_ids:
+        - ibu-pp-bcf
+boundary_abstraction:
+  declared_starting_condition: "Customer's identified non-waste fibre-grade PP pellets already polymerised and ready for spinning, received into factory custody under a qualifying paid order."
+  starting_condition_role: "Treat principal PP and released yarn as custody-linked materials, measured through the lot genealogy. Carry the principal resin's production burden once in the coupled owner model."
+  product_classification_scope: "Man-made fibre manufacturing service for one specified, flat, untwisted industrial high-tenacity PP continuous multifilament grade made directly from PP melt."
+  recursive_input_rule: "Record internally transferred melt, as-spun filaments and matched rework in lot and stock ledgers. Preserve customer-specific WIP and its burden genealogy. A purchased semi-finished yarn or mill-owned substitute calls for a different model."
+  upstream_dataset_requirement: "Couple to the owner's identified PP supply once. In the service inventory link processor-procured auxiliary, packaging and utility supplies and the evidenced treatment routes. For a customer-supplied auxiliary also identify the owner-side linkage."
+  disclosure: "Declare factory gate and acceptance authority, job and ownership correspondence, grade, period and stock reconciliation, utility perimeters, all external destinations, provider coverage and the link to the corresponding owner model."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Melt-spinning service for customer-owned high-tenacity polypropylene multifilament yarn"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "manufacturing site and reporting period"
+    - "eligible order and actual service charge evidence"
+    - "linked resin lots and run and spool identifiers"
+    - "continuity of title"
+    - "PP grade with yarn linear density and filament count and tenacity and elongation and finish or conditioning"
+    - "approved testing and release authority"
+    - "release event and gate"
+    - "scale and gross mass with core and packaging tares"
+    - "accepted net mass and matched cohort"
+    - "WIP and rejects and rework with residual fates"
+    - "electricity boundary and shared-service attribution"
+    - "separate owner-side upstream linkage and data coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_mass
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh the accepted spool with a calibrated scale and subtract measured core and any other packaging present at weighing. Record supplied-state finish, applicable conditioning or moisture and timing. Preserve the acceptance result, unique release event and actual tare."
+  - id: grade_test_basis
+    applies_to: "Yarn quality and denominator"
+    required_property_ref:
+      name: "Linear density and mass"
+      uuid: ""
+    required_unit: "dtex; kg"
+    rule: "Retain original linear-density test units and measured values. Use the ordered linear density and filament count as identity and quality evidence. Compute the denominator from net spool weighing."
+  - id: electricity_basis
+    applies_to: "Metered electrical energy"
+    required_property_ref:
+      name: "Energy"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+    required_unit: "kWh; MJ"
+    rule: "Preserve raw meter kWh, interval and source. Convert using 1 kWh = 3.6 MJ only for a verified native exchange that requires MJ, after resolving the meter perimeter and any shared assignment."
+  - id: component_balance_basis
+    applies_to: "Polymer and finish accounts"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Reconcile PP and any added formulation on declared as-weighed and component bases. Keep measured retained finish and water with supplied-state yarn. Report component masses from measured or documented composition when required and keep the whole formulation purchase counted once."
+process_map:
+  - id: spin_draw_release
+    name: "Toll melt-spinning, drawing and factory release"
+    inclusion: "required"
+    inclusion_condition: "Eligible paid order, verified customer title, one specified grade and first factory acceptance"
+    role: "One connected foreground with disaggregated custody, material, utility, acceptance and disposition records"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: spin_draw_release
+    label: "Toll melt-spinning, drawing and factory release"
+    inputs:
+      product:
+        - row_id: customer_pp_pellets
+          role: "Customer-owned fibre-grade PP pellets"
+          name: "Fibre-grade polypropylene pellets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Capture received, issued and returned amounts by customer lot. Measure attributable virgin or otherwise specified premanufactured PP feed and actual quality state. In the standalone service account this is the physical custody input. Keep additives already blended into purchased or customer-supplied pellets in that feed's composition record and use a supply dataset compatible with the actual compounded grade."
+          amount:
+            expression: "Cohort-attributed net issued polypropylene pellets, with return and WIP stock tracked"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gotawat-pp-jobwork
+                - minifibers-melt-spun
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+        - row_id: pp_pigment_masterbatch
+          role: "PP-carrier pigment masterbatch"
+          name: "Polypropylene-carrier pigment masterbatch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a declared colour grade with documented use of the whole identified PP-carrier pigment masterbatch. Keep constituents as composition records of that input. If one issued formulation provides both colour and UV stabilization, record its whole mass once as a multifunction masterbatch using its verified identity."
+          amount:
+            expression: "Actual issued less unused returned mass of the specified masterbatch"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - gotawat-pp-jobwork
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+        - row_id: pp_uv_masterbatch
+          role: "PP-carrier ultraviolet stabilizer masterbatch"
+          name: "Polypropylene-carrier ultraviolet stabilizer masterbatch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this input when the job records verify a separately issued ultraviolet stabilizer masterbatch with a polypropylene carrier compatible with the declared fibre grade. Confirm the actual supplier, formulation and lot. Report the whole as-supplied formulation once, with the carrier and active ingredients retained in the composition record. Assign an additive already present at receipt to the actual compounded PP input and record multifunction masterbatch once under its verified whole-formulation identity."
+          amount:
+            expression: "Divide documented attributable net issued whole masterbatch mass in kg by the same cohort's positive net kg of first accepted yarn."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_uv_masterbatch
+              source_ids:
+                - gotawat-pp-jobwork
+                - c1-pp-uv-masterbatch
+            ranges: []
+        - row_id: applied_spin_finish
+          role: "Whole supplied spin finish"
+          name: "Polypropylene-filament spin-finish formulation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Where used, identify one actual compatible formulation by name, batch and documented composition. Record retained finish or losses by their evidenced fates and separately meter any externally sourced dilution water."
+          amount:
+            expression: "Net cohort-issued formulation mass on its supplied basis"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - minifibers-melt-spun
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+        - row_id: paperboard_core
+          role: "Paperboard winding core"
+          name: "Paperboard yarn winding core"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where a paperboard core is supplied for the eligible winding. Record its material and verified net issue separately from packaging or cores of another material. Reconcile any reusable core pool with recorded use and replacements."
+          amount:
+            expression: "Attributable net mass supplied from core consumption or controlled reuse records"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+        - row_id: grid_electricity
+          role: "Supplied grid electricity"
+          name: "Grid electricity at the factory supply connection"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Where applicable, identify actual grid supply and sum mutually exclusive measured or attributed line and support loads by provider. Enter electricity of another origin as a separate supported exchange. The property and unit below describe the metered quantity. Before coding the exchange, verify that the native flow matches the site's supply geography and voltage and check its actual property and unit. If the native flow exposes only Net calorific value, retain that native property and require a verified mapping from the metered Energy quantity before using the flow."
+          amount:
+            expression: "Net attributable grid electricity from disjoint meter periods and shared-support assignments"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ibu-pp-bcf
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+        - row_id: mains_cooling_water
+          role: "Mains cooling make-up water"
+          name: "Mains water for cooling make-up"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Apply where mains water is used for the cooling loop. Meter actual external make-up and keep circulating flows and any separately supplied dilution water in their own accounts."
+          amount:
+            expression: "Metered net mains volume assigned to the cohort's cooling make-up"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: melt_spinning_service
+          role: "Accepted melt-spinning service"
+          name: "Melt-spinning service for customer-owned high-tenacity polypropylene multifilament yarn"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Quantify from conforming yarn on uniquely first-released industrial spools with linked customer title and charge evidence. Keep physical yarn mass as custody evidence."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-2025
+                - gotawat-pp-jobwork
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+      waste:
+        - row_id: discarded_pp_purge
+          role: "Discarded PP melt purge"
+          name: "Waste polypropylene melt purge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh segregated PP purge actually declared waste. Record material state, batch, verified destination, receiving operator and actual treatment. Start-up or changeover purge follows this card only when actually discarded. Clean material retained as rework remains in the stock ledger."
+          amount:
+            expression: "Net discarded melt purge attributable to the cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ibu-pp-bcf
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+        - row_id: discarded_pp_yarn
+          role: "Discarded PP multifilament yarn"
+          name: "Waste polypropylene multifilament yarn"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh failed or cut yarn actually declared waste, excluding spool and packaging. Keep authorised non-waste return and traceable internal rework or retained inventory under their actual statuses."
+          amount:
+            expression: "Net discarded yarn attributable to the cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ibu-pp-bcf
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+        - row_id: cooling_blowdown
+          role: "Cooling-loop blowdown sent to treatment"
+          name: "Cooling-loop blowdown wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Apply only where identified blowdown goes to a technical wastewater treatment receiver. Reconcile metered volume and discharge record. Direct emissions require separate receiving-compartment and substance evidence."
+          amount:
+            expression: "Discharged blowdown volume sent to the evidenced treatment route"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ibu-pp-bcf
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+      elementary:
+        - row_id: pp_particulate_air
+          role: "Polypropylene particulate released to air"
+          name: "Polypropylene particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only if direct airborne PP particulate is independently characterised at a documented emission point and quantified by a site-specific method. Weigh captured solids separately. For other identified emitted substances add their own elementary exchange."
+          amount:
+            expression: "Verified net mass of directly released polypropylene particulate in matched conditions"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+allocation_rules:
+  - rule_id: prefer_subdivision
+    applies_to: "Jobs and shared services"
+    rule: "Assign directly metered loads, material, retained WIP and residuals to the causal job and stage. Use matched metered demand or justified load-weighted operating time for shared utilities. Include eligible startups, tests, stoppages and support time in the recorded perimeter. Reconcile assignment to measured totals across all jobs, with exclusions itemised. Escalate unsupported shared burdens for review."
+    source_ids: []
+  - rule_id: failures_and_rework
+    applies_to: "Cohort attribution"
+    rule: "Retain the burdens of eligible failed attempts and rework that produce the accepted cohort, including zero-output intervals. Carry unfinished work and corresponding burdens forward by lot. Track stand-alone failed jobs with documented charge and disposition in a separate job account if no causal accepted cohort exists. Disclose their quantities and treatment in the reporting reconciliation, with neither an invented reference output nor omitted residuals."
+    source_ids: []
+  - rule_id: custody_no_allocation
+    applies_to: "Customer materials and fee"
+    rule: "Trace all customer-owned transfers on the custody record. Attribute principal resin's prior supply burden once to the owner chain. Use the fee to demonstrate the service transaction. Use operational causation for attribution among jobs. An accepted yarn handoff creates no additional co-product competing with the service reference."
+    source_ids:
+      - unsd-cpc-2025
+  - rule_id: recovered_stream_review
+    applies_to: "Residuals and actual co-products"
+    rule: "Use actual material state and receiving evidence to distinguish retained rework, non-waste owner return, waste transfer and genuine marketable co-product. Link actual waste treatment once. If eligible activity produces a separate co-product, subdivide shared stages where measured. Document remaining causality and any allocation under a reviewed, explicitly declared method before use. Any separately modelled recycling scenario requires a stated system boundary and consistent treatment by both parties."
+    source_ids:
+      - ibu-pp-bcf
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job_title
+      process_id: "spin_draw_release"
+      flow_role: "Eligibility and material title"
+      record_type: "Contract, billing and custody ledger"
+      raw_fields: "Order, charge line, title, customer PP receipt and issue lots, conversion job and runs, spool IDs, acceptance authority and event"
+      collection_method: "Join executed agreements and actual billing records to batch, custody and release identifiers. Verify continued title through release and separate sale or bundled service lines."
+      unit: "Document and lot identifiers"
+      frequency: "Each order and custody transition"
+      temporal_coverage: "Receipt through first acceptance, with carryover trace"
+      site_scope: "Processor factory and corresponding owner records"
+      aggregation_rule: "Establish one eligible genealogy for each accepted spool and reconcile the charge to qualifying jobs"
+      quality_evidence: "Signed order and fee record, material ledger, owner and release authorisation"
+    - protocol_id: cp_first_release
+      process_id: "spin_draw_release"
+      flow_role: "Acceptance and net yarn mass"
+      record_type: "Quality release, weighing and quarantine ledger"
+      raw_fields: "Order, grade, lot and spool IDs, timestamp, first/previous acceptance, status and authority, test methods and results, gross mass, separately measured core and pack tares, finish and conditioning, scale ID"
+      collection_method: "Use a calibrated scale, measured tare and timestamped first quality release. Link rejected, reworked and later returned spools to original IDs. Keep sign-offs for the actual gate and grade."
+      unit: "kg and release identifiers"
+      frequency: "Every spool disposition and first acceptance"
+      temporal_coverage: "All runs and first releases for the matched cohort; opening and closing statuses"
+      site_scope: "In-scope factory lines, testing and release area"
+      aggregation_rule: "Sum each first accepted, positive net yarn mass once for the eligible grade"
+      quality_evidence: "Scale calibration, tare audit, unique acceptance event and lot test report"
+    - protocol_id: cp_material_stock
+      process_id: "spin_draw_release"
+      flow_role: "Principal PP, auxiliaries, cores and WIP"
+      record_type: "Receipts, issues, weighbacks and stock ledger"
+      raw_fields: "Customer/resin lots, formulation and component identity, supplier and origin, opening and closing amounts, issues, returns, accepted yarn, WIP states and carry-in burdens, packing consumption or reuse"
+      collection_method: "Reconcile weighed receipts, batch draws and returns. Use lot and time stamps to carry material and burden genealogy across reporting periods. Retain documented composition and measure applicable retained amounts."
+      unit: "kg, with component basis and original recorded units retained"
+      frequency: "Each lot and movement, with interval close"
+      temporal_coverage: "Matched cohort plus opening and closing stock windows"
+      site_scope: "Site storage, issuing, workstations and owner transfers"
+      aggregation_rule: "Reconcile physical mass by stock and state, and assign net draws and closing burdens by cohort"
+      quality_evidence: "Calibrated scales, stock reconciliation, formulation and inspection records"
+    - protocol_id: cp_uv_masterbatch
+      process_id: "spin_draw_release"
+      flow_role: "Separately issued PP-carrier ultraviolet stabilizer masterbatch"
+      record_type: "Supplier specification and weighed batch issue or feeder ledger"
+      raw_fields: "formulation and carrier, compatible fibre grade, UV and colour functions, supplier and lot, owner, order and run IDs, feeder or scale readings, opening and closing stock, unused returns and transfers, linked PP feed lot and premix status"
+      collection_method: "Verify the actual lot and formulation against the fibre order. Reconcile net issues and weighbacks or feeder readings to attributable consumption, stock and returns. Keep physical issue keys unique across the pigment and UV ledgers and link the actual upstream supplier once for the whole formulation."
+      unit: "kg as supplied"
+      frequency: "Each issue, feeder interval, weighback and stock close"
+      temporal_coverage: "Matched first accepted yarn cohort and related stock windows"
+      site_scope: "Workshop stock and spinning-line feed point"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Actual supplier specification or safety data sheet, calibrated records, lot and custody trace, and reconciled stock ledger"
+    - protocol_id: cp_meter_support
+      process_id: "spin_draw_release"
+      flow_role: "Line and separate utility load"
+      record_type: "Meter and operations ledger"
+      raw_fields: "Supply and meter IDs, circuit perimeter, register start/end and multiplier, timestamps, line/job state, demand or weighted operating-time driver, support shares and excluded loads"
+      collection_method: "Read interval meters; map nesting and support connections. Subdivide first; assign remaining shared burdens from measured demand or verified load-weighted time. Cross-check site totals and separately metered water make-up."
+      unit: "kWh; m3"
+      frequency: "Meter interval and production state change"
+      temporal_coverage: "Same job/stock window, including eligible idle and startup"
+      site_scope: "Line, support plant and source meter perimeters"
+      aggregation_rule: "Sum available assigned intervals per 1 kg reference flow, with support shares reconciled to site totals"
+      quality_evidence: "Meter map and calibration, billing reconciliation, attribution log and source identification"
+    - protocol_id: cp_fate_release
+      process_id: "spin_draw_release"
+      flow_role: "Waste, non-waste transfers and emissions"
+      record_type: "Weighing, waste transfer, treatment and monitoring ledger"
+      raw_fields: "Batch and stream identity, mass or volume, status, time stamp, receiver, actual route, emission species or particle and medium, method, duration, control state and uncertainty"
+      collection_method: "Weigh individual streams, meter wastewater, verify transfer receipts and evidence of final fate. Use representative measurements or a justified site-bound model with verified activity for distinct direct emissions."
+      unit: "kg; m3; source monitoring units"
+      frequency: "Each transfer; each representative control or release condition"
+      temporal_coverage: "Entire matched cohort, with documented monitoring gaps"
+      site_scope: "Generating stations, control equipment, measured outlets and receivers"
+      aggregation_rule: "Keep residual dispositions separate, assign to the causing cohort and normalise by its first acceptance mass"
+      quality_evidence: "Receivers' records, weigh tickets, control logs, monitoring and uncertainty evidence"
+  calculation_rules:
+    - id: net_first_release
+      applies_to: "melt_spinning_service"
+      rule: "For each unique first accepted spool in the eligible cohort subtract measured core and other packaging tare from gross mass. Sum positive net yarn masses of the declared grade as Q. Rework accepted for the first time counts once. Later reacceptance or dispatch adds nothing. If release is voided for original nonconformity, correct the original Q and related burdens; preserve the event history and count only a subsequent first valid acceptance."
+      inputs:
+        - cp_job_title
+        - cp_first_release
+      output: "Q in kg"
+      source_ids:
+        - gotawat-pp-jobwork
+        - minifibers-melt-spun
+    - id: reconcile_material
+      applies_to: "Principal PP, formulations and spool or residual records"
+      rule: "In each material/component account reconcile opening stock plus external receipts with closing stock plus accepted yarn component mass, unused return, non-waste handoff, external waste and physically evidenced losses, as applicable. Cancel internal transfers and record measured differences against documented weighing uncertainty. Use a separate mass account for packaging."
+      inputs:
+        - cp_material_stock
+        - cp_first_release
+        - cp_fate_release
+      output: "Component and custody balances, signed discrepancy and carryover records"
+      source_ids: []
+    - id: calc_uv_masterbatch
+      applies_to: "Net attributable mass of separately issued masterbatch"
+      rule: "For the matched cohort total the measured issues of the whole formulation. Deduct unused returns and exclude the share held in stock or assigned to other cohorts. Bring in any traceable previously issued share only once when its yarn is accepted. Retain documented losses with their original causal job. Record a combined pigment and UV product once at its measured whole mass. Keep additives in incoming compounded pellets in the feed's composition evidence. Divide the attributable mass by the same positive net kg of first accepted yarn once, using normalize_cohort."
+      inputs:
+        - cp_uv_masterbatch
+        - cp_material_stock
+        - cp_first_release
+      output: "Whole masterbatch mass per 1 kg reference flow or unresolved evidence"
+      source_ids:
+        - gotawat-pp-jobwork
+        - c1-pp-uv-masterbatch
+    - id: disjoint_utility_assignment
+      applies_to: "grid_electricity, mains_cooling_water"
+      rule: "Calculate interval increments with documented meter factors. Add exclusive loads to the eligible cohort's verified share of separately measured support. Reconcile assigned, other-job and excluded load back to the same parent-meter total; resolve overlaps before any unit conversion."
+      inputs:
+        - cp_meter_support
+        - cp_material_stock
+      output: "Quantity by utility, source and assigned cohort"
+      source_ids: []
+    - id: normalize_cohort
+      applies_to: "All non-reference exchanges"
+      rule: "For the accepted cohort take each exchange quantity on its declared unit and attributed matched boundary, including opening carry-in and excluding the burden assigned to closing unfinished stock, where applicable. Divide each attributed total A by the same positive Q once. For a zero-Q closed account retain raw quantities and their disposition."
+      inputs:
+        - cp_first_release
+        - cp_material_stock
+        - cp_meter_support
+        - cp_fate_release
+        - Q
+      output: "A / Q per 1 kg reference flow or documented zero-Q hold"
+      source_ids:
+        - jrc-ilcd-inventory-scaling-2010
+  data_quality_requirements:
+    - id: eligibility_trace
+      applies_to: "Order and reference"
+      requirement: "Verify title, real service charge, grade and authorised first-release event by common lot and spool identifiers."
+      evidence: "Contract, actual fee record, custody and testing and release ledgers"
+    - id: comparable_period
+      applies_to: "Quantity and numerator"
+      requirement: "Use the same job, site, grade, process route and accountable cohort for Q and each numerator. Document any justified disaggregation, stock burden transfer and time difference."
+      evidence: "Signed cohort reconciliation, production chronology and stock ledger"
+    - id: utility_trace
+      applies_to: "Measurement and attribution"
+      requirement: "Validate quantified meter perimeters and shares across products and time, with on-site line and support coverage documented and actual supply matched."
+      evidence: "Meter tree and totals, operating records, sourcing and allocation rationale"
+    - id: residual_trace
+      applies_to: "Environmental flows"
+      requirement: "Require documented applicability, independently identified stream and receiving fate, and known provenance or an explicit data gap for each expected residual and direct release."
+      evidence: "Transfer certificates, wastewater receipt, measurement methods, control logs and uncertainty"
+validation_rules:
+  - rule_id: validate_applicability
+    applies_to: "Dataset and order"
+    rule: "Fail the eligibility check for missing title continuity or actual fee evidence, substituted ownership, incompatible feed or yarn, or first acceptance beyond the declared factory gate. If service charges, PP title or the gate cannot be isolated, disposition remains under review."
+    source_ids:
+      - unsd-cpc-2025
+      - unsd-cpc-35520
+      - unsd-isic4-2030
+  - rule_id: validate_denominator
+    applies_to: "Reference and first acceptance"
+    rule: "Reject a nonpositive or duplicate-containing Q, gross or nominal mass as Q, subtraction of unmatched tare, or any exchange normalized against invoice mass, metres, spool count, dispatch or another grade. The service reference and its property, unit group, unit and named output must agree."
+    source_ids: []
+  - rule_id: validate_mass_and_fates
+    applies_to: "Cohort inventory"
+    rule: "Reconcile raw, WIP, accepted, rejected and transferred masses through the actual release and stock records. Hold unresolved differences beyond the stated uncertainty for review. Disallow inferred waste or emissions from closure differences, and require evidence to mark an expected exchange absent."
+    source_ids: []
+  - rule_id: validate_shared_load
+    applies_to: "Energy and support"
+    rule: "Check parent-meter reconciliation, repeat counting and driver coverage. Hold material unmeasured or unjustified shared load attribution. Check that cooling make-up and any actual blowdown have separate evidence and relevant treatment is linked."
+    source_ids: []
+  - rule_id: validate_masterbatch
+    applies_to: "PP-carrier pigment and UV inputs"
+    rule: "Check carrier compatibility, actual lot and separate issue, and investigate any double entry across feed pellets, pigment and UV input. Match the actual supplier of the whole formulation and retain separately documented owner and provider responsibilities. Unknown composition or quantity requires evidence review."
+    source_ids:
+      - gotawat-pp-jobwork
+      - c1-pp-uv-masterbatch
+  - rule_id: validate_identity
+    applies_to: "Native exchange and completeness"
+    rule: "Verify the native service product flow and its mass property link, and verify identity, compatible unit and destination for each coded exchange before encoding or reuse. Missing native identity or unresolved material quantity, fate or coverage requires explicit review."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset after the actual site dataset meets the applicable evidence and review requirements"
+  downstream_use: "Couple the paid factory conversion inventory to the owner's compatible polypropylene supply and single counted material chain, using the same grade, custody and acceptance basis."
+  allowed_use: "Represent first-accepted, non-retail high-tenacity flat continuous PP multifilament toll conversion with a compatible measured factory gate."
+  excluded_use: "Merchant yarn purchase, upstream PP manufacture, fibre or fabric manufacture by another route, delivery beyond this gate, service-life inference and substitution using a bulked-yarn declaration."
+  required_metadata: "Include the reference qualifiers, actual title and fee trail, traceable grade and release evidence, method boundary, owner coupling, residual routes, accounting period and supplier coverage."
+  required_quality_disclosure: "Report measurement and metering coverage, actual exclusions, stock and rejects, allocation and uncertainty, native identity status, any unresolved flows and limitations on representativeness. Public sources establish no transferable site quantities or range."
+  update_trigger: "Review before using another route, grade or finish, changed contract/title or acceptance point, material change in utilities and control, or changed residual or owner linkage."
+data_sources:
+  - id: "unsd-cpc-2025"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473, 475–476, 478; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Division 88 title and fee boundary, man-made fibre service, and separation from chemical and textile operations"
+  - id: "unsd-cpc-35520"
+    type: "official_guidance"
+    reference: "UNSD, Central Product Classification Version 3.0, subclass 35520; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/35520"
+    used_for: "Physical non-retail synthetic filament class, excluding sewing thread and multiple or cabled yarn"
+  - id: "unsd-isic4-2030"
+    type: "official_guidance"
+    reference: "UNSD, ISIC Rev. 4, class 2030; https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2030"
+    used_for: "Man-made fibre manufacture including high-tenacity filament and distinction from staple spinning"
+  - id: "gotawat-pp-jobwork"
+    type: "handbook"
+    reference: "Gotawat Industries, Industrial Yarn Division, Available Customisation, Weather Resistance and Raw Materials & Job-Work Options; https://www.gotawat.com/yarn-division.html"
+    used_for: "Customer PP job-work and optional colour and UV masterbatch for PP multifilament yarn. Portfolio information supplies no transferable dosage or lot-specific inventory data."
+  - id: "c1-pp-uv-masterbatch"
+    type: "handbook"
+    reference: "Payesh C-One Polymer, Anti-UV Polypropylene Masterbatch C1PP-UV2 technical datasheet, Product Description; https://www.c1polymer.com/wp-content/uploads/2022/12/TDS-C1PP-UV2.pdf"
+    used_for: "Example of a whole ultraviolet stabilizer masterbatch with a polypropylene carrier. The actual fibre order and supplier evidence determine compatibility, dosage and identity."
+  - id: "minifibers-melt-spun"
+    type: "handbook"
+    reference: "MiniFIBERS, Specialty Melt-Spun Yarns; https://www.minifibers.com/product-groups/specialty-melt-spun-yarns"
+    used_for: "Corroborates customer supply of raw materials or finishes, olefin multifilament spinning and site laboratory tests."
+  - id: "lohia-pp-sdw"
+    type: "handbook"
+    reference: "Lohia Corp, Spin–Draw–Wind Lines for PP Multifilament Yarn; https://www.lohiagroup.com/products/multifilament"
+    used_for: "Industrial line and high-tenacity continuous PP formation capability. Equipment catalogue values are excluded from inventory."
+  - id: "ibu-pp-bcf"
+    type: "dataset"
+    reference: "Ideal Fibres & Fabrics Wielsbeke NV, IBU.data, BCF-yarn made of PP; https://ibudata.lca-data.com/datasetdetail/process.xhtml?uuid=6b1c1b92-b0f5-4fbf-81ab-fad6d11b124e&version=00.02.000"
+    used_for: "Illustrates environmental inventory topics for PP filament products. The bulked carpet yarn and its cradle-to-gate declaration have a different product, scope and attribution."
+  - id: "jrc-ilcd-inventory-scaling-2010"
+    type: "official_guidance"
+    reference: "European Commission Joint Research Centre, ILCD Handbook, Detailed guidance, 2010, section 7.4.2.9; https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf"
+    used_for: "Scale documented raw inventory data to the matched reference flow, preserving unit conversions. The service-specific denominator and all measured quantities are established at the actual site."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7969f80dc0a5ad9ce8ddb0c56508ff86e0ceda35d7a97d6ed524eb3a2d3d6288"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7812"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7812
+          line: 60
+          column: 1
+        end:
+          offset: 11722
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer's identified non-waste fibre-grade PP pellets already polymerised and ready for spinning, received into factory custody under a qualifying paid order. |\n| starting_condition_role | Treat principal PP and released yarn as custody-linked materials, measured through the lot genealogy. Carry the principal resin's production burden once in the coupled owner model. |\n| product_classification_scope | Man-made fibre manufacturing service for one specified, flat, untwisted industrial high-tenacity PP continuous multifilament grade made directly from PP melt. |\n| recursive_input_rule | Record internally transferred melt, as-spun filaments and matched rework in lot and stock ledgers. Preserve customer-specific WIP and its burden genealogy. A purchased semi-finished yarn or mill-owned substitute calls for a different model. |\n| upstream_dataset_requirement | Couple to the owner's identified PP supply once. In the service inventory link processor-procured auxiliary, packaging and utility supplies and the evidenced treatment routes. For a customer-supplied auxiliary also identify the owner-side linkage. |\n| disclosure | Declare factory gate and acceptance authority, job and ownership correspondence, grade, period and stock reconciliation, utility perimeters, all external destinations, provider coverage and the link to the corresponding owner model. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| scope_custody | Eligible order and ownership | Match the service agreement, charged conversion line and receiving lot to the plant run, actual grade and first authorised release. Verify the customer's title to the principal feed and resulting yarn continuously. Split independently priced or independently metered excluded operations using actual records. Hold bundled activity for applicability review when no defensible division exists. | unsd-cpc-2025, gotawat-pp-jobwork, minifibers-melt-spun |\n| plant_gate | Covered activity | Include attributable receipt and storage to the extent used for the job, feed issue, extrusion, melt filtration, spinning, quenching, drawing, winding, any applied finish, integrated inspection and packing, startup and shutdown, in-scope rework, utilities and residual handling. End the service at first authorised acceptance and release at the factory. Link off-site treatment caused by the service on its actual route once. | gotawat-pp-jobwork, minifibers-melt-spun, lohia-pp-sdw |\n| electricity_perimeter | Machine and utility support | Reconcile metered line and support consumption against a meter-perimeter diagram. If a line meter already includes quench fans, pumps or compressors, count the included load there. Assign separately metered shared chilled water plant, quench air handling or compressed-air plant electricity only for the uncovered contribution. Treat in-house utility circulation as an internal transfer and meter purchased supplies and external make-up separately. | lohia-pp-sdw, ibu-pp-bcf |\n| destination_evidence | Disposition and emissions | Record a separate fate for unissued pellets, accepted customer yarn, rework stock, rejected yarn, purge, any process water transfers and each characterised direct emission. Contained material and direct release have distinct destinations. Require evidence for every waste, recycling or non-waste transfer and each directly emitted species or particle and its receiving compartment. | ibu-pp-bcf |\n| related_data_limit | Published comparison data | Use the IBU PP bulked continuous filament declaration to identify inventory topics such as energy, auxiliaries, waste, wastewater and packaging. Establish actual boundary, attribution, emission characterisation and all quantities independently for the owner-supplied flat yarn service. | ibu-pp-bcf |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 90
+          text: "# Melt-spinning service for customer-owned high-tenacity polypropylene multifilament yarn"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7812
+              line: 60
+              column: 1
+            end:
+              offset: 7833
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22430"
+      family: "allocation"
+      span:
+        start:
+          offset: 22430
+          line: 276
+          column: 1
+        end:
+          offset: 24505
+          line: 285
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| prefer_subdivision | Jobs and shared services | Assign directly metered loads, material, retained WIP and residuals to the causal job and stage. Use matched metered demand or justified load-weighted operating time for shared utilities. Include eligible startups, tests, stoppages and support time in the recorded perimeter. Reconcile assignment to measured totals across all jobs, with exclusions itemised. Escalate unsupported shared burdens for review. |  |\n| failures_and_rework | Cohort attribution | Retain the burdens of eligible failed attempts and rework that produce the accepted cohort, including zero-output intervals. Carry unfinished work and corresponding burdens forward by lot. Track stand-alone failed jobs with documented charge and disposition in a separate job account if no causal accepted cohort exists. Disclose their quantities and treatment in the reporting reconciliation, with neither an invented reference output nor omitted residuals. |  |\n| custody_no_allocation | Customer materials and fee | Trace all customer-owned transfers on the custody record. Attribute principal resin's prior supply burden once to the owner chain. Use the fee to demonstrate the service transaction. Use operational causation for attribution among jobs. An accepted yarn handoff creates no additional co-product competing with the service reference. | unsd-cpc-2025 |\n| recovered_stream_review | Residuals and actual co-products | Use actual material state and receiving evidence to distinguish retained rework, non-waste owner return, waste transfer and genuine marketable co-product. Link actual waste treatment once. If eligible activity produces a separate co-product, subdivide shared stages where measured. Document remaining causality and any allocation under a reviewed, explicitly declared method before use. Any separately modelled recycling scenario requires a stated system boundary and consistent treatment by both parties. | ibu-pp-bcf |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 90
+          text: "# Melt-spinning service for customer-owned high-tenacity polypropylene multifilament yarn"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22430
+              line: 276
+              column: 1
+            end:
+              offset: 22470
+              line: 276
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34747"
+      family: "validation"
+      span:
+        start:
+          offset: 34747
+          line: 317
+          column: 1
+        end:
+          offset: 36972
+          line: 328
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_applicability | Dataset and order | Fail the eligibility check for missing title continuity or actual fee evidence, substituted ownership, incompatible feed or yarn, or first acceptance beyond the declared factory gate. If service charges, PP title or the gate cannot be isolated, disposition remains under review. | unsd-cpc-2025, unsd-cpc-35520, unsd-isic4-2030 |\n| validate_denominator | Reference and first acceptance | Reject a nonpositive or duplicate-containing Q, gross or nominal mass as Q, subtraction of unmatched tare, or any exchange normalized against invoice mass, metres, spool count, dispatch or another grade. The service reference and its property, unit group, unit and named output must agree. |  |\n| validate_mass_and_fates | Cohort inventory | Reconcile raw, WIP, accepted, rejected and transferred masses through the actual release and stock records. Hold unresolved differences beyond the stated uncertainty for review. Disallow inferred waste or emissions from closure differences, and require evidence to mark an expected exchange absent. |  |\n| validate_shared_load | Energy and support | Check parent-meter reconciliation, repeat counting and driver coverage. Hold material unmeasured or unjustified shared load attribution. Check that cooling make-up and any actual blowdown have separate evidence and relevant treatment is linked. |  |\n| validate_masterbatch | PP-carrier pigment and UV inputs | Check carrier compatibility, actual lot and separate issue, and investigate any double entry across feed pellets, pigment and UV input. Match the actual supplier of the whole formulation and retain separately documented owner and provider responsibilities. Unknown composition or quantity requires evidence review. | gotawat-pp-jobwork, c1-pp-uv-masterbatch |\n| validate_identity | Native exchange and completeness | Verify the native service product flow and its mass property link, and verify identity, compatible unit and destination for each coded exchange before encoding or reuse. Missing native identity or unresolved material quantity, fate or coverage requires explicit review. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 297
+              line: 8
+              column: 90
+          text: "# Melt-spinning service for customer-owned high-tenacity polypropylene multifilament yarn"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34747
+              line: 317
+              column: 1
+            end:
+              offset: 34769
+              line: 317
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "scope_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7812"
+      source_span:
+        start:
+          offset: 9365
+          line: 75
+          column: 1
+        end:
+          offset: 9865
+          line: 75
+          column: 501
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "plant_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7812"
+      source_span:
+        start:
+          offset: 9866
+          line: 76
+          column: 1
+        end:
+          offset: 10384
+          line: 76
+          column: 519
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "electricity_perimeter"
+      identity_kind: "explicit"
+      unit_id: "normative_7812"
+      source_span:
+        start:
+          offset: 10385
+          line: 77
+          column: 1
+        end:
+          offset: 10918
+          line: 77
+          column: 534
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "destination_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_7812"
+      source_span:
+        start:
+          offset: 10919
+          line: 78
+          column: 1
+        end:
+          offset: 11368
+          line: 78
+          column: 450
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "related_data_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_7812"
+      source_span:
+        start:
+          offset: 11369
+          line: 79
+          column: 1
+        end:
+          offset: 11720
+          line: 79
+          column: 352
+    - pointer: "/allocation_rules/0"
+      rule_id: "prefer_subdivision"
+      identity_kind: "explicit"
+      unit_id: "normative_22430"
+      source_span:
+        start:
+          offset: 22543
+          line: 280
+          column: 1
+        end:
+          offset: 23004
+          line: 280
+          column: 462
+    - pointer: "/allocation_rules/1"
+      rule_id: "failures_and_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_22430"
+      source_span:
+        start:
+          offset: 23005
+          line: 281
+          column: 1
+        end:
+          offset: 23513
+          line: 281
+          column: 509
+    - pointer: "/allocation_rules/2"
+      rule_id: "custody_no_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_22430"
+      source_span:
+        start:
+          offset: 23514
+          line: 282
+          column: 1
+        end:
+          offset: 23919
+          line: 282
+          column: 406
+    - pointer: "/allocation_rules/3"
+      rule_id: "recovered_stream_review"
+      identity_kind: "explicit"
+      unit_id: "normative_22430"
+      source_span:
+        start:
+          offset: 23920
+          line: 283
+          column: 1
+        end:
+          offset: 24503
+          line: 283
+          column: 584
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_34747"
+      source_span:
+        start:
+          offset: 34842
+          line: 321
+          column: 1
+        end:
+          offset: 35218
+          line: 321
+          column: 377
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_34747"
+      source_span:
+        start:
+          offset: 35219
+          line: 322
+          column: 1
+        end:
+          offset: 35571
+          line: 322
+          column: 353
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_mass_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_34747"
+      source_span:
+        start:
+          offset: 35572
+          line: 323
+          column: 1
+        end:
+          offset: 35922
+          line: 323
+          column: 351
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_shared_load"
+      identity_kind: "explicit"
+      unit_id: "normative_34747"
+      source_span:
+        start:
+          offset: 35923
+          line: 324
+          column: 1
+        end:
+          offset: 36218
+          line: 324
+          column: 296
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_masterbatch"
+      identity_kind: "explicit"
+      unit_id: "normative_34747"
+      source_span:
+        start:
+          offset: 36219
+          line: 325
+          column: 1
+        end:
+          offset: 36638
+          line: 325
+          column: 420
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_34747"
+      source_span:
+        start:
+          offset: 36639
+          line: 326
+          column: 1
+        end:
+          offset: 36970
+          line: 326
+          column: 332
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7812"
+      source_span:
+        start:
+          offset: 7812
+          line: 60
+          column: 1
+        end:
+          offset: 7833
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7812"
+      source_span:
+        start:
+          offset: 7861
+          line: 64
+          column: 1
+        end:
+          offset: 9292
+          line: 71
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22430"
+      source_span:
+        start:
+          offset: 22430
+          line: 276
+          column: 1
+        end:
+          offset: 22470
+          line: 276
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34747"
+      source_span:
+        start:
+          offset: 34747
+          line: 317
+          column: 1
+        end:
+          offset: 34769
+          line: 317
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7969f80dc0a5ad9ce8ddb0c56508ff86e0ceda35d7a97d6ed524eb3a2d3d6288"
+  generated_content_sha256: "sha256:5223553bb18d58f037429c2dbec13358a2913416c3b1d7f7a85080f2f3391fa4"

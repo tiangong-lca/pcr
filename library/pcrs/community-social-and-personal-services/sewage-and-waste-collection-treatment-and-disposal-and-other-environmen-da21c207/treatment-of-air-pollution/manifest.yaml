@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.treatment-of-air-pollution
 title:
-  en-US: "Treatment of air pollution"
-  zh-CN: null
-status: scaffold
+  en-US: "Operation and maintenance of wet flue-gas desulfurization"
+  zh-CN: "湿法烟气脱硫运行与维护服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "community-social-and-personal-services"
+  - community-social-and-personal-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,95 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "94440"
     title: "Treatment of air pollution"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope: "Purchased operation and directly covered maintenance of one existing end-of-pipe wet flue-gas desulfurization unit using limestone or hydrated lime on an identified combustion source during one verified accepted period. The canonical mapping owns the acceptance decision."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  scientific_review: pending
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "The retained Mass property and kg unit group establish the quantity basis. Direct native evidence for a service flow compatible with positive verified gas-phase SO₂ mass removal is pending."
+  measurement_support:
+    status: verified_retained_native_records
+    source: docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json
+    source_sha256: dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9
+    flow_property_pointer: /flowproperties/0
+    flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
+    unit_group_pointer: /unitgroups/2
+    unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
+    verified_chain: "Mass links to Units of mass. Reference slot 0 is kg with factor 1.0."
+  unresolved_flow_identities:
+    - row_id: untreated_flue_gas
+      name: "Untreated combustion flue gas"
+      reason: "epa-part75-guide-2009"
+    - row_id: fgd_electricity
+      name: "Delivered electricity"
+      reason: "epa-steam-electric-study-2009"
+    - row_id: makeup_water
+      name: "Make-up process water"
+      reason: "epa-steam-electric-study-2009"
+    - row_id: limestone_reagent
+      name: "Limestone"
+      reason: "epa-steam-electric-study-2009"
+    - row_id: hydrated_lime_reagent
+      name: "Calcium hydroxide"
+      reason: "epa-steam-electric-study-2009"
+    - row_id: dewatering_filter_cloth
+      name: "Polypropylene filter cloth"
+      reason: "ntpc-kudgi-wfgd-om"
+    - row_id: accepted_fgd_service
+      name: "Wet flue-gas desulfurization operation and maintenance service"
+      reason: "ntpc-kudgi-wfgd-om"
+    - row_id: treated_flue_gas
+      name: "Treated combustion flue gas"
+      reason: "epa-part75-guide-2009"
+    - row_id: transfer_gypsum
+      name: "Flue-gas desulfurization gypsum"
+      reason: "epa-steam-electric-study-2009"
+    - row_id: scrubber_solids
+      name: "Wet FGD scrubber solid residue"
+      reason: "epa-steam-electric-study-2009"
+    - row_id: fgd_wastewater
+      name: "Wet FGD blowdown wastewater"
+      reason: "epa-steam-electric-study-2009"
+    - row_id: spent_polypropylene_filter_cloth
+      name: "Spent polypropylene filter cloth from wet FGD"
+      reason: "ntpc-kudgi-wfgd-om"
+    - row_id: so2_to_air
+      name: "Sulfur dioxide to air"
+      reason: "epa-part75-guide-2009"
+    - row_id: chloride_to_freshwater
+      name: "Chloride to freshwater"
+      reason: "epa-steam-electric-study-2009"
+    - row_id: limestone_process_co2_to_air
+      name: "Carbon dioxide from limestone carbonate to air"
+      reason: "Verify a mass-compatible carbon dioxide emission identity covering inorganic carbonate origin and the actual air compartment."
+    - row_id: fgd_filterable_pm_to_air
+      name: "Measured filterable particulate attributable to wet FGD to air"
+      reason: "Verify the measured particulate fraction, external air compartment, attribution and native mass support."
+    - row_id: fgd_entrained_liquid_water_to_air
+      name: "Measured wet FGD droplet water to air"
+      reason: "Verify that the native mass flow actually supports FGD-attributable entrained liquid-water phase at the air crossing."
+    - row_id: sulfate_to_freshwater
+      name: "Sulfate discharged to freshwater"
+      reason: "Verify measured sulfate, native SO4 mass support and actual receiving freshwater compartment."
+    - row_id: selenium_to_freshwater
+      name: "Measured selenium as Se discharged to freshwater"
+      reason: "Verify actual measured selenium fraction, native mass basis as Se and receiving freshwater compartment."
+    - row_id: arsenic_to_freshwater
+      name: "Measured arsenic as As discharged to freshwater"
+      reason: "Verify actual measured arsenic fraction, native mass basis as As and receiving freshwater compartment."
+  evidence_limitations:
+    - "Public procurement and site monitoring establish route plausibility. The executed service scope, purchaser acceptance, independent paired gas data, gas basis, bypass coverage, operating capacity, uncertainty and utility and residual records are required for an actual dataset."
+    - "No transferable site efficiency, resource consumption, reagents, residue composition, gypsum yield, wastewater volume, fate or emissions ranges are established. Independent scientific review and native exchange compatibility remain pending."
+    - "For incremental limestone carbonate CO2, wet-stack filterable particulate and entrained liquid water, and actual measured freshwater sulfate, selenium and arsenic, primary documentation identifies relevant measurement and fate options. It provides no transferable ranges for the accepted unit-period. Require site carbon and discharge measurements, host attribution, compatible test fractions and complete custody or receiving evidence."

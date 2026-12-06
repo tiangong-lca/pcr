@@ -1,10 +1,1262 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88755"
-  title: "Wiring device manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.wiring-device-manufacturing-services"
+  classification_refs: "CPC 3.0 88755, narrower first fee-paid factory assembly of a complete passive electrical wiring junction box"
+  covered_products: "First factory assembly service on customer-owned prepared enclosure, lid and principal terminals to deliver a new standalone passive box rated at no more than 1,000 V"
+  excluded_products: "Empty or generic enclosures, incomplete kits, own-account sales, electronic components, instrument electronics, cabinets, switching, protection and distribution equipment, installation and repair"
+  representative_product: "New box with a specified enclosure and lid and fitted passive wiring terminals, accepted against the order’s parts list and ready to receive field conductors"
+  production_route: "Custody receipt, assembly, any pre-release correction, factory inspection, first accepted physical handback"
+  market_state: "Separately paid factory service and handback of the complete customer-owned article"
+functional_unit:
+  what: "First accepted factory assembly of one new customer-owned passive wiring junction box"
+  how_much: "1 item of completed assembly service"
+  how_well: "The identified box revision is complete and ready to receive field conductors later, with documented passage of agreed completeness, workmanship and applicable factory checks."
+  how_long_or_cycle: "One factory service cycle from custody receipt to first accepted physical handback in the matched cohort"
+  reference_flow_link: "junction_box_assembly_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_cohort
+      applies_to: "site service and inventory"
+      rule: "Identify assembly site, configuration and revision. Use linked orders and explicit opening and closing cutoffs for the same cohort across service delivery, custody and resource attribution."
+      source_ids:
+        - ilcd-lca-guide-2010
+    - rule_id: boundary_title_and_payment
+      applies_to: "order admission"
+      rule: "Verify continuous customer title to the customer-supplied principal enclosure, lid and terminals from before receipt and to the completed box through physical handback. Match the separately contracted and paid conversion charge to the order and released units. Procurement nomination, buyer-owned tooling and a bundled goods price cannot establish eligibility."
+      source_ids:
+        - unsd-cpc3-wiring-service-2025
+        - nux-outsourcing-prospectus
+        - vandt-outsourcing-prospectus
+    - rule_id: boundary_factory_stage
+      applies_to: "site operations"
+      rule: "Include attributable receipt, storage, picking, factory assembly and handling, pre-release inspection and testing, correction or part replacement, gate packaging and residual handling. Include linked treatment where attributable and disclose its boundary. Exclude upstream part manufacture, field electrical work, use and separate outbound delivery."
+      source_ids:
+        - enclosure-company-assembly
+        - pro-panel-build-workflow
+        - ilcd-lca-guide-2010
+    - rule_id: boundary_acceptance_and_transfer
+      applies_to: "factory handback"
+      rule: "Close at physical transfer of the complete accepted article to the customer or authorised custodian at the declared factory gate. Join the first acceptance record to a signed or controlled transfer receipt. A later acknowledgement can evidence that same physical event. Subsequent transport, repeat billing and later service visits produce no additional count."
+      source_ids:
+        - unsd-cpc3-wiring-service-2025
+        - enclosure-company-assembly
+        - pro-panel-build-workflow
+boundary_abstraction:
+  declared_starting_condition: "Recorded receipt of new, identified customer-owned enclosure, lid and terminal stock into assembly-site custody against the qualifying order and parts list"
+  starting_condition_role: "Physical entry of prepared principal parts and start of tracked site activity"
+  product_classification_scope: "Fee-paid first factory assembly of a complete customer-owned passive electrical wiring junction box within the scoped voltage limit, at the factory handback gate"
+  recursive_input_rule: "Match issue, quarantine, reissue and correction to source lots. Cancel movements internal to the site and retain actual external transfers."
+  upstream_dataset_requirement: "Link actual site utilities, provider-sourced in-scope ancillaries and attributable treatment once. The customer product system links principal part manufacture, separately supplied transport and downstream stages, and adds the service once for the matched order."
+  disclosure: "Record contractual title and fee, site, configuration and cohort, gate, utility and stock boundaries, measurements and allocation, packaging ownership and fate, corrections, residuals and gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll assembly service for a new passive electrical wiring junction box"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "customer and assembler and contract reference"
+    - "title to the issued parts and completed box through handback"
+    - "separate assembly fee and payment evidence"
+    - "site and period"
+    - "shared order and cohort identifiers"
+    - "article purpose and voltage rating"
+    - "enclosure and lid identities"
+    - "terminal identity and count by part revision"
+    - "drawing and bill of materials revision"
+    - "factory checks and acceptance record"
+    - "first release and custody transfer evidence"
+    - "correction and residual responsibilities"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_first_handback
+    applies_to: "service output and physical custody handback"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count unique complete boxes with both first acceptance and physical handback using a serial or controlled non-overlapping lot quantity. Include a corrected box once on its qualifying handback."
+  - id: reconcile_parts_and_mass
+    applies_to: "parts and material fates"
+    required_property_ref:
+      name: "Number of items or Mass by exchange"
+      uuid: ""
+    required_unit: "item, kg"
+    rule: "Count by physical piece and part revision. Record number of terminal positions as a qualifier. Measure net mass after tare by calibrated weighing or use a traceable sample of the same revision with its coverage and uncertainty."
+  - id: convert_electricity
+    applies_to: "electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Preserve the meter interval and original unit. Use 1 kWh = 3.6 MJ when reporting the same energy in MJ. Reconcile nested meters before summing."
+process_map:
+  - id: box_custody
+    name: "Receipt and stock custody"
+    inclusion: "required"
+    inclusion_condition: "Each qualifying cohort"
+    role: "Title, lot and stock evidence"
+    quantitative_reference: "1 item reference flow"
+  - id: box_assembly
+    name: "Workshop assembly and support"
+    inclusion: "required"
+    inclusion_condition: "Each qualifying cohort"
+    role: "Activity, metering and ancillary use"
+    quantitative_reference: "1 item reference flow"
+  - id: box_release
+    name: "First acceptance, handback and residuals"
+    inclusion: "required"
+    inclusion_condition: "Each qualifying cohort"
+    role: "Reference count, transfers and fates"
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: box_custody
+    label: "Receipt and stock custody"
+    inputs:
+      product:
+        - row_id: enclosure_body_in
+          role: "Prepared junction box body"
+          name: "Prepared junction box body"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count each customer-issued enclosure body by part, revision and lot. For a single incoming assembly with captive or bundled lid, record the one incoming assembly once and identify the included lid in the custody and parts records."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: separate_lid_in
+          role: "Separate junction box lid"
+          name: "Separate junction box lid"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record when the fresh customer-owned lid is a separately issued component. Match it to the enclosure revision."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: terminal_block_in
+          role: "Passive wiring terminal block"
+          name: "Passive wiring terminal block"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record each physical block issued by the customer where the eligible design has blocks. Compare the issued part and revision with its fitted role. List a separately issued terminal of another type in its own exchange."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: box_assembly
+    label: "Workshop assembly and support"
+    inputs:
+      product:
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record dedicated assembly and test electricity and attributable lighting, ventilation or compressed-air generation from evidenced site shares. Treat internally generated compressed air as an internal utility and reconcile meters to prevent duplicate electricity."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ilcd-lca-guide-2010
+            ranges: []
+        - row_id: steel_fastener_in
+          role: "Steel mounting screw"
+          name: "Steel mounting screw"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual separately supplied steel screws used at the factory when evidenced, including attributable replacement and trial use."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: polyamide_cable_gland_in
+          role: "Polyamide-bodied cable gland assembly"
+          name: "Polyamide-bodied cable gland assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use an actually independently issued article with documented matching material and configuration. Count it as supplied, including components of the same supplied article. Prefitted owner parts stay in the incoming body BOM."
+          amount:
+            expression: "Actual attributable new use, including rework and separately confirmed scrap, divided by first accepted box count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nvent-junction-box-gland
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: pa6_blanking_plug_in
+          role: "Polyamide 6 cable-entry blanking plug"
+          name: "Polyamide 6 cable-entry blanking plug"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use an actually independently issued article with documented matching material and configuration. Count it as supplied, including components of the same supplied article. Prefitted owner parts stay in the incoming body BOM."
+          amount:
+            expression: "Actual attributable new use, including rework and separately confirmed scrap, divided by first accepted box count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - te-pa6-round-plug
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: steel_terminal_rail_in
+          role: "Steel terminal mounting rail"
+          name: "Steel terminal mounting rail"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record separately sourced steel rail only when used. Use the actual net quantity for the matched order and reconcile cutoffs against outflows."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: wire_link_in
+          role: "Insulated copper link wire"
+          name: "Insulated copper link wire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual separately issued insulated copper link wire for an applicable configuration. Preserve manufacturer specification and measure attributable net mass, including attributable cutoffs."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: box_release
+    label: "First acceptance, handback and residuals"
+    inputs:
+      product:
+        - row_id: corrugated_box_in
+          role: "Corrugated fibreboard shipping box"
+          name: "Corrugated fibreboard shipping box"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count new or independently sourced boxes evidenced at gate packing and trace their subsequent transfer. Record inbound packing already in custody without duplicating it as a newly purchased input."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - pro-panel-build-workflow
+            ranges: []
+        - row_id: reuse_crate_in
+          role: "Reusable polypropylene transit crate"
+          name: "Reusable polypropylene transit crate"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "If an identified polypropylene crate is used at this gate, record individually tracked use, owner, actual movement and use-cycle evidence. Link any justified share of its manufacturing burden once."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ilcd-lca-guide-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: junction_box_assembly_service_out
+          role: "Toll assembly service for a new passive electrical wiring junction box"
+          name: "Toll assembly service for a new passive electrical wiring junction box"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This primary output is the completed first accepted workshop assembly service with physical handback and separately documented payment for the same order."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "product_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-wiring-service-2025
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "source_rule"
+                source_ids:
+                  - unsd-cpc3-wiring-service-2025
+        - row_id: accepted_box_custody_out
+          role: "Accepted passive electrical wiring junction box"
+          name: "Accepted passive electrical wiring junction box"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the associated physical box that actually returns to the customer or authorised custodian. Match its completion and count to the same gate record and maintain continuous title."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges:
+              - role: qa_guardrail
+                lower: "1"
+                upper: "1"
+                unit: "item"
+                basis: "per reference flow"
+                basis_kind: "reference_flow"
+                evidence_kind: "source_rule"
+                source_ids:
+                  - unsd-cpc3-wiring-service-2025
+        - row_id: unused_enclosure_return
+          role: "Unused junction box body"
+          name: "Unused junction box body"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record a returned serviceable body by original lot. If it returns with a lid as the same original stock item, count a single assembly and identify the included lid in the ledger."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: unused_lid_return
+          role: "Unused separate junction box lid"
+          name: "Unused separate junction box lid"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record only a serviceable lid issued and returned independently of a body, with the actual custody receipt."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: unused_terminal_return
+          role: "Unused passive wiring terminal block"
+          name: "Unused passive wiring terminal block"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual returned serviceable terminal blocks by original part and lot, with receipt. Keep an independent return of another terminal type as its own exchange."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: corrugated_box_handoff
+          role: "Corrugated fibreboard shipping box"
+          name: "Corrugated fibreboard shipping box"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Where a corrugated box leaves with the product, record the actual physical transfer and its recipient. Keep utilisation and upstream burden in the aligned packaging account."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - pro-panel-build-workflow
+            ranges: []
+        - row_id: reuse_crate_handoff
+          role: "Reusable polypropylene transit crate"
+          name: "Reusable polypropylene transit crate"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Where the tracked crate leaves at the handback gate, record transfer, expected return and owner. Track actual later returns separately from the first service count."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ilcd-lca-guide-2010
+            ranges: []
+      waste:
+        - row_id: steel_rail_scrap_out
+          role: "Discarded steel terminal rail offcut"
+          name: "Discarded steel terminal rail offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For segregated discarded offcuts of actual steel terminal rails, measure net steel scrap and confirm the documented destination."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ilcd-lca-guide-2010
+            ranges: []
+        - row_id: wire_scrap_out
+          role: "Discarded insulated copper link wire"
+          name: "Discarded insulated copper link wire"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where this installation-ready stock is discarded after shop operations, measure net discarded insulated wire mass and identify the handler. Distinguish separated bare copper and separated insulation only if actually segregated."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ilcd-lca-guide-2010
+            ranges: []
+        - row_id: discarded_polyamide_cable_gland
+          role: "Discarded polyamide-bodied cable gland assembly"
+          name: "Discarded polyamide-bodied cable gland assembly"
+          flow_type: "waste"
+          property_unit: "Number of items / item"
+          description: "Use only for separately discarded, identified fittings with verified receipt. Anything remaining in an intact discarded box stays within the whole-box waste exchange."
+          amount:
+            expression: "Actual verified separate fitting waste count divided by first accepted box count. Measure kg per item when needed to link treatment data."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nvent-junction-box-gland
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: discarded_pa6_blanking_plug
+          role: "Discarded polyamide 6 cable-entry blanking plug"
+          name: "Discarded polyamide 6 cable-entry blanking plug"
+          flow_type: "waste"
+          property_unit: "Number of items / item"
+          description: "Use only for separately discarded, identified fittings with verified receipt. Anything remaining in an intact discarded box stays within the whole-box waste exchange."
+          amount:
+            expression: "Actual verified separate fitting waste count divided by first accepted box count. Measure kg per item when needed to link treatment data."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - te-pa6-round-plug
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: discarded_box_out
+          role: "Discarded intact passive junction box"
+          name: "Discarded intact passive junction box"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record net mass and documented treatment only for an intact rejected assembly discarded before first release. For dismantled rejects record separate actually discarded material exchanges and retain the full part reconciliation."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - vandt-outsourcing-prospectus
+            ranges: []
+        - row_id: discarded_corrugated_out
+          role: "Discarded corrugated fibreboard"
+          name: "Discarded corrugated fibreboard"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If incoming or gate packaging is discarded at site, measure separately segregated corrugated material and verify its destination. Avoid counting the same item as handed back."
+          amount:
+            expression: "Attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ilcd-lca-guide-2010
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_individually_and_physically
+    applies_to: "dedicated activity and shared site resources"
+    rule: "Trace dedicated amounts first and subdivide shared pools by meter or activity. Allocate remaining shared use with a physical driver matched to the load, such as measured power times active duration, or runtime where loads are shown comparable. Justify idle and support shares, reconcile to the measured pool across all users and disclose the unresolved share and uncertainty. Fee or box mass alone does not measure electricity demand."
+    source_ids:
+      - ilcd-lca-guide-2010
+  - rule_id: retain_failed_attempts
+    applies_to: "attributable correction and replacements"
+    rule: "Include activity, testing, consumables and wastes from attributable failures and pre-release replacements in the cohort numerator. Count a corrected or replacement box once on first qualifying handback. Resolve holds and replacement linkage by source lot. Exclude separately ordered post-release work."
+    source_ids:
+      - enclosure-company-assembly
+      - pro-panel-build-workflow
+      - ilcd-lca-guide-2010
+  - rule_id: assign_real_fates
+    applies_to: "material outputs and treatment"
+    rule: "Keep one service reference. Reconcile the actual box and unused parts through customer custody with no co-product burden solely for their transfer. Keep continued-use returns, recovered scrap, treatment-bound waste and unknown destination distinct. Link attributable handling and treatment once. A credit requires evidenced recovery and a compatible declared whole-study method that prevents duplicate credit."
+    source_ids:
+      - unsd-cpc3-wiring-service-2025
+      - vandt-outsourcing-prospectus
+      - ilcd-lca-guide-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_title_fee
+      process_id: "box_custody"
+      flow_role: "Eligibility, title and fee"
+      record_type: "Contract and settlement dossier"
+      raw_fields: "order, contractor, owner, part and drawing revisions, custody and title terms, fee line, invoice and settlement IDs, gate custodian"
+      collection_method: "Join signed terms to material issues, final receipt and separate settled work charge"
+      unit: "record, stated currency"
+      frequency: "Every order and amendment"
+      temporal_coverage: "Before first issue through handback and linked settlement"
+      site_scope: "Customer and named workshop for each order"
+      aggregation_rule: "Qualify each order and map conversion payment to released lots"
+      quality_evidence: "Signed title and fee terms, matched ledger or remittance"
+    - protocol_id: cp_parts_custody
+      process_id: "box_custody"
+      flow_role: "Principal parts and stock"
+      record_type: "Part and lot movement ledger"
+      raw_fields: "part number, revision, owner, source lot, date, count, net mass where measured, tare, opening, receipt, issue, installed, return, rejection, closing"
+      collection_method: "Trace movements and reconcile against the parts list, issue and disposition records"
+      unit: "item, kg"
+      frequency: "Each movement and both cutoffs"
+      temporal_coverage: "Matched assembly and release cohort"
+      site_scope: "Site receiving, stores and shop"
+      aggregation_rule: "Balance parts and mutually exclusive fates by revision and lot"
+      quality_evidence: "Signed receipt, stock issue, verified weights or counts, closing stock"
+    - protocol_id: cp_utility
+      process_id: "box_assembly"
+      flow_role: "Electricity and support"
+      record_type: "Meter and activity ledger"
+      raw_fields: "meter and parent ID, time, raw unit, supply, total and dedicated increments, test and correction times, shared users and drivers"
+      collection_method: "Match actual readings to site intervals and verify driver against meter or activity records"
+      unit: "kWh, MJ, operating time"
+      frequency: "Per separable shift or finer interval"
+      temporal_coverage: "Matched cohort and intersecting meter intervals"
+      site_scope: "Site benches and shared services"
+      aggregation_rule: "Add direct use and justified shares after removing overlaps"
+      quality_evidence: "Meter extracts, bills, calibration and driver reconciliation"
+    - protocol_id: cp_ancillary_packaging
+      process_id: "box_release"
+      flow_role: "Ancillaries and packaging"
+      record_type: "Consumption and packaging ledger"
+      raw_fields: "order, item or packaging material, owner, stock ID, quantity, weight, tare, reuse and cycles, packing and fate; entrance position, part and revision, actual body material, separate issue or preassembly, fitted and rework counts, serviceable returns or waste receiver"
+      collection_method: "Record actual withdrawals and returns for factory assembly and gate packing. Trace reusable packaging and service cycles."
+      unit: "item, kg, cycle"
+      frequency: "Every issue, return and packing lot"
+      temporal_coverage: "Matched cohort and relevant reuse history"
+      site_scope: "Shop and gate packing area"
+      aggregation_rule: "Keep withdrawal, transfer and reuse attribution by atomic exchange"
+      quality_evidence: "Stock and packing records, weights, reuse log"
+    - protocol_id: cp_correction_fate
+      process_id: "box_release"
+      flow_role: "Corrections and physical fates"
+      record_type: "Nonconformance and disposition ledger"
+      raw_fields: "original unit or lot, attempt, action, date, replacement lot, material identity and quantity, owner, handler, destination and proof"
+      collection_method: "Match corrections and substitutes to the original lot. Confirm each physical return or waste transfer against its receiving record."
+      unit: "record, item, kg"
+      frequency: "Every attempt, status and disposition"
+      temporal_coverage: "Receipt through handback with linked later treatment evidence when applicable"
+      site_scope: "Site and documented residual handlers"
+      aggregation_rule: "Sum attributable activity and reconcile mutually exclusive fates"
+      quality_evidence: "Correction and retest logs, adjustments, returns and waste records or documented gaps"
+    - protocol_id: cp_other_exchanges
+      process_id: "box_assembly"
+      flow_role: "Other material exchanges where present"
+      record_type: "Site material, utility and release register"
+      raw_fields: "time, source operation and equipment, material or substance identity, quantity and unit, measurement method, receiving compartment or treatment, allocation and uncertainty"
+      collection_method: "Verify occurrence from site records. Retain calibrated readings or a documented factor with compatible activity data and specify the evidence type for each distinct exchange."
+      unit: "documented unit by exchange"
+      frequency: "Each event or justified measurement interval"
+      temporal_coverage: "Matched cohort and actual measurement periods"
+      site_scope: "Named site operation or external handler if attributable"
+      aggregation_rule: "Sum each distinct quantity once within the assigned gate scope"
+      quality_evidence: "Dated observations, stock or supplier records, test report or factor basis"
+    - protocol_id: cp_release_handoff
+      process_id: "box_release"
+      flow_role: "Service count and physical handback"
+      record_type: "Release and custody ledger"
+      raw_fields: "order, serial or controlled lot, revision, terminals and voltage rating, agreed checks and result, acceptance and transfer dates, recipient and authority, fee join key"
+      collection_method: "Join first accepted release to the controlled physical receipt and deduplicate by unique box or non-overlapping lot"
+      unit: "item"
+      frequency: "Each first release and transfer"
+      temporal_coverage: "Matched cohort to first accepted transfer"
+      site_scope: "Assembly site and gate custodian"
+      aggregation_rule: "Count only unique complete accepted and handed-back items"
+      quality_evidence: "Dated release, transfer receipt and order or lot crosswalk"
+  calculation_rules:
+    - id: calc_accepted_count
+      applies_to: "junction_box_assembly_service_out"
+      rule: "N is the unique count of eligible complete boxes with first acceptance and physical handback in the matched cohort. Require N greater than zero. Count a first eligible replacement or corrected box once and retain attributable rejects in the records."
+      inputs:
+        - cp_order_title_fee
+        - cp_release_handoff
+        - cp_correction_fate
+      output: "Eligible service count N"
+      source_ids:
+        - unsd-cpc3-wiring-service-2025
+        - enclosure-company-assembly
+    - id: calc_parts_balance
+      applies_to: "parts and stock"
+      rule: "For each part and lot reconcile opening plus external receipts against installed-in-accepted, serviceable external returns, discards or other substantiated fates, and closing including holds. Use known constituents of intact rejects for the custody ledger only. Cancel internal movements. Resolve variance within documented measurement tolerance or mark it open."
+      inputs:
+        - cp_parts_custody
+        - cp_correction_fate
+        - cp_release_handoff
+      output: "Reconciled part counts and measured mass"
+      source_ids:
+        - vandt-outsourcing-prospectus
+        - ilcd-lca-guide-2010
+    - id: calc_entry_fittings
+      applies_to: "polyamide_cable_gland_in; pa6_blanking_plug_in; discarded_polyamide_cable_gland; discarded_pa6_blanking_plug"
+      rule: "Check alternate gland or plug by aperture and revision. Reconcile independent issue against inventory, unused serviceable returns, installed units and actual fates. Keep integral components in their body and intact scrap in its whole-box waste. Divide documented new use and separately received waste by the same positive accepted box count. Keep returns in custody, and use measured item mass only when a treatment record requires kg."
+      inputs:
+        - cp_ancillary_packaging
+        - cp_correction_fate
+        - calc_accepted_count
+      output: "item per accepted box"
+      source_ids:
+        - nvent-junction-box-gland
+        - te-pa6-round-plug
+    - id: calc_power_per_service
+      applies_to: "grid_electricity_in"
+      rule: "Multiply each net shared pool’s measured energy by the qualifying cohort’s justified driver divided by the driver sum for all measured users. Add dedicated energy and assigned shares and divide by N. Multiply kWh by 3.6 for MJ when required."
+      inputs:
+        - cp_utility
+        - cp_release_handoff
+      output: "kWh per reference flow or equivalent MJ per reference flow"
+      source_ids:
+        - ilcd-lca-guide-2010
+    - id: calc_exchange_per_service
+      applies_to: "physical transfers and other atomic exchanges"
+      rule: "Divide each attributable exchange by the same positive N. Preserve its unit, composition and destination. Include attributed failed attempts and residuals. Distinguish outward reusable-package transfers from the evidenced share of upstream packaging burden."
+      inputs:
+        - cp_parts_custody
+        - cp_ancillary_packaging
+        - cp_correction_fate
+        - cp_other_exchanges
+        - cp_release_handoff
+      output: "Exchange quantity per reference flow by row"
+      source_ids:
+        - ilcd-lca-guide-2010
+    - id: calc_occurrence_status
+      applies_to: "conditional exchanges"
+      rule: "Confirm any absence against site and interval evidence. Distinguish a measured zero, a justified material exclusion, an estimate and a missing observation. Keep missing quantities unknown."
+      inputs:
+        - cp_utility
+        - cp_ancillary_packaging
+        - cp_correction_fate
+        - cp_other_exchanges
+      output: "Status and evidence coverage for each exchange"
+      source_ids:
+        - ilcd-lca-guide-2010
+  data_quality_requirements:
+    - id: dq_order_chain
+      applies_to: "scope"
+      requirement: "Verify same-order article function, rating, completeness, principal and final title, separate paid fee and first accepted physical handback."
+      evidence: "Controlled drawing and part list, signed terms, issues, payment and handoff records"
+    - id: dq_population_and_calibration
+      applies_to: "counts, stock and utilities"
+      requirement: "Match revisions, dates, inventory cutoffs, attributable runs and release evidence. Record scale or meter precision, uncertainty, tolerance and unexplained shares."
+      evidence: "Gate and stock crosswalk, calibration and meter hierarchy, driver evidence"
+    - id: dq_fates_and_completeness
+      applies_to: "materials and other conditional exchanges"
+      requirement: "Verify owner, substance, fate and destination. Disclose omissions and unresolved quantities. The public examples supply no factory default quantities."
+      evidence: "Weights, supplier bills, packaging records, waste or return receipts and explicit gap register"
+validation_rules:
+  - rule_id: validate_article_and_contract
+    applies_to: "product and order"
+    rule: "Check complete passive standalone box function, voltage and fitted terminal specification at first acceptance, continuous customer property, separate paid fee and corresponding physical handback. An excluded article fails. Missing or conflicting title, fee and gate records leave applicability inconclusive."
+    source_ids:
+      - unsd-cpc3-wiring-service-2025
+      - unsd-isic4-wiring-devices
+      - enclosure-company-assembly
+  - rule_id: validate_reference_population
+    applies_to: "reference count and numerators"
+    rule: "Verify one 1 item service reference linked to the unique service row. Reproduce positive N from unique eligible boxes with release and handback. Reconcile that count to physical receipts, cohort cutoffs and numerator records. Trace failures, holds, corrections and duplicates."
+    source_ids:
+      - unsd-cpc3-wiring-service-2025
+      - pro-panel-build-workflow
+      - ilcd-lca-guide-2010
+  - rule_id: validate_inventory_and_fates
+    applies_to: "measured exchanges"
+    rule: "Reconcile part and ownership balances, metered and allocated shares and mutually exclusive fates. Flag unexplained variance, material omissions, negative physical amounts, incompatible credits and duplicate treatment, packaging or upstream links. Unresolved material exchanges make the inventory incomplete."
+    source_ids:
+      - vandt-outsourcing-prospectus
+      - ilcd-lca-guide-2010
+  - rule_id: validate_native_and_claims
+    applies_to: "exchange identities and downstream claims"
+    rule: "Require a verified compatible native service flow and exchange identities before creating native links. Report each check performed, skipped or lacking evidence and the resulting completeness. Disclose remaining gaps and restrict claims to the measured service scope. Document the physical custody article separately."
+    source_ids:
+      - unsd-cpc3-connection-apparatus
+      - ilcd-lca-guide-2010
+published_dataset_profile:
+  dataset_role: "Site-specific foreground conversion service for one new passive box at its first accepted physical handback"
+  downstream_use: "Secondary dataset for the measured service in the matching customer product system, or a service input to a compatible background system after checking transfer completeness"
+  allowed_use: "Retrospective workshop service assessment or comparison of equivalent configurations, ownership, activities and handback gates"
+  excluded_use: "Full article footprint, goods purchase, field installation, safety or performance certification and environmental inventory defaults for other sites"
+  required_metadata: "Site, configuration and rating, revisions and lots, title and fee evidence, check and custody records, cohort, measured exchanges, allocation and treatment"
+  required_quality_disclosure: "Meter and material uncertainty, estimates, verified absence, missing quantities or native identities, packaging allocation and fates, residual treatment and check completeness"
+  update_trigger: "Change in ownership, fee structure, box configuration, manufacturing route, data coverage, packaging, residual fate or physical gate"
+data_sources:
+  - id: "unsd-cpc3-wiring-service-2025"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 482](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=482)"
+    used_for: "Service classification and Division 88 title and fee rule"
+  - id: "unsd-isic4-wiring-devices"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4, class 2733](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/2733)"
+    used_for: "Electrical wiring junction boxes and exclusion of electronic components"
+  - id: "unsd-cpc3-connection-apparatus"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0, subclass 46212](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/46212)"
+    used_for: "Physical apparatus for making circuit connections within the voltage limit"
+  - id: "wco-hs2022-ch85"
+    type: "official_guidance"
+    reference: "[WCO HS 2022, chapter 85, headings 85.36–85.38](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1685_2022e.pdf?la=en)"
+    used_for: "Explicit junction box example and distinction from distribution cabinets and parts"
+  - id: "enclosure-company-assembly"
+    type: "literature"
+    reference: "[The Enclosure Company, Enclosure Assembly and Wiring](https://www.enclosurecompany.com/services/assembly-wiring)"
+    used_for: "Complete workshop junction boxes, customer-supplied enclosure and parts, quotation and checks"
+  - id: "nvent-junction-box-gland"
+    type: "literature"
+    reference: "[nVent JB-82](https://www.nvent.com/sites/default/files/acquiadam/assets/Raychem-DS-DOC2210-JB82-EN.pdf#page=2)"
+    used_for: "One confirmed polyamide gland option; verify actual configuration."
+  - id: "te-pa6-round-plug"
+    type: "literature"
+    reference: "[TE Connectivity CAT-AB0-E1620](https://www.te.com/en/product-CAT-AB0-E1620.html)"
+    used_for: "PA6 plug closes an opening without a gland."
+  - id: "pro-panel-build-workflow"
+    type: "literature"
+    reference: "[Pro Panel Build, How We Work, steps 1–6](https://www.propanelbuild.com/how-we-work)"
+    used_for: "Single box, quote, free-issued hardware, workshop checks and delivery documentation"
+  - id: "nux-outsourcing-prospectus"
+    type: "literature"
+    reference: "[Suzhou Nux Power Technology prospectus, printed pp. 1-1-164–165](https://reportdocs.static.szse.cn/UpFiles/rasinfodisc/RAS_00017A393E87143FECF8249503E61A3F.pdf)"
+    used_for: "Historical junction-box processing fee and auxiliary purchases, with construction, title and handback unverified"
+  - id: "vandt-outsourcing-prospectus"
+    type: "literature"
+    reference: "[Shenzhen V&T Technologies prospectus, printed pp. 1-1-123–124](https://pdf.dfcfw.com/pdf/H2_AN201603090013811065_1.pdf)"
+    used_for: "Grouped enclosure and junction-box processing fee and excess material-loss deductions, with exact article and custody unverified"
+  - id: "ilcd-lca-guide-2010"
+    type: "method_factor"
+    reference: "[European Commission JRC, ILCD Handbook General Guide for LCA, first edition, sections 7.9.3 and 7.10](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
+    used_for: "Physical subdivision, causal allocation, representative site data and quality"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7aa84b83ad0bb254a327099931d48ab0bcf32dd640dbcfcb0dc0530e77a9273d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7276"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7276
+          line: 63
+          column: 1
+        end:
+          offset: 10401
+          line: 85
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Recorded receipt of new, identified customer-owned enclosure, lid and terminal stock into assembly-site custody against the qualifying order and parts list |\n| starting_condition_role | Physical entry of prepared principal parts and start of tracked site activity |\n| product_classification_scope | Fee-paid first factory assembly of a complete customer-owned passive electrical wiring junction box within the scoped voltage limit, at the factory handback gate |\n| recursive_input_rule | Match issue, quarantine, reissue and correction to source lots. Cancel movements internal to the site and retain actual external transfers. |\n| upstream_dataset_requirement | Link actual site utilities, provider-sourced in-scope ancillaries and attributable treatment once. The customer product system links principal part manufacture, separately supplied transport and downstream stages, and adds the service once for the matched order. |\n| disclosure | Record contractual title and fee, site, configuration and cohort, gate, utility and stock boundaries, measurements and allocation, packaging ownership and fate, corrections, residuals and gaps. |\n\n### Contract, site and gate\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cohort` | site service and inventory | Identify assembly site, configuration and revision. Use linked orders and explicit opening and closing cutoffs for the same cohort across service delivery, custody and resource attribution. | `ilcd-lca-guide-2010` |\n| `boundary_title_and_payment` | order admission | Verify continuous customer title to the customer-supplied principal enclosure, lid and terminals from before receipt and to the completed box through physical handback. Match the separately contracted and paid conversion charge to the order and released units. Procurement nomination, buyer-owned tooling and a bundled goods price cannot establish eligibility. | `unsd-cpc3-wiring-service-2025`, `nux-outsourcing-prospectus`, `vandt-outsourcing-prospectus` |\n| `boundary_factory_stage` | site operations | Include attributable receipt, storage, picking, factory assembly and handling, pre-release inspection and testing, correction or part replacement, gate packaging and residual handling. Include linked treatment where attributable and disclose its boundary. Exclude upstream part manufacture, field electrical work, use and separate outbound delivery. | `enclosure-company-assembly`, `pro-panel-build-workflow`, `ilcd-lca-guide-2010` |\n| `boundary_acceptance_and_transfer` | factory handback | Close at physical transfer of the complete accepted article to the customer or authorised custodian at the declared factory gate. Join the first acceptance record to a signed or controlled transfer receipt. A later acknowledgement can evidence that same physical event. Subsequent transport, repeat billing and later service visits produce no additional count. | `unsd-cpc3-wiring-service-2025`, `enclosure-company-assembly`, `pro-panel-build-workflow` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 64
+          text: "# Toll assembly of new passive electrical wiring junction boxes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7276
+              line: 63
+              column: 1
+            end:
+              offset: 7297
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+        - span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 396
+              line: 12
+              column: 1
+          markdown: "# Toll assembly of new passive electrical wiring junction boxes\n\nQualify the new article, the paid factory service and the chain of title on the same order before counting a service item.\n\n"
+    - unit_id: "normative_29246"
+      family: "allocation"
+      span:
+        start:
+          offset: 29246
+          line: 475
+          column: 1
+        end:
+          offset: 30927
+          line: 483
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_individually_and_physically` | dedicated activity and shared site resources | Trace dedicated amounts first and subdivide shared pools by meter or activity. Allocate remaining shared use with a physical driver matched to the load, such as measured power times active duration, or runtime where loads are shown comparable. Justify idle and support shares, reconcile to the measured pool across all users and disclose the unresolved share and uncertainty. Fee or box mass alone does not measure electricity demand. | `ilcd-lca-guide-2010` |\n| `retain_failed_attempts` | attributable correction and replacements | Include activity, testing, consumables and wastes from attributable failures and pre-release replacements in the cohort numerator. Count a corrected or replacement box once on first qualifying handback. Resolve holds and replacement linkage by source lot. Exclude separately ordered post-release work. | `enclosure-company-assembly`, `pro-panel-build-workflow`, `ilcd-lca-guide-2010` |\n| `assign_real_fates` | material outputs and treatment | Keep one service reference. Reconcile the actual box and unused parts through customer custody with no co-product burden solely for their transfer. Keep continued-use returns, recovered scrap, treatment-bound waste and unknown destination distinct. Link attributable handling and treatment once. A credit requires evidenced recovery and a compatible declared whole-study method that prevents duplicate credit. | `unsd-cpc3-wiring-service-2025`, `vandt-outsourcing-prospectus`, `ilcd-lca-guide-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 64
+          text: "# Toll assembly of new passive electrical wiring junction boxes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29246
+              line: 475
+              column: 1
+            end:
+              offset: 29286
+              line: 475
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+        - span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 396
+              line: 12
+              column: 1
+          markdown: "# Toll assembly of new passive electrical wiring junction boxes\n\nQualify the new article, the paid factory service and the chain of title on the same order before counting a service item.\n\n"
+    - unit_id: "normative_40211"
+      family: "validation"
+      span:
+        start:
+          offset: 40211
+          line: 516
+          column: 1
+        end:
+          offset: 42076
+          line: 525
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_article_and_contract` | product and order | Check complete passive standalone box function, voltage and fitted terminal specification at first acceptance, continuous customer property, separate paid fee and corresponding physical handback. An excluded article fails. Missing or conflicting title, fee and gate records leave applicability inconclusive. | `unsd-cpc3-wiring-service-2025`, `unsd-isic4-wiring-devices`, `enclosure-company-assembly` |\n| `validate_reference_population` | reference count and numerators | Verify one 1 item service reference linked to the unique service row. Reproduce positive N from unique eligible boxes with release and handback. Reconcile that count to physical receipts, cohort cutoffs and numerator records. Trace failures, holds, corrections and duplicates. | `unsd-cpc3-wiring-service-2025`, `pro-panel-build-workflow`, `ilcd-lca-guide-2010` |\n| `validate_inventory_and_fates` | measured exchanges | Reconcile part and ownership balances, metered and allocated shares and mutually exclusive fates. Flag unexplained variance, material omissions, negative physical amounts, incompatible credits and duplicate treatment, packaging or upstream links. Unresolved material exchanges make the inventory incomplete. | `vandt-outsourcing-prospectus`, `ilcd-lca-guide-2010` |\n| `validate_native_and_claims` | exchange identities and downstream claims | Require a verified compatible native service flow and exchange identities before creating native links. Report each check performed, skipped or lacking evidence and the resulting completeness. Disclose remaining gaps and restrict claims to the measured service scope. Document the physical custody article separately. | `unsd-cpc3-connection-apparatus`, `ilcd-lca-guide-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 270
+              line: 8
+              column: 64
+          text: "# Toll assembly of new passive electrical wiring junction boxes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40211
+              line: 516
+              column: 1
+            end:
+              offset: 40233
+              line: 516
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+        - span:
+            start:
+              offset: 207
+              line: 8
+              column: 1
+            end:
+              offset: 396
+              line: 12
+              column: 1
+          markdown: "# Toll assembly of new passive electrical wiring junction boxes\n\nQualify the new article, the paid factory service and the chain of title on the same order before counting a service item.\n\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_7276"
+      source_span:
+        start:
+          offset: 8629
+          line: 80
+          column: 1
+        end:
+          offset: 8895
+          line: 80
+          column: 267
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_title_and_payment"
+      identity_kind: "explicit"
+      unit_id: "normative_7276"
+      source_span:
+        start:
+          offset: 8896
+          line: 81
+          column: 1
+        end:
+          offset: 9405
+          line: 81
+          column: 510
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_factory_stage"
+      identity_kind: "explicit"
+      unit_id: "normative_7276"
+      source_span:
+        start:
+          offset: 9406
+          line: 82
+          column: 1
+        end:
+          offset: 9886
+          line: 82
+          column: 481
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_acceptance_and_transfer"
+      identity_kind: "explicit"
+      unit_id: "normative_7276"
+      source_span:
+        start:
+          offset: 9887
+          line: 83
+          column: 1
+        end:
+          offset: 10399
+          line: 83
+          column: 513
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_individually_and_physically"
+      identity_kind: "explicit"
+      unit_id: "normative_29246"
+      source_span:
+        start:
+          offset: 29359
+          line: 479
+          column: 1
+        end:
+          offset: 29909
+          line: 479
+          column: 551
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_failed_attempts"
+      identity_kind: "explicit"
+      unit_id: "normative_29246"
+      source_span:
+        start:
+          offset: 29910
+          line: 480
+          column: 1
+        end:
+          offset: 30367
+          line: 480
+          column: 458
+    - pointer: "/allocation_rules/2"
+      rule_id: "assign_real_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_29246"
+      source_span:
+        start:
+          offset: 30368
+          line: 481
+          column: 1
+        end:
+          offset: 30925
+          line: 481
+          column: 558
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_article_and_contract"
+      identity_kind: "explicit"
+      unit_id: "normative_40211"
+      source_span:
+        start:
+          offset: 40306
+          line: 520
+          column: 1
+        end:
+          offset: 40764
+          line: 520
+          column: 459
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference_population"
+      identity_kind: "explicit"
+      unit_id: "normative_40211"
+      source_span:
+        start:
+          offset: 40765
+          line: 521
+          column: 1
+        end:
+          offset: 41197
+          line: 521
+          column: 433
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_inventory_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_40211"
+      source_span:
+        start:
+          offset: 41198
+          line: 522
+          column: 1
+        end:
+          offset: 41619
+          line: 522
+          column: 422
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_native_and_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_40211"
+      source_span:
+        start:
+          offset: 41620
+          line: 523
+          column: 1
+        end:
+          offset: 42074
+          line: 523
+          column: 455
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7276"
+      source_span:
+        start:
+          offset: 7276
+          line: 63
+          column: 1
+        end:
+          offset: 7297
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7276"
+      source_span:
+        start:
+          offset: 7325
+          line: 67
+          column: 1
+        end:
+          offset: 8527
+          line: 74
+          column: 211
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29246"
+      source_span:
+        start:
+          offset: 29246
+          line: 475
+          column: 1
+        end:
+          offset: 29286
+          line: 475
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40211"
+      source_span:
+        start:
+          offset: 40211
+          line: 516
+          column: 1
+        end:
+          offset: 40233
+          line: 516
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7aa84b83ad0bb254a327099931d48ab0bcf32dd640dbcfcb0dc0530e77a9273d"
+  generated_content_sha256: "sha256:cba7e55b9e1f574b3d4acbc113adbc85896742be9a17063b7ec39a928e5ffe4e"

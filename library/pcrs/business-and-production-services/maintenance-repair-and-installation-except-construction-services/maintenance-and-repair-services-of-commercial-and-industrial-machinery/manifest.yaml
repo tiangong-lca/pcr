@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-commercial-and-industrial-machinery
 title:
-  en-US: "Maintenance and repair services of commercial and industrial machinery"
-  zh-CN: null
-status: scaffold
+  en-US: "Workshop mechanical-seal repair of customer-owned industrial centrifugal clean-water pumps"
+  zh-CN: "客户自有工业离心清水泵机械密封车间维修"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,75 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "87156"
     title: "Maintenance and repair services of commercial and industrial machinery"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 subclass 87156 expressly includes pump repair. This narrower route covers paid workshop restoration of an identified customer-owned industrial centrifugal clean-water pump for a confirmed mechanical-seal failure through recorded hydraulic and seal-leakage acceptance and same-pump handback at the workshop gate. Accepted relationships and durable decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a dedicated completed workshop mechanical-seal repair service flow with native support for the verified Number of items property and Item(s) reference unit. A liquid pump product flow describes the asset, not the service."
+  unresolved_quantity_evidence:
+    - "Obtain matched workshop intake, repair and same-pump return records with approved test and calibration records, as-performed jobs including failures, attributable grid electricity and water balances, seal custody and fate records, and verified logistics and treatment boundaries. No transferable route-specific quantity ranges or observed site-cohort results were verified."
+  unresolved_inventory_flow_candidates:
+    - row_id: received_customer_pump
+      candidate: "Received customer-owned centrifugal clean-water pump"
+      rejection_reason: "Verify the incoming used pump identity, state, and native count basis for custody only."
+    - row_id: workshop_grid_electricity
+      candidate: "Grid electricity for workshop repair"
+      rejection_reason: "Confirm actual supply region, voltage and compatible native energy property."
+    - row_id: purchased_mechanical_seal
+      candidate: "Provider-purchased mechanical shaft-seal assembly"
+      rejection_reason: "Verify the compatible mechanical shaft-seal assembly and native count support against actual specification and provenance."
+    - row_id: customer_furnished_mechanical_seal
+      candidate: "Customer-furnished mechanical shaft-seal assembly"
+      rejection_reason: "Verify the specific customer-furnished assembly and compatible count property, keeping its provenance distinct."
+    - row_id: bench_grid_electricity
+      candidate: "Grid electricity for hydraulic bench testing"
+      rejection_reason: "Verify actual electrical supply region and voltage and the native energy property without selecting an individual metered stage as an energy source."
+    - row_id: supplied_bench_water
+      candidate: "Water supplied by public network for bench testing"
+      rejection_reason: "Verify locally supplied water grade, supplier and native volume unit. Do not select an abstraction or circulation identity for purchased network water."
+    - row_id: bench_water_to_sewer
+      candidate: "Spent bench-test water sent to sewer"
+      rejection_reason: "Verify the waste rather than elementary flow, including sewer recipient, composition and volume basis."
+    - row_id: bench_water_to_offsite_treatment
+      candidate: "Spent bench-test water collected for off-site treatment"
+      rejection_reason: "Verify waste identity from observed water quality and the actual authorized off-site treatment and volume basis."
+    - row_id: bench_evaporated_water
+      candidate: "Water vapour released from the test loop to air"
+      rejection_reason: "Verify the appropriate water-vapour elementary flow compartment and mass basis when the pathway is evidenced."
+    - row_id: contracted_pump_road_freight
+      candidate: "Purchased road freight for the customer pump"
+      rejection_reason: "Verify native freight basis and actual vehicle and geography. Where vehicle-km is needed, resolve and report a distinct transport activity exchange."
+    - row_id: contracted_residual_road_freight
+      candidate: "Purchased road freight for repair residues"
+      rejection_reason: "Verify the actual freight provider, vehicle class, geography, and unit basis and check coverage against treatment."
+    - row_id: completed_seal_repair_service
+      candidate: "Completed workshop mechanical-seal repair service for a customer-owned industrial centrifugal clean-water pump"
+      rejection_reason: "Confirm a dedicated delivered repair service flow with compatible count support. The physical pump is a separate custody exchange."
+    - row_id: accepted_pump_custody_out
+      candidate: "Accepted customer-owned centrifugal clean-water pump returned in custody"
+      rejection_reason: "Confirm the repaired used pump state and count property for the documented same-asset return."
+    - row_id: failed_pump_custody_out
+      candidate: "Unrepaired customer-owned centrifugal clean-water pump returned in custody"
+      rejection_reason: "Verify the failed pump state and count basis separately from a repaired pump, exchange unit, or waste."
+    - row_id: removed_seal_custody_out
+      candidate: "Removed mechanical shaft-seal assembly returned as an article"
+      rejection_reason: "Verify returned article condition, custody and compatible number property from actual recipient and destination evidence."
+    - row_id: discarded_mechanical_seal
+      candidate: "Discarded mechanical shaft-seal assembly"
+      rejection_reason: "Verify waste class, material/contamination and treatment, and matched native mass basis before selecting a flow."
+    - row_id: discarded_pump_with_authority
+      candidate: "Discarded unrepaired centrifugal clean-water pump"
+      rejection_reason: "Verify the discarded pump state, authorization, composition and actual treatment before resolving the mass-based waste flow."

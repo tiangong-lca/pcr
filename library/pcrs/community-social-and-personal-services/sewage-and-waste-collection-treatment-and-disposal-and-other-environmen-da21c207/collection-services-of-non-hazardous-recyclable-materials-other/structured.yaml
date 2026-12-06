@@ -1,10 +1,1090 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94229"
-  title: "Collection services of non-hazardous recyclable materials, other"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.collection-services-of-non-hazardous-recyclable-materials-other"
+  classification_refs: "CPC 3.0 94229, narrower"
+  covered_products: "Dedicated diesel-truck collection of source-separated loose OCC from identified non-residential retail receiving and unpacking sites"
+  excluded_products: "Residential recycling, mixed general waste, multimaterial collection, independent baling or consolidation, conversion into secondary feedstock, recycling and disposal"
+  representative_product: "Dedicated collection of source-separated retail corrugated cardboard"
+  production_route: "Depot dispatch → retail loading and stop handling → same-stream multipoint haul → receiver weighing, acceptance and unloading → attributable return"
+  market_state: "Collection service completed at documented accepted handoff, measured in net kilograms of the accepted OCC stream as received"
+functional_unit:
+  what: "Dedicated collection of the declared retail OCC stream through accepted handoff at the first authorized recycling receiver"
+  how_much: "1 kg of net accepted OCC as received, on the receiver's declared grade basis"
+  how_well: "Dedicated same-stream retail collection, with documented acceptance and measurement of the accepted portion under the actual receiver specification"
+  how_long_or_cycle: "A declared dispatch cohort whose pickup, retry, downstream handoff and attributable return events are traced through closure"
+  reference_flow_link: "collection_service"
+system_boundary:
+  rules:
+    - rule_id: route_and_stop_work
+      applies_to: "foreground_system_boundary"
+      rule: "Include dispatch, approach, between-stop driving, lifts, onboard equipment used for loading, queueing, carrier unloading, attributable empty return and required service revisits. Separate stop work and moving legs in the route log. A failed stop may consume fuel and time while contributing no mass."
+      source_ids:
+        - orkney-trade-recycling
+        - glec-framework-3-2
+    - rule_id: first_receiver_handoff
+      applies_to: "foreground_system_boundary"
+      rule: "Close the accepted transfer when the first authorized receiver confirms unload and grades the accepted portion. Record custody transfer and contract-specific title separately. Keep receiver processing, storage, baling and onward haul separate, including when billed alongside collection."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - ea-waste-acceptance-tracking
+        - defra-waste-duty-of-care
+    - rule_id: service_exceptions
+      applies_to: "foreground_system_boundary"
+      rule: "Keep a refused set-out at the retailer outside lifted mass. An attempted visit is still a route event. Log full and partial rejects, weigh affected portions, and follow loaded rejects through actual return to the retailer, another authorized outlet, or eligible re-delivery. Keep the truck's handling and movement under the original collection order in this inventory. Exclude separately commissioned downstream transport or treatment."
+      source_ids:
+        - orkney-trade-recycling
+        - ea-waste-acceptance-tracking
+        - defra-waste-duty-of-care
+boundary_abstraction:
+  declared_starting_condition: "Source-separated loose OCC is presented at an identified retail receiving or unpacking site under the customer collection agreement."
+  starting_condition_role: "The carrier takes operational custody of lifted material at loading. Retail unpacking, source separation and activities before presentation are upstream of the collection service."
+  product_classification_scope: "Dedicated collection of retail OCC to first authorized recycling receiver acceptance."
+  recursive_input_rule: "Link reattempted or redirected material to originating pickup and load IDs. Use the same cohort for its eventual outlet and attributable retry work. A retried payload is counted as newly lifted only on its first admission to the operation."
+  upstream_dataset_requirement: "Link diesel supply by actual grade, place and period. Account for direct exhaust once. Declare collection truck, reusable container and other relevant capital or maintenance coverage and use compatible upstream datasets when included."
+  disclosure: "Identify customer, carrier, receiver, custody and any title or rebate terms, pickup and receiver grades, in-scope truck operation, return, gate and exception activity, shared resources and facility boundary."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Dedicated collection of source-separated retail corrugated cardboard"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "retail origin and pickup-site identifiers"
+    - "dedicated OCC service and container mode"
+    - grade
+    - "moisture and contamination acceptance criteria"
+    - "receiver identifier and authorization"
+    - "calibrated weighing and matched tare method"
+    - "dispatch cohort and completion policy"
+    - truck
+    - "fuel and sharing basis"
+    - "material custody and any title transfer"
+    - reject
+    - "return and retry treatment"
+reference_flows:
+  []
+measurement_rules:
+  - id: net_accepted_occ
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use a calibrated receiver scale or linked calibrated weights and confirmed acceptance. For a complete unload, deduct matched truck and equipment tare from gross, preferably from the same visit. Adjust a stored tare only with documented configuration, crew and fuel differences. For partial acceptance, use the separately measured accepted portion, or gross minus matched tare minus independently measured retained or separately rejected material. Use consistent equipment and bin tare and convert recorded mass units to kg before aggregation."
+  - id: origin_mass
+    applies_to: "retail pickups and shared motion"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use calibrated on-board or point-of-pickup net weights for the material added at each stop when assigning shared motion by payload. Keep each retail origin's mass by load and retain measured payload through any partial unload. Report inferred origin mass and carry its uncertainty explicitly if a justified reconstruction is used."
+  - id: fuel_measurement
+    applies_to: "truck fuel and emissions"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "L"
+    rule: "Reconcile actual fuel used from telematics or a matched fill and stock balance. Keep grade and unit. Convert between litres and cubic metres on a consistent volume basis, or to mass only with a native-unit requirement and documented density for the supplied grade and temperature basis."
+process_map:
+  - id: retail_occ_route
+    name: "Retail OCC pickup, haul and accepted handoff"
+    inclusion: "required"
+    inclusion_condition: "Identified commercial origins, dedicated stream and documented receiving gate"
+    role: "foreground"
+    quantitative_reference: "collection_service"
+process_inventory:
+  - id: retail_occ_route
+    label: "Retail OCC pickup, haul and accepted handoff"
+    inputs:
+      product:
+        - row_id: road_diesel
+          role: "Diesel for route and stop operations"
+          name: "Actual on-road diesel grade supplied to the collection truck"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record the diesel grade actually supplied to the included truck, including truck-driven collector equipment and relevant idling. For documented blends, keep supplier grade and verified components on a consistent basis for the separate supply and burn records. Retain unresolved grade or component origin when evidence is insufficient."
+          amount:
+            expression: "Attributed litres of actual diesel grade burned plus separately evidenced attributable unburned losses, divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - glec-framework-3-2
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: collection_bin
+          role: "Service-provider reusable bin provision"
+          name: "Reusable high-density polyethylene collection bin"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Use this conditional capital exchange for a provider-supplied high-density polyethylene bin when the study includes container provision. Verify bin material and ownership, and attribute measured stock consumption across its documented service life. Record handling of client-owned containers separately in the study's boundary disclosure."
+          amount:
+            expression: "Attributed bin equivalents consumed divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - orkney-trade-recycling
+            ranges: []
+        - row_id: truck_exhaust_urea_solution
+          role: "Aqueous urea solution for truck exhaust treatment"
+          name: "Aqueous urea solution for truck exhaust treatment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the included truck actually operates a documented aqueous-urea SCR system and upstream solution manufacture is separately needed. Verify the supplied concentration and product, consumed mass and any attributable unused losses. Exclude unused returns and stock carried forward."
+          amount:
+            expression: "Attributed solution supply kilograms divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retail_truck_urea
+              source_ids:
+                - epa-heavy-road-2026
+                - ipcc-road-urea-2006
+            ranges: []
+      waste:
+        - row_id: loose_occ_pickup
+          role: "OCC loaded at retail pickup"
+          name: "Source-separated old corrugated containers at retail pickup"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track the source-separated stream at first loading, with incidental material reported through load inspection and the downstream mass balance."
+          amount:
+            expression: "Newly lifted net kilograms for the cohort divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - orkney-trade-recycling
+                - defra-waste-duty-of-care
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: collection_service
+          role: "Completed collection service"
+          name: "Dedicated collection of source-separated retail corrugated cardboard"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The declared product is service delivery measured by accepted OCC, with each accepted portion counted once against a signed or electronic receipt."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - ea-waste-acceptance-tracking
+            ranges: []
+      waste:
+        - row_id: accepted_occ
+          role: "Accepted OCC delivered"
+          name: "Accepted old corrugated containers at the first receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Account for the physical accepted stream at documented custody transfer, before any later receiver handling or treatment. Keep its accepted mass equal to the mass representing service completion for the cohort."
+          amount:
+            expression: "Accepted net kilograms transferred divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-waste-acceptance-tracking
+                - defra-waste-duty-of-care
+            ranges: []
+        - row_id: rejected_occ
+          role: "Wet OCC transferred as reject"
+          name: "Rejected wet old corrugated containers at external transfer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this exchange only for a measured wet OCC reject portion actually transferred outside the collector's custody. Loads held pending retry remain in the custody ledger until transferred."
+          amount:
+            expression: "Net kilograms of wet OCC at the reject outlet divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - orkney-trade-recycling
+                - ea-waste-acceptance-tracking
+            ranges: []
+        - row_id: rejected_pe_film
+          role: "Polyethylene stretch film transferred as reject"
+          name: "Rejected polyethylene stretch film at external transfer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this exchange only when the acceptance check identifies, separately weighs and documents external transfer of the film. For other verified residuals use separate site-specific atomic rows and retain the underlying release and composition evidence."
+          amount:
+            expression: "Net kilograms of polyethylene stretch film at the reject outlet divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - orkney-trade-recycling
+                - ea-waste-acceptance-tracking
+            ranges: []
+        - row_id: retired_provider_hdpe_bin
+          role: "Retired provider HDPE bin sent to a waste outlet"
+          name: "Retired provider HDPE bin sent to a waste outlet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately weighed, verified HDPE provider bins that leave included bin provision at a documented terminal waste handoff. Record the actual assembly and receiver. Repair, reuse, storage or return to supplier as an asset remains a separate stock event. Keep bin waste outside the OCC load balance and exclude end-of-life already covered by the bin inventory."
+          amount:
+            expression: "Attributed terminal bin waste kilograms divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retired_provider_bins
+              source_ids:
+                - orkney-trade-recycling
+                - defra-waste-duty-of-care
+            ranges: []
+      elementary:
+        - row_id: fossil_carbon_dioxide
+          role: "Fossil carbon dioxide in exhaust"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use fuel actually burned and verified fossil component-specific CO2 factors or separately measured fossil-origin tailpipe CO2. Keep biogenic fuel carbon and separately evidenced reagent carbon distinct."
+          amount:
+            expression: "Attributed fossil carbon dioxide kilograms divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: fossil_methane
+          role: "Fossil methane in exhaust"
+          name: "Fossil methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a truck-, fuel-, controls- and duty-matched factor or measurement. Record fossil methane only for verified fossil-origin release. If evidence reports only total blend-exhaust methane, retain the total and leave origin-specific binding unresolved pending compatible evidence. Do not apportion methane by blend volume alone."
+          amount:
+            expression: "Attributed fossil methane kilograms divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: nitrous_oxide
+          role: "Nitrous oxide in exhaust"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a separate vehicle-appropriate factor and distinguish exhaust emissions from fuel supply."
+          amount:
+            expression: "Attributed nitrous oxide kilograms divided by accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: road_diesel_biogenic_co2
+          role: "Biogenic carbon dioxide in blended diesel exhaust"
+          name: "Biogenic carbon dioxide in blended diesel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for verified biogenic carbon in actual burned diesel-blend components, from an origin-resolved measurement or matched component-factor method. Separate fossil fuel carbon and any separately evidenced exhaust reagent carbon. Keep unknown origin unresolved and exclude overlap of measured combined and component masses."
+          amount:
+            expression: "Attributed biogenic carbon dioxide kilograms divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retail_truck_exhaust
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: road_diesel_co
+          role: "Carbon monoxide from collection vehicle exhaust"
+          name: "Carbon monoxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate."
+          amount:
+            expression: "Attributed direct exhaust carbon monoxide kg divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retail_truck_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+            ranges: []
+        - row_id: road_diesel_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust"
+          name: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate result with documented NO2-equivalent mass, a verified compatible native flow, and known species coverage. The aggregate cannot stand in for molecular NO2 or NO. If independently supported individual species are used in the same source windows, retain one representation for each overlapping portion."
+          amount:
+            expression: "Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retail_truck_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-road-nox-basis
+            ranges: []
+        - row_id: road_diesel_so2
+          role: "Sulfur dioxide from collection vehicle exhaust"
+          name: "Sulfur dioxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a matched measurement of gaseous SO2 or an applicable method using actual fuel sulfur, actual fuel burned and the partition to emitted SO2. Distinguish particulate sulfate and other sulfur fates. A regulatory fuel sulfur limit or total measured sulfur alone does not establish SO2 mass."
+          amount:
+            expression: "Attributed direct exhaust sulfur dioxide kg divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retail_truck_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-road-fuel-sulfur
+            ranges: []
+        - row_id: road_diesel_pm25
+          role: "PM2.5 from collection vehicle exhaust"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only a compatible source-specific exhaust aerodynamic PM2.5 result with documented filterable or condensable coverage. Separate brake wear, tyre wear, other road dust and other size fractions when applicable. Do not add overlapping fractions or constituents."
+          amount:
+            expression: "Attributed direct exhaust PM2.5 kg divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retail_truck_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+            ranges: []
+        - row_id: road_diesel_nh3
+          role: "Ammonia from collection road vehicle exhaust"
+          name: "Ammonia from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for measured or matched verified emissions of ammonia from actual road engine operation and exhaust control, including slip from documented selective catalytic reduction if relevant. A purchase or use of urea solution alone does not determine ammonia released. Do not ascribe ammonia from the waste or downstream treatment to the road source."
+          amount:
+            expression: "Attributed direct exhaust ammonia kg divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retail_truck_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+            ranges: []
+        - row_id: urea_derived_co2_air
+          role: "Carbon dioxide from consumed exhaust urea solution"
+          name: "Carbon dioxide from consumed exhaust urea solution"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use an independently evidenced reagent-specific release or the mass and urea fraction of solution actually consumed in a documented urea SCR system. Keep fuel-origin CO2 and upstream solution production separate. Record reagent carbon origin for native flow matching. Combined tailpipe CO2 cannot be added to its own estimated reagent share."
+          amount:
+            expression: "Attributed reagent-derived carbon dioxide kilograms divided by positive accepted cohort kilograms"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retail_truck_urea
+              source_ids:
+                - ipcc-road-urea-2006
+                - epa-heavy-road-2026
+            ranges: []
+allocation_rules:
+  - rule_id: direct_then_shared_motion
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign customer-specific movements and fuel directly when separable. For the moving pool shared across customer loads, use kg·km by customer from on-board mass and actual leg lengths, including material carried pending rejection or re-delivery. Allocate shared empty approach and return fuel once across the tours they support using the same nonzero associated payload-distance shares. Assign a dedicated empty failed tour directly to its originating dispatch. Where a genuinely shared failed tour has no payload on any leg, use documented dispatch time by service order, with uncertainty disclosed."
+    source_ids:
+      - glec-framework-3-2
+  - rule_id: stop_and_container_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign loading, lift, stop idling and wait time to the actual service order first. For a shared stop use measured equipment or idle minutes by order, or actual lift count for comparable cycles. Allocate reusable-bin provision using the actual number of bins and documented service-use fractions over their useful lives. Reconcile direct, shared and excluded activity to source totals and report sensitivity when driver choice is material."
+    source_ids:
+      - orkney-trade-recycling
+      - glec-framework-3-2
+  - rule_id: custody_and_value
+    applies_to: "foreground_burden_allocation"
+    rule: "Carry OCC, separately transferred rejects and the product service as distinct exchanges. Record any title transfer, rebate or fee as contract context. The collection inventory makes no recycling-substitution or treatment credit and assigns no service burden to the waste by its sale value."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - defra-waste-duty-of-care
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_retail_pickups
+      process_id: "retail_occ_route"
+      flow_role: "retail order and load register"
+      record_type: "dispatch and stop records"
+      raw_fields: "order, origin, stop, truck, load, container, material grade, gross/tare or on-board net, lift count, stationary minutes, refused set-out and return reason"
+      collection_method: "Match driver records to customer dispatch records and scale or lift logs"
+      unit: "kg, count, min"
+      frequency: "every planned stop and revisit"
+      temporal_coverage: "dispatch cohort through closure"
+      site_scope: "named retail pickup sites"
+      aggregation_rule: "Sum newly lifted mass once per material portion and count all attempted stops. Report stops and lifts separately from motion and accepted mass."
+      quality_evidence: "linked tickets and dispatch exceptions"
+    - protocol_id: cp_receiver_gate
+      process_id: "retail_occ_route"
+      flow_role: "custody and acceptance register"
+      record_type: "weigh tickets and receiver records"
+      raw_fields: "original pickup and load IDs, vehicle, receiver and authorization, gross, tare, portion mass, scale ID, contractual grade, wetness or contamination decision, receipt status, outlet and time"
+      collection_method: "Pair valid calibrated scale tickets with actual unloading, signed or electronic acceptance and all partial rejects or revocations"
+      unit: "kg"
+      frequency: "each receiving attempt and final disposition"
+      temporal_coverage: "each admitted load through closure"
+      site_scope: "collector truck and each transfer gate"
+      aggregation_rule: "Sum accepted mass once by cohort. Sum terminal rejects by evidenced material and disposition. Preserve any mass awaiting closure."
+      quality_evidence: "valid tare and calibration checks, receiver decision, waste transfer record"
+    - protocol_id: cp_truck_activity
+      process_id: "retail_occ_route"
+      flow_role: "motion and stop resource register"
+      record_type: "telematics, trip log and fuel records"
+      raw_fields: "truck and grade, timestamp, start and end readings, leg distance, cargo by origin, assigned empty legs, stationary and lift minutes, fuel deliveries and stock change"
+      collection_method: "Join GPS or odometer and engine activity to dispatch and receipt logs. Match engine hours and litres to the reported period."
+      unit: "km, min, L"
+      frequency: "every leg and stop, fuel reconciliation each reporting period"
+      temporal_coverage: "dispatch, retry and attributable return in the closed cohort"
+      site_scope: "depots, sites, route and receiving gates"
+      aggregation_rule: "Sum fuel assigned directly and fuel from independently reconciled motion and stop pools for the matched cohort."
+      quality_evidence: "telematics exports, duty and fuel logs, reproducible allocation worksheet"
+    - protocol_id: cp_provider_bins
+      process_id: "retail_occ_route"
+      flow_role: "reusable container stock"
+      record_type: "bin asset and deployment register"
+      raw_fields: "bin ID, confirmed polymer, owner, deployment, replacement, collection uses and documented expected life"
+      collection_method: "Join provider bin deployment and replacement records to the customers and service periods served"
+      unit: "Item(s), count"
+      frequency: "each deployment or stock change"
+      temporal_coverage: "cohort deployments and evidenced lifetime"
+      site_scope: "named retail sites and provider depot"
+      aggregation_rule: "Assign observed bin uses to the cohort as a fraction of verified lifetime uses. Track container tare independently of provision."
+      quality_evidence: "invoices or asset records, use and retirement history"
+    - protocol_id: cp_retail_truck_exhaust
+      process_id: "retail_occ_route"
+      flow_role: "Direct truck exhaust"
+      record_type: "Truck operation and emissions records"
+      raw_fields: "Truck and engine/model year, local vehicle class, fuel lot/grade and verified blend composition and sulfur, emission control and operating temperature, starts, load, speed, queue/idle and powered lift time, outlet data or factor and coverage"
+      collection_method: "Record actual duty by interval and assign it to the closed dispatch cohort. Link measurement or factor source, version, activity basis, atmospheric species and provider coverage."
+      unit: "Native units for fuel, distinct activity and rates, kg by species"
+      frequency: "Every representative duty interval"
+      temporal_coverage: "Same eligible closed dispatch cohort including eligible failed stops and empty returns"
+      site_scope: "Route truck and truck-driven collection equipment up to handoff and attributable return"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Verify exact fuel grade, duty, controls and provider coverage. Flag unsupported or overlapping source intervals."
+    - protocol_id: cp_retail_truck_urea
+      process_id: "retail_occ_route"
+      flow_role: "Urea solution supply and reagent CO2"
+      record_type: "SCR operation, solution use and outlet records"
+      raw_fields: "Truck, device and operation interval, solution grade and mass fraction, stock, supply, unused transfers/returns, consumed mass, evidenced losses and fate, reagent carbon origin, direct release or shared outlet coverage"
+      collection_method: "Reconcile supplier specification and stock or dosing records and match supported use to attributed truck duty."
+      unit: "kg solution, mass fraction, kg CO2"
+      frequency: "By operation interval and supply lot"
+      temporal_coverage: "Same eligible closed dispatch cohort"
+      site_scope: "Actual truck exhaust aftertreatment within route duty"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Verify amount consumed separately from stock and modelled supply, and check whether combined CO2 evidence already contains reagent carbon."
+    - protocol_id: cp_retired_provider_bins
+      process_id: "retail_occ_route"
+      flow_role: "Terminal provider-bin asset waste"
+      record_type: "Asset and waste handoff records"
+      raw_fields: "Bin ID, assembly and polymer, ownership, eligible deployment and use counts, out-of-use and stock records, actual weight excluding collected residue, handoff ID and receiver, provider end-of-life coverage"
+      collection_method: "Link asset register and actual terminal handoff, preserve provider boundary and verify prior coverage."
+      unit: "Item(s), verified lifetime use counts, kg bin waste"
+      frequency: "Every included terminal handoff"
+      temporal_coverage: "Matched cohort use share over recorded lifetime"
+      site_scope: "Only terminals covered by declared provider bin provision"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Check disjoint repair, reuse, stock and terminal fate, and keep container tare and OCC custody records separate."
+  calculation_rules:
+    - id: accepted_denominator
+      applies_to: "collection_service, accepted_occ"
+      rule: "Sum final net accepted kg from unique receipt and portion IDs after voids or corrections. Keep a pooled delivery and its activities within one shared acceptance cohort when the receiver cannot attribute partial decisions to individual origins. Declare customer-level accepted kilograms only with origin-linked measurements and decisions. Hold unresolved loads and their resource activity together until closure."
+      inputs:
+        - "dispatch cohort and receiver ledger"
+      output: "positive accepted cohort kilograms"
+      source_ids:
+        - ea-waste-acceptance-tracking
+        - defra-waste-duty-of-care
+    - id: custody_balance
+      applies_to: "loose_occ_pickup, accepted_occ, rejected_occ, rejected_pe_film"
+      rule: "Reconcile newly lifted mass plus opening carryover with accepted mass plus terminal rejects by material and outlet, closing carryover, and individually documented mass adjustments. Use a scale- and record-based tolerance and investigate the residual."
+      inputs:
+        - "pickup and gate weights"
+        - "disposition and truck contents"
+      output: "mass residual and exceptional dispositions by load"
+      source_ids:
+        - ea-waste-acceptance-tracking
+        - defra-waste-duty-of-care
+    - id: pickup_intensity
+      applies_to: "retail_occ_route"
+      rule: "After retaining directly attributable work and disjoint shared pools, sum each compatible exchange across the matched cohort and divide by accepted cohort kilograms. Divide the total over accepted mass rather than averaging per-tour ratios. Keep zero-acceptance tours inside their originating service cohort."
+      inputs:
+        - "closed cohort numerator ledger and accepted mass"
+      output: "each exchange per 1 kg reference flow"
+      source_ids:
+        - ea-waste-acceptance-tracking
+        - glec-framework-3-2
+    - id: fuel_supply_quantity
+      applies_to: "road_diesel"
+      rule: "For each grade on a compatible volume basis, reconcile opening stock plus deliveries against closing stock, unused returns or transfers, fuel actually burned and evidenced noncombustion loss. Attribute and count burned volume plus independently evidenced unburned loss once for upstream supply. Preserve loss fate separately and hold unknown residuals for review. Exclude unrelated duty and stock carried forward. Use an actual blend supply or matched component supplies with mixing coverage, with one representation of each quantity."
+      inputs:
+        - "Fuel lot and blend records"
+        - "meter data"
+        - receipts
+        - "stocks and loss records"
+        - "provider coverage"
+      output: "Attributed supply litres by grade before accepted-kg normalization"
+      source_ids:
+        - epa-mobile-combustion-2023
+    - id: retired_bin_quantity
+      applies_to: "retired_provider_hdpe_bin"
+      rule: "Link a bin once to its eligible terminal outlet mass. Apply the cohort's documented service-use fraction of actual lifetime use to that mass and reconcile shares across served cohorts. Include separately only where the declared bin provision includes its end of life and the linked bin dataset does not cover it. Exclude OCC or other residue, and hold unknown ownership, terminal fate or lifetime allocation for review."
+      inputs:
+        - "Weighed actual bin waste"
+        - "terminal handoff and reporter's service and lifetime use records"
+      output: "Attributed terminal bin waste kg before accepted-kg normalization"
+      source_ids:
+        - orkney-trade-recycling
+        - defra-waste-duty-of-care
+    - id: truck_urea_quantity
+      applies_to: "truck_exhaust_urea_solution, urea_derived_co2_air"
+      rule: "Reconcile actual solution mass supplies and stock to consumed solution, unused returns/transfers and measured unreacted losses. Attribute actual consumption plus evidenced losses once to supply and record loss fate. For direct CO2 use matched reagent-specific measurement, or consumed solution kg × verified urea mass fraction × 44/60. Keep unused or unreacted loss out of the release calculation. Distinguish fuel-origin, reagent-origin and upstream manufacturing coverage. Deduplicate linked operation and measured total tailpipe coverage."
+      inputs:
+        - "Solution ledger"
+        - "consumed mass"
+        - formulation
+        - "carbon origin"
+        - "scope and compatible CO2 evidence"
+      output: "Attributed solution supply kg and separate released CO2 kg before accepted-kg normalization"
+      source_ids:
+        - ipcc-road-urea-2006
+        - epa-heavy-road-2026
+    - id: exhaust_quantity
+      applies_to: "fossil_carbon_dioxide, fossil_methane, nitrous_oxide, road_diesel_biogenic_co2, road_diesel_co, road_diesel_nox, road_diesel_so2, road_diesel_pm25, road_diesel_nh3"
+      rule: "Use summed measured species mass or matched activity × pollutant factor over disjoint duty intervals. Verify engine and model year, local vehicle class, grade and blend, control, mode and output unit. Use actual burned fuel for fuel-based exhaust. Distinguish transit, low-speed pickup, starts, queuing and actual truck-driven lift work with separate activity or representative combined measurement. Match rate per start, time/load or distance to its original covered process; moving distance does not quantify stationary powered lifts. Retain qualifying failed visits, retries and attributable return. A linked service replaces only the explicitly covered source, duty, fuel supply and species, with uncovered processes separately documented. Disclose unsupported categories."
+      inputs:
+        - "Attributed actual burn and duty activity"
+        - "confirmed carbon origin"
+        - "matched factors or measured release"
+        - "linked coverage"
+      output: "Separate exhaust mass in kg before accepted-kg normalization"
+      source_ids:
+        - epa-mobile-combustion-2023
+        - epa-heavy-road-2026
+        - uk-naei-road-emissions-2024
+  data_quality_requirements:
+    - id: closed_observation_window
+      applies_to: "all cohort activity"
+      requirement: "Declare the dispatch window and follow associated loads through closure. Keep attributable revisits, missed stops, returns and zero-acceptance tours. Disclose seasonal or service interruptions and evaluate representativeness."
+      evidence: "calendar, order and transfer audit trail"
+    - id: grade_and_rejects
+      applies_to: "accepted mass and rejects"
+      requirement: "Preserve receiver criteria, actual decisions, contamination observations, partial rejection or hold history and external dispositions. A wet-load observation alone cannot quantify water content or dry fibre yield."
+      evidence: "current specifications, scale tickets and nonconformance records"
+    - id: verified_resources
+      applies_to: "truck and containers"
+      requirement: "Report truck class, fuel, position and time coverage, consumption attribution, container inventory coverage, proxy share and unsupported pollutant or upkeep inputs. Interpret uncertain contributors in sensitivity analysis."
+      evidence: "activity reconciliation, asset records, emissions basis and process coverage statement"
+validation_rules:
+  - rule_id: scope_eligibility
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require identified non-residential retail origins, source segregation and eligible pickup configuration, dedicated same-stream transport and an authorized first recycling receiver. Reject residential routes, general waste, multi-material collections and inventories that fold independent preparation or treatment into collection."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - orkney-trade-recycling
+      - defra-waste-duty-of-care
+  - rule_id: gate_mass_integrity
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check unique accepted receipt portions, valid matched tare, confirmed unloading, positive cohort kilograms and separate records for rejects and retry. Require a reconstructed mass balance and investigation of differences above the justified tolerance. Reject use of gross weight, unweighed volumes, estimated capacity or billed amounts as accepted mass."
+    source_ids:
+      - ea-waste-acceptance-tracking
+      - defra-waste-duty-of-care
+  - rule_id: commensurate_route_activity
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile fuel and movement pools to records and distinguish stop workload from shared motion. Include failures and attributable empty legs once. Flag a positive burden from an unresolved load excluded from the denominator, or an unexplained mismatch between the numerator and denominator cohorts."
+    source_ids:
+      - glec-framework-3-2
+      - ea-waste-acceptance-tracking
+  - rule_id: inventory_use_limits
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify atomic exchange identities before native linking. Check that service and physical waste exchanges, exhaust and fuel supply, and facility operation and collection each have their own role. Preserve rejected destinations, emission factor applicability and declarations of unmeasured categories."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - epa-mobile-combustion-2023
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "secondary_dataset"
+  allowed_use: "Comparable dedicated diesel retail OCC routes with evidenced matching pickup mode, receiver grade, activity and cohort basis, within disclosed emissions and capital coverage"
+  excluded_use: "Residential or mixed waste routing, dry fibre yield, recycled pulp, recycling or avoided disposal credit, stand-alone recovery, full-impact comparisons with material emissions or asset burdens missing"
+  required_metadata: "Service area, retail origin definitions, dispatch dates and closure, truck and fuel, pickup and receiver specifications, tare and mass basis, legal custody and any title terms, accept and reject routes, allocation and scope"
+  required_quality_disclosure: "Activity data share and coverage, accepted mass uncertainty, exceptions and disposition, fuel and factor boundaries, bin provisioning, omitted assets, unquantified pollutants and sensitivity to shared activity attribution"
+  update_trigger: "Material change in origin mix, container and stop configuration, vehicle or fuel, accepted grade or gate, rejection practice or resource attribution"
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, pp. 488–489 and 514–515](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Classification subset and distinction between trade collection, transfer facility services and transformation"
+  - id: "orkney-trade-recycling"
+    type: "official_guidance"
+    reference: "[Orkney Islands Council, Commercial waste terms and conditions, Trade Recycling Collection – Recyclate Guide](https://www.orkney.gov.uk/documents/commercial-waste-terms-and-conditions/html)"
+    used_for: "Primary collection-operator example for separate dry corrugated boxes, container custody, contamination and refused collection"
+  - id: "ea-waste-acceptance-tracking"
+    type: "official_guidance"
+    reference: "[Environment Agency, Non-hazardous and inert waste appropriate measures, section 3](https://www.gov.uk/guidance/non-hazardous-and-inert-waste-appropriate-measures-for-permitted-facilities/3-waste-pre-acceptance-acceptance-and-tracking)"
+    used_for: "Example for receiver weighing, traceability and nonconformance records at the service handoff"
+  - id: "defra-waste-duty-of-care"
+    type: "official_guidance"
+    reference: "[Defra and Welsh Government, Waste duty of care code of practice](https://www.gov.uk/government/publications/waste-duty-of-care-code-of-practice/waste-duty-of-care-code-of-practice)"
+    used_for: "Example of authorized custody and transfer documentation, with local obligations checked for the actual service"
+  - id: "glec-framework-3-2"
+    type: "method_factor"
+    reference: "[Smart Freight Centre, Global Logistics Emissions Council Framework v3.2, 2025](https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3.2_21_10_25_1.pdf)"
+    used_for: "Evidence for road activity, distance and empty running; the stop-attribution rule is specific to this collection method"
+  - id: "epa-mobile-combustion-2023"
+    type: "method_factor"
+    reference: "[US EPA, Greenhouse Gas Inventory Guidance, Direct Emissions from Mobile Combustion Sources, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Species-specific direct combustion accounting and compatible factor bases, without default site factors"
+  - id: "uk-naei-road-emissions-2024"
+    type: "official_guidance"
+    reference: "[UK National Atmospheric Emissions Inventory, Road Transport Emission Factors for the 2024 NAEI, process methods](https://naei.energysecurity.gov.uk/sites/default/files/2026-04/2024_Road_Transport_Emission_Factor_Note.html)"
+    used_for: "Explains vehicle-specific activity matching, distinctions between hot and cold-start exhaust and abrasion, and conditional diesel catalyst and sulfur effects. National fleet-weighted factors do not establish the actual service route rates."
+  - id: "epa-heavy-road-2026"
+    type: "method_factor"
+    reference: "[US EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1, §§2–5](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf)"
+    used_for: "Distinguishes running, start, idle and heavy-duty SCR sources. A U.S. model or road average does not establish local collection duty or a powered lift rate."
+  - id: "epa-road-fuel-sulfur"
+    type: "method_factor"
+    reference: "[US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf)"
+    used_for: "Documents gaseous sulfur dioxide measurement-factor activity basis and a separate sulfur partition. Verify grade and actual road duty before use."
+  - id: "epa-road-nox-basis"
+    type: "official_guidance"
+    reference: "[US EPA, What pollutants are included in oxides of nitrogen in MOVES?](https://www.epa.gov/moves/what-pollutants-are-included-oxides-nitrogen-moves)"
+    used_for: "Clarifies aggregate NOx coverage and relationship to individually reported nitrogen compounds. Verify the actual conversion and coverage of the chosen model."
+  - id: "ipcc-road-urea-2006"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 3, §3.2.1.1, Eq. 3.2.2](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=12)"
+    used_for: "Distinguishes reagent CO2 from fuel combustion using consumed solution and carbamide mass fraction. Use actual formulation and use data."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ce4a4d4b2796a7d06f54c4c43f9ba052ad56618a08669639ec19538d9b64623c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6317"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6317
+          line: 58
+          column: 1
+        end:
+          offset: 9043
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Source-separated loose OCC is presented at an identified retail receiving or unpacking site under the customer collection agreement. |\n| starting_condition_role | The carrier takes operational custody of lifted material at loading. Retail unpacking, source separation and activities before presentation are upstream of the collection service. |\n| product_classification_scope | Dedicated collection of retail OCC to first authorized recycling receiver acceptance. |\n| recursive_input_rule | Link reattempted or redirected material to originating pickup and load IDs. Use the same cohort for its eventual outlet and attributable retry work. A retried payload is counted as newly lifted only on its first admission to the operation. |\n| upstream_dataset_requirement | Link diesel supply by actual grade, place and period. Account for direct exhaust once. Declare collection truck, reusable container and other relevant capital or maintenance coverage and use compatible upstream datasets when included. |\n| disclosure | Identify customer, carrier, receiver, custody and any title or rebate terms, pickup and receiver grades, in-scope truck operation, return, gate and exception activity, shared resources and facility boundary. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `route_and_stop_work` | Include dispatch, approach, between-stop driving, lifts, onboard equipment used for loading, queueing, carrier unloading, attributable empty return and required service revisits. Separate stop work and moving legs in the route log. A failed stop may consume fuel and time while contributing no mass. | `orkney-trade-recycling`; `glec-framework-3-2` |\n| `first_receiver_handoff` | Close the accepted transfer when the first authorized receiver confirms unload and grades the accepted portion. Record custody transfer and contract-specific title separately. Keep receiver processing, storage, baling and onward haul separate, including when billed alongside collection. | `unsd-cpc3-notes-2025`; `ea-waste-acceptance-tracking`; `defra-waste-duty-of-care` |\n| `service_exceptions` | Keep a refused set-out at the retailer outside lifted mass. An attempted visit is still a route event. Log full and partial rejects, weigh affected portions, and follow loaded rejects through actual return to the retailer, another authorized outlet, or eligible re-delivery. Keep the truck's handling and movement under the original collection order in this inventory. Exclude separately commissioned downstream transport or treatment. | `orkney-trade-recycling`; `ea-waste-acceptance-tracking`; `defra-waste-duty-of-care` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 302
+              line: 9
+              column: 1
+            end:
+              offset: 372
+              line: 9
+              column: 71
+          text: "# Dedicated collection of source-separated retail corrugated cardboard"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6317
+              line: 58
+              column: 1
+            end:
+              offset: 6338
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25976"
+      family: "allocation"
+      span:
+        start:
+          offset: 25976
+          line: 376
+          column: 1
+        end:
+          offset: 27617
+          line: 384
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `direct_then_shared_motion` | Assign customer-specific movements and fuel directly when separable. For the moving pool shared across customer loads, use kg·km by customer from on-board mass and actual leg lengths, including material carried pending rejection or re-delivery. Allocate shared empty approach and return fuel once across the tours they support using the same nonzero associated payload-distance shares. Assign a dedicated empty failed tour directly to its originating dispatch. Where a genuinely shared failed tour has no payload on any leg, use documented dispatch time by service order, with uncertainty disclosed. | `glec-framework-3-2` |\n| `stop_and_container_work` | Assign loading, lift, stop idling and wait time to the actual service order first. For a shared stop use measured equipment or idle minutes by order, or actual lift count for comparable cycles. Allocate reusable-bin provision using the actual number of bins and documented service-use fractions over their useful lives. Reconcile direct, shared and excluded activity to source totals and report sensitivity when driver choice is material. | `orkney-trade-recycling`; `glec-framework-3-2` |\n| `custody_and_value` | Carry OCC, separately transferred rejects and the product service as distinct exchanges. Record any title transfer, rebate or fee as contract context. The collection inventory makes no recycling-substitution or treatment credit and assigns no service burden to the waste by its sale value. | `unsd-cpc3-notes-2025`; `defra-waste-duty-of-care` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 302
+              line: 9
+              column: 1
+            end:
+              offset: 372
+              line: 9
+              column: 71
+          text: "# Dedicated collection of source-separated retail corrugated cardboard"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25976
+              line: 376
+              column: 1
+            end:
+              offset: 26016
+              line: 376
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_40005"
+      family: "validation"
+      span:
+        start:
+          offset: 40005
+          line: 420
+          column: 1
+        end:
+          offset: 41733
+          line: 429
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `scope_eligibility` | Require identified non-residential retail origins, source segregation and eligible pickup configuration, dedicated same-stream transport and an authorized first recycling receiver. Reject residential routes, general waste, multi-material collections and inventories that fold independent preparation or treatment into collection. | `unsd-cpc3-notes-2025`; `orkney-trade-recycling`; `defra-waste-duty-of-care` |\n| `gate_mass_integrity` | Check unique accepted receipt portions, valid matched tare, confirmed unloading, positive cohort kilograms and separate records for rejects and retry. Require a reconstructed mass balance and investigation of differences above the justified tolerance. Reject use of gross weight, unweighed volumes, estimated capacity or billed amounts as accepted mass. | `ea-waste-acceptance-tracking`; `defra-waste-duty-of-care` |\n| `commensurate_route_activity` | Reconcile fuel and movement pools to records and distinguish stop workload from shared motion. Include failures and attributable empty legs once. Flag a positive burden from an unresolved load excluded from the denominator, or an unexplained mismatch between the numerator and denominator cohorts. | `glec-framework-3-2`; `ea-waste-acceptance-tracking` |\n| `inventory_use_limits` | Verify atomic exchange identities before native linking. Check that service and physical waste exchanges, exhaust and fuel supply, and facility operation and collection each have their own role. Preserve rejected destinations, emission factor applicability and declarations of unmeasured categories. | `unsd-cpc3-notes-2025`; `epa-mobile-combustion-2023` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 302
+              line: 9
+              column: 1
+            end:
+              offset: 372
+              line: 9
+              column: 71
+          text: "# Dedicated collection of source-separated retail corrugated cardboard"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 40005
+              line: 420
+              column: 1
+            end:
+              offset: 40027
+              line: 420
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "route_and_stop_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6317"
+      source_span:
+        start:
+          offset: 7711
+          line: 73
+          column: 1
+        end:
+          offset: 8087
+          line: 73
+          column: 377
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "first_receiver_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_6317"
+      source_span:
+        start:
+          offset: 8088
+          line: 74
+          column: 1
+        end:
+          offset: 8491
+          line: 74
+          column: 404
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "service_exceptions"
+      identity_kind: "explicit"
+      unit_id: "normative_6317"
+      source_span:
+        start:
+          offset: 8492
+          line: 75
+          column: 1
+        end:
+          offset: 9041
+          line: 75
+          column: 550
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_then_shared_motion"
+      identity_kind: "explicit"
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 26070
+          line: 380
+          column: 1
+        end:
+          offset: 26726
+          line: 380
+          column: 657
+    - pointer: "/allocation_rules/1"
+      rule_id: "stop_and_container_work"
+      identity_kind: "explicit"
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 26727
+          line: 381
+          column: 1
+        end:
+          offset: 27246
+          line: 381
+          column: 520
+    - pointer: "/allocation_rules/2"
+      rule_id: "custody_and_value"
+      identity_kind: "explicit"
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 27247
+          line: 382
+          column: 1
+        end:
+          offset: 27615
+          line: 382
+          column: 369
+    - pointer: "/validation_rules/0"
+      rule_id: "scope_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_40005"
+      source_span:
+        start:
+          offset: 40081
+          line: 424
+          column: 1
+        end:
+          offset: 40515
+          line: 424
+          column: 435
+    - pointer: "/validation_rules/1"
+      rule_id: "gate_mass_integrity"
+      identity_kind: "explicit"
+      unit_id: "normative_40005"
+      source_span:
+        start:
+          offset: 40516
+          line: 425
+          column: 1
+        end:
+          offset: 40958
+          line: 425
+          column: 443
+    - pointer: "/validation_rules/2"
+      rule_id: "commensurate_route_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_40005"
+      source_span:
+        start:
+          offset: 40959
+          line: 426
+          column: 1
+        end:
+          offset: 41347
+          line: 426
+          column: 389
+    - pointer: "/validation_rules/3"
+      rule_id: "inventory_use_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_40005"
+      source_span:
+        start:
+          offset: 41348
+          line: 427
+          column: 1
+        end:
+          offset: 41731
+          line: 427
+          column: 384
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6317"
+      source_span:
+        start:
+          offset: 6317
+          line: 58
+          column: 1
+        end:
+          offset: 6338
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6317"
+      source_span:
+        start:
+          offset: 6366
+          line: 62
+          column: 1
+        end:
+          offset: 7657
+          line: 69
+          column: 225
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25976"
+      source_span:
+        start:
+          offset: 25976
+          line: 376
+          column: 1
+        end:
+          offset: 26016
+          line: 376
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_40005"
+      source_span:
+        start:
+          offset: 40005
+          line: 420
+          column: 1
+        end:
+          offset: 40027
+          line: 420
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ce4a4d4b2796a7d06f54c4c43f9ba052ad56618a08669639ec19538d9b64623c"
+  generated_content_sha256: "sha256:5b7bfa60b422598e2fe18e410449715cb188a3d04442c684218a650d3050ff42"

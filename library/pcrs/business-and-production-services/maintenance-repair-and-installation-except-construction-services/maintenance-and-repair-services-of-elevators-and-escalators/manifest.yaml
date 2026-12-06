@@ -1,37 +1,130 @@
 schema_version: 1
-id: pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-elevators-and-escalators
+id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-elevators-and-escalators"
 title:
-  en-US: "Maintenance and repair services of elevators and escalators"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Planned preventive maintenance of existing hydraulic passenger elevators"
+  zh-CN: "既有液压乘客电梯计划性预防维护服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "business-and-production-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "87157"
     title: "Maintenance and repair services of elevators and escalators"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  classification_scope: "Narrower subset of CPC 3.0 87157 for separately contracted planned preventive maintenance of an identified existing hydraulic passenger elevator at its installed site through authorized acceptance of the matching asset-period service record. Accepted relationships and decision references are maintained in classifications/mappings/cpc-3.0-to-pcr.yaml."
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  reference_flow_identity:
+    status: "unresolved"
+    unresolved_support_fields:
+      - "reference_product_flow_uuid"
+    reason: "Confirm a dedicated planned hydraulic passenger elevator maintenance service flow compatible with the retained native item count."
+  identity_evidence:
+    evidence_kind: "historical_authenticated_direct_read"
+    evidence_ref: "docs/evidence/cpc64-dedicated-flow-uuid-verification-20261021.json"
+    evidence_sha256: "dfd7b08300728e3e9732ba163a1bd78345294cfb0b2250f34cc670f8d8de48a9"
+    support_records:
+      - "/flowproperties/3"
+      - "/unitgroups/3"
+      - "/flowproperties/0"
+      - "/unitgroups/2"
+      - "/flowproperties/1"
+      - "/unitgroups/0"
+    fresh_remote_verification: false
+    semantic_basis: "A single accepted asset-period is one countable service item. Native count, mass and energy references do not establish a compatible service or inventory flow identity."
+  unresolved_quantity_evidence:
+    - "Obtain matched site scopes, asset-period ledgers, work and test records, exception dispositions, and authorized acceptance and follow-up evidence."
+    - "Obtain actual work and test loads, background and shared-load evidence, attributable transport, and contemporaneous travel and fuel records for the same cohort."
+    - "Obtain net oil, parts and residual evidence, actual local classification, stock balances, first receiver receipts and waste fates. Obtain site-supported quantities and ranges."
+    - "Set empirical ranges for road fuel and exhaust only from compatible observations normalized per accepted asset-period. The following row-specific evidence is pending."
+    - "road_diesel: Obtain a reconciled fuel balance by blend, with actual burn, documented attributable unburned losses and their fates, returns, closing stock, trip allocation and normalized observations."
+    - "road_fossil_co2: Matched burned fossil fuel by route and fuel lot, carbon or factor basis, and normalized observed values."
+    - "road_biogenic_co2: Documented biogenic blend on a stated basis, compatible carbon or factor data, and normalized observed values."
+    - "road_ch4: Vehicle-class, model-year, fuel- and control-matched activity and CH₄ factors or representative measured mass."
+    - "road_n2o: Vehicle-class, model-year, fuel- and aftertreatment-matched activity and N₂O factors or representative measured mass."
+    - "road_co: Representative on-road CO rates or measured mass for actual vehicle and operating modes."
+    - "road_nox: On-road NOₓ method, explicit mass-as-NO₂ basis and controls, modes and cohort matched to the service fleet."
+    - "road_pm25: Exhaust-only PM₂.₅ method or measurements for the actual particulate controls and driving modes."
+    - "road_so2: Matched fuel-sulfur and actual consumption records with applicable road SO₂ method, or representative measured SO₂."
+    - "road_nh3: On-road NH₃ rates or measured mass for the actual control system and operating modes where relevant."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "work_electricity"
+        reason_code: "lookup_unavailable"
+        explanation: "Resolve the actual work supply flow, market, voltage and compatible energy basis."
+      - row_id: "road_diesel"
+        reason_code: "lookup_unavailable"
+        explanation: "Resolve actual road diesel specification and market on a compatible mass basis if directly modelled."
+      - row_id: "road_fossil_co2"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm fossil carbon dioxide to air and compatible mass support."
+      - row_id: "road_biogenic_co2"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm biogenic carbon dioxide to air and compatible mass support."
+      - row_id: "road_ch4"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm methane to air and compatible mass support."
+      - row_id: "road_n2o"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm nitrous oxide to air and compatible mass support."
+      - row_id: "road_co"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm carbon monoxide to air and compatible mass support."
+      - row_id: "road_nox"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm outdoor-air nitrogen oxides on the NO₂-equivalent mass basis."
+      - row_id: "road_pm25"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm ambient-air PM₂.₅, compatible mass support and particle size basis."
+      - row_id: "road_so2"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm sulfur dioxide to air and compatible mass support."
+      - row_id: "road_nh3"
+        reason_code: "lookup_unavailable"
+        explanation: "Confirm ammonia to air and compatible mass support."
+      - row_id: "mineral_oil_in"
+        reason_code: "lookup_unavailable"
+        explanation: "Resolve the actual formulation of the mineral-based hydraulic oil with its native mass support."
+      - row_id: "new_cartridge_fuse"
+        reason_code: "lookup_unavailable"
+        explanation: "Resolve the actual compatible cartridge fuse type and confirm native item-count support."
+      - row_id: "test_electricity"
+        reason_code: "lookup_unavailable"
+        explanation: "Resolve the actual test electricity supply flow, market, voltage and compatible energy basis."
+      - row_id: "accepted_elevator_maintenance"
+        reason_code: "lookup_unavailable"
+        explanation: "Resolve a dedicated service product flow with the retained count property and unit group for one accepted asset-period."
+      - row_id: "used_mineral_oil_waste"
+        reason_code: "lookup_unavailable"
+        explanation: "Resolve the mass-compatible mineral-based hydraulic oil waste identity for the actual classification and receiving route."
+      - row_id: "cartridge_fuse_waste"
+        reason_code: "lookup_unavailable"
+        explanation: "Resolve the mass-compatible cartridge fuse waste identity for the actual classification and receiving route."
+updated_at_utc: "2026-12-04T08:34:06.619Z"

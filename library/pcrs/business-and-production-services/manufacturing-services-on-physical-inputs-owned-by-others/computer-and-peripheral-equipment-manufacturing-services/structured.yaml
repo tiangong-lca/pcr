@@ -1,10 +1,1070 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88742"
-  title: "Computer and peripheral equipment manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.computer-and-peripheral-equipment-manufacturing-services"
+  classification_refs: "CPC 3.0 Computer and peripheral equipment manufacturing services, narrower service boundary recorded in the manifest."
+  covered_products: "Separately paid first physical assembly of a new, complete, separate general-purpose non-server desktop tower from the customer's new compatible principal components."
+  excluded_products: "Finished goods sales, complete systems in sets, integrated-display and portable computers, servers, standalone components and peripheral equipment, existing-machine work, and excluded software or digital work."
+  representative_product: "Completed physical assembly service for one new customer-owned general-purpose desktop tower first accepted and physically released by the workshop."
+  production_route: "Receipt into custody, documented physical first assembly and separately attributable hardware checks, pre-release exception closure, first signed acceptance and physical release."
+  market_state: "First accepted, physically released tower under continuous customer title with a separately stated, settled physical assembly fee."
+functional_unit:
+  what: "Complete first physical assembly service for a new separate desktop tower from the customer's new principal hardware."
+  how_much: "One delivered service for one unique complete tower first accepted and physically released."
+  how_well: "A signed or authenticated acceptance record from the customer or authorized recipient and the responsible shop record confirm matching physical build identity, completeness, agreed physical check outcomes and closure of holds."
+  how_long_or_cycle: "From documented custody intake through first signed acceptance and physical release. Count retrospectively when fee settlement can also be verified. Include attributable pre-release repeats and corrections."
+  reference_flow_link: "desktop_assembly_service"
+system_boundary:
+  rules:
+    - rule_id: b_intake_title
+      applies_to: "desktop_assembly"
+      rule: "Use an approved order with identifiable origin and title for every principal component and for the resulting tower, a separate assembly charge and itemized custody records. Include attributable receipt, unpacking, physical integration and release handling. Exclude purchase and production of principal hardware from the provider service burden ledger."
+      source_ids:
+        - unsd-cpc3-notes
+        - microcenter-new-parts
+        - diamond-build-terms
+    - rule_id: b_physical_check
+      applies_to: "desktop_assembly"
+      rule: "Use the recorded purpose, actual check result, tower ID, station and time to attribute physical production checks and repeat checks. Where the physical checks or resources overlap excluded digital or support activities, require separately evidenced intervals and resources. Record unresolved overlap and fail complete coverage if segregation is absent. A market offer, generic test label, assumed percentage or price difference cannot establish the physical-only boundary."
+      source_ids:
+        - microcenter-complete-build
+        - sirius-customer-parts
+        - diamond-build-terms
+        - ghg-product-standard
+    - rule_id: b_signed_release
+      applies_to: "desktop_assembly_service"
+      rule: "Match the first signed or authenticated unconditional acceptance and physical transfer record to the same complete tower and job. Resolve all holds and verify separate fee settlement for cohort eligibility. A ready-for-pickup notice, paid invoice by itself, authorization without transfer or transfer without acceptance does not establish delivery."
+      source_ids:
+        - unsd-cpc3-notes
+        - microcenter-complete-build
+        - sirius-customer-parts
+    - rule_id: b_residual_fates
+      applies_to: "desktop_assembly"
+      rule: "Follow rejected and unused owner items, withdrawn parts, reused packing and service-generated residues into their actual custody and destinations. Evidence that a rejected part entered waste requires authorization and receiver records. Include assigned pre-gate handling and treatment once, and keep later tower use, repair and end-of-life out of the service."
+      source_ids:
+        - diamond-build-terms
+        - sirius-customer-parts
+        - ghg-product-standard
+boundary_abstraction:
+  declared_starting_condition: "Separate new compatible and complete principal parts arrive on a workshop order, with known condition, customer title and documented custody intake."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "A narrower paid physical first-assembly service on customer-owned inputs ending with first signed acceptance and physical tower release."
+  recursive_input_rule: "Link repeat work, tested or replacement parts, custody changes and carried work to their original job and final disposition. Charge each incident and exchange once to the applicable cohort or separate route."
+  upstream_dataset_requirement: "Keep customer parts and their transfers on a custody schedule. In a linked tower model assign their actual upstream manufacture and losses once and add the physical assembly service. Include supplier burdens of consumed provider inputs and attributable residual treatment once in the service model."
+  disclosure: "Report exact fee and title evidence, site and cohort, physical check scope, associated activity segregation, ownership and quantities across custody changes, meter coverage, residual fates, uncertainty and open balances."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee-based first physical assembly service for an accepted new desktop tower"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Job and tower IDs"
+    - "declared tower build category and material component boundaries"
+    - "new separate compatible principal parts at intake"
+    - "continuous customer title"
+    - "separately stated settled assembly fee"
+    - "dated signed acceptance and physical release"
+    - "site and cohort window"
+    - "attributable physical checks and segregation"
+    - "rework and reject boundary"
+    - "measurement coverage and actual residual fates."
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "desktop_assembly_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count the first qualifying disposition once per unique job and tower pair after signed acceptance, physical release and fee settlement are evidenced. Holds, failed checks, partial builds, invoice-only jobs and repeats yield no count."
+  - id: net_mass
+    applies_to: "Physical parts, tower, packaging and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use measured net quantities with tare on calibrated equipment or verified part-specific net mass when direct weighing is impracticable. Record the mass source, physical state and measurement uncertainty. Use no default mass per tower."
+  - id: electrical_energy
+    applies_to: "site_electricity_in"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Use logged energy for attributable intervals. Where conversion is required, use 1 kWh = 3.6 MJ once and preserve the native readings and scope."
+  - id: matched_basis
+    applies_to: "Attributable inventory rows"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "Declared row unit"
+    rule: "Divide a matched exchange total by the positive qualified service count for the same site, route and release cohort. Preserve native mass, energy and item measurements. Fee, time and tower mass are inapplicable as the service denominator."
+process_map:
+  - id: desktop_assembly
+    name: "Physical first assembly of a customer-owned desktop tower"
+    inclusion: "required"
+    inclusion_condition: "The declared site and job cohort have traceable customer-owned new parts, physical assembly and checks, first signed acceptance and physical release."
+    role: "foreground"
+    quantitative_reference: "desktop_assembly_service"
+process_inventory:
+  - id: desktop_assembly
+    label: "Physical first assembly of a customer-owned desktop tower"
+    inputs:
+      product:
+        - row_id: tower_chassis_in
+          role: "New desktop tower chassis"
+          name: "New desktop tower chassis"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Retain the owner, part identity and measured intake mass. Identify included factory-fitted hardware in the chassis boundary."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: motherboard_in
+          role: "New desktop motherboard assembly"
+          name: "New desktop motherboard assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the board as received and disclose its integral hardware. Track distinct intake items individually."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: processor_in
+          role: "New desktop processor"
+          name: "New desktop processor"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the received processor identity and net mass when received independently of the board."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: memory_module_in
+          role: "New desktop memory module"
+          name: "New desktop memory module"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile module identity, physical count and matched net mass. Split materially different modules."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: ssd_in
+          role: "New internal solid-state drive"
+          name: "New internal solid-state drive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the received solid-state drive separately. A different storage technology requires its own actual exchange."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: power_supply_in
+          role: "New desktop power supply unit"
+          name: "New desktop power supply unit"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reconcile the separate power supply and define any captive parts already in its measured mass."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: processor_air_cooler_in
+          role: "New processor air cooler"
+          name: "New processor air cooler"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separately received air cooler where present. Use a separate actual identity for any different cooling assembly."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: graphics_card_in
+          role: "New desktop graphics card"
+          name: "New desktop graphics card"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only a physically separate card when actually supplied. An integral function stays within its host component identity."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: chassis_fan_in
+          role: "New tower chassis fan"
+          name: "New tower chassis fan"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record only a fan received separately from the weighed chassis or cooler assembly."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: owner_corrugated_box_in
+          role: "Customer-owned incoming corrugated fibreboard box"
+          name: "Customer-owned incoming corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record incoming box mass and custody when received. Link its actual reuse, return or discarded fate by identity."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: site_electricity_in
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Attribute the observed site supply to the eligible physical scope using job meters or justified shared-load evidence. Resolve the actual supply region and voltage before dataset linking."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: new_steel_screw_in
+          role: "New steel assembly screw"
+          name: "New steel assembly screw"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Capture additional provider-stock screws actually consumed, excluding fasteners already included in a received assembly."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: new_corrugated_box_in
+          role: "New corrugated fibreboard box"
+          name: "New corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Capture only new provider packaging actually used for in-scope release. Reused owner packaging follows its incoming custody identity."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: desktop_assembly_service
+          role: "Fee-based first physical assembly service for an accepted new desktop tower"
+          name: "Fee-based first physical assembly service for an accepted new desktop tower"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the deduplicated first signed and released service for a known settled assembly fee. Use the linked job and tower identities."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes
+                - microcenter-new-parts
+            ranges: []
+        - row_id: accepted_tower_out
+          role: "Accepted separate desktop tower"
+          name: "Accepted separate desktop tower"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record net physical transfer mass for the exact tower. Exclude external packing mass and maintain the customer ownership link."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: rejected_motherboard_return
+          role: "Rejected desktop motherboard assembly returned to its owner"
+          name: "Rejected desktop motherboard assembly returned to its owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When returned, record the rejected board under its original identity and document the receiver. Record other returned component types individually."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+        - row_id: reused_corrugated_box_out
+          role: "Reused corrugated fibreboard box returned to customer custody"
+          name: "Reused corrugated fibreboard box returned to customer custody"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual returned or reused incoming box separately from discard and from the tower mass."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+      waste:
+        - row_id: corrugated_box_waste
+          role: "Discarded corrugated fibreboard box"
+          name: "Discarded corrugated fibreboard box"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record discarded mass only where evidenced, with receiver and treatment. Keep polymer inserts outside this row."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+            ranges: []
+        - row_id: rejected_motherboard_waste
+          role: "Rejected desktop motherboard assembly sent to waste treatment"
+          name: "Rejected desktop motherboard assembly sent to waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only an authorized waste transfer. A return for replacement, temporary hold or unresolved destination remains a separate custody event."
+          amount:
+            expression: "Attributable measured cohort amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - microcenter-new-parts
+                - sirius-customer-parts
+                - diamond-build-terms
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "desktop_assembly"
+    rule: "Assign job-specific physical electricity, consumed supplies and residual handling directly. Subdivide shared work by measured branches, job intervals and identified load states. Document any common physical support load, allocate its measured remainder using an observed causal driver and reconcile the shares across every served job and activity. An inseparable mixed digital and physical interval remains unresolved."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: a_custody
+    applies_to: "desktop_assembly"
+    rule: "Record the fee-based service as the sole reference product. Physical returns of customer property are custody transfers. They carry neither a share of the service burden based on goods value nor an avoided production credit. Report actual waste treatment by responsibility and actual destination. If treatment creates a recovered output, disclose its separate treatment accounting in the linked study."
+    source_ids:
+      - unsd-cpc3-notes
+      - ghg-product-standard
+  - rule_id: a_failed_work
+    applies_to: "desktop_assembly"
+    rule: "Assign repeated work, inspections and correction to the relevant original jobs. Include the physical burdens of terminal failed eligible attempts from the same comparable production cohort in the route numerator and report their outcomes separately from the accepted count. Keep out-of-scope work and open jobs in auditable separate records."
+    source_ids:
+      - ghg-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_gate
+      process_id: "desktop_assembly"
+      flow_role: "Cohort eligibility and delivered service"
+      record_type: "Order, title and release ledger"
+      raw_fields: "Order ID, tower ID, site, physical build category, intake date, principal part IDs and new condition, ownership evidence, agreed physical scope, fee line and settlement, signed acceptance, transfer event, closure status"
+      collection_method: "Reconcile work order and owner records to fee settlement and timestamped first acceptance and physical release. Link the authorized signer and recipient."
+      unit: "item"
+      frequency: "Each job and closure"
+      temporal_coverage: "Declared reporting window with prior open jobs and later confirmation trace"
+      site_scope: "Named workshop and homogeneous physical route"
+      aggregation_rule: "Count each eligible tower once by its first eligible physical release date or its later acceptance date when acceptance follows release. Fee settlement verifies eligibility without creating a new delivery date. Reconcile all started, open, separately routed, failed and closed jobs to a disposition."
+      quality_evidence: "Signed records, invoice and settlement match, release receipt, immutable IDs and exception log"
+    - protocol_id: cp_physical
+      process_id: "desktop_assembly"
+      flow_role: "Physical events and segregation"
+      record_type: "Workstation and check ledger"
+      raw_fields: "Job and tower IDs, physical task label, station, event window, outcome, failed attempts, rework link, overlapping excluded work, attributable supplies and resource readings"
+      collection_method: "Tie each event to actual job and check records and audit overlap against activity timestamps and independent resource readings. Log unresolved intervals rather than estimating a subtraction."
+      unit: "h, item"
+      frequency: "Each attempt and correction"
+      temporal_coverage: "Every eligible production interval including evidence for carried work"
+      site_scope: "Declared stations and corroborating records"
+      aggregation_rule: "Combine traceable physical events once per closed cohort. Identify unresolved overlap and its affected exchanges."
+      quality_evidence: "Signed issue closure, timestamp concordance, coverage and overlap review"
+    - protocol_id: cp_custody
+      process_id: "desktop_assembly"
+      flow_role: "Owner inputs, tower transfer, rejects and fates"
+      record_type: "Itemized custody, weighing and destination ledger"
+      raw_fields: "Item identity and title, opening and closing stock by item, receipts and reissues, net mass and tare, component boundaries, withdrawals, accepted tower ID, authorized return and receiver, waste and treatment ticket"
+      collection_method: "Match receipt, issue, installation or return and terminal fate using part and tower IDs. Use a calibrated scale or verified part-specific masses. Preserve authorization and destination evidence."
+      unit: "kg, item"
+      frequency: "Each receipt, stock movement and outbound event"
+      temporal_coverage: "Opening holdings through terminal dispositions and qualified cohort cutoff"
+      site_scope: "Workshop and first evidenced receiving party"
+      aggregation_rule: "Reconcile owner receipts and opening holdings to installed constituents, returns, held stock and assigned waste, using distinct material balances."
+      quality_evidence: "Custody signatures, scale checks, parts list, cross-check of net weights and receiver confirmations"
+    - protocol_id: cp_shop_input
+      process_id: "desktop_assembly"
+      flow_role: "Provider minor inputs and assigned residuals"
+      record_type: "Stock issue and residual ledger"
+      raw_fields: "Item identity, ownership, purchased, issued, unused and consumed quantity, site, work order or cohort, packaging identity, residual type, mass, receiver and route"
+      collection_method: "Reconcile stock issues, verified net quantity and packaging records to the job or physical cohort. Match actual residual collection to transfer and treatment evidence."
+      unit: "kg"
+      frequency: "Each issue, use or transfer, reconcile over each cohort"
+      temporal_coverage: "Cohort plus actual treatment evidence dates"
+      site_scope: "Workshop stores and documented receiving parties"
+      aggregation_rule: "Sum attributable consumed inputs, retained recovered stock and residuals separately by identity."
+      quality_evidence: "Weighing records, supplier and stock records, return slips and waste tickets"
+    - protocol_id: cp_electricity
+      process_id: "desktop_assembly"
+      flow_role: "Physical work and checks electricity"
+      record_type: "Meter and activity record"
+      raw_fields: "Supply region and voltage, meter ID and calibration, interval and readings, load state, job/station IDs, scope, already submetered channels and overlapping activity"
+      collection_method: "Read job-level or identified branch meters over eligible operation and check intervals. Match synchronized activity logs. For the independently measured common physical load, retain the causal driver and reconcile its coverage."
+      unit: "kWh, h"
+      frequency: "Each attributable metered interval and utility reconciliation period"
+      temporal_coverage: "Matched work intervals including attributable repeats and carried jobs"
+      site_scope: "Named assembly site and explicit meter coverage"
+      aggregation_rule: "Sum direct physical kWh and justified shares of common physical electricity, accounting for metered components once."
+      quality_evidence: "Native readings, meter verification, interval log, total-supply reconciliation and uncertainty record"
+  calculation_rules:
+    - id: count_release
+      applies_to: "desktop_assembly_service"
+      rule: "N equals the count of distinct eligible job and tower pairs first unconditionally accepted, physically released and verified settled. Include terminal failed eligible attempts closed in the same site, route and reporting window in the matched numerator only. Hold open work in a job ledger and carry its prior resources to the cohort where the disposition closes. If there are no eligible deliveries, retain the absolute quantities in the cohort record."
+      inputs:
+        - cp_gate
+        - cp_physical
+      output: "N, in item, and reconciled eligible cohort"
+      source_ids:
+        - unsd-cpc3-notes
+    - id: normalize_exchange
+      applies_to: "all inventory rows"
+      rule: "Divide each applicable exchange's measured attributable cohort total by N when N is positive and the population is reconciled. Match the periods and all work attached to closing jobs. Publish no normalized value for an unresolved material boundary or zero count."
+      inputs:
+        - cp_gate
+        - cp_custody
+        - cp_shop_input
+        - cp_electricity
+        - N
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ghg-product-standard
+    - id: reconcile_mass
+      applies_to: "desktop_assembly"
+      rule: "For each physical ledger and identity, reconcile opening holdings plus receipts to transfers, retained quantities, actual losses or wastes, and closing holdings. At the tower level reconcile its measured net mass to installed owner components plus retained provider material. Investigate differences outside the stated combined measurement uncertainty."
+      inputs:
+        - cp_custody
+        - cp_shop_input
+      output: "Separate owner and provider balances, physical tower closure and open differences"
+      source_ids:
+        - ghg-product-standard
+    - id: attribute_energy
+      applies_to: "site_electricity_in"
+      rule: "Sum eligible direct interval kWh and the justified shares of independently measured common physical load. Account for already submetered use once. Divide by N and convert with 3.6 MJ per kWh only if the dataset requires MJ."
+      inputs:
+        - cp_electricity
+        - cp_physical
+        - N
+      output: "Attributable per-service electricity and reconciliation"
+      source_ids:
+        - ghg-product-standard
+  data_quality_requirements:
+    - id: dq_cohort
+      applies_to: "Release and scope"
+      requirement: "Match continuous title, separate paid scope, signed first acceptance and release, exclusion of used or partly assembled intake, and technical route class for each counted tower."
+      evidence: "cp_gate and cp_physical, operator and recipient review, and job disposition reconciliation"
+    - id: dq_segregation
+      applies_to: "Mixed work and meter intervals"
+      requirement: "Record evidenced physical scope and coverage, retain measured split provenance, and flag unresolved overlap when attribution is unavailable."
+      evidence: "Job timestamps, check scope and outcome, calibrated meter intervals and supply reconciliation"
+    - id: dq_balances
+      applies_to: "Hardware, supplies and residuals"
+      requirement: "Retain masses, units, ownership, fate and chain of custody. Describe the form of uncertainty, its basis and its effect on balances and results. Investigate significant open balances and provide no unsupported zero or default yield."
+      evidence: "cp_custody and cp_shop_input, weighing checks, ledger closure, authorized returns and receiving or treatment records"
+    - id: dq_representative
+      applies_to: "Study use"
+      requirement: "Declare site, time period, observed build mix and shared resource coverage. Report detected gaps, uncertainty sources including meter, mass and shared attribution, and sensitivity where these drive conclusions."
+      evidence: "Measurement and allocation records, scope of coverage and reviewed uncertainty disclosures"
+validation_rules:
+  - rule_id: v_scope
+    applies_to: "desktop_assembly"
+    rule: "Flag a tower that is not new, complete and separate, lacks continuous customer title or includes principal hardware sold as part of the service. Flag any claimed output that lacks a distinct settled fee for eligible work, signed first acceptance or physical release."
+    source_ids:
+      - unsd-cpc3-notes
+      - unsd-isic4-2620
+      - microcenter-new-parts
+  - rule_id: v_attribution
+    applies_to: "desktop_assembly"
+    rule: "Require source records linking checks, repeats and resources to the physical work. An unresolved overlap, proxy software subtraction or denominator from a different cohort invalidates complete coverage."
+    source_ids:
+      - sirius-customer-parts
+      - diamond-build-terms
+      - ghg-product-standard
+  - rule_id: v_count
+    applies_to: "desktop_assembly_service"
+    rule: "Require one positive deduplicated accepted-service count on the declared item basis and exclude failed, conditional, open and repeated counts. Reconcile completed and failed job numerators, and carry open work once."
+    source_ids:
+      - ghg-product-standard
+  - rule_id: v_balances
+    applies_to: "desktop_assembly"
+    rule: "Flag duplicate nested part masses or upstream double counting, electricity totals outside verified meter scope, and unsupported waste or reuse destinations. Reconcile balances against documented uncertainty. Keep an unknown as unresolved."
+    source_ids:
+      - unsd-cpc3-notes
+      - ghg-product-standard
+  - rule_id: v_links
+    applies_to: "desktop_assembly"
+    rule: "Verify every reported exchange has a matching physical or fee-service identity, compatible reference property and unit, source provenance and proper custody or burden treatment. Generic hardware cannot stand in for the fee service."
+    source_ids:
+      - ghg-product-standard
+published_dataset_profile:
+  dataset_role: "Workshop foreground service unit process per first accepted and physically released complete desktop tower, with linked owner custody schedule."
+  downstream_use: "Link once to a compatible, independently declared physical tower model with its actual component production and losses."
+  allowed_use: "Matching site or representative site class, hardware build scope, continuous owner title, fee, acceptance gate and independently evidenced physical activity."
+  excluded_use: "Product manufacturing mix or sales proxy, incomplete mixed service, post-release configuration or support, customer use or lifetime footprint."
+  required_metadata: "Named site and study period, build/part boundaries, contract and fee evidence, ownership and gate records, material and electricity bases, exclusions and disposition coverage."
+  required_quality_disclosure: "Cohort matching, retained and excluded records, split and measurement uncertainty, evidence coverage, residual fates and unresolved balances or identities."
+  update_trigger: "Material changes to build scope, stage segregation, release criteria, ownership, meter boundary, resource use or waste routes."
+data_sources:
+  - id: "unsd-cpc3-notes"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Central Product Classification Version 3.0 Explanatory Notes, pp. 473 and 481. Title, fee and manufacturing-service scope."
+  - id: "unsd-isic4-2620"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2620"
+    used_for: "ISIC Rev. 4 class 2620 for desktop assembly and its manufacturing boundaries."
+  - id: "unsd-cpc3-separate-tower"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/45250"
+    used_for: "CPC 3.0 other automatic data processing machines, goods context for an eligible separate tower."
+  - id: "microcenter-new-parts"
+    type: "extension_guidance"
+    reference: "https://microcenter.zendesk.com/hc/en-us/articles/32943893334679-Custom-Build-Service-FAQ"
+    used_for: "Provider terms for separate labour cost and compatible new parts bought elsewhere, distinct from rebuilds."
+  - id: "microcenter-complete-build"
+    type: "extension_guidance"
+    reference: "https://www.microcenter.com/site/service/instore-service-complete-build.aspx?rd=1"
+    used_for: "Complete build offer, acceptance of outside parts and potential inclusion of excluded work in a service package."
+  - id: "sirius-customer-parts"
+    type: "extension_guidance"
+    reference: "https://siriuspowerpc.com/product/custom-build-fee/"
+    used_for: "Independent provider with a distinct customer-parts build fee, hardware verification and bundled activities."
+  - id: "diamond-build-terms"
+    type: "extension_guidance"
+    reference: "https://www.diamondcomputers.co.uk/book?service=5"
+    used_for: "Provider's custody intake terms, customer-supplied build parts, exception handling and software by request."
+  - id: "ghg-product-standard"
+    type: "standard"
+    reference: "https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "GHG Protocol Product Life Cycle Accounting and Reporting Standard. Foreground data, subdivision and causal attribution, allocation, and uncertainty principles."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:83906dc2cead6b9863f4d08cdea33d27e70c4d478aee9bd4ce537a3382dfffcb"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7630"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7630
+          line: 61
+          column: 1
+        end:
+          offset: 10997
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Separate new compatible and complete principal parts arrive on a workshop order, with known condition, customer title and documented custody intake. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | A narrower paid physical first-assembly service on customer-owned inputs ending with first signed acceptance and physical tower release. |\n| recursive_input_rule | Link repeat work, tested or replacement parts, custody changes and carried work to their original job and final disposition. Charge each incident and exchange once to the applicable cohort or separate route. |\n| upstream_dataset_requirement | Keep customer parts and their transfers on a custody schedule. In a linked tower model assign their actual upstream manufacture and losses once and add the physical assembly service. Include supplier burdens of consumed provider inputs and attributable residual treatment once in the service model. |\n| disclosure | Report exact fee and title evidence, site and cohort, physical check scope, associated activity segregation, ownership and quantities across custody changes, meter coverage, residual fates, uncertainty and open balances. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake_title | desktop_assembly | Use an approved order with identifiable origin and title for every principal component and for the resulting tower, a separate assembly charge and itemized custody records. Include attributable receipt, unpacking, physical integration and release handling. Exclude purchase and production of principal hardware from the provider service burden ledger. | unsd-cpc3-notes, microcenter-new-parts, diamond-build-terms |\n| b_physical_check | desktop_assembly | Use the recorded purpose, actual check result, tower ID, station and time to attribute physical production checks and repeat checks. Where the physical checks or resources overlap excluded digital or support activities, require separately evidenced intervals and resources. Record unresolved overlap and fail complete coverage if segregation is absent. A market offer, generic test label, assumed percentage or price difference cannot establish the physical-only boundary. | microcenter-complete-build, sirius-customer-parts, diamond-build-terms, ghg-product-standard |\n| b_signed_release | desktop_assembly_service | Match the first signed or authenticated unconditional acceptance and physical transfer record to the same complete tower and job. Resolve all holds and verify separate fee settlement for cohort eligibility. A ready-for-pickup notice, paid invoice by itself, authorization without transfer or transfer without acceptance does not establish delivery. | unsd-cpc3-notes, microcenter-complete-build, sirius-customer-parts |\n| b_residual_fates | desktop_assembly | Follow rejected and unused owner items, withdrawn parts, reused packing and service-generated residues into their actual custody and destinations. Evidence that a rejected part entered waste requires authorization and receiver records. Include assigned pre-gate handling and treatment once, and keep later tower use, repair and end-of-life out of the service. | diamond-build-terms, sirius-customer-parts, ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 9
+              column: 1
+            end:
+              offset: 349
+              line: 9
+              column: 84
+          text: "# Fee-based first physical assembly of new desktop towers from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7630
+              line: 61
+              column: 1
+            end:
+              offset: 7651
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_24794"
+      family: "allocation"
+      span:
+        start:
+          offset: 24794
+          line: 369
+          column: 1
+        end:
+          offset: 26265
+          line: 377
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | desktop_assembly | Assign job-specific physical electricity, consumed supplies and residual handling directly. Subdivide shared work by measured branches, job intervals and identified load states. Document any common physical support load, allocate its measured remainder using an observed causal driver and reconcile the shares across every served job and activity. An inseparable mixed digital and physical interval remains unresolved. | ghg-product-standard |\n| a_custody | desktop_assembly | Record the fee-based service as the sole reference product. Physical returns of customer property are custody transfers. They carry neither a share of the service burden based on goods value nor an avoided production credit. Report actual waste treatment by responsibility and actual destination. If treatment creates a recovered output, disclose its separate treatment accounting in the linked study. | unsd-cpc3-notes, ghg-product-standard |\n| a_failed_work | desktop_assembly | Assign repeated work, inspections and correction to the relevant original jobs. Include the physical burdens of terminal failed eligible attempts from the same comparable production cohort in the route numerator and report their outcomes separately from the accepted count. Keep out-of-scope work and open jobs in auditable separate records. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 9
+              column: 1
+            end:
+              offset: 349
+              line: 9
+              column: 84
+          text: "# Fee-based first physical assembly of new desktop towers from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 24794
+              line: 369
+              column: 1
+            end:
+              offset: 24834
+              line: 369
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34691"
+      family: "validation"
+      span:
+        start:
+          offset: 34691
+          line: 407
+          column: 1
+        end:
+          offset: 36337
+          line: 417
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | desktop_assembly | Flag a tower that is not new, complete and separate, lacks continuous customer title or includes principal hardware sold as part of the service. Flag any claimed output that lacks a distinct settled fee for eligible work, signed first acceptance or physical release. | unsd-cpc3-notes, unsd-isic4-2620, microcenter-new-parts |\n| v_attribution | desktop_assembly | Require source records linking checks, repeats and resources to the physical work. An unresolved overlap, proxy software subtraction or denominator from a different cohort invalidates complete coverage. | sirius-customer-parts, diamond-build-terms, ghg-product-standard |\n| v_count | desktop_assembly_service | Require one positive deduplicated accepted-service count on the declared item basis and exclude failed, conditional, open and repeated counts. Reconcile completed and failed job numerators, and carry open work once. | ghg-product-standard |\n| v_balances | desktop_assembly | Flag duplicate nested part masses or upstream double counting, electricity totals outside verified meter scope, and unsupported waste or reuse destinations. Reconcile balances against documented uncertainty. Keep an unknown as unresolved. | unsd-cpc3-notes, ghg-product-standard |\n| v_links | desktop_assembly | Verify every reported exchange has a matching physical or fee-service identity, compatible reference property and unit, source provenance and proper custody or burden treatment. Generic hardware cannot stand in for the fee service. | ghg-product-standard |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 266
+              line: 9
+              column: 1
+            end:
+              offset: 349
+              line: 9
+              column: 84
+          text: "# Fee-based first physical assembly of new desktop towers from customer-owned parts"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34691
+              line: 407
+              column: 1
+            end:
+              offset: 34713
+              line: 407
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_intake_title"
+      identity_kind: "explicit"
+      unit_id: "normative_7630"
+      source_span:
+        start:
+          offset: 8995
+          line: 76
+          column: 1
+        end:
+          offset: 9448
+          line: 76
+          column: 454
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_physical_check"
+      identity_kind: "explicit"
+      unit_id: "normative_7630"
+      source_span:
+        start:
+          offset: 9449
+          line: 77
+          column: 1
+        end:
+          offset: 10058
+          line: 77
+          column: 610
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_signed_release"
+      identity_kind: "explicit"
+      unit_id: "normative_7630"
+      source_span:
+        start:
+          offset: 10059
+          line: 78
+          column: 1
+        end:
+          offset: 10526
+          line: 78
+          column: 468
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_residual_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7630"
+      source_span:
+        start:
+          offset: 10527
+          line: 79
+          column: 1
+        end:
+          offset: 10995
+          line: 79
+          column: 469
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_24794"
+      source_span:
+        start:
+          offset: 24907
+          line: 373
+          column: 1
+        end:
+          offset: 25382
+          line: 373
+          column: 476
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_24794"
+      source_span:
+        start:
+          offset: 25383
+          line: 374
+          column: 1
+        end:
+          offset: 25859
+          line: 374
+          column: 477
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_failed_work"
+      identity_kind: "explicit"
+      unit_id: "normative_24794"
+      source_span:
+        start:
+          offset: 25860
+          line: 375
+          column: 1
+        end:
+          offset: 26263
+          line: 375
+          column: 404
+    - pointer: "/validation_rules/0"
+      rule_id: "v_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_34691"
+      source_span:
+        start:
+          offset: 34786
+          line: 411
+          column: 1
+        end:
+          offset: 35143
+          line: 411
+          column: 358
+    - pointer: "/validation_rules/1"
+      rule_id: "v_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_34691"
+      source_span:
+        start:
+          offset: 35144
+          line: 412
+          column: 1
+        end:
+          offset: 35452
+          line: 412
+          column: 309
+    - pointer: "/validation_rules/2"
+      rule_id: "v_count"
+      identity_kind: "explicit"
+      unit_id: "normative_34691"
+      source_span:
+        start:
+          offset: 35453
+          line: 413
+          column: 1
+        end:
+          offset: 35732
+          line: 413
+          column: 280
+    - pointer: "/validation_rules/3"
+      rule_id: "v_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_34691"
+      source_span:
+        start:
+          offset: 35733
+          line: 414
+          column: 1
+        end:
+          offset: 36047
+          line: 414
+          column: 315
+    - pointer: "/validation_rules/4"
+      rule_id: "v_links"
+      identity_kind: "explicit"
+      unit_id: "normative_34691"
+      source_span:
+        start:
+          offset: 36048
+          line: 415
+          column: 1
+        end:
+          offset: 36335
+          line: 415
+          column: 288
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7630"
+      source_span:
+        start:
+          offset: 7630
+          line: 61
+          column: 1
+        end:
+          offset: 7651
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7630"
+      source_span:
+        start:
+          offset: 7679
+          line: 65
+          column: 1
+        end:
+          offset: 8922
+          line: 72
+          column: 238
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_24794"
+      source_span:
+        start:
+          offset: 24794
+          line: 369
+          column: 1
+        end:
+          offset: 24834
+          line: 369
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34691"
+      source_span:
+        start:
+          offset: 34691
+          line: 407
+          column: 1
+        end:
+          offset: 34713
+          line: 407
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:83906dc2cead6b9863f4d08cdea33d27e70c4d478aee9bd4ce537a3382dfffcb"
+  generated_content_sha256: "sha256:bd81f1dbbb74ff93f91e43800fc40603d170f21d0225ca45fc8d4db2a9bc0fc1"

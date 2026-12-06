@@ -1,10 +1,928 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88903"
-  title: "Imitation jewellery manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.imitation-jewellery-manufacturing-services"
+  classification_refs: "CPC 3.0 subclass 88903, Imitation jewellery manufacturing services, narrower scope. The manifest records the classification reference."
+  covered_products: "Fee-based first complete workshop manufacture of an ordinary costume necklace from customer-owned loose finished wooden beads with a nonprecious carrier and closure."
+  excluded_products: "Precious jewellery, previously completed items for maintenance or redesign, unfinished strands, separate manufacture of beads or other parts, own-account goods sales, inseparable goods-and-service sales, design-only, teaching, and DIY kits."
+  representative_product: "A completed wearable wooden-bead costume necklace, first accepted against a documented owner specification and released under continuing customer title."
+  production_route: "Receive and record the previously loose beads and other parts, perform first workshop assembly and attributable corrections, verify the completed article, then obtain signed first acceptance and release to the owner or authorized recipient."
+  market_state: "New complete costume necklace in the commissioning owner's title and a delivered, separately paid physical manufacturing service."
+functional_unit:
+  what: "First paid workshop manufacture of a new ordinary wooden-bead costume necklace from previously loose customer-owned beads, a nonprecious carrier and a nonprecious closure."
+  how_much: "One delivered workshop manufacturing service for one uniquely identified complete necklace first accepted and released to the owner or authorized recipient."
+  how_well: "Record conformance to the agreed specification for bead identity and arrangement, finished length and appearance, complete closure function, and bead retention at the agreed check. Close any holds and obtain dated, signed first acceptance and actual release."
+  how_long_or_cycle: "From documented workshop receipt of the loose owner components to signed first acceptance and release. Include attributable earlier work and corrections. Verify the separately settled fee for the same job and retain the original qualifying gate date."
+  reference_flow_link: "necklace_manufacturing_service"
+system_boundary:
+  rules:
+    - rule_id: b_eligible_intake
+      applies_to: "necklace_manufacture"
+      rule: "Match the signed work order and distinct fee line to actual receipts of the owner's loose finished wooden beads and the other parts. Establish previously loose intake, actual component supply and title and the customer's continuing title to the resulting necklace. Include attributable receiving, checking, staging and handling. Exclude ambiguous title, missing separate fee and otherwise ineligible intake."
+      source_ids:
+        - unsd-cpc3-2025
+        - simple-graces-wood
+        - jewelryassembly-services
+    - rule_id: b_work_and_gate
+      applies_to: "necklace_manufacture"
+      rule: "Include physical first assembly, documented actual workshop use, agreed completed-piece checks and attributable pre-release corrective work. Close inspection holds and require signed first unconditional acceptance and actual release to the owner or authorized recipient. A parcel prepared for dispatch, a provisional check or a design approval cannot establish the completed gate."
+      source_ids:
+        - simple-graces-wood
+        - jewelryassembly-services
+        - coaoco-assembly
+    - rule_id: b_gate_limits
+      applies_to: "necklace_manufacture"
+      rule: "Keep upstream part and bead production, inbound and outbound transit outside the workshop gate, customer use and necklace end-of-life outside the fee-service foreground. Record materials and in-boundary packing actually used and the separately observable first handoff. Use later confirmation of settlement to verify the original gate against the same job."
+      source_ids:
+        - unsd-cpc3-2025
+        - jewelryassembly-services
+        - pearls-direct-stringing
+        - ghg-protocol-product-2011
+    - rule_id: b_fates
+      applies_to: "necklace_manufacture"
+      rule: "Keep usable returns, open and closing stocks, rejected pieces, documented reuse, generated waste and measured direct releases in distinct accounts. Trace physical custody and the first verified recipient or release. Include attributable workshop waste handling, and assign documented treatment once across linked models. Report unknown status, destination or treatment as incomplete coverage."
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+boundary_abstraction:
+  declared_starting_condition: "The workshop takes custody of identified, previously loose, customer-owned finished wooden beads under an eligible fee-based order for one or more newly made necklaces, with documented other parts and ownership."
+  starting_condition_role: "foreground_boundary"
+  product_classification_scope: "A narrower first-manufacture service on another party's physical inputs. The resulting ordinary nonprecious costume necklace remains in the commissioning customer's title."
+  recursive_input_rule: "Assign internal reissues, work in progress and rework to their actual job. Carry measured burden forward once if the job remains open through the reporting cut-off. Existing finished articles cannot enter this route."
+  upstream_dataset_requirement: "Maintain owner material receipts and physical output as custody accounts, link actual operator supplies to their upstream datasets, and represent the matching owner-supplied input burdens and losses once in the complete necklace model. Place matched waste treatment once in the linked models."
+  disclosure: "Declare workshop, period, material specification, chain of title and custody, service charge and actual gate, attributable supply and workload coverage, actual checks and corrective work, and first verified physical fates or unresolved quantities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee-based manufacturing service for one first-accepted new wooden-bead costume necklace"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Work order and necklace IDs"
+    - "workshop and reporting period"
+    - "previously loose bead intake and first manufacture"
+    - "title to the principal inputs and finished necklace"
+    - "separately stated and settled manufacturing fee"
+    - "declared bead carrier and closure identities"
+    - "agreed specification and completed checks"
+    - "signed first acceptance and release"
+    - "measured inventory coverage"
+    - "residual disposition and exclusions"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "necklace_manufacturing_service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one service for each distinct complete necklace with a signed first acceptance and actual release under an eligible, separately paid work order. Repeat checks, receipts of components, lots, failed pieces and repairs add no items."
+  - id: custody_mass
+    applies_to: "Physical receipts, transfer, supplies and residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record actual net mass using verified tare. Keep packaging out of the net necklace mass and reconcile component counts where useful by keeping separate measured mass and count accounts."
+  - id: energy_basis
+    applies_to: "grid_electricity_in"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Retain the original measured kWh and meter interval. If conversion is needed, apply 1 kWh = 3.6 MJ once."
+  - id: matching_basis
+    applies_to: "Attributable exchanges"
+    required_property_ref:
+      name: "Declared row property"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Use each matched cohort numerator in its own measured unit and divide by the positive count of qualifying services. Keep batch size, labour time, fee and the net necklace mass as separate facts."
+process_map:
+  - id: necklace_manufacture
+    name: "Fee-based wooden-bead costume necklace manufacture and first release"
+    inclusion: "required"
+    inclusion_condition: "Eligible owner-material job through first signed acceptance and actual release"
+    role: "manufacturing_service"
+    quantitative_reference: "1 item of necklace_manufacturing_service"
+process_inventory:
+  - id: necklace_manufacture
+    label: "Fee-based wooden-bead costume necklace manufacture and first release"
+    inputs:
+      product:
+        - row_id: owner_wood_beads_in
+          role: "Loose finished wooden beads"
+          name: "Loose finished wooden beads"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual owner-supplied wooden beads by identified lot, receipt condition, count where supported and measured net mass. Include spares actually received and trace their subsequent dispositions."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - simple-graces-wood
+                - jewelryassembly-services
+            ranges: []
+        - row_id: stainless_wire_in
+          role: "Stainless-steel stringing wire"
+          name: "Stainless-steel stringing wire"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this candidate only when the job records confirm stainless-steel wire. Record the actual wire construction, source, owner and mass received or issued to the job. Reconcile embedded wire, usable remainder and offcuts separately."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - simple-graces-wood
+                - jewelryassembly-services
+            ranges: []
+        - row_id: brass_clasp_in
+          role: "Brass necklace clasp"
+          name: "Brass necklace clasp"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this candidate only when configuration records confirm a brass clasp. Identify actual receipt or stock issue, owner and count and trace measured net mass. Record any other independently supplied fitting separately."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jewelryassembly-services
+                - coaoco-assembly
+            ranges: []
+        - row_id: corrugated_box_in
+          role: "Corrugated fibreboard box"
+          name: "Corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual corrugated fibreboard packaging received with the owner lot or separately issued for protected handback. Keep inbound, reused and operator-supplied units distinguishable in the packaging ledger. Count each actual boundary receipt or external issue once."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jewelryassembly-services
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record metered or explicitly attributed electricity for bench work, relevant lighting, inspection and attributable rework. Use measured shared load and time evidence where direct job readings are unavailable. Separate an unsplit amount from an evidenced absence of relevant use."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: necklace_manufacturing_service
+          role: "Fee-based manufacturing service for one first-accepted new wooden-bead costume necklace"
+          name: "Fee-based manufacturing service for one first-accepted new wooden-bead costume necklace"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the delivered service once for each complete necklace with the first signed owner acceptance and actual release and a linked, separately paid manufacturing fee."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - simple-graces-wood
+                - jewelryassembly-services
+            ranges: []
+        - row_id: necklace_custody_out
+          role: "Accepted complete wooden-bead costume necklace"
+          name: "Accepted complete wooden-bead costume necklace"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Link the actual accepted article and recipient to the same job and timestamp. Weigh the complete unpackaged article with the installed carrier, closure and other recorded incorporated parts."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-2025
+                - unsd-cpc3-38997
+                - simple-graces-wood
+            ranges: []
+        - row_id: owner_unused_wood_beads_out
+          role: "Returned unused wooden beads"
+          name: "Returned unused wooden beads"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Document the actual unused usable wooden beads returned to the owner, with count where supported, measured mass and the recipient and lot link. Leave supplies still held in closing stock until actual movement."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jewelryassembly-services
+                - coaoco-assembly
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: owner_rejected_necklace_out
+          role: "Rejected assembled wooden-bead necklace returned to owner"
+          name: "Rejected assembled wooden-bead necklace returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a rejected piece that actually leaves the workshop as an identifiable owner return. Record condition, weight and the recipient. Keep failed inspections of a piece later accepted or held in work in progress in their own records."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - coaoco-assembly
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: corrugated_box_out
+          role: "Released corrugated fibreboard box"
+          name: "Released corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record an actual packaging box released with the accepted necklace or otherwise returned to the owner. Identify the recipient and whether the box is incoming reused packaging or operator-supplied packaging."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jewelryassembly-services
+                - ghg-protocol-product-2011
+            ranges: []
+      waste:
+        - row_id: discarded_wood_beads
+          role: "Discarded wooden beads"
+          name: "Discarded wooden beads"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record rejected wooden beads only when routed to waste. Record actual segregated net mass, identified material or finish, owner authorization where relevant and first verified receiving or treatment route."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: discarded_stainless_wire
+          role: "Discarded stainless-steel wire offcuts"
+          name: "Discarded stainless-steel wire offcuts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured wire offcuts actually discarded, including attributable pre-release rework. Distinguish them from usable wire returned to stock or owner and record the verified receiving route."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+        - row_id: discarded_corrugated_box
+          role: "Discarded corrugated fibreboard box"
+          name: "Discarded corrugated fibreboard box"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured corrugated fibreboard packaging discarded within the gate. Split it from reused packaging and document the first receiving route and verified treatment."
+          amount:
+            expression: "Attributable exchange amount A_i / Q for the matched release cohort"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-protocol-product-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_direct
+    applies_to: "Direct and shared resources"
+    rule: "Assign directly measured materials, supplies and electricity to the actual job. Prefer subdivision of shared meters and activities. Assign only the supported share of the measured remainder using a physical driver, such as measured load and occupied bench time for the same interval. Reconcile assigned, unrelated and unassigned quantities to the total. Document the driver, uncertainty and sensitivity to material alternative allocations."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: a_title
+    applies_to: "Service, custody transfers and waste"
+    rule: "Assign attributable conversion burdens to the paid service. Record the customer-owned article and usable material returns as physical custody transfers without co-product allocation or assumed substitution credits. Retain actual treatment burdens once and document the disposition. If a job produces a separately marketed output, subdivide that operation and assess any remaining joint burdens separately from this service dataset."
+    source_ids:
+      - unsd-cpc3-2025
+      - ghg-protocol-product-2011
+  - rule_id: a_rework
+    applies_to: "Accepted jobs, failures and work in progress"
+    rule: "Assign all attributable attempts and pre-release checks to the original job. Assign irrecoverable losses to an eligible job or to a documented homogeneous shared loss pool with a causal driver. Track still-open work and carry its actual burdens once to later release or other documented fate. Keep unrelated, cancelled or unattributable burdens in a separate account and disclose material omissions. Neither a failed attempt nor an unusable necklace adds to the service count."
+    source_ids:
+      - jewelryassembly-services
+      - coaoco-assembly
+      - ghg-protocol-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_custody
+      process_id: "necklace_manufacture"
+      flow_role: "Separate paid order and material receipts"
+      record_type: "Signed order, settlement and custody register"
+      raw_fields: "Job and article IDs, owner and custodian, material and lot IDs, prior loose state, supplier and title, quantity and mass, tare, fee line and settlement"
+      collection_method: "Match the signed order and separately settled manufacturing charge to actual identifiable receipts and the title chain. Record receipts, stock withdrawals and returns using traceable scales and counts where supported."
+      unit: "item, kg"
+      frequency: "Each job opening, receipt, movement and settlement"
+      temporal_coverage: "Matched receipts, associated earlier stock or work in progress, and job settlement"
+      site_scope: "Workshop intake, stock and production sites"
+      aggregation_rule: "Reconcile each distinct material, supply and custody lot by job. Disclose evidence for actual ownership and avoid overlapping stock totals."
+      quality_evidence: "Signed terms or equivalent title evidence, itemized charge and settlement, intake record and traceable tare and scale records"
+    - protocol_id: cp_gate
+      process_id: "necklace_manufacture"
+      flow_role: "Completed article, inspection, signed acceptance and actual release"
+      record_type: "Specification, inspection and release record"
+      raw_fields: "Job and article IDs, specification revision, bead specification, length, appearance, closure function, retention result, inspection time, complete net mass and tare, holds and corrective work, owner or authorization, dated acceptance and release"
+      collection_method: "Compare the completed necklace with the agreed specification, record every check and verify closure of holds. Weigh the complete unpackaged piece and match the signed first acceptance and actual release to the same article and work order."
+      unit: "item, kg, cm"
+      frequency: "Each check, hold, correction, signed acceptance and actual release"
+      temporal_coverage: "From all attributable pre-release work through the first qualifying release"
+      site_scope: "Workshop inspection point and declared custody handoff"
+      aggregation_rule: "Deduplicate first accepted releases by article ID. Keep length, physical mass, failed events and held jobs separate from the accepted service count."
+      quality_evidence: "Documented specifications, observed results, verified scale, signed release, recipient authority and linked hold history"
+    - protocol_id: cp_resources
+      process_id: "necklace_manufacture"
+      flow_role: "Workshop supplies, packing and energy"
+      record_type: "Meter, occupation and stock records"
+      raw_fields: "Site, interval, meter and hierarchy, observed demand and readings, job occupancy, material ID, packaging and supplier, stock issue and usable return, traceable net mass, observed coverage or absence"
+      collection_method: "Meter direct use where available and assign shared supply using measured physical demand linked to the job intervals. Record actual supplies and packaging by material and net amount using traceable measurements or reconciled stock movements."
+      unit: "kWh, h, kg"
+      frequency: "Each relevant meter interval, issue, return and stock closure"
+      temporal_coverage: "Matched processing, checks, corrections and packing including earlier linked work"
+      site_scope: "Declared production and packing benches, site supply and supply stores"
+      aggregation_rule: "Sum measured direct plus justified shared use. Reconcile overlapping readings once and identify unrelated and unidentified load. Balance material by article and job."
+      quality_evidence: "Meter and time evidence, attribution calculation, actual material and stock records, and documented coverage"
+    - protocol_id: cp_fates
+      process_id: "necklace_manufacture"
+      flow_role: "Unused items, retained material, rejects, waste and direct releases"
+      record_type: "Job material and fate register"
+      raw_fields: "Material, lot and article IDs, owner and custodian, net mass and tare, useful return or reuse, rejected article, rework, opening and closing stock, treatment or receiver, observed releases and compartment"
+      collection_method: "Track constituent net quantities by actual movement and status. Link return or waste to the first verified receiver and track authorized disposition, or record retained stock. Measure significant direct releases when observed and record the compartment separately."
+      unit: "kg, item"
+      frequency: "Each movement, incident or disposition and cohort closure"
+      temporal_coverage: "Matched generation, recorded retention and first verified disposition"
+      site_scope: "Workshop stocks, benches, segregated waste points and their documented first destinations"
+      aggregation_rule: "Reconcile each material and disposition. Preserve uncertainty and unknown receivers or treatment as coverage gaps."
+      quality_evidence: "Recipient record, authorization where relevant, receiving treatment or release measurement, and traceable custody balance"
+  calculation_rules:
+    - id: count_release
+      applies_to: "necklace_manufacturing_service"
+      rule: "Q is the number of distinct complete necklaces with signed first unconditional acceptance and actual release plus evidenced eligible ownership and a settled separate fee under the same job. When acceptance and release have different dates, use the later date as the gate date. Later fee settlement confirms the original gate date. If Q is zero, retain absolute quantities and exceptions without a normalized result."
+      inputs:
+        - cp_order_custody
+        - cp_gate
+      output: "Q in item and matched eligible release IDs"
+      source_ids:
+        - unsd-cpc3-2025
+        - jewelryassembly-services
+        - coaoco-assembly
+    - id: reconcile_material
+      applies_to: "Physical material accounts"
+      rule: "For each material, reconcile opening stock and work in progress plus actual receipts or external supply to embodied quantities released, usable material and rejected-piece returns, verified waste or direct release, and closing stock and work in progress. Count internal transfers once. Compare measured total unpackaged article mass with the reconciled constituents, and disclose the difference and measurement uncertainty. Keep packing physically separate."
+      inputs:
+        - cp_order_custody
+        - cp_gate
+        - cp_resources
+        - cp_fates
+      output: "Net kg by material and fate, custody and reconciliation difference"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: assign_electricity
+      applies_to: "grid_electricity_in"
+      rule: "Sum directly measured attributable supply and justified shares of the measured shared remainder, over the matched work intervals. Reconcile the direct, shared, unrelated and unassigned quantities to the source meter total and exclude overlaps between nested measurements."
+      inputs:
+        - cp_resources
+        - cp_gate
+      output: "Attributable kWh and the shared-supply reconciliation"
+      source_ids:
+        - ghg-protocol-product-2011
+    - id: normalize_inventory
+      applies_to: "All non-reference exchanges"
+      rule: "Determine A_i for each distinct atomic exchange in its measured numerator unit for the same site, route and release cohort, including attributable earlier work, corrections and documented losses. Report A_i / Q once when Q is positive. Retain open or unmatched jobs and unallocated material uncertainties separately."
+      inputs:
+        - count_release
+        - reconcile_material
+        - assign_electricity
+        - cp_resources
+        - cp_fates
+      output: "Quantity of each exchange per accepted service item"
+      source_ids:
+        - unsd-cpc3-2025
+        - ghg-protocol-product-2011
+  data_quality_requirements:
+    - id: dq_job
+      applies_to: "Work order, title, state and fee"
+      requirement: "Demonstrate actual receipt of previously loose customer beads and title to the finished article, first physical manufacture and separate fee settlement for the same job. Identify and exclude scope or title ambiguities."
+      evidence: "Signed order and ownership evidence, itemized charge and settlement, and actual intake record"
+    - id: dq_gate
+      applies_to: "Completed necklace, first acceptance and release"
+      requirement: "Retain a traceable inspection of the agreed article and a first signed acceptance and actual release for each counted complete piece. Resolve duplicate IDs, inconsistent dates and unsatisfied holds."
+      evidence: "Agreement, documented inspection record, correction history, signed acceptance and actual recipient receipt"
+    - id: dq_balance
+      applies_to: "Materials, energy and fates"
+      requirement: "Keep matched time, materials and scope, verified meters and scales, traceable allocation and physical fate coverage. Distinguish verified absence from unmeasured or unassigned quantities and quantify or describe material uncertainty."
+      evidence: "Meter and weighing logs, stock records, allocation and balance calculations, documented transfers, and recipient or environmental evidence"
+    - id: dq_linkage
+      applies_to: "Native exchange support and linked-model use"
+      requirement: "Verify native identities and properties against actual materials, utility and service before machine-linked reporting. Disclose unresolved identities, material omissions and allocation limitations, and link each burden only once."
+      evidence: "Native flow and property verification, custody account and linked model reconciliation"
+validation_rules:
+  - rule_id: v_eligible
+    applies_to: "Work order, scope and ownership"
+    rule: "Check matched evidence of previously loose wooden beads, their continuing customer title and that of the finished necklace, eligible nonprecious configuration, actual first physical manufacture and separate settled fee. Exclude supplies or jobs without demonstrated eligibility."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-isic4-3212
+      - simple-graces-wood
+      - jewelryassembly-services
+  - rule_id: v_release
+    applies_to: "necklace_manufacturing_service"
+    rule: "Reproduce Q using unique article IDs, documented conformity, signed first unconditional owner or authorized acceptance, actual release and payment linkage. Verify a 1 item service reference with positive Q. Reconcile against the separate physical custody records and exclude duplicates, held and failed pieces from the count."
+    source_ids:
+      - unsd-cpc3-2025
+      - jewelryassembly-services
+      - coaoco-assembly
+  - rule_id: v_quantities
+    applies_to: "Matched accounting"
+    rule: "Recalculate normalized rows using the matched cohort and trace actual bead and part use, materials, energy, releases and stocks. Check utilities once against source totals, distinguish rejected and unused returns from waste and confirm the first verified fate. Material unresolved measurement, attribution or fate makes the result incomplete."
+    source_ids:
+      - ghg-protocol-product-2011
+  - rule_id: v_use
+    applies_to: "Intended dataset use"
+    rule: "Allow interpretation only for the measured gate-to-gate service. Check that the linked necklace model accounts for owner input and loss burdens and workshop burdens once each. Prohibit whole-product comparison or certification claims based only on this service."
+    source_ids:
+      - unsd-cpc3-2025
+      - unsd-cpc3-38997
+      - ghg-protocol-product-2011
+published_dataset_profile:
+  dataset_role: "Gate-to-gate environmental inventory for separately paid first manufacture of a wooden-bead costume necklace under customer title."
+  downstream_use: "Link one eligible service item to the matched physical necklace model using the associated owner-input, custody and fate records."
+  allowed_use: "Matching owner-supply arrangement, new wooden-bead configuration and acceptance gate for the declared workshop and reporting period."
+  excluded_use: "Own-account goods, repair or redesign, separate retail or training, component production, post-gate transport, consumer use, complete necklace life-cycle assessment and product certification."
+  required_metadata: "Job and article IDs, site and period, specification and actual materials, property and unit, continuing title and settled fee, inspection, signed acceptance and actual release evidence, denominator, utility and material coverage and residual fates."
+  required_quality_disclosure: "Site-data coverage, inventory and meter differences, unresolved native identities or quantity gaps, work-in-progress and failed jobs, justified allocations and unknown destinations or treatments."
+  update_trigger: "Material change to the customer-title or fee model, loose-bead intake, nonprecious configuration, production site or method, acceptance gate, or attribution and fate assumptions. Recheck applicability and foreground coverage before reuse."
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, pp. 473 and 485. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Owner-input manufacturing service classification, title to output, and separately paid service."
+  - id: "unsd-isic4-3212"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, ISIC Rev. 4 class 3212. https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/3212"
+    used_for: "Imitation jewellery manufacturing activity context and boundaries with precious jewellery."
+  - id: "unsd-cpc3-38997"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 subclass 38997. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/38997"
+    used_for: "Goods context for physical imitation jewellery."
+  - id: "unsd-hs-711790"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, HS 2012 subheading 711790. https://unstats.un.org/unsd/classifications/Econ/Detail/EN/32/711790"
+    used_for: "Goods context for imitation jewellery with decorative materials other than base metal."
+  - id: "simple-graces-wood"
+    type: "literature"
+    reference: "Simple Graces Jewelry, Custom Beaded Necklace Design Portfolio, Custom Wood Bead Necklace case. https://simplegracesjewelry.com/custom-jewelry/custom-beaded-necklace-design/"
+    used_for: "First-party example of a newly assembled costume necklace from the customer's wooden beads, distinct from the portfolio's restoration cases."
+  - id: "jewelryassembly-services"
+    type: "literature"
+    reference: "JewelryAssembly, Jewelry Assembly According to Your Specifications, process and costs. https://jewelryassembly.com/services/"
+    used_for: "Customer-supplied physical parts, finished assembly, per-piece fee, return arrangements and payment after examination."
+  - id: "coaoco-assembly"
+    type: "literature"
+    reference: "COAOCO, Jewelry Assembly Service for Component-Based Projects. https://coaoco.com/services/jewelry-assembly/"
+    used_for: "Separate part supply, physical necklace assembly, and definition of completed-article acceptance."
+  - id: "pearls-direct-stringing"
+    type: "literature"
+    reference: "Pearls Direct, Pearl & Gemstone Restringing Prices, own-material service and returns. https://pearlsdirect.co.uk/stringing-prices/"
+    used_for: "Corroborates separately priced work from customer loose materials and return, while pearl and repair cases remain outside this route."
+  - id: "ghg-protocol-product-2011"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary, primary activity data, allocation and data quality principles used in the workshop foreground."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f2b89533f4e64228cdfdd72a04224281d3ee772a79b128b72a19759ee58a332a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7068"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7068
+          line: 59
+          column: 1
+        end:
+          offset: 10539
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The workshop takes custody of identified, previously loose, customer-owned finished wooden beads under an eligible fee-based order for one or more newly made necklaces, with documented other parts and ownership. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | A narrower first-manufacture service on another party's physical inputs. The resulting ordinary nonprecious costume necklace remains in the commissioning customer's title. |\n| recursive_input_rule | Assign internal reissues, work in progress and rework to their actual job. Carry measured burden forward once if the job remains open through the reporting cut-off. Existing finished articles cannot enter this route. |\n| upstream_dataset_requirement | Maintain owner material receipts and physical output as custody accounts, link actual operator supplies to their upstream datasets, and represent the matching owner-supplied input burdens and losses once in the complete necklace model. Place matched waste treatment once in the linked models. |\n| disclosure | Declare workshop, period, material specification, chain of title and custody, service charge and actual gate, attributable supply and workload coverage, actual checks and corrective work, and first verified physical fates or unresolved quantities. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_eligible_intake | necklace_manufacture | Match the signed work order and distinct fee line to actual receipts of the owner's loose finished wooden beads and the other parts. Establish previously loose intake, actual component supply and title and the customer's continuing title to the resulting necklace. Include attributable receiving, checking, staging and handling. Exclude ambiguous title, missing separate fee and otherwise ineligible intake. | unsd-cpc3-2025, simple-graces-wood, jewelryassembly-services |\n| b_work_and_gate | necklace_manufacture | Include physical first assembly, documented actual workshop use, agreed completed-piece checks and attributable pre-release corrective work. Close inspection holds and require signed first unconditional acceptance and actual release to the owner or authorized recipient. A parcel prepared for dispatch, a provisional check or a design approval cannot establish the completed gate. | simple-graces-wood, jewelryassembly-services, coaoco-assembly |\n| b_gate_limits | necklace_manufacture | Keep upstream part and bead production, inbound and outbound transit outside the workshop gate, customer use and necklace end-of-life outside the fee-service foreground. Record materials and in-boundary packing actually used and the separately observable first handoff. Use later confirmation of settlement to verify the original gate against the same job. | unsd-cpc3-2025, jewelryassembly-services, pearls-direct-stringing, ghg-protocol-product-2011 |\n| b_fates | necklace_manufacture | Keep usable returns, open and closing stocks, rejected pieces, documented reuse, generated waste and measured direct releases in distinct accounts. Trace physical custody and the first verified recipient or release. Include attributable workshop waste handling, and assign documented treatment once across linked models. Report unknown status, destination or treatment as incomplete coverage. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 82
+          text: "# Fee-based manufacture of new costume necklaces from customer-owned wooden beads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7068
+              line: 59
+              column: 1
+            end:
+              offset: 7089
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21802"
+      family: "allocation"
+      span:
+        start:
+          offset: 21802
+          line: 283
+          column: 1
+        end:
+          offset: 23568
+          line: 291
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Direct and shared resources | Assign directly measured materials, supplies and electricity to the actual job. Prefer subdivision of shared meters and activities. Assign only the supported share of the measured remainder using a physical driver, such as measured load and occupied bench time for the same interval. Reconcile assigned, unrelated and unassigned quantities to the total. Document the driver, uncertainty and sensitivity to material alternative allocations. | ghg-protocol-product-2011 |\n| a_title | Service, custody transfers and waste | Assign attributable conversion burdens to the paid service. Record the customer-owned article and usable material returns as physical custody transfers without co-product allocation or assumed substitution credits. Retain actual treatment burdens once and document the disposition. If a job produces a separately marketed output, subdivide that operation and assess any remaining joint burdens separately from this service dataset. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_rework | Accepted jobs, failures and work in progress | Assign all attributable attempts and pre-release checks to the original job. Assign irrecoverable losses to an eligible job or to a documented homogeneous shared loss pool with a causal driver. Track still-open work and carry its actual burdens once to later release or other documented fate. Keep unrelated, cancelled or unattributable burdens in a separate account and disclose material omissions. Neither a failed attempt nor an unusable necklace adds to the service count. | jewelryassembly-services, coaoco-assembly, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 82
+          text: "# Fee-based manufacture of new costume necklaces from customer-owned wooden beads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21802
+              line: 283
+              column: 1
+            end:
+              offset: 21842
+              line: 283
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32220"
+      family: "validation"
+      span:
+        start:
+          offset: 32220
+          line: 320
+          column: 1
+        end:
+          offset: 33930
+          line: 329
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligible | Work order, scope and ownership | Check matched evidence of previously loose wooden beads, their continuing customer title and that of the finished necklace, eligible nonprecious configuration, actual first physical manufacture and separate settled fee. Exclude supplies or jobs without demonstrated eligibility. | unsd-cpc3-2025, unsd-isic4-3212, simple-graces-wood, jewelryassembly-services |\n| v_release | necklace_manufacturing_service | Reproduce Q using unique article IDs, documented conformity, signed first unconditional owner or authorized acceptance, actual release and payment linkage. Verify a 1 item service reference with positive Q. Reconcile against the separate physical custody records and exclude duplicates, held and failed pieces from the count. | unsd-cpc3-2025, jewelryassembly-services, coaoco-assembly |\n| v_quantities | Matched accounting | Recalculate normalized rows using the matched cohort and trace actual bead and part use, materials, energy, releases and stocks. Check utilities once against source totals, distinguish rejected and unused returns from waste and confirm the first verified fate. Material unresolved measurement, attribution or fate makes the result incomplete. | ghg-protocol-product-2011 |\n| v_use | Intended dataset use | Allow interpretation only for the measured gate-to-gate service. Check that the linked necklace model accounts for owner input and loss burdens and workshop burdens once each. Prohibit whole-product comparison or certification claims based only on this service. | unsd-cpc3-2025, unsd-cpc3-38997, ghg-protocol-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 252
+              line: 9
+              column: 1
+            end:
+              offset: 333
+              line: 9
+              column: 82
+          text: "# Fee-based manufacture of new costume necklaces from customer-owned wooden beads"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32220
+              line: 320
+              column: 1
+            end:
+              offset: 32242
+              line: 320
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_eligible_intake"
+      identity_kind: "explicit"
+      unit_id: "normative_7068"
+      source_span:
+        start:
+          offset: 8561
+          line: 74
+          column: 1
+        end:
+          offset: 9078
+          line: 74
+          column: 518
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_work_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7068"
+      source_span:
+        start:
+          offset: 9079
+          line: 75
+          column: 1
+        end:
+          offset: 9568
+          line: 75
+          column: 490
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_gate_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_7068"
+      source_span:
+        start:
+          offset: 9569
+          line: 76
+          column: 1
+        end:
+          offset: 10063
+          line: 76
+          column: 495
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7068"
+      source_span:
+        start:
+          offset: 10064
+          line: 77
+          column: 1
+        end:
+          offset: 10537
+          line: 77
+          column: 474
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_21802"
+      source_span:
+        start:
+          offset: 21915
+          line: 287
+          column: 1
+        end:
+          offset: 22427
+          line: 287
+          column: 513
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_title"
+      identity_kind: "explicit"
+      unit_id: "normative_21802"
+      source_span:
+        start:
+          offset: 22428
+          line: 288
+          column: 1
+        end:
+          offset: 22956
+          line: 288
+          column: 529
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_rework"
+      identity_kind: "explicit"
+      unit_id: "normative_21802"
+      source_span:
+        start:
+          offset: 22957
+          line: 289
+          column: 1
+        end:
+          offset: 23566
+          line: 289
+          column: 610
+    - pointer: "/validation_rules/0"
+      rule_id: "v_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_32220"
+      source_span:
+        start:
+          offset: 32315
+          line: 324
+          column: 1
+        end:
+          offset: 32724
+          line: 324
+          column: 410
+    - pointer: "/validation_rules/1"
+      rule_id: "v_release"
+      identity_kind: "explicit"
+      unit_id: "normative_32220"
+      source_span:
+        start:
+          offset: 32725
+          line: 325
+          column: 1
+        end:
+          offset: 33159
+          line: 325
+          column: 435
+    - pointer: "/validation_rules/2"
+      rule_id: "v_quantities"
+      identity_kind: "explicit"
+      unit_id: "normative_32220"
+      source_span:
+        start:
+          offset: 33160
+          line: 326
+          column: 1
+        end:
+          offset: 33570
+          line: 326
+          column: 411
+    - pointer: "/validation_rules/3"
+      rule_id: "v_use"
+      identity_kind: "explicit"
+      unit_id: "normative_32220"
+      source_span:
+        start:
+          offset: 33571
+          line: 327
+          column: 1
+        end:
+          offset: 33928
+          line: 327
+          column: 358
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7068"
+      source_span:
+        start:
+          offset: 7068
+          line: 59
+          column: 1
+        end:
+          offset: 7089
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7068"
+      source_span:
+        start:
+          offset: 7117
+          line: 63
+          column: 1
+        end:
+          offset: 8488
+          line: 70
+          column: 265
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21802"
+      source_span:
+        start:
+          offset: 21802
+          line: 283
+          column: 1
+        end:
+          offset: 21842
+          line: 283
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32220"
+      source_span:
+        start:
+          offset: 32220
+          line: 320
+          column: 1
+        end:
+          offset: 32242
+          line: 320
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f2b89533f4e64228cdfdd72a04224281d3ee772a79b128b72a19759ee58a332a"
+  generated_content_sha256: "sha256:dada43918d78e8f5a19c09394326df66d06abb32eeba88d7b83079896e4d3843"

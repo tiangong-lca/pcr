@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.pharmaceutical-product-manufacturing-services
 title:
-  en-US: "Pharmaceutical product manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Fee-based direct compression of customer-owned acetaminophen tablets"
+  zh-CN: "客户所有的对乙酰氨基酚片剂直接压片加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,108 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88430"
     title: "Pharmaceutical product manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  classification_scope: "CPC 3.0 88430 narrower subset for paid direct compression of a customer-owned acetaminophen granulate into one presentation of nonsterile, uncoated, single-active-ingredient immediate-release bulk tablets, with continuous customer title through the first accepted factory release. The canonical mapping governs acceptance and the decision reference."
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Verify a dedicated fee manufacturing service flow compatible with the retained native Mass property and kg unit. Keep the physical finished tablets distinct from the service."
+  unresolved_quantity_evidence:
+    - "Obtain a qualifying paid order's material grade and batch route evidence, uncoated bulk acceptance with distinct fee and continuous customer title, and positive reconciled tare-free tablet mass. FDA's inspected lot is process evidence only."
+    - "principal_solid_in, principal_solid_return_out and accepted_tablet_transfer_out: collect compatible grade- and lot-specific receipt, opening and closing stock, returns, charge and carryover, attributable pre-issue losses, accepted mass and dry-solids reconciliation across released cohorts. No transferable mass, yield or loss range is established."
+    - "povidone_in, pregelatinized_maize_starch_in, stearic_acid_in, croscarmellose_sodium_in and sodium_starch_glycolate_in: collect lot-specific opening and closing balances, receipts, net issues, separately attributable pre-issue losses and first dispositions, with evidence of who supplies each material. Ingredient labels establish possible identities only."
+    - "grid_electricity_in, mains_water_in, purchased_purified_water_in and proklenz_one_in: obtain matched meter, incoming purified water, attributed rinse and concentrate use records, matched cleaner stock reconciliation and supply evidence, with denominators for shared supply if applicable. No transferable site usage range is established."
+    - "fibre_drum_in, ldpe_liner_in and paper_label_in: collect actual component specifications, measured unit tare, receipts, stock balances, attributable use and loss, supplier or owner, and verified reuse data per accepted bulk cohort."
+    - "intact_tablet_waste_out, broken_tablet_waste_out, discarded_granulate_out, captured_tableting_dust_out, wastewater_to_treatment_out, fibre_drum_waste_out, ldpe_liner_waste_out and paper_label_waste_out: obtain distinct weighed or metered fate-specific records and actual treatment confirmation. No transferable waste fraction or volume range is established."
+    - "acetaminophen_air_out and acetaminophen_water_out: obtain compartment-specific monitoring, detection limits, paired flow and concentration or attributable measured analyte mass, pathway and cohort linkage. No transfer fraction or emission range is established."
+  unresolved_inventory_flow_candidates:
+    - row_id: principal_solid_in
+      candidate: "Acetaminophen direct-compression granulate"
+      rejection_reason: "Verify one native physical granulate flow for the declared grade and supplier item. Match incoming and unused return stock identities."
+    - row_id: povidone_in
+      candidate: "Povidone"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: pregelatinized_maize_starch_in
+      candidate: "Pregelatinized maize starch"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: stearic_acid_in
+      candidate: "Stearic acid"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: croscarmellose_sodium_in
+      candidate: "Croscarmellose sodium"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: sodium_starch_glycolate_in
+      candidate: "Sodium starch glycolate"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: mains_water_in
+      candidate: "Mains water"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: purchased_purified_water_in
+      candidate: "Purified water"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: proklenz_one_in
+      candidate: "ProKlenz ONE alkaline cleaner concentrate"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: fibre_drum_in
+      candidate: "Fibreboard drum"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: ldpe_liner_in
+      candidate: "Low-density polyethylene drum liner"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: paper_label_in
+      candidate: "Paper lot-identification label"
+      rejection_reason: "Verify the native product identity against the declared supply and actual site stock specification."
+    - row_id: accepted_service_out
+      candidate: "Fee manufacturing service for accepted uncoated immediate-release acetaminophen tablets"
+      rejection_reason: "Verify the native dedicated service flow compatible with the kg mass reference and first accepted bulk release."
+    - row_id: accepted_tablet_transfer_out
+      candidate: "Uncoated immediate-release acetaminophen tablet"
+      rejection_reason: "Verify the native product flow against the physical stock or accepted presentation."
+    - row_id: principal_solid_return_out
+      candidate: "Acetaminophen direct-compression granulate"
+      rejection_reason: "Verify one native physical granulate flow for the declared grade and supplier item. Match incoming and unused return stock identities."
+    - row_id: intact_tablet_waste_out
+      candidate: "Discarded uncoated acetaminophen tablet"
+      rejection_reason: "Verify the native waste identity and keep independently evidenced fate with the measured stream."
+    - row_id: broken_tablet_waste_out
+      candidate: "Discarded acetaminophen tablet fragments"
+      rejection_reason: "Verify the native waste identity and keep independently evidenced fate with the measured stream."
+    - row_id: discarded_granulate_out
+      candidate: "Discarded acetaminophen direct-compression granulate"
+      rejection_reason: "Verify the native waste identity and keep independently evidenced fate with the measured stream."
+    - row_id: captured_tableting_dust_out
+      candidate: "Captured acetaminophen tableting dust"
+      rejection_reason: "Verify the native waste identity and keep independently evidenced fate with the measured stream."
+    - row_id: wastewater_to_treatment_out
+      candidate: "Acetaminophen tablet equipment wash wastewater"
+      rejection_reason: "Verify the native waste identity and keep independently evidenced fate with the measured stream."
+    - row_id: fibre_drum_waste_out
+      candidate: "Waste fibreboard drum"
+      rejection_reason: "Verify the native waste identity and keep independently evidenced fate with the measured stream."
+    - row_id: ldpe_liner_waste_out
+      candidate: "Waste low-density polyethylene drum liner"
+      rejection_reason: "Verify the native waste identity and keep independently evidenced fate with the measured stream."
+    - row_id: paper_label_waste_out
+      candidate: "Waste paper lot-identification label"
+      rejection_reason: "Verify the native waste identity and keep independently evidenced fate with the measured stream."
+    - row_id: acetaminophen_air_out
+      candidate: "Acetaminophen"
+      rejection_reason: "Verify the native acetaminophen elementary flow for the stated compartment and document the actual release pathway. Compartment: air."
+    - row_id: acetaminophen_water_out
+      candidate: "Acetaminophen"
+      rejection_reason: "Verify the native acetaminophen elementary flow for the stated compartment and document the actual release pathway. Compartment: fresh water."

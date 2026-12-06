@@ -1,0 +1,39 @@
+---
+title: CPC 3.0 services mapping review batch-057
+docType: report
+scope: repo
+status: current
+authoritative: false
+owner: tiangong-lca-pcr
+language: zh-CN
+---
+
+# CPC 3.0 服务映射审阅 batch-057
+
+本批确认下列限定服务范围与各自分类代码的对应关系。方法和翻译状态以 manifest 为准。
+
+[逐项审阅、作者提交和文件 SHA-256](batch-057.json) · [冻结清单](frozen-targets.json)
+
+## CPC 88909
+
+映射关系为 `narrower`。 Frozen UNSD CPC 3.0 notes PDF pp.473 and 485 apply fee and customer ownership of both principal input and manufactured output to the residual service 88909. CPC 3.0 goods 38922 distinguish a new separately finished umbrella-specific part from the 38921 complete parasol. UNSD CPC 2.1 crosswalks bind both 38922 and 88909 to ISIC4 3290 as contextual continuity. I inspected actual Treasure Garden catalogue source, retained as controller/sources/treasure-garden-ex2021.pdf with SHA-256 53d9f1e7996ceeeaebedb8ddb0b9c87727cc4ccbb97aca4f94b5d0b177afefa6. Exact PDF p.84, printed p.81, pairs independently orderable C809 canopy-only parts for UCP409 with a C/COMO owner-material price separate from frame prices. PDF p.141, printed p.138, provides purchase-order-matched owner material, acceptance and unused fabric return. https://imgdataserver.com/site/docs/EX/EX2021.pdf#page=84 . I independently checked Plia FAQ and the complete-parasol offer. Those corroborate detached cover and owner material options but a bundled new parasol sale does not establish any eligible fee. A separately finished, accepted new parasol part from purchaser-owned principal material is a narrower case, not generic manufactured textile, a restored/restitched old canopy, a separate attachment or installation, or full parasol production.
+
+One completed service per distinct newly cut and sewn detached canopy at its first joint inspection and release. The finished canopy as kg of physical custody remains separate from the service item. Actual order must show separately identifiable conversion charge and retained owner title to both the unused received woven lot and finished canopy through release. Reconcile consistent cloth condition, tare, opening/closing WIP, embedded cloth, unused/un-cut and usable-cut returns, discarded offcuts and rejected canopy separately. Re-cuts and rework and completed failures stay with attributable closed order/cohort activity, do not increase the denominator. Count one physical accepted ID, require positive N for normalization, and use nonoverlapping meter assignments; direct masses or jointly measured lot-specific area density only. Track real treatment and disclosure where unavailable. No implied default loads, waste, or allocation credit.
+
+Public commercial sources establish an actual canopy-specific customer-material commercial option, not a particular executed qualifying fee, continued legal title or measured flow, usage or residue data. Each study must supply those independent case documents. Mapping acceptance only for the narrower candidate methodology. Scientific approval, translation verification, native dataset qualification and publication are independent and are not claimed.
+
+## CPC 88531
+
+映射关系为 `narrower`。 UNSD frozen CPC 3.0 pp.180, 473 and 479, official ISIC4 2310 and the 37113 unworked float sheet to 37114 newly edge-worked flat glass goods distinction, establish the subject and applicable 88531 service division. Complete new unframed rectangular clear uncoated monolithic annealed pane from customer-owned unworked glass qualifies narrowly when contractor performs both straight cutting and matte flat-edge grinding for a separate fee and returns the processed article under continued customer ownership. Exclude optics (ISIC4 2670), primary flotation, other edge finishes, optical or advanced conversion, mixed scopes, restoration and separate 54710 building glazing. Independently reviewed https://waveglass.ca/pricing with separate customer-supplied straight cut and flat grind terms including charge on failed cutting and https://krysztal-szczecinek.pl/en/offer/glass-processing/ clearly states in-house customer-material cutting and grinding and confirms matte vs polished finishes. Offers evidence a real eligible service form only. Risk of breakage terms alone cannot establish ownership or an accepted closed job.
+
+One square metre of net single measured plane face of the first conforming bare pane release, computed from matched as-released width and length. Cohort holds drawing revision, one thickness, same four-edge finish, site and first disposition. Separately weighed kg for custody and dry glass composition; no default density or double-faced convention. Reconcile previous stock, received, ending stock, unused returns, passed panes, discarded offcuts and rejects, captured wet and dry solids and documented export/discharge glass separately. Source wet sludge mass is not dry glass closure. Conditional external water balance excludes internal recycle on both sides, includes supported losses and separate recipient/measurement basis, leaves unexplained differences unresolved. Actual shared and measured energy disjoint. Count failures and rework once in attributed workload, require positive qualifying single-face release area, no unjustified scrap credit or site defaults.
+
+Public offers do not document a single executed qualifying order, actual conversion amounts, yield, matched area throughput or discharge of the claimed site. Quantitative ranges unavailable and case evidence mandatory. Candidate and aligned Chinese status only. Native area service UUID, scientific approval and publication are separate.
+
+## CPC 88764
+
+映射关系为 `narrower`。 Current frozen UNSD CPC 3.0 explanatory notes pp.473, 481, 483 and official https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2814 identify fees, third-party ownership of both principal input and output and work that creates an identified finished gear. Contextual 433 goods family is not asserted as a complete gearset code for the individual spur gear. Independently verified https://forestcitygear.com/cut-teeth-only/ with customer blanks, exact specialized inspection and repeated quoted named customer production; https://forestcitygear.com/forest-city-gear-breaks-ground-on-new-warehouse/ documents actual separately handled in-process jobs and signed-order shipment histories generally; https://commercialgear.com/products/spur-gears/ distinguishes manufacturing on actual client-supplied finished blanks from complete producer-stock manufacture and verifies ordinary stationary machine and equipment use. Evidence supports a narrow completed article, whereas inspection alone, incomplete stage, general machining 88732, repair, finished own-account sale or noncivil/transport applications do not meet this scope. No named customer on the commercial pages is asserted to be the precise qualifying cohort.
+
+Retrospective workshop environmental accounting only. Count the first signed conforming unique finished civilian stationary spur gear once and segregate physical owner custody in mass. Match site, actual paid service, carbon steel route state, item or linked release cohort, accepted and rejected pieces and rework. Steel balance uses net, dry mutually exclusive separate stock, accepted and returned/failed/discarded material and chips; preserve actual liquid carryover, no scrap credit by default. Independent actual order-specific support, equipment electricity and distribution weights, charge no upstream blank twice, and leave unresolved direct release coverage explicit. No geometry parameters, process settings, instructions or military applications included.
+
+Contemporaneous commercial witnesses do not substitute for study title and fee terms, actual signed first acceptance or plant operating records. Native service identity and verified quantitative ranges remain open. Mapping acceptance is limited to the candidate and does not imply study qualification, scientific approval or publication.

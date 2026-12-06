@@ -1,10 +1,1049 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88181"
-  title: "Distilled alcoholic beverage manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.distilled-alcoholic-beverage-manufacturing-services"
+  classification_refs: "CPC 3.0 88181, Distilled alcoholic beverage manufacturing services, narrower. UNSD explanatory notes pp. 473 and 475."
+  covered_products: "Separately paid fixed-site conversion of customer-owned fully fermented apple cider into customer-owned first accepted bulk apple spirit."
+  excluded_products: "Customer- or processor-operated cider making and fermentation, other feedstocks, industrial ethyl alcohol, use of purchased neutral spirit, processor-owned goods sales, equipment hire, standalone flavoring, packaging and labeling, and downstream maturation."
+  representative_product: "Commercial distillation service measured at the first accepted bulk apple spirit release."
+  production_route: "Documented custody of fully fermented apple cider through evidenced conventional conversion and first signed bulk release at a fixed premises."
+  market_state: "Completed service measured against the customer's accepted unmatured, unpackaged bulk liquid. Record actual release identity and strength."
+functional_unit:
+  what: "Paid contract conversion of customer-owned fully fermented apple cider."
+  how_much: "1 kg net accepted bulk apple spirit at first release."
+  how_well: "The identified bulk lot meets the agreed acceptance criteria and has a measured alcoholic strength on a stated basis."
+  how_long_or_cycle: "From accepted cider receipt to first documented bulk acceptance at the same fixed premises."
+  reference_flow_link: "completed_apple_distilling_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_title_fee
+      applies_to: "eligible jobs"
+      rule: "Require contemporaneous evidence of fixed site, authorized commercial activity, a separately identifiable fee, and the customer's continuing title to the cider and output through first bulk acceptance. Check the executed agreement against work order, payment or invoice, custody and release records. Scope review is required when any evidence is unresolved."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - wharf-contract-distilling
+        - french-customs-custody-dsa
+        - cazottes-distillation-services
+    - rule_id: boundary_receipt_release
+      applies_to: "service activities"
+      rule: "Include covered receipt, actual distillery conversion, internal movements, first bulk release, and attributable associated utilities, cleaning, rework and management of service residuals within the boundary. Document the first signed acceptance and availability to the customer. Exclude post-gate storage, maturation, packaging, outbound freight, sale and consumer use."
+      source_ids:
+        - unsd-isic4-1101
+        - cidrerie-mette-outsourced-conversion
+        - yahara-bay-contract-production
+        - ec-jrc-food-drink-milk-bref-2019
+    - rule_id: boundary_waste_water
+      applies_to: "waste and releases"
+      rule: "Distinguish internal recirculation, separate controlled treatment, sewer transfer, hauled waste and final environmental releases. Link each treatment and transport once where included. Use a technosphere transfer for wastewater sent to treatment. Record discharged constituents as elementary emissions only at the documented environmental outlet. Keep unrelated drains and water supplies outside the route or identify the attributable fraction and uncertainty."
+      source_ids:
+        - ec-jrc-food-drink-milk-bref-2019
+    - rule_id: boundary_upstream
+      applies_to: "linked product studies"
+      rule: "Keep apple growing, cider making and freight before receipt in separate linked processes. Record cider and accepted spirit as physical custody flows independent of the service reference. Carry the cider and conversion burdens once each when linking to a product study."
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+        - ghg-protocol-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "Receipt of an identified customer-owned lot of already fully fermented apple cider into custody at the fixed distillery."
+  starting_condition_role: "Customer-owned physical input supplied for fee-based conversion."
+  product_classification_scope: "Narrow subset of CPC 3.0 88181 for a completed commercial service through first accepted bulk release."
+  recursive_input_rule: "Keep in-job liquid moves and rework in the batch genealogy. Preserve burdens for traceable opening work in progress once. Bought-in or previously released spirit cannot replace the covered receipt."
+  upstream_dataset_requirement: "Account for cider mass in the custody ledger. Connect energy, water, consumables and residual treatment to their observed supplies or destinations. In a wider product model, connect cider production and inbound freight separately once and disclose gaps."
+  disclosure: "Declare site, study interval, original title and fee evidence, covered and excluded work, released specification and strength basis, mass and stock evidence, measured resource use, residual fates and missing links."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract apple cider distillation service at first accepted bulk release"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "fixed site and study interval"
+    - "commissioning job and receipt-to-release lot IDs"
+    - "verified customer title to cider and spirit"
+    - "separate conversion fee evidence"
+    - "fully fermented apple cider input"
+    - "first accepted bulk release event and product specification"
+    - "accepted net mass and measurement basis"
+    - "measured alcoholic strength with method"
+    - unit
+    - "and reference temperature when volume-based"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use traceable net liquid mass from the first accepted lot, with vessel and tare excluded. If direct net weighing is unavailable, derive mass only from documented liquid volume multiplied by matched lot density at the same measured temperature or verified common reference temperature. Keep all original readings, units, conditions and conversion evidence."
+  - id: strength_qualifier
+    applies_to: "first acceptance"
+    required_property_ref:
+      name: "Alcoholic strength as measured"
+      uuid: ""
+    required_unit: "documented mass fraction or volume fraction"
+    rule: "Preserve the lot's reported strength, method and basis. Report the reference temperature for volume-based strength. Use the agreed strength specification to define comparable cohorts. Neither pure-alcohol mass nor a volume standardized to an assumed strength substitutes for accepted liquid mass."
+  - id: matched_release_basis
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Mass of the same accepted bulk release cohort"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use the same boundary, site, release specification, lot population and cutoff in numerator and denominator. Carry opening and closing work in progress explicitly."
+process_map:
+  - id: toll_apple_distillation
+    name: "Contract apple cider distillation through first bulk acceptance"
+    inclusion: "required"
+    inclusion_condition: "Verified title, fee and lot-specific fixed-site receipt and first bulk acceptance"
+    role: "One gate-to-gate service process with separately traceable resource, stock and physical custody records"
+    quantitative_reference: "completed_apple_distilling_service"
+process_inventory:
+  - id: toll_apple_distillation
+    label: "Contract apple cider distillation through first bulk acceptance"
+    inputs:
+      product:
+        - row_id: cider_in
+          role: "Fully fermented apple cider"
+          name: "Fully fermented apple cider"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the accepted customer's net liquid mass at receipt. Link the cider identity, completed fermentation declaration, title and receipt record to the same job."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+                - cidrerie-mette-outsourced-conversion
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include grid-metered electricity attributable to the job, including associated transfers, cooling and cleaning where served. Reconcile direct and shared records to the site total."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-drink-milk-bref-2019
+            ranges: []
+        - row_id: pipeline_natural_gas_in
+          role: "Pipeline natural gas"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Record the attributable metered in-boundary gas supply as gas actually fired plus documented attributable unburned supply losses once at the supply interface. Reconcile out-of-cohort use, unused stock or transfer and meter-to-equipment quantities. Retain actual fuel origin, volume conditions and heating-value basis. Use a supply-only background link for separately modeled on-site exhaust and loss. Reconcile any purchased-heat or broader dataset's included stages before modeling additional flows. Attribute only the actual on-site still or service-heat equipment serving the covered distillation."
+          amount:
+            expression: "Attributable documented supply energy (MJ) divided by matched first accepted net bulk apple spirit mass (kg)."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-drink-milk-bref-2019
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: municipal_potable_water_in
+          role: "Municipal potable water"
+          name: "Municipal potable water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include externally supplied municipal potable water attributable to the covered work where used. Track internal recirculation separately from external withdrawals."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-drink-milk-bref-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_apple_distilling_service
+          role: "Contract apple cider distillation service at first accepted bulk release"
+          name: "Contract apple cider distillation service at first accepted bulk release"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Represent completion of the paid conversion using the net mass of the corresponding accepted bulk liquid as its measure. The separate custody record is a physical material account."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+            ranges: []
+        - row_id: accepted_apple_spirit_out
+          role: "First accepted bulk apple spirit"
+          name: "First accepted bulk apple spirit"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the customer-owned material at gate as a custody output. Link the same measured release event used for the service reference and map it once in any linked model."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-0-explanatory-notes-2025
+                - french-customs-custody-dsa
+            ranges: []
+        - row_id: returned_apple_spirit_out
+          role: "Returned off-specification bulk apple spirit"
+          name: "Returned off-specification bulk apple spirit"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately recorded non-waste return to the owner that never met this acceptance gate. Keep it outside the denominator."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - cazottes-distillation-services
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: recovered_apple_stillage_out
+          role: "Accepted liquid apple stillage"
+          name: "Accepted liquid apple stillage"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separate lot demonstrably received as a useful material meeting the receiver's specification. Retain its actual quantity, status, recipient and use."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-drink-milk-bref-2019
+                - ghg-protocol-product-standard-2011
+            ranges: []
+      waste:
+        - row_id: discarded_apple_stillage_out
+          role: "Discarded liquid apple stillage"
+          name: "Discarded liquid apple stillage"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately collected stillage sent to evidenced waste management. If it instead enters the measured wastewater stream, identify it in the ledger and count it only at the final technosphere transfer."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-drink-milk-bref-2019
+            ranges: []
+        - row_id: discarded_apple_spirit_out
+          role: "Discarded off-specification bulk apple spirit"
+          name: "Discarded off-specification bulk apple spirit"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately managed rejected spirit classified as waste at the observed site. If part of another measured outgoing waste stream, use the combined transfer only and retain the original fate record."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-drink-milk-bref-2019
+            ranges: []
+        - row_id: process_wastewater_out
+          role: "Apple distillery process wastewater to treatment"
+          name: "Apple distillery process wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record the actual wastewater transfer to separately represented treatment. Preserve the source streams, measured volume, treatment destination and contributing loads where available."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-drink-milk-bref-2019
+            ranges: []
+      elementary:
+        - row_id: ethanol_air
+          role: "Ethanol to air"
+          name: "Ethanol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include only released ethanol attributable to activity within the gate, based on evidenced constituent-specific mass and outlet. Aggregate volatile measurements and an unexplained balance difference do not establish ethanol mass."
+          amount:
+            expression: "Attributable measured amount or amount derived from records for the matched cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ec-jrc-food-drink-milk-bref-2019
+            ranges: []
+        - row_id: fossil_co2_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately."
+          amount:
+            expression: "Attributable fossil combustion CO₂ mass (kg) divided by matched first accepted net bulk apple spirit mass (kg)."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_biogenic_co2_air
+          role: "Biogenic combustion carbon dioxide to air"
+          name: "Biogenic combustion carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_ch4_air
+          role: "Combustion methane to air"
+          name: "Combustion methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_n2o_air
+          role: "Combustion nitrous oxide to air"
+          name: "Combustion nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_co_air
+          role: "Combustion carbon monoxide to air"
+          name: "Combustion carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_nox_air
+          role: "Combustion nitrogen oxides as NO₂ to air"
+          name: "Combustion nitrogen oxides as NO₂ to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_unburned_ch4_air
+          role: "Unburned gas methane to air"
+          name: "Unburned gas methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_custody_service
+    applies_to: "service and custody records"
+    rule: "The reference service and the customer's accepted liquid describe the same conversion. Retain both in the ledger without creating a second functional output for allocation. A service fee demonstrates a transaction and cannot serve as the value of the customer's spirit."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocation_shared_resources
+    applies_to: "shared equipment and site services"
+    rule: "Subdivide and assign measured resources to jobs first. For residual shared loads use a demonstrable physical driver matched to the load, such as attributable metered energy for common heat. Reconcile shares to the same source total and evidence window. Document limitations and sensitivity. Where a material share cannot be attributed, retain an unresolved share for review."
+    source_ids:
+      - ec-jrc-food-drink-milk-bref-2019
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocation_rework_and_waste
+    applies_to: "rejects, internal recovery and waste"
+    rule: "Charge in-scope rework, rejected work, net losses and the associated treatment burden once to the related job or documented comparable cohort. Track internally recovered material only as stock or an internal transfer. Keep rejected, returned, unreleased and discarded mass outside accepted mass. Waste treatment is a burden."
+    source_ids:
+      - ec-jrc-food-drink-milk-bref-2019
+      - ghg-protocol-product-standard-2011
+  - rule_id: allocation_coproduct
+    applies_to: "documented useful residual"
+    rule: "Require a separate receiver acceptance record, specification, actual quantity and evidenced use before recognizing a useful co-product. Apply subdivision first and justify any remaining allocation using a relevant physical relationship. If none is defensible, document a justified alternative, its data and sensitivity before using it. Maintain the customer's liquid and any other useful output as distinguishable flows. An unresolved or waste fate supports no recovery credit."
+    source_ids:
+      - ec-jrc-food-drink-milk-bref-2019
+      - ghg-protocol-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job_title_gate
+      process_id: "toll_apple_distillation"
+      flow_role: "Eligibility and release events"
+      record_type: "Commercial and custody ledger"
+      raw_fields: "Job, provider, site, authorization evidence, cider origin and state, title terms, conversion fee, lot links, specification, signatures, timestamps"
+      collection_method: "Reconcile executed contract and invoice or payment with receipt, signed release and customer acceptance records"
+      unit: "Record IDs and timestamps"
+      frequency: "Each job, receipt and release"
+      temporal_coverage: "Accepted receipt through first bulk acceptance"
+      site_scope: "Named fixed premises and linked custody parties"
+      aggregation_rule: "Match each released lot to eligible receipts by genealogy and de-duplicate release events"
+      quality_evidence: "Title clauses, segregated fee evidence, job order, status records and signed gate acceptance"
+    - protocol_id: cp_bulk_mass
+      process_id: "toll_apple_distillation"
+      flow_role: "Reference liquid and custody quantities"
+      record_type: "Weighing, stock and release records"
+      raw_fields: "Receipt and release IDs, liquid mass or gross and tare, instrument and calibration, density and volume with temperatures if used, strength result and method, stock and movements"
+      collection_method: "Read calibrated weighing records or verify matched volume and density conversion. Link original readings and retain strength report for same lot."
+      unit: "kg with original measurement and strength units"
+      frequency: "Every receipt, release and inventory cutoff"
+      temporal_coverage: "All covered lots, plus traceable opening and closing stock"
+      site_scope: "Receipt and bulk release points within named premises"
+      aggregation_rule: "Sum net kg of unique first accepted bulk lots in the cohort only"
+      quality_evidence: "Tare or validated conversion, calibration record, dated strength test and lot genealogy"
+    - protocol_id: cp_resources
+      process_id: "toll_apple_distillation"
+      flow_role: "Utilities and materials"
+      record_type: "Meter, supplier and stock records"
+      raw_fields: "Job, resource identity, time, meter values and units, supplier basis, quantity, physical driver for shared totals, observed emissions and evidentiary basis"
+      collection_method: "Reconcile readings, supply and actual consumption records against work periods and site totals. Document each material or emission separately."
+      unit: "kWh, MJ, m3 or kg as recorded"
+      frequency: "Per job or bounded meter interval with recorded reconciliation"
+      temporal_coverage: "Work tied to matched releases, including relevant work in progress and rework"
+      site_scope: "Covered areas and shared meters serving the named premises"
+      aggregation_rule: "Assign direct and shared use to matched jobs, sum by atomic exchange, divide by accepted kg"
+      quality_evidence: "Source records, timestamps, calibration and shared resource reconciliation"
+    - protocol_id: cp_stationary_gas
+      process_id: "toll_apple_distillation"
+      flow_role: "Stationary gas supply, firing and distinct outlet or loss"
+      record_type: "Meter and burner log, supplier and stack or incident records"
+      raw_fields: "Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage"
+      collection_method: "Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence."
+      unit: "MJ on declared basis or standard m3, kg emitted"
+      frequency: "Per firing, meter interval, test or incident"
+      temporal_coverage: "Covered lot and all loads sharing the same period"
+      site_scope: "Actual in-boundary gas use and verified air release points"
+      aggregation_rule: "Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply."
+      quality_evidence: "Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence"
+    - protocol_id: cp_residual_fates
+      process_id: "toll_apple_distillation"
+      flow_role: "Rework, residuals and wastewater"
+      record_type: "Lot movement, effluent and destination records"
+      raw_fields: "Parent lot, net quantity, state, transfer ID, destination, treatment, receiver acceptance, environmental compartment and constituent measurement where available"
+      collection_method: "Reconcile the batch and waste ledgers with stock records, transfer tickets, recipient evidence and actual outlet monitoring"
+      unit: "kg or m3 with constituent data where available"
+      frequency: "Each movement and discharge or documented measurement interval"
+      temporal_coverage: "Cohort-specific stock and attributable fates including delayed treatment records"
+      site_scope: "Named premises and identified treatment or recovery destination"
+      aggregation_rule: "Count final outgoing exchanges once. Carry internal transfers in genealogy and assign only their incremental service resources."
+      quality_evidence: "Recipient tickets, acceptance or treatment proof, destination and discharge measurements"
+  calculation_rules:
+    - id: net_release_mass
+      applies_to: "completed_apple_distilling_service"
+      rule: "Sum the measured net liquid masses for unique lots with first signed acceptance at the documented gate. Verify density-volume derivation against the stated lot and temperature basis wherever used."
+      inputs:
+        - cp_job_title_gate
+        - cp_bulk_mass
+      output: "Positive accepted liquid mass in kg for the declared cohort"
+      source_ids:
+        - unsd-cpc-3-0-explanatory-notes-2025
+    - id: inventory_per_kg
+      applies_to: "All inventory rows"
+      rule: "Divide each exchange's total attributable quantity in its reported unit by the same cohort's total accepted liquid kg. Assign rework burdens through genealogy once. Leave a zero-acceptance cohort unnormalized and document the period's retained work or losses."
+      inputs:
+        - cp_bulk_mass
+        - cp_resources
+        - cp_residual_fates
+      output: "Each attributable input or output per 1 kg reference flow"
+      source_ids:
+        - ghg-protocol-product-standard-2011
+    - id: calc_stationary_gas
+      applies_to: "Metered supply, actual stationary firing and gas-side loss"
+      rule: "Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals."
+      inputs:
+        - cp_stationary_gas
+        - "applicable outlet"
+        - "custody and activity evidence"
+      output: "Attributed MJ of supply and kg of independently identified species by source and fate before normalization"
+      source_ids:
+        - epa-ap42-natural-gas-2026
+        - ipcc-gas-stationary-carbon
+    - id: custody_reconciliation
+      applies_to: "Lot and residual accounts"
+      rule: "Reconcile opening stock, receipts and documented additions against released, returned, discarded and recovered materials, measured emissions where relevant, and closing stock using comparable mass bases and evidenced losses. Cancel internal moves. Report the remaining difference and compare it with the declared measurement uncertainty."
+      inputs:
+        - cp_job_title_gate
+        - cp_bulk_mass
+        - cp_residual_fates
+      output: "Matched lot ledger, mass reconciliation and unexplained difference with uncertainty"
+      source_ids:
+        - ec-jrc-food-drink-milk-bref-2019
+  data_quality_requirements:
+    - id: dq_title_gate
+      applies_to: "Every candidate lot"
+      requirement: "The eligibility record identifies customer title on both sides of the transaction, fixed premises, the fee and unique first accepted bulk release. Resolve discrepancies before including the lot."
+      evidence: "Contract and invoice, lot and custody records, signed acceptance"
+    - id: dq_mass_strength
+      applies_to: "Release and normalization"
+      requirement: "Record net accepted liquid mass, uncertainty, method and actual alcoholic strength per lot. Disclose the representativeness of the cohort and any traced quantity or quality gap."
+      evidence: "Calibrated readings or matched density and volume, lot-specific strength report and released specification"
+    - id: dq_exchange_coverage
+      applies_to: "Utilities, residuals and emissions"
+      requirement: "Distinguish observed zero, estimated and unavailable values. Reconcile shared meter totals and treatment assignments. Identify all exclusions, data sources, time periods and significance of unresolved data."
+      evidence: "Meter and allocation records, site total, endpoint and treatment records, quality disclosure"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "service applicability"
+    rule: "Require documented fixed-site eligibility, fee and customer title to feed and spirit. Compare job, incoming cider, conversion and first acceptance records. Hold an ambiguous lot out of the qualifying cohort."
+    source_ids:
+      - unsd-cpc-3-0-explanatory-notes-2025
+      - unsd-isic4-1101
+  - rule_id: validate_cohort_and_units
+    applies_to: "reference and normalization"
+    rule: "Check for positive net accepted kg with valid tare or compatible volume-density evidence. Verify alcoholic strength basis and specification. Require the same included lots and window for attributed inventory and denominator, with reconciled opening and closing stock. Reject duplicate releases and rejects in the denominator. Report unexplained differences beyond documented measurement uncertainty for review."
+    source_ids:
+      - ghg-protocol-product-standard-2011
+  - rule_id: validate_stationary_gas
+    applies_to: "Stationary gas supplies, outlets and results"
+    rule: "Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass."
+    source_ids:
+      - epa-ap42-natural-gas-2026
+      - ipcc-gas-stationary-carbon
+  - rule_id: validate_fates_and_links
+    applies_to: "inventory and integration"
+    rule: "Require an evidenced exclusive fate for each residual, with shared quantities and treatment reconciled once. Confirm distinction between waste transfer and environmental outlet and between custody flows and reference service. Required missing evidence or unresolved identities remain disclosed and review-required."
+    source_ids:
+      - ec-jrc-food-drink-milk-bref-2019
+      - ghg-protocol-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset for the same gate-to-gate conversion service, subject to independent review of the site dataset"
+  downstream_use: "Link to compatible customer cider and onward apple spirit models with a documented transfer of custody and a single assignment of each burden."
+  allowed_use: "Match the fixed-site route, fully fermented apple cider input, first accepted bulk gate, measured strength and net mass basis, and residual routes."
+  excluded_use: "Own-account goods, whole-life beverage claims, comparisons with different alcohol strengths or gates without demonstrated equivalence, industrial alcohol, maturation, retail and packaging."
+  required_metadata: "Site and time coverage, lot and title evidence, first acceptance and scope, net kg and strength method, upstream and downstream links, allocation, and treatment destinations."
+  required_quality_disclosure: "Source and uncertainty by exchange, missing UUIDs or quantity evidence, representativeness, exclusions, residual fates and unallocated shares."
+  update_trigger: "Changes to the ownership or fee arrangement, feedstock, release gate or strength specification, metering, energy supply or treatment and recovery routes."
+data_sources:
+  - id: "unsd-cpc-3-0-explanatory-notes-2025"
+    type: "official_guidance"
+    reference: "[UNSD, CPC 3.0 Explanatory Notes, pp. 473 and 475](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Classification, fee, and title of outsourced conversion."
+  - id: "unsd-isic4-1101"
+    type: "official_guidance"
+    reference: "[UNSD, ISIC Rev. 4, class 1101](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1101)"
+    used_for: "Beverage distillation activity and excluded adjacent activities."
+  - id: "wharf-contract-distilling"
+    type: "extension_guidance"
+    reference: "[Wharf Distillery, Contract Distilling](https://wharfdistillery.co.uk/pages/contract-distilling)"
+    used_for: "Commercial cider-spirit service offer including customer-supplied base and bundled pricing, with other services offered separately or in combination."
+  - id: "yahara-bay-contract-production"
+    type: "extension_guidance"
+    reference: "[Yahara Bay Distillers, Contract Production](https://yaharabay.com/pages/contract-distilling)"
+    used_for: "Identified apple brandy collaboration that also includes maturation."
+  - id: "cidrerie-mette-outsourced-conversion"
+    type: "extension_guidance"
+    reference: "[Cidrerie Mette, Fabrication du Calvados](https://cidre-calvados.fr/calvados/)"
+    used_for: "First-party historical outsourced cider conversion by a mobile provider, distinct from later maturation."
+  - id: "french-customs-custody-dsa"
+    type: "official_guidance"
+    reference: "[French customs, Distiller ou livrer des alcools sous couvert de DSA](https://www.douane.gouv.fr/demarche/distiller-ou-livrer-des-alcools-sous-couvert-de-document-simplifie-daccompagnement-dsa)"
+    used_for: "Illustrates records for distilling on behalf of another party and custody transfer."
+  - id: "cazottes-distillation-services"
+    type: "extension_guidance"
+    reference: "[Domaine Cazottes, Bouilleurs de cru](https://www.distillerie-domaine-cazottes.com/page-100083-Bouilleur-de-Cru.html)"
+    used_for: "Identifies separate service and input-acquisition routes for commercial work."
+  - id: "ec-jrc-food-drink-milk-bref-2019"
+    type: "official_guidance"
+    reference: "[EC Joint Research Centre, Food, Drink and Milk BREF, §§2.1.5, 2.3.5 and 16.4](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf)"
+    used_for: "Environmental inventory screen for energy, water, residues and emissions. Distillery illustrations have a different feedstock or scale. Use actual site observations in this PCR."
+  - id: "ghg-protocol-product-standard-2011"
+    type: "standard"
+    reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 8 and 9](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Foreground evidence quality, subdivision and allocation hierarchy as methodological support."
+  - id: "epa-ap42-natural-gas-2026"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf)"
+    used_for: "Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis."
+  - id: "ipcc-gas-stationary-carbon"
+    type: "official_guidance"
+    reference: "[IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4)"
+    used_for: "Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f2ae233775bd7a44aa2a54f19c7db4815ba977ab430dbdc9ca9f3fd97b4ed7ba"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5947"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5947
+          line: 58
+          column: 1
+        end:
+          offset: 9239
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of an identified customer-owned lot of already fully fermented apple cider into custody at the fixed distillery. |\n| starting_condition_role | Customer-owned physical input supplied for fee-based conversion. |\n| product_classification_scope | Narrow subset of CPC 3.0 88181 for a completed commercial service through first accepted bulk release. |\n| recursive_input_rule | Keep in-job liquid moves and rework in the batch genealogy. Preserve burdens for traceable opening work in progress once. Bought-in or previously released spirit cannot replace the covered receipt. |\n| upstream_dataset_requirement | Account for cider mass in the custody ledger. Connect energy, water, consumables and residual treatment to their observed supplies or destinations. In a wider product model, connect cider production and inbound freight separately once and disclose gaps. |\n| disclosure | Declare site, study interval, original title and fee evidence, covered and excluded work, released specification and strength basis, mass and stock evidence, measured resource use, residual fates and missing links. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_title_fee | eligible jobs | Require contemporaneous evidence of fixed site, authorized commercial activity, a separately identifiable fee, and the customer's continuing title to the cider and output through first bulk acceptance. Check the executed agreement against work order, payment or invoice, custody and release records. Scope review is required when any evidence is unresolved. | unsd-cpc-3-0-explanatory-notes-2025, wharf-contract-distilling, french-customs-custody-dsa, cazottes-distillation-services |\n| boundary_receipt_release | service activities | Include covered receipt, actual distillery conversion, internal movements, first bulk release, and attributable associated utilities, cleaning, rework and management of service residuals within the boundary. Document the first signed acceptance and availability to the customer. Exclude post-gate storage, maturation, packaging, outbound freight, sale and consumer use. | unsd-isic4-1101, cidrerie-mette-outsourced-conversion, yahara-bay-contract-production, ec-jrc-food-drink-milk-bref-2019 |\n| boundary_waste_water | waste and releases | Distinguish internal recirculation, separate controlled treatment, sewer transfer, hauled waste and final environmental releases. Link each treatment and transport once where included. Use a technosphere transfer for wastewater sent to treatment. Record discharged constituents as elementary emissions only at the documented environmental outlet. Keep unrelated drains and water supplies outside the route or identify the attributable fraction and uncertainty. | ec-jrc-food-drink-milk-bref-2019 |\n| boundary_upstream | linked product studies | Keep apple growing, cider making and freight before receipt in separate linked processes. Record cider and accepted spirit as physical custody flows independent of the service reference. Carry the cider and conversion burdens once each when linking to a product study. | unsd-cpc-3-0-explanatory-notes-2025, ghg-protocol-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 309
+              line: 11
+              column: 1
+            end:
+              offset: 398
+              line: 11
+              column: 90
+          text: "# Contract distillation of customer-owned apple cider to first accepted bulk apple spirit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5947
+              line: 58
+              column: 1
+            end:
+              offset: 5968
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_25365"
+      family: "allocation"
+      span:
+        start:
+          offset: 25365
+          line: 368
+          column: 1
+        end:
+          offset: 27477
+          line: 377
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_custody_service | service and custody records | The reference service and the customer's accepted liquid describe the same conversion. Retain both in the ledger without creating a second functional output for allocation. A service fee demonstrates a transaction and cannot serve as the value of the customer's spirit. | unsd-cpc-3-0-explanatory-notes-2025, ghg-protocol-product-standard-2011 |\n| allocation_shared_resources | shared equipment and site services | Subdivide and assign measured resources to jobs first. For residual shared loads use a demonstrable physical driver matched to the load, such as attributable metered energy for common heat. Reconcile shares to the same source total and evidence window. Document limitations and sensitivity. Where a material share cannot be attributed, retain an unresolved share for review. | ec-jrc-food-drink-milk-bref-2019, ghg-protocol-product-standard-2011 |\n| allocation_rework_and_waste | rejects, internal recovery and waste | Charge in-scope rework, rejected work, net losses and the associated treatment burden once to the related job or documented comparable cohort. Track internally recovered material only as stock or an internal transfer. Keep rejected, returned, unreleased and discarded mass outside accepted mass. Waste treatment is a burden. | ec-jrc-food-drink-milk-bref-2019, ghg-protocol-product-standard-2011 |\n| allocation_coproduct | documented useful residual | Require a separate receiver acceptance record, specification, actual quantity and evidenced use before recognizing a useful co-product. Apply subdivision first and justify any remaining allocation using a relevant physical relationship. If none is defensible, document a justified alternative, its data and sensitivity before using it. Maintain the customer's liquid and any other useful output as distinguishable flows. An unresolved or waste fate supports no recovery credit. | ec-jrc-food-drink-milk-bref-2019, ghg-protocol-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 309
+              line: 11
+              column: 1
+            end:
+              offset: 398
+              line: 11
+              column: 90
+          text: "# Contract distillation of customer-owned apple cider to first accepted bulk apple spirit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 25365
+              line: 368
+              column: 1
+            end:
+              offset: 25405
+              line: 368
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_36294"
+      family: "validation"
+      span:
+        start:
+          offset: 36294
+          line: 406
+          column: 1
+        end:
+          offset: 38151
+          line: 415
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | service applicability | Require documented fixed-site eligibility, fee and customer title to feed and spirit. Compare job, incoming cider, conversion and first acceptance records. Hold an ambiguous lot out of the qualifying cohort. | unsd-cpc-3-0-explanatory-notes-2025, unsd-isic4-1101 |\n| validate_cohort_and_units | reference and normalization | Check for positive net accepted kg with valid tare or compatible volume-density evidence. Verify alcoholic strength basis and specification. Require the same included lots and window for attributed inventory and denominator, with reconciled opening and closing stock. Reject duplicate releases and rejects in the denominator. Report unexplained differences beyond documented measurement uncertainty for review. | ghg-protocol-product-standard-2011 |\n| validate_stationary_gas | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |\n| validate_fates_and_links | inventory and integration | Require an evidenced exclusive fate for each residual, with shared quantities and treatment reconciled once. Confirm distinction between waste transfer and environmental outlet and between custody flows and reference service. Required missing evidence or unresolved identities remain disclosed and review-required. | ec-jrc-food-drink-milk-bref-2019, ghg-protocol-product-standard-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 309
+              line: 11
+              column: 1
+            end:
+              offset: 398
+              line: 11
+              column: 90
+          text: "# Contract distillation of customer-owned apple cider to first accepted bulk apple spirit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 36294
+              line: 406
+              column: 1
+            end:
+              offset: 36316
+              line: 406
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_title_fee"
+      identity_kind: "explicit"
+      unit_id: "normative_5947"
+      source_span:
+        start:
+          offset: 7234
+          line: 73
+          column: 1
+        end:
+          offset: 7757
+          line: 73
+          column: 524
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_receipt_release"
+      identity_kind: "explicit"
+      unit_id: "normative_5947"
+      source_span:
+        start:
+          offset: 7758
+          line: 74
+          column: 1
+        end:
+          offset: 8301
+          line: 74
+          column: 544
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_waste_water"
+      identity_kind: "explicit"
+      unit_id: "normative_5947"
+      source_span:
+        start:
+          offset: 8302
+          line: 75
+          column: 1
+        end:
+          offset: 8845
+          line: 75
+          column: 544
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_upstream"
+      identity_kind: "explicit"
+      unit_id: "normative_5947"
+      source_span:
+        start:
+          offset: 8846
+          line: 76
+          column: 1
+        end:
+          offset: 9237
+          line: 76
+          column: 392
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_custody_service"
+      identity_kind: "explicit"
+      unit_id: "normative_25365"
+      source_span:
+        start:
+          offset: 25478
+          line: 372
+          column: 1
+        end:
+          offset: 25884
+          line: 372
+          column: 407
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_shared_resources"
+      identity_kind: "explicit"
+      unit_id: "normative_25365"
+      source_span:
+        start:
+          offset: 25885
+          line: 373
+          column: 1
+        end:
+          offset: 26401
+          line: 373
+          column: 517
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_rework_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_25365"
+      source_span:
+        start:
+          offset: 26402
+          line: 374
+          column: 1
+        end:
+          offset: 26870
+          line: 374
+          column: 469
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_coproduct"
+      identity_kind: "explicit"
+      unit_id: "normative_25365"
+      source_span:
+        start:
+          offset: 26871
+          line: 375
+          column: 1
+        end:
+          offset: 27475
+          line: 375
+          column: 605
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_36294"
+      source_span:
+        start:
+          offset: 36389
+          line: 410
+          column: 1
+        end:
+          offset: 36696
+          line: 410
+          column: 308
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_cohort_and_units"
+      identity_kind: "explicit"
+      unit_id: "normative_36294"
+      source_span:
+        start:
+          offset: 36697
+          line: 411
+          column: 1
+        end:
+          offset: 37206
+          line: 411
+          column: 510
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_stationary_gas"
+      identity_kind: "explicit"
+      unit_id: "normative_36294"
+      source_span:
+        start:
+          offset: 37207
+          line: 412
+          column: 1
+        end:
+          offset: 37704
+          line: 412
+          column: 498
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_fates_and_links"
+      identity_kind: "explicit"
+      unit_id: "normative_36294"
+      source_span:
+        start:
+          offset: 37705
+          line: 413
+          column: 1
+        end:
+          offset: 38149
+          line: 413
+          column: 445
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5947"
+      source_span:
+        start:
+          offset: 5947
+          line: 58
+          column: 1
+        end:
+          offset: 5968
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5947"
+      source_span:
+        start:
+          offset: 5996
+          line: 62
+          column: 1
+        end:
+          offset: 7161
+          line: 69
+          column: 232
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_25365"
+      source_span:
+        start:
+          offset: 25365
+          line: 368
+          column: 1
+        end:
+          offset: 25405
+          line: 368
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_36294"
+      source_span:
+        start:
+          offset: 36294
+          line: 406
+          column: 1
+        end:
+          offset: 36316
+          line: 406
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f2ae233775bd7a44aa2a54f19c7db4815ba977ab430dbdc9ca9f3fd97b4ed7ba"
+  generated_content_sha256: "sha256:ee9ce72ea63b1e4ac756f577eb81ac4909f293fb285fa5e13de5205c313659ce"

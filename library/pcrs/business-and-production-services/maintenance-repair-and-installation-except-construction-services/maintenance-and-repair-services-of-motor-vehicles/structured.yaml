@@ -1,10 +1,1066 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87141"
-  title: "Maintenance and repair services of motor vehicles"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-motor-vehicles"
+  classification_refs: "CPC 3.0 87141 (narrower)"
+  covered_products: "Completed workshop engine-oil and spin-on oil-filter change on an identified non-hybrid gasoline passenger car using the declared drain-and-refill route"
+  excluded_products: "Oil-only service or topping up, flush or suction-only extraction, standalone inspection or repair, other powertrains and bundled tasks beyond this route"
+  representative_product: "One accepted engine-oil and oil-filter change for a 2022 US Honda Civic Sedan with the 2.0 L gasoline engine"
+  production_route: "Workshop intake → sump drain and filter removal → seal and filter replacement and bulk oil fill → functional checks and handoff, with segregated collection of removed materials"
+  market_state: "Accepted workshop maintenance service with recorded vehicle configuration and completion criteria"
+functional_unit:
+  what: "Restore the declared car's engine lubrication service condition by replacing the engine oil, oil filter and drain-plug sealing washer"
+  how_much: "One completed and accepted change on one identified vehicle"
+  how_well: "Verify compatible oil and parts, final oil level and absence of leaks at the filter and drain plug following the applicable manufacturer procedure. Record any required maintenance indicator update and signed completion."
+  how_long_or_cycle: "One work-order cycle from workshop intake through acceptance and vehicle handoff, with attributable workshop waste custody up to the first evidenced transfer. Record the service trigger and odometer."
+  reference_flow_link: "accepted_change"
+system_boundary:
+  rules:
+    - rule_id: workshop_gates
+      applies_to: "oil_change"
+      rule: "Include intake, any service-required warming, sump draining, old filter and washer removal, refill and replacement, functional checks, attributable cleanup and vehicle handoff. Include the fuel, electricity and releases caused by the task, including any indispensable engine run during the checks. Record vehicle arrival condition so customer travel and unrelated running stay outside the task."
+      source_ids:
+        - honda-civic-2022-oil
+    - rule_id: installed_materials
+      applies_to: "oil_change"
+      rule: "Count new oil, filter and washer when issued and used in the covered task, regardless of who supplies them. The customer vehicle and pre-existing contents define intake condition. Their prior manufacture and use, routine post-handoff driving, separate repair and customer travel fall outside this service. Record used oil and the removed components on exit."
+      source_ids:
+        - honda-civic-2022-oil
+    - rule_id: waste_custody
+      applies_to: "used_oil, used_filter, used_washer, oily_wipe, filter_carton_waste"
+      rule: "Include attributable on-site collection, segregation, storage and handover to the first receiving party. Model onward collection transport, treatment and recovery in linked processes with the evidenced path, even when performed after vehicle handoff. The workshop output records physical transfer of each stream, without using a treatment or recycling credit as its quantity. The applicable jurisdiction governs waste classification and handling."
+      source_ids:
+        - epa-used-oil
+    - rule_id: operations_boundary
+      applies_to: "oil_change"
+      rule: "Include attributable workshop operation and the actual flow rows for support energy, consumables, packaging, wastes and direct emissions. This operational profile excludes fixed workshop building and service-equipment capital. Document that exclusion and any separate capital module along with the model boundary."
+      source_ids: []
+    - rule_id: check_engine_emissions
+      applies_to: "service_gasoline, fossil_co2, biogenic_co2, methane, nitrous_oxide, carbon_monoxide"
+      rule: "Record fuel and direct exhaust from service-induced engine starts, warming, idling or in-bay movement. Use activity- and vehicle-matched records or measurements. Keep upstream fuel production in the fuel provider. Classify additional applicable pollutants in separate exchanges and evidence any gap."
+      source_ids:
+        - epa-mobile-combustion
+        - epa-moves-idling
+boundary_abstraction:
+  declared_starting_condition: "In-service vehicle received at the workshop for the scheduled oil-and-filter change, with its existing oil and filter installed"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Bulk-dispensed SAE 0W-20 sump drain and refill and spin-on filter plus drain-plug washer replacement on a qualifying non-hybrid gasoline passenger car"
+  recursive_input_rule: "Separate the covered task from other bundled work. A subcontracted stage enters as an identified service input with matched scope and no duplicate workshop inventory for that stage."
+  upstream_dataset_requirement: "Link actual lubricant and replacement part supply, incoming logistics where included, and attributable fuel and electricity supply. Link each waste stream to documented onward transport and treatment when extending the foreground inventory."
+  disclosure: "Declare vehicle and engine, manufacturer procedure, workshop and observation period, load measurement and allocation, waste collection point and destination, any excluded capital equipment and any unlinked background process."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed workshop engine-oil and oil-filter change"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "vehicle model"
+    - "model year"
+    - "market and engine code"
+    - "work-order identifier and site"
+    - "manufacturer procedure and specified oil grade and approval"
+    - "oil and replacement part identifiers"
+    - "service trigger and odometer"
+    - "bulk dispensing and drain route"
+    - "service start and acceptance or handoff"
+    - "final oil-level and leak check results"
+    - "required indicator reset status"
+    - "bundled activities and shared-workshop basis"
+    - "waste collection routes and observation period"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_completed
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique accepted oil-and-filter service event once after the final check. A repeat ticket or reopened work order for the same vehicle and service event remains part of the original event. Use the accepted count from cp_order as the denominator for attributable exchanges."
+  - id: oil_mass
+    applies_to: "fresh_oil, used_oil"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Report streams separately on a net mass basis. Use calibrated net weights or multiply measured volume by density for the same oil stream and temperature. A new-oil product-sheet density cannot convert a measured used-oil volume."
+  - id: electricity_basis
+    applies_to: "workshop_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use metered electricity or an evidenced attributed share of the same workshop-period meter total. Keep measured operating hours as activity, not energy."
+process_map:
+  - id: oil_change
+    name: "Covered workshop oil-and-filter change and handoff"
+    inclusion: "required"
+    inclusion_condition: "Identified qualifying vehicle and complete accepted task with documented waste custody"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: oil_change
+    label: "Covered workshop oil-and-filter change and handoff"
+    inputs:
+      product:
+        - row_id: fresh_oil
+          role: "SAE 0W-20 passenger-car engine oil"
+          name: "SAE 0W-20 passenger-car engine oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record oil from bulk stock by specific product and batch used for filling, gasket wetting and check-related top-ups. The specified oil grade and approval are part of the flow description."
+          amount:
+            expression: "Net amount consumed, including attributable losses after dispensing. Check but do not substitute the model-specific nominal refill."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - honda-civic-2022-oil
+            ranges: []
+        - row_id: new_filter
+          role: "Spin-on engine-oil filter"
+          name: "Spin-on engine-oil filter"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Identify the compatible part number and count units actually installed or consumed during rework."
+          amount:
+            expression: "Parts issued less unused returns, checked against the work order."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - honda-civic-2022-oil
+            ranges: []
+        - row_id: new_washer
+          role: "Engine-oil drain-plug sealing washer"
+          name: "Engine-oil drain-plug sealing washer"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Identify the compatible sealing washer and count units installed or consumed, including rework."
+          amount:
+            expression: "Parts issued less unused returns, checked against the work order."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - honda-civic-2022-oil
+            ranges: []
+        - row_id: workshop_electricity
+          role: "Low-voltage workshop electricity"
+          name: "Low-voltage workshop electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include electricity attributable to the bay and its actual lift, extraction and lighting use. Preserve grid region, supply voltage and any specifically metered on-site generation as a distinct supply."
+          amount:
+            expression: "Sum individually metered electricity and the justified share of any remaining shared electricity."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: service_gasoline
+          role: "Gasoline for service-induced engine operation"
+          name: "Gasoline for service-induced engine operation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Account for incremental gasoline in the customer vehicle consumed during the service, including the acceptance check. Identify grade and fossil or renewable blend."
+          amount:
+            expression: "Use logged fuel use or an evidenced engine-mode fuel-rate estimate with observed duration and any required stream-specific density."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - honda-civic-2022-oil
+                - epa-mobile-combustion
+                - epa-moves-idling
+            ranges: []
+        - row_id: dry_wipe
+          role: "Unused cellulose workshop wipe"
+          name: "Unused cellulose workshop wipe"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual wipe input if disposable cellulose wipes were used. Model another demonstrated material or a reusable laundry route separately."
+          amount:
+            expression: "Net dry mass of issued and consumed wipes for the covered task."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: filter_carton
+          role: "Corrugated fibreboard oil-filter carton"
+          name: "Corrugated fibreboard oil-filter carton"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the incoming carton in a separate exchange when a supplier or parts dataset excludes this separately accounted packaging. Document the incoming share embedded in the supplier dataset if it already covers the carton."
+          amount:
+            expression: "Actual net carton mass from package count and verified sample mass or direct weighing."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_change
+          role: "Completed workshop engine-oil and oil-filter change"
+          name: "Completed workshop engine-oil and oil-filter change"
+          flow_type: "product"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
+          description: "Close the covered work-order task after recorded check and handoff. This card is the quantitative reference."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - honda-civic-2022-oil
+            ranges: []
+      waste:
+        - row_id: used_oil
+          role: "Collected used engine oil"
+          name: "Collected used engine oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include free oil drained from the sump and free liquid separated from the removed filter within the workshop. Retain spent-stream identity and document water, fuel dilution or other contamination."
+          amount:
+            expression: "Net free liquid collected for the cohort, reconciled to waste tank stock and issued transfer quantities."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-used-oil
+            ranges: []
+        - row_id: used_filter
+          role: "Spent spin-on engine-oil filter"
+          name: "Spent spin-on engine-oil filter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure the physically handed-over used filter at the recorded drainage condition. Residual oil remaining in the filter belongs to this waste mass."
+          amount:
+            expression: "Net measured filter mass after the actual drainage, excluding free oil transferred to the liquid stream and container tare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - honda-civic-2022-oil
+                - epa-used-oil
+            ranges: []
+        - row_id: used_washer
+          role: "Removed engine-oil drain-plug sealing washer"
+          name: "Removed engine-oil drain-plug sealing washer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Keep the physical sealing washer separate from filters, bulk oil and other shop scrap and report its material and destination."
+          amount:
+            expression: "Weigh separately, or multiply the documented discarded count by a representative measured mass for the same part and condition."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - honda-civic-2022-oil
+            ranges: []
+        - row_id: oily_wipe
+          role: "Oil-contaminated cellulose workshop wipe"
+          name: "Oil-contaminated cellulose workshop wipe"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Report when spent wipes were generated. Record retained oil in their net waste mass and any recovered free liquid in the used-oil stream only."
+          amount:
+            expression: "Net mass of the segregated attributable spent wipes at collection."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-used-oil
+            ranges: []
+        - row_id: filter_carton_waste
+          role: "Discarded corrugated fibreboard oil-filter carton"
+          name: "Discarded corrugated fibreboard oil-filter carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the carton leaving the workshop as a waste stream if generated, whether the incoming packaging was supplied separately or was included in the parts dataset."
+          amount:
+            expression: "Net discarded carton mass attributable to the covered task."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+      elementary:
+        - row_id: fossil_co2
+          role: "Carbon dioxide, fossil, to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Assign the fossil carbon dioxide component from service-induced engine use to air."
+          amount:
+            expression: "Measured fossil component or calculate from recorded consumed fuel and documented fossil-carbon content using an applicable method."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion
+            ranges: []
+        - row_id: biogenic_co2
+          role: "Carbon dioxide, biogenic, to air"
+          name: "Carbon dioxide, biogenic, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report the biogenic carbon dioxide component separately where a documented renewable fuel blend contributes it."
+          amount:
+            expression: "Measured or calculated biogenic component with fuel carbon-origin evidence."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion
+            ranges: []
+        - row_id: methane
+          role: "Methane, to air"
+          name: "Methane, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record methane separately using a matching engine type, fuel and operating-mode method or a compatible measurement."
+          amount:
+            expression: "Direct measurement or operating activity multiplied by a matched methane factor."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion
+                - epa-moves-idling
+            ranges: []
+        - row_id: nitrous_oxide
+          role: "Dinitrogen monoxide, to air"
+          name: "Dinitrogen monoxide, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record nitrous oxide separately and match the observed engine and activity."
+          amount:
+            expression: "Direct measurement or operating activity multiplied by a matched nitrous oxide factor."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-mobile-combustion
+                - epa-moves-idling
+            ranges: []
+        - row_id: carbon_monoxide
+          role: "Carbon monoxide, to air"
+          name: "Carbon monoxide, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for this exhaust pollutant when present using matching measurements or a documented pollutant-specific method for the observed engine and operating mode."
+          amount:
+            expression: "Measured or modelled carbon monoxide mass. Retain an evidence gap when the species method is unavailable."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-allocation
+            ranges: []
+allocation_rules:
+  - rule_id: single_service
+    applies_to: "accepted_change"
+    rule: "All directly attributable resources and releases enter the covered maintenance task. Use separate work-order task lines, meters and stock records to subdivide a bundled service. Allocate compatible attributable rework and failed attempts to the observed cohort and count only finally accepted services."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: shared_operations
+    applies_to: "workshop_electricity"
+    rule: "Divide the operation by direct metering first. Allocate the remaining independently reconciled shared meter component by a causal driver: actual equipment duty and load for equipment, or occupied bay-time if a given lighting or extraction branch serves comparable bays at stable load. Document the matching period, eligible numerator, all user activity in the driver denominator, closure to the meter total and sensitivity where driver fit is uncertain."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: discarded_material
+    applies_to: "used_oil, used_filter, used_washer, oily_wipe, filter_carton_waste"
+    rule: "In this waste-output profile assign the workshop task burdens to the service and retain treatment links. Destination, collection payment or scrap proceeds alone do not make a manufactured co-product and confer no substitution credit. A study treating a recovered secondary material as a co-product must state and justify a separate recycling boundary, consistently account for treatment and disclose its allocation method and sensitivity."
+    source_ids:
+      - epa-used-oil
+      - ghgp-product-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order
+      process_id: "oil_change"
+      flow_role: "accepted_change"
+      record_type: "work_order"
+      raw_fields: "anonymized job and vehicle identifiers; vehicle and engine configuration; service trigger, odometer and arrival condition; bundled task lines; check result and handoff; rework or abort status"
+      collection_method: "Reconcile vehicle, service event and qualifying task line with checks and completion records. Link reopening, rework and reissued tickets to the original event, and count only its final acceptance. Record unrelated bundled lines separately and retain otherwise eligible aborts as workload without increasing completed output."
+      unit: "item"
+      frequency: "each task"
+      temporal_coverage: "complete work-order cohort"
+      site_scope: "declared workshop and service configuration"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed or digitally closed work order, technician check register and deduplicated accepted count"
+    - protocol_id: cp_oil
+      process_id: "oil_change"
+      flow_role: "fresh_oil"
+      record_type: "dispensing_record"
+      raw_fields: "time; job; product, grade, approval and batch; dispensed net weight or volume and temperature; density evidence; documented returns or loss"
+      collection_method: "Weigh or obtain calibrated bulk dispenser readings by work order, including check-related fill and gasket wetting. Reconcile dispensed amounts against period stock change and unrelated work."
+      unit: "kg"
+      frequency: "each dispense, stock by period"
+      temporal_coverage: "same cohort period as cp_order"
+      site_scope: "bulk dispenser and enrolled bay operations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dispenser calibration, supplier batch and stock reconciliation"
+    - protocol_id: cp_parts
+      process_id: "oil_change"
+      flow_role: "new_filter; new_washer"
+      record_type: "parts_record"
+      raw_fields: "work order; part numbers; compatibility; units issued and returned; units consumed in rework"
+      collection_method: "Match parts issues against the installed parts and valid returns. Reconcile actual usage over the cohort."
+      unit: "item"
+      frequency: "each job or rework"
+      temporal_coverage: "same cohort period as cp_order"
+      site_scope: "parts for the covered task"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "manufacturer specification, parts stock and work-order reconciliation"
+    - protocol_id: cp_energy
+      process_id: "oil_change"
+      flow_role: "workshop_electricity"
+      record_type: "meter_record"
+      raw_fields: "meter ID; readings and boundaries; supply region and voltage; equipment duty, load and bay occupancy; other meter users"
+      collection_method: "Reconcile direct submeter readings and shared component to the master period meter. Link measured driver logs to this cohort and all users of the shared component."
+      unit: "kWh"
+      frequency: "per shift or measurement period"
+      temporal_coverage: "same cohort period as cp_order"
+      site_scope: "declared meters, equipment and covered bays"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter calibration, driver fit and allocation closure"
+    - protocol_id: cp_engine
+      process_id: "oil_change"
+      flow_role: "service_gasoline"
+      record_type: "engine_activity_record"
+      raw_fields: "work order; engine technology, condition and fuel blend; service-induced starts, modes and duration; fuel amount or fuel rate and basis"
+      collection_method: "Distinguish arrival travel and unrelated operations from incremental engine-on activity. Use measured fuel or a documented engine-control log and verify the rate for the observed activity."
+      unit: "kg"
+      frequency: "each attributable engine run"
+      temporal_coverage: "service-induced activity in the cp_order cohort"
+      site_scope: "covered vehicles at the workshop"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "timestamped observations and traceable fuel measurement or rate basis"
+    - protocol_id: cp_consumables
+      process_id: "oil_change"
+      flow_role: "dry_wipe; filter_carton"
+      record_type: "consumable_record"
+      raw_fields: "material; net weight or quantity and sample mass; job; return or discard; embedded packaging scope"
+      collection_method: "Measure or sample each identified material. Reconcile issued, returned and discarded quantities and verify upstream packaging coverage."
+      unit: "kg"
+      frequency: "each batch of consumables and applicable job"
+      temporal_coverage: "same cohort period as cp_order"
+      site_scope: "consumables issued to the covered task"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "tared weights, material identification, supplier scope and stock records"
+    - protocol_id: cp_waste
+      process_id: "oil_change"
+      flow_role: "used_oil; used_filter; used_washer; oily_wipe; filter_carton_waste"
+      record_type: "waste_chain_record"
+      raw_fields: "stream; source job or measured cohort share; drain condition or contamination; empty container and gross weights; opening and closing net stock; shipping date; receiving party and confirmed treatment"
+      collection_method: "Segregate collections and record net masses by stream. When visible transfers span tasks or periods, reconcile contribution and tank or bin stock against receiver receipts and weigh tickets. Support the destination link with transfer and receiving evidence."
+      unit: "kg"
+      frequency: "each collection and transfer, stock by period"
+      temporal_coverage: "align opening and closing custody stock with the cp_order cohort"
+      site_scope: "declared waste stations, covered tanks or receptacles and receiving boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "sampling basis, calibrated scales, stock logs, manifests and receiver records"
+    - protocol_id: cp_exhaust
+      process_id: "oil_change"
+      flow_role: "fossil_co2; biogenic_co2; methane; nitrous_oxide; carbon_monoxide"
+      record_type: "exhaust_record"
+      raw_fields: "substance and compartment; engine, fuel and carbon origin; start, idle or movement activity; control technology; measured species mass or matched factor and unit"
+      collection_method: "Use direct measurement, documented carbon calculation where applicable, or validated mode-specific factors with recorded activity. Record scope limits and retain unavailable species or fuel origin as evidence gaps."
+      unit: "kg"
+      frequency: "each monitored run or representative engine/mode test"
+      temporal_coverage: "same attributable runs and modes as cp_engine"
+      site_scope: "covered service-induced workshop runs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "method calibration and applicability, activity logs and source-factor documentation"
+  calculation_rules:
+    - id: cohort_normalization
+      applies_to: "all inventory rows"
+      rule: "For each exchange total attributable to a comparable observed site and configuration cohort, divide the exchange total by its positive count J of uniquely accepted jobs. Retain compatible rework and failed attempts in the applicable numerator. Use either an attributable period total divided by J or an amount already expressed per reference flow, with only one normalization. Separate materially different routes or record justified stratum-specific weighted totals."
+      inputs:
+        - cp_order
+        - "matched exchange records"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ghgp-product-allocation
+    - id: density_and_fill_check
+      applies_to: "fresh_oil, used_oil"
+      rule: "Convert a measured stream volume in L to kg with stream-specific density in kg/L at its recorded measurement temperature, or use net weighing. The US 2022 Honda Civic Sedan 2.0 L handbook's nominal oil-change capacity with filter is 4.2 L. This is a configuration-specific plausibility check on refill only. Investigate deviations with the work order and use measured data. Distinguish any evidenced pre-service depletion, retained oil and collected losses and record the remaining uncertainty."
+      inputs:
+        - cp_oil
+        - cp_waste
+        - "matched vehicle specification"
+      output: "fresh and used oil mass on the same reference basis"
+      source_ids:
+        - honda-civic-2022-oil
+    - id: custody_reconciliation
+      applies_to: "used_oil, used_filter, used_washer, oily_wipe, filter_carton_waste"
+      rule: "Reconcile net cohort generation by stream to net transfers out plus closing stock minus opening stock, less documented external additions, with measured losses and inter-stream transfers shown as separate reconciliation terms. If a shop-wide bin or tank is used, apply an independently measured contribution by comparable tasks to the reconciled total. Record filter-drained oil only once as liquid and retain residual oil only in the drained filter mass."
+      inputs:
+        - cp_waste
+        - cp_order
+      output: "segregated cohort waste quantities on the same reference basis"
+      source_ids:
+        - epa-used-oil
+    - id: shared_electricity
+      applies_to: "workshop_electricity"
+      rule: "Add directly attributable kWh to remaining shared kWh multiplied by the cohort's driver share, then divide by its accepted job count. Remove the already submetered component before allocating the remainder. If no causal driver is supportable, record the unreconciled portion as incomplete."
+      inputs:
+        - cp_energy
+        - cp_order
+      output: "kWh per reference flow"
+      source_ids:
+        - ghgp-product-allocation
+    - id: direct_exhaust
+      applies_to: "fossil_co2, biogenic_co2, methane, nitrous_oxide, carbon_monoxide"
+      rule: "Use measured species mass or join actual service-induced activity to compatible mode-based factors before aggregating. A fuel-carbon calculation must distinguish fossil and biogenic sources and document the conversion basis. Keep each resulting substance in its own air output. Road-distance factors cannot represent a stationary test with only an idling record."
+      inputs:
+        - cp_engine
+        - cp_exhaust
+        - cp_order
+      output: "kg per species per reference flow"
+      source_ids:
+        - epa-mobile-combustion
+        - epa-moves-idling
+  data_quality_requirements:
+    - id: dq_acceptance
+      applies_to: "accepted_change"
+      requirement: "An accepted completed service requires a matched vehicle and qualifying procedure, verified oil and parts, final oil level, no unresolved leak at the filter or drain plug, any applicable indicator update, and acceptance. Missing or failed checks prevent counting that order as a completed output."
+      evidence: "cp_order; cp_oil; cp_parts"
+    - id: dq_mass
+      applies_to: "fresh_oil, used_oil, used_filter"
+      requirement: "Check tank and stock windows, gross/net weighing, density applicability, service-to-cohort matching and the nonoverlapping filter and free liquid masses. Flag discrepant or unavailable records. New-oil consumption and drained oil need not be equal because the vehicle arrives with an existing lubricant stock."
+      evidence: "cp_oil; cp_waste"
+    - id: dq_custody
+      applies_to: "all waste outputs"
+      requirement: "Identify stream condition, waste destination and receipt or record the unknown treatment route as a coverage gap. A claim of recycling requires evidence of the actual treatment."
+      evidence: "cp_waste"
+    - id: dq_scope
+      applies_to: "all inventory rows"
+      requirement: "Document any unavailable factor, missing provider or flow identity, absent conditional exchange and applicability decision. Use a measured zero only when supported by the logs and avoid treating missing data as zero."
+      evidence: "work-order, meter, custody and provider records"
+validation_rules:
+  - rule_id: validate_service
+    applies_to: "accepted_change"
+    rule: "Verify 1 item of the qualified accepted service, one applicable work-order task and a passed level and leak check. Check the oil and filter were both replaced. Split any bundled tasks and verify the count is independent of currency, car mass, job hours or litres."
+    source_ids:
+      - honda-civic-2022-oil
+  - rule_id: validate_denominator
+    applies_to: "all inventory rows"
+    rule: "Verify a positive accepted-job count for the declared cohort, consistent observation periods, treatment of rework and shared meter shares, and the same service denominator throughout. Confirm the service unit exports as Item(s) without numerical conversion."
+    source_ids:
+      - ghgp-product-allocation
+  - rule_id: validate_waste
+    applies_to: "used_oil, used_filter, used_washer, oily_wipe, filter_carton_waste"
+    rule: "Check collection weights, drainage state, custody and receiving route against input and stock records. Rule out duplicate filter-retained oil and free oil. Retain unproven treatment or waste-classification applicability as a gap."
+    source_ids:
+      - epa-used-oil
+  - rule_id: validate_foreground_gates
+    applies_to: "oil_change"
+    rule: "Verify vehicle intake conditions, task-specific work and direct engine activity, handoff, own workshop and subcontract split, and documented background interfaces and exclusions. Reject unqualified general-repair footprints and unsupported recycling credits."
+    source_ids:
+      - unsd-cpc3-87141
+      - honda-civic-2022-oil
+      - ghgp-product-allocation
+  - rule_id: validate_exchange_identity
+    applies_to: "all inventory rows"
+    rule: "Resolve actual flow and provider identities before claiming linked inventory coverage. Review separate flow types and pollutant species, unmeasured applicable exchanges, unit and stock conversion, and any unverified supplier or downstream link."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "workshop_engine_oil_and_filter_change_service"
+  downstream_use: "Identified maintenance component in a passenger-car use or workshop service model"
+  allowed_use: "One accepted comparable workshop change of engine oil, filter and washer for the declared gasoline vehicle configuration"
+  excluded_use: "Whole vehicle life, all CPC 87141 services, broad maintenance contract, independent technical inspection, oil manufacture or recovered-product environmental performance"
+  required_metadata: "Reference qualifiers, matched site and period, denominator, allocations, direct engine mode, fuel and electricity supply, waste stream condition, custody and destination, provider links and boundary disclosures"
+  required_quality_disclosure: "Dispensed and waste mass method, stock closure, missing exchange identities or factors, configuration limitations, treatment evidence and the applicability of excluded items"
+  update_trigger: "Changed engine or service procedure, oil specification or packaging route, vehicle powertrain, supplied parts, fuel, electricity system, waste destination, or evidence that alters shared allocations"
+data_sources:
+  - id: "unsd-cpc3-87141"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, subclass 87141, printed pp. 467–468. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Maintenance inclusion, broader subclass scope and official exclusions"
+  - id: "honda-civic-2022-oil"
+    type: "handbook"
+    reference: "Honda, 2022 Civic Sedan Owner’s Manual, US edition, Recommended Engine Oil and Changing the Engine Oil and Oil Filter, printed pp. 660 and 664–666. https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202222OM/enu/AT202222OM.PDF"
+    used_for: "SAE 0W-20 reference configuration, oil and part replacement, 2.0 L engine nominal refill, and oil level and leak checks"
+  - id: "epa-used-oil"
+    type: "official_guidance"
+    reference: "US EPA, Managing Used Oil: Answers to Frequent Questions for Businesses, sections on filters, spills, storage and transport. https://www.epa.gov/hw/managing-used-oil-answers-frequent-questions-businesses"
+    used_for: "Distinction between drained liquid and filter or wipe residues, segregation and documented handling. Legal examples are specific to the US context."
+  - id: "ghgp-product-allocation"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapter 9, especially tables 9.1 and 9.2. https://ghgprotocol.org/product-standard"
+    used_for: "Subdivision, physical allocation basis and separately justified recycling treatment. No claim of full standard conformity."
+  - id: "epa-mobile-combustion"
+    type: "method_factor"
+    reference: "US EPA, GHG Inventory Guidance: Direct Emissions from Mobile Combustion Sources, sections 2 and 4. https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10199ZN.txt"
+    used_for: "Fuel and carbon bookkeeping, GHG distinctions and activity matching. No default vehicle emission factor adopted."
+  - id: "epa-moves-idling"
+    type: "official_guidance"
+    reference: "US EPA, MOVES Greenhouse Gas Guidance, EPA-420-B-24-023, June 2024, section 4.14. https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101AKJW.txt"
+    used_for: "Off-network idle activity and applicability checks, with no assumed default workshop duty."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:2927597de84005c147c69923e34adc1c1febb954b3e73382747ba71963d44ea5"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5695"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5695
+          line: 59
+          column: 1
+        end:
+          offset: 9218
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | In-service vehicle received at the workshop for the scheduled oil-and-filter change, with its existing oil and filter installed |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Bulk-dispensed SAE 0W-20 sump drain and refill and spin-on filter plus drain-plug washer replacement on a qualifying non-hybrid gasoline passenger car |\n| recursive_input_rule | Separate the covered task from other bundled work. A subcontracted stage enters as an identified service input with matched scope and no duplicate workshop inventory for that stage. |\n| upstream_dataset_requirement | Link actual lubricant and replacement part supply, incoming logistics where included, and attributable fuel and electricity supply. Link each waste stream to documented onward transport and treatment when extending the foreground inventory. |\n| disclosure | Declare vehicle and engine, manufacturer procedure, workshop and observation period, load measurement and allocation, waste collection point and destination, any excluded capital equipment and any unlinked background process. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `workshop_gates` | oil_change | Include intake, any service-required warming, sump draining, old filter and washer removal, refill and replacement, functional checks, attributable cleanup and vehicle handoff. Include the fuel, electricity and releases caused by the task, including any indispensable engine run during the checks. Record vehicle arrival condition so customer travel and unrelated running stay outside the task. | honda-civic-2022-oil |\n| `installed_materials` | oil_change | Count new oil, filter and washer when issued and used in the covered task, regardless of who supplies them. The customer vehicle and pre-existing contents define intake condition. Their prior manufacture and use, routine post-handoff driving, separate repair and customer travel fall outside this service. Record used oil and the removed components on exit. | honda-civic-2022-oil |\n| `waste_custody` | used_oil, used_filter, used_washer, oily_wipe, filter_carton_waste | Include attributable on-site collection, segregation, storage and handover to the first receiving party. Model onward collection transport, treatment and recovery in linked processes with the evidenced path, even when performed after vehicle handoff. The workshop output records physical transfer of each stream, without using a treatment or recycling credit as its quantity. The applicable jurisdiction governs waste classification and handling. | epa-used-oil |\n| `operations_boundary` | oil_change | Include attributable workshop operation and the actual flow rows for support energy, consumables, packaging, wastes and direct emissions. This operational profile excludes fixed workshop building and service-equipment capital. Document that exclusion and any separate capital module along with the model boundary. |  |\n| `check_engine_emissions` | service_gasoline, fossil_co2, biogenic_co2, methane, nitrous_oxide, carbon_monoxide | Record fuel and direct exhaust from service-induced engine starts, warming, idling or in-bay movement. Use activity- and vehicle-matched records or measurements. Keep upstream fuel production in the fuel provider. Classify additional applicable pollutants in separate exchanges and evidence any gap. | epa-mobile-combustion; epa-moves-idling |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 8
+              column: 1
+            end:
+              offset: 298
+              line: 8
+              column: 72
+          text: "# Workshop engine-oil and oil-filter change for gasoline passenger cars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5695
+              line: 59
+              column: 1
+            end:
+              offset: 5716
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22075"
+      family: "allocation"
+      span:
+        start:
+          offset: 22075
+          line: 358
+          column: 1
+        end:
+          offset: 23663
+          line: 366
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `single_service` | accepted_change | All directly attributable resources and releases enter the covered maintenance task. Use separate work-order task lines, meters and stock records to subdivide a bundled service. Allocate compatible attributable rework and failed attempts to the observed cohort and count only finally accepted services. | ghgp-product-allocation |\n| `shared_operations` | workshop_electricity | Divide the operation by direct metering first. Allocate the remaining independently reconciled shared meter component by a causal driver: actual equipment duty and load for equipment, or occupied bay-time if a given lighting or extraction branch serves comparable bays at stable load. Document the matching period, eligible numerator, all user activity in the driver denominator, closure to the meter total and sensitivity where driver fit is uncertain. | ghgp-product-allocation |\n| `discarded_material` | used_oil, used_filter, used_washer, oily_wipe, filter_carton_waste | In this waste-output profile assign the workshop task burdens to the service and retain treatment links. Destination, collection payment or scrap proceeds alone do not make a manufactured co-product and confer no substitution credit. A study treating a recovered secondary material as a co-product must state and justify a separate recycling boundary, consistently account for treatment and disclose its allocation method and sensitivity. | epa-used-oil; ghgp-product-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 8
+              column: 1
+            end:
+              offset: 298
+              line: 8
+              column: 72
+          text: "# Workshop engine-oil and oil-filter change for gasoline passenger cars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22075
+              line: 358
+              column: 1
+            end:
+              offset: 22115
+              line: 358
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33822"
+      family: "validation"
+      span:
+        start:
+          offset: 33822
+          line: 402
+          column: 1
+        end:
+          offset: 35594
+          line: 412
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service` | accepted_change | Verify 1 item of the qualified accepted service, one applicable work-order task and a passed level and leak check. Check the oil and filter were both replaced. Split any bundled tasks and verify the count is independent of currency, car mass, job hours or litres. | honda-civic-2022-oil |\n| `validate_denominator` | all inventory rows | Verify a positive accepted-job count for the declared cohort, consistent observation periods, treatment of rework and shared meter shares, and the same service denominator throughout. Confirm the service unit exports as Item(s) without numerical conversion. | ghgp-product-allocation |\n| `validate_waste` | used_oil, used_filter, used_washer, oily_wipe, filter_carton_waste | Check collection weights, drainage state, custody and receiving route against input and stock records. Rule out duplicate filter-retained oil and free oil. Retain unproven treatment or waste-classification applicability as a gap. | epa-used-oil |\n| `validate_foreground_gates` | oil_change | Verify vehicle intake conditions, task-specific work and direct engine activity, handoff, own workshop and subcontract split, and documented background interfaces and exclusions. Reject unqualified general-repair footprints and unsupported recycling credits. | unsd-cpc3-87141; honda-civic-2022-oil; ghgp-product-allocation |\n| `validate_exchange_identity` | all inventory rows | Resolve actual flow and provider identities before claiming linked inventory coverage. Review separate flow types and pollutant species, unmeasured applicable exchanges, unit and stock conversion, and any unverified supplier or downstream link. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 227
+              line: 8
+              column: 1
+            end:
+              offset: 298
+              line: 8
+              column: 72
+          text: "# Workshop engine-oil and oil-filter change for gasoline passenger cars"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33822
+              line: 402
+              column: 1
+            end:
+              offset: 33844
+              line: 402
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "workshop_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_5695"
+      source_span:
+        start:
+          offset: 6971
+          line: 74
+          column: 1
+        end:
+          offset: 7424
+          line: 74
+          column: 454
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "installed_materials"
+      identity_kind: "explicit"
+      unit_id: "normative_5695"
+      source_span:
+        start:
+          offset: 7425
+          line: 75
+          column: 1
+        end:
+          offset: 7846
+          line: 75
+          column: 422
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "waste_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_5695"
+      source_span:
+        start:
+          offset: 7847
+          line: 76
+          column: 1
+        end:
+          offset: 8399
+          line: 76
+          column: 553
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "operations_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_5695"
+      source_span:
+        start:
+          offset: 8400
+          line: 77
+          column: 1
+        end:
+          offset: 8757
+          line: 77
+          column: 358
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "check_engine_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_5695"
+      source_span:
+        start:
+          offset: 8758
+          line: 78
+          column: 1
+        end:
+          offset: 9216
+          line: 78
+          column: 459
+    - pointer: "/allocation_rules/0"
+      rule_id: "single_service"
+      identity_kind: "explicit"
+      unit_id: "normative_22075"
+      source_span:
+        start:
+          offset: 22188
+          line: 362
+          column: 1
+        end:
+          offset: 22557
+          line: 362
+          column: 370
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_22075"
+      source_span:
+        start:
+          offset: 22558
+          line: 363
+          column: 1
+        end:
+          offset: 23086
+          line: 363
+          column: 529
+    - pointer: "/allocation_rules/2"
+      rule_id: "discarded_material"
+      identity_kind: "explicit"
+      unit_id: "normative_22075"
+      source_span:
+        start:
+          offset: 23087
+          line: 364
+          column: 1
+        end:
+          offset: 23661
+          line: 364
+          column: 575
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service"
+      identity_kind: "explicit"
+      unit_id: "normative_33822"
+      source_span:
+        start:
+          offset: 33917
+          line: 406
+          column: 1
+        end:
+          offset: 34246
+          line: 406
+          column: 330
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_33822"
+      source_span:
+        start:
+          offset: 34247
+          line: 407
+          column: 1
+        end:
+          offset: 34580
+          line: 407
+          column: 334
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_33822"
+      source_span:
+        start:
+          offset: 34581
+          line: 408
+          column: 1
+        end:
+          offset: 34917
+          line: 408
+          column: 337
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_foreground_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_33822"
+      source_span:
+        start:
+          offset: 34918
+          line: 409
+          column: 1
+        end:
+          offset: 35288
+          line: 409
+          column: 371
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_exchange_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_33822"
+      source_span:
+        start:
+          offset: 35289
+          line: 410
+          column: 1
+        end:
+          offset: 35592
+          line: 410
+          column: 304
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5695"
+      source_span:
+        start:
+          offset: 5695
+          line: 59
+          column: 1
+        end:
+          offset: 5716
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5695"
+      source_span:
+        start:
+          offset: 5744
+          line: 63
+          column: 1
+        end:
+          offset: 6898
+          line: 70
+          column: 243
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22075"
+      source_span:
+        start:
+          offset: 22075
+          line: 358
+          column: 1
+        end:
+          offset: 22115
+          line: 358
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33822"
+      source_span:
+        start:
+          offset: 33822
+          line: 402
+          column: 1
+        end:
+          offset: 33844
+          line: 402
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:2927597de84005c147c69923e34adc1c1febb954b3e73382747ba71963d44ea5"
+  generated_content_sha256: "sha256:c04c92aaa7a615de348a4c305f594a4376b726e341679abeb0d535e872bb9ee1"

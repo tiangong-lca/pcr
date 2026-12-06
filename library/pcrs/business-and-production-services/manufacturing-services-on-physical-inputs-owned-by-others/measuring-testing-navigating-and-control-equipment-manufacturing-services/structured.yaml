@@ -1,10 +1,1120 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88745"
-  title: "Measuring, testing, navigating and control equipment manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.measuring-testing-navigating-and-control-equipment-manufacturing-services"
+  classification_refs: "CPC 3.0 88745, narrower first manufacture of customer-owned wired industrial force transducers under the Division 88 fee and ownership conditions"
+  covered_products: "Factory manufacture of a new complete wired force transducer from a customer's prepared non-sensing steel load member"
+  excluded_products: "Temporary instrumentation, incomplete parts, load hardware without added measuring function, goods sold on the provider's own account, repair, calibration-only or testing-only work, installation, and specialized applications excluded in section 1"
+  representative_product: "One completed, separately identifiable wired force transducer for routine measurements at a fixed civilian industrial station"
+  production_route: "Verified steel member receipt, factory conversion, first instrument verification, accepted factory handback"
+  market_state: "Completed paid service at documented first factory handback of the accepted customer-owned instrument"
+functional_unit:
+  what: "Completed factory conversion service for a new wired force transducer from a customer-owned non-sensing steel load member"
+  how_much: "1 accepted complete instrument at first factory handback"
+  how_well: "The released instrument has a traceable serial or unique item identifier and a distinct wired force signal. Its first factory verification meets the acceptance criteria in the applicable order or specification revision."
+  how_long_or_cycle: "One closed production cycle from documented receipt to first accepted factory handback, including attributable same-order rework and repeat verification"
+  reference_flow_link: "completed_force_transducer_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_job_gate
+      applies_to: "every included order or closed sublot"
+      rule: "Match the title and distinct fee evidence for the incoming steel and finished instrument to actual gate receipt, first acceptance and handback. Exclude orders with a missing link or mixed service and goods charges that cannot establish the conversion fee."
+      source_ids:
+        - unsd-cpc3-measurement-services-2025
+        - unsd-isic4-measuring-equipment
+    - rule_id: boundary_factory_records
+      applies_to: "receiving, conversion and first release"
+      rule: "Include attributable intake, handling, materials, conversion, same-order corrections, initial verification and any actual factory-gate packing. Include direct energy and justified shared use; add observed exchanges as separate rows. Exclude prior manufacture of the steel member, off-site freight, field work, downstream operation and eventual instrument end of life."
+      source_ids:
+        - pcb-custom-load-2013
+        - texense-sgda-catalog
+        - force-logic-custom-manufacture
+        - eu-pef-method-2021
+    - rule_id: boundary_transfer_fates
+      applies_to: "customer property, rejects and collected waste"
+      rule: "Record unused and rejected items as physical returns when the customer actually takes custody. Record actual generator, recipient and treatment when a residual goes to a waste route. Retain title and responsibility for customer-owned metal losses. Count each disposition once, including an attributable treatment linked to this service; disclose any treatment responsibility carried in the customer's separate model."
+      source_ids:
+        - unsd-cpc3-measurement-services-2025
+        - eu-pef-method-2021
+boundary_abstraction:
+  declared_starting_condition: "Prepared steel load member of known identity accepted at the factory with traceable customer title and records of its prior non-sensing state"
+  starting_condition_role: "Customer-owned principal physical input to the conversion foreground"
+  product_classification_scope: "Distinct fee-based first manufacture of a complete wired force transducer through documented factory acceptance and handback"
+  recursive_input_rule: "Keep staged parts, fixture cycles and repeat checks internal to the job. Link the actual customer-owned member and applicable background flows once in a combined goods-and-service model."
+  upstream_dataset_requirement: "The service model covers attributable provider supplies, electricity and treatment for provider-managed waste. Link production of the customer member and external logistics separately in the customer's goods model. Preserve any supplied member that was lost or rejected in that model."
+  disclosure: "Record cohort and dates, process and meter coverage, applicable part and release revisions, fee and both title facts, material responsibility and residual destinations, and any unquantified exchanges."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Toll manufacture service for a new wired industrial force transducer"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Same order fee and documented title to principal input and instrument"
+    - "manufacturing site and cohort dates"
+    - "incoming member ID and prior non-sensing condition"
+    - "finished instrument ID and revision"
+    - "stationary civilian industrial purpose"
+    - "declared wired force-measurement output and acceptance criteria"
+    - "first verification and handback records"
+    - "responsibility for residuals"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_unique_service
+    applies_to: "completed_force_transducer_service, accepted_transducer_out"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Join each unique finished ID to its incoming member, current specification, first acceptance and custody handback. Maintain separate service and physical counts and reconcile them one to one."
+  - id: measure_steel_custody
+    applies_to: "customer steel balance"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use tared receipt and destination weights or traceable order records for the steel member. Reconcile estimated retained steel against observed finished net mass with provider additions separately accounted for. Preserve the actual weighing basis, date and resolution."
+  - id: measure_metered_electricity
+    applies_to: "grid_electricity_in"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh, MJ"
+    rule: "Retain interval kWh by equipment or reconciled meter; use 1 kWh = 3.6 MJ only where the linked dataset uses MJ. Use nonoverlapping readings for production, rework and accepted-release verification."
+process_map:
+  - id: member_receipt
+    name: "Member receipt and custody"
+    inclusion: "required"
+    inclusion_condition: "Every covered job"
+    role: "Identify and reconcile incoming customer steel and unused returns"
+    quantitative_reference: "1 item reference flow"
+  - id: factory_conversion
+    name: "Conversion and same-order rework"
+    inclusion: "required"
+    inclusion_condition: "Every covered job"
+    role: "Account for issued additions, material losses and attributable plant resources"
+    quantitative_reference: "1 item reference flow"
+  - id: factory_release
+    name: "First verification and accepted handback"
+    inclusion: "required"
+    inclusion_condition: "Every covered job"
+    role: "Verify the first accepted release and record the two corresponding gate outputs"
+    quantitative_reference: "1 item reference flow"
+process_inventory:
+  - id: member_receipt
+    label: "Member receipt and custody"
+    inputs:
+      product:
+        - row_id: steel_member_in
+          role: "Prepared steel load member received in custody"
+          name: "Prepared non-sensing steel load member"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the traceable customer member in its prepared non-sensing condition. Retain the item and lot ID, specification and net steel mass."
+          amount:
+            expression: "Net attributable received mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-measurement-services-2025
+                - pcb-custom-load-2013
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: unused_member_return
+          role: "Unused steel load member returned"
+          name: "Unused prepared steel load member"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a qualifying unused member only when the original customer took custody back. Leave any unchanged member still on site in closing stock."
+          amount:
+            expression: "Net attributable custody return mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-measurement-services-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: factory_conversion
+    label: "Conversion and same-order rework"
+    inputs:
+      product:
+        - row_id: foil_gauge_in
+          role: "Metal-foil strain gauge"
+          name: "Metal-foil strain gauge"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the net issue by gauge specification and trace actual use in acceptable items, rework and rejects from the parts issue records."
+          amount:
+            expression: "Issued items less unused returns, adjusted for in-scope stock and normalized per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - texense-sgda-catalog
+            ranges: []
+        - row_id: signal_cable_in
+          role: "Insulated copper signal cable"
+          name: "Insulated copper signal cable"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record attributable cable mass by cable specification using net issue weight or measured length and verified mass per length for the same cable. Keep it separate from the strain gauge and any other installed material."
+          amount:
+            expression: "Attributable net cable consumption per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - texense-sgda-catalog
+            ranges: []
+        - row_id: m_bond_610_adhesive_in
+          role: "M-Bond 610 Adhesive"
+          name: "M-Bond 610 Adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the conventional resin formulation only where its container, lot and SDS match an actual issue for qualified force-transducer gauge bonding. Use the resin component mass on a component-level basis; keep any kit total as a custody cross-check."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - mm-610-adhesive-sds
+            ranges: []
+        - row_id: m_bond_600_610_curing_agent_in
+          role: "M-Bond Curing Agent 600-610"
+          name: "M-Bond Curing Agent 600-610"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual conventional curing-agent formulation from the labeled receipt and its SDS, when qualified for the same bonded gauge build. Account for the measured curing-agent mass independently of the resin."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - mm-600-610-agent-sds
+            ranges: []
+        - row_id: m_bond_610_adhesive_lvoc_in
+          role: "M-Bond 610 Adhesive LVOC"
+          name: "M-Bond 610 Adhesive LVOC"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the LVOC resin formulation when its labeled receipt and SDS match an actual issue and the approved transducer bonding specification. Keep formulation changes as separate lot accounts."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - mm-610-lvoc-sds
+            ranges: []
+        - row_id: m_bond_600_610_curing_agent_lvoc_in
+          role: "M-Bond 600-610 Curing Agent LVOC"
+          name: "M-Bond 600-610 Curing Agent LVOC"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separately identified LVOC curing-agent formulation only if verified on the actual job as approved and issued. Keep the issued and returned mass traceable to the curing-agent container."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - mm-600-610-agent-lvoc-sds
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Consolidate attributable site grid consumption, including separate first-verification and rework readings where present. Identify supply geography, interval and actual point of use in the study."
+          amount:
+            expression: "Attributable nonoverlapping electricity total per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: steel_offcut_out
+          role: "Separated steel offcut sent for waste treatment"
+          name: "Separated steel offcut waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for segregated steel removed from the customer member that actually leaves under a waste treatment or recovery arrangement. Account for usable returns, mixed electronic rejects and retained stocks separately."
+          amount:
+            expression: "Verified attributable offcut mass sent to the recorded treatment per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: m_bond_610_uncured_residue_out
+          role: "Segregated uncured M-Bond 610 bonding residue"
+          name: "Segregated uncured M-Bond 610 bonding residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply when identifiable mixed, uncured residue from the actual M-Bond 610 formulation combination is weighed as a separate waste. Keep different combinations in separate records, with inventory and first verified receiver. For residual unmixed products, document the actual individual formulation on its own waste row when applicable."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: m_bond_610_cured_residue_out
+          role: "Segregated cured M-Bond 610 bonding residue"
+          name: "Segregated cured M-Bond 610 bonding residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply to identifiable cured residue actually separated and weighed as its own waste stream. Leave adhesive retained on an intact instrument or in a mixed discard in that item's actual fate account. Track any separately held material to its verified disposition."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        - row_id: tetrahydrofuran_to_air
+          role: "Tetrahydrofuran to air"
+          name: "Tetrahydrofuran to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual formulation and site evidence link CAS 109-99-9 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_air
+              source_ids:
+                - mm-610-adhesive-sds
+                - mm-610-lvoc-sds
+                - mm-600-610-agent-lvoc-sds
+                - us-epa-method-18
+            ranges: []
+        - row_id: butanone_to_air
+          role: "Butanone to air"
+          name: "Butanone to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual formulation and site evidence link CAS 78-93-3 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_air
+              source_ids:
+                - mm-610-adhesive-sds
+                - mm-610-lvoc-sds
+                - us-epa-method-18
+            ranges: []
+        - row_id: acetone_to_air
+          role: "Acetone to air"
+          name: "Acetone to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual formulation and site evidence link CAS 67-64-1 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_air
+              source_ids:
+                - mm-610-lvoc-sds
+                - mm-600-610-agent-lvoc-sds
+                - us-epa-method-18
+            ranges: []
+  - id: factory_release
+    label: "First verification and accepted handback"
+    inputs:
+      product:
+        - row_id: handback_carton_in
+          role: "Corrugated board box for handback"
+          name: "corrugated board boxes"
+          flow_type: "product"
+          flow_ref:
+            uuid: "4f197bec-7b3b-11dd-ad8b-0800200c9a66"
+          property_unit: "Mass / kg"
+          description: "Record the corrugated box only when it is attributable to factory-gate handback. Use measured or verified net box mass and account for liners and other packing materials in their own exchanges."
+          amount:
+            expression: "Net attributable corrugated box mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_carton_mass
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_force_transducer_service
+          role: "Completed manufacture service"
+          name: "Toll manufacture service for a new wired industrial force transducer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Tie every count to a first accepted handback of the uniquely identified complete wired transducer covered by the fee agreement."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-measurement-services-2025
+                - texense-sgda-catalog
+            ranges: []
+        - row_id: accepted_transducer_out
+          role: "Accepted physical customer instrument returned"
+          name: "New wired industrial force transducer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Reconcile the instrument's serial and actual physical custody back to the customer. Carry its verified net mass separately where needed for material reconciliation."
+          amount:
+            expression: "1 instrument returned per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-measurement-services-2025
+                - texense-sgda-catalog
+            ranges: []
+      waste:
+        - row_id: rejected_transducer_out
+          role: "Intact rejected transducer sent for waste treatment"
+          name: "Rejected wired force transducer waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the whole rejected article where the actual disposition is treatment as a mixed waste item. An instrument held for rework or physically returned to the customer follows its actual stock or custody record. Keep physically separated fractions on their own rows."
+          amount:
+            expression: "Net attributable mass of intact rejected instruments sent to the recorded treatment per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - eu-pef-method-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_order_direct
+    applies_to: "dedicated resources and attributable rejects"
+    rule: "Assign direct resources, first verification, repeat checks, same-order rework and terminal rejects to the closed job or sublot that incurred them. Divide by accepted releases only after including those burdens. An order without any accepted release has no service denominator. Include its documented attributable failure losses only within the defined representative cohort for that same route, with the rationale disclosed."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: allocate_shared_equipment
+    applies_to: "shared meters and equipment"
+    rule: "Subdivide using direct readings first. For a genuinely shared residual, use matched measured power and equipment time or validated runtime fractions for comparable loads, using the same interval for covered and other jobs. Reconcile child measurements and residual to the parent total. Without a supported driver, leave the share unresolved and identify its coverage. Order price is evidence of the service boundary."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: allocate_custody_and_residuals
+    applies_to: "physical handback, recovered steel and rejects"
+    rule: "Keep the accepted physical return as the material result paired with the service. Assign no additional service count or co-product share to that return, unused customer steel or rejected articles. Document actual receiving parties and use the declared study waste method once for an applicable recovery or treatment route. A generic recycling outlet alone establishes no credit."
+    source_ids:
+      - unsd-cpc3-measurement-services-2025
+      - eu-pef-method-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_custody
+      process_id: "member_receipt"
+      flow_role: "Eligibility and customer member balance"
+      record_type: "Contract, invoice and goods receipt"
+      raw_fields: "order ID, fee line, owner at each gate, item ID, prior condition, receipt date, steel mass, stock and returns"
+      collection_method: "Join signed terms, distinct fee evidence and receipt inspection to lot/serial records; use tared net mass or verified supplier weights"
+      unit: "item, kg"
+      frequency: "Each covered order and movement"
+      temporal_coverage: "Closed job dates and opening/closing stock cutoffs"
+      site_scope: "Receiving and production stock at the declared factory"
+      aggregation_rule: "Reconcile by job and member ID, retaining customer custody separately"
+      quality_evidence: "Title and fee records, condition evidence, scale resolution and dated custody register"
+    - protocol_id: cp_conversion_records
+      process_id: "factory_conversion"
+      flow_role: "Added supplies, rework and utilities"
+      record_type: "Parts issue, work order and interval-meter log"
+      raw_fields: "order and part IDs, actual issues/returns, stock change, added material masses, meter IDs, covered interval and equipment minutes, rework and reason"
+      collection_method: "Match actual net issues, metered readings, shared drivers and rework to each eligible job"
+      unit: "item, kg, kWh, min"
+      frequency: "Each work event and metered interval"
+      temporal_coverage: "Same matched cohort, including attributable rework and first verification"
+      site_scope: "Declared workstations and parent and child meter coverage"
+      aggregation_rule: "Total by actual material type and nonoverlapping electricity interval, then normalize to accepted service"
+      quality_evidence: "Meter map and checks, issue slips, time logs and reconciliation of shared energy"
+    - protocol_id: cp_release_and_fate
+      process_id: "factory_release"
+      flow_role: "Acceptance, handback and residual destination"
+      record_type: "Serial release, custody note and disposition ledger"
+      raw_fields: "incoming and finished IDs, applicable revision, force-output acceptance evidence and date, handback proof, net instrument mass where measured, corrugated box net mass when used, rejected ID, residual mass, owner, recipient and treatment"
+      collection_method: "Match first verification disposition and handback at item level; reconcile measured or ticketed residual amounts to actual recipient and outcome"
+      unit: "item, kg"
+      frequency: "Each verification, handback, return and waste transfer"
+      temporal_coverage: "Same job or sublot through final reconciliation, with dated late tickets"
+      site_scope: "Factory release gate and first documented destination"
+      aggregation_rule: "Deduplicate first accepted IDs; sum each actual output or residual fate once"
+      quality_evidence: "Signed release or acceptance packet, custody note and applicable transfer or treatment ticket"
+    - protocol_id: cp_gauge_bond_materials
+      process_id: "factory_conversion"
+      flow_role: "Qualified bonding formulations and residues"
+      record_type: "Approved bonding specification, receipt and issue log, tared weights and waste ledger"
+      raw_fields: "Order, bonded gauge and specification, as-received product and SDS revision, component lot, tared issue and usable returns, inventory and work in progress, rework, retained mass where measurable, segregated residue by cure state, waste recipient"
+      collection_method: "Reconcile each received formulation and actual net issue. Distinguish internal mixed batches from supply and separately record measured residue and recipient."
+      unit: "kg"
+      frequency: "Each receipt, issue, return, attributable rework and waste transfer"
+      temporal_coverage: "Same closed cohort, including matched work in progress at the cutoffs"
+      site_scope: "Declared bonding and cure stations, stock and first receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "As-received label, actual issue and tare, matching variant and accepted build, documented fates"
+    - protocol_id: cp_gauge_bond_air
+      process_id: "factory_conversion"
+      flow_role: "Species-specific bonding and cure releases to air"
+      record_type: "Matched process log and emission test"
+      raw_fields: "Job and lot, bonding or cure period, outlet, control and bypass status, identified compound, concentration and gas flow on a common basis, sampling coverage, detection limit and uncertainty"
+      collection_method: "Qualify the sampling method, such as Method 18 where its applicability and sensitivity are demonstrated. Quantify the species at the actual boundary after any control and assign results to the matched process periods. Use a suitable separate method for any diffuse release."
+      unit: "kg, mg/m3, m3/h, h"
+      frequency: "Each representative source and operating state over documented intervals"
+      temporal_coverage: "Same actual bonding and cure batches and matched factory intervals"
+      site_scope: "Actual external air boundary and documented control points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Compound-specific validated method, time and flow match, control and bypass records, uncertainty and limits"
+    - protocol_id: cp_carton_mass
+      process_id: "factory_release"
+      flow_role: "Corrugated board box"
+      record_type: "Packaging issue record and release note"
+      raw_fields: "order, handback ID, box specification, number issued and returned, measured net box mass or verified mass per box"
+      collection_method: "Weigh empty boxes or use a documented unit mass for the matching specification; attribute only the boxes leaving at the factory gate"
+      unit: "kg"
+      frequency: "Every packed handback"
+      temporal_coverage: "Same matched production cohort and release dates"
+      site_scope: "Packing station at the declared factory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Packaging issue and custody records, scale check or verified mass specification"
+  calculation_rules:
+    - id: calc_closed_order_count
+      applies_to: "completed_force_transducer_service, accepted_transducer_out"
+      rule: "N = number of unique linked instruments reaching first documented acceptance and factory handback. Normalize each attributable exchange by N only for a closed cohort with N greater than zero. Count repeat releases of the same ID once."
+      inputs:
+        - "Eligibility fields"
+        - "verification and custody records"
+        - "assigned exchange totals"
+      output: "Accepted count N and inventory per reference flow"
+      source_ids:
+        - unsd-cpc3-measurement-services-2025
+        - eu-pef-method-2021
+    - id: calc_steel_custody_balance
+      applies_to: "Principal steel and provider additions"
+      rule: "Opening steel plus received steel equals closing steel plus retained steel in accepted instruments plus unused or rejected steel returned plus actual steel losses; compare in kg using the same cohort and weighing basis. Keep the steel share of an intact rejected instrument separate in the steel ledger. Reconcile provider additions by net issue, use, residual and stock in their own ledger."
+      inputs:
+        - "Opening and closing stock"
+        - "received and net weights"
+        - returns
+        - "material use and final disposition"
+      output: "Steel and additions balance with documented residual and uncertainty"
+      source_ids:
+        - eu-pef-method-2021
+    - id: calc_gauge_bond_materials
+      applies_to: "Recorded bonding components and residues"
+      rule: "For each issued formulation, reconcile opening stock and actual receipts to unused closing stock, usable returns and actual attributable consumption. Trace consumed material to bonded or rejected articles, segregated cured or uncured residue, other actual waste or verified release. Keep internal mixed batch transfers out of supplies and unresolved amounts open. Divide each attributable exchange by positive closed-cohort N."
+      inputs:
+        - cp_gauge_bond_materials
+        - calc_closed_order_count
+      output: "kg per reference flow for the actual formulation or separate residual"
+      source_ids:
+        - mm-610-tds
+        - eu-pef-method-2021
+    - id: calc_gauge_bond_air
+      applies_to: "Quantified individual gases to air"
+      rule: "Use a measured released mass or sum each matched analyte concentration in mg/m3 multiplied by emitted gas volume in m3 on the same reference conditions, then multiply by 10^-6 to obtain kg. Use post-control measurements, separate any quantified diffuse releases and assign only the matched activity. Divide each species mass by positive closed-cohort N. Preserve below-limit and unmeasured coverage explicitly."
+      inputs:
+        - cp_gauge_bond_air
+        - calc_closed_order_count
+      output: "kg of each substance to air per reference flow"
+      source_ids:
+        - us-epa-method-18
+        - eu-pef-method-2021
+    - id: calc_site_electricity
+      applies_to: "grid_electricity_in"
+      rule: "Add exclusive readings and attributable shares of the remaining covered meter intervals. For an allocated interval, divide the in-scope equivalent equipment-time driver by the total comparable driver over that interval, and multiply by the residual reading. Convert kWh to MJ by multiplying by 3.6 only if needed."
+      inputs:
+        - "Dedicated and parent readings"
+        - intervals
+        - "verified equipment drivers"
+        - "declared unit"
+      output: "Attributable energy per reference flow and residual coverage"
+      source_ids:
+        - eu-pef-method-2021
+  data_quality_requirements:
+    - id: quality_order_complete
+      applies_to: "Each included order"
+      requirement: "Evidence must demonstrate same-order title on input and finished output, actual fee, original non-sensing condition, new force-output functionality, and first accepted factory handback."
+      evidence: "Linked order, fee line, intake evidence and signed acceptance and custody records"
+    - id: quality_cohort_matched
+      applies_to: "Inventory and denominator"
+      requirement: "Match revision, site, stock cut and production conditions for numerator, accepted count and shared drivers. Report held units, reopened rework and unreconciled stock separately until verified."
+      evidence: "Closed job ledger, inventory cutoffs, unique ID reconciliation and meter interval map"
+    - id: quality_missing_data
+      applies_to: "Consumption, waste and emissions"
+      requirement: "State measurement coverage, calibration and proxy limitations, residual responsibilities and unresolved exchange identities or amounts. Record a documented absence only when supported and classify unexplained gaps as incomplete."
+      evidence: "Site records, measurement uncertainty, supplier specs, meter and waste evidence and gap register"
+validation_rules:
+  - rule_id: val_route_eligibility
+    applies_to: "applicability and records"
+    rule: "Reject eligibility where title, distinct conversion fee, prior non-sensing status, completed wired force output, civilian industrial application or first accepted handback lacks matching evidence. Where only repairs or readings were delivered, route the record outside this PCR."
+    source_ids:
+      - unsd-cpc3-measurement-services-2025
+      - unsd-isic4-measuring-equipment
+      - texense-sgda-catalog
+  - rule_id: val_service_count
+    applies_to: "reference and normalization"
+    rule: "Require one product-output service row for the reference and one independently traceable physical handback per service item. Reconcile unique accepted IDs with N and every normalized quantity. Flag duplicated IDs, unfinished items, omitted rework and denominator zero."
+    source_ids:
+      - unsd-cpc3-measurement-services-2025
+      - eu-pef-method-2021
+  - rule_id: val_energy_and_fates
+    applies_to: "material and energy balances"
+    rule: "Check chronology, stock and actual destinations for accepted, returned, rejected and held parts. Compare material residuals to documented measurement uncertainty. Reconcile meter totals and subtract overlap. Flag a missing material fate, unsupported zero, missing build contribution or unexplained difference as incomplete."
+    source_ids:
+      - eu-pef-method-2021
+  - rule_id: val_gauge_bond_inputs_and_releases
+    applies_to: "Bonding formulations, residue and measured releases"
+    rule: "Match approved formulation and as-received label, SDS and actual issue. Check stock, installed or held material and each actual residual fate without duplicating kit or internal mixture mass. Require an independently supported boundary mass for each chemically identified release. Treat unquantified applicable emissions and unexplained material differences as incomplete evidence."
+    source_ids:
+      - mm-610-tds
+      - us-epa-method-18
+      - eu-pef-method-2021
+  - rule_id: val_native_and_disclosure
+    applies_to: "dataset release"
+    rule: "Verify each selected native flow against actual direction, identity, property, unit and geographical scope before a native dataset release; record unresolved items and disclosure separately. The method supplies no generic inventory ranges, certification or use performance."
+    source_ids:
+      - eu-pef-method-2021
+published_dataset_profile:
+  dataset_role: "secondary_dataset for completed site-specific manufacture service"
+  downstream_use: "Combine the service with matching customer steel member provenance, losses and external transport in the customer goods model. Track handback once."
+  allowed_use: "Closed cohorts of the same conversion route, ownership, gate and application with measured or disclosed record coverage"
+  excluded_use: "Whole product life cycle, temporary or field instrumentation, calibration-only, own-account sale, software and controls, medical, aerospace, military or safety-critical application, and performance or conformity claims"
+  required_metadata: "Site, observation dates, job and item matching, starting steel specification and condition, title and fee basis, acceptance configuration and gate, and provider/customer separation"
+  required_quality_disclosure: "Meter coverage, shared driver and reconciliation, mass uncertainty, rework and reject shares, residual responsibility/destinations, native identity and foreground gaps, and any data substitutions"
+  update_trigger: "Change in gate, charge/title condition, starting member, accepted instrument family, site energy or allocation method, or residual treatment route"
+data_sources:
+  - id: "unsd-cpc3-measurement-services-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473 and 481](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Division 88 service ownership/fee definition and subclass 88745"
+  - id: "unsd-cpc3-structure"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 classification structure](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Structure_30Jun2025.csv)"
+    used_for: "Group 482 as goods-side context for complete measuring instruments"
+  - id: "unsd-isic4-measuring-equipment"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, ISIC Rev. 4 class 2651, Manufacture of measuring, testing, navigating and control equipment](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/2651)"
+    used_for: "Measuring instrument manufacture and separation from installation activity"
+  - id: "pcb-custom-load-2013"
+    type: "literature"
+    reference: "[PCB Load & Torque, Custom Load Solutions, 25 September 2013](https://www.pcb.com/about/press-room/2013-press-releases/13_9_25_pcb_load_and_torque_offer_custom_solutions)"
+    used_for: "Previously performed instrumentation of customer-supplied bolts for force measurement"
+  - id: "texense-sgda-catalog"
+    type: "handbook"
+    reference: "[Texense by Texys, Sensors Catalogue, Load/Effort Sensors, SGDA, p. 76](https://catalog.texense.com/texense-catalog.pdf)"
+    used_for: "Documented manufactured wired measuring article on a supplied part, with its own force signal and per-part calibration"
+  - id: "force-logic-custom-manufacture"
+    type: "literature"
+    reference: "[Force Logic UK, Custom Load Cell and Force Measurement Solutions](https://www.force-logic.co.uk/custom-solutions/)"
+    used_for: "Independent offer of manufacture on supplied structural components and complete transducer output distinguished from bonding alone"
+  - id: "mm-610-tds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond 610 technical data sheet, pp. 78–79](https://docs.micro-measurements.com/?id=2372)"
+    used_for: "High-precision transducer bonding and separately supplied resin and curing agent."
+  - id: "mm-610-adhesive-sds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond 610 Adhesive SDS, sections 1 and 3](https://docs.micro-measurements.com/?id=6501)"
+    used_for: "Conventional resin product identity and identified ingredients. Use the SDS matching the actual supply."
+  - id: "mm-600-610-agent-sds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond Curing Agent 600-610 SDS, section 1](https://docs.micro-measurements.com/?id=3689)"
+    used_for: "Distinct conventional curing-agent identity."
+  - id: "mm-610-lvoc-sds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond 610 Adhesive LVOC SDS, sections 1–3](https://docs.micro-measurements.com/?id=17071)"
+    used_for: "Distinct LVOC resin identity and identified ingredients."
+  - id: "mm-600-610-agent-lvoc-sds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond 600-610 Curing Agent LVOC SDS, sections 1–3](https://docs.micro-measurements.com/?id=17051)"
+    used_for: "Distinct LVOC curing-agent identity and identified ingredients."
+  - id: "us-epa-method-18"
+    type: "official_guidance"
+    reference: "[US EPA, Method 18, sections 1 and 2](https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf)"
+    used_for: "Example of outlet gas chromatography for applicable gaseous organic compounds, with species-specific sensitivity and method limits."
+  - id: "eu-pef-method-2021"
+    type: "official_guidance"
+    reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02021H2279-20211230)"
+    used_for: "Inventory quality, subdivision, allocation and treatment principles"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9a39871e375862d324a1ca35202f9716accf0e6a75e9ec50f92db349620ba321"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7323"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7323
+          line: 61
+          column: 1
+        end:
+          offset: 10168
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Prepared steel load member of known identity accepted at the factory with traceable customer title and records of its prior non-sensing state |\n| starting_condition_role | Customer-owned principal physical input to the conversion foreground |\n| product_classification_scope | Distinct fee-based first manufacture of a complete wired force transducer through documented factory acceptance and handback |\n| recursive_input_rule | Keep staged parts, fixture cycles and repeat checks internal to the job. Link the actual customer-owned member and applicable background flows once in a combined goods-and-service model. |\n| upstream_dataset_requirement | The service model covers attributable provider supplies, electricity and treatment for provider-managed waste. Link production of the customer member and external logistics separately in the customer's goods model. Preserve any supplied member that was lost or rejected in that model. |\n| disclosure | Record cohort and dates, process and meter coverage, applicable part and release revisions, fee and both title facts, material responsibility and residual destinations, and any unquantified exchanges. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_job_gate` | every included order or closed sublot | Match the title and distinct fee evidence for the incoming steel and finished instrument to actual gate receipt, first acceptance and handback. Exclude orders with a missing link or mixed service and goods charges that cannot establish the conversion fee. | `unsd-cpc3-measurement-services-2025`; `unsd-isic4-measuring-equipment` |\n| `boundary_factory_records` | receiving, conversion and first release | Include attributable intake, handling, materials, conversion, same-order corrections, initial verification and any actual factory-gate packing. Include direct energy and justified shared use; add observed exchanges as separate rows. Exclude prior manufacture of the steel member, off-site freight, field work, downstream operation and eventual instrument end of life. | `pcb-custom-load-2013`; `texense-sgda-catalog`; `force-logic-custom-manufacture`; `eu-pef-method-2021` |\n| `boundary_transfer_fates` | customer property, rejects and collected waste | Record unused and rejected items as physical returns when the customer actually takes custody. Record actual generator, recipient and treatment when a residual goes to a waste route. Retain title and responsibility for customer-owned metal losses. Count each disposition once, including an attributable treatment linked to this service; disclose any treatment responsibility carried in the customer's separate model. | `unsd-cpc3-measurement-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 57
+          text: "# Toll manufacture of wired industrial force transducers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7323
+              line: 61
+              column: 1
+            end:
+              offset: 7344
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26137"
+      family: "allocation"
+      span:
+        start:
+          offset: 26137
+          line: 402
+          column: 1
+        end:
+          offset: 27809
+          line: 410
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_order_direct` | dedicated resources and attributable rejects | Assign direct resources, first verification, repeat checks, same-order rework and terminal rejects to the closed job or sublot that incurred them. Divide by accepted releases only after including those burdens. An order without any accepted release has no service denominator. Include its documented attributable failure losses only within the defined representative cohort for that same route, with the rationale disclosed. | `eu-pef-method-2021` |\n| `allocate_shared_equipment` | shared meters and equipment | Subdivide using direct readings first. For a genuinely shared residual, use matched measured power and equipment time or validated runtime fractions for comparable loads, using the same interval for covered and other jobs. Reconcile child measurements and residual to the parent total. Without a supported driver, leave the share unresolved and identify its coverage. Order price is evidence of the service boundary. | `eu-pef-method-2021` |\n| `allocate_custody_and_residuals` | physical handback, recovered steel and rejects | Keep the accepted physical return as the material result paired with the service. Assign no additional service count or co-product share to that return, unused customer steel or rejected articles. Document actual receiving parties and use the declared study waste method once for an applicable recovery or treatment route. A generic recycling outlet alone establishes no credit. | `unsd-cpc3-measurement-services-2025`; `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 57
+          text: "# Toll manufacture of wired industrial force transducers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26137
+              line: 402
+              column: 1
+            end:
+              offset: 26177
+              line: 402
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37286"
+      family: "validation"
+      span:
+        start:
+          offset: 37286
+          line: 441
+          column: 1
+        end:
+          offset: 39488
+          line: 451
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_route_eligibility` | applicability and records | Reject eligibility where title, distinct conversion fee, prior non-sensing status, completed wired force output, civilian industrial application or first accepted handback lacks matching evidence. Where only repairs or readings were delivered, route the record outside this PCR. | `unsd-cpc3-measurement-services-2025`; `unsd-isic4-measuring-equipment`; `texense-sgda-catalog` |\n| `val_service_count` | reference and normalization | Require one product-output service row for the reference and one independently traceable physical handback per service item. Reconcile unique accepted IDs with N and every normalized quantity. Flag duplicated IDs, unfinished items, omitted rework and denominator zero. | `unsd-cpc3-measurement-services-2025`; `eu-pef-method-2021` |\n| `val_energy_and_fates` | material and energy balances | Check chronology, stock and actual destinations for accepted, returned, rejected and held parts. Compare material residuals to documented measurement uncertainty. Reconcile meter totals and subtract overlap. Flag a missing material fate, unsupported zero, missing build contribution or unexplained difference as incomplete. | `eu-pef-method-2021` |\n| val_gauge_bond_inputs_and_releases | Bonding formulations, residue and measured releases | Match approved formulation and as-received label, SDS and actual issue. Check stock, installed or held material and each actual residual fate without duplicating kit or internal mixture mass. Require an independently supported boundary mass for each chemically identified release. Treat unquantified applicable emissions and unexplained material differences as incomplete evidence. | mm-610-tds, us-epa-method-18, eu-pef-method-2021 |\n| `val_native_and_disclosure` | dataset release | Verify each selected native flow against actual direction, identity, property, unit and geographical scope before a native dataset release; record unresolved items and disclosure separately. The method supplies no generic inventory ranges, certification or use performance. | `eu-pef-method-2021` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 244
+              line: 8
+              column: 1
+            end:
+              offset: 300
+              line: 8
+              column: 57
+          text: "# Toll manufacture of wired industrial force transducers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37286
+              line: 441
+              column: 1
+            end:
+              offset: 37308
+              line: 441
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_job_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7323"
+      source_span:
+        start:
+          offset: 8663
+          line: 76
+          column: 1
+        end:
+          offset: 9058
+          line: 76
+          column: 396
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_factory_records"
+      identity_kind: "explicit"
+      unit_id: "normative_7323"
+      source_span:
+        start:
+          offset: 9059
+          line: 77
+          column: 1
+        end:
+          offset: 9606
+          line: 77
+          column: 548
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_transfer_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_7323"
+      source_span:
+        start:
+          offset: 9607
+          line: 78
+          column: 1
+        end:
+          offset: 10166
+          line: 78
+          column: 560
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_order_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_26137"
+      source_span:
+        start:
+          offset: 26250
+          line: 406
+          column: 1
+        end:
+          offset: 26774
+          line: 406
+          column: 525
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_equipment"
+      identity_kind: "explicit"
+      unit_id: "normative_26137"
+      source_span:
+        start:
+          offset: 26775
+          line: 407
+          column: 1
+        end:
+          offset: 27278
+          line: 407
+          column: 504
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_custody_and_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_26137"
+      source_span:
+        start:
+          offset: 27279
+          line: 408
+          column: 1
+        end:
+          offset: 27807
+          line: 408
+          column: 529
+    - pointer: "/validation_rules/0"
+      rule_id: "val_route_eligibility"
+      identity_kind: "explicit"
+      unit_id: "normative_37286"
+      source_span:
+        start:
+          offset: 37381
+          line: 445
+          column: 1
+        end:
+          offset: 37815
+          line: 445
+          column: 435
+    - pointer: "/validation_rules/1"
+      rule_id: "val_service_count"
+      identity_kind: "explicit"
+      unit_id: "normative_37286"
+      source_span:
+        start:
+          offset: 37816
+          line: 446
+          column: 1
+        end:
+          offset: 38202
+          line: 446
+          column: 387
+    - pointer: "/validation_rules/2"
+      rule_id: "val_energy_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_37286"
+      source_span:
+        start:
+          offset: 38203
+          line: 447
+          column: 1
+        end:
+          offset: 38609
+          line: 447
+          column: 407
+    - pointer: "/validation_rules/3"
+      rule_id: "val_gauge_bond_inputs_and_releases"
+      identity_kind: "explicit"
+      unit_id: "normative_37286"
+      source_span:
+        start:
+          offset: 38610
+          line: 448
+          column: 1
+        end:
+          offset: 39137
+          line: 448
+          column: 528
+    - pointer: "/validation_rules/4"
+      rule_id: "val_native_and_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_37286"
+      source_span:
+        start:
+          offset: 39138
+          line: 449
+          column: 1
+        end:
+          offset: 39486
+          line: 449
+          column: 349
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7323"
+      source_span:
+        start:
+          offset: 7323
+          line: 61
+          column: 1
+        end:
+          offset: 7344
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7323"
+      source_span:
+        start:
+          offset: 7372
+          line: 65
+          column: 1
+        end:
+          offset: 8590
+          line: 72
+          column: 218
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26137"
+      source_span:
+        start:
+          offset: 26137
+          line: 402
+          column: 1
+        end:
+          offset: 26177
+          line: 402
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37286"
+      source_span:
+        start:
+          offset: 37286
+          line: 441
+          column: 1
+        end:
+          offset: 37308
+          line: 441
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9a39871e375862d324a1ca35202f9716accf0e6a75e9ec50f92db349620ba321"
+  generated_content_sha256: "sha256:65eb0798f3c6a5fa3deb6ab20ccdc1713c4f5acf9c0a98e13f67eeff67a59e21"

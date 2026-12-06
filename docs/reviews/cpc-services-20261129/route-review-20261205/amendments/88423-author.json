@@ -1,0 +1,79 @@
+{
+  "code": "88423",
+  "baseline": "a2d6881d9c5ef1b98e68ec915c07f0a17c9ddaec",
+  "authorCommit": "af1610b8d6b546a164f258ee86850c3c4565ae77",
+  "directory": "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services",
+  "sha256": {
+    "manifest.yaml": "cb806cafdc17767d740840821f0569c506057bd23cf7dee3883d835085e2e132",
+    "pcr.en-US.md": "e56817989a58ee173a125dff3bb9d47d47328e41c78ad659742faf7db79edd71",
+    "pcr.zh-CN.md": "294e064dd5751ce3dae01fe718aebbb5d485650bafbeb77ab5145fce63d77eac",
+    "structured.yaml": "11b6730e1e71a691b25292b49472285b746f7eb958e530564aa594fc4d4cc948"
+  },
+  "changes": [
+    "Added two conditional measured solid air releases for actual calcium carbonate and PP polymer in discharged particulate. Isolated actual dry-dosing, transfer, pelletizing and melt-degassing paths, control state and same-basis flow and speciation.",
+    "Preserved existing captured fines, recovered stock and freshwater pellet loss separately, and retained input as-supplied material identity so a carrier-bound filler is not counted again. Gas release guidance requires a verified named measured compound and no generic or resin synthesis factors."
+  ],
+  "sources": [
+    {
+      "id": "omya-pp-mineral-filler",
+      "locator": "Omya, Polyolefin masterbatch and Omyafiber 800 powder description",
+      "url": "https://www.omya.com/Documents/POL%20Microsites/POL_Article_IndustryEurope_Omyafiber.pdf#page=1",
+      "judgment": "Manufacturer distinguishes the mineral supplied as powder from calcium carbonate incorporated into PP carrier pellets. It supports the material state decision and not an emission quantity."
+    },
+    {
+      "id": "pp-copolymer-extrusion-experiment",
+      "locator": "Cáceres, Zborowski and Canevarolo (2011), Thermo-mechanical degradation and VOC emission of polypropylene copolymer during multiple extrusions, §§2.2 and 3.2.1",
+      "url": "https://www.scielo.br/j/mr/a/p8TkWytHhNSfMhkSMn7q8nq/?lang=en",
+      "judgment": "Instrumented extrusion of a PP copolymer identifies a possible degassing pathway. Experimental collected volatile signals do not quantify this service's actual facility discharge."
+    },
+    {
+      "id": "us-epa-filterable-pm-method-5",
+      "locator": "US EPA, Method 5, §§1–2",
+      "url": "https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf",
+      "judgment": "Atmospheric outlet test example for filterable particulate, requiring an additional compatible identification of the measured component."
+    },
+    {
+      "id": "airborne-polymer-analytical-pyrolysis",
+      "locator": "Development and validation of an analytical pyrolysis method for determination of microplastic polymers in atmospheric aerosols, abstract and method validation",
+      "url": "https://doi.org/10.1016/j.jaap.2025.107423",
+      "judgment": "Primary aerosol matrix method validation shows polymer-specific PP quantification is possible. Validate matrix, recovery and suitability independently for the actual process outlet and sampling fraction."
+    },
+    {
+      "id": "us-epa-organic-compounds-method-18",
+      "locator": "US EPA, Method 18, §§1–2",
+      "url": "https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf",
+      "judgment": "Example of individually quantified gaseous compounds where suitable. The method requires compound-specific applicability and sensitivity."
+    }
+  ],
+  "checks": {
+    "sync": "Two current-workspace syncs generated the same SHA-256.",
+    "status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 34,
+      "performed": 60,
+      "skipped": 0
+    },
+    "warningCount": 12,
+    "warnings": [
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Grid electricity\" is an important flow (fuel or energy) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Mains water used for pellet cooling\" is an important flow (water or liquid waste) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Toll compounding service for accepted primary-form polypropylene compound pellets\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Accepted primary-form polypropylene compound pellets\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Nonconforming PP compound pellets returned as customer material\" is an important flow (material input or product yield) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Rejected PP compound pellet waste\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"PP compound changeover purge waste\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Captured PP compound fines waste\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Collected PP compound pellet spill waste\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Pellet cooling blowdown wastewater sent to treatment\" is an important flow (waste, reject, or residue) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Calcium carbonate particulate from PP compounding to air\" is an important flow (direct emission or particulate) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate.",
+      "library/pcrs/business-and-production-services/manufacturing-services-on-physical-inputs-owned-by-others/plastics-and-rubber-manufacturing-services/pcr.en-US.md: process pp_compounding flow \"Polypropylene polymer in emitted particulate to air\" is an important flow (water or liquid waste) and has no amount range; add a Range/数量范围 block with source-backed evidence or a broad reasoned_estimate."
+    ],
+    "referenceCheck": "Both localized source sections preceding §6 match baseline exactly. The new row IDs are common to both locales, the projection and manifest unresolved identities.",
+    "nativeLookup": "SUPABASE_OAUTH_LOGIN_REQUIRED"
+  },
+  "evidenceGaps": [
+    "Primary polypropylene copolymer extrusion measurements support degassing as a potential physical pathway without establishing species or facility quantity for the existing eligible recipe. Actual attributable outlet tests, material fraction identities and receiving compartment are required. No transferable quantities or default VOC recipe.",
+    "Native mass identities were not verified because the tool returned SUPABASE_OAUTH_LOGIN_REQUIRED."
+  ]
+}

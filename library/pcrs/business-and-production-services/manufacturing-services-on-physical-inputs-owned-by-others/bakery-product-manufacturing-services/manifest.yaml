@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.bakery-product-manufacturing-services
 title:
-  en-US: "Bakery product manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll manufacture of sliced packaged white wheat pan bread"
+  zh-CN: "袋装切片模烤小麦白面包代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,110 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88163"
     title: "Bakery product manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  classification_scope: "Fee-based conversion of one style of customer-owned sliced, bagged white wheat pan bread through first accepted release. Consult classifications/mappings/cpc-3.0-to-pcr.yaml for any acceptance decision."
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "A distinct bakery service flow and its compatibility with kg of net bread at its accepted release state have not been verified. Native mass property and unit-group support are identified independently."
+  unresolved_quantity_evidence:
+    - "Energy, moisture, yield, loss, package tare, wastewater and emissions require compatible records for the actual recipe, site, cohort and release boundary. Cited sources establish process or measurement context without a transferable amount per kg of this completed service."
+    - "Shared oven load and actual useful heat require compatible meters, operating records and thermal balance evidence. Burners and dough emission factors require source-level applicability."
+    - "Verify whether the selected fuel dataset includes oven end use or particular combustion emissions. Actual oven and exhaust records, gas grade and factor compatibility, and representative quantities remain site-dependent."
+  unresolved_inventory_flow_candidates:
+    - row_id: customer_flour
+      candidate: "Refined white wheat flour"
+      rejection_reason: "Confirm a mass-based refined wheat flour identity compatible with the contracted flour grade."
+    - row_id: customer_yeast
+      candidate: "Compressed baker's yeast"
+      rejection_reason: "Confirm the identity for compressed baker's yeast on an as-received mass basis."
+    - row_id: customer_salt
+      candidate: "Food-grade sodium chloride"
+      rejection_reason: "Confirm food-grade sodium chloride as a mass-based product flow."
+    - row_id: customer_formula_water
+      candidate: "Potable formula water"
+      rejection_reason: "Confirm the potable-water supply identity and its mass or convertible volume basis for the custody meter."
+    - row_id: captured_flour_dust
+      candidate: "Captured wheat flour dust waste"
+      rejection_reason: "Confirm separately collected flour-dust waste and its measured treatment route."
+    - row_id: discarded_wheat_dough
+      candidate: "Waste unbaked wheat dough"
+      rejection_reason: "Confirm the mass-based raw wheat dough waste state and actual treatment route."
+    - row_id: flour_particulate_to_air
+      candidate: "Wheat flour particulate matter to air"
+      rejection_reason: "Confirm the elementary particulate flow against the measured size fraction and air compartment."
+    - row_id: oven_natural_gas
+      candidate: "Piped natural gas"
+      rejection_reason: "Confirm the local piped natural gas identity, the delivery and combustion coverage, and the compatible lower-heating-value basis."
+    - row_id: baking_water_vapour
+      candidate: "Water vapour to air"
+      rejection_reason: "Confirm the elementary water-to-air flow compatible with the selected compartment."
+    - row_id: fermentation_biogenic_co2
+      candidate: "Biogenic carbon dioxide to air"
+      rejection_reason: "Confirm the elementary carbon dioxide flow for biogenic origin in the declared air compartment."
+    - row_id: baking_ethanol_to_air
+      candidate: "Ethanol to air"
+      rejection_reason: "Confirm compound-specific ethanol and the matching air compartment."
+    - row_id: gas_fossil_co2
+      candidate: "Fossil carbon dioxide to air"
+      rejection_reason: "Confirm the elementary flow for fossil carbon dioxide in the actual air compartment."
+    - row_id: gas_nitrogen_oxides
+      candidate: "Nitrogen oxides to air as nitrogen dioxide"
+      rejection_reason: "Confirm the nitrogen oxides flow on the measured NO2-equivalent basis in the selected air compartment."
+    - row_id: gas_carbon_monoxide
+      candidate: "Carbon monoxide to air"
+      rejection_reason: "Confirm the elementary carbon monoxide identity in the selected air compartment."
+    - row_id: gas_methane_to_air
+      candidate: "Fossil methane to air"
+      rejection_reason: "Confirm a fossil methane elementary flow in the selected air compartment."
+    - row_id: gas_nitrous_oxide
+      candidate: "Nitrous oxide to air"
+      rejection_reason: "Confirm the nitrous oxide identity in the selected air compartment."
+    - row_id: customer_ldpe_bag
+      candidate: "Food-contact low-density polyethylene bag"
+      rejection_reason: "Confirm the supplied food-contact LDPE bread bag and mass support with the actual bag specification."
+    - row_id: toll_baking_service_out
+      candidate: "Toll manufacturing service for sliced packaged white wheat pan bread"
+      rejection_reason: "Confirm a distinct fee-based bakery conversion flow with kg of net accepted bread as the service basis."
+    - row_id: accepted_sliced_bread
+      candidate: "Sliced white wheat pan bread at net release mass"
+      rejection_reason: "Confirm the compatible sliced white wheat pan bread transfer on the actual net release basis. A general bread label alone does not establish that scope."
+    - row_id: released_ldpe_bag
+      candidate: "Heat-sealed low-density polyethylene bag"
+      rejection_reason: "Confirm the sealed LDPE bag on a separate mass-based custody line at release."
+    - row_id: released_bread_crumbs
+      candidate: "Recovered white wheat bread crumbs"
+      rejection_reason: "Confirm the separately accepted recovered white bread crumb product and actual documented use."
+    - row_id: discarded_baked_bread
+      candidate: "Waste baked white wheat bread"
+      rejection_reason: "Confirm baked bread waste, without bag mass, on the supported treatment route."
+    - row_id: discarded_slice_crumbs
+      candidate: "Waste white wheat bread slicing crumbs"
+      rejection_reason: "Confirm discarded white bread crumbs on the supported treatment route and reconcile them separately from useful crumbs."
+    - row_id: discarded_ldpe_bag
+      candidate: "Low-density polyethylene bag waste"
+      rejection_reason: "Confirm the actual treatment route and LDPE waste identity for rejected bags."
+    - row_id: grid_electricity
+      candidate: "Grid electricity"
+      rejection_reason: "Confirm local grid voltage, supplying technology and energy reference support."
+    - row_id: potable_cleaning_water
+      candidate: "Potable cleaning water"
+      rejection_reason: "Confirm the supplied water product and volume basis used for cleaning."
+    - row_id: sodium_hydroxide_solution
+      candidate: "Aqueous sodium hydroxide cleaning solution"
+      rejection_reason: "Confirm the actual cleaner, sodium hydroxide concentration and mass of supplied solution if used."
+    - row_id: cleaning_wastewater
+      candidate: "Bakery sanitation wastewater to treatment"
+      rejection_reason: "Confirm wastewater-to-treatment identity, volume basis, treatment responsibility and actual receiving system."

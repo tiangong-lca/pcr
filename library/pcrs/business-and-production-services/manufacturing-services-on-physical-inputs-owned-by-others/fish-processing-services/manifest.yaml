@@ -1,13 +1,13 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fish-processing-services
 title:
-  en-US: "Fish processing services"
-  zh-CN: null
-status: scaffold
+  en-US: Contract processing of frozen Pacific halibut fillet portions
+  zh-CN: 冷冻太平洋大比目鱼鱼片分切件委托加工服务
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -28,10 +28,73 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88120"
     title: "Fish processing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: Verify the native fee-based Pacific halibut processing service flow and its compatibility with the supported mass property and unit group.
+  unresolved_quantity_evidence:
+    - Acquire matched commercial-lot site records for accepted frozen net mass, stock, rework, power, water, packaging and actual residual routes. The technical and operator observations establish operations and measurement context and provide no transferable site quantities or yield.
+    - "Actual circuit refrigerant, new makeup, recovery, atmospheric evidence and verified total served cold load remain site-specific. No representative quantities or ranges are available."
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: halibut_in
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for chilled headed-and-gutted Pacific halibut.
+      - row_id: grid_electricity
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for grid electricity.
+      - row_id: tap_water
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for tap water.
+      - row_id: vacuum_pouch
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for food-contact vacuum pouch.
+      - row_id: halibut_service
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for halibut filleting, portioning, vacuum packaging and freezing service.
+      - row_id: accepted_fish_return
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for customer-owned unglazed frozen Pacific halibut fillet portion.
+      - row_id: trim_return
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for customer-owned edible Pacific halibut trim.
+      - row_id: unused_fish_return
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for unprocessed headed-and-gutted Pacific halibut returned to customer.
+      - row_id: nonconforming_fish_return
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for customer-owned nonconforming Pacific halibut fillet portion.
+      - row_id: frame_waste
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for pacific halibut skeletal frame waste.
+      - row_id: trim_waste
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for pacific halibut flesh trim waste.
+      - row_id: rejected_fish_waste
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for discarded Pacific halibut fillet portion.
+      - row_id: pouch_waste
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for discarded food-contact vacuum pouch.
+      - row_id: process_wastewater
+        reason_code: lookup_unavailable
+        explanation: Verify a compatible native flow for seafood process wastewater for offsite treatment.
+      - row_id: refrigerant_ammonia_makeup
+        reason_code: lookup_unavailable
+        explanation: "Verify the compatible native Mass / kg product for new anhydrous ammonia in the actual supplied refrigerant grade."
+      - row_id: refrigerant_ammonia_air
+        reason_code: lookup_unavailable
+        explanation: "Verify the compatible native ammonia Mass / kg elementary emission and actual air compartment."

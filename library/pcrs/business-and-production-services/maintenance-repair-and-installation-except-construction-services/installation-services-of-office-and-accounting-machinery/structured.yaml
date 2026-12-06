@@ -1,10 +1,1003 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87333"
-  title: "Installation services of office and accounting machinery"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.installation-services-of-office-and-accounting-machinery"
+  classification_refs: "The official office and accounting machinery installation leaf encompasses this narrower cash-register route. See the canonical mapping for the acceptance decision."
+  covered_products: "Separately identifiable paid physical installation and local acceptance of one already delivered customer-owned fixed retail cash register at a prepared counter."
+  excluded_products: "Equipment supply, other equipment and payment terminal installation, premises works, maintenance, network or software work, operational commissioning and subsequent equipment use."
+  representative_product: "One accepted onsite fit-up of one identified register at one counter, with a signed physical readiness and authorized local output check."
+  production_route: "Mobilize, receive the customer set at the site, handle and fit it at the prepared counter, record authorized checks, transfer installed custody and record closeout dispositions."
+  market_state: "Paid physical installation accepted onsite. The customer retains title to the register, its supplied leads and the declared peripherals throughout."
+functional_unit:
+  what: "Onsite physical installation and local acceptance of one customer-owned fixed retail cash register or eligible checkout register at one prepared counter."
+  how_much: "One accepted physical installation for one identified register set under one authorized work order at one counter."
+  how_well: "A qualified authorized installer records stable placement, physical fit and existing power readiness, and the approved local nontransaction output result for the actual set, such as a visible ready indication, an identified test print or safe drawer movement as applicable. A customer-authorized recipient signs the same set and its recorded acceptance specification and outcome."
+  how_long_or_cycle: "One closed work order, from the first attributable dispatch and site intake to first signed acceptance, with attributable retries, closeout and return travel included. Record actual dates and duration."
+  reference_flow_link: "accepted_register_installation"
+system_boundary:
+  rules:
+    - rule_id: verify_paid_scope
+      applies_to: "eligibility at the prepared retail counter"
+      rule: "Link the paid physical line or separately priced contracted work to the order and signed gate. Verify prior delivery, customer title and custody of the identified register and declared attached accessories. Keep equipment sale, premises work and outside tasks separate. Decline the route when the scope and measured physical work cannot be separated."
+      source_ids:
+        - unsd-cpc3-office-installation-2025
+        - solmio-till-installation-2026
+        - metropolitan-installation-terms
+    - rule_id: gate_physical_work
+      applies_to: "onsite fit-up and first signed gate"
+      rule: "Track onsite movement, unpacking, condition, fit-up and authorized physical readiness and local output results for the same set. Record only the agreed physical criteria, observed result, eligible timestamps and authorized signoff. Keep live transactions, credentials, access, software, network, payment and fiscal activities outside the boundary. Finalize the single accepted output at first signoff and continue counting attributable closeout and return travel resources."
+      source_ids:
+        - epos-systems-installation-faq
+        - nwbm-esthwaite-register-dispatch
+        - vista-clinkard-installation-case
+    - rule_id: trace_dispatch_and_handoff
+      applies_to: "travel, return and waste"
+      rule: "Include attributable dedicated and shared legs through return and linked repeats. Exclude routine commuting and separately provided equipment delivery. Record customer equipment handback, attached supplies and actual material fates separately by identified recipient and date. Include accountable treatment of installation-generated waste with evidence of the receiver and scope. Custody returns and reuses remain transfers, with waste classification based on actual disposition."
+      source_ids:
+        - metropolitan-installation-terms
+        - nwbm-esthwaite-register-dispatch
+        - vista-clinkard-installation-case
+        - ghgp-product-standard-2011
+boundary_abstraction:
+  declared_starting_condition: "A separable paid physical work order, the same already delivered customer set at the agreed onsite staging point, and a prepared retail counter with suitable existing power. Attribute travel from first service dispatch."
+  starting_condition_role: "Establish readiness and continuous customer ownership. Attributable service resources enter when consumed or assigned from a verified common activity."
+  product_classification_scope: "Onsite fixed retail register fit-up through first signed authorized local physical readiness and output check and custody handback."
+  recursive_input_rule: "Internal repeat work and visits stay with the original order. For same-category subcontract work use either its traceable stage inventory or its equivalent attributable service dataset for that work, covering the stage once."
+  upstream_dataset_requirement: "Link evidenced attributable trips, supply of service consumables, electricity and treatment once. Account for manufacture, original supply and inbound delivery of customer assets in their own product system."
+  disclosure: "Declare fee separation, site readiness, custody, reference gate and cohort, observed travel, supplies and utility coverage, residual recipient and responsibility, exclusions and measurement gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Onsite physical retail cash register installation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "separable paid physical scope and continuity of customer title"
+    - "service geography and protected counter ID with existing counter and power readiness"
+    - "order and register identifiers and IDs of any attached peripherals"
+    - "authorized readiness and output criteria with results and timestamp and recipient signoff"
+    - "cohort and attempt history and closure period"
+    - "resource coverage and closeout disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_register_count
+    applies_to: "reference flow"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count only the first qualifying signed acceptance for the same order, counter and complete declared set. Reconcile revisions, repeats and failed attempts before summing."
+  - id: metered_service_electricity
+    applies_to: "onsite fit-up, checks and attributable vehicle charging"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Retain attributable meter or charging-session energy and original kWh. Convert once at 1 kWh = 3.6 MJ when expressing the exchange in MJ."
+  - id: isolated_material_mass
+    applies_to: "consumed fit-up supplies and material transfers"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Retain traceable net mass by material, use and fate with measured tare or measured lot mass. Keep custody quantities separate from modeled supply and waste."
+  - id: matched_register_cohort
+    applies_to: "all exchanges"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Normalize eligible resources and transfers to the accepted count of the same closed cohort, including eligible activity of failed or cancelled closures."
+process_map:
+  - id: installer_mobilization
+    name: "Installer dispatch and return"
+    inclusion: "conditional"
+    inclusion_condition: "Use when installer or subcontract transport is attributable to the service."
+    role: "Record dedicated and allocated shared legs for the actual dispatch mode."
+    quantitative_reference: "Attributable travel activity per reference flow"
+  - id: physical_register_fitup
+    name: "Register handling, fit-up and acceptance"
+    inclusion: "required"
+    inclusion_condition: "The declared customer-owned set and a prepared counter are available for the attributable paid physical work."
+    role: "Record onsite consumables, energy and ancillary tool use, check status and the accepted service output."
+    quantitative_reference: "accepted_register_installation"
+  - id: register_closeout
+    name: "Custody and material closeout"
+    inclusion: "required"
+    inclusion_condition: "Every closed order has a disposition record. Quantified materials apply only where a measured transfer occurs."
+    role: "Reconcile equipment custody and material fate and link accountable treatment."
+    quantitative_reference: "Net material transfers per reference flow"
+process_inventory:
+  - id: installer_mobilization
+    label: "Installer dispatch and return"
+    inputs:
+      product:
+        - row_id: travel_motor_gasoline
+          role: "Motor gasoline"
+          name: "Motor gasoline"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record actual gasoline on eligible provider-operated legs and reconcile trip use with the fuel log."
+          amount:
+            expression: "Attributable gasoline consumed, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: travel_road_diesel
+          role: "Road diesel"
+          name: "Road diesel"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record actual diesel on eligible provider-operated legs and reconcile trip use with the fuel log."
+          amount:
+            expression: "Attributable road diesel consumed, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: travel_charging_electricity
+          role: "Electricity supplied at a road vehicle charging point"
+          name: "Electricity supplied at a road vehicle charging point"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Reconcile charging-session and dispatch records for eligible trips in the provider-operated vehicle."
+          amount:
+            expression: "Attributed energy at the charging supply point, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: travel_purchased_car
+          role: "Contracted passenger transport by road passenger car"
+          name: "Contracted passenger transport by road passenger car"
+          flow_type: "product"
+          property_unit: "Length / vehicle-km"
+          description: "Record the attributable leg when an evidenced contracted car service supplies it. Track other evidenced modes separately."
+          amount:
+            expression: "Attributed vehicle distance of the purchased passenger car service, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: travel_fossil_co2_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use if direct road combustion is inventoried separately for provider-operated trips. Account separately for other applicable pollutants under the same documented emissions scope."
+          amount:
+            expression: "Attributed measured or factor-derived fossil carbon dioxide, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+  - id: physical_register_fitup
+    label: "Register handling, fit-up and acceptance"
+    inputs:
+      product:
+        - row_id: fitup_grid_electricity
+          role: "Low-voltage grid electricity"
+          name: "Low-voltage grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter electricity drawn by service tools and the declared set in eligible work and check windows, including failed and repeated checks. Count any combined metered draw once."
+          amount:
+            expression: "Attributed electricity for onsite tooling and physical checks, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epos-systems-installation-faq
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: fitup_steel_screw
+          role: "Steel mounting screw"
+          name: "Steel mounting screw"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where a documented provider-supplied steel screw is used in approved fit-up at a prepared mounting point. Record installed, spoiled and returned quantities separately."
+          amount:
+            expression: "Attributed net mass of steel screws consumed or installed, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: fitup_nylon_tie
+          role: "Nylon cable tie"
+          name: "Nylon cable tie"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when provider-supplied nylon ties are consumed for local cord arrangement within the declared set. Record installed or discarded fate."
+          amount:
+            expression: "Attributed net mass of nylon ties consumed, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epos-systems-installation-faq
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: fitup_thermal_paper
+          role: "Thermal receipt paper"
+          name: "Thermal receipt paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record paper consumed for eligible nontransaction output checks, including retries. Record who supplied it and distinguish usable stock or remainder retained by the customer."
+          amount:
+            expression: "Attributed net mass of thermal paper consumed, excluding core mass, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nwbm-esthwaite-register-dispatch
+                - ghgp-product-standard-2011
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_register_installation
+          role: "Onsite physical retail cash register installation service"
+          name: "Onsite physical retail cash register installation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "The first qualifying signed local physical acceptance for the same installed set yields one service unit. The customer retains title and receives custody of its equipment."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-office-installation-2025
+                - nwbm-esthwaite-register-dispatch
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: register_closeout
+    label: "Custody and material closeout"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: closeout_corrugated_board
+          role: "Corrugated paperboard packaging waste"
+          name: "Corrugated paperboard packaging waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when unpacking the delivered set produces identified corrugated packaging that enters waste management. Record reusable packaging returned or retained in the custody ledger."
+          amount:
+            expression: "Attributed net mass transferred as corrugated paperboard packaging waste, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - vista-clinkard-installation-case
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: closeout_thermal_paper
+          role: "Discarded thermal receipt paper"
+          name: "Discarded thermal receipt paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for thermal test paper discarded during qualifying work. Record retained evidence samples in the disposition ledger."
+          amount:
+            expression: "Attributed net mass transferred as waste thermal paper, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: closeout_paperboard_roll_core
+          role: "Discarded paperboard receipt-roll core"
+          name: "Paperboard receipt-roll core waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an identified paperboard core actually transferred to waste management after a roll dedicated to eligible local physical checks is exhausted. Record cores still in the printer, returned, reused or awaiting transfer by their actual fate. Exclude cores from prior work and cores with unverified material."
+          amount:
+            expression: "Divide verified net paperboard core waste transfers attributable to the closed cohort by its accepted installation count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_register_roll_core
+              source_ids:
+                - kroonpak-cash-register-roll-cores
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: closeout_nylon_tie
+          role: "Discarded nylon cable tie"
+          name: "Discarded nylon cable tie"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for identified discarded nylon ties from covered installation, including separately tracked offcuts when present. These cards apply only to evidenced supplies, materials and travel modes. Add other measured activities as separate atomic exchanges once their identities and actual units are verified. Record tool use, site support and check windows in the standalone ledgers. Track attributable electricity, battery charging or verified shared auxiliary use where observed and relevant. Keep reusable tool custody and ordinary labor time as activity evidence and avoid charging an entire tool to one job. Retain provisional exchange names and measured activity in the evidence ledger pending native flow verification. Record a measured zero, verified absence and unavailable evidence as distinct states. The sources support the physical route and accounting method. Obtain quantities, variation and tolerances from the relevant cohort."
+          amount:
+            expression: "Attributed net mass transferred as waste nylon ties, divided by the accepted installation count of the same closed cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_service_work
+    applies_to: "measured electricity, materials, auxiliary use and mixed scopes"
+    rule: "Assign dedicated readings, stock withdrawals and documented activity to the actual jobs. Subdivide by activity window before allocation. For inseparable measured loads use a defensible physical driver such as verified power and duration, reconcile all shares and residuals to the whole, and disclose uncertainty. Reject shares based solely on invoice value. Treat a bundled job without traceable scope, acceptance and resource separation as ineligible."
+    source_ids:
+      - solmio-till-installation-2026
+      - metropolitan-installation-terms
+      - ghgp-product-standard-2011
+  - rule_id: apportion_shared_routes
+    applies_to: "shared dispatch and return legs"
+    rule: "Directly assign causally dedicated travel. For an inseparable shared route allocate using supported distance or time drivers for comparable vehicle activity. Reconcile allocated and excluded fractions to route totals with logged return and revisit legs. Equal allocation requires evidence of comparable demand. Report incomplete coverage if causality cannot be substantiated."
+    source_ids:
+      - metropolitan-installation-terms
+      - ghgp-product-standard-2011
+  - rule_id: retain_nonpassing_work
+    applies_to: "rework and failed or cancelled jobs"
+    rule: "Keep failed attempts and repeats linked to the same original order. Include eligible resources consumed in the closed cohort, with zero accepted output for unsuccessful closures. Carry open work and associated quantities forward together. A closed cohort with zero accepted units yields no normalized dataset."
+    source_ids:
+      - ghgp-product-standard-2011
+  - rule_id: transfer_without_coproduct
+    applies_to: "customer property, installed supplies, waste and retained materials"
+    rule: "Record customer assets, reusable packaging, samples and actual transfers by party and outcome. Physical custody and waste transfers yield no coproduct. Count purchased consumables once and record attached consumables in the handback record. Count verified waste treatment once according to responsibility. Assign no avoided equipment supply or recycling credit on the basis of acceptance or transfer alone."
+    source_ids:
+      - vista-clinkard-installation-case
+      - ghgp-product-standard-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_register_job
+      process_id: "physical_register_fitup"
+      flow_role: "Paid work, asset custody and acceptance"
+      record_type: "Work order, material custody ledger and signed physical checklist"
+      raw_fields: "order and linked attempt IDs, paid scope evidence, protected asset and counter IDs, prior delivery and title, existing site readiness, criteria, safe local output result, timestamps, authorized checker and recipient and closure outcome"
+      collection_method: "Match the paid lines and asset custody events to signed qualifying acceptance or failed and cancelled closure records. Retain status only for local outputs and protect internal identifiers."
+      unit: "item, event"
+      frequency: "Each attempt, custody and acceptance event"
+      temporal_coverage: "All orders in the closed cohort and linked prior attempts, with open work reconciled separately"
+      site_scope: "Declared retail site and comparable prepared counter class"
+      aggregation_rule: "Deduplicate first acceptance by order, set and counter. Carry closure state and attempt history together."
+      quality_evidence: "Scoped quotation or contract, service bill or paid obligation, custody ledger and signed acceptance or closure evidence"
+    - protocol_id: cp_installer_trips
+      process_id: "installer_mobilization"
+      flow_role: "Attributable installer travel"
+      record_type: "Dispatch and trip log, fuel or charging record and carrier statement"
+      raw_fields: "order, trip and leg IDs, stop and mode, date, dispatch origin and return, km, actual fuel or charging, unrelated stops and provider coverage"
+      collection_method: "Reconcile driver or carrier trip evidence, odometer or telemetry and applicable fuel or charging quantities. Document purchased trip boundaries and share drivers."
+      unit: "km, L, kWh"
+      frequency: "Each dedicated or shared attributable leg"
+      temporal_coverage: "Outbound, returns, revisits and shared trips of the same closed cohort"
+      site_scope: "Dispatch origin, retail site and recorded intermediate stops"
+      aggregation_rule: "Assign dedicated legs and measured causal shares by mode and reconcile all fractions to the whole route."
+      quality_evidence: "Trip, supplier and power records with dispatch linkage and allocation reconciliation"
+    - protocol_id: cp_fitup_activity
+      process_id: "physical_register_fitup"
+      flow_role: "Check and auxiliary activity energy"
+      record_type: "Time-tagged activity log, meter or submeter readings and tool use record"
+      raw_fields: "attempt ID, phase, meter or tool ID, start and end times and readings, achieved check status, actual supply, concurrent load, tool and shared usage"
+      collection_method: "Read isolated attributable energy for the fitting and authorized local check windows where feasible. Use documented differences or supported physical attribution for a shared load. Link tool records to actual activity without retaining operating instructions."
+      unit: "kWh, min"
+      frequency: "Each fitting and check window including retries and incomplete attempts"
+      temporal_coverage: "All in-scope onsite work belonging to the closed cohort"
+      site_scope: "Prepared counter, test outlet and identifiable onsite auxiliary supply"
+      aggregation_rule: "Reconcile metered tool and test loads and overlapping readings before summing attributable amounts."
+      quality_evidence: "Meter check, regional supply evidence, verified activity windows, observed tool usage and residual"
+    - protocol_id: cp_material_fate
+      process_id: "register_closeout"
+      flow_role: "Supplies, retained assets, packing and residual handoff"
+      record_type: "Stock ledger, material weighing log, custody record and receiving ticket"
+      raw_fields: "work order, stock and material IDs, supplier, quantity, raw mass and tare, installed use, opening and closing stock, reused or returned goods, condition and fate, recipient and responsibility, receipt date"
+      collection_method: "Match stock issue and return and measure net consumed amounts by material. Reconcile identified equipment and packaging at handback. Verify actual waste transfers with dated receiving records and identify retained or stored material."
+      unit: "kg, custody event"
+      frequency: "Each issue, use, return, storage change or transfer"
+      temporal_coverage: "Through attributable closeout, with opening and closing stocks reconciled across periods"
+      site_scope: "Staging point, equipped counter, storage location and actual receiving point"
+      aggregation_rule: "Balance material by stock, attached, returned, retained and discarded fate and resolve duplicate internal movements before summing external transfers."
+      quality_evidence: "Traceable scale and stock records, material identity, receiving evidence and separation of custody from waste"
+    - protocol_id: cp_register_roll_core
+      process_id: "register_closeout"
+      flow_role: "Receipt-roll paperboard core identity and fate"
+      record_type: "Roll specification or marking, dedicated issue and check log, scale and waste receipt"
+      raw_fields: "job and check attempt IDs, roll lot, core material, dedicated issue and exhaustion, core net mass or gross and tare, storage and transfer fate, recipient and transfer date"
+      collection_method: "Reconcile consumption and core fate for the dedicated roll. Identify and weigh paperboard core, thermal paper and corrugated board separately and verify actual handoff."
+      unit: "kg"
+      frequency: "Each relevant issue, exhaustion and transfer"
+      temporal_coverage: "Eligible local physical check and its attributable closeout"
+      site_scope: "Installed counter, attributable staging and handoff points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Roll lot and material record, traceable measured mass and dated waste receipt"
+  calculation_rules:
+    - id: calc_signed_acceptance
+      applies_to: "accepted_register_installation"
+      rule: "Count N as the number of unique first signed qualifying acceptances by work order, counter and set in the closed cohort. A failed or cancelled closure adds zero units."
+      inputs:
+        - cp_register_job
+      output: "N in item"
+      source_ids:
+        - nwbm-esthwaite-register-dispatch
+        - ghgp-product-standard-2011
+    - id: calc_matched_inventory
+      applies_to: "travel, fitting and closeout exchanges"
+      rule: "Sum directly measured quantities and reconciled physical shares by exchange across the same closed order cohort, including eligible consumed quantities at failed or cancelled closures. Divide by N only when N is positive. Carry open jobs and their activity together to closure."
+      inputs:
+        - N
+        - cp_register_job
+        - cp_installer_trips
+        - cp_fitup_activity
+        - cp_material_fate
+      output: "Attributable exchange amount per reference flow"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_electricity
+      applies_to: "site and charging meters"
+      rule: "Aggregate traceable attributable nonoverlapping kWh readings or time-aligned differences after baseline or shared-load reconciliation. Multiply by 3.6 once for MJ."
+      inputs:
+        - cp_fitup_activity
+        - cp_installer_trips
+      output: "Attributable energy by process in MJ"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_trip_resources
+      applies_to: "travel and direct releases"
+      rule: "Sum dedicated amounts and supported segment shares by mode. Where provider-operated combustion is modeled separately, apply verified factors for the actual fuels, vehicle and release boundary. When using an integrated travel process, keep its covered fuel, energy and releases counted once."
+      inputs:
+        - cp_installer_trips
+        - "applicable factors and verified transport process boundary"
+      output: "Travel activities and independently supported direct releases"
+      source_ids:
+        - ghgp-product-standard-2011
+    - id: calc_net_material_fate
+      applies_to: "installation consumables, packaging and waste"
+      rule: "Measure net quantity using gross less tare or a traceable measured lot basis. Reconcile opening stock and eligible receipts to use, returns, documented closing stock and external transfers. Link consumables and resulting identifiable residues without relabeling equipment or reused packaging as waste."
+      inputs:
+        - cp_material_fate
+        - "traceable net weights"
+        - "classification and receipt evidence"
+      output: "Material-specific net supply, retained quantities and externally transferred waste"
+      source_ids:
+        - vista-clinkard-installation-case
+        - ghgp-product-standard-2011
+    - id: calc_register_roll_core_waste
+      applies_to: "closeout_paperboard_roll_core"
+      rule: "Sum net paperboard core mass on verified attributable external waste transfers and divide by positive N for the same cohort under calc_matched_inventory. Keep thermal paper and corrugated board mass separate. Check whether the roll supply dataset includes the core and count covered upstream supply once."
+      inputs:
+        - cp_register_roll_core
+        - "job attribution"
+        - N
+      output: "kg of paperboard receipt-roll core waste per reference flow"
+      source_ids:
+        - kroonpak-cash-register-roll-cores
+        - ghgp-product-standard-2011
+  data_quality_requirements:
+    - id: dq_order_and_gate
+      applies_to: "route and output evidence"
+      requirement: "Every accepted unit requires the documented separable paid work, same-set custody from receipt to handback, observable physical criteria and signed first acceptance. Retain failure and cancellation records."
+      evidence: "Scope evidence and separable paid line, staging and custody records, authorized signed check and order ledger"
+    - id: dq_observed_resources
+      applies_to: "coverage of time, trips, utilities and materials"
+      requirement: "Record source, date, site and mode for each applicable activity, distinguish observed zero, confirmed absence and missing evidence, and disclose uncertainty and any remaining allocations or unsupported shares."
+      evidence: "Raw metering, tool or dispatch record, stock or weighing evidence and cohort reconciliation"
+    - id: dq_traceable_fate
+      applies_to: "custody and closeout"
+      requirement: "Record the actual recipient, material identity or equipment ID, status and dated handoff. Support the responsible treatment link with its receiving route and scope."
+      evidence: "Handback record, weighed waste transfer record and receiver evidence"
+    - id: dq_verified_native_links
+      applies_to: "service and other exchanges"
+      requirement: "Before linking a native dataset identify a dedicated service compatible with the verified item property and unit group and prove each used native supply, waste and elementary exchange on its actual unit and scope. Maintain unresolved quantities in site ledgers and disclose gaps."
+      evidence: "Direct native flow and quantitative records, linked energy, travel or waste boundaries and field measurements"
+validation_rules:
+  - rule_id: validate_scope_and_custody
+    applies_to: "eligibility and physical boundary"
+    rule: "Verify a separable paid scope, eligible register and prepared counter, evidence of prior delivery and title and same-set handback. Reject unresolved bundles and require the agreed local physical check to remain separate from transactions, equipment provision, software, premises works and other excluded activities."
+    source_ids:
+      - unsd-cpc3-office-installation-2025
+      - solmio-till-installation-2026
+      - metropolitan-installation-terms
+      - epos-systems-installation-faq
+  - rule_id: validate_reference_and_cohort
+    applies_to: "one output and matching numerator"
+    rule: "Verify exactly one reference product row of 1 item per signed first qualifying acceptance. Confirm matched job and counter, traceable pre-acceptance and closeout resources, all attempts and deduplication. Verify denominator and numerator closure together and reject a normalized result when N is zero."
+    source_ids:
+      - nwbm-esthwaite-register-dispatch
+      - ghgp-product-standard-2011
+  - rule_id: validate_material_and_load_balances
+    applies_to: "custody, energy, travel and treatment"
+    rule: "Reconcile direct and shared resources, meter overlap and unit conversion, stock and tare, final fate and accountable recipient. Confirm the chosen transport process and any direct releases cover each leg only once. Flag unknown treatment, unsupported allocation and missing material measurements as coverage gaps."
+    source_ids:
+      - vista-clinkard-installation-case
+      - ghgp-product-standard-2011
+  - rule_id: validate_native_release_claim
+    applies_to: "native data and qualification"
+    rule: "Verify declared flow UUIDs, properties, units, treatment links and every material completeness claim. An unavailable flow identity or essential activity quantity leaves native packaging or the affected model incomplete. Do not infer transaction or payment acceptance, certification or broader lifecycle coverage from this physical service record."
+    source_ids:
+      - unsd-cpc3-office-installation-2025
+      - ghgp-product-standard-2011
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the separately modeled physical installation service after applicable evidence and review requirements are met"
+  downstream_use: "Attach one installation service unit to one comparably accepted register at the customer system's installation stage. Connect separately provided equipment, premises and other stages in their own product systems."
+  allowed_use: "Equivalent documented paid fit-up at a prepared retail counter with the same class of customer set, authorized local gate, cohort boundary and representative travel, electricity and material coverage."
+  excluded_use: "Equipment supply, premises infrastructure, wider technology rollout, payment or fiscal commissioning, device operation, offsets or full device life cycle claims."
+  required_metadata: "Closed cohort and outcome counts, site, scope and readiness, work order and protected equipment and counter identifiers, authority and recorded gate, travel and meter coverage, units and allocations, material recipients and treatment boundary, and native flow links."
+  required_quality_disclosure: "Disclose representativeness, source coverage, failed work, actual quantities and exclusions, unresolved links, uncertain shares, cutoff decisions and residual responsibility. Public quotations and case descriptions supply no transferable defaults for installation time, energy, consumables, trip distance, failure or acceptance rates."
+  update_trigger: "Change in declared set or fit-up route, site condition, output check, travel mode, electricity supply, consumable composition or residual treatment responsibility."
+data_sources:
+  - id: "unsd-cpc3-office-installation-2025"
+    type: "official_guidance"
+    reference: "[UN Statistics Division, CPC Ver. 3.0 Explanatory Notes, p. 472](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=472)"
+    used_for: "Cash-register and point-of-sale installation within the broader classification and its distinction from installation of other electronics and premises wiring."
+  - id: "solmio-till-installation-2026"
+    type: "literature"
+    reference: "[Solmio, How much does a point of sale cost?, pricing FAQ](https://solmiokassa.fi/en/oppaat/kassajarjestelma-hinta-yritykselle)"
+    used_for: "Published offer to quote onsite installation separately from other setup. Establishes commercial separability, with no billed job or resource measures."
+  - id: "metropolitan-installation-terms"
+    type: "literature"
+    reference: "[Metropolitan Cash Register, Terms and Conditions of Sales, clauses 25–29](https://metropolitan-cash-register.myshopify.com/pages/terms-conditions)"
+    used_for: "Contract terms for installation specified by quote, potentially attributable travel charges and separate premises cabling, training and support."
+  - id: "epos-systems-installation-faq"
+    type: "literature"
+    reference: "[EPoS Systems, FAQ, questions 1 and 3](https://www.epossystems.com/faq.php)"
+    used_for: "Provider's onsite physical component work, and separation of premises wiring and other trades. The onsite offer can include training."
+  - id: "nwbm-esthwaite-register-dispatch"
+    type: "literature"
+    reference: "[North West Business Machines, Case Studies, Esthwaite Water, Hawkshead](https://www.nwbm.co.uk/case-studies)"
+    used_for: "Actual onsite fitting of one register, receipt printer and cash drawer after separate offsite work. The case describes a wider engagement and omits stand-alone charge, ownership, local signature and measured inventory."
+  - id: "vista-clinkard-installation-case"
+    type: "literature"
+    reference: "[Vista Technology Support, Charles Clinkard’s Nationwide EPoS Systems Upgrade](https://vistasupport.com/case-studies/charles-clinkard-nationwide-epos-systems-upgrade/)"
+    used_for: "Field verification and handling of actual packaging in a broader rollout. The reported wider project and its duration provide no model inventory for this route."
+  - id: "kroonpak-cash-register-roll-cores"
+    type: "literature"
+    reference: "[Kroonpak, Cash register rolls, core options under Customised for performance](https://kroonpak.com/cash-register-rolls-high-quality-and-sustainable-solutions-from-kroonpak/)"
+    used_for: "Manufacturer identifies thermal paper rolls with paperboard cores and a coreless option. Job applicability, material, quantity and fate require actual records."
+  - id: "ghgp-product-standard-2011"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Boundary-specific activity collection, data quality, subdivision before allocation and transparent inventory reconciliation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:75fa89afe2ba72f967f4a5cc2d14235b84f247837f6a32dd6cea6b2ea72851d7"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7772"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7772
+          line: 60
+          column: 1
+        end:
+          offset: 11104
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A separable paid physical work order, the same already delivered customer set at the agreed onsite staging point, and a prepared retail counter with suitable existing power. Attribute travel from first service dispatch. |\n| starting_condition_role | Establish readiness and continuous customer ownership. Attributable service resources enter when consumed or assigned from a verified common activity. |\n| product_classification_scope | Onsite fixed retail register fit-up through first signed authorized local physical readiness and output check and custody handback. |\n| recursive_input_rule | Internal repeat work and visits stay with the original order. For same-category subcontract work use either its traceable stage inventory or its equivalent attributable service dataset for that work, covering the stage once. |\n| upstream_dataset_requirement | Link evidenced attributable trips, supply of service consumables, electricity and treatment once. Account for manufacture, original supply and inbound delivery of customer assets in their own product system. |\n| disclosure | Declare fee separation, site readiness, custody, reference gate and cohort, observed travel, supplies and utility coverage, residual recipient and responsibility, exclusions and measurement gaps. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_paid_scope | eligibility at the prepared retail counter | Link the paid physical line or separately priced contracted work to the order and signed gate. Verify prior delivery, customer title and custody of the identified register and declared attached accessories. Keep equipment sale, premises work and outside tasks separate. Decline the route when the scope and measured physical work cannot be separated. | `unsd-cpc3-office-installation-2025`, `solmio-till-installation-2026`, `metropolitan-installation-terms` |\n| gate_physical_work | onsite fit-up and first signed gate | Track onsite movement, unpacking, condition, fit-up and authorized physical readiness and local output results for the same set. Record only the agreed physical criteria, observed result, eligible timestamps and authorized signoff. Keep live transactions, credentials, access, software, network, payment and fiscal activities outside the boundary. Finalize the single accepted output at first signoff and continue counting attributable closeout and return travel resources. | `epos-systems-installation-faq`, `nwbm-esthwaite-register-dispatch`, `vista-clinkard-installation-case` |\n| trace_dispatch_and_handoff | travel, return and waste | Include attributable dedicated and shared legs through return and linked repeats. Exclude routine commuting and separately provided equipment delivery. Record customer equipment handback, attached supplies and actual material fates separately by identified recipient and date. Include accountable treatment of installation-generated waste with evidence of the receiver and scope. Custody returns and reuses remain transfers, with waste classification based on actual disposition. | `metropolitan-installation-terms`, `nwbm-esthwaite-register-dispatch`, `vista-clinkard-installation-case`, `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 305
+              line: 8
+              column: 72
+          text: "# Onsite physical installation of a customer-owned retail cash register"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7772
+              line: 60
+              column: 1
+            end:
+              offset: 7793
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23989"
+      family: "allocation"
+      span:
+        start:
+          offset: 23989
+          line: 329
+          column: 1
+        end:
+          offset: 26241
+          line: 338
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| subdivide_service_work | measured electricity, materials, auxiliary use and mixed scopes | Assign dedicated readings, stock withdrawals and documented activity to the actual jobs. Subdivide by activity window before allocation. For inseparable measured loads use a defensible physical driver such as verified power and duration, reconcile all shares and residuals to the whole, and disclose uncertainty. Reject shares based solely on invoice value. Treat a bundled job without traceable scope, acceptance and resource separation as ineligible. | `solmio-till-installation-2026`, `metropolitan-installation-terms`, `ghgp-product-standard-2011` |\n| apportion_shared_routes | shared dispatch and return legs | Directly assign causally dedicated travel. For an inseparable shared route allocate using supported distance or time drivers for comparable vehicle activity. Reconcile allocated and excluded fractions to route totals with logged return and revisit legs. Equal allocation requires evidence of comparable demand. Report incomplete coverage if causality cannot be substantiated. | `metropolitan-installation-terms`, `ghgp-product-standard-2011` |\n| retain_nonpassing_work | rework and failed or cancelled jobs | Keep failed attempts and repeats linked to the same original order. Include eligible resources consumed in the closed cohort, with zero accepted output for unsuccessful closures. Carry open work and associated quantities forward together. A closed cohort with zero accepted units yields no normalized dataset. | `ghgp-product-standard-2011` |\n| transfer_without_coproduct | customer property, installed supplies, waste and retained materials | Record customer assets, reusable packaging, samples and actual transfers by party and outcome. Physical custody and waste transfers yield no coproduct. Count purchased consumables once and record attached consumables in the handback record. Count verified waste treatment once according to responsibility. Assign no avoided equipment supply or recycling credit on the basis of acceptance or transfer alone. | `vista-clinkard-installation-case`, `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 305
+              line: 8
+              column: 72
+          text: "# Onsite physical installation of a customer-owned retail cash register"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23989
+              line: 329
+              column: 1
+            end:
+              offset: 24029
+              line: 329
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35970"
+      family: "validation"
+      span:
+        start:
+          offset: 35970
+          line: 370
+          column: 1
+        end:
+          offset: 37979
+          line: 379
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope_and_custody | eligibility and physical boundary | Verify a separable paid scope, eligible register and prepared counter, evidence of prior delivery and title and same-set handback. Reject unresolved bundles and require the agreed local physical check to remain separate from transactions, equipment provision, software, premises works and other excluded activities. | `unsd-cpc3-office-installation-2025`, `solmio-till-installation-2026`, `metropolitan-installation-terms`, `epos-systems-installation-faq` |\n| validate_reference_and_cohort | one output and matching numerator | Verify exactly one reference product row of 1 item per signed first qualifying acceptance. Confirm matched job and counter, traceable pre-acceptance and closeout resources, all attempts and deduplication. Verify denominator and numerator closure together and reject a normalized result when N is zero. | `nwbm-esthwaite-register-dispatch`, `ghgp-product-standard-2011` |\n| validate_material_and_load_balances | custody, energy, travel and treatment | Reconcile direct and shared resources, meter overlap and unit conversion, stock and tare, final fate and accountable recipient. Confirm the chosen transport process and any direct releases cover each leg only once. Flag unknown treatment, unsupported allocation and missing material measurements as coverage gaps. | `vista-clinkard-installation-case`, `ghgp-product-standard-2011` |\n| validate_native_release_claim | native data and qualification | Verify declared flow UUIDs, properties, units, treatment links and every material completeness claim. An unavailable flow identity or essential activity quantity leaves native packaging or the affected model incomplete. Do not infer transaction or payment acceptance, certification or broader lifecycle coverage from this physical service record. | `unsd-cpc3-office-installation-2025`, `ghgp-product-standard-2011` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 305
+              line: 8
+              column: 72
+          text: "# Onsite physical installation of a customer-owned retail cash register"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35970
+              line: 370
+              column: 1
+            end:
+              offset: 35992
+              line: 370
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "verify_paid_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7772"
+      source_span:
+        start:
+          offset: 9255
+          line: 77
+          column: 1
+        end:
+          offset: 9781
+          line: 77
+          column: 527
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "gate_physical_work"
+      identity_kind: "explicit"
+      unit_id: "normative_7772"
+      source_span:
+        start:
+          offset: 9782
+          line: 78
+          column: 1
+        end:
+          offset: 10424
+          line: 78
+          column: 643
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "trace_dispatch_and_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7772"
+      source_span:
+        start:
+          offset: 10425
+          line: 79
+          column: 1
+        end:
+          offset: 11102
+          line: 79
+          column: 678
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_service_work"
+      identity_kind: "explicit"
+      unit_id: "normative_23989"
+      source_span:
+        start:
+          offset: 24102
+          line: 333
+          column: 1
+        end:
+          offset: 24748
+          line: 333
+          column: 647
+    - pointer: "/allocation_rules/1"
+      rule_id: "apportion_shared_routes"
+      identity_kind: "explicit"
+      unit_id: "normative_23989"
+      source_span:
+        start:
+          offset: 24749
+          line: 334
+          column: 1
+        end:
+          offset: 25254
+          line: 334
+          column: 506
+    - pointer: "/allocation_rules/2"
+      rule_id: "retain_nonpassing_work"
+      identity_kind: "explicit"
+      unit_id: "normative_23989"
+      source_span:
+        start:
+          offset: 25255
+          line: 335
+          column: 1
+        end:
+          offset: 25662
+          line: 335
+          column: 408
+    - pointer: "/allocation_rules/3"
+      rule_id: "transfer_without_coproduct"
+      identity_kind: "explicit"
+      unit_id: "normative_23989"
+      source_span:
+        start:
+          offset: 25663
+          line: 336
+          column: 1
+        end:
+          offset: 26239
+          line: 336
+          column: 577
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope_and_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_35970"
+      source_span:
+        start:
+          offset: 36065
+          line: 374
+          column: 1
+        end:
+          offset: 36589
+          line: 374
+          column: 525
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_reference_and_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_35970"
+      source_span:
+        start:
+          offset: 36590
+          line: 375
+          column: 1
+        end:
+          offset: 37030
+          line: 375
+          column: 441
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_material_and_load_balances"
+      identity_kind: "explicit"
+      unit_id: "normative_35970"
+      source_span:
+        start:
+          offset: 37031
+          line: 376
+          column: 1
+        end:
+          offset: 37493
+          line: 376
+          column: 463
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_native_release_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_35970"
+      source_span:
+        start:
+          offset: 37494
+          line: 377
+          column: 1
+        end:
+          offset: 37977
+          line: 377
+          column: 484
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7772"
+      source_span:
+        start:
+          offset: 7772
+          line: 60
+          column: 1
+        end:
+          offset: 7793
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7772"
+      source_span:
+        start:
+          offset: 7821
+          line: 64
+          column: 1
+        end:
+          offset: 9162
+          line: 71
+          column: 213
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23989"
+      source_span:
+        start:
+          offset: 23989
+          line: 329
+          column: 1
+        end:
+          offset: 24029
+          line: 329
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35970"
+      source_span:
+        start:
+          offset: 35970
+          line: 370
+          column: 1
+        end:
+          offset: 35992
+          line: 370
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:75fa89afe2ba72f967f4a5cc2d14235b84f247837f6a32dd6cea6b2ea72851d7"
+  generated_content_sha256: "sha256:746a29556872048f35dc0158e0c818350df134491eaf0aa1264096e63cc4419a"

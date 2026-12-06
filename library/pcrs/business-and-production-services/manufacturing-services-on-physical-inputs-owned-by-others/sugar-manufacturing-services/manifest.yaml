@@ -1,13 +1,14 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.sugar-manufacturing-services
 title:
-  en-US: "Sugar manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: Toll refining of customer-owned raw cane sugar into bulk white crystalline sugar
+  zh-CN: 客户所有甘蔗原糖的散装结晶白糖委托精炼服务
+status: candidate
+version: 0.1.0
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
-  - "business-and-production-services"
+  - business-and-production-services
 modules:
   core:
     - pcr-minimum-content
@@ -22,16 +23,73 @@ target_entities:
   - flow
   - process
   - lifecyclemodel
+  - dataset
 languages:
   canonical: en-US
   available:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88164"
-    title: "Sugar manufacturing services"
-    mapping_type: exact
+    title: Sugar manufacturing services
+    mapping_type: narrower
+review_metadata:
+  scientific_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+  unresolved_flow_identities:
+    - row_id: customer_raw_cane_sugar
+      reason: Match the evidenced raw cane sugar grade and receipt state to a native exchange identity.
+    - row_id: purchased_electricity
+      reason: Match the actual grid and voltage to a native electricity flow.
+    - row_id: purchased_steam
+      reason: Match the contracted steam and returned-condensate convention to a native energy flow.
+    - row_id: supplied_process_water
+      reason: Match the water supply and treatment grade to a native flow.
+    - row_id: phosphoric_acid
+      reason: Match the delivered phosphoric acid concentration and reported mass basis to a native flow.
+    - row_id: calcium_hydroxide
+      reason: Match the grade and supply form of the purchased calcium hydroxide to a native flow.
+    - row_id: polyacrylamide_flocculant
+      reason: Match the actual polymer grade and mass basis to a native flow.
+    - row_id: granular_activated_carbon
+      reason: Match the measured grade, material and supply state of the activated carbon to a native flow.
+    - row_id: cleaning_sodium_hydroxide
+      reason: Confirm the conditional cleaning formulation and exact native identity.
+    - row_id: toll_refining_service
+      reason: Verify a native fee-service product flow that supports mass-based first accepted output, distinct from a sugar goods flow.
+    - row_id: returned_white_sugar
+      reason: Confirm a native identity for the actual bulk refined crystalline cane-sugar grade in customer custody.
+    - row_id: returned_raw_cane_sugar
+      reason: Match the documented return of unprocessed customer sugar to the confirmed incoming grade and exchange identity.
+    - row_id: customer_refinery_molasses
+      reason: Verify composition, receiving specification, ownership, lawful use and native product-flow identity.
+    - row_id: returned_steam_condensate
+      reason: Verify the contractual return, condensate quality and native transfer identity.
+    - row_id: wastewater_to_treatment
+      reason: Verify refinery wastewater composition, treatment destination and native waste-flow identity.
+    - row_id: phosphatation_cake
+      reason: Verify actual dewatered flotation cake classification and native waste-flow identity.
+    - row_id: spent_granular_carbon
+      reason: Verify the spent medium, wetness and receiver classification before native waste-flow selection.
+    - row_id: discarded_offgrade_sugar
+      reason: Verify irrecoverable off-grade sugar classification, composition and native waste-flow identity.
+    - row_id: refinery_molasses_for_treatment
+      reason: Confirm the untreated residual's waste status, composition and native waste-flow identity.
+    - row_id: captured_sugar_dust
+      reason: Verify segregation, composition, waste status and native identity for dust discarded from finishing.
+    - row_id: emitted_filterable_pm
+      reason: Verify sampled particulate fraction, stack outlet and air compartment against the native elementary flow.
+  evidence_limitations:
+    - Commercial disclosure establishes the toll service and distinction from sold goods and milling. It does not establish that the reporter operates the selected technical configuration or supply transferable throughput or utility factors.
+    - EPA documents support feasible refining stages, residual sources and distinctions between refinery effluent transfers and discharges. This candidate requires site-specific route, cohort, gate quality, meter and residual evidence and adopts no public quantitative defaults.
+    - Tiangong flow lookup requires authenticated access. Retained native records verify Mass and its kg reference unit only. Service and exchange identities require individual direct confirmation.

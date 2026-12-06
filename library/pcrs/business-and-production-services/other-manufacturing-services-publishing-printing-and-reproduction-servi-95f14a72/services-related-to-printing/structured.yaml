@@ -1,10 +1,884 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "89122"
-  title: "Services related to printing"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72.services-related-to-printing"
+  classification_refs: "CPC 3.0 89122 (narrower)"
+  covered_products: "Contract preparation of a customer's existing layout to an accepted press-ready PDF/X file and matching off-press physical colour contract proof for a declared CMYK sheet-fed offset condition"
+  excluded_products: "Publishing, production printing, recorded-media reproduction, plate making, finishing, standalone photo printing, merchant printed goods, file-only, soft-proof and proof-only services, and multiple final proof form or accepted-copy jobs"
+  representative_product: "One accepted service job with a uniquely identified PDF/X revision and its corresponding accepted hard-copy contract proof sheet"
+  production_route: "Electronic layout intake and rights check → file preparation and recorded preflight → off-press inkjet contract proof and measured colour check → release of matched accepted file and proof"
+  market_state: "Completed contract prepress service at the documented customer or authorized printer handoff"
+functional_unit:
+  what: "Prepare one customer layout for one declared CMYK sheet-fed offset condition and deliver the qualifying file and colour proof together"
+  how_much: "One unique completed and accepted prepress job with one final PDF/X file and one accepted physical proof sheet of the agreed proof form"
+  how_well: "The final file passes the agreed preflight profile, including the job's specified page geometry, bleed, font embedding and colour output intent checks where applicable. The matching proof simulates the declared printing condition and passes the recorded ISO 12647-7 criteria under the specified measurement condition. Retain the measured Fogra MediaWedge CMYK V3.0 evaluation or equivalent documented control-strip evidence for the applied test."
+  how_long_or_cycle: "One job cycle from electronic intake to acceptance and handoff, including attributable revisions and repeat proofs. Track site residuals through first documented transfer or reconciled closing stock."
+  reference_flow_link: "accepted_prepress_job"
+system_boundary:
+  rules:
+    - rule_id: job_gate
+      applies_to: "offset_prepress"
+      rule: "Include intake review, file preparation and correction, preflight, raster processing for the proof, proof setup, printing and measurement, necessary retries and controlled delivery of the accepted version pair. End at documented file and proof handoff. Exclude carrier transport after handoff, downstream plate exposure, press make-ready and the production run."
+      source_ids:
+        - unsd-cpc3-89122
+        - iso-tc130-print-guidelines-2024
+        - iso-12647-7-2016
+    - rule_id: rights_and_handoff
+      applies_to: "accepted_prepress_job"
+      rule: "Establish authority for the submitted file and absence of retained provider usage rights. Link the customer layout and revision history as custody and specification records. Customer content creation and pre-existing file burdens lie upstream of this gate. Attribute proof materials and labour-related device operation to the covered service."
+      source_ids:
+        - unsd-cpc3-89122
+        - iso-tc130-print-guidelines-2024
+        - ghg-product-inventory
+    - rule_id: operating_loads
+      applies_to: "offset_prepress"
+      rule: "Account for attributable workstation, display, local job-processing and proof-device electricity, measurement-device loads and evidence-backed shares of setup, calibration and standby. Trace other material foreground resources separately. Declare separate capital scenarios when applicable."
+      source_ids:
+        - fogra-contract-proof-creation
+        - ghg-product-inventory
+    - rule_id: residual_gate
+      applies_to: "rejected_proof_paper, proof_paper_offcuts, liquid_inkjet_waste"
+      rule: "Include on-site segregation and storage. Reconcile first transfers or substantiated closing stock to the job or pool. Verify the receiving route before linking handling and treatment and keep observed direct environmental releases as separate supported elementary exchanges."
+      source_ids:
+        - ghg-product-inventory
+boundary_abstraction:
+  declared_starting_condition: "The provider receives an identified customer electronic layout with the brief, documented processing authority, one planned proof form and the intended sheet-fed offset condition."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Contract preparation and acceptance of one matched press-ready digital file and off-press contract proof"
+  recursive_input_rule: "Declare any subcontracted constituent proof or file-preparation activity at its actual gate. Link its compatible inventory once and remove duplicate foreground burdens. Fully brokered jobs or unverifiable gates fall outside this site dataset."
+  upstream_dataset_requirement: "Link actual electricity, proof paper, ink and other foreground supplies to their compatible provider records. Link attributable downstream residual transport and treatment once where modelled beyond the declared site gate. Record missing identities, providers or routes as coverage gaps."
+  disclosure: "Declare customer input rights, service site and release window, job configuration and printing condition, file-to-proof release gate, included utilities and supplies, stock and waste treatment, shared load drivers, and separate capital or transport modules when modelled."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted contract prepress service for sheet-fed offset printing"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Site and reporting period"
+    - "unique job and contract key"
+    - "processing authority and rights disposition"
+    - "final file revision or checksum and PDF/X conformance"
+    - "agreed preflight profile and release record"
+    - "declared sheet-fed offset condition and characterization or ICC output profile"
+    - "page count and finish size"
+    - "proof form and net proof dimensions"
+    - "proofer and proof substrate"
+    - "proof revision and measured control-strip result with measurement condition"
+    - "acceptance date and authorized recipient"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_completed
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count one unique job only after both the press-ready file and the matching proof pass and are released. Deduplicate revision tickets, replacement files, proof attempts and repeated transmissions under that job."
+  - id: electricity_basis
+    applies_to: "studio_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Retain measured kWh by nonoverlapping device and site interval. If the linked provider dataset requires MJ, multiply kWh by 3.6 and retain the raw reading and conversion."
+  - id: proof_mass_basis
+    applies_to: "coated_proof_paper, rejected_proof_paper, proof_paper_offcuts"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh net mass or use the actual consumed area in m² times verified substrate grammage in g/m² divided by 1,000 for unprinted stock. Retain counts, area and mass separately. Tare rejects and weigh printed residuals as generated."
+  - id: ink_mass_basis
+    applies_to: "proof_ink_cyan, proof_ink_magenta, proof_ink_yellow, proof_ink_black, liquid_inkjet_waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use net ink or waste mass. Convert g to kg by dividing by 1,000. Convert a documented volume only with a measured or supplier-verified density for that material. Retain consumed ink and discharged waste as distinct observations."
+process_map:
+  - id: offset_prepress
+    name: "Contract offset prepress, off-press proof and release"
+    inclusion: "required"
+    inclusion_condition: "Identified electronic layout, authorized processing, intended CMYK sheet-fed offset condition and matched file and physical proof acceptance"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: offset_prepress
+    label: "Contract offset prepress, off-press proof and release"
+    inputs:
+      product:
+        - row_id: studio_electricity
+          role: "Attributable studio electricity"
+          name: "Low-voltage studio grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter workstation, display, local job processing, proofing and colour measurement. Keep directly measured device subtotals and any supported share of setup, calibration or standby in the site ledger."
+          amount:
+            expression: "Sum attributable device and residual pool electricity once for the provider, including linked repeat work."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: coated_proof_paper
+          role: "Coated inkjet proof paper"
+          name: "Coated inkjet contract proof paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the actual paper grade and batch approved for the proofing system and declared condition. Keep the downstream press substrate specification distinct from the proof paper consumed here."
+          amount:
+            expression: "Use net proof stock consumed for accepted, trial, calibration and repeated sheets attributable to the cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - iso-12647-7-2016
+                - fogra-contract-proof-creation
+            ranges: []
+        - row_id: proof_ink_cyan
+          role: "Cyan proof ink"
+          name: "Cyan aqueous inkjet proof ink"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the actual cyan ink formulation and cartridge or reservoir in the proofing system. Include attributable purge losses for this ink."
+          amount:
+            expression: "Use actual net cyan ink consumption established by a verified channel counter or tare-corrected reservoir or cartridge records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: proof_ink_magenta
+          role: "Magenta proof ink"
+          name: "Magenta aqueous inkjet proof ink"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the actual magenta ink formulation and cartridge or reservoir in the proofing system. Include attributable purge losses for this ink."
+          amount:
+            expression: "Use actual net magenta ink consumption established by a verified channel counter or tare-corrected reservoir or cartridge records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: proof_ink_yellow
+          role: "Yellow proof ink"
+          name: "Yellow aqueous inkjet proof ink"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the actual yellow ink formulation and cartridge or reservoir in the proofing system. Include attributable purge losses for this ink."
+          amount:
+            expression: "Use actual net yellow ink consumption established by a verified channel counter or tare-corrected reservoir or cartridge records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: proof_ink_black
+          role: "Black proof ink"
+          name: "Black aqueous inkjet proof ink"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify the actual black ink formulation and cartridge or reservoir in the proofing system. Include attributable purge losses for this ink."
+          amount:
+            expression: "Use actual net black ink consumption established by a verified channel counter or tare-corrected reservoir or cartridge records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: proofer_cleaning_water
+          role: "Deionized water for proofer maintenance"
+          name: "Deionized water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this exchange only where the device uses and the site records externally supplied deionized water. Describe each other actual cleaning formulation as a separate exchange."
+          amount:
+            expression: "Use net water issued and consumed for attributable maintenance and cleaning."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_prepress_job
+          role: "Accepted offset prepress job"
+          name: "Accepted contract prepress service for sheet-fed offset printing"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "The matched final file and physical proof leave together as a single accepted service. The customer layout remains an intangible input under documented processing authority."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc3-89122
+                - iso-tc130-print-guidelines-2024
+                - iso-12647-7-2016
+            ranges: []
+      waste:
+        - row_id: rejected_proof_paper
+          role: "Discarded printed proofs"
+          name: "Discarded printed contract proof paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include discarded setup, calibration, rejected and superseded printed sheets attributable to the covered route. Track retained or accepted proof sheets separately in the proof ledger."
+          amount:
+            expression: "Use measured tared printed paper mass reconciled to stock, attributable generation and recipient transfer."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: proof_paper_offcuts
+          role: "Unprinted proof paper offcuts"
+          name: "Discarded unprinted coated proof paper offcut"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record actual unprinted stock loss. Separate this from printed proof waste in the material ledger. Combine quantities only if a verified common receiving flow requires it, with the components traceable."
+          amount:
+            expression: "Use measured net offcut mass or the supported actual-area conversion for unprinted material."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: liquid_inkjet_waste
+          role: "Captured liquid inkjet waste"
+          name: "Waste liquid from aqueous inkjet proofer purge tank"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actual segregated liquid removed from the proofer's purge tank. Where the device instead captures waste in a pad, specify that observed solid waste separately."
+          amount:
+            expression: "Use tared net waste liquid mass or convert measured volume using verified density. Reconcile tank stock and documented transfers."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: empty_proof_ink_cartridge
+          role: "Discarded proof ink cartridge"
+          name: "Discarded aqueous inkjet proof ink cartridge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track spent cartridges sent to a waste receiver. Record reusable cartridges returned to a supplier in the custody ledger and keep residual ink in the cartridge out of the purge tank quantity. Add any other material observed exchange as an individually specified flow, including any additional actual proof ink channel, proof handoff packaging or maintenance consumable. Document a supported absence, measured zero and missing data separately. These sources establish workflow and acceptance, and the record supplies no default ranges for energy, ink, proof stock, retries or waste."
+          amount:
+            expression: "Use actual net mass of discarded cartridges with contained residual ink. Deduct container tare and separate verified returns."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_job_revisions
+    applies_to: "offset_prepress"
+    rule: "Separate unrelated bundled work before attribution. Assign file corrections, proof failures, extra test sheets and retries preceding handoff to their parent job using the complete revision history, including both provider rework and in-scope client revisions. Trace post-release corrections for the same obligation to the original job, repeat the affected checks, obtain acceptance of the revised pair when it changes, and restate the same job if already reported. Count a new job only for a distinct contracted deliverable with its own qualifying acceptance. Keep declined, cancelled and open jobs in separate matched outcome ledgers and disclose their loads and counts with the accepted-job profile."
+    source_ids:
+      - ghg-product-inventory
+      - iso-tc130-print-guidelines-2024
+  - rule_id: shared_operating_pools
+    applies_to: "studio_electricity, coated_proof_paper"
+    rule: "Subdivide and directly measure wherever possible. Remove every separately attributed amount from its parent pool before allocating the remainder. For each device or setup pool distribute only with a documented physical driver such as load-weighted occupied time for device electricity or attributable proof-device use for shared calibration materials. Include all users in the same interval, including unsuccessful jobs and other routes. Record any separate idle or nonservice load and report an unresolved remainder where no reliable driver exists. Use no downstream press-run quantity or sales value as a default driver."
+    source_ids:
+      - ghg-product-inventory
+  - rule_id: single_service_output
+    applies_to: "accepted_prepress_job, rejected_proof_paper, proof_paper_offcuts, liquid_inkjet_waste, empty_proof_ink_cartridge"
+    rule: "Assign service burdens once to the released file-and-proof job. The proof is part of that output and the submitted layout remains a customer input. Record the quantities and destinations of residual transfers. Any recovery allocation or avoided-burden scenario uses a separately declared boundary and supporting evidence."
+    source_ids:
+      - unsd-cpc3-89122
+      - ghg-product-inventory
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_job
+      process_id: "offset_prepress"
+      flow_role: "Job, authority and release"
+      record_type: "work_order"
+      raw_fields: "Job and contract key, scope and rights disposition, input and final revision keys, timestamps, layout dimensions and pages, statuses, recipient and both handoff confirmations"
+      collection_method: "Link intake, production brief, execution and acceptance records. Trace all revisions and identify the unique release."
+      unit: "Item(s)"
+      frequency: "Each job and status change"
+      temporal_coverage: "Declared release period plus complete linked job histories"
+      site_scope: "Named prepress site and controlled handoff"
+      aggregation_rule: "Count unique accepted jobs and retain separate outcome counts and each matched job's full attempt history."
+      quality_evidence: "Contract or work order, rights record, revision crosswalk, client or authorized printer acceptance and handoff logs"
+    - protocol_id: cp_file_proof
+      process_id: "offset_prepress"
+      flow_role: "File preflight and proof verification"
+      record_type: "quality_record"
+      raw_fields: "Final file hash or revision, PDF/X conformance, preflight profile and result, declared print condition and characterization or ICC output profile, proof ID and represented pages, area, substrate batch, device, measured control-strip result, stated tolerances, measurement condition and sign-off"
+      collection_method: "Match proof rendering to the identified approved file revision and intended condition. Retain the file preflight report, strip evaluation and final acceptance."
+      unit: "Item(s), m², job-defined colour test units"
+      frequency: "Each file candidate, proof attempt and release"
+      temporal_coverage: "Full attempts through qualifying release and linked later corrections if attributable"
+      site_scope: "Named site, declared proof system and authorized accepting party"
+      aggregation_rule: "Link one conforming accepted file and one final accepted sheet to each qualifying job. Classify all other sheets by use, retention or disposition."
+      quality_evidence: "Preflight output, proof status line and instrument report, target characterization, calibrated instrument record, sign-off"
+    - protocol_id: cp_energy
+      process_id: "offset_prepress"
+      flow_role: "Device and shared-load electricity"
+      record_type: "meter_record"
+      raw_fields: "Job or pool key, device and mode, meter, time interval, measured kWh or measured power and duration, pool parent meter, drivers by all users, idle status"
+      collection_method: "Read meters for actual device loads. Where energy is derived from measured power and observed mode duration, retain sampled loads, frequencies and any missing modes. Reconcile device subtotals against nonoverlapping site pools."
+      unit: "kWh, W, h, driver units"
+      frequency: "Each device run or sampled mode and every parent meter interval"
+      temporal_coverage: "Matched full job activity plus complete underlying shared-load intervals"
+      site_scope: "Named workstation, job processing, proofer, measurement devices and site meter"
+      aggregation_rule: "Sum direct kWh and supported residual shares for matched eligible jobs. Preserve mode subtotals and uncovered load."
+      quality_evidence: "Meter and instrument checks, time logs, pool-to-device reconciliation and verified provider"
+    - protocol_id: cp_material
+      process_id: "offset_prepress"
+      flow_role: "Net proof stock, ink and maintenance materials"
+      record_type: "material_record"
+      raw_fields: "Attempt and job or pool key, paper grade and batch, area or sheet count, grammage, stock and tare, ink type and channel, cartridge or reservoir records, cleaner identity, counters and instrument checks"
+      collection_method: "Reconcile issues, returns and stocks to device usage. Weigh or use verified channel consumption and actual area with verified grammage where permitted. Keep maintenance, calibration and rejected output linked to the job or pool."
+      unit: "kg, m², Item(s)"
+      frequency: "Every attempt, stock movement, batch or attributable pool interval"
+      temporal_coverage: "Actual event history plus complete material pooling windows"
+      site_scope: "Named stockroom, workstations and proof equipment"
+      aggregation_rule: "Sum net material by specific identity for each matched job or supported pool share. Reconcile stock and retain proof output counts separately."
+      quality_evidence: "Weighing and tare records, validated per-channel counters, substrate records, supplier evidence and stock reconciliation"
+    - protocol_id: cp_residuals
+      process_id: "offset_prepress"
+      flow_role: "Physical proof and residual disposition"
+      record_type: "transfer_record"
+      raw_fields: "Job, proof or pool key, accepted and retained sheets, residual stream, tare and net mass, opening and closing stock, recipient, route and transfer date"
+      collection_method: "Segregate observed residuals, weigh and reconcile to treatment transfer or closing stock. Record the accepted proof as part of the service handoff."
+      unit: "kg, Item(s)"
+      frequency: "Every proof attempt, stock movement or transfer batch"
+      temporal_coverage: "Actual generation through transfer or reconciled closing stock"
+      site_scope: "Proof site and documented receiving parties"
+      aggregation_rule: "Report attributable generation by stream and destination. Reconcile stock-adjusted transfers and avoid repeated counts from later transfer records."
+      quality_evidence: "Scale and stock records, release record, transfer receipts and receiving treatment evidence"
+  calculation_rules:
+    - id: cohort_normalization
+      applies_to: "all inventory rows"
+      rule: "Divide each matched cohort exchange total by the positive number of unique accepted and released jobs once. Select jobs by release date and include their full attributable histories even across reporting boundaries. Retain unsuccessful and open jobs and their direct loads separately. Allocate shared quantities on the complete underlying pool before choosing cohort shares."
+      inputs:
+        - cp_job
+        - cp_file_proof
+        - cp_energy
+        - cp_material
+        - cp_residuals
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ghg-product-inventory
+    - id: device_electricity
+      applies_to: "studio_electricity"
+      rule: "Prefer metered energy. For a documented mode with measured mean power in W and observed duration in h, multiply and divide by 1,000 to obtain kWh. Subtract all separately measured electricity from its matched parent interval and add only the cohort's causal share of the remainder to the matched direct amounts. Investigate a negative residual or inconsistent intervals before reporting."
+      inputs:
+        - cp_job
+        - cp_energy
+      output: "Reconciled attributable electricity before normalization"
+      source_ids:
+        - ghg-product-inventory
+    - id: proof_stock_balance
+      applies_to: "coated_proof_paper, rejected_proof_paper, proof_paper_offcuts"
+      rule: "Reconcile net paper issues to accepted, retained, discarded and unused returned quantities on a consistent area or sheet basis. Account for the offcut area without counting it again in finished pieces. Preserve printed residual net mass as measured and don't infer dry paper mass from wet ink mass."
+      inputs:
+        - cp_file_proof
+        - cp_material
+        - cp_residuals
+      output: "Matched consumed stock and distinct waste quantities"
+      source_ids:
+        - ghg-product-inventory
+    - id: material_and_residual_balance
+      applies_to: "proof_ink_cyan, proof_ink_magenta, proof_ink_yellow, proof_ink_black, proofer_cleaning_water, liquid_inkjet_waste, empty_proof_ink_cartridge"
+      rule: "Reconcile net ink used for proofs and purge by channel against purchases and stock movement. Reconcile discharged waste plus closing stock less opening stock after identifying outside additions. Track residual ink in discarded cartridges separately. Resolve discrepancies before assigning pool shares."
+      inputs:
+        - cp_job
+        - cp_material
+        - cp_residuals
+      output: "Matched material consumption and waste generation by identity"
+      source_ids:
+        - ghg-product-inventory
+  data_quality_requirements:
+    - id: dq_job_integrity
+      applies_to: "accepted_prepress_job"
+      requirement: "Verify the final file revision, proof identifier, printing condition, measured proof result and documented authorized acceptance as a single release. Record each superseded or failed attempt without creating a second service unit."
+      evidence: "Contract, preflight report, proof status line, instrument record and acceptance handoff"
+    - id: dq_matched_basis
+      applies_to: "offset_prepress"
+      requirement: "Record site, period and relevant configuration, complete job histories, nonoverlapping meter pools and supported allocation drivers. Keep comparable cohorts by intended condition and job or proof configuration where these materially affect burdens."
+      evidence: "Timestamped ledgers, instrument checks, allocation worksheet and assessed sample coverage"
+    - id: dq_unavailable
+      applies_to: "offset_prepress"
+      requirement: "Distinguish evidence-supported absence, measured zero and unknown. Disclose missing or incompatible exchange identities, measurements, linked providers, destinations or representativeness. State and justify any included substitute data and assess its materiality."
+      evidence: "Coverage report, source lineage, substitution and sensitivity record if applicable"
+validation_rules:
+  - rule_id: validate_service_scope
+    applies_to: "offset_prepress"
+    rule: "Confirm the outsourced electronic layout, processing authority, lack of retained usage rights, intended sheet-fed offset condition and physical off-press proof. Identify excluded printing, publishing and goods activities and verify that the foreground excludes them."
+    source_ids:
+      - unsd-cpc3-89122
+      - iso-tc130-print-guidelines-2024
+  - rule_id: validate_acceptance_pair
+    applies_to: "accepted_prepress_job"
+    rule: "Verify that the final pass result of the agreed preflight profile belongs to the same revision printed for the accepted proof. Compare the file output intent and proof status line against the declared condition. Verify proof material and device, the measured control strip against the declared applicable ISO 12647-7 tolerance criteria, and the authorized release. Absent pass evidence or mismatched file and proof leaves the job out of the accepted count."
+    source_ids:
+      - iso-tc130-print-guidelines-2024
+      - iso-12647-7-2016
+      - fogra-contract-proof-creation
+  - rule_id: validate_reconciliation
+    applies_to: "offset_prepress"
+    rule: "Check a unique positive matched accepted count, exactly one reference service per matching release, allocated shared pools without overlaps, consistent units, full rework histories and stock-adjusted residual reconciliation. Flag incomplete meter or material evidence and failed reconciliation as unresolved."
+    source_ids:
+      - ghg-product-inventory
+  - rule_id: validate_linkage_limits
+    applies_to: "offset_prepress"
+    rule: "Independently verify native reference flow identity and count-property compatibility and check provider and treatment links. Report missing factual evidence or unresolved identities as incomplete for linked dataset use. A machine check cannot establish colour conformance, rights disposition or scientific approval."
+    source_ids:
+      - ghg-product-inventory
+      - iso-12647-7-2016
+published_dataset_profile:
+  dataset_role: "Site- and cohort-specific gate-to-gate inventory of accepted sheet-fed offset contract prepress jobs with off-press hard-copy proof"
+  downstream_use: "Model a distinct prepress service input for a documented downstream printing process when the handoff and condition match. Ensure the printer dataset excludes any overlapping prepress burden."
+  allowed_use: "Site analysis and linked production models for demonstrably comparable contract scope, proof form, quality criteria, printing condition and service gate"
+  excluded_use: "Finished printed goods, production-press make-ready and runs, publishing or rights value, standalone proof printing, automatic conversion to burden per copy, and claims of Fogra certification or product-standard conformance"
+  required_metadata: "Reference qualifiers, equipment and site period, proof and preflight criteria, acceptance and traceability evidence, job cohorts and revision attribution, measured loads and drivers, material identities and residual destinations"
+  required_quality_disclosure: "Measured and allocated shares, evidence coverage, unresolved flow or provider identities, excluded modules, failure outcomes, evidence source and representativeness, and available uncertainty information"
+  update_trigger: "Material change to proof or file scope, software/profile or printing condition, acceptance criteria, equipment, allocation pools, receiving treatment or measurement coverage"
+data_sources:
+  - id: "unsd-cpc3-89122"
+    type: "official_guidance"
+    reference: "UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, pp. 485–486. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Intangible input and retained-rights criterion, electronic data preparation and reproducible originals, and adjacent service boundaries"
+  - id: "iso-tc130-print-guidelines-2024"
+    type: "official_guidance"
+    reference: "ISO/TC 130, Guidelines for using print production standards, version 2, January 2024, Workflows, pp. 14–19, Table 5 and Prepress stage. https://committee.iso.org/files/live/sites/tc130/files/Resources/Guidelines%20for%20using%20print%20production%20standards%20v2%20Jan%202024.pdf"
+    used_for: "Preflighted press-ready files, exchange format, intended offset condition, proofing and production-stage separation"
+  - id: "iso-12647-7-2016"
+    type: "standard"
+    reference: "ISO 12647-7:2016, Process control for proofing from digital data, scope and abstract. https://committee.iso.org/standard/66426.html?browse=tc"
+    used_for: "Hard-copy digital proof simulating a specified printing condition and applicable quality criteria"
+  - id: "fogra-contract-proof-creation"
+    type: "extension_guidance"
+    reference: "Fogra Research Institute for Media Technologies, Contract Proof Creation, requirements and test procedure. https://fogra.org/en/certification/prepress-technology/contract-proof-creation"
+    used_for: "Proof substrate and status record, measured Fogra MediaWedge and comparison against the declared specification"
+  - id: "ghg-product-inventory"
+    type: "standard"
+    reference: "WRI and WBCSD Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "Site evidence, boundary and data quality documentation, process subdivision and causal allocation"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5e26a1c751085ab7565ccb5473774515b9c907dc7af5d6c7c86e753e77161a14"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7608"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7608
+          line: 60
+          column: 1
+        end:
+          offset: 10765
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The provider receives an identified customer electronic layout with the brief, documented processing authority, one planned proof form and the intended sheet-fed offset condition. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Contract preparation and acceptance of one matched press-ready digital file and off-press contract proof |\n| recursive_input_rule | Declare any subcontracted constituent proof or file-preparation activity at its actual gate. Link its compatible inventory once and remove duplicate foreground burdens. Fully brokered jobs or unverifiable gates fall outside this site dataset. |\n| upstream_dataset_requirement | Link actual electricity, proof paper, ink and other foreground supplies to their compatible provider records. Link attributable downstream residual transport and treatment once where modelled beyond the declared site gate. Record missing identities, providers or routes as coverage gaps. |\n| disclosure | Declare customer input rights, service site and release window, job configuration and printing condition, file-to-proof release gate, included utilities and supplies, stock and waste treatment, shared load drivers, and separate capital or transport modules when modelled. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `job_gate` | `offset_prepress` | Include intake review, file preparation and correction, preflight, raster processing for the proof, proof setup, printing and measurement, necessary retries and controlled delivery of the accepted version pair. End at documented file and proof handoff. Exclude carrier transport after handoff, downstream plate exposure, press make-ready and the production run. | unsd-cpc3-89122, iso-tc130-print-guidelines-2024, iso-12647-7-2016 |\n| `rights_and_handoff` | `accepted_prepress_job` | Establish authority for the submitted file and absence of retained provider usage rights. Link the customer layout and revision history as custody and specification records. Customer content creation and pre-existing file burdens lie upstream of this gate. Attribute proof materials and labour-related device operation to the covered service. | unsd-cpc3-89122, iso-tc130-print-guidelines-2024, ghg-product-inventory |\n| `operating_loads` | `offset_prepress` | Account for attributable workstation, display, local job-processing and proof-device electricity, measurement-device loads and evidence-backed shares of setup, calibration and standby. Trace other material foreground resources separately. Declare separate capital scenarios when applicable. | fogra-contract-proof-creation, ghg-product-inventory |\n| `residual_gate` | `rejected_proof_paper`, `proof_paper_offcuts`, `liquid_inkjet_waste` | Include on-site segregation and storage. Reconcile first transfers or substantiated closing stock to the job or pool. Verify the receiving route before linking handling and treatment and keep observed direct environmental releases as separate supported elementary exchanges. | ghg-product-inventory |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 70
+          text: "# Contract prepress and colour proofing for sheet-fed offset printing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7608
+              line: 60
+              column: 1
+            end:
+              offset: 7629
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20450"
+      family: "allocation"
+      span:
+        start:
+          offset: 20450
+          line: 270
+          column: 1
+        end:
+          offset: 22613
+          line: 278
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_job_revisions` | `offset_prepress` | Separate unrelated bundled work before attribution. Assign file corrections, proof failures, extra test sheets and retries preceding handoff to their parent job using the complete revision history, including both provider rework and in-scope client revisions. Trace post-release corrections for the same obligation to the original job, repeat the affected checks, obtain acceptance of the revised pair when it changes, and restate the same job if already reported. Count a new job only for a distinct contracted deliverable with its own qualifying acceptance. Keep declined, cancelled and open jobs in separate matched outcome ledgers and disclose their loads and counts with the accepted-job profile. | ghg-product-inventory, iso-tc130-print-guidelines-2024 |\n| `shared_operating_pools` | `studio_electricity`, `coated_proof_paper` | Subdivide and directly measure wherever possible. Remove every separately attributed amount from its parent pool before allocating the remainder. For each device or setup pool distribute only with a documented physical driver such as load-weighted occupied time for device electricity or attributable proof-device use for shared calibration materials. Include all users in the same interval, including unsuccessful jobs and other routes. Record any separate idle or nonservice load and report an unresolved remainder where no reliable driver exists. Use no downstream press-run quantity or sales value as a default driver. | ghg-product-inventory |\n| `single_service_output` | `accepted_prepress_job`, `rejected_proof_paper`, `proof_paper_offcuts`, `liquid_inkjet_waste`, `empty_proof_ink_cartridge` | Assign service burdens once to the released file-and-proof job. The proof is part of that output and the submitted layout remains a customer input. Record the quantities and destinations of residual transfers. Any recovery allocation or avoided-burden scenario uses a separately declared boundary and supporting evidence. | unsd-cpc3-89122, ghg-product-inventory |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 70
+          text: "# Contract prepress and colour proofing for sheet-fed offset printing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20450
+              line: 270
+              column: 1
+            end:
+              offset: 20490
+              line: 270
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31284"
+      family: "validation"
+      span:
+        start:
+          offset: 31284
+          line: 309
+          column: 1
+        end:
+          offset: 33143
+          line: 318
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_scope` | `offset_prepress` | Confirm the outsourced electronic layout, processing authority, lack of retained usage rights, intended sheet-fed offset condition and physical off-press proof. Identify excluded printing, publishing and goods activities and verify that the foreground excludes them. | unsd-cpc3-89122, iso-tc130-print-guidelines-2024 |\n| `validate_acceptance_pair` | `accepted_prepress_job` | Verify that the final pass result of the agreed preflight profile belongs to the same revision printed for the accepted proof. Compare the file output intent and proof status line against the declared condition. Verify proof material and device, the measured control strip against the declared applicable ISO 12647-7 tolerance criteria, and the authorized release. Absent pass evidence or mismatched file and proof leaves the job out of the accepted count. | iso-tc130-print-guidelines-2024, iso-12647-7-2016, fogra-contract-proof-creation |\n| `validate_reconciliation` | `offset_prepress` | Check a unique positive matched accepted count, exactly one reference service per matching release, allocated shared pools without overlaps, consistent units, full rework histories and stock-adjusted residual reconciliation. Flag incomplete meter or material evidence and failed reconciliation as unresolved. | ghg-product-inventory |\n| `validate_linkage_limits` | `offset_prepress` | Independently verify native reference flow identity and count-property compatibility and check provider and treatment links. Report missing factual evidence or unresolved identities as incomplete for linked dataset use. A machine check cannot establish colour conformance, rights disposition or scientific approval. | ghg-product-inventory, iso-12647-7-2016 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 222
+              line: 8
+              column: 1
+            end:
+              offset: 291
+              line: 8
+              column: 70
+          text: "# Contract prepress and colour proofing for sheet-fed offset printing"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31284
+              line: 309
+              column: 1
+            end:
+              offset: 31306
+              line: 309
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "job_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7608"
+      source_span:
+        start:
+          offset: 9044
+          line: 75
+          column: 1
+        end:
+          offset: 9511
+          line: 75
+          column: 468
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "rights_and_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_7608"
+      source_span:
+        start:
+          offset: 9512
+          line: 76
+          column: 1
+        end:
+          offset: 9981
+          line: 76
+          column: 470
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "operating_loads"
+      identity_kind: "explicit"
+      unit_id: "normative_7608"
+      source_span:
+        start:
+          offset: 9982
+          line: 77
+          column: 1
+        end:
+          offset: 10371
+          line: 77
+          column: 390
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "residual_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7608"
+      source_span:
+        start:
+          offset: 10372
+          line: 78
+          column: 1
+        end:
+          offset: 10763
+          line: 78
+          column: 392
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_job_revisions"
+      identity_kind: "explicit"
+      unit_id: "normative_20450"
+      source_span:
+        start:
+          offset: 20563
+          line: 274
+          column: 1
+        end:
+          offset: 21370
+          line: 274
+          column: 808
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_operating_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_20450"
+      source_span:
+        start:
+          offset: 21371
+          line: 275
+          column: 1
+        end:
+          offset: 22093
+          line: 275
+          column: 723
+    - pointer: "/allocation_rules/2"
+      rule_id: "single_service_output"
+      identity_kind: "explicit"
+      unit_id: "normative_20450"
+      source_span:
+        start:
+          offset: 22094
+          line: 276
+          column: 1
+        end:
+          offset: 22611
+          line: 276
+          column: 518
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_31284"
+      source_span:
+        start:
+          offset: 31379
+          line: 313
+          column: 1
+        end:
+          offset: 31747
+          line: 313
+          column: 369
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_acceptance_pair"
+      identity_kind: "explicit"
+      unit_id: "normative_31284"
+      source_span:
+        start:
+          offset: 31748
+          line: 314
+          column: 1
+        end:
+          offset: 32346
+          line: 314
+          column: 599
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_reconciliation"
+      identity_kind: "explicit"
+      unit_id: "normative_31284"
+      source_span:
+        start:
+          offset: 32347
+          line: 315
+          column: 1
+        end:
+          offset: 32731
+          line: 315
+          column: 385
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_linkage_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_31284"
+      source_span:
+        start:
+          offset: 32732
+          line: 316
+          column: 1
+        end:
+          offset: 33141
+          line: 316
+          column: 410
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7608"
+      source_span:
+        start:
+          offset: 7608
+          line: 60
+          column: 1
+        end:
+          offset: 7629
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7608"
+      source_span:
+        start:
+          offset: 7657
+          line: 64
+          column: 1
+        end:
+          offset: 8971
+          line: 71
+          column: 289
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20450"
+      source_span:
+        start:
+          offset: 20450
+          line: 270
+          column: 1
+        end:
+          offset: 20490
+          line: 270
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31284"
+      source_span:
+        start:
+          offset: 31284
+          line: 309
+          column: 1
+        end:
+          offset: 31306
+          line: 309
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5e26a1c751085ab7565ccb5473774515b9c907dc7af5d6c7c86e753e77161a14"
+  generated_content_sha256: "sha256:2938bfa8298d76aae643764f7032c82e2545a8b35a3c1e0b266c9788580e8e41"

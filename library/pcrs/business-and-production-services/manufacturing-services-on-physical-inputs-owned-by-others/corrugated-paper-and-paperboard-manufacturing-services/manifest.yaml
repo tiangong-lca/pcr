@@ -1,11 +1,11 @@
 schema_version: 1
 id: pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.corrugated-paper-and-paperboard-manufacturing-services
 title:
-  en-US: "Corrugated paper and paperboard manufacturing services"
-  zh-CN: null
-status: scaffold
+  en-US: "Toll manufacture of unprinted single-wall corrugated paperboard sheets"
+  zh-CN: "未印刷单瓦楞纸板平张代加工服务"
+status: candidate
 pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+content_maturity: authored_methodology
 domains:
   - "business-and-production-services"
 modules:
@@ -28,10 +28,93 @@ languages:
     - en-US
     - zh-CN
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: aligned
 classification_refs:
   - system: CPC
     version: "3.0"
     code: "88322"
     title: "Corrugated paper and paperboard manufacturing services"
-    mapping_type: exact
+    mapping_type: narrower
+review_metadata:
+  methodology_review: pending
+  inventory_contract:
+    atomic_flows: v1
+    localized_flow_names: tiangong_zh_v1
+  reference_flow_identity:
+    status: unresolved
+    unresolved_support_fields:
+      - reference_product_flow_uuid
+    reason: "Confirm a dedicated fee-based single-wall corrugating service flow that supports kg of net accepted flat sheets at handoff. The verified mass property and unit group do not establish an individual service flow’s compatibility."
+  unresolved_quantity_evidence:
+    - "Collect lot-matched sheet acceptance, scale, moisture, site utility and residual records to determine service amounts and defensible uncertainty. Published corrugating-and-box-conversion totals do not support ranges on this sheet-only service boundary."
+    - "No matched core, paper-tail, waste, return or stock observations establish a service-specific amount range. Industry paper reel and corrugator descriptions do not quantify these amounts per net accepted flat sheet kilogram."
+  unresolved_inventory_flow_candidates:
+    - row_id: inner_liner_in
+      candidate: "Inner linerboard reel"
+      rejection_reason: "Verify the selected inner linerboard grade and reel state, supported in kg."
+    - row_id: outer_liner_in
+      candidate: "Outer linerboard reel"
+      rejection_reason: "Verify the selected outer linerboard grade and reel state, supported in kg."
+    - row_id: fluting_medium_in
+      candidate: "Corrugating medium reel"
+      rejection_reason: "Verify pre-corrugation medium grade and reel identity, supported in kg."
+    - row_id: inner_liner_return
+      candidate: "Unused inner linerboard reel"
+      rejection_reason: "Confirm the returned layer and grade before linking the matching inner linerboard flow."
+    - row_id: outer_liner_return
+      candidate: "Unused outer linerboard reel"
+      rejection_reason: "Confirm the returned layer and grade before linking the matching outer linerboard flow."
+    - row_id: fluting_medium_return
+      candidate: "Unused corrugating medium reel"
+      rejection_reason: "Confirm that returned medium retains its intake grade and form before linking the matching flow."
+    - row_id: starch_adhesive_in
+      candidate: "Ready-to-use starch adhesive"
+      rejection_reason: "Verify a ready-to-use starch adhesive flow with a wet-mass basis; exclude dry starch and in-house mixing substitutes."
+    - row_id: corrugator_edge_trim
+      candidate: "Corrugated paperboard edge trim"
+      rejection_reason: "Confirm segregated corrugator trim waste identity and its actual recovery or disposal provider."
+    - row_id: discarded_starch_adhesive
+      candidate: "Waste starch adhesive"
+      rejection_reason: "Confirm the separately collected wet starch adhesive waste and actual treatment route."
+    - row_id: grid_electricity_in
+      candidate: "Grid electricity"
+      rejection_reason: "Confirm site provider, voltage, geography and native electricity energy unit."
+    - row_id: purchased_process_steam
+      candidate: "Purchased process steam"
+      rejection_reason: "Confirm purchased steam supply identity and reconcile native heat or mass property with measured steam mass and supplier return terms."
+    - row_id: municipal_cleanup_water
+      candidate: "Municipal water"
+      rejection_reason: "Verify the municipal supply flow and volume-to-mass basis for the actual site; distinguish water supply from abstraction."
+    - row_id: steam_condensate_return
+      candidate: "Returned steam condensate"
+      rejection_reason: "Verify returned condensate identity and native mass compatibility for the actual contract and provider interface."
+    - row_id: sewer_cleaning_wastewater
+      candidate: "Corrugator cleaning wastewater to sewer"
+      rejection_reason: "Verify the wastewater transfer to the documented sewer and treatment provider, including selected amount basis."
+    - row_id: water_vapor_to_air
+      candidate: "Water vapour to air"
+      rejection_reason: "Verify a water-vapour elementary flow and correct air compartment before linking a measured or supported release."
+    - row_id: completed_sheet_service
+      candidate: "Toll manufacture service for unprinted single-wall corrugated paperboard sheets"
+      rejection_reason: "Confirm a dedicated completed toll-corrugation service flow with kg support on the accepted board handoff basis."
+    - row_id: accepted_flat_sheet_transfer
+      candidate: "Unprinted single-wall corrugated paperboard sheet"
+      rejection_reason: "Confirm a compatible physical single-wall flat board flow and declare the accepted moisture basis and construction."
+    - row_id: rejected_flat_sheets
+      candidate: "Rejected corrugated paperboard sheets"
+      rejection_reason: "Confirm separately rejected board sheet waste and the actual disposal or recovery route; avoid substituting retail packaging waste."
+    - row_id: customer_paperboard_reel_core_in
+      candidate: "Customer-owned paperboard core on an incoming reel"
+      rejection_reason: "Verify a paperboard reel core product identity and mass support for the actual incoming customer custody carrier."
+    - row_id: returned_paperboard_reel_core
+      candidate: "Paperboard reel core returned to the owner"
+      rejection_reason: "Verify the actual paperboard core identity and mass basis for the owner custody return."
+    - row_id: discarded_paperboard_reel_core
+      candidate: "Discarded paperboard reel core"
+      rejection_reason: "Verify the actual segregated paperboard core waste, compatible mass support and documented treatment or recovery."
+    - row_id: discarded_corrugating_base_paper_tail
+      candidate: "Discarded corrugating base paper from a reel tail"
+      rejection_reason: "Verify the actual separately collected corrugating-base-paper reel-tail waste grade and receiving pathway before native linkage."
+    - row_id: discarded_paperboard_core_with_adhered_tail
+      candidate: "Discarded paperboard reel core with inseparable paper tail"
+      rejection_reason: "Verify the actual combined waste identity, component availability and receiving treatment or recovery. It is not interchangeable with clean core waste or clean paper tail waste."

@@ -1,10 +1,722 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87130"
-  title: "Maintenance and repair services of computers and peripheral equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-computers-and-peripheral-equipment"
+  classification_refs: "CPC 3.0 87130 (narrower)"
+  covered_products: "Completed workshop replacement of the failed internal PSU of a customer-owned Dell OptiPlex Tower 7020 with a new configuration-compatible complete module"
+  excluded_products: "Standalone diagnosis, other models or parts, component overhaul, peripheral work, new computer installation, software or security work, and refurbishment or resale"
+  representative_product: "One accepted workshop PSU replacement with same-desktop handback"
+  production_route: "Authorized workshop intake and fault confirmation → complete module exchange → PSU and system hardware checks → accepted same-unit handback and documented old-module disposition"
+  market_state: "Accepted repair service on a customer-owned business desktop returned to customer custody"
+functional_unit:
+  what: "Restore the power-supply function of one eligible desktop through a workshop module exchange"
+  how_much: "One accepted and released repair event for one identified desktop"
+  how_well: "A recorded finding verifies the internal PSU failure. The fitted new module is compatible with the recorded configuration. The desktop passes the applicable PSU check, reaches the documented pre-boot hardware endpoint, and passes the model-specific checks required by the workshop before same-unit handback."
+  how_long_or_cycle: "One repair cycle from workshop intake through documented handback, including linked work before release and attributable on-site residual handling through first transfer"
+  reference_flow_link: "completed_psu_repair"
+system_boundary:
+  rules:
+    - rule_id: intake_to_handback
+      applies_to: "workshop_psu_repair"
+      rule: "Include intake, attributable fault confirmation, complete module exchange, all associated tests and repeat work through successful acceptance and same-unit handback, and attributable workshop residual handling. Record the service procedure identifier and hardware check results without collecting customer files or credentials."
+      source_ids:
+        - unsd-cpc3-87130
+        - dell-7020-owner-manual
+        - dell-7020-hardware-diagnostics
+        - dell-psu-bist
+    - rule_id: desktop_custody
+      applies_to: "workshop_psu_repair"
+      rule: "Match the desktop and owner at intake and release through the custody record. Leave the pre-existing desktop's manufacture, prior use, customer delivery or pickup and subsequent use outside the service. Include the actual replacement module regardless of which party purchases it, and retain evidence of supplier and attributable supply logistics."
+      source_ids:
+        - unsd-cpc3-87130
+        - ghg-product-inventory
+    - rule_id: removed_part_route
+      applies_to: "discarded_psu, discarded_carton"
+      rule: "Record attributable segregation, storage and first transfer even if transfer occurs after the desktop is released. Distinguish disposal from return of property to a customer or supplier. A documented return does not establish recycling. Retain the holder, receiver, date, mass and intended route, and link evidenced downstream collection and treatment once. Keep unknown destinations and stock awaiting transfer visible."
+      source_ids:
+        - ghg-product-inventory
+boundary_abstraction:
+  declared_starting_condition: "The workshop accepts an identified customer-owned OptiPlex Tower 7020 with a reported power fault. The covered route requires a verified failed internal PSU and customer authorization."
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Accepted workshop exchange of a factory-replaceable failed PSU in the specified desktop family with same-unit handback"
+  recursive_input_rule: "Keep work on the same fault within the original repair event. Do not use this service as its own upstream input. Separate unrelated bundled services and keep fully outsourced repair outside this workshop profile."
+  upstream_dataset_requirement: "Link actual compatible new PSU supply, attributable supply transport, workshop electricity, separately modelled packaging where applicable, and documented onward waste transport and treatment when extending the system beyond the foreground gates. Disclose any unverified links."
+  disclosure: "State the asset and part configuration, release gate, included meter pools, use of shared equipment or capital, exclusions, and residual ownership, storage and actual destinations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed OptiPlex Tower 7020 workshop PSU replacement service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
+  required_qualifiers:
+    - "Workshop and release period"
+    - "repair event and protected asset key"
+    - "exact model and configuration"
+    - "customer ownership and custody"
+    - "confirmed failed PSU"
+    - "replacement part identifier and new condition"
+    - "acceptance criteria and results"
+    - "intake and handback dates"
+    - "electricity measurement and allocation basis"
+    - "old-module holder and disposition"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_event_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
+    rule: "Count once per qualifying event on one asset after passed checks and documented same-unit handback. Join tickets and repeat attempts for the same unresolved fault to the event. Use that release cohort throughout."
+  - id: electricity_basis
+    applies_to: "workshop_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "kWh"
+    rule: "Retain meter kWh and multiply by 3.6 only when the linked inventory requires MJ. Declare the meter boundary, including the desktop and applicable bench and test instruments, before matching facility measurements. The PSU nameplate rating does not measure energy drawn."
+  - id: part_and_waste_basis
+    applies_to: "replacement_psu, discarded_psu, replacement_carton, discarded_carton"
+    required_property_ref:
+      name: "Number of items for modules and mass for observed packaging and waste"
+      uuid: ""
+    required_unit: "Item(s), kg"
+    rule: "Reconcile modules as counts. Use separately observed net mass for cartons and waste. Use a traceable compatible unit mass for any count-to-mass conversion and distinguish part and packaging mass."
+process_map:
+  - id: workshop_psu_repair
+    name: "Workshop PSU exchange, checks and same-desktop handback"
+    inclusion: "required"
+    inclusion_condition: "Customer-owned in-scope desktop, verified failed PSU, authorized compatible exchange, recorded successful checks and same-unit handback"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: workshop_psu_repair
+    label: "Workshop PSU exchange, checks and same-desktop handback"
+    inputs:
+      product:
+        - row_id: replacement_psu
+          role: "Compatible new power-supply module"
+          name: "New internal power-supply module for OptiPlex Tower 7020"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Include the actual complete module used for the covered service, regardless of who procures it."
+          amount:
+            expression: "Record actual compatible new modules fitted or irreversibly consumed during the eligible event, including attributable rework. Remove unused returns to stock from net issues and reconcile the final fitted part."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dell-7020-owner-manual
+            ranges: []
+        - row_id: workshop_electricity
+          role: "Workshop electricity"
+          name: "Low-voltage grid electricity at the workshop"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity drawn at the workshop for the desktop under test, active bench instruments and the attributable share of shared loads."
+          amount:
+            expression: "Use event-metered electrical energy for diagnosis, replacement and checks including repeat runs, and add the attributable share of the documented facility pool after removing loads already counted. Use a separate exchange for each other observed supply."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: replacement_carton
+          role: "Separately modelled module carton"
+          name: "Corrugated fibreboard carton for an internal PSU module"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this input for actual corrugated cartons whose production burden is absent from the part dataset."
+          amount:
+            expression: "Record the net mass of covered cartons as a separate input only if the linked part inventory excludes their supply. Reconcile tare and supplier scope before recording this input."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_psu_repair
+          role: "Completed service"
+          name: "Completed OptiPlex Tower 7020 workshop PSU replacement service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Count the delivered repair after hardware acceptance and same-unit handback."
+          amount:
+            expression: "1 Item(s)"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - dell-7020-owner-manual
+                - dell-7020-hardware-diagnostics
+            ranges: []
+      waste:
+        - row_id: discarded_psu
+          role: "Discarded internal PSU module"
+          name: "Waste internal power-supply module from an OptiPlex Tower 7020"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this output for a complete removed module confirmed to be waste under the evidenced disposition."
+          amount:
+            expression: "Record the net mass of complete failed or trial modules documented as discarded by the workshop. Track each removed module through discard, returned custody or open disposition. Record only documented discard in this waste exchange."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+        - row_id: discarded_carton
+          role: "Discarded module carton"
+          name: "Waste corrugated fibreboard carton"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use this output for actual discard of corrugated cartons from covered events. Record other observed attributable exchanges as individual concrete flows. Distinguish evidenced non-applicability, measured zero and missing evidence. Establish electricity, rework and waste quantities with site records. Generic repair energy, part mass, waste treatment and failure-rate ranges are unavailable for this route."
+          amount:
+            expression: "Record the measured attributable net mass of discarded cartons, including cartons whose production is already bundled with the part supply. Apply the actual receiving route to waste and keep returned packaging in the custody record."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-product-inventory
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_event_assignment
+    applies_to: "workshop_psu_repair"
+    rule: "Subdivide work by event and assign parts, directly metered electricity and residuals to the event that used or produced them. Include all attributable trials and repeat work linked to a qualifying release. Keep unrelated, standalone-diagnosis, declined, open and unsuccessful events in separate records and disclose their activity and counts without adding them to the successful-service numerator or denominator."
+    source_ids:
+      - ghg-product-inventory
+  - rule_id: shared_electricity
+    applies_to: "workshop_electricity"
+    rule: "After reconciling direct readings with the facility window, remove all directly assigned loads from each corresponding pool. Allocate an attributable shared remainder with a supported causal driver such as occupied bench time for bench-related load. Use all relevant users, including nonqualifying jobs, in the matching pool and reconcile non-repair and idle loads. Disclose the evidence and any unmatched remainder."
+    source_ids:
+      - ghg-product-inventory
+  - rule_id: custody_and_residuals
+    applies_to: "completed_psu_repair, discarded_psu, discarded_carton"
+    rule: "Attribute the covered operation to its delivered service. Record the returned desktop and any returned failed PSU as custody transfers. For discard carry actual waste mass to the documented route. Claim no co-product, virgin-material substitution or avoided desktop manufacture from handback or routine waste transfer."
+    source_ids:
+      - ghg-product-inventory
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_repair
+      process_id: "workshop_psu_repair"
+      flow_role: "Eligibility, results and handback"
+      record_type: "work_order"
+      raw_fields: "Event and linked tickets, protected asset key, model and configuration, authorization and customer title, intake and fault evidence, applicable check criteria and results, status, handback date and recipient"
+      collection_method: "Join intake, service report, check runs and recipient acknowledgement on the same event and asset. Keep rejected, open and diagnosis-only records with their own status."
+      unit: "Item(s)"
+      frequency: "Every event and status change"
+      temporal_coverage: "Declared release window and full histories for its events, including prior activity for later release"
+      site_scope: "Declared workshop"
+      aggregation_rule: "Count unique qualifying accepted handbacks in the cohort"
+      quality_evidence: "Linked intake, diagnostic summary, technician record and handback receipt"
+    - protocol_id: cp_parts
+      process_id: "workshop_psu_repair"
+      flow_role: "Module and carton ledger"
+      record_type: "material_record"
+      raw_fields: "Event key, old and new part identifiers, compatibility evidence, module condition and supplier, logistics, issue, fitting, failed trials and unused returns, carton tare and supplier scope"
+      collection_method: "Match issue and return slips to service and supplier records. Weigh relevant cartons separately or use traceable matching supplier net mass."
+      unit: "Item(s), kg"
+      frequency: "Each change in stock or custody"
+      temporal_coverage: "Full activity for matched released events"
+      site_scope: "Workshop and actual suppliers"
+      aggregation_rule: "Sum consumed modules and separately modelled carton mass by cohort"
+      quality_evidence: "Parts invoice, model and configuration match, stock records and calibrated scale evidence"
+    - protocol_id: cp_energy
+      process_id: "workshop_psu_repair"
+      flow_role: "Meter windows and drivers"
+      record_type: "meter_record"
+      raw_fields: "Event or run key, timestamp, meter and boundary, kWh, grid provider, shared-pool interval, direct loads and causal driver totals for all users"
+      collection_method: "Read metered event or equipment kWh and reconcile against the facility pool. Record the test protocol, repeats, meter checks and allocation for nonoverlapping windows."
+      unit: "kWh and stated driver unit"
+      frequency: "Each run or documented sampled run and each relevant shared meter interval"
+      temporal_coverage: "Full event history and complete containing facility windows"
+      site_scope: "Declared workshop and grid provider"
+      aggregation_rule: "Sum direct event loads and supported residual shares for the matched cohort"
+      quality_evidence: "Meter readings and calibration, sample coverage, time records and allocation reconciliation"
+    - protocol_id: cp_disposition
+      process_id: "workshop_psu_repair"
+      flow_role: "Removed parts and carton disposition"
+      record_type: "transfer_record"
+      raw_fields: "Event or traced batch, part key, stream, net mass, responsible holder, return or waste status, opening and closing inventory, date, receiver and destination evidence"
+      collection_method: "Match removals and packaging records to separate weighings, stock, receipts and documented downstream paths. Retain an explicit unresolved status when evidence ends at storage or first receiver."
+      unit: "Item(s), kg"
+      frequency: "Each removal, stock movement or transfer batch"
+      temporal_coverage: "Event generation through first documented transfer or reconciled closing stock"
+      site_scope: "Workshop and documented receivers"
+      aggregation_rule: "Sum attributable discard and reconcile all removed units and residual stocks by stream and cohort"
+      quality_evidence: "Net scale records, stock ledger, supplier return or customer receipt, waste transfer and treatment documentation"
+  calculation_rules:
+    - id: normalize_release_cohort
+      applies_to: "all inventory rows"
+      rule: "For each exchange, divide the matched eligible event total by the positive number N of accepted and handed-back events once. Include each event's entire history even if intake or work preceded the release window. Track attempts linked to the same fault under the same event. Report outcomes of other jobs separately."
+      inputs:
+        - cp_repair
+        - cp_parts
+        - cp_energy
+        - cp_disposition
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ghg-product-inventory
+    - id: reconcile_energy
+      applies_to: "workshop_electricity"
+      rule: "For each nonoverlapping meter window, add direct kWh for matched events to the residual pool kWh times the matched cohort's causal driver share of all relevant users. Subtract separately measured loads from the containing pool only once and report separately nonoverlapping diagnosis, repeat and acceptance-check electricity subtotals used for reconciliation."
+      inputs:
+        - cp_repair
+        - cp_energy
+      output: "Attributable electricity before normalization"
+      source_ids:
+        - ghg-product-inventory
+    - id: reconcile_parts_and_discard
+      applies_to: "replacement_psu, discarded_psu, replacement_carton, discarded_carton"
+      rule: "Reconcile module issues with fitted modules, irreversibly consumed trials, unused returns and open stock. Reconcile removed modules by documented waste, returned custody or unresolved disposition. Reconcile waste generated to outbound mass plus closing stock minus opening stock after subtracting unrelated arrivals. Quantify supply packaging and waste on their own bases."
+      inputs:
+        - cp_repair
+        - cp_parts
+        - cp_disposition
+      output: "Attributable net part count and stream masses before normalization"
+      source_ids:
+        - ghg-product-inventory
+  data_quality_requirements:
+    - id: dq_accepted_gate
+      applies_to: "completed_psu_repair"
+      requirement: "Retain the verified fault, compatible new part, acceptance criteria and successful hardware outcomes along with exact same-unit handback. Match asset keys without exposing customer content."
+      evidence: "cp_repair, cp_parts"
+    - id: dq_cohort_coverage
+      applies_to: "all inventory rows"
+      requirement: "State period, full-event tracing, outcome coverage and whether meter runs were fully measured or sampled. Disclose gaps, sampling uncertainty and any pooling across configurations, test methods or utility and waste providers."
+      evidence: "cp_repair, cp_energy, cp_disposition"
+    - id: dq_custody_routes
+      applies_to: "discarded_psu, discarded_carton"
+      requirement: "Distinguish documented discard, returns and unknown destinations. Record route, site, holder and any treatment linkage once, and flag unverified closure."
+      evidence: "cp_disposition"
+validation_rules:
+  - rule_id: validate_service_gate
+    applies_to: "completed_psu_repair"
+    rule: "Require a unique eligible event with verified customer-owned in-scope desktop identity, confirmed PSU fault, a compatible new complete module, successful hardware check records and same-asset release. A test result alone does not prove handback."
+    source_ids:
+      - unsd-cpc3-87130
+      - dell-7020-owner-manual
+      - dell-7020-hardware-diagnostics
+      - dell-psu-bist
+  - rule_id: validate_joint_cohort
+    applies_to: "all inventory rows"
+    rule: "Check positive N, coherence of released-event and inventory histories, deduplication of repeat trials, and the separation of independent failed or diagnosis-only jobs. Verify each meter pool against its drivers, measured loads and remainders. Flag unknown energy data rather than inferring kWh from a nameplate."
+    source_ids:
+      - ghg-product-inventory
+  - rule_id: validate_physical_disposition
+    applies_to: "replacement_psu, discarded_psu, replacement_carton, discarded_carton"
+    rule: "Reconcile actual part counts, net masses, unrelated transfers and opening or closing stock against the issue and disposal ledgers. Reject credit claims or a treatment assignment without evidence. Verify separate modelling of carton supply against the part supplier boundary and carton disposal against transfer records."
+    source_ids:
+      - ghg-product-inventory
+  - rule_id: validate_application_limits
+    applies_to: "workshop_psu_repair"
+    rule: "Report checks performed, skipped claims and unresolved exchanges, providers and treatment links. Keep linked-inventory completeness indeterminate while those gaps remain. The observed acceptance gate supports delivery of the service; useful-life, avoided manufacture and full subclass claims require other evidence and boundaries."
+    source_ids:
+      - unsd-cpc3-87130
+      - ghg-product-inventory
+published_dataset_profile:
+  dataset_role: "optiplex_tower_7020_workshop_psu_replacement_service"
+  downstream_use: "A repair-service input in a separately scoped business desktop maintenance scenario"
+  allowed_use: "In-scope hardware configuration, new compatible module supply, workshop gate, measured electricity and verified disposition"
+  excluded_use: "Generic computer or peripheral maintenance, diagnosis-only and unsuccessful jobs, module manufacture or component overhaul, full desktop life cycle, security services or product lifetime claims"
+  required_metadata: "Reference qualifiers, declared site and matched release cohort, outcome breakdown, evidence logs, allocation drivers, part/provider links and residual route status"
+  required_quality_disclosure: "Known omissions, measurement and sampling coverage, unknown flows and destinations, unresolved provider links, and excluded use and capital burdens"
+  update_trigger: "Material change in model or part condition, site and cohorts, hardware acceptance criteria, supply, allocation or residual routes"
+data_sources:
+  - id: "unsd-cpc3-87130"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 466–467 (87130), 468 (87152) and 472 (87332). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Desktop repair scope and distinction from electrical apparatus repair and new personal computer installation"
+  - id: "dell-7020-owner-manual"
+    type: "handbook"
+    reference: "Dell, OptiPlex Tower 7020 Owner's Manual, Field Replaceable Units and Power ratings. https://www.dell.com/support/product-details/en-us/product/optiplex-7020t-desktop/resources/manuals"
+    used_for: "Complete replaceable internal module and configuration scope. Rated power supplies no event electricity quantity."
+  - id: "dell-7020-hardware-diagnostics"
+    type: "handbook"
+    reference: "Dell, OptiPlex Tower 7020 Owner's Manual, SupportAssist Pre-boot System Performance Check diagnostics. https://www.dell.com/support/manuals/en-us/optiplex-7020t-desktop/optiplex-tower-7020-owners-manual/dell-supportassist-pre-boot-system-performance-check-diagnostics?guid=guid-ee9a5d95-88be-4ee7-983e-d97c680bdecd&lang=en-us"
+    used_for: "Model-specific hardware check and result records. The workshop supplies acceptance criteria and evidence."
+  - id: "dell-psu-bist"
+    type: "handbook"
+    reference: "Dell Knowledge Base, article 000125179, Power Supply Unit Built-in Self-Test. https://www.dell.com/support/kbdoc/en-us/000125179/how-to-run-a-power-supply-unit-self-test-on-a-dell-desktop-or-all-in-one-computer"
+    used_for: "PSU-level diagnostic evidence and the distinction between a PSU indicator and overall evidence of repair"
+  - id: "ghg-product-inventory"
+    type: "standard"
+    reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–9. https://ghgprotocol.org/product-standard"
+    used_for: "Boundary and site records, subdivision and causal allocation, separate waste treatment evidence"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:ef209bd230aa64594b8c870eca9ec88244ab3156dfc8f48f8f78cca0760b2cad"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6062"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6062
+          line: 59
+          column: 1
+        end:
+          offset: 8794
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The workshop accepts an identified customer-owned OptiPlex Tower 7020 with a reported power fault. The covered route requires a verified failed internal PSU and customer authorization. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Accepted workshop exchange of a factory-replaceable failed PSU in the specified desktop family with same-unit handback |\n| recursive_input_rule | Keep work on the same fault within the original repair event. Do not use this service as its own upstream input. Separate unrelated bundled services and keep fully outsourced repair outside this workshop profile. |\n| upstream_dataset_requirement | Link actual compatible new PSU supply, attributable supply transport, workshop electricity, separately modelled packaging where applicable, and documented onward waste transport and treatment when extending the system beyond the foreground gates. Disclose any unverified links. |\n| disclosure | State the asset and part configuration, release gate, included meter pools, use of shared equipment or capital, exclusions, and residual ownership, storage and actual destinations. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `intake_to_handback` | workshop_psu_repair | Include intake, attributable fault confirmation, complete module exchange, all associated tests and repeat work through successful acceptance and same-unit handback, and attributable workshop residual handling. Record the service procedure identifier and hardware check results without collecting customer files or credentials. | unsd-cpc3-87130, dell-7020-owner-manual, dell-7020-hardware-diagnostics, dell-psu-bist |\n| `desktop_custody` | workshop_psu_repair | Match the desktop and owner at intake and release through the custody record. Leave the pre-existing desktop's manufacture, prior use, customer delivery or pickup and subsequent use outside the service. Include the actual replacement module regardless of which party purchases it, and retain evidence of supplier and attributable supply logistics. | unsd-cpc3-87130, ghg-product-inventory |\n| `removed_part_route` | discarded_psu, discarded_carton | Record attributable segregation, storage and first transfer even if transfer occurs after the desktop is released. Distinguish disposal from return of property to a customer or supplier. A documented return does not establish recycling. Retain the holder, receiver, date, mass and intended route, and link evidenced downstream collection and treatment once. Keep unknown destinations and stock awaiting transfer visible. | ghg-product-inventory |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 315
+              line: 8
+              column: 69
+          text: "# Workshop power-supply replacement for OptiPlex Tower 7020 desktops"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6062
+              line: 59
+              column: 1
+            end:
+              offset: 6083
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_14246"
+      family: "allocation"
+      span:
+        start:
+          offset: 14246
+          line: 184
+          column: 1
+        end:
+          offset: 15772
+          line: 192
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_event_assignment` | workshop_psu_repair | Subdivide work by event and assign parts, directly metered electricity and residuals to the event that used or produced them. Include all attributable trials and repeat work linked to a qualifying release. Keep unrelated, standalone-diagnosis, declined, open and unsuccessful events in separate records and disclose their activity and counts without adding them to the successful-service numerator or denominator. | ghg-product-inventory |\n| `shared_electricity` | workshop_electricity | After reconciling direct readings with the facility window, remove all directly assigned loads from each corresponding pool. Allocate an attributable shared remainder with a supported causal driver such as occupied bench time for bench-related load. Use all relevant users, including nonqualifying jobs, in the matching pool and reconcile non-repair and idle loads. Disclose the evidence and any unmatched remainder. | ghg-product-inventory |\n| `custody_and_residuals` | completed_psu_repair, discarded_psu, discarded_carton | Attribute the covered operation to its delivered service. Record the returned desktop and any returned failed PSU as custody transfers. For discard carry actual waste mass to the documented route. Claim no co-product, virgin-material substitution or avoided desktop manufacture from handback or routine waste transfer. | ghg-product-inventory |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 315
+              line: 8
+              column: 69
+          text: "# Workshop power-supply replacement for OptiPlex Tower 7020 desktops"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 14246
+              line: 184
+              column: 1
+            end:
+              offset: 14286
+              line: 184
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21980"
+      family: "validation"
+      span:
+        start:
+          offset: 21980
+          line: 221
+          column: 1
+        end:
+          offset: 23734
+          line: 230
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_gate` | completed_psu_repair | Require a unique eligible event with verified customer-owned in-scope desktop identity, confirmed PSU fault, a compatible new complete module, successful hardware check records and same-asset release. A test result alone does not prove handback. | unsd-cpc3-87130, dell-7020-owner-manual, dell-7020-hardware-diagnostics, dell-psu-bist |\n| `validate_joint_cohort` | all inventory rows | Check positive N, coherence of released-event and inventory histories, deduplication of repeat trials, and the separation of independent failed or diagnosis-only jobs. Verify each meter pool against its drivers, measured loads and remainders. Flag unknown energy data rather than inferring kWh from a nameplate. | ghg-product-inventory |\n| `validate_physical_disposition` | replacement_psu, discarded_psu, replacement_carton, discarded_carton | Reconcile actual part counts, net masses, unrelated transfers and opening or closing stock against the issue and disposal ledgers. Reject credit claims or a treatment assignment without evidence. Verify separate modelling of carton supply against the part supplier boundary and carton disposal against transfer records. | ghg-product-inventory |\n| `validate_application_limits` | workshop_psu_repair | Report checks performed, skipped claims and unresolved exchanges, providers and treatment links. Keep linked-inventory completeness indeterminate while those gaps remain. The observed acceptance gate supports delivery of the service; useful-life, avoided manufacture and full subclass claims require other evidence and boundaries. | unsd-cpc3-87130, ghg-product-inventory |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 247
+              line: 8
+              column: 1
+            end:
+              offset: 315
+              line: 8
+              column: 69
+          text: "# Workshop power-supply replacement for OptiPlex Tower 7020 desktops"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21980
+              line: 221
+              column: 1
+            end:
+              offset: 22002
+              line: 221
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "intake_to_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_6062"
+      source_span:
+        start:
+          offset: 7386
+          line: 74
+          column: 1
+        end:
+          offset: 7851
+          line: 74
+          column: 466
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "desktop_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6062"
+      source_span:
+        start:
+          offset: 7852
+          line: 75
+          column: 1
+        end:
+          offset: 8286
+          line: 75
+          column: 435
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "removed_part_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6062"
+      source_span:
+        start:
+          offset: 8287
+          line: 76
+          column: 1
+        end:
+          offset: 8792
+          line: 76
+          column: 506
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_event_assignment"
+      identity_kind: "explicit"
+      unit_id: "normative_14246"
+      source_span:
+        start:
+          offset: 14359
+          line: 188
+          column: 1
+        end:
+          offset: 14850
+          line: 188
+          column: 492
+    - pointer: "/allocation_rules/1"
+      rule_id: "shared_electricity"
+      identity_kind: "explicit"
+      unit_id: "normative_14246"
+      source_span:
+        start:
+          offset: 14851
+          line: 189
+          column: 1
+        end:
+          offset: 15341
+          line: 189
+          column: 491
+    - pointer: "/allocation_rules/2"
+      rule_id: "custody_and_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_14246"
+      source_span:
+        start:
+          offset: 15342
+          line: 190
+          column: 1
+        end:
+          offset: 15770
+          line: 190
+          column: 429
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_21980"
+      source_span:
+        start:
+          offset: 22075
+          line: 225
+          column: 1
+        end:
+          offset: 22462
+          line: 225
+          column: 388
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_joint_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_21980"
+      source_span:
+        start:
+          offset: 22463
+          line: 226
+          column: 1
+        end:
+          offset: 22849
+          line: 226
+          column: 387
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_physical_disposition"
+      identity_kind: "explicit"
+      unit_id: "normative_21980"
+      source_span:
+        start:
+          offset: 22850
+          line: 227
+          column: 1
+        end:
+          offset: 23302
+          line: 227
+          column: 453
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_application_limits"
+      identity_kind: "explicit"
+      unit_id: "normative_21980"
+      source_span:
+        start:
+          offset: 23303
+          line: 228
+          column: 1
+        end:
+          offset: 23732
+          line: 228
+          column: 430
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6062"
+      source_span:
+        start:
+          offset: 6062
+          line: 59
+          column: 1
+        end:
+          offset: 6083
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6062"
+      source_span:
+        start:
+          offset: 6111
+          line: 63
+          column: 1
+        end:
+          offset: 7313
+          line: 70
+          column: 198
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_14246"
+      source_span:
+        start:
+          offset: 14246
+          line: 184
+          column: 1
+        end:
+          offset: 14286
+          line: 184
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21980"
+      source_span:
+        start:
+          offset: 21980
+          line: 221
+          column: 1
+        end:
+          offset: 22002
+          line: 221
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:ef209bd230aa64594b8c870eca9ec88244ab3156dfc8f48f8f78cca0760b2cad"
+  generated_content_sha256: "sha256:6e185bdeaa04705abcad9b9436f37cc389b25f0abe2103164018657d7a7a4ab6"
