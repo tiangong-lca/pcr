@@ -1,10 +1,951 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96139"
-  title: "Other post-production services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.other-post-production-services"
+  classification_refs: "CPC 3.0 96139, narrower"
+  covered_products: "Commissioned file-based HLS adaptive video encoding and compression of a supplied master"
+  excluded_products: "Programme creation or editing, live encoding, preservation transfer, standalone duplication, persistent hosting or public content delivery"
+  representative_product: "One accepted HLS rendition set for one identified picture master and ordered specification"
+  production_route: "Source inspection, decode and analysis, encode and optional retries, segment and playlist authoring, QC and first handoff"
+  market_state: "Ordered file-based processing delivered and accepted"
+functional_unit:
+  what: "One ordered encoding and compression service supplying a complete HLS adaptive-bitrate output set for one finished picture master and one specified programme interval"
+  how_much: "One accepted rendition set for the identified order, master version and HLS specification"
+  how_well: "A conforming multivariant package at the agreed bitrate ladder and image/track specifications, with matched time coverage, compatible and retrievable media and validated first delivery and acceptance"
+  how_long_or_cycle: "From first order-specific setup, data transfer or ingest to the later of successful first handoff of the conforming package and authorized acceptance"
+  reference_flow_link: "accepted_hls_set"
+system_boundary:
+  rules:
+    - rule_id: b_encode
+      applies_to: "foreground_system_boundary"
+      rule: "Include source validation, decode and analysis, encoder tuning, actual passes by variant, scaling to agreed targets, packaging, writing, orchestration and failed workloads. For per-title encoding record all trial or analysis work which occurred, including discarded candidate variants."
+      source_ids:
+        - aws-costar
+        - aws-automated-abr
+        - aws-output-groups
+    - rule_id: b_gate
+      applies_to: "foreground_system_boundary"
+      rule: "Include media/playlist conformance checks, test decoding and switching, readback, endpoint checks and fixes, plus temporary working copies and actual transfer only until both first successful receipt and authorized acceptance. Exclude later retention, origin/CDN serving and viewer traffic even on the same storage or network account."
+      source_ids:
+        - apple-hls-authoring
+        - aws-costar
+        - ec-pef-allocation-2021
+    - rule_id: b_supply
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual electricity supply and relevant server, hardware accelerator, storage and network asset and treatment burdens. Use a verified bundled processor inventory with only confirmed uncovered additions, or reconstruct its full boundary from disjoint components. Separate distribution and unrelated client activities by actual scope."
+      source_ids:
+        - aws-costar
+        - ec-pef-allocation-2021
+        - doe-metering-2010
+boundary_abstraction:
+  declared_starting_condition: "Client-owned finished master and an order specifying an HLS package and delivery requirements"
+  starting_condition_role: "Inherit master production and rights. Include order-specific receipt and preflight, necessary inbound traffic and processing setup."
+  product_classification_scope: "CPC 3.0 96139 file-based HLS on-demand compression service"
+  recursive_input_rule: "Link matched electricity, computing and storage capital, processing/network/staging supply and separately evidenced equipment treatment once."
+  upstream_dataset_requirement: "Match actual processing region and time, hardware and software encoding route, provider tier and resource coverage, network endpoints and storage interval."
+  disclosure: "Identify measured and modelled resources, hardware lifetimes, provider coverage or gaps, output qualification, rejection and delivery records."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted commissioned HLS video rendition set encoding service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "order and master version and accepted programme interval"
+    - "source duration and frame and picture characteristics"
+    - "exact required and delivered bitrate ladder and codec profiles"
+    - "container and segment and playlist specification"
+    - "retained audio and caption tracks if required"
+    - "QC and rejected attempts and final package receipt and acceptance"
+    - "actual execution locations and provider and service window"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_ref
+    applies_to: "Accepted order and workload"
+    required_property_ref:
+      name: "Number of items and time"
+      uuid: ""
+    required_unit: "item and min as separate metrics"
+    rule: "Count sets as reference items. Preserve source minutes, rendition minutes, analyzed seconds, retry passes and resource-hours separately. Billing minutes and bitrate do not define energy."
+  - id: m_energy
+    applies_to: "Matched device or facility electrical boundary"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Prefer interval metering. Where actual power is evidenced for a matching state use measured kW times h. Convert only as needed, 1 kWh = 3.6 MJ (nist-si-energy)."
+  - id: m_asset
+    applies_to: "Shared physical device supply or retirement"
+    required_property_ref:
+      name: "Number of items or mass"
+      uuid: ""
+    required_unit: "item or kg as appropriate"
+    rule: "Allocate a fraction of the actual model over like-for-like lifetime use. Use observed or documented unit mass only when required for an inventory or treatment dataset."
+  - id: m_data
+    applies_to: "Purchased network and temporary object storage"
+    required_property_ref:
+      name: "Information and information-time"
+      uuid: ""
+    required_unit: "GB and GB·h respectively"
+    rule: "Define 1 GB as 10^9 bytes. Use actual directional traffic and occupied or reserved bytes by interval and replication convention. Do not infer energy from them alone."
+process_map:
+  - id: encode_and_package
+    name: "Ingest, encode and package source"
+    inclusion: "required"
+    inclusion_condition: "Source inspection, processing and all applicable attempts"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: verify_and_handoff
+    name: "Verify and deliver complete rendition set"
+    inclusion: "required"
+    inclusion_condition: "Checks, necessary working storage and handoff through actual acceptance"
+    role: "foreground_production"
+    quantitative_reference: "accepted_hls_set"
+process_inventory:
+  - id: encode_and_package
+    label: "Ingest, encode and package source"
+    inputs:
+      product:
+        - row_id: encoding_electricity
+          role: "Encoding and object write electricity"
+          name: "Purchased grid electricity for HLS encoding"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include source inspection, trial and final CPU or hardware encode, actual packaging, reads and writes and job control. Allocate measured cooling or power-system residual using matched meters and time, and remove energy included in verified purchased processor inventory."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_encoding_electricity
+              source_ids:
+                - aws-costar
+                - aws-automated-abr
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: purchased_encoding
+          role: "Bought file-based transcoding"
+          name: "Purchased file-based cloud video transcoding job"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use actual matched provider job transactions. Retain paid and unbilled failures and retries in the underlying processing record. Document each job type, processed minutes by variant, settings and failed work. Split HLS from other formats using physical allocation. Provider job count is inventory activity, not the accepted output count. Do not link both an encompassing provider inventory and the operations it covers."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_purchased_encoding
+              source_ids:
+                - aws-costar
+                - aws-output-groups
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: encoder_server
+          role: "Encoding server"
+          name: "Physical compute server used for video encoding"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "When separately inventoried, allocate the actual server model across all workloads and lifetime states. Partition concurrent work with measured resource use and reconcile integrated accelerator/storage components. Link actual repair and retirement once under the matching dataset."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_encoder_server
+              source_ids:
+                - aws-costar
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: encoder_accelerator
+          role: "Separate encoding accelerator"
+          name: "Discrete video encoding accelerator card"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the actual add-in device only if separately represented and unbundled from the server or services. Use its own workload and life denominator with reserves and other tenants. A software encoder records no card input without evidence."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_encoder_accelerator
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: encoding_scratch_ssd
+          role: "Local encoding solid-state drive"
+          name: "Solid-state drive for local HLS processing storage"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only for a separate drive not embedded in a host model. Attribute using actual capacity-time or supported measured write wear over the all-use life, with one driver for an included burden. Track necessary QA reads and temporary staging as part of its actual workload."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_encoding_scratch_ssd
+              source_ids:
+                - aws-costar
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: verify_and_handoff
+    label: "Verify and deliver complete rendition set"
+    inputs:
+      product:
+        - row_id: qc_electricity
+          role: "QC and transfer endpoint electricity"
+          name: "Purchased grid electricity for HLS quality and handoff checks"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure QC workstations, necessary testing on the receiving endpoint, checksums and any local transfer/readback activity through both gate events. Reconcile with the encoder and provider boundary before adding a separate endpoint."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_qc_electricity
+              source_ids:
+                - apple-hls-authoring
+                - aws-costar
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: staging_hosting
+          role: "Temporary encoding package storage"
+          name: "Purchased temporary object storage for HLS processing and delivery"
+          flow_type: "product"
+          property_unit: "Information-time / GB·h"
+          description: "Track source working copies, intermediate segments, required QC and verified package copies through both gate events. Declare provisioned or occupied basis and replica inclusion. Exclude public origin storage and later archives even at the same provider."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_staging_hosting
+              source_ids:
+                - aws-costar
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: file_transfer
+          role: "Purchased file transmission"
+          name: "Purchased network transmission of HLS order files"
+          flow_type: "product"
+          property_unit: "Information / GB"
+          description: "Record actual inbound and first package delivery bytes, required remote QC and failed/repeated transfers on documented routes. Split incompatible network routes. Exclude CDN and viewer traffic and suppress duplicates where provider inventory already includes these bytes."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_file_transfer
+              source_ids:
+                - aws-costar
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_hls_set
+          role: "Accepted HLS encoding set"
+          name: "Accepted commissioned HLS video rendition set encoding service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one authorized conforming package after both verified actual successful receipt and acceptance. Link final manifest and package digest or equivalent evidence to the source version and applicable finished job IDs."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted_hls_set
+              source_ids:
+                - unsd-cpc3-compression
+                - aws-output-groups
+                - apple-hls-authoring
+            ranges: []
+      waste:
+        - row_id: waste_encoding_ssd
+          role: "Discarded encoding solid-state drive"
+          name: "Spent solid-state drive sent for electronic waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For separately modelled physical treatment, allocate actual net waste mass on the relevant drive-life share and document treatment. Deleting bytes creates no equivalent physical solid waste flow."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_encoding_ssd
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_work
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign analysis, encoding passes, failures, reads, writes and checking by job and actual activity. Subdivide HLS, other format outputs and CDN activity first. Allocate common decode or shared service hardware using measured physical workload. Use counters and an all-user denominator for a matching homogeneous resource such as processor- or accelerator-active time, or partition resource pools when operating profiles differ."
+    source_ids:
+      - aws-costar
+      - aws-automated-abr
+      - ec-pef-allocation-2021
+  - rule_id: a_facility
+    applies_to: "foreground_burden_allocation"
+    rule: "Use matching end-use/parent boundaries and time windows. Separate attributable reserved and actual use from unrelated load. Only allocate relevant cooling and facility residual left after overlapping end-use readings. Allocate equipment with one causal driver per lifetime burden and total all-user useful lifetime use. Retain remaining-use uncertainty and at retirement reconcile cumulative shares to one."
+    source_ids:
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+  - rule_id: a_closed
+    applies_to: "foreground_burden_allocation"
+    rule: "Track all attempts regardless of billing with unique job and activity identifiers. Use finalized failures from the same homogeneous population in the cohort numerator without adding accepted items. Track opening and closing work in progress and carry each open activity once to final acceptance or failure. Reverse prior allocation and accepted count on reopening before final rebooking."
+    source_ids:
+      - aws-costar
+      - ec-pef-allocation-2021
+  - rule_id: a_scope
+    applies_to: "foreground_burden_allocation"
+    rule: "Use one verified provider inventory plus only confirmed uncovered activities, or reconstruct the full boundary from disjoint components. Cost, output duration or billing status is not an electricity factor. Record significant unknown scope explicitly and test plausible variation using evidenced alternatives."
+    source_ids:
+      - aws-costar
+      - aws-output-groups
+      - ec-pef-allocation-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_encoding_electricity
+      process_id: "encode_and_package"
+      flow_role: "encoding_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Node/circuit, site, state kWh or kW and hours, actual resource allocation and failed-job IDs"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_purchased_encoding
+      process_id: "encode_and_package"
+      flow_role: "purchased_encoding"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Order and provider job IDs, processing class, region and outcomes, metered workload and included hardware/electricity/storage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_encoder_server
+      process_id: "encode_and_package"
+      flow_role: "encoder_server"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Asset model/serial, component coverage, active and reserved use, all-user service life, repairs and end-of-life"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_encoder_accelerator
+      process_id: "encode_and_package"
+      flow_role: "encoder_accelerator"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Card ID, served jobs and concurrent driver, all-use life and host coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_encoding_scratch_ssd
+      process_id: "encode_and_package"
+      flow_role: "encoding_scratch_ssd"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Drive model and write/occupancy logs, all-purpose driver, supplier coverage and retirement"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_qc_electricity
+      process_id: "verify_and_handoff"
+      flow_role: "qc_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Endpoint, acceptance and file log, matched kWh or kW×h, provider scope"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_staging_hosting
+      process_id: "verify_and_handoff"
+      flow_role: "staging_hosting"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Object IDs, tier/region, byte-time and replication scope, accepted window"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "GB·h"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_file_transfer
+      process_id: "verify_and_handoff"
+      flow_role: "file_transfer"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Sent and received byte counters, technology/site, direction and retries, endpoint coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "GB"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_accepted_hls_set
+      process_id: "verify_and_handoff"
+      flow_role: "accepted_hls_set"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Order/source/spec, delivered ladder, final package and QC report, actual receipt and authorization timestamps"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_waste_encoding_ssd
+      process_id: "verify_and_handoff"
+      flow_role: "waste_encoding_ssd"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Retired asset, net mass by model, allocation driver and treatment, bundled coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+  calculation_rules:
+    - id: c_normalize
+      applies_to: "Closed orders"
+      rule: "N counts distinct accepted complete sets only after both receipt and sign-off. For each exchange reconcile opening activity plus new activity less closing WIP for the same population, with final failures and reopened order reversals accounted once. Divide total attributed exchanges by positive N only. A wholly failed standalone job reports actual burden and zero service output."
+      inputs:
+        - Order
+        - "version and activity IDs"
+        - WIP
+        - "final manifest and receipt"
+      output: "Accepted items and exchanges per item"
+      source_ids:
+        - unsd-cpc3-compression
+        - aws-costar
+        - ec-pef-allocation-2021
+    - id: c_energy
+      applies_to: "Energy and common node load"
+      rule: "Sum disjoint metered kWh or measured state kW times actual h, at each site. Subtract only overlapping readings from facility parents. Allocate each common residual by its supported driver and all beneficiaries during the same interval, then divide its attributed value by N."
+      inputs:
+        - "Energy readings"
+        - "circuit map"
+        - "physical per-job usage and elapsed time"
+      output: "kWh per accepted set"
+      source_ids:
+        - doe-metering-2010
+        - nist-si-energy
+        - ec-pef-allocation-2021
+    - id: c_life
+      applies_to: "Hardware and disposal"
+      rule: "Multiply one actual asset item by attributable use divided by the same-unit full all-user lifetime use, then divide by N. If a separate treatment exchange is needed, apply the corresponding life share to actual net treated mass. Do not use both separate components and equipment inventories that already include them."
+      inputs:
+        - "Model and serial"
+        - "measured processing/occupancy/wear"
+        - "full life and treatment records"
+      output: "Item share and distinct treatment mass per accepted set"
+      source_ids:
+        - ec-pef-allocation-2021
+    - id: c_data
+      applies_to: "Digital exchanges"
+      rule: "Sum actual GB by stated transport boundary and retries, and separately sum GB multiplied by dwell time for staged replicas on the documented provider basis. Divide each by N. For non-physical provider job activity record actual job transactions and processing records without recasting them as accepted sets, GB or kWh."
+      inputs:
+        - "File and region ledger"
+        - "byte counters"
+        - "object holding and provider job logs"
+      output: "Separate GB and GB·h and provider activity units per accepted set"
+      source_ids:
+        - aws-costar
+        - aws-output-groups
+        - ec-pef-allocation-2021
+  data_quality_requirements:
+    - id: dq_input
+      applies_to: "Covered finished content"
+      requirement: "Check inherited source checksums and expected interval. Record input raster, cadence, bit depth/colour and authoritative track list. A corrupt source or partial interval requires documented correction or failed status."
+      evidence: "Source and job manifest, parameters and probe output"
+    - id: dq_package
+      applies_to: "Conforming HLS package"
+      requirement: "Test that the multivariant manifest refers to all ordered playable variants, playlists and initialization or media segments. Check codec/profile, bitrate, track metadata, contiguous expected media times and switching on the contracted target. Inspect decoded output and required audio synchronization. Keep validated digest and actual successful first receipt and approval. A job COMPLETE code or posted link alone is insufficient."
+      evidence: "QC and decode report, manifest graph, package version, receiver receipt and sign-off"
+    - id: dq_resource
+      applies_to: "Comparable inventories"
+      requirement: "Document hardware and actual regions, resource and elapsed clocks, performance profiles, and provider and local infrastructure overlap. Test materially different encoder modes, ladder sizes, repeated attempts, allocation to idle resources and missing provider data. Do not apply case pricing, failure rates or declared bitrates as consumption."
+      evidence: "Provider scope, meter and asset logs, allocation and sensitivity results"
+validation_rules:
+  - rule_id: v_ref
+    applies_to: "foreground_dataset_conformance"
+    rule: "Verify one mastered interval, multi-bitrate package, authorized receipt and final acceptance, and concordance between output IDs and QC. Reject treating trial variants, retries and copies as accepted packages."
+    source_ids:
+      - unsd-cpc3-compression
+      - aws-costar
+      - apple-hls-authoring
+  - rule_id: v_cut
+    applies_to: "foreground_dataset_conformance"
+    rule: "Separate technical compression and package delivery from master production and any later origin storage, CDN or playback. Keep measured work through both completion events with a version-specific WIP and failure ledger."
+    source_ids:
+      - aws-costar
+      - ec-pef-allocation-2021
+  - rule_id: v_pool
+    applies_to: "foreground_dataset_conformance"
+    rule: "Match energy boundaries and time, verify no repeated host or facility components, use complete same-basis denominators and do not infer electricity from billing or transfer volume. Track end-of-life only for actual physically retired units."
+    source_ids:
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+published_dataset_profile:
+  dataset_role: "Candidate unit process for commissioned HLS rendition set encoding"
+  downstream_use: "Encoding service input ahead of separate hosting or distribution"
+  allowed_use: "Comparable source role and target profile with actual acceptance"
+  excluded_use: "Public streaming delivery, preservation, live or editing operations"
+  required_metadata: "Reference qualifiers and supplier and lifecycle coverage"
+  required_quality_disclosure: "Failed and open orders, provider coverage and unresolved flow gaps"
+  update_trigger: "Material change in ladder, code path, provider topology or handoff"
+data_sources:
+  - id: "unsd-cpc3-compression"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes p. 524, 96139 and distribution neighbor](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Compression for audiovisual works is within 96139. No universal HLS profile or environmental figure."
+  - id: "aws-costar"
+    type: "literature"
+    reference: "[AWS and CoStar, CoStar Group reduces costs by 80% using AWS Elemental MediaConvert, 12 August 2025, History, Output formats and resolutions, Transcoding video, Callback, Migration](https://aws.amazon.com/blogs/media/costar-group-reduces-costs-by-80-using-aws-elemental-mediaconvert/)"
+    used_for: "Actual supplier processing route, HLS outputs among other formats, completion callback and corrupt-source failures. No individual acceptance, metered energy or default capacity evidenced."
+  - id: "aws-output-groups"
+    type: "handbook"
+    reference: "[AWS Elemental MediaConvert User Guide, Creating outputs](https://docs.aws.amazon.com/mediaconvert/latest/ug/output-settings.html)"
+    used_for: "Separate output groups, individual outputs and encoded files. One job can create more than one scope."
+  - id: "aws-automated-abr"
+    type: "handbook"
+    reference: "[AWS Elemental MediaConvert User Guide, Automated ABR](https://docs.aws.amazon.com/mediaconvert/latest/ug/auto-abr.html)"
+    used_for: "Per-source video rendition selection and optional constraints. No case adoption or universal ABR count and power."
+  - id: "apple-hls-authoring"
+    type: "standard"
+    reference: "[Apple, HLS authoring specification for Apple devices, Media Segmentation, Media Playlists and Multivariant Playlist](https://developer.apple.com/streaming/hls-authoring-specification-for-apple-devices.html)"
+    used_for: "Technical checks on segmentation, continuity, playlist entries, declared bitrate and rendition scope. Apply device-specific details only to compatible specifications."
+  - id: "ec-pef-allocation-2021"
+    type: "official_guidance"
+    reference: "[EC Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.4.4 and 4.5, PDF pp. 32, 59 and 87](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "Functional reference, equipment relevance and physical allocation adopted as principles only."
+  - id: "doe-metering-2010"
+    type: "official_guidance"
+    reference: "[US DOE Operations & Maintenance Best Practices Guide 3.0 chapter 8, §§8.4.5, 8.5.1 and 8.8](https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf)"
+    used_for: "Meter hierarchy and planning. No compute load adopted."
+  - id: "nist-si-energy"
+    type: "standard"
+    reference: "[NIST SP 811 Appendix B.9, Energy, kilowatt hour to megajoule](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)"
+    used_for: "Energy unit conversion only."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:b949b7ba66f2de2cfd0bbfdab805a1c0e121bc8920fb2ead7511e90f7c56468c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5925"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5925
+          line: 58
+          column: 1
+        end:
+          offset: 8246
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Client-owned finished master and an order specifying an HLS package and delivery requirements |\n| starting_condition_role | Inherit master production and rights. Include order-specific receipt and preflight, necessary inbound traffic and processing setup. |\n| product_classification_scope | CPC 3.0 96139 file-based HLS on-demand compression service |\n| recursive_input_rule | Link matched electricity, computing and storage capital, processing/network/staging supply and separately evidenced equipment treatment once. |\n| upstream_dataset_requirement | Match actual processing region and time, hardware and software encoding route, provider tier and resource coverage, network endpoints and storage interval. |\n| disclosure | Identify measured and modelled resources, hardware lifetimes, provider coverage or gaps, output qualification, rejection and delivery records. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_encode | Order setup and encoding | Include source validation, decode and analysis, encoder tuning, actual passes by variant, scaling to agreed targets, packaging, writing, orchestration and failed workloads. For per-title encoding record all trial or analysis work which occurred, including discarded candidate variants. | aws-costar; aws-automated-abr; aws-output-groups |\n| b_gate | Packaging and first acceptance | Include media/playlist conformance checks, test decoding and switching, readback, endpoint checks and fixes, plus temporary working copies and actual transfer only until both first successful receipt and authorized acceptance. Exclude later retention, origin/CDN serving and viewer traffic even on the same storage or network account. | apple-hls-authoring; aws-costar; ec-pef-allocation-2021 |\n| b_supply | Supplier and facility boundaries | Include actual electricity supply and relevant server, hardware accelerator, storage and network asset and treatment burdens. Use a verified bundled processor inventory with only confirmed uncovered additions, or reconstruct its full boundary from disjoint components. Separate distribution and unrelated client activities by actual scope. | aws-costar; ec-pef-allocation-2021; doe-metering-2010 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 193
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 70
+          text: "# Commissioned encoding of a picture master into an HLS rendition set"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5925
+              line: 58
+              column: 1
+            end:
+              offset: 5946
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_17026"
+      family: "allocation"
+      span:
+        start:
+          offset: 17026
+          line: 255
+          column: 1
+        end:
+          offset: 19068
+          line: 264
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_work | Direct or common processing | Assign analysis, encoding passes, failures, reads, writes and checking by job and actual activity. Subdivide HLS, other format outputs and CDN activity first. Allocate common decode or shared service hardware using measured physical workload. Use counters and an all-user denominator for a matching homogeneous resource such as processor- or accelerator-active time, or partition resource pools when operating profiles differ. | aws-costar; aws-automated-abr; ec-pef-allocation-2021 |\n| a_facility | Server/facility and device overlap | Use matching end-use/parent boundaries and time windows. Separate attributable reserved and actual use from unrelated load. Only allocate relevant cooling and facility residual left after overlapping end-use readings. Allocate equipment with one causal driver per lifetime burden and total all-user useful lifetime use. Retain remaining-use uncertainty and at retirement reconcile cumulative shares to one. | doe-metering-2010; ec-pef-allocation-2021 |\n| a_closed | Failed, unfinished and reopened orders | Track all attempts regardless of billing with unique job and activity identifiers. Use finalized failures from the same homogeneous population in the cohort numerator without adding accepted items. Track opening and closing work in progress and carry each open activity once to final acceptance or failure. Reverse prior allocation and accepted count on reopening before final rebooking. | aws-costar; ec-pef-allocation-2021 |\n| a_scope | Supplier transaction or components | Use one verified provider inventory plus only confirmed uncovered activities, or reconstruct the full boundary from disjoint components. Cost, output duration or billing status is not an electricity factor. Record significant unknown scope explicitly and test plausible variation using evidenced alternatives. | aws-costar; aws-output-groups; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 193
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 70
+          text: "# Commissioned encoding of a picture master into an HLS rendition set"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 17026
+              line: 255
+              column: 1
+            end:
+              offset: 17066
+              line: 255
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28387"
+      family: "validation"
+      span:
+        start:
+          offset: 28387
+          line: 298
+          column: 1
+        end:
+          offset: 29429
+          line: 306
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_ref | One item claimed | Verify one mastered interval, multi-bitrate package, authorized receipt and final acceptance, and concordance between output IDs and QC. Reject treating trial variants, retries and copies as accepted packages. | unsd-cpc3-compression; aws-costar; apple-hls-authoring |\n| v_cut | Shared downstream and historical work | Separate technical compression and package delivery from master production and any later origin storage, CDN or playback. Keep measured work through both completion events with a version-specific WIP and failure ledger. | aws-costar; ec-pef-allocation-2021 |\n| v_pool | Meter, provider and physical allocation | Match energy boundaries and time, verify no repeated host or facility components, use complete same-basis denominators and do not infer electricity from billing or transfer volume. Track end-of-life only for actual physically retired units. | doe-metering-2010; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 193
+              line: 8
+              column: 1
+            end:
+              offset: 262
+              line: 8
+              column: 70
+          text: "# Commissioned encoding of a picture master into an HLS rendition set"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28387
+              line: 298
+              column: 1
+            end:
+              offset: 28409
+              line: 298
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_encode"
+      identity_kind: "explicit"
+      unit_id: "normative_5925"
+      source_span:
+        start:
+          offset: 6981
+          line: 73
+          column: 1
+        end:
+          offset: 7359
+          line: 73
+          column: 379
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_5925"
+      source_span:
+        start:
+          offset: 7360
+          line: 74
+          column: 1
+        end:
+          offset: 7798
+          line: 74
+          column: 439
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_5925"
+      source_span:
+        start:
+          offset: 7799
+          line: 75
+          column: 1
+        end:
+          offset: 8244
+          line: 75
+          column: 446
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_work"
+      identity_kind: "explicit"
+      unit_id: "normative_17026"
+      source_span:
+        start:
+          offset: 17138
+          line: 259
+          column: 1
+        end:
+          offset: 17663
+          line: 259
+          column: 526
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_facility"
+      identity_kind: "explicit"
+      unit_id: "normative_17026"
+      source_span:
+        start:
+          offset: 17664
+          line: 260
+          column: 1
+        end:
+          offset: 18168
+          line: 260
+          column: 505
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_closed"
+      identity_kind: "explicit"
+      unit_id: "normative_17026"
+      source_span:
+        start:
+          offset: 18169
+          line: 261
+          column: 1
+        end:
+          offset: 18649
+          line: 261
+          column: 481
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_17026"
+      source_span:
+        start:
+          offset: 18650
+          line: 262
+          column: 1
+        end:
+          offset: 19066
+          line: 262
+          column: 417
+    - pointer: "/validation_rules/0"
+      rule_id: "v_ref"
+      identity_kind: "explicit"
+      unit_id: "normative_28387"
+      source_span:
+        start:
+          offset: 28481
+          line: 302
+          column: 1
+        end:
+          offset: 28778
+          line: 302
+          column: 298
+    - pointer: "/validation_rules/1"
+      rule_id: "v_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_28387"
+      source_span:
+        start:
+          offset: 28779
+          line: 303
+          column: 1
+        end:
+          offset: 29087
+          line: 303
+          column: 309
+    - pointer: "/validation_rules/2"
+      rule_id: "v_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_28387"
+      source_span:
+        start:
+          offset: 29088
+          line: 304
+          column: 1
+        end:
+          offset: 29427
+          line: 304
+          column: 340
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5925"
+      source_span:
+        start:
+          offset: 5925
+          line: 58
+          column: 1
+        end:
+          offset: 5946
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5925"
+      source_span:
+        start:
+          offset: 5974
+          line: 62
+          column: 1
+        end:
+          offset: 6909
+          line: 69
+          column: 160
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_17026"
+      source_span:
+        start:
+          offset: 17026
+          line: 255
+          column: 1
+        end:
+          offset: 17066
+          line: 255
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28387"
+      source_span:
+        start:
+          offset: 28387
+          line: 298
+          column: 1
+        end:
+          offset: 28409
+          line: 298
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:b949b7ba66f2de2cfd0bbfdab805a1c0e121bc8920fb2ead7511e90f7c56468c"
+  generated_content_sha256: "sha256:566fdc7f6ba15b3d8aba8b652198e2587fba5c415b26f38db0d7363827b9a2cc"

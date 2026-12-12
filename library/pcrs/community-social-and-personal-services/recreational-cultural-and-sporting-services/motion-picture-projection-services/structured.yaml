@@ -1,10 +1,1400 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96150"
-  title: "Motion picture projection services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.motion-picture-projection-services"
+  classification_refs: "CPC 3.0 96150 Motion picture projection services, narrower candidate scope"
+  covered_products: "Completed scheduled operator-run 2D DCP feature projection in one fixed indoor cinema auditorium for an admitted audience"
+  excluded_products: "Analogue, outdoor, streaming, dry hire, live presentation, distribution, production, 3D and concessions"
+  representative_product: "One accepted completed digital feature screening including attributable technical preparation and auditorium reset"
+  production_route: "Schedule and media clearance, verification/ingest and tests, admission and digital presentation, close-out and turnaround"
+  market_state: "Completed audience-facing exhibition up to and including accountable operational reset"
+functional_unit:
+  what: "Present the agreed single 2D DCP feature to an admitted audience in a fixed indoor cinema auditorium"
+  how_much: "One completed and operator-accepted screening"
+  how_well: "The correct DCP version is played with approved framing, usable image, correctly mapped and synchronized sound, and required subtitles or access features as specified. Verify actual completion and resolve or report interruptions against the cinema's agreed criteria."
+  how_long_or_cycle: "From attributable programming preparation and media intake through admission, successful exhibition, audience departure and recorded close-out. Include room and equipment preparation and reset even if they occur outside the public programme interval."
+  reference_flow_link: "accepted_cinema_screening"
+system_boundary:
+  rules:
+    - rule_id: boundary_media
+      applies_to: "prepare_media"
+      rule: "Resolve authorised DCP and version or composition playlist, verify secure receipt and applicable time/device-bound playback authorization for encrypted content, ingest and test. When a title test or file receipt serves several showings, keep one physical receipt and assign attributable shares to those showings. Account for actual digital or physical last-mile handling commissioned or conducted by the cinema without duplicating distributor carriage."
+      source_ids:
+        - unsd-cpc-projection
+        - ico-cinema-technical
+        - pcc-dcp-hire
+    - rule_id: boundary_presentation
+      applies_to: "show_feature, operate_auditorium"
+      rule: "Include operator-controlled projection, playback audio, auditorium and safety lighting, actual ventilation and thermal condition management, admissions activity and feature plus declared inseparable pre-show. Separate film advertising sold as a distinct service and concessions operations even where co-located."
+      source_ids:
+        - unsd-cpc-projection
+        - pcc-4k-listing
+        - ico-cinema-technical
+    - rule_id: boundary_closure
+      applies_to: "show_feature, turn_auditorium"
+      rule: "End after completion according to agreed programme and technical criteria, audience egress, and attributable equipment and room reset. Record retries, interrupted or cancelled sessions, rebooking and later corrective completion. Include recovery efforts once and retain measured costs for closed failures. Shared materials may be treated later if their route is attributable and evidenced."
+      source_ids:
+        - pcc-dcp-hire
+        - pef-physical-allocation
+    - rule_id: boundary_cooling
+      applies_to: "show_feature, operate_auditorium"
+      rule: "Identify actual integral projector fans/radiators versus separately supplied booth cooling, auditorium HVAC and shared plants. Count integral cooling within equipment draw and separate measured external loads once. The projector's reject heat can explain a cooling driver and remains an internal pathway. Document other supplied heat carriers and actual refrigerant leakage where material."
+      source_ids:
+        - barco-cinema-hvac
+        - pef-physical-allocation
+    - rule_id: boundary_responsibility
+      applies_to: "study scope"
+      rule: "Separate rights management, creative production, spectator travel, concessions, commuting and public distribution. Include attributable venue support, turnover, assets and treatment. Declare separately any construction cut-off with justification. Shared foyer admission and access attributable to the show remain in scope."
+      source_ids:
+        - unsd-cpc-projection
+        - pef-physical-allocation
+boundary_abstraction:
+  declared_starting_condition: "Scheduled auditorium and supplied accessible licensed DCP version; preparation or media receipt starts the attributable foreground when earlier than public admission."
+  starting_condition_role: "Existing licensed creative work and production files guide actual playback; their previous creative and mastering work remains outside the foreground."
+  product_classification_scope: "In-person 2D digital film exhibition by the indoor cinema operator"
+  recursive_input_rule: "Link operational energy, actual incoming package handling, required physical goods, asset production and disposal, cleaning and waste by matched supplier or local foreground treatment processes. Subdivide purchased scope before adding any component inventory."
+  upstream_dataset_requirement: "Match actual utility carrier, generator/grid, venue period, installed equipment, delivery carrier, site-supplied resources and verified recipient treatment. Describe omitted or failed links."
+  disclosure: "State projection format, crew and supplier limits, site and climate, programme length, occupancy, allocation between auditoria and other uses, closure and inventory limitations."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed scheduled indoor digital cinema screening service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Site and auditorium"
+    - "screening and programme identity"
+    - "DCP version and presentation configuration"
+    - "feature and pre-show duration"
+    - "measured auditorium time intervals"
+    - "seats available and actual admissions"
+    - "equipment and electricity supply"
+    - "dedicated or shared cooling and ventilation"
+    - "closure and incident disposition"
+    - "concessions and other split loads"
+    - "asset life and local waste routes"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_completed_shows
+    applies_to: "accepted_cinema_screening"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Join unique schedule slot, actual admitted attendance, feature programme playback and reconciled close-out. Count one qualifying completed show even if repeated attempts occurred within it."
+  - id: meter_ac_energy
+    applies_to: "ingest_power, projection_power, audio_power, auditorium_lighting, hvac_power, shared_grid_power, cleaning_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Measure wall or utility electricity over actual setup, show and relevant idle or reset windows. Log kWh distinctly from kW equipment ratings, thermal capacity, and internally removed heat."
+  - id: net_water_and_residues
+    applies_to: "cleaning_water, cleaning_effluent, cinema_sweepings, retired_xenon_lamp"
+    required_property_ref:
+      name: "Volume or mass as listed"
+      uuid: ""
+    required_unit: "m3 or kg as listed"
+    rule: "Retain the flow's physical basis, actual transfer, tare and stock changes. Match quantity and source/receiver. Where conversion is necessary, use measured or documented site/product-specific properties once."
+process_map:
+  - id: prepare_media
+    name: "DCP receipt, ingestion and technical test"
+    inclusion: "required"
+    inclusion_condition: "Identify authorized media, establish programme and test playback before admissions."
+    role: "media preparation"
+    quantitative_reference: "per reference flow"
+  - id: show_feature
+    name: "Digital feature projection and sound"
+    inclusion: "required"
+    inclusion_condition: "Provide the agreed programme to the audience and document completion or failure."
+    role: "reference service output"
+    quantitative_reference: "per reference flow"
+  - id: operate_auditorium
+    name: "Room lighting, conditioning and shared access"
+    inclusion: "required"
+    inclusion_condition: "Record pre-opening, occupied, reset and attributable standby loads and sharing perimeter."
+    role: "auditorium utilities"
+    quantitative_reference: "per reference flow"
+  - id: turn_auditorium
+    name: "Audience exit, equipment shutdown and room reset"
+    inclusion: "required"
+    inclusion_condition: "Close the show ledger and include physical cleanup, reset and actual residual routing."
+    role: "close-out activities"
+    quantitative_reference: "per reference flow"
+  - id: operate_assets
+    name: "Equipment life and replacements"
+    inclusion: "required"
+    inclusion_condition: "Log included assets, their usage and actual waste treatment boundaries."
+    role: "capital support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare_media
+    label: "DCP receipt, ingestion and technical test"
+    inputs:
+      product:
+        - row_id: dcp_received
+          role: "Authorized feature DCP received for exhibition"
+          name: "Authorized feature DCP received for exhibition"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record one existing feature package by unique delivered version. Check complete components, composition, applicable KDM and compatibility. One import can serve several shows. Its previous mastering and artistic production are outside the service."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_media."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_media
+              source_ids:
+                - ico-cinema-technical
+                - pcc-4k-listing
+            ranges: []
+        - row_id: ingest_power
+          role: "Delivered grid electricity for DCP handling and local storage"
+          name: "Delivered grid electricity for DCP handling and local storage"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter receiving, integrity verification, local retention and server loads separately only where possible. Where a combined server/projector branch includes the same device draw, record it once and disclose the meter boundary."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_ingest."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_ingest
+              source_ids:
+                - ico-cinema-technical
+            ranges: []
+        - row_id: dcp_last_mile
+          role: "Purchased network transport of DCP files to the venue"
+          name: "Purchased network transport of DCP files to the venue"
+          flow_type: "product"
+          property_unit: "Transferred data volume / GB"
+          description: "Use when the cinema commissions attributable data transfer. Count actual bytes delivered/retried under the purchased scope and avoid overlap with distributor inventory. If an actual dedicated hard-drive route is in scope, model its freight and media separately on verified custody."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_network."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_network
+              source_ids:
+                - pcc-dcp-hire
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: show_feature
+    label: "Digital feature projection and sound"
+    inputs:
+      product:
+        - row_id: projection_power
+          role: "Delivered grid electricity for digital cinema projection"
+          name: "Delivered grid electricity for digital cinema projection"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter projection chain load before, during and after public playback, including warm-up, test, standby and internal cooling where covered. If separately metered, attribute external cooler electricity under the relevant HVAC branch."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_projector_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_projector_power
+              source_ids:
+                - barco-cinema-hvac
+            ranges: []
+        - row_id: audio_power
+          role: "Delivered grid electricity for cinema sound playback"
+          name: "Delivered grid electricity for cinema sound playback"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Capture actual sound processor and amplifier electricity, including checks and standby attributable to the show. Use common branch decomposition where sound and projection share a meter."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_audio."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_audio
+              source_ids:
+                - ico-cinema-technical
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_cinema_screening
+          role: "Completed scheduled indoor digital cinema screening service"
+          name: "Completed scheduled indoor digital cinema screening service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One completed accepted audience-facing show unit, with closing record from audience exit and reset. Link logs by show identifier and record actual admissions. Keep technically incomplete retries/cancellations out of the output count."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_shows
+              source_ids:
+                - unsd-cpc-projection
+                - pcc-4k-listing
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: operate_auditorium
+    label: "Room lighting, conditioning and shared access"
+    inputs:
+      product:
+        - row_id: auditorium_lighting
+          role: "Delivered grid electricity for auditorium lighting"
+          name: "Delivered grid electricity for auditorium lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual aisle/work/task lights and applicable signage inside the declared scope. Measure running modes and pre-show, show, egress and reset separately when practical. Exclude retail-only lights."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_light."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_light
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+        - row_id: hvac_power
+          role: "Delivered grid electricity for independent cinema ventilation and HVAC"
+          name: "Delivered grid electricity for independent cinema ventilation and HVAC"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual separately supplied booth extraction, chiller or radiator and occupied auditorium fans/heat pumps in the measured electrical boundary. Remove internal projector cooling and split shared plant by documented zone relationship. Record fuel and refrigerant exchange separately if present."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_hvac."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hvac
+              source_ids:
+                - barco-cinema-hvac
+                - pef-physical-allocation
+            ranges: []
+        - row_id: boiler_natural_gas
+          role: "Supplied natural gas for cinema space heating"
+          name: "Supplied natural gas for cinema space heating"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Where equipment burns natural gas onsite, use actual delivered gas and site utility heating value on the declared basis. Match the separate boiler and actual combustion releases and share among its real zones without counting the useful heat as another purchase."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_gas."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gas
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+        - row_id: shared_grid_power
+          role: "Delivered grid electricity for shared cinema access operation"
+          name: "Delivered grid electricity for shared cinema access operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "After direct split, attribute actual foyer access, ticketing and common circulation electricity through matching operational records. Reconcile with main meter and any separately metered screen circuits or excluded concessions."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_common."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_common
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: turn_auditorium
+    label: "Audience exit, equipment shutdown and room reset"
+    inputs:
+      product:
+        - row_id: cleaning_power
+          role: "Delivered grid electricity for auditorium cleaning equipment"
+          name: "Delivered grid electricity for auditorium cleaning equipment"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record when powered cleanup occurs and is not already measured under a combined venue circuit. Count attributable machinery through reset and disclose any contracted cleaning boundary."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_clean_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean_power
+              source_ids: []
+            ranges: []
+        - row_id: cleaning_water
+          role: "Utility tap water for auditorium cleaning"
+          name: "Utility tap water for auditorium cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record actually supplied water for needed floor/surface cleaning. Assign batches to the shows or areas served. Record sanitary facility water separately where material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water_in."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_in
+              source_ids: []
+            ranges: []
+        - row_id: floor_detergent
+          role: "Commercial formulated detergent for floor cleaning"
+          name: "Commercial formulated detergent for floor cleaning"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh net formulated product used for observed cleaning cycles. Record manufacturer formulation/supplier and any separately confirmed dosing form and associated packaging."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_detergent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_detergent
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cleaning_effluent
+          role: "Auditorium cleaning wastewater to sewer"
+          name: "Auditorium cleaning wastewater to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record volume actually discharged to permitted sewer route. Reconcile retained water, evaporation and differently managed liquids without routing all inputs to sewer by assumption."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water_out."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_out
+              source_ids: []
+            ranges: []
+        - row_id: cinema_sweepings
+          role: "Mixed auditorium sweepings transferred to treatment"
+          name: "Mixed auditorium sweepings transferred to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh the actual mixed outbound stream once after tare. Keep separately collected waste and concession-only loads distinct. Seat-area audience debris is collected physically even when some items were not procured by the operator."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_sweepings."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_sweepings
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: operate_assets
+    label: "Equipment life and replacements"
+    inputs:
+      product:
+        - row_id: projector_asset
+          role: "Professional digital cinema projector"
+          name: "Professional digital cinema projector"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Represent the purchased equipment and integrated components actually installed. Attribute asset life by matched equipment use hours; record lamp or solid-state light source and supplier treatment boundaries. Separate replacements only if outside included configuration."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_projector_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_projector_life
+              source_ids:
+                - barco-cinema-hvac
+                - pef-physical-allocation
+            ranges: []
+        - row_id: media_server_asset
+          role: "Standalone digital cinema playback server"
+          name: "Standalone digital cinema playback server"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only if separately supplied outside the projector assembly. Use observed or evidenced compatible lifetime use or capacity share. Keep playback and preparation for the same serial in one asset ledger."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_server_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_server_life
+              source_ids:
+                - ico-cinema-technical
+                - pef-physical-allocation
+            ranges: []
+        - row_id: screen_asset
+          role: "Fixed indoor cinema projection screen"
+          name: "Fixed indoor cinema projection screen"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Attribute actual screen lifetime by comparable programme use; disclose area and usable performance. Keep replaced screen material or fixed building elements outside this screen bill unless expressly covered."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_screen_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_screen_life
+              source_ids:
+                - ico-cinema-technical
+                - pef-physical-allocation
+            ranges: []
+        - row_id: replacement_xenon_lamp
+          role: "Replacement xenon cinema projector lamp"
+          name: "Replacement xenon cinema projector lamp"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use where replaced separately in an applicable projector. Attribute actual operating lamp hours over compatible evidenced life and distinguish original lamp included in the projector. Observe supplier service coverage and handling requirements."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_lamp_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lamp_life
+              source_ids:
+                - barco-cinema-hvac
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_xenon_lamp
+          role: "Spent xenon cinema projector lamp sent to treatment"
+          name: "Spent xenon cinema projector lamp sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If separately discarded, track verified net mass and actual specialized receiver for the specific spent lamp. Follow provider safety, waste sorting and packaging and avoid repeating retirement covered by its asset profile."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_lamp_out."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lamp_out
+              source_ids:
+                - barco-cinema-hvac
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_shows
+    applies_to: "successful, aborted and repeated slots"
+    rule: "Directly assign per-show resources first. Group terminal failed attempts with compatible successful sessions served by the same venue and projection system if they are part of its provision. Preserve open/rebooked resources with original show identity until outcome is known. Allocate the same preparation once. Disclose unfinished balances and any excluded cancellations without work."
+    source_ids:
+      - pcc-dcp-hire
+      - pef-physical-allocation
+  - rule_id: allocate_packages
+    applies_to: "prepare_media"
+    rule: "For shared ingest and title test assign receipts, verified transfers and preparation once across the linked actual successful or attempted shows, using supported show use or documented resource time. Carry assets and work across periods with traceable show lists."
+    source_ids:
+      - ico-cinema-technical
+      - pef-physical-allocation
+  - rule_id: allocate_venue
+    applies_to: "booth, auditorium and common areas"
+    rule: "Subdivide branch meters and activities where feasible. Attribute dedicated projector and sound duty and attributable idle directly. Use same-load physical drivers for shared operating periods, such as actually served conditioned zone-hours supported by a demand check or measured thermal shares on a shared plant, and traffic for comparable admissions/access. Include other beneficiaries in each denominator."
+    source_ids:
+      - barco-cinema-hvac
+      - pef-physical-allocation
+  - rule_id: allocate_asset
+    applies_to: "equipment and capital"
+    rule: "Divide enrolled show route duty by documented total life duty for each asset and allocate refurbishment, original components, replacement and retirement once across users. Use actual show/booth operating hours, server activity or shared storage capacity-time, screen hours or verified cycles, and lamp on-hours on matching bases. Disclose operating life and actual configuration uncertainty."
+    source_ids:
+      - barco-cinema-hvac
+      - pef-physical-allocation
+  - rule_id: allocate_cleanup
+    applies_to: "cleaning and residuals"
+    rule: "Allocate actual cleanup batches to the attributable area and relevant show or compatible show group by documented cleaning activity, occupied footprint or other validated driver. Identify existing retail and concession subfunctions, and keep attributed transport and real disposal in their own routes. Assigned parts plus disclosed remainders must reconcile to measured supplies and waste."
+    source_ids:
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_media
+      process_id: "prepare_media"
+      flow_role: "Authorized feature DCP received for exhibition"
+      record_type: "DCP intake and rehearsal log"
+      raw_fields: "Version, playlist identity, format and assembly, applicable playback authorization, received route, supported show slots"
+      collection_method: "Verify package against supplier record and playable checks, and join unique reception, replacement and scheduled use records."
+      unit: "item"
+      frequency: "Per package, test and revision"
+      temporal_coverage: "First handling through attributed last showing"
+      site_scope: "Cinema receipt or provided drive"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Version and playback verification log and custody register"
+    - protocol_id: cp_ingest
+      process_id: "prepare_media"
+      flow_role: "Delivered grid electricity for DCP handling and local storage"
+      record_type: "media server and circuit log"
+      raw_fields: "Device, duty, actual running/standby energy, occupancy, circuits and co-meter"
+      collection_method: "Meter local server and receiving functions. Match power draw to file and time records where shared and reconcile projection meters."
+      unit: "kWh"
+      frequency: "Per receipt and retained service interval"
+      temporal_coverage: "Through actual handling associated with show group"
+      site_scope: "Cinema receiving and localized store"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Power trace, scope reconciliation and media retention"
+    - protocol_id: cp_network
+      process_id: "prepare_media"
+      flow_role: "Purchased network transport of DCP files to the venue"
+      record_type: "transfer records with supplier boundary"
+      raw_fields: "Actual bytes, retries, direction, route, contracted scope and distributor overlap"
+      collection_method: "Use billed or network monitored transfer by event, checking not to repeat physical media or a distributor's shipment."
+      unit: "GB"
+      frequency: "Per event and billing period"
+      temporal_coverage: "Actual link to supplied title and screenings"
+      site_scope: "Cinema-commissioned inbound WAN"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Route and event receipts with deduplication"
+    - protocol_id: cp_projector_power
+      process_id: "show_feature"
+      flow_role: "Delivered grid electricity for digital cinema projection"
+      record_type: "projection electrical meter and playlist log"
+      raw_fields: "Unit/circuit, feature dates and runtime, peak/idle, tests, cooling boundary and shared supplies"
+      collection_method: "Read calibrated active kWh at show circuit through preparation, playback and reset; identify internal cooling and exclude separate traded heat."
+      unit: "kWh"
+      frequency: "Per show or matched duty sample"
+      temporal_coverage: "Including warm-up, incident and standby periods"
+      site_scope: "Projector and physically identified equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter scope, calibration and show logs"
+    - protocol_id: cp_audio
+      process_id: "show_feature"
+      flow_role: "Delivered grid electricity for cinema sound playback"
+      record_type: "sound-chain meter and operating log"
+      raw_fields: "Amplifier and processor circuits, powered hours and metered energy, retries and overlap"
+      collection_method: "Submeter or divide with measured component loads across the same actual interval. Validate air-conditioning allocations separately."
+      unit: "kWh"
+      frequency: "Per show or condition batch"
+      temporal_coverage: "Playback, sound tests and attributable standby"
+      site_scope: "Cinema audio circuit(s)"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Power and actual matched run log"
+    - protocol_id: cp_shows
+      process_id: "show_feature"
+      flow_role: "Completed scheduled indoor digital cinema screening service"
+      record_type: "session reconciliation and quality record"
+      raw_fields: "Slot ID, actual admissions, content/technical checks, interruptions, end time, room clearance and reset"
+      collection_method: "Reconcile programme playback, gate count, incident outcome and reset. Close one countable session when verified. Retain failed and open jobs."
+      unit: "item"
+      frequency: "Per slot and completed handover"
+      temporal_coverage: "Start of preparation through reset"
+      site_scope: "Unique qualifying indoor showing"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Proof of completed show, admissions and reset checks"
+    - protocol_id: cp_light
+      process_id: "operate_auditorium"
+      flow_role: "Delivered grid electricity for auditorium lighting"
+      record_type: "circuits by task mode"
+      raw_fields: "Circuit, dimming mode, duration, floor areas, separate foyer or retail"
+      collection_method: "Measure lighting draws in actual operating modes against switch logs and occupied window."
+      unit: "kWh"
+      frequency: "Per mode and session window"
+      temporal_coverage: "Through auditorium opening and reset"
+      site_scope: "Auditorium-side lighting circuits"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed operating states and calibrations"
+    - protocol_id: cp_hvac
+      process_id: "operate_auditorium"
+      flow_role: "Delivered grid electricity for independent cinema ventilation and HVAC"
+      record_type: "submeter and HVAC run logs"
+      raw_fields: "Plant and cooled zone, ventilation/heat/cooling periods, setpoints, active and idle draw, floor area"
+      collection_method: "Meter dedicated equipment and reconcile site circuit. For shared delivery use measured zone energy or validated demand and time observations; distinguish cooling heat from electricity."
+      unit: "kWh"
+      frequency: "Per show interval and weather/building season"
+      temporal_coverage: "Preconditioning, performance, rest and reset"
+      site_scope: "Projection booth and served cinema room zones"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "HVAC topology, meter records and live comparison basis"
+    - protocol_id: cp_gas
+      process_id: "operate_auditorium"
+      flow_role: "Supplied natural gas for cinema space heating"
+      record_type: "utility and equipment combustion log"
+      raw_fields: "Meter and boiler, gas volume or utility energy, heating value log, delivered heat coverage and emissions"
+      collection_method: "Meter gas and convert by supplier or measured heat value once if needed. Partition verified useful heat demand and include actual combustor emissions on matching scope."
+      unit: "kWh"
+      frequency: "Per utility window and heat demand sampling"
+      temporal_coverage: "Relevant weather condition and served periods"
+      site_scope: "Onsite natural gas heating system"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Invoice, conversion basis and combustion boundary"
+    - protocol_id: cp_common
+      process_id: "operate_auditorium"
+      flow_role: "Delivered grid electricity for shared cinema access operation"
+      record_type: "main/submeter and occupancy ledger"
+      raw_fields: "Total grid, circuit map, prior direct assignment, traffic/zone/duty and co-users"
+      collection_method: "Reconcile parent and branch meter and allocate only relevant common physical loads by actual use."
+      unit: "kWh"
+      frequency: "Per bill period and event windows"
+      temporal_coverage: "Coincident non-show uses and all screenings"
+      site_scope: "Shared areas with exhibitor responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter balance and usage/duty justification"
+    - protocol_id: cp_clean_power
+      process_id: "turn_auditorium"
+      flow_role: "Delivered grid electricity for auditorium cleaning equipment"
+      record_type: "equipment circuit/reset record"
+      raw_fields: "Equipment, duty, power, attributable cleaning or outsourcer and overlap"
+      collection_method: "Meter active equipment on observed resets, reconcile any bundled services and include non-show work only through a measured share."
+      unit: "kWh"
+      frequency: "Per reset or measured batch"
+      temporal_coverage: "Required actual processes and closed cohort"
+      site_scope: "Attributable cinema cleaning area"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched reset, readings, contract scope"
+    - protocol_id: cp_water_in
+      process_id: "turn_auditorium"
+      flow_role: "Utility tap water for auditorium cleaning"
+      record_type: "water supply log"
+      raw_fields: "Water source, activity/draw, duration, meter, surfaces, cohort and retained water"
+      collection_method: "Meter actual draw or verify measured fill or rate at actual setting. Partition co-located sanitary uses or other cleaning uses."
+      unit: "m3"
+      frequency: "Per group and wash/use cycle"
+      temporal_coverage: "Observed reset coverage"
+      site_scope: "Actual work water fed to cinema cleaning"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Accounting log, calibration and water link"
+    - protocol_id: cp_detergent
+      process_id: "turn_auditorium"
+      flow_role: "Commercial formulated detergent for floor cleaning"
+      record_type: "dispense and stock log"
+      raw_fields: "Product ID/formulation, dosing and density if needed, area, return and packaging"
+      collection_method: "Weigh net dispensed product or convert measured volume with actual density. Align issue and work invoices, and separate any additional products."
+      unit: "kg"
+      frequency: "Per cleaning batch"
+      temporal_coverage: "Actual supply and recurring operating period"
+      site_scope: "Cleaning supplier or cinema turnaround"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Material tag, mass basis and issue reconciliation"
+    - protocol_id: cp_water_out
+      process_id: "turn_auditorium"
+      flow_role: "Auditorium cleaning wastewater to sewer"
+      record_type: "effluent volumes and route"
+      raw_fields: "Sewer or other outlet, volume, inflow, retention, transfer and treatment"
+      collection_method: "Read drain where possible or use measured net inflow and documented carryout/loss. Verify actual destination."
+      unit: "m3"
+      frequency: "Per water and cleanup cycle"
+      temporal_coverage: "Matched wastewater and consumption periods"
+      site_scope: "Actual route to sewer only for this row"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Volume reconciliation and identified sewer connection"
+    - protocol_id: cp_sweepings
+      process_id: "turn_auditorium"
+      flow_role: "Mixed auditorium sweepings transferred to treatment"
+      record_type: "net waste and hauling log"
+      raw_fields: "Bin, origin, tare and net mass, collection, recipient and mixed constituents"
+      collection_method: "Tare actual mixed-bin load and reconcile separately sorted waste. Track actual receiver and contribution of audience items without forcing purchase balance."
+      unit: "kg"
+      frequency: "Per collection and transfer event"
+      temporal_coverage: "Closed show group and actual removal interval"
+      site_scope: "Operator's auditorium and attributed access area"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Waste ticket, source partition and destination"
+    - protocol_id: cp_projector_life
+      process_id: "operate_assets"
+      flow_role: "Professional digital cinema projector"
+      record_type: "projector asset and duty register"
+      raw_fields: "Serial, first commissioning, operating modes/time, life basis, original equipment and end-of-life scope"
+      collection_method: "Track compatible useful operating life and actual projectors and split configuration and purchase/maintenance components."
+      unit: "item"
+      frequency: "Per duty window and asset revision"
+      temporal_coverage: "Full-life records or documented proxy with uncertainty"
+      site_scope: "Installed digital projector inventory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset records, credible life data and stage logs"
+    - protocol_id: cp_server_life
+      process_id: "operate_assets"
+      flow_role: "Standalone digital cinema playback server"
+      record_type: "asset serial and activity history"
+      raw_fields: "Server model, kit boundary, duty, storage occupancy if needed, retirement and shared services"
+      collection_method: "Trace separate server duties in media intake and show playback to one asset and use matching full lifetime denominator."
+      unit: "item"
+      frequency: "Per device and observation period"
+      temporal_coverage: "Comparable powered life and all co-users"
+      site_scope: "Separate owned or leased playback servers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier bill and logged duty history"
+    - protocol_id: cp_screen_life
+      process_id: "operate_assets"
+      flow_role: "Fixed indoor cinema projection screen"
+      record_type: "asset inventory and occupied use"
+      raw_fields: "Screen ID and dimensions, life use window, length of comparable uses, documented replacement"
+      collection_method: "Document production scope, actual use over lifetime and placement. Exclude building and framework unless included in actual procurement."
+      unit: "item"
+      frequency: "Per show group and screen renewal"
+      temporal_coverage: "Coverage across screen useful life"
+      site_scope: "Fixed directly used cinema projection screen"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Inventory and credible life/use evidence"
+    - protocol_id: cp_lamp_life
+      process_id: "operate_assets"
+      flow_role: "Replacement xenon cinema projector lamp"
+      record_type: "lamp use and maintenance log"
+      raw_fields: "Lamp and model, installation and retiring time, operating hours, replacement status"
+      collection_method: "Evaluate actual replacement lamp duty and measured or evidenced comparable life, separately recording the original assembly."
+      unit: "item"
+      frequency: "Per operating sample and replacement"
+      temporal_coverage: "Actual series-specific lifetime activity"
+      site_scope: "Applicable xenon projection only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Lamp stock and maintenance log"
+    - protocol_id: cp_lamp_out
+      process_id: "operate_assets"
+      flow_role: "Spent xenon cinema projector lamp sent to treatment"
+      record_type: "retirement with waste receiver"
+      raw_fields: "Spec and net lamp mass, reason, retention, containment and actual receiver"
+      collection_method: "Track actual transferred lamp mass and treatment with proper custody. Confirm egress fraction and upstream boundary coverage."
+      unit: "kg"
+      frequency: "Per documented lamp waste event"
+      temporal_coverage: "Full lamp context and retention after closure"
+      site_scope: "Separately handled equipment waste"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual disposal receipt and maintenance/asset history"
+  calculation_rules:
+    - id: completed_slot_count
+      applies_to: "accepted_cinema_screening"
+      rule: "N is the positive integer count of unique closed screenings with verified audience admission, accepted playback and attributable reset. Opening work and retries within a booking do not add an output."
+      inputs:
+        - Slot
+        - show
+        - "technical and reset logs"
+      output: "N accepted shows in the cohort"
+      source_ids:
+        - unsd-cpc-projection
+        - pcc-4k-listing
+    - id: normalize_show
+      applies_to: "all inventory rows"
+      rule: "For a non-reference row divide total directly attributed and valid allocated quantities for the closed cohort by N. Include compatible failed work, and transfer unresolved and open job quantities into their matching future cohort."
+      inputs:
+        - "Measured exchange amount"
+        - "documented allocation"
+        - "WIP and N"
+      output: "Measured quantity per reference flow"
+      source_ids:
+        - pef-physical-allocation
+    - id: residual_allocation
+      applies_to: "ingest_power, projection_power, audio_power, auditorium_lighting, hvac_power, shared_grid_power, cleaning_power"
+      rule: "Subtract mutually exclusive directly assigned branches from the measured total. Multiply the actually shared residual by the scoped driver divided by all applicable beneficiaries' driver. Do not divide shared heat design power or electrical nameplate power in place of the measured residual."
+      inputs:
+        - "Same-window submeters"
+        - "total main energy"
+        - "zone and duty records"
+      output: "Physical quantities assigned to each service and disclosed residual"
+      source_ids:
+        - barco-cinema-hvac
+        - pef-physical-allocation
+    - id: equipment_use_share
+      applies_to: "projector_asset, media_server_asset, screen_asset, replacement_xenon_lamp, retired_xenon_lamp"
+      rule: "Divide actual attributable duty on the matched asset by complete evidenced use duty. Apply this share once to production and separately attributed treatment of the same asset, then normalize by N."
+      inputs:
+        - "Identified unit"
+        - "as-installed bill"
+        - "compatible asset duty and life"
+        - "closure count"
+      output: "Asset and separately treated waste quantities per reference flow"
+      source_ids:
+        - barco-cinema-hvac
+        - pef-physical-allocation
+    - id: reconcile_turnaround
+      applies_to: "cleaning_water, floor_detergent, cleaning_effluent, cinema_sweepings"
+      rule: "Reconcile supplies, retention, evaporation, documented spectator residuals and transferred physical streams in the relevant period. Retain duplicate-free separate vs mixed outputs and actual destination."
+      inputs:
+        - "Supply and tared disposal records"
+        - cohorts
+        - "related idle and treatment"
+      output: "Auditable flow quantities and treatments"
+      source_ids:
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: quality_session
+      applies_to: "screening output"
+      requirement: "Verify venue type, admission/seat capacities, DCP version and uninterrupted or accepted recovered completion, technical quality and actual readiness for next use."
+      evidence: "Cohort event and device playback logs, closure declaration and actual headcount"
+    - id: quality_power
+      applies_to: "venue and equipment"
+      requirement: "Document grid/time, meter uncertainty and installed lighting, audio and HVAC connections. Compare electrical and thermal scopes before allocation; test season or schedule sensitivity where material."
+      evidence: "Main and branch meter verification, circuit map, maintenance and environmental controls"
+    - id: quality_assets
+      applies_to: "equipment and service"
+      requirement: "Disclose actual device/part materials, duty and useful life, type of projector light source, separate maintenance and asset-profile treatment."
+      evidence: "Asset IDs and supplier and replacement records"
+    - id: quality_material
+      applies_to: "throughput and residual scope"
+      requirement: "Include actual material water, pollution releases, consumables, supply packaging, purchased cleanup and equipment treatment by separate physical exchanges. Classify measured, evidenced zero, inapplicable, proxy or unknown. Keep material unknown flows pending measurement."
+      evidence: "Procurement and actual treatment/waste receipts, dry/wet conversion evidence, cut-offs"
+validation_rules:
+  - rule_id: verify_actual_exhibition
+    applies_to: "accepted_cinema_screening"
+    rule: "Reject no admitted audience, content not verified, a demonstration or film test alone, or missing actual agreed-completion and reset links. Do not count more than one output for the same closed screening."
+    source_ids:
+      - unsd-cpc-projection
+      - ico-cinema-technical
+  - rule_id: verify_media_and_rerun
+    applies_to: "prepare_media, show_feature"
+    rule: "Confirm availability, version, authorized presentation and valid shared-media attribution. Identify technical retry, replacement version, early shutdown and genuinely new separately contracted screening."
+    source_ids:
+      - ico-cinema-technical
+      - pcc-dcp-hire
+  - rule_id: verify_operating_energy
+    applies_to: "operate_auditorium, show_feature"
+    rule: "Confirm compatible device/share boundaries, AC kWh and supplier utilities, and no duplicated device, heat or external cooling input. Require physical linkage for the shared denominator."
+    source_ids:
+      - barco-cinema-hvac
+      - pef-physical-allocation
+  - rule_id: verify_support_and_waste
+    applies_to: "turn_auditorium, operate_assets"
+    rule: "Check projector and lamp acquisition and retirement boundaries, compatible positive lifetime denominators, grounds for split concessions and actual residual destinations. Add missing real waste and utilities as separate atomic exchanges when material."
+    source_ids:
+      - barco-cinema-hvac
+      - pef-physical-allocation
+  - rule_id: verify_comparison
+    applies_to: "multiple services"
+    rule: "Compare only equivalent screening scope, technical delivery, room use, occupancy, programme duration and declared support. An identical reference count alone establishes no comparable attendance or use of equipment."
+    source_ids:
+      - pcc-4k-listing
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Foreground completed 2D indoor digital cinema film exhibition"
+  downstream_use: "Venue-level exhibition modelling or documented comparable screening analyses"
+  allowed_use: "Matching fixed auditorium, completed DCP programme and accepted output and venue support"
+  excluded_use: "Cinematographic projector manufacture, distributor rights inventory, exhibition across all formats, home streaming, retail or auditorium rental alone"
+  required_metadata: "Declared qualifiers, show and room receipts, gate/turnover closure, circuit logic and actual collection/measurement scope"
+  required_quality_disclosure: "Cohort failures and WIP, attendance, media attribution, shared auxiliary load, asset and waste coverage, uncertainty"
+  update_trigger: "Format, site and room switch, audience and technical scope changes, actual power, heating/cooling, treatment or provider boundary changes"
+data_sources:
+  - id: "unsd-cpc-projection"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, 96150, PDF pp. 524–525; 96140 on p. 524. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Indoor digital projection and adjacent distributor scope."
+  - id: "pcc-4k-listing"
+    type: "literature"
+    reference: "The Prince Charles Cinema, “Scum - 4K Restoration”, venue programme and DCP synopsis. https://princecharlescinema.com/film/31617098/scum-4k-restoration/"
+    used_for: "One programmed DCP feature in an actual cinema. No attendance, actual completion or power evidence."
+  - id: "pcc-dcp-hire"
+    type: "literature"
+    reference: "The Prince Charles Cinema, “Cinema Hire”, private-hire supplied format and rehearsal FAQ. https://princecharlescinema.com/cinema-hire/"
+    used_for: "Documented DCP intake/return and test. Hire advance times and route are not generalized to public bookings."
+  - id: "ico-cinema-technical"
+    type: "extension_guidance"
+    reference: "Independent Cinema Office, How to start a cinema, “Technical and Equipment Issues”, “Digital and video” and “Sound”. https://www.independentcinemaoffice.org.uk/advice-support/how-to-start-a-cinema/technical-and-equipment-issues/"
+    used_for: "DCP ingestion and access when encrypted, actual type/condition of the sound chain to record."
+  - id: "barco-cinema-hvac"
+    type: "handbook"
+    reference: "Barco, HVAC considerations for lamp and laser projectors in cinema, 2021 update, PDF p. 5 (Energy and Heat) and p. 10 (Figure 7 and adjacent text). https://assets.barco.com/m/65ae111e10a381ba/original/Whitepaper-HVAC.pdf"
+    used_for: "Distinguish mains power, heat, external ventilation and integrated or other cooling. No design values transferred to inventory."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279, corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivide first, then use documented physical allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:333cda7304a7915489c524d2475a3b5e2ab9e6b27449f4c3dc96a24089d42f6d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6686"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6686
+          line: 59
+          column: 1
+        end:
+          offset: 10407
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Scheduled auditorium and supplied accessible licensed DCP version; preparation or media receipt starts the attributable foreground when earlier than public admission. |\n| starting_condition_role | Existing licensed creative work and production files guide actual playback; their previous creative and mastering work remains outside the foreground. |\n| product_classification_scope | In-person 2D digital film exhibition by the indoor cinema operator |\n| recursive_input_rule | Link operational energy, actual incoming package handling, required physical goods, asset production and disposal, cleaning and waste by matched supplier or local foreground treatment processes. Subdivide purchased scope before adding any component inventory. |\n| upstream_dataset_requirement | Match actual utility carrier, generator/grid, venue period, installed equipment, delivery carrier, site-supplied resources and verified recipient treatment. Describe omitted or failed links. |\n| disclosure | State projection format, crew and supplier limits, site and climate, programme length, occupancy, allocation between auditoria and other uses, closure and inventory limitations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_media | prepare_media | Resolve authorised DCP and version or composition playlist, verify secure receipt and applicable time/device-bound playback authorization for encrypted content, ingest and test. When a title test or file receipt serves several showings, keep one physical receipt and assign attributable shares to those showings. Account for actual digital or physical last-mile handling commissioned or conducted by the cinema without duplicating distributor carriage. | unsd-cpc-projection, ico-cinema-technical, pcc-dcp-hire |\n| boundary_presentation | show_feature, operate_auditorium | Include operator-controlled projection, playback audio, auditorium and safety lighting, actual ventilation and thermal condition management, admissions activity and feature plus declared inseparable pre-show. Separate film advertising sold as a distinct service and concessions operations even where co-located. | unsd-cpc-projection, pcc-4k-listing, ico-cinema-technical |\n| boundary_closure | show_feature, turn_auditorium | End after completion according to agreed programme and technical criteria, audience egress, and attributable equipment and room reset. Record retries, interrupted or cancelled sessions, rebooking and later corrective completion. Include recovery efforts once and retain measured costs for closed failures. Shared materials may be treated later if their route is attributable and evidenced. | pcc-dcp-hire, pef-physical-allocation |\n| boundary_cooling | show_feature, operate_auditorium | Identify actual integral projector fans/radiators versus separately supplied booth cooling, auditorium HVAC and shared plants. Count integral cooling within equipment draw and separate measured external loads once. The projector's reject heat can explain a cooling driver and remains an internal pathway. Document other supplied heat carriers and actual refrigerant leakage where material. | barco-cinema-hvac, pef-physical-allocation |\n| boundary_responsibility | study scope | Separate rights management, creative production, spectator travel, concessions, commuting and public distribution. Include attributable venue support, turnover, assets and treatment. Declare separately any construction cut-off with justification. Shared foyer admission and access attributable to the show remain in scope. | unsd-cpc-projection, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 45
+          text: "# Scheduled indoor digital cinema projection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6686
+              line: 59
+              column: 1
+            end:
+              offset: 6707
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30369"
+      family: "allocation"
+      span:
+        start:
+          offset: 30369
+          line: 523
+          column: 1
+        end:
+          offset: 32781
+          line: 533
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_shows | successful, aborted and repeated slots | Directly assign per-show resources first. Group terminal failed attempts with compatible successful sessions served by the same venue and projection system if they are part of its provision. Preserve open/rebooked resources with original show identity until outcome is known. Allocate the same preparation once. Disclose unfinished balances and any excluded cancellations without work. | pcc-dcp-hire, pef-physical-allocation |\n| allocate_packages | prepare_media | For shared ingest and title test assign receipts, verified transfers and preparation once across the linked actual successful or attempted shows, using supported show use or documented resource time. Carry assets and work across periods with traceable show lists. | ico-cinema-technical, pef-physical-allocation |\n| allocate_venue | booth, auditorium and common areas | Subdivide branch meters and activities where feasible. Attribute dedicated projector and sound duty and attributable idle directly. Use same-load physical drivers for shared operating periods, such as actually served conditioned zone-hours supported by a demand check or measured thermal shares on a shared plant, and traffic for comparable admissions/access. Include other beneficiaries in each denominator. | barco-cinema-hvac, pef-physical-allocation |\n| allocate_asset | equipment and capital | Divide enrolled show route duty by documented total life duty for each asset and allocate refurbishment, original components, replacement and retirement once across users. Use actual show/booth operating hours, server activity or shared storage capacity-time, screen hours or verified cycles, and lamp on-hours on matching bases. Disclose operating life and actual configuration uncertainty. | barco-cinema-hvac, pef-physical-allocation |\n| allocate_cleanup | cleaning and residuals | Allocate actual cleanup batches to the attributable area and relevant show or compatible show group by documented cleaning activity, occupied footprint or other validated driver. Identify existing retail and concession subfunctions, and keep attributed transport and real disposal in their own routes. Assigned parts plus disclosed remainders must reconcile to measured supplies and waste. | pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 45
+          text: "# Scheduled indoor digital cinema projection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30369
+              line: 523
+              column: 1
+            end:
+              offset: 30409
+              line: 523
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_48173"
+      family: "validation"
+      span:
+        start:
+          offset: 48173
+          line: 581
+          column: 1
+        end:
+          offset: 49837
+          line: 591
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_actual_exhibition | accepted_cinema_screening | Reject no admitted audience, content not verified, a demonstration or film test alone, or missing actual agreed-completion and reset links. Do not count more than one output for the same closed screening. | unsd-cpc-projection, ico-cinema-technical |\n| verify_media_and_rerun | prepare_media, show_feature | Confirm availability, version, authorized presentation and valid shared-media attribution. Identify technical retry, replacement version, early shutdown and genuinely new separately contracted screening. | ico-cinema-technical, pcc-dcp-hire |\n| verify_operating_energy | operate_auditorium, show_feature | Confirm compatible device/share boundaries, AC kWh and supplier utilities, and no duplicated device, heat or external cooling input. Require physical linkage for the shared denominator. | barco-cinema-hvac, pef-physical-allocation |\n| verify_support_and_waste | turn_auditorium, operate_assets | Check projector and lamp acquisition and retirement boundaries, compatible positive lifetime denominators, grounds for split concessions and actual residual destinations. Add missing real waste and utilities as separate atomic exchanges when material. | barco-cinema-hvac, pef-physical-allocation |\n| verify_comparison | multiple services | Compare only equivalent screening scope, technical delivery, room use, occupancy, programme duration and declared support. An identical reference count alone establishes no comparable attendance or use of equipment. | pcc-4k-listing, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 197
+              line: 8
+              column: 1
+            end:
+              offset: 241
+              line: 8
+              column: 45
+          text: "# Scheduled indoor digital cinema projection"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 48173
+              line: 581
+              column: 1
+            end:
+              offset: 48195
+              line: 581
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_media"
+      identity_kind: "explicit"
+      unit_id: "normative_6686"
+      source_span:
+        start:
+          offset: 8031
+          line: 74
+          column: 1
+        end:
+          offset: 8578
+          line: 74
+          column: 548
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_presentation"
+      identity_kind: "explicit"
+      unit_id: "normative_6686"
+      source_span:
+        start:
+          offset: 8579
+          line: 75
+          column: 1
+        end:
+          offset: 9013
+          line: 75
+          column: 435
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_6686"
+      source_span:
+        start:
+          offset: 9014
+          line: 76
+          column: 1
+        end:
+          offset: 9498
+          line: 76
+          column: 485
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_cooling"
+      identity_kind: "explicit"
+      unit_id: "normative_6686"
+      source_span:
+        start:
+          offset: 9499
+          line: 77
+          column: 1
+        end:
+          offset: 9991
+          line: 77
+          column: 493
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_responsibility"
+      identity_kind: "explicit"
+      unit_id: "normative_6686"
+      source_span:
+        start:
+          offset: 9992
+          line: 78
+          column: 1
+        end:
+          offset: 10405
+          line: 78
+          column: 414
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_shows"
+      identity_kind: "explicit"
+      unit_id: "normative_30369"
+      source_span:
+        start:
+          offset: 30482
+          line: 527
+          column: 1
+        end:
+          offset: 30969
+          line: 527
+          column: 488
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_packages"
+      identity_kind: "explicit"
+      unit_id: "normative_30369"
+      source_span:
+        start:
+          offset: 30970
+          line: 528
+          column: 1
+        end:
+          offset: 31321
+          line: 528
+          column: 352
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_venue"
+      identity_kind: "explicit"
+      unit_id: "normative_30369"
+      source_span:
+        start:
+          offset: 31322
+          line: 529
+          column: 1
+        end:
+          offset: 31833
+          line: 529
+          column: 512
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_30369"
+      source_span:
+        start:
+          offset: 31834
+          line: 530
+          column: 1
+        end:
+          offset: 32315
+          line: 530
+          column: 482
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_cleanup"
+      identity_kind: "explicit"
+      unit_id: "normative_30369"
+      source_span:
+        start:
+          offset: 32316
+          line: 531
+          column: 1
+        end:
+          offset: 32779
+          line: 531
+          column: 464
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_actual_exhibition"
+      identity_kind: "explicit"
+      unit_id: "normative_48173"
+      source_span:
+        start:
+          offset: 48268
+          line: 585
+          column: 1
+        end:
+          offset: 48575
+          line: 585
+          column: 308
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_media_and_rerun"
+      identity_kind: "explicit"
+      unit_id: "normative_48173"
+      source_span:
+        start:
+          offset: 48576
+          line: 586
+          column: 1
+        end:
+          offset: 48875
+          line: 586
+          column: 300
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_operating_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_48173"
+      source_span:
+        start:
+          offset: 48876
+          line: 587
+          column: 1
+        end:
+          offset: 49171
+          line: 587
+          column: 296
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_support_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_48173"
+      source_span:
+        start:
+          offset: 49172
+          line: 588
+          column: 1
+        end:
+          offset: 49533
+          line: 588
+          column: 362
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_48173"
+      source_span:
+        start:
+          offset: 49534
+          line: 589
+          column: 1
+        end:
+          offset: 49835
+          line: 589
+          column: 302
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6686"
+      source_span:
+        start:
+          offset: 6686
+          line: 59
+          column: 1
+        end:
+          offset: 6707
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6686"
+      source_span:
+        start:
+          offset: 6735
+          line: 63
+          column: 1
+        end:
+          offset: 7958
+          line: 70
+          column: 195
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30369"
+      source_span:
+        start:
+          offset: 30369
+          line: 523
+          column: 1
+        end:
+          offset: 30409
+          line: 523
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_48173"
+      source_span:
+        start:
+          offset: 48173
+          line: 581
+          column: 1
+        end:
+          offset: 48195
+          line: 581
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:333cda7304a7915489c524d2475a3b5e2ab9e6b27449f4c3dc96a24089d42f6d"
+  generated_content_sha256: "sha256:c0dcfe04a2598dfd03b0f28701518786475884953a232bc54329ddf97971940b"

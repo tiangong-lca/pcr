@@ -1,10 +1,1278 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97910"
-  title: "Escort services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.escort-services"
+  classification_refs: "CPC 3.0 97910 Escort services, narrower candidate scope"
+  covered_products: "Paid, nonsexual adult in-person accompaniment of an adult client at a specific authorized social event"
+  excluded_products: "Sexual, free, remote-only, matching, security, medical or domestic care, sold transport, guide, organizer and entertainer services"
+  representative_product: "One accepted hour of actual co-presence in the agreed social-event companionship role"
+  production_route: "Agree a paid companion engagement directly or with a supporting intermediary, coordinate venue access, travel as needed, deliver and confirm actual attendance, and complete attributable return and closeout"
+  market_state: "Actual covered companionship minutes evidenced and accepted under paid terms, documented as a closed engagement"
+functional_unit:
+  what: "Provide confirmed in-person nonsexual companionship by one contracted adult companion accompanying one adult client at an agreed, authorized social event"
+  how_much: "One actual accepted elapsed hour of this service, also usable as the normalization basis for a documented fractional delivery"
+  how_well: "Require mutually agreed role, place and eligible activity, actual in-person presence with the client and client acknowledgement or equivalent corroborated acceptance of the reported period. Link the terms of companion remuneration independently."
+  how_long_or_cycle: "Measure service hours from actual authorized start to actual accepted end, net of ineligible intervals. The assessed service boundary starts at attributable arrangement/preparation and closes after both accepted delivery and required attributable return, administration and reset have finished."
+  reference_flow_link: "fulfilled_companion_hour"
+system_boundary:
+  rules:
+    - rule_id: set_eligible_presence_boundary
+      applies_to: "deliver_accompaniment, fulfilled_companion_hour, finalize_engagement"
+      rule: "Separate the actual elapsed eligible attendance window from required outbound/return logistics and the closeout boundary. Obtain acceptance of specified intervals. Close the inventory only after required return and administrative or physical reset also end; follow independently stored residuals according to disclosed study scope."
+      source_ids:
+        - unsd-cpc-social-event-companion
+        - rentabff-event-scope
+        - rentafriend-duration
+    - rule_id: distinguish_intermediation
+      applies_to: "arrange_engagement, coordination_grid, booking_platform_service, coordination_device"
+      rule: "Include only attributable provider coordination and actual supplied platform layer. Distinguish directory and matching fees, booking intermediary, independently remunerated companion and processor. Build one accounted ICT layer per real supplier boundary."
+      source_ids:
+        - rentabff-platform-terms
+        - pay2party-companion-directory
+        - itu-ict-service-model
+    - rule_id: bound_attributable_transport
+      applies_to: "provide_journey, rail_passenger_trip, road_passenger_trip, vehicle_petrol, vehicle_charge, provider_vehicle_share, road_fossil_co2"
+      rule: "Cover actual provider travel required for the engagement, including justified return, detours or repeated eligible legs. Split independently planned movements and attributable shared journeys. Include client-arranged travel for the companion only for the documented provided share. The client's otherwise independent travel and event logistics are outside the scope."
+      source_ids:
+        - rentafriend-travel
+        - pay2party-companion-directory
+        - pef-physical-allocation
+    - rule_id: separate_supplied_event_and_materials
+      applies_to: "deliver_accompaniment, companion_venue_admission, task_garment_share, task_garment_laundering, retired_coordination_device, discarded_task_garment"
+      rule: "Include companion-specific admission actually supplied when needed and verified professional garment or related care within the modeled responsibility. Independently supplied services, catering or hospitality, and event production are outside unless a separate required companion supply can be documented and measured. Trace actual assets and residuals to the appropriate receiving party."
+      source_ids:
+        - rentabff-event-scope
+        - pay2party-companion-directory
+        - pef-physical-allocation
+boundary_abstraction:
+  declared_starting_condition: "Identified adult role and event permission, documented contracted compensation for companionship, expected window and attributed booking, travel, access and ancillary responsibilities"
+  starting_condition_role: "Order or direct agreement enables the delivery and establishes responsibilities. Actual fulfilled company has an independent measured time and acceptance record."
+  product_classification_scope: "A compensated adult companion actually attends an agreed authorized adult client's social event in a strictly nonsexual role."
+  recursive_input_rule: "Follow verified provider and contracted supplies for devices, electricity, intermediary use, transport, companion-specific admission and related materials through attributable use and receiving service only once."
+  upstream_dataset_requirement: "Verify electricity source and meter/device coverage; actual platform stack responsibilities, covered transport mode/energy, supplier access scope and physical use, materials and geographic/time fit."
+  disclosure: "Record agreement, attendance acceptance, fees and payer/payee, closure, actual route and modes, scope and handling by every supplier, attribution, comparability and explicitly unresolved inputs. Public dataset disclosure uses non-identifying keys and aggregated information."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fulfilled nonsexual adult social-event accompaniment service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "c0447923-0e60-4b3c-97c2-a86dddd9eea5"
+  unit_group_ref:
+    uuid: "af638906-3ec7-4314-8de7-f76039f2dd01"
+  reference_unit: "h"
+  required_qualifiers:
+    - "Companion and client service-role confirmation"
+    - "contracted companionship remuneration"
+    - "actual event type and authorized location"
+    - "eligible attendance intervals and excluded breaks/waiting"
+    - "actual acceptance and closure"
+    - "rescheduling and cancellation"
+    - "booking channel and supplied activities"
+    - "actual travel modes and leg attribution"
+    - "separately supplied venue access and dress requirements"
+    - "inventory uncertainty and comparability limits"
+reference_flows:
+  []
+measurement_rules:
+  - id: measure_actual_attendance
+    applies_to: "fulfilled_companion_hour"
+    required_property_ref:
+      name: "Duration"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use actual elapsed eligible verified minutes divided by 60. Deduplicate reissues and overlapping intervals; keep times with offsets if a window crosses midnight or clock changes."
+  - id: measure_support_operations
+    applies_to: "coordination_grid, booking_platform_service, coordination_device"
+    required_property_ref:
+      name: "Energy or number of items as listed"
+      uuid: ""
+    required_unit: "kWh or item as listed"
+    rule: "Meter actual physical electricity on a defined supply boundary. Retain supplier service and device fractions in their verified unit and preserve distinct booking, communications and device scopes."
+  - id: measure_supplied_transport
+    applies_to: "rail_passenger_trip, road_passenger_trip"
+    required_property_ref:
+      name: "Passenger transport performance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Sum actual carrier leg distances multiplied by actual covered companion-equivalent passengers. Keep mode, occupied distance, and carrier's empty-leg coverage distinct."
+  - id: measure_direct_transport
+    applies_to: "vehicle_petrol, vehicle_charge, provider_vehicle_share, road_fossil_co2"
+    required_property_ref:
+      name: "Volume, energy, number of items or mass as listed"
+      uuid: ""
+    required_unit: "L, kWh, item or kg as listed"
+    rule: "Use actual fuel or charged electricity, attributable asset-life duty and direct measured or justified actual fuel-specific tailpipe exchanges. Reconcile energy and asset supply paths with transport operation."
+  - id: measure_needed_admission_and_care
+    applies_to: "companion_venue_admission, task_garment_share, task_garment_laundering, retired_coordination_device, discarded_task_garment"
+    required_property_ref:
+      name: "Number of items or mass as listed"
+      uuid: ""
+    required_unit: "item or kg as listed"
+    rule: "Track accepted access or allocable necessary garment use in item; track dry clothing care and actual separated residual masses on each receiving basis."
+process_map:
+  - id: arrange_engagement
+    name: "Arrange and administer the engagement"
+    inclusion: "required"
+    inclusion_condition: "Document the paid direct companion agreement and the actual coordination channel. Include physical work and supplied support on their observed scope."
+    role: "Companion coordination and purchased platform or direct channel where used"
+    quantitative_reference: "per reference flow"
+  - id: provide_journey
+    name: "Mobilize and return for the engagement"
+    inclusion: "conditional"
+    inclusion_condition: "Include actual necessary provider legs with a verified journey purpose, mode and supply boundary. Walking without a material exchange is documented as such."
+    role: "Verified transport provision or direct travel energy and assets"
+    quantitative_reference: "per reference flow"
+  - id: deliver_accompaniment
+    name: "Deliver accepted in-person attendance"
+    inclusion: "required"
+    inclusion_condition: "The contracted adult companion is present with the client in the agreed social role at an authorized event. Identify accepted actual attendance intervals."
+    role: "Eligible timed companion service and actual supporting supplies"
+    quantitative_reference: "per reference flow"
+  - id: finalize_engagement
+    name: "Close and reset attributable resources"
+    inclusion: "conditional"
+    inclusion_condition: "Include actual post-event closeout and separate garment care or residual handling attributable to the engagement, excluding items included in the supplied service scope."
+    role: "Evidence of closure and physically separate downstream handling"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: arrange_engagement
+    label: "Arrange and administer the engagement"
+    inputs:
+      product:
+        - row_id: coordination_grid
+          role: "Grid electricity for provider coordination"
+          name: "Grid electricity for provider coordination"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure the actual provider device and work area used for scheduling, event changes, verification and closure, including charged-device losses at the electricity source when applicable."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_coordination_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_coordination_power
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+        - row_id: booking_platform_service
+          role: "Purchased booking intermediation"
+          name: "Purchased booking intermediation"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One supplier-defined completed in-scope booking-support operation as a representative unit only if compatible supplier physical coverage is established. Document booking and reissues, cancellations and payment activity actually used, and delineate included data centre, network and user-device loads. For a different supplier unit use a documented separate exchange and conversion."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_booking_support."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_booking_support
+              source_ids:
+                - rentabff-platform-terms
+                - pay2party-companion-directory
+                - itu-ict-service-model
+            ranges: []
+        - row_id: coordination_device
+          role: "Handset or computer capacity used for coordination"
+          name: "Handset or computer capacity used for coordination"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the attributable manufacturing share of the actual handset or workstation under matched useful lifetime duty. Supply the model, hardware boundary and repair scope. Personal use of the same device shares the denominator where it consumes that same capacity."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_coordination_device_duty."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_coordination_device_duty
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: provide_journey
+    label: "Mobilize and return for the engagement"
+    inputs:
+      product:
+        - row_id: rail_passenger_trip
+          role: "Purchased rail passenger transport"
+          name: "Purchased rail passenger transport"
+          flow_type: "product"
+          property_unit: "Passenger transport performance / pkm"
+          description: "Record settled actual passenger legs by rail type, route, distance and companion passenger count. Do not add the rail operator's traction energy or rolling stock when covered by the purchased transport dataset."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_rail_leg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rail_leg
+              source_ids:
+                - rentafriend-travel
+                - pef-physical-allocation
+            ranges: []
+        - row_id: road_passenger_trip
+          role: "Purchased road passenger transport"
+          name: "Purchased road passenger transport"
+          flow_type: "product"
+          property_unit: "Passenger transport performance / pkm"
+          description: "Use an actual contracted road passenger journey and a matched carrier dataset. Taxi or rideshare treatment of empty pickup and repositioning follows the documented carrier boundary. Separate bus or other distinct modes into their own exchanges."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_purchased_road_leg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_purchased_road_leg
+              source_ids:
+                - rentafriend-travel
+                - pef-physical-allocation
+            ranges: []
+        - row_id: vehicle_petrol
+          role: "Petrol for provider-operated passenger car"
+          name: "Petrol for provider-operated passenger car"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Meter or derive litres actually consumed on eligible directly operated petrol-car legs from measured vehicle duty and reconciled fuel records. Separate tank stocks and all other journeys. Confirm grade and mix; no purchase or reimbursements amount substitutes for fuel used."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_petrol_leg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_petrol_leg
+              source_ids:
+                - rentafriend-travel
+                - pef-physical-allocation
+            ranges: []
+        - row_id: vehicle_charge
+          role: "Grid electricity for provider-operated electric passenger car"
+          name: "Grid electricity for provider-operated electric passenger car"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record electricity taken at the charger attributable to actual eligible legs with documented loss, power supply and carryover state of charge. Purchased transport already covering traction is a separate scope."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_electric_leg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_electric_leg
+              source_ids:
+                - rentafriend-travel
+                - pef-physical-allocation
+            ranges: []
+        - row_id: provider_vehicle_share
+          role: "Provider-operated passenger car lifetime share"
+          name: "Provider-operated passenger car lifetime share"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the allocated share of the actual directly operated vehicle if its manufacturing and wear are outside other linked coverage. Separate vehicle variant and battery where needed and apply observed distance over compatible total-life distance."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_vehicle_service_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_vehicle_service_life
+              source_ids:
+                - rentafriend-travel
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        - row_id: road_fossil_co2
+          role: "Fossil carbon dioxide to air from provider-driven car"
+          name: "Fossil carbon dioxide to air from provider-driven car"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record actual foreground tailpipe fossil carbon dioxide for provider-operated combustion when the linked fuel/vehicle dataset excludes tailpipe use. Use a verified model-specific measurement or characterized carbon balance on actual fuel. Record other material monitored exhaust exchanges separately with actual substance and receiving compartment."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_direct_fossil_co2."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_direct_fossil_co2
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+  - id: deliver_accompaniment
+    label: "Deliver accepted in-person attendance"
+    inputs:
+      product:
+        - row_id: companion_venue_admission
+          role: "Venue admission procured for companion"
+          name: "Venue admission procured for companion"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include one verified companion-specific access supplied as a delivery input where required by the agreement and with a matched physical boundary for that access. Distinguish household or guest access and separately supplied spectator services from it. Do not assign the event production or full facility to the companion."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_necessary_admission."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_necessary_admission
+              source_ids:
+                - rentabff-event-scope
+                - pay2party-companion-directory
+            ranges: []
+        - row_id: task_garment_share
+          role: "Allocated special-duty garment"
+          name: "Allocated special-duty garment"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include actual required special-duty clothing on matched manufacture/use limits, such as reserved formal garments with observed uses and total life or rented garments with verified service coverage listed separately. Ordinary personal clothing already serving daily use is outside this route unless an additional attributable supply or care requirement is evidenced."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_special_garment."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_special_garment
+              source_ids:
+                - rentabff-event-scope
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: fulfilled_companion_hour
+          role: "Fulfilled nonsexual adult social-event accompaniment service"
+          name: "Fulfilled nonsexual adult social-event accompaniment service"
+          flow_type: "product"
+          property_unit: "Duration / h"
+          description: "One clock hour of actually fulfilled, accepted in-person companionship covered by a paid service agreement. Convert eligible elapsed minutes to hours. Distinguish plan, waiting, independent breaks and verified delivered periods."
+          amount:
+            expression: "1 h"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_actual_attendance
+              source_ids:
+                - unsd-cpc-social-event-companion
+                - rentabff-event-scope
+                - rentabff-platform-terms
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: finalize_engagement
+    label: "Close and reset attributable resources"
+    inputs:
+      product:
+        - row_id: task_garment_laundering
+          role: "Purchased garment laundering for eligible use"
+          name: "Purchased garment laundering for eligible use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use dry textile mass on the matched contracted water-washing service basis and documented custody. If a different care route or in-house process is present, specify its separate actual process and physical exchanges. Avoid duplicate laundering already covered by rented garments."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_garment_care."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_garment_care
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_coordination_device
+          role: "Retired allocated electronic coordination equipment"
+          name: "Retired allocated electronic coordination equipment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the attributable share of actual identified retired mass and verified receiving path only when outside the upstream device dataset, repair or take-back boundary. Document reused, held and separately treated items."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_coordination_eol."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_coordination_eol
+              source_ids:
+                - itu-ict-service-model
+                - pef-physical-allocation
+            ranges: []
+        - row_id: discarded_task_garment
+          role: "Retired allocated special-duty textile"
+          name: "Retired allocated special-duty textile"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separate actual discarded special-duty textile and destination where within the disclosed attributable asset boundary and not included in the provider supply. Document repair, reuse or storage before declaring waste."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_garment_eol."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_garment_eol
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: assign_coordination_layers
+    applies_to: "arrange_engagement, coordination_grid, booking_platform_service, coordination_device"
+    rule: "Subdivide dedicated sessions and use measured device/circuit use first. Where a common ICT or support resource serves several activities, allocate only its net remainder over all actual beneficiaries on a demonstrated physical driver, such as compatible active device time, transferred data or reserved processing where it predicts measured capacity or energy. Actual platform supplier scope takes priority over a separately estimated overlapping layer."
+    source_ids:
+      - rentabff-platform-terms
+      - pay2party-companion-directory
+      - itu-ict-service-model
+      - pef-physical-allocation
+  - rule_id: assign_shared_mobility
+    applies_to: "provide_journey, rail_passenger_trip, road_passenger_trip, vehicle_petrol, vehicle_charge, provider_vehicle_share, road_fossil_co2"
+    rule: "Subdivide actual physical legs and directly attributable detours, scheduled carrier modes and provider-operated vehicles first. For remaining multipurpose vehicle legs, allocate by supported purpose and seat occupancy or passenger-distance when the selected transport service is physically compatible. Include all beneficiaries of the common leg in the denominator. A private itinerary or a zero-companion-cause detour stays separate. An agreed allocation of the fare is evidence of payment responsibility only."
+    source_ids:
+      - rentafriend-travel
+      - pay2party-companion-directory
+      - pef-physical-allocation
+  - rule_id: assign_shared_admission_and_care
+    applies_to: "companion_venue_admission, task_garment_share, task_garment_laundering"
+    rule: "Use actual companion-specific procured admission and required garment or care first. Where components cannot be directly separated, use attributable use with units and scope that correspond to measured event admission service or garment capacity. Avoid assigning unrelated client and other entrant use or a whole event to the companion."
+    source_ids:
+      - rentabff-event-scope
+      - pay2party-companion-directory
+      - pef-physical-allocation
+  - rule_id: assign_retried_or_failed_engagements
+    applies_to: "arrange_engagement, provide_journey, deliver_accompaniment, finalize_engagement, fulfilled_companion_hour"
+    rule: "Keep actual failed bookings, denied entry, nonattendance, payment reversals and rearrangement physical activity in separate records. Account for verified actual retries of the same closed delivered engagement and routine co-serving overhead only where linked to it or to its supported comparable service cohort. Isolate unrelated failed episodes and never add their booked or billed hours to output."
+    source_ids:
+      - rentabff-platform-terms
+      - pay2party-companion-directory
+      - pef-physical-allocation
+  - rule_id: assign_actual_asset_life
+    applies_to: "coordination_device, provider_vehicle_share, task_garment_share, retired_coordination_device, discarded_task_garment"
+    rule: "Use documented attributable equivalent use and positive whole-life use for the same physical asset and comparable wear. Components with different life or included in upstream supply require separate scope decisions. Apply the relevant asset fraction to separate verified actual retirement burden."
+    source_ids:
+      - itu-ict-service-model
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_coordination_power
+      process_id: "arrange_engagement"
+      flow_role: "Grid electricity for provider coordination"
+      record_type: "Device and circuit log"
+      raw_fields: "Meter and supply, session timestamps, watts or accumulated kWh, recharge share, common and direct loads, direct or platform tasks"
+      collection_method: "Read meter or integrate validated measured power over actual task phases; separate charging, other use and allocated support room coverage."
+      unit: "kWh"
+      frequency: "Each window or representative metered cohort"
+      temporal_coverage: "Planning through terminal follow-up"
+      site_scope: "Provider devices and electricity supply only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated readings, disjoint device/space membership and actual matched activity or justified no load"
+    - protocol_id: cp_booking_support
+      process_id: "arrange_engagement"
+      flow_role: "Purchased booking intermediation"
+      record_type: "Contract, operation and supplier boundary record"
+      raw_fields: "Booking/idempotency key, operation type, retry/release, physical scope, usage and supplier unit, duplicate layers"
+      collection_method: "Reconcile completed or consumed support activity and actual metadata with compatible supplier coverage; separately record allocated idle or unsuccessful work if physically supported."
+      unit: "item"
+      frequency: "Per supplied engagement and covered cohort"
+      temporal_coverage: "Request through attributable closing operations"
+      site_scope: "Purchased platform boundary, including only confirmed layers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier boundary and physical quantity, disjoint with private device and access records"
+    - protocol_id: cp_coordination_device_duty
+      process_id: "arrange_engagement"
+      flow_role: "Handset or computer capacity used for coordination"
+      record_type: "Device and lifetime duty record"
+      raw_fields: "Device model, repairs, active device use or reserved capacity, use by class, lifetime or documented representative life, charging boundary"
+      collection_method: "Use measured use and an equivalent total lifetime basis; include non-service shared use in the denominator and adjust for actual duty if needed."
+      unit: "item"
+      frequency: "By device and reassessed when duty or lifetime changes"
+      temporal_coverage: "Actual or evidenced positive comparable life"
+      site_scope: "Identified device supporting provider coordination; all equivalent uses"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Responsible party and repair coverage, full-life evidence and attribution logs"
+    - protocol_id: cp_rail_leg
+      process_id: "provide_journey"
+      flow_role: "Purchased rail passenger transport"
+      record_type: "Route and operator record"
+      raw_fields: "Actual boarding and alighting, segment length, class/rail technology, one or more actual companion passengers, coverage"
+      collection_method: "Match actual report or used ticket to segments and measured or operator distances, then multiply segment km by actual covered companion passengers."
+      unit: "pkm"
+      frequency: "Each traveled rail leg"
+      temporal_coverage: "Relevant outward, return or linked repeat travel"
+      site_scope: "Actual rail carrier; split other modes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Used or independently corroborated itinerary, km source and service boundary"
+    - protocol_id: cp_purchased_road_leg
+      process_id: "provide_journey"
+      flow_role: "Purchased road passenger transport"
+      record_type: "Actual trip and provider record"
+      raw_fields: "Trip id, actual onboard route, passenger attribution, occupied and empty km boundary, vehicle technology, class and payer"
+      collection_method: "Derive pkm from supported actual passenger legs; check whether attributed dispatch/repositioning and vehicle or traction are covered by carrier scope."
+      unit: "pkm"
+      frequency: "Each separate carrier and journey leg"
+      temporal_coverage: "Actual request to completed leg within the study boundary"
+      site_scope: "Purchased road carrier, excluding direct vehicle measurement"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Trip proof, carrier inventory scope, reconciled pkm and vehicle coverage"
+    - protocol_id: cp_petrol_leg
+      process_id: "provide_journey"
+      flow_role: "Petrol for provider-operated passenger car"
+      record_type: "Fuel and vehicle operation record"
+      raw_fields: "Liter grade, odometer by leg, fuel draw or matching tank balance, occupancy and purpose, fuel coverage"
+      collection_method: "Use actual onboard fuel or tank-record reconciliation with actual route and duty; disaggregate attributable legs and unused fuel."
+      unit: "L"
+      frequency: "Each provider-operated petrol leg or meter cohort"
+      temporal_coverage: "Matching operating and stock windows"
+      site_scope: "Actual directly operated vehicle, tank and actual passengers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source of measured liters, activity and occupancy, actual fuel specification and separated external transport"
+    - protocol_id: cp_electric_leg
+      process_id: "provide_journey"
+      flow_role: "Grid electricity for provider-operated electric passenger car"
+      record_type: "Metered charge and duty record"
+      raw_fields: "Charging point, grid kWh, losses, trajectory and operation, initial/final charge state, mixed-use scope"
+      collection_method: "Attribute actual measured charger input to battery use and route-specific draw, reconciling charging and carryover periods."
+      unit: "kWh"
+      frequency: "Each affected charging window and leg"
+      temporal_coverage: "Stock-balanced charge and travel cohorts"
+      site_scope: "Actual power supply, charger and directly operated car"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter or provider kWh, actual vehicle record, scope and stock reconciliation"
+    - protocol_id: cp_vehicle_service_life
+      process_id: "provide_journey"
+      flow_role: "Provider-operated passenger car lifetime share"
+      record_type: "Asset and all-use travel record"
+      raw_fields: "Vehicle identity, manufacturer scope, vehicle-km leg and attributed share, lifetime vehicle-km, battery and maintenance cover"
+      collection_method: "Divide attributed compatible duty by demonstrated or documented representative equivalent whole vehicle life; subdivide separately replaced items if coverage permits."
+      unit: "item"
+      frequency: "Each separately measured vehicle over eligible operating periods"
+      temporal_coverage: "Positive whole-life basis of identified vehicle"
+      site_scope: "Directly operated car and disjoint asset components"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual odometer and scope, traffic and use allocation, justified lifetime"
+    - protocol_id: cp_direct_fossil_co2
+      process_id: "provide_journey"
+      flow_role: "Fossil carbon dioxide to air from provider-driven car"
+      record_type: "Measured exhaust or fuel characterization record"
+      raw_fields: "Applicable leg/fuel, amount and measured or documented fossil carbon, oxidation and data scope, compartment"
+      collection_method: "Use validated foreground exhaust or justified carbon balance matched to the actual fuel, with corresponding segment and shared-duty allocation."
+      unit: "kg"
+      frequency: "Each combustion duty cohort"
+      temporal_coverage: "Actual operated segments only"
+      site_scope: "Direct exhaust to air; avoid purchased transport/use-stage overlap"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Validated measurement or actual fuel-specific characterization, separation of fossil and other sources"
+    - protocol_id: cp_necessary_admission
+      process_id: "deliver_accompaniment"
+      flow_role: "Venue admission procured for companion"
+      record_type: "Contract, admission and supplier coverage record"
+      raw_fields: "Responsibility, actual utilized companion ticket or pass use, venue type, identified supplied access boundary, other entrants and services"
+      collection_method: "Verify actual admission provided to the companion and the supplier-allocation scope it represents. Where physical supply cannot be separated from a bundle, retain a scope gap."
+      unit: "item"
+      frequency: "Per actual required admission"
+      temporal_coverage: "Actual allowed access for qualifying engagement"
+      site_scope: "Companion-only procured admission and verified attributable scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Used admission proof, other entrants and provider responsibility, no whole-event substitution"
+    - protocol_id: cp_special_garment
+      process_id: "deliver_accompaniment"
+      flow_role: "Allocated special-duty garment"
+      record_type: "Actual wardrobe issue and lifetime use record"
+      raw_fields: "Identified material, release/return and actual wear, special requirement, documented whole-life wears, other wears, rental and maintenance scope"
+      collection_method: "Use documented necessary garment use over matched actual or justified life across all uses, and record an actual rented service separately if present."
+      unit: "item"
+      frequency: "Each release/wear record and garment"
+      temporal_coverage: "Actual wears and matched usable lifetime"
+      site_scope: "Task-attributable clothing only, check supplier boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Purchase/issue, condition and repair/use history and supplier records"
+    - protocol_id: cp_actual_attendance
+      process_id: "deliver_accompaniment"
+      flow_role: "Fulfilled nonsexual adult social-event accompaniment service"
+      record_type: "Agreement, separate attendance and acceptance record"
+      raw_fields: "Pseudonymous engagement and companion, authorized venue, agreed role, timestamps including exclusions and extensions, paid-service terms, at least two corroborating sources including actual acceptance, closure"
+      collection_method: "Merge overlapping accepted intervals of the same companion and engagement and remove separately excluded periods before minutes divided by 60. Retain actual closed accepted partial delivery separately with its reasons."
+      unit: "h"
+      frequency: "Each start/stop and changed stage"
+      temporal_coverage: "From actual authorized start to acknowledged end; reconcile completed closeout separately"
+      site_scope: "Actual paid companion with client at the declared social event"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Authorized venue, scope and acceptance, two corroborating records, engagement reconciliation and protected personal data"
+    - protocol_id: cp_garment_care
+      process_id: "finalize_engagement"
+      flow_role: "Purchased garment laundering for eligible use"
+      record_type: "Laundry mass and handoff record"
+      raw_fields: "Actual item id, dry mass, care route, provider intake/return, detergent/energy scope as supplied, other users, downtime"
+      collection_method: "Weigh dry garment or use validated dry-equivalent conversion; assign only attributable care and one actual compatible supplier service."
+      unit: "kg"
+      frequency: "Per actual wash and return batch"
+      temporal_coverage: "From issue/check-in to returned care"
+      site_scope: "Contracted water-wash provider, excluding same coverage in rental"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual dry weights and custody, supplier mode and boundary"
+    - protocol_id: cp_coordination_eol
+      process_id: "finalize_engagement"
+      flow_role: "Retired allocated electronic coordination equipment"
+      record_type: "Device weight and custody record"
+      raw_fields: "Actual device id, net weighed mass, reuse, storage, receiving treatment, asset coverage and attribution"
+      collection_method: "Trace physical receipt or documented retained stock with actual net mass. Apply same eligible asset share to separate retirement burden on compatible scope."
+      unit: "kg"
+      frequency: "By actual disposition and compatible use class"
+      temporal_coverage: "Through verified transfer or identified retained status"
+      site_scope: "Reported physical residual and actual receiving operator"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Tare, device match, private custody and linked treatment without overlap"
+    - protocol_id: cp_garment_eol
+      process_id: "finalize_engagement"
+      flow_role: "Retired allocated special-duty textile"
+      record_type: "Textile weigh and receiving record"
+      raw_fields: "Actual item and material, weight, condition and reuse, receiving operator, supplier and asset coverage"
+      collection_method: "Measure actual separable discarded mass and apply the documented eligible wear fraction if shared over its life; clarify reuse or return before discard."
+      unit: "kg"
+      frequency: "Per actual discard or verifiable continued use"
+      temporal_coverage: "Through verified receipt or report retained share"
+      site_scope: "Actual independent garment residual and recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified material and net amount; status, receiver and supplier coverage reconciled"
+  calculation_rules:
+    - id: calculate_eligible_hours
+      applies_to: "fulfilled_companion_hour, deliver_accompaniment, finalize_engagement"
+      rule: "For each unique closed engagement, let m be the union duration in actual elapsed minutes of eligible, delivered and accepted co-presence intervals after exclusions. Resolve overlaps for each companion across engagement keys. Sum m across the chosen closed comparable cohort and divide by 60 to obtain H. Use verified partial deliveries and extensions where eligible; absent, refused, unverified, open attendance acceptance or fee-only episodes provide no eligible hours. H must be finite and positive."
+      inputs:
+        - "Time with offsets"
+        - role
+        - "agreed original and revised schedules"
+        - "qualified co-presence and acceptance"
+        - "direct paid terms"
+        - closure
+      output: "Total verified delivered companion-hours H; no normalized result when H is absent or zero"
+      source_ids:
+        - unsd-cpc-social-event-companion
+        - rentabff-event-scope
+        - rentabff-platform-terms
+        - pay2party-companion-directory
+        - rentafriend-duration
+    - id: normalize_by_actual_time
+      applies_to: "all inventory rows"
+      rule: "Divide each exchange's directly attributable quantity plus physically supported shares of common loads by the same cohort H. Keep linked retries and attributable readiness within scope. Maintain separate physical inventories of unrelated failed engagements or pending loads. Normalize only where the adopted attribution and outputs share the declared closed scope and H is positive."
+      inputs:
+        - "Actual traceable quantities"
+        - "evidenced shares and complete eligible H on the common period and service scope"
+      output: "Physical inventory per actual fulfilled hour"
+      source_ids:
+        - pef-physical-allocation
+    - id: calculate_matched_coordination
+      applies_to: "coordination_grid, booking_platform_service, coordination_device"
+      rule: "Quantify provider electricity from the meter or validated active and standby power integrated over actual attributed seconds with the relevant unit conversion. For a shared meter or supplier load subtract documented disjoint direct quantities first and apply the eligible driver over the matching positive all-user total. Actual platform support items must have a supplier-defined scope and measured use; payment amount or theoretical operations do not provide physical quantity."
+      inputs:
+        - "Meter/power trace"
+        - timestamp
+        - recharge
+        - "common and direct duties"
+        - "platform operations and layer coverage"
+        - "available supplier quantities"
+      output: "Verified disjoint physical electricity and purchased scope; unsupported indirect load kept unresolved"
+      source_ids:
+        - rentabff-platform-terms
+        - itu-ict-service-model
+        - pef-physical-allocation
+    - id: calculate_legs_and_energy
+      applies_to: "rail_passenger_trip, road_passenger_trip, vehicle_petrol, vehicle_charge, road_fossil_co2"
+      rule: "Sum actual km times covered companion-equivalent passengers for each purchased mode, without recasting those km as directly operated vehicle-km. For owned or directly operated legs use available actual energy readings and a reconciled tank or charge balance, direct plus physical shared proportion. Verify supply/traction scope and link direct exhaust only when outside other supplier coverage. Where calculated rather than measured, independently justify actual fuel quantity, fossil carbon characterization and oxidation on the studied vehicle basis."
+      inputs:
+        - "Used provider legs"
+        - "physical distance and occupancy"
+        - "measured petrol or charge"
+        - "fuel and exhaust characterization"
+        - "supply boundaries"
+      output: "Distinct purchased pkm, actually attributable L or kWh, and separate foreground exhaust where applicable"
+      source_ids:
+        - rentafriend-travel
+        - pay2party-companion-directory
+        - pef-physical-allocation
+    - id: calculate_matched_asset_and_residual_share
+      applies_to: "coordination_device, provider_vehicle_share, task_garment_share, retired_coordination_device, discarded_task_garment, task_garment_laundering"
+      rule: "Divide attributable comparable actual device usage, vehicle distance or garment wear count by its positive documented lifetime use across all uses. Multiply the asset item and its separately measured verified applicable retirement mass or treatment by the same compatible fraction before normalization by H. Use actual independent care flow on verified dry garment basis and trace actual residual or reuse custody, without recording the same material twice."
+      inputs:
+        - "Matched eligible and total duty"
+        - "verified asset and components"
+        - "actual dry masses and separate supplier/residual scopes and H"
+      output: "Attributed capacity, purchased wash and separate recorded actual receiving mass per verified hour"
+      source_ids:
+        - itu-ict-service-model
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: quality_paid_and_actual_presence
+      applies_to: "fulfilled_companion_hour"
+      requirement: "Record concluded paid service terms, actual independently corroborated co-presence and acceptance as distinct facts. Report accepted partial or revised attendance explicitly. Do not publish names, movement histories or individually identifying evidence."
+      evidence: "Pseudonymous linkage of agreed role/location, actual attended intervals, verified acceptance and fee evidence"
+    - id: quality_transport_and_responsibility
+      applies_to: "rail_passenger_trip, road_passenger_trip, vehicle_petrol, vehicle_charge, road_fossil_co2"
+      requirement: "Ensure all sourced quantities apply to the actual mode, legs and provider responsibility. Distinguish occupancy, vehicle-km and passenger-km and assess fuel, charging, emissions and carrier boundaries."
+      evidence: "Real consumed or corroborated route, validated measured or supplier data, responsibility and source scope"
+    - id: quality_booking_layers
+      applies_to: "coordination_grid, booking_platform_service, coordination_device"
+      requirement: "Distinguish direct coordination and supplied ICT layers with observed usage and mutually exclusive meters or datasets. Disclose unmatched service allocation. Reject extrapolating published fee or minimum time to a resource load."
+      evidence: "Reconciled session, transaction and provider scope records, supported all-use physical drivers"
+    - id: quality_support_and_waste
+      applies_to: "companion_venue_admission, task_garment_share, task_garment_laundering, retired_coordination_device, discarded_task_garment"
+      requirement: "Trace actual event access, dedicated supplies, use/lifetime, dry clothing care and resulting receiver. Distinguish physical flows supplied by the client or a third party from ordinary independent services."
+      evidence: "Actual utilized access, physically separated supply and custody, lifetime and pending status"
+validation_rules:
+  - rule_id: verify_actual_h_and_paid_scope
+    applies_to: "fulfilled_companion_hour, deliver_accompaniment, finalize_engagement"
+    rule: "Verify the allowed in-person adult social role, direct remuneration terms and evidence of the verified accepted elapsed hours, with time offsets where needed. No platform booking, paid minimum, travel, cancellation or independent waiting becomes output. Keep partial/revised service and linked retry records. Inventory closes after both delivery and required logistics/reset have finished."
+    source_ids:
+      - unsd-cpc-social-event-companion
+      - rentabff-event-scope
+      - rentabff-platform-terms
+      - pay2party-companion-directory
+      - rentafriend-hour
+      - rentafriend-duration
+  - rule_id: verify_disjoint_platform_and_devices
+    applies_to: "arrange_engagement, booking_platform_service, coordination_grid, coordination_device"
+    rule: "Require the included physical service and device scopes, actual transactions and usage measures and matched all-user physical denominators. Independent purchaser, intermediary and companion payments cannot supply amounts or duplicate a service layer."
+    source_ids:
+      - rentabff-platform-terms
+      - pay2party-companion-directory
+      - itu-ict-service-model
+      - pef-physical-allocation
+  - rule_id: verify_actual_journeys
+    applies_to: "provide_journey, rail_passenger_trip, road_passenger_trip, vehicle_petrol, vehicle_charge, provider_vehicle_share, road_fossil_co2"
+    rule: "Check modes, justified direction and repetition, actual distance/consumption, occupancy/purpose attribution and compatible upstream scopes. No booking distance, fee, assumed coincidence with attendance duration or reimbursed rate alone provides travel activity. Require independently characterized direct tailpipe flows if outside linked use-stage coverage."
+    source_ids:
+      - rentafriend-travel
+      - pay2party-companion-directory
+      - pef-physical-allocation
+  - rule_id: verify_actual_support_and_receiving
+    applies_to: "companion_venue_admission, task_garment_share, task_garment_laundering, retired_coordination_device, discarded_task_garment"
+    rule: "Require used event access and compatible attributable supplier scope where applicable, actual service use and asset life, and true custody/receiving treatment for each separate residue. Separate continuing use, take-back, stored and discarded asset outcomes."
+    source_ids:
+      - rentabff-event-scope
+      - pay2party-companion-directory
+      - itu-ict-service-model
+      - pef-physical-allocation
+  - rule_id: verify_comparable_results
+    applies_to: "results"
+    rule: "Compare only compatible social roles, attended scope, event/access boundaries, provider travel, booking support, ancillary duties and method coverage. One hour is a common quantity basis. It cannot establish environmental equivalence across different events, logistics or duties."
+    source_ids:
+      - unsd-cpc-social-event-companion
+      - rentabff-event-scope
+      - rentafriend-travel
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Foreground provider activity for an actually fulfilled hour of compensated, nonsexual, in-person adult social-event companionship"
+  downstream_use: "Use as the defined companion-service contribution in a declared role, event and travel boundary with matched upstream resources"
+  allowed_use: "Comparable actual verified companionship and accepted time with required supplier coverage and segregated responsibilities"
+  excluded_use: "Paid booking or minimum duration alone, commercially wider services, free or remote company, event production, venue operations, matchmaking and unrelated independent services"
+  required_metadata: "Paid terms, provider and intermediary roles, non-identifying event and time scope, verified actual acceptance, provider travel and allocations, disjoint supply, reset and closure"
+  required_quality_disclosure: "Supported hours, missing coverage, travel and duties, ICT and life fractions, purchasing responsibilities, partial and failed episode handling, corroboration and privacy limits"
+  update_trigger: "Changed responsibility, eligible social role or acceptance rules, different measured travel/site/channel and support duties, improved evidence or materially different coverage"
+data_sources:
+  - id: "unsd-cpc-social-event-companion"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 533–534 (97910 and 97990). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Actual social-event accompaniment function in 97910, distinct from adjacent matchmaking and other outside activities."
+  - id: "rentabff-event-scope"
+    type: "literature"
+    reference: "Rent a BFF, “Rent a Friend for a Wedding”, expected duration and strictly platonic paragraphs. https://www.rentabff.com/en/louer-un-ami-mariage"
+    used_for: "Actual offered social accompaniment, planned window and commercial designation limitation. No proof of a particular fulfilled booking."
+  - id: "rentabff-platform-terms"
+    type: "literature"
+    reference: "Rent a BFF, General Terms and Conditions, retained English rendering marked updated 28 November 2026, §§4 and 10. https://www.rentabff.com/cgv"
+    used_for: "Request/acceptance, distinct companion remuneration and booking fee, intermediary role. Nonbinding English rendering used as process evidence; no legal determination or measured amounts."
+  - id: "pay2party-companion-directory"
+    type: "literature"
+    reference: "Pay2Party, FAQ, social events, duration, expenses and reviews/direct arrangements paragraphs. https://pay2party.com/faq"
+    used_for: "Adult platonic duties and direct agreements, separately agreed travel and access, limits on platform evidence of completion."
+  - id: "rentafriend-travel"
+    type: "literature"
+    reference: "RentAFriend Support, “Is there a maximum distance a Friend can travel?” https://support.rentafriend.com/article/361-is-there-a-maximum-distance-a-friend-can-travel"
+    used_for: "Actual travel and expenses negotiated individually, no universal mode, distance or expense used."
+  - id: "rentafriend-hour"
+    type: "literature"
+    reference: "RentAFriend Support, “How much do Friends cost per hour?” https://support.rentafriend.com/article/319-how-much-do-friends-cost-per-hour"
+    used_for: "Companion fees can differ or be waived. Listing gives no proof of performance or measured resource use."
+  - id: "rentafriend-duration"
+    type: "literature"
+    reference: "RentAFriend Support, “What's the maximum time I can rent a Friend for?”, mutual agreement and documentation. https://support.rentafriend.com/article/362-whats-the-maximum-time-i-can-rent-a-friend-for"
+    used_for: "Agreed duration and minimum requirements are distinct from actual delivered and accepted elapsed time."
+  - id: "rentafriend-marketplace-terms"
+    type: "literature"
+    reference: "RentAFriend, Terms and Conditions, §7 marketplace and service limits. https://rentafriend.com/terms-and-conditions"
+    used_for: "Independently supports separation of platonic service from the marketplace, with no assumption of acceptance or activity prices."
+  - id: "itu-ict-service-model"
+    type: "method_factor"
+    reference: "ITU-T L.1410 (11/2024), §7.3.3.9, PDF p. 59, printed p. 47. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Physical scope and supported allocations of ICT layers and equipment; no per-booking rates."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279, corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivision and evidenced physical shares of genuinely joint operation, logistics and assets."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4bc9703404cbcd4df40c22760dd74c19862739ca32c116d0617f578fad1e632a"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8194"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8194
+          line: 61
+          column: 1
+        end:
+          offset: 11932
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified adult role and event permission, documented contracted compensation for companionship, expected window and attributed booking, travel, access and ancillary responsibilities |\n| starting_condition_role | Order or direct agreement enables the delivery and establishes responsibilities. Actual fulfilled company has an independent measured time and acceptance record. |\n| product_classification_scope | A compensated adult companion actually attends an agreed authorized adult client's social event in a strictly nonsexual role. |\n| recursive_input_rule | Follow verified provider and contracted supplies for devices, electricity, intermediary use, transport, companion-specific admission and related materials through attributable use and receiving service only once. |\n| upstream_dataset_requirement | Verify electricity source and meter/device coverage; actual platform stack responsibilities, covered transport mode/energy, supplier access scope and physical use, materials and geographic/time fit. |\n| disclosure | Record agreement, attendance acceptance, fees and payer/payee, closure, actual route and modes, scope and handling by every supplier, attribution, comparability and explicitly unresolved inputs. Public dataset disclosure uses non-identifying keys and aggregated information. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| set_eligible_presence_boundary | deliver_accompaniment, fulfilled_companion_hour, finalize_engagement | Separate the actual elapsed eligible attendance window from required outbound/return logistics and the closeout boundary. Obtain acceptance of specified intervals. Close the inventory only after required return and administrative or physical reset also end; follow independently stored residuals according to disclosed study scope. | unsd-cpc-social-event-companion, rentabff-event-scope, rentafriend-duration |\n| distinguish_intermediation | arrange_engagement, coordination_grid, booking_platform_service, coordination_device | Include only attributable provider coordination and actual supplied platform layer. Distinguish directory and matching fees, booking intermediary, independently remunerated companion and processor. Build one accounted ICT layer per real supplier boundary. | rentabff-platform-terms, pay2party-companion-directory, itu-ict-service-model |\n| bound_attributable_transport | provide_journey, rail_passenger_trip, road_passenger_trip, vehicle_petrol, vehicle_charge, provider_vehicle_share, road_fossil_co2 | Cover actual provider travel required for the engagement, including justified return, detours or repeated eligible legs. Split independently planned movements and attributable shared journeys. Include client-arranged travel for the companion only for the documented provided share. The client's otherwise independent travel and event logistics are outside the scope. | rentafriend-travel, pay2party-companion-directory, pef-physical-allocation |\n| separate_supplied_event_and_materials | deliver_accompaniment, companion_venue_admission, task_garment_share, task_garment_laundering, retired_coordination_device, discarded_task_garment | Include companion-specific admission actually supplied when needed and verified professional garment or related care within the modeled responsibility. Independently supplied services, catering or hospitality, and event production are outside unless a separate required companion supply can be documented and measured. Trace actual assets and residuals to the appropriate receiving party. | rentabff-event-scope, pay2party-companion-directory, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 149
+              line: 8
+              column: 1
+            end:
+              offset: 206
+              line: 8
+              column: 58
+          text: "# Nonsexual adult accompaniment at an agreed social event"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8194
+              line: 61
+              column: 1
+            end:
+              offset: 8215
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28818"
+      family: "allocation"
+      span:
+        start:
+          offset: 28818
+          line: 425
+          column: 1
+        end:
+          offset: 32678
+          line: 435
+          column: 1
+      markdown: "## 7. Allocation and Multifunctionality\n\n| rule_id | Applies to | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- |\n| assign_coordination_layers | arrange_engagement, coordination_grid, booking_platform_service, coordination_device | Subdivide dedicated sessions and use measured device/circuit use first. Where a common ICT or support resource serves several activities, allocate only its net remainder over all actual beneficiaries on a demonstrated physical driver, such as compatible active device time, transferred data or reserved processing where it predicts measured capacity or energy. Actual platform supplier scope takes priority over a separately estimated overlapping layer. | Actual activity, supply and usage records matched to physical measurements, active/idle coverage, intermediary scope, all-user denominator | rentabff-platform-terms, pay2party-companion-directory, itu-ict-service-model, pef-physical-allocation |\n| assign_shared_mobility | provide_journey, rail_passenger_trip, road_passenger_trip, vehicle_petrol, vehicle_charge, provider_vehicle_share, road_fossil_co2 | Subdivide actual physical legs and directly attributable detours, scheduled carrier modes and provider-operated vehicles first. For remaining multipurpose vehicle legs, allocate by supported purpose and seat occupancy or passenger-distance when the selected transport service is physically compatible. Include all beneficiaries of the common leg in the denominator. A private itinerary or a zero-companion-cause detour stays separate. An agreed allocation of the fare is evidence of payment responsibility only. | Actual route/activity, occupied and empty km, passenger counts, propulsion and verified trip purposes, all-use movements | rentafriend-travel, pay2party-companion-directory, pef-physical-allocation |\n| assign_shared_admission_and_care | companion_venue_admission, task_garment_share, task_garment_laundering | Use actual companion-specific procured admission and required garment or care first. Where components cannot be directly separated, use attributable use with units and scope that correspond to measured event admission service or garment capacity. Avoid assigning unrelated client and other entrant use or a whole event to the companion. | Utilized access or segregated permit, actual dress and use history, provider scope, shared-user and dry-weight records | rentabff-event-scope, pay2party-companion-directory, pef-physical-allocation |\n| assign_retried_or_failed_engagements | arrange_engagement, provide_journey, deliver_accompaniment, finalize_engagement, fulfilled_companion_hour | Keep actual failed bookings, denied entry, nonattendance, payment reversals and rearrangement physical activity in separate records. Account for verified actual retries of the same closed delivered engagement and routine co-serving overhead only where linked to it or to its supported comparable service cohort. Isolate unrelated failed episodes and never add their booked or billed hours to output. | Matched agreement/version, reversal, attendance, no-show, route and actual closure records with a physical link | rentabff-platform-terms, pay2party-companion-directory, pef-physical-allocation |\n| assign_actual_asset_life | coordination_device, provider_vehicle_share, task_garment_share, retired_coordination_device, discarded_task_garment | Use documented attributable equivalent use and positive whole-life use for the same physical asset and comparable wear. Components with different life or included in upstream supply require separate scope decisions. Apply the relevant asset fraction to separate verified actual retirement burden. | Asset identification, active duty, equivalent vehicle-km or actual compatible garment wear, full-life and maintenance records, actual custody | itu-ict-service-model, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 149
+              line: 8
+              column: 1
+            end:
+              offset: 206
+              line: 8
+              column: 58
+          text: "# Nonsexual adult accompaniment at an agreed social event"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28818
+              line: 425
+              column: 1
+            end:
+              offset: 28857
+              line: 425
+              column: 40
+          text: "## 7. Allocation and Multifunctionality"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_50075"
+      family: "validation"
+      span:
+        start:
+          offset: 50075
+          line: 478
+          column: 1
+        end:
+          offset: 52856
+          line: 488
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_actual_h_and_paid_scope | fulfilled_companion_hour, deliver_accompaniment, finalize_engagement | Verify the allowed in-person adult social role, direct remuneration terms and evidence of the verified accepted elapsed hours, with time offsets where needed. No platform booking, paid minimum, travel, cancellation or independent waiting becomes output. Keep partial/revised service and linked retry records. Inventory closes after both delivery and required logistics/reset have finished. | unsd-cpc-social-event-companion, rentabff-event-scope, rentabff-platform-terms, pay2party-companion-directory, rentafriend-hour, rentafriend-duration |\n| verify_disjoint_platform_and_devices | arrange_engagement, booking_platform_service, coordination_grid, coordination_device | Require the included physical service and device scopes, actual transactions and usage measures and matched all-user physical denominators. Independent purchaser, intermediary and companion payments cannot supply amounts or duplicate a service layer. | rentabff-platform-terms, pay2party-companion-directory, itu-ict-service-model, pef-physical-allocation |\n| verify_actual_journeys | provide_journey, rail_passenger_trip, road_passenger_trip, vehicle_petrol, vehicle_charge, provider_vehicle_share, road_fossil_co2 | Check modes, justified direction and repetition, actual distance/consumption, occupancy/purpose attribution and compatible upstream scopes. No booking distance, fee, assumed coincidence with attendance duration or reimbursed rate alone provides travel activity. Require independently characterized direct tailpipe flows if outside linked use-stage coverage. | rentafriend-travel, pay2party-companion-directory, pef-physical-allocation |\n| verify_actual_support_and_receiving | companion_venue_admission, task_garment_share, task_garment_laundering, retired_coordination_device, discarded_task_garment | Require used event access and compatible attributable supplier scope where applicable, actual service use and asset life, and true custody/receiving treatment for each separate residue. Separate continuing use, take-back, stored and discarded asset outcomes. | rentabff-event-scope, pay2party-companion-directory, itu-ict-service-model, pef-physical-allocation |\n| verify_comparable_results | results | Compare only compatible social roles, attended scope, event/access boundaries, provider travel, booking support, ancillary duties and method coverage. One hour is a common quantity basis. It cannot establish environmental equivalence across different events, logistics or duties. | unsd-cpc-social-event-companion, rentabff-event-scope, rentafriend-travel, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 149
+              line: 8
+              column: 1
+            end:
+              offset: 206
+              line: 8
+              column: 58
+          text: "# Nonsexual adult accompaniment at an agreed social event"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 50075
+              line: 478
+              column: 1
+            end:
+              offset: 50097
+              line: 478
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "set_eligible_presence_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_8194"
+      source_span:
+        start:
+          offset: 9684
+          line: 76
+          column: 1
+        end:
+          offset: 10201
+          line: 76
+          column: 518
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "distinguish_intermediation"
+      identity_kind: "explicit"
+      unit_id: "normative_8194"
+      source_span:
+        start:
+          offset: 10202
+          line: 77
+          column: 1
+        end:
+          offset: 10657
+          line: 77
+          column: 456
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "bound_attributable_transport"
+      identity_kind: "explicit"
+      unit_id: "normative_8194"
+      source_span:
+        start:
+          offset: 10658
+          line: 78
+          column: 1
+        end:
+          offset: 11269
+          line: 78
+          column: 612
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "separate_supplied_event_and_materials"
+      identity_kind: "explicit"
+      unit_id: "normative_8194"
+      source_span:
+        start:
+          offset: 11270
+          line: 79
+          column: 1
+        end:
+          offset: 11930
+          line: 79
+          column: 661
+    - pointer: "/allocation_rules/0"
+      rule_id: "assign_coordination_layers"
+      identity_kind: "explicit"
+      unit_id: "normative_28818"
+      source_span:
+        start:
+          offset: 28947
+          line: 429
+          column: 1
+        end:
+          offset: 29766
+          line: 429
+          column: 820
+    - pointer: "/allocation_rules/1"
+      rule_id: "assign_shared_mobility"
+      identity_kind: "explicit"
+      unit_id: "normative_28818"
+      source_span:
+        start:
+          offset: 29767
+          line: 430
+          column: 1
+        end:
+          offset: 30640
+          line: 430
+          column: 874
+    - pointer: "/allocation_rules/2"
+      rule_id: "assign_shared_admission_and_care"
+      identity_kind: "explicit"
+      unit_id: "normative_28818"
+      source_span:
+        start:
+          offset: 30641
+          line: 431
+          column: 1
+        end:
+          offset: 31289
+          line: 431
+          column: 649
+    - pointer: "/allocation_rules/3"
+      rule_id: "assign_retried_or_failed_engagements"
+      identity_kind: "explicit"
+      unit_id: "normative_28818"
+      source_span:
+        start:
+          offset: 31290
+          line: 432
+          column: 1
+        end:
+          offset: 32036
+          line: 432
+          column: 747
+    - pointer: "/allocation_rules/4"
+      rule_id: "assign_actual_asset_life"
+      identity_kind: "explicit"
+      unit_id: "normative_28818"
+      source_span:
+        start:
+          offset: 32037
+          line: 433
+          column: 1
+        end:
+          offset: 32676
+          line: 433
+          column: 640
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_actual_h_and_paid_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_50075"
+      source_span:
+        start:
+          offset: 50170
+          line: 482
+          column: 1
+        end:
+          offset: 50819
+          line: 482
+          column: 650
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_disjoint_platform_and_devices"
+      identity_kind: "explicit"
+      unit_id: "normative_50075"
+      source_span:
+        start:
+          offset: 50820
+          line: 483
+          column: 1
+        end:
+          offset: 51305
+          line: 483
+          column: 486
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_actual_journeys"
+      identity_kind: "explicit"
+      unit_id: "normative_50075"
+      source_span:
+        start:
+          offset: 51306
+          line: 484
+          column: 1
+        end:
+          offset: 51902
+          line: 484
+          column: 597
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_actual_support_and_receiving"
+      identity_kind: "explicit"
+      unit_id: "normative_50075"
+      source_span:
+        start:
+          offset: 51903
+          line: 485
+          column: 1
+        end:
+          offset: 52431
+          line: 485
+          column: 529
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparable_results"
+      identity_kind: "explicit"
+      unit_id: "normative_50075"
+      source_span:
+        start:
+          offset: 52432
+          line: 486
+          column: 1
+        end:
+          offset: 52854
+          line: 486
+          column: 423
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8194"
+      source_span:
+        start:
+          offset: 8194
+          line: 61
+          column: 1
+        end:
+          offset: 8215
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8194"
+      source_span:
+        start:
+          offset: 8243
+          line: 65
+          column: 1
+        end:
+          offset: 9611
+          line: 72
+          column: 292
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28818"
+      source_span:
+        start:
+          offset: 28818
+          line: 425
+          column: 1
+        end:
+          offset: 28857
+          line: 425
+          column: 40
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_50075"
+      source_span:
+        start:
+          offset: 50075
+          line: 478
+          column: 1
+        end:
+          offset: 50097
+          line: 478
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4bc9703404cbcd4df40c22760dd74c19862739ca32c116d0617f578fad1e632a"
+  generated_content_sha256: "sha256:1e06de581dfa5b97ba5611e60c0481dcecbd00879d152e51ec6227071e5cbe4a"

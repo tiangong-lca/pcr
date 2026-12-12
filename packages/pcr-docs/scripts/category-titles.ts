@@ -82,6 +82,9 @@ const zh: Readonly<Record<string,string>> = {
     "广播、电视和通信设备",
   "research-and-development-services": "研发服务",
   "recreational-cultural-and-sporting-services": "娱乐、文化和体育服务",
+  "other-services": "其他服务",
+  "domestic-services": "家庭服务",
+  "services-provided-by-extraterritorial-organizations-and-bodies": "域外组织和机构提供的服务",
   "special-purpose-machinery": "专用机械",
   "telecommunications-broadcasting-and-information-supply-services":
     "电信、广播和信息提供服务",

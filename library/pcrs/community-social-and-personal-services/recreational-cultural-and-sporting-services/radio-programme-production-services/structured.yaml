@@ -1,10 +1,1139 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96122"
-  title: "Radio programme production services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.radio-programme-production-services"
+  classification_refs: "CPC 3.0 96122, narrower"
+  covered_products: "Contracted editorial production of a prerecorded complete factual radio episode for a broadcaster"
+  excluded_products: "Standalone sound recording, post-production alone, radio originals produced without a contract for outright sale, live production, podcast-only production, transmission, distribution and listening"
+  representative_product: "One commissioned radio documentary episode combining recorded interviews, narration and selected actuality"
+  production_route: "Editorial development → interviews and narration → content assembly, mix and checks → first successful delivery and acceptance"
+  market_state: "Completed factual programme production service with confirmed first broadcaster handoff and contractual acceptance"
+functional_unit:
+  what: "Produce and initially deliver the complete commissioned prerecorded factual radio episode"
+  how_much: "One delivered and accepted editorial episode including its required documentation and deliverable files"
+  how_well: "Actual commissioning specification for editorial content, intelligibility, technical file format, duration, language and programme metadata"
+  how_long_or_cycle: "From commissioned programme-specific development through both first successful delivery and acceptance, including contributing re-recordings and revisions"
+  reference_flow_link: "accepted_radio_episode"
+system_boundary:
+  rules:
+    - rule_id: build_episode
+      applies_to: "foreground_system_boundary"
+      rule: "Include factual research, pre-interviews, sourcing and permissions, travel attributable to reporting, setup, interviews, actuality, narration and retakes. Include transcribing as used, selection, writing links, assembling and mixing, rights and editorial checks, technical checks, corrections and delivery activity."
+      source_ids:
+        - bbc-radio4-factual-2024
+        - baume-radio-workflow-2018
+        - bbc-radio-technical-2019
+    - rule_id: include_support
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable office, studio and remote-side support, occupied and standby electricity, required workspace heating/ventilation, equipment preparation and asset shares, crew/contributor travel required by production, actually used materials, e-waste and other flows. Screen physical releases and fuel by species and route. Identify directly provided client or broadcaster resources as well as billed work."
+      source_ids:
+        - baume-radio-workflow-2018
+        - doe-metering-2010
+        - ec-pef-allocation-2021
+    - rule_id: avoid_stage_overlap
+      applies_to: "foreground_system_boundary"
+      rule: "Trace the actor and version of each component. In-house capture carries its actual load. A separately delivered clip or studio booking may include an upstream inventory with a supported share; reconcile it against locally measured utilities, equipment, travel and editing to avoid duplication. Exclude licence price as a physical burden driver."
+      source_ids:
+        - unsd-cpc3-factual-radio
+        - ec-pef-allocation-2021
+    - rule_id: close_episode
+      applies_to: "foreground_system_boundary"
+      rule: "Record successful first handoff and actual acceptance separately. Include storage, file resend, review and support between dates regardless of order. Separate long-term archive after both endpoints, scheduling for transmission, station playout, network transmission, programme distribution and listener equipment."
+      source_ids:
+        - bbc-radio-technical-2019
+        - bbc-radio-energy-2020
+boundary_abstraction:
+  declared_starting_condition: "Identified commissioned factual episode and research or development applicable to the contracted production, with earlier materials and reusable infrastructure disclosed"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Prerecorded programme assembly and broadcaster delivery under contract, including attributable project support until acceptance and first successful delivery have both occurred"
+  recursive_input_rule: "Use a versioned supplier or source inventory for purchased recording, licensed audio and other inputs where supported. Internal interview, link and actuality recording enter as foreground operations once, with their contributors and variants linked to the episode."
+  upstream_dataset_requirement: "Match electricity, travel, room operation, consumables, reusable equipment, purchased production, external digital processing and actual treatment to route, period, units, supplier and site."
+  disclosure: "Distinguish commissioner, producer, location personnel, studio/remote provider and delivery actor scope. Declare what was commissioned, episode population, consent/rights scope, editing and technical criteria, missing data and endpoint dates."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed commissioned factual radio episode production service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "commissioning and episode IDs"
+    - "broadcaster and programme format"
+    - "principal running time and edit version"
+    - "language and deliverable file list"
+    - "interview and actuality capture and studio/remote route"
+    - "audio encoding and channels and sample rate and agreed technical acceptance criteria"
+    - "credits and rights or source register scope"
+    - "assigned sites and activity window"
+    - "contracted supplier boundaries"
+    - "first successful delivery and actual acceptance dates"
+reference_flows:
+  []
+measurement_rules:
+  - id: episode_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count unique qualifying episode IDs through cp_episode. Require proof of accepted version and first successful delivery. Retakes, rejected cuts and remedial transfers belonging to an accepted episode remain in its numerator."
+  - id: actual_power
+    applies_to: "office, studio, location and finishing meters"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Preserve source region, voltage, interval reading and circuit. Convert attributable kWh to MJ by multiplying by 3.6. Record charger input once and keep grid electricity, other supply and direct fuel distinct."
+  - id: duration_roles
+    applies_to: "shared rooms, recording and editing equipment"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use synchronized timestamps for occupied, active and idle device times, preserving declared location and actual activity. Agreed running time is a technical qualifier, not a measured load or allocation driver by default."
+  - id: digital_workload
+    applies_to: "commissioned transcript, storage and transfer"
+    required_property_ref:
+      name: "Workload-specific property"
+      uuid: ""
+    required_unit: "h, GB·h or GB"
+    rule: "Preserve service time, retained capacity-time and transferred data separately. These workload units do not supply provider energy intensity."
+process_map:
+  - id: develop_episode
+    name: "Research story and commission contributions"
+    inclusion: "required"
+    inclusion_condition: "Episode-specific editorial brief, research and planning"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: record_contributions
+    name: "Record interviews, actuality and presenter speech"
+    inclusion: "required"
+    inclusion_condition: "Actual field, controlled studio or remote recording plus retries"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: assemble_episode
+    name: "Edit, assemble, mix and verify the programme"
+    inclusion: "required"
+    inclusion_condition: "Actual transcription, editorial assembly and technical delivery preparation"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: handoff_episode
+    name: "Complete first delivery and acceptance"
+    inclusion: "required"
+    inclusion_condition: "Actual support and corrections until both events complete"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: develop_episode
+    label: "Research story and commission contributions"
+    inputs:
+      product:
+        - row_id: research_electricity
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Assign actual research workspace electricity and equipment loads to episode-specific planning hours and shared conditioned workspace. Reconcile the circuit against other stages."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: research_print_paper
+          role: "Uncoated office copy paper"
+          name: "Uncoated office copy paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If research logs, scripts or review transcripts were printed, record actual issued paper using traceable stock weight or grade-specific mass per sheet."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - baume-radio-workflow-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: record_contributions
+    label: "Record interviews, actuality and presenter speech"
+    inputs:
+      product:
+        - row_id: capture_electricity
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Measure the attributable studio or field recorder, room ventilation, monitoring and portable charger load, including retakes. Account for attributable remote-contributor load with supplier or device evidence, once."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: interview_train
+          role: "Passenger rail transport service"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Passenger-distance / person·km"
+          description: "If rail was used for field reporting or arranged contributor travel, match actual riders to trip segments and ticket records. Select an appropriate rail inventory for each attributable journey."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: interview_car
+          role: "Petrol passenger-car transport service"
+          name: "Petrol passenger-car transport service"
+          flow_type: "product"
+          property_unit: "Passenger-distance / person·km"
+          description: "If bought for this vehicle type, record actual passengers, shared legs, distances and return conditions. Use direct vehicle fuel, charging and vehicle share instead when that leg is producer-operated."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_trip
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: field_microphone
+          role: "Condenser microphone"
+          name: "Condenser microphone"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "For each deployed microphone, allocate its device inventory over comparable setup and capture time throughout its supported lifetime. Confirm any inclusion in a recording kit inventory."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: portable_recorder
+          role: "Portable digital audio recorder"
+          name: "Portable digital audio recorder"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Identify the actual recorder used for interviews or actuality. Allocate based on usage logs including relevant retakes, with other projects in its lifetime denominator."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: studio_interface
+          role: "USB digital audio interface"
+          name: "USB digital audio interface"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "If used for studio speech or remote contribution, link its supported lifetime share and reconcile all episodes taking a share of the physical asset."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: outsourced_radio_capture
+          role: "Contracted spoken-word studio recording session service"
+          name: "Contracted spoken-word studio recording session service"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "If a separate studio contributes a recording, verify actual hours and coverage of personnel, power and equipment. Link one supplier inventory for overlapping operations."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - baume-radio-workflow-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: assemble_episode
+    label: "Edit, assemble, mix and verify the programme"
+    inputs:
+      product:
+        - row_id: edit_electricity
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include local ingest, audition, transcription compute, waveform editing, mix and re-render electricity once. Verify supplier coverage of attributable work where external processing occurred."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: audio_edit_workstation
+          role: "Digital audio workstation computer"
+          name: "Digital audio workstation computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Reconcile serial-specific use across planning, recording, mixing and handoff. Match equipment manufacture, maintenance and retirement without duplicating embedded parts or disposal."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: archive_audio_excerpt
+          role: "Licensed archival radio interview excerpt"
+          name: "Licensed archival radio interview excerpt"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Identify programme, exact excerpt limits and source version if used. Match attributable production evidence and separate subsequent reuse."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - baume-radio-workflow-2018
+            ranges: []
+        - row_id: commissioned_transcription
+          role: "Purchased audio transcription service"
+          name: "Purchased audio transcription service"
+          flow_type: "product"
+          property_unit: "Service time / h"
+          description: "For externally transcribed source recordings, collect actual service workload and provider boundary. When automatic transcription is hosted, cover the compatible electricity and infrastructure portion once."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - baume-radio-workflow-2018
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_scripts
+          role: "Office copy paper waste"
+          name: "Office copy paper waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If generated, weigh discarded scripts and alignment transcripts by batch, identify reuse, recycling or real treatment, and reconcile issued stock."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_material
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      elementary:
+        []
+  - id: handoff_episode
+    label: "Complete first delivery and acceptance"
+    inputs:
+      product:
+        - row_id: handoff_electricity
+          role: "Alternating current"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Attribute actual local validation, buffering, upload and repeated delivery through both first success and acceptance. Reconcile overlap with editing or office circuits."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: programme_storage
+          role: "Hosted audio-file storage service"
+          name: "Hosted audio-file storage service"
+          flow_type: "product"
+          property_unit: "Capacity-time / GB·h"
+          description: "If external hosting is used, record actual service regions, required replicas, retained capacity and time until both first delivery and acceptance. Track only physical service present."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - bbc-radio-technical-2019
+            ranges: []
+        - row_id: programme_transfer
+          role: "Managed digital audio-file transfer service"
+          name: "Managed digital audio-file transfer service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Record separate actual managed first handoff and retry data. Specify the unit convention and reconcile whether hosted storage already covers that traffic."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery
+              source_ids:
+                - bbc-radio-technical-2019
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_radio_episode
+          role: "Completed commissioned factual radio episode production service"
+          name: "Completed commissioned factual radio episode production service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Verify the complete contracted file package and unique programme episode ID through both recorded delivery and acceptance."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_episode
+              source_ids:
+                - bbc-radio4-factual-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_episode
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign usable and rejected work first to the originating episode, report or session. For reused interviews or series research, attribute a single pooled amount across benefiting episodes and independent outputs using recorded interview/assembly effort or verified other physical relationship. Check the evidence for the chosen driver and report cancelled and unassigned loads."
+    source_ids:
+      - baume-radio-workflow-2018
+      - ec-pef-allocation-2021
+  - rule_id: partition_digital_and_room
+    applies_to: "foreground_burden_allocation"
+    rule: "Partition independently metered or traceable actor and stage activity first. Use measured device-mode power times actual time for mixed loads, and conditioned area-time only for demonstrably comparable room demand. Reconcile standby and other users against the whole period. For hosted services partition capacity-time or measured allocated computation, and resolve any overlap with network or local equipment."
+    source_ids:
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+  - rule_id: asset_conservation
+    applies_to: "foreground_burden_allocation"
+    rule: "Allocate matching physical production, maintenance and actual retirement inventory using the same supported lifetime activity driver for numerator and denominator. Include non-episode uses and previously assigned and remaining shares, identifying uncertainty explicitly. Link the overlapping equipment portion once whether owned, hired or supplied with an outside service."
+    source_ids:
+      - ec-pef-allocation-2021
+  - rule_id: output_and_ongoing_use
+    applies_to: "foreground_burden_allocation"
+    rule: "The commissioned principal edition, sound versions and first-delivery documentation together represent one episode. Independently commissioned re-editing or independently marketed originals are separate scopes. Audio rights, prices and later impressions do not determine allocation. Carry inherited episode operations once by identity."
+    source_ids:
+      - unsd-cpc3-factual-radio
+      - bbc-radio-technical-2019
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_episode
+      process_id: "handoff_episode"
+      flow_role: "reference service count"
+      record_type: "commissioned episode, programme file list and acceptance log"
+      raw_fields: "unique series/episode and version, approved criteria, principal duration, contributors, pending/cancelled flag, first delivery and acceptance timestamps"
+      collection_method: "Join commissioner brief, published production log and dated positive evidence of receipt and editorial/technical acceptance. Reconcile changes by ID and retain the later cutoff."
+      unit: "item"
+      frequency: "each commissioning, version and acceptance"
+      temporal_coverage: "full episode activity through both events"
+      site_scope: "broadcaster and actual producer/supplier boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "signed or logged acceptance, delivered file checksum or verified manifest"
+    - protocol_id: cp_power
+      process_id: "record_contributions"
+      flow_role: "electricity and controlled workspace loads"
+      record_type: "interval energy and device-state ledgers"
+      raw_fields: "meter and parent, interval and time reference, kWh, circuit, voltage and supply, device power, active/idle time, occupied area, battery charge source"
+      collection_method: "Measure studio/office/IT circuits and supporting services. Record field charger draw at its source. When submetering is infeasible use validated state power and time, then reconcile disjoint assignments and standby against parent meters."
+      unit: "kWh, kW, h, m²·h"
+      frequency: "each interval and activity"
+      temporal_coverage: "all stages and complete shared-meter intervals, including waiting and retakes before closure"
+      site_scope: "local facilities, field charging and actual remote end"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter map, billing, calibrated measurement, stage and room timetable"
+    - protocol_id: cp_trip
+      process_id: "record_contributions"
+      flow_role: "field reporting and contributor travel"
+      record_type: "tickets, travel and asset ledger"
+      raw_fields: "actor, segment ID, purpose, passenger mode and numbers, distance, observed occupancy, provider or fuel coverage, allocation and returns"
+      collection_method: "Identify actual journeys from production log and booking receipts. Record client-paid travel if caused by the commission. Distinguish bought transport, producer-operated vehicle and shared legs not solely for this project."
+      unit: "km, person·km or verified vehicle unit"
+      frequency: "each ordered or observed leg"
+      temporal_coverage: "development, capture and remedial activities"
+      site_scope: "interview, scout and contributor routes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "ticket, journey statement, route and occupancy proof"
+    - protocol_id: cp_asset
+      process_id: "record_contributions"
+      flow_role: "reusable apparatus and fit-out"
+      record_type: "serial-level activity and retirement records"
+      raw_fields: "model/serial, sites, stage-use or conditioned area-time, supported life activity, predicted and actual usage, other users, maintenance and retirement boundary"
+      collection_method: "Link actual asset inventory, log allocation across all projects, and account for owned, hired or supplier-provided devices in one asset ledger. Reconcile retirement with asset or waste inventory."
+      unit: "item, h, m²·h"
+      frequency: "each use, service and retirement event"
+      temporal_coverage: "actual lifetime or supported forecast reconciled to usage"
+      site_scope: "office, field, studio, edit suite, remote end"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset register, operator/session logs, documented lifetime and treatment"
+    - protocol_id: cp_supplier
+      process_id: "assemble_episode"
+      flow_role: "purchased sessions, transcripts and existing audio"
+      record_type: "contract, source inventory and attribution record"
+      raw_fields: "supplier/actor, work package and component ID, source and rights, scope, work and file version, declared equipment/power/travel, actual workload, overlap"
+      collection_method: "Verify supply and original content provenance. Link either the compatible supplier inventory or its demonstrated activity inputs. Match time and boundary to producer-specific work and record documented unresolved component shares."
+      unit: "h, item or verified workload unit"
+      frequency: "each purchase and changed source"
+      temporal_coverage: "all contracted work that contributes to episode"
+      site_scope: "studios, media suppliers and remote workloads"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "invoice/scope, source manifest, component evidence and service-level inventory"
+    - protocol_id: cp_material
+      process_id: "develop_episode"
+      flow_role: "paper and other specific physical flows"
+      record_type: "stock and treatment records"
+      raw_fields: "batch and grade, issued, returned, reused and discarded quantities, mass basis, treatment actor and destination"
+      collection_method: "Match actual ordered/issued paper and other materials to episode or physical driver. Weigh or use confirmed grade mass and reconcile actual site stock, suppliers and treatment."
+      unit: "kg or exchange-specific physical unit"
+      frequency: "each issue, return and discard"
+      temporal_coverage: "editing/production and allocated treatment"
+      site_scope: "occupied facilities and actual treatment destination"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "change in stock, scales or supplier evidence, treatment documents"
+    - protocol_id: cp_delivery
+      process_id: "handoff_episode"
+      flow_role: "attributable digital custody and first transfer"
+      record_type: "provider workload and delivered file history"
+      raw_fields: "actual agreed file ID and bytes, upload and resend events, storage intervals, copies, delivery and acceptance time, provider boundary"
+      collection_method: "Use measured file/workload and retention logs. Check network and storage supplier divisions against local IT. Retain retries and revisions until both milestones, then separate continuing archive."
+      unit: "GB or GB·h"
+      frequency: "each handoff, retry and custody interval"
+      temporal_coverage: "creation-file operations through later endpoint"
+      site_scope: "local workstation, provider storage and transfer network"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "file/checksum list, service log, digital delivery and acceptance record"
+  calculation_rules:
+    - id: normalize_episode
+      applies_to: "all inventory rows"
+      rule: "Sum attributable exchange quantities for matched complete production cycles and divide by N, the distinct count of delivered and accepted episodes in that same comparable study group. N must be positive. A single qualifying episode gives N = 1. Assign all failed takes and revisions to their commissioning ID. Separately disclose stand-alone incomplete productions and allocate a shared unsuccessful-work pool only on a documented physical basis."
+      inputs:
+        - cp_episode
+        - "matched resource and attribution ledger"
+      output: "exchange quantity per reference flow"
+      source_ids:
+        - ec-pef-allocation-2021
+    - id: attribute_power
+      applies_to: "research_electricity, capture_electricity, edit_electricity, handoff_electricity"
+      rule: "Segment by timestamps and stage. Subtract disjoint measured child loads from each parent interval. Allocate the residual using verified measured load, runtime weighted by measured state power or a comparable conditioned-space driver. Reconcile all uses and standby before normalizing. Sum attributable kWh × 3.6 MJ/kWh and apply normalize_episode."
+      inputs:
+        - cp_power
+        - "stage and meter reconciliation"
+      output: "stage MJ per reference flow"
+      source_ids:
+        - doe-metering-2010
+        - ec-pef-allocation-2021
+        - nist-si-energy
+    - id: allocate_device_life
+      applies_to: "field_microphone, portable_recorder, studio_interface, audio_edit_workstation"
+      rule: "Multiply represented physical asset count, mass or matching inventory by episode-attributable activity divided by estimated or measured whole-lifetime productive activity in the same unit. Include all services and uses. Record already assigned, remaining and unresolved portions whose sum equals one. Review replacements or early retirement and estimate sensitivity before normalize_episode."
+      inputs:
+        - cp_asset
+        - "matching asset and supplier coverage"
+      output: "physical asset equivalents per reference flow"
+      source_ids:
+        - ec-pef-allocation-2021
+    - id: resolve_travel
+      applies_to: "interview_train, interview_car"
+      rule: "Add each attributable leg distance multiplied by eligible actual passengers where using bought passenger travel. Distinguish supplier transport inventory from fuel/charging and vehicle production in producer-operated legs, with physical shares across joint uses. Reconcile actual travel IDs before normalize_episode."
+      inputs:
+        - cp_trip
+        - "matching vehicle/transport inventory"
+      output: "attributable passenger-distance or vehicle resource per reference flow"
+      source_ids:
+        - ec-pef-allocation-2021
+    - id: measure_delivery_workload
+      applies_to: "programme_storage, programme_transfer"
+      rule: "Integrate allocated retained capacity across actual custody hours and independently sum verified transfer bytes including retries. Declare decimal or binary convention. Use matching hosting and transport inventory boundaries once and apply normalize_episode to each workload separately."
+      inputs:
+        - cp_delivery
+        - cp_episode
+        - "supplier coverage"
+      output: "GB·h or GB per reference flow"
+      source_ids:
+        - bbc-radio-technical-2019
+        - ec-pef-allocation-2021
+  data_quality_requirements:
+    - id: dq_episodes
+      applies_to: "Reference and stage boundaries"
+      requirement: "Reconcile lease/session activity, source versions, episode IDs, actual handoff and acceptance. Keep revisions, story leads dropped and stage allocations in the producer ledger."
+      evidence: "accepted programme manifest, commissioning brief, stage and version log"
+    - id: dq_meter_routes
+      applies_to: "Utilities and journeys"
+      requirement: "Validate circuit, intervals, use-state power, series shares and travel legs. Distinguish activity absence from unavailable records. Declare geographic and technology relevance."
+      evidence: "meter and supplier details, travel bookings, load-state check, residual reconciliation"
+    - id: dq_assets
+      applies_to: "Assets and suppliers"
+      requirement: "Match asset configuration, service scope, represented quantities, replacement, remaining shares and retirement. Sensitize materially forecast lifetime values."
+      evidence: "inventory source, actual device registers, user and retirement evidence"
+    - id: dq_handoff
+      applies_to: "Programme files and external providers"
+      requirement: "Use the actual commissioned technical and editorial criteria. Check file metadata and intelligibility under actual delivery requirements, log all retries and justify supplier coverage."
+      evidence: "technical review, programme and component manifest, receipt proof"
+validation_rules:
+  - rule_id: validate_eligible
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require pre-existing commissioning and factual programme-level assembly. Reject recording-only, own-account asset for outright sale, podcast-only and downstream broadcasting records for this reference."
+    source_ids:
+      - unsd-cpc3-factual-radio
+      - bbc-radio4-factual-2024
+  - rule_id: validate_completion
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject zero or duplicated accepted episode counts, unmatched files or dates, missed retakes and runtime/listener metric denominators. Check actual completion of first delivery and acceptance."
+    source_ids:
+      - bbc-radio-technical-2019
+  - rule_id: validate_attribution
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject unbalanced meter residuals, duplicate trips and supplier components, unsupported lifetime ratios and incompatible units. Require one physical identity and compatible units for each deployed row."
+    source_ids:
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+  - rule_id: validate_unknown
+    applies_to: "foreground_dataset_conformance"
+    rule: "Mark incomplete where material records, supplier scope, comparability evidence or allocation remain unresolved. Direct emissions, fuel and waste need evidence when active. Negative results require demonstrated correction or valid modelling basis."
+    source_ids:
+      - ec-pef-allocation-2021
+published_dataset_profile:
+  dataset_role: "Unit-process inventory for one commissioned prerecorded factual radio episode production service"
+  downstream_use: "Link once into a broadcaster, programme or listening study using documented overlap boundaries"
+  allowed_use: "Compare similar factual radio formats with aligned creative, capture, audience-independent deliverable and acceptance scope"
+  excluded_use: "Model broadcasting distribution/listening, original property rights sale, recording-only, live or podcast-only work"
+  required_metadata: "Reference qualifiers, actor/stage responsibility, episode identification and completion window, route and declared foreground collection provenance"
+  required_quality_disclosure: "Measured and estimated shares, data gaps, retake/stopped job handling, asset life sensitivity and supplier coverage"
+  update_trigger: "Revised brief or episode format, remote/capture method, supplier, device profile, production locations or agreed delivery interface"
+data_sources:
+  - id: "unsd-cpc3-factual-radio"
+    type: "official_guidance"
+    reference: "UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 521–522, 96111–96113 and 96122–96123. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Recorded programme scope, overlapping recording activities and the commissioned/original boundary"
+  - id: "falling-tree-radio"
+    type: "literature"
+    reference: "Falling Tree Productions, Listen/Recent and Series. https://www.fallingtree.co.uk/"
+    used_for: "Actual factual radio production, including Into the Ether on BBC Radio 4"
+  - id: "bbc-radio4-factual-2024"
+    type: "official_guidance"
+    reference: "BBC Radio 4 Factual Commissioning Brief, Spring 2024, Sections B and D, PDF pp. 5–6 and 26. https://downloads.bbc.co.uk/radio/commissioning/R4_Factual_Commissioning_Brief_-_spring_2024_updatedv1.pdf"
+    used_for: "Fact-based broadcast commissioning and independent producer participation, with actual episode-specific brief required"
+  - id: "baume-radio-workflow-2018"
+    type: "literature"
+    reference: "Chris Baume, Semantic Audio Tools for Radio Production (2018), §§3.2.3.1–3.2.3.3, The Report. https://chrisbaume.github.io/thesis/"
+    used_for: "Observed documentary research, interview, presenter, edit, assembly and studio responsibilities. No resource quantities prescribed."
+  - id: "bbc-radio-technical-2019"
+    type: "official_guidance"
+    reference: "BBC Radio Technical Specification v1.5 draft, 28 July 2019, PDF pp. 2 and 5–6, Summary of Requirements and §3.1 File Format. https://downloads.bbc.co.uk/radio/commissioning/TechnicalSpecificationRadio.pdf"
+    used_for: "Historical examples of broadcaster acceptance fields and commissioned file handoff, not universal settings"
+  - id: "bbc-radio-energy-2020"
+    type: "literature"
+    reference: "Fletcher and Chandaria, The Energy Footprint of BBC Radio Services, BBC R&D WHP393 (2020), §1.3 Scope, printed p. 3 (PDF p. 10). https://downloads.bbc.co.uk/rd/pubs/whp/whp-pdf-files/WHP393.pdf"
+    used_for: "Distinct downstream preparation, distribution and listening study excludes content production. No numerical reuse."
+  - id: "doe-metering-2010"
+    type: "official_guidance"
+    reference: "US DOE FEMP, Operations & Maintenance Best Practices Guide, release 3.0 (2010), Chapter 8 §§8.4.5, 8.5.1 and 8.8. https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf"
+    used_for: "Parent and circuit meter hierarchy, end-use and resource metering, and planning"
+  - id: "ec-pef-allocation-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279 Annex I, §§3.2.1, 4.4.4 and 4.5, corrected PDF pp. 32, 59 and 87. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Service functional unit, capital relevance and subdivision/physical allocation hierarchy. No radio-specific defaults."
+  - id: "nist-si-energy"
+    type: "standard"
+    reference: "NIST SP 811, Appendix B.9, Energy (includes Work). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+    used_for: "Exact conversion from kWh to MJ"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:9161f2c8970f75111fecf2ac9e1c4aa2170b91c2246d1768e8940c172001b66f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6244"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6244
+          line: 58
+          column: 1
+        end:
+          offset: 9528
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified commissioned factual episode and research or development applicable to the contracted production, with earlier materials and reusable infrastructure disclosed |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Prerecorded programme assembly and broadcaster delivery under contract, including attributable project support until acceptance and first successful delivery have both occurred |\n| recursive_input_rule | Use a versioned supplier or source inventory for purchased recording, licensed audio and other inputs where supported. Internal interview, link and actuality recording enter as foreground operations once, with their contributors and variants linked to the episode. |\n| upstream_dataset_requirement | Match electricity, travel, room operation, consumables, reusable equipment, purchased production, external digital processing and actual treatment to route, period, units, supplier and site. |\n| disclosure | Distinguish commissioner, producer, location personnel, studio/remote provider and delivery actor scope. Declare what was commissioned, episode population, consent/rights scope, editing and technical criteria, missing data and endpoint dates. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `build_episode` | Eligible commissioned episode | Include factual research, pre-interviews, sourcing and permissions, travel attributable to reporting, setup, interviews, actuality, narration and retakes. Include transcribing as used, selection, writing links, assembling and mixing, rights and editorial checks, technical checks, corrections and delivery activity. | bbc-radio4-factual-2024, baume-radio-workflow-2018, bbc-radio-technical-2019 |\n| `include_support` | Real activities and resources | Include attributable office, studio and remote-side support, occupied and standby electricity, required workspace heating/ventilation, equipment preparation and asset shares, crew/contributor travel required by production, actually used materials, e-waste and other flows. Screen physical releases and fuel by species and route. Identify directly provided client or broadcaster resources as well as billed work. | baume-radio-workflow-2018, doe-metering-2010, ec-pef-allocation-2021 |\n| `avoid_stage_overlap` | A source clip, supplier or agency partly overlaps programme work | Trace the actor and version of each component. In-house capture carries its actual load. A separately delivered clip or studio booking may include an upstream inventory with a supported share; reconcile it against locally measured utilities, equipment, travel and editing to avoid duplication. Exclude licence price as a physical burden driver. | unsd-cpc3-factual-radio, ec-pef-allocation-2021 |\n| `close_episode` | Delivery and acceptance | Record successful first handoff and actual acceptance separately. Include storage, file resend, review and support between dates regardless of order. Separate long-term archive after both endpoints, scheduling for transmission, station playout, network transmission, programme distribution and listener equipment. | bbc-radio-technical-2019, bbc-radio-energy-2020 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 259
+              line: 8
+              column: 62
+          text: "# Commissioned prerecorded factual radio programme production"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6244
+              line: 58
+              column: 1
+            end:
+              offset: 6265
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23265"
+      family: "allocation"
+      span:
+        start:
+          offset: 23265
+          line: 393
+          column: 1
+        end:
+          offset: 25427
+          line: 402
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_episode` | Research, field trip or recording supplies more than one episode | Assign usable and rejected work first to the originating episode, report or session. For reused interviews or series research, attribute a single pooled amount across benefiting episodes and independent outputs using recorded interview/assembly effort or verified other physical relationship. Check the evidence for the chosen driver and report cancelled and unassigned loads. | baume-radio-workflow-2018, ec-pef-allocation-2021 |\n| `partition_digital_and_room` | A studio, workstation, storage space or purchased package serves several stages or producers | Partition independently metered or traceable actor and stage activity first. Use measured device-mode power times actual time for mixed loads, and conditioned area-time only for demonstrably comparable room demand. Reconcile standby and other users against the whole period. For hosted services partition capacity-time or measured allocated computation, and resolve any overlap with network or local equipment. | doe-metering-2010, ec-pef-allocation-2021 |\n| `asset_conservation` | Shared capture, editing or facility hardware | Allocate matching physical production, maintenance and actual retirement inventory using the same supported lifetime activity driver for numerator and denominator. Include non-episode uses and previously assigned and remaining shares, identifying uncertainty explicitly. Link the overlapping equipment portion once whether owned, hired or supplied with an outside service. | ec-pef-allocation-2021 |\n| `output_and_ongoing_use` | Different required formats or later exploitation | The commissioned principal edition, sound versions and first-delivery documentation together represent one episode. Independently commissioned re-editing or independently marketed originals are separate scopes. Audio rights, prices and later impressions do not determine allocation. Carry inherited episode operations once by identity. | unsd-cpc3-factual-radio, bbc-radio-technical-2019 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 259
+              line: 8
+              column: 62
+          text: "# Commissioned prerecorded factual radio programme production"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23265
+              line: 393
+              column: 1
+            end:
+              offset: 23305
+              line: 393
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35222"
+      family: "validation"
+      span:
+        start:
+          offset: 35222
+          line: 435
+          column: 1
+        end:
+          offset: 36520
+          line: 444
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible` | Scope of commissioned product | Require pre-existing commissioning and factual programme-level assembly. Reject recording-only, own-account asset for outright sale, podcast-only and downstream broadcasting records for this reference. | unsd-cpc3-factual-radio, bbc-radio4-factual-2024 |\n| `validate_completion` | Quantitative reference | Reject zero or duplicated accepted episode counts, unmatched files or dates, missed retakes and runtime/listener metric denominators. Check actual completion of first delivery and acceptance. | bbc-radio-technical-2019 |\n| `validate_attribution` | Inventory consistency | Reject unbalanced meter residuals, duplicate trips and supplier components, unsupported lifetime ratios and incompatible units. Require one physical identity and compatible units for each deployed row. | doe-metering-2010, ec-pef-allocation-2021 |\n| `validate_unknown` | Complete result claim | Mark incomplete where material records, supplier scope, comparability evidence or allocation remain unresolved. Direct emissions, fuel and waste need evidence when active. Negative results require demonstrated correction or valid modelling basis. | ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 198
+              line: 8
+              column: 1
+            end:
+              offset: 259
+              line: 8
+              column: 62
+          text: "# Commissioned prerecorded factual radio programme production"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35222
+              line: 435
+              column: 1
+            end:
+              offset: 35244
+              line: 435
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "build_episode"
+      identity_kind: "explicit"
+      unit_id: "normative_6244"
+      source_span:
+        start:
+          offset: 7637
+          line: 73
+          column: 1
+        end:
+          offset: 8085
+          line: 73
+          column: 449
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "include_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6244"
+      source_span:
+        start:
+          offset: 8086
+          line: 74
+          column: 1
+        end:
+          offset: 8624
+          line: 74
+          column: 539
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "avoid_stage_overlap"
+      identity_kind: "explicit"
+      unit_id: "normative_6244"
+      source_span:
+        start:
+          offset: 8625
+          line: 75
+          column: 1
+        end:
+          offset: 9114
+          line: 75
+          column: 490
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "close_episode"
+      identity_kind: "explicit"
+      unit_id: "normative_6244"
+      source_span:
+        start:
+          offset: 9115
+          line: 76
+          column: 1
+        end:
+          offset: 9526
+          line: 76
+          column: 412
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_episode"
+      identity_kind: "explicit"
+      unit_id: "normative_23265"
+      source_span:
+        start:
+          offset: 23377
+          line: 397
+          column: 1
+        end:
+          offset: 23898
+          line: 397
+          column: 522
+    - pointer: "/allocation_rules/1"
+      rule_id: "partition_digital_and_room"
+      identity_kind: "explicit"
+      unit_id: "normative_23265"
+      source_span:
+        start:
+          offset: 23899
+          line: 398
+          column: 1
+        end:
+          offset: 24483
+          line: 398
+          column: 585
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_conservation"
+      identity_kind: "explicit"
+      unit_id: "normative_23265"
+      source_span:
+        start:
+          offset: 24484
+          line: 399
+          column: 1
+        end:
+          offset: 24955
+          line: 399
+          column: 472
+    - pointer: "/allocation_rules/3"
+      rule_id: "output_and_ongoing_use"
+      identity_kind: "explicit"
+      unit_id: "normative_23265"
+      source_span:
+        start:
+          offset: 24956
+          line: 400
+          column: 1
+        end:
+          offset: 25425
+          line: 400
+          column: 470
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_eligible"
+      identity_kind: "explicit"
+      unit_id: "normative_35222"
+      source_span:
+        start:
+          offset: 35316
+          line: 439
+          column: 1
+        end:
+          offset: 35626
+          line: 439
+          column: 311
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_35222"
+      source_span:
+        start:
+          offset: 35627
+          line: 440
+          column: 1
+        end:
+          offset: 35898
+          line: 440
+          column: 272
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_35222"
+      source_span:
+        start:
+          offset: 35899
+          line: 441
+          column: 1
+        end:
+          offset: 36197
+          line: 441
+          column: 299
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_unknown"
+      identity_kind: "explicit"
+      unit_id: "normative_35222"
+      source_span:
+        start:
+          offset: 36198
+          line: 442
+          column: 1
+        end:
+          offset: 36518
+          line: 442
+          column: 321
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6244"
+      source_span:
+        start:
+          offset: 6244
+          line: 58
+          column: 1
+        end:
+          offset: 6265
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6244"
+      source_span:
+        start:
+          offset: 6293
+          line: 62
+          column: 1
+        end:
+          offset: 7565
+          line: 69
+          column: 260
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23265"
+      source_span:
+        start:
+          offset: 23265
+          line: 393
+          column: 1
+        end:
+          offset: 23305
+          line: 393
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35222"
+      source_span:
+        start:
+          offset: 35222
+          line: 435
+          column: 1
+        end:
+          offset: 35244
+          line: 435
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:9161f2c8970f75111fecf2ac9e1c4aa2170b91c2246d1768e8940c172001b66f"
+  generated_content_sha256: "sha256:efae46b37279d1c9c98f9dfa59b93e935e2c12fa5567a3f68f99b656ea56b9e0"

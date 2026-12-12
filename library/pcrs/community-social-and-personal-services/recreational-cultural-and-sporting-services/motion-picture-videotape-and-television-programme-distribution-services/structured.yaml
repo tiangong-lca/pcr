@@ -1,10 +1,878 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96140"
-  title: "Motion picture, videotape and television programme distribution services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.motion-picture-videotape-and-television-programme-distribution-services"
+  classification_refs: "CPC 3.0 96140, narrower. Distributor-to-exhibitor digital theatrical licensing and fulfilment."
+  covered_products: "One distributor booking for one existing encrypted title composition at one cinema site and declared performance window, fulfilled by electronic DCP transfer and compatible KDM."
+  excluded_products: "Pure IP or catalogue-right acquisition; projection and ticket sales; broadcast or online streaming; physical media and satellite; new master preparation; independent marketing."
+  representative_product: "A repertory feature booked for one exhibitor site with matched title version, effective exhibition terms, verified DCP and valid KDM schedule."
+  production_route: "Verify booking and rights → select existing DCP and confirm playback targets → dispatch package and matching KDM → confirm receipt, readiness and resolve activation defects."
+  market_state: "Licensee has accepted a usable package and scoped permission for the agreed cinema slot, with documented distributor fulfilment."
+functional_unit:
+  what: "Effective theatrical exhibition booking with electronically fulfilled DCP and time- and device-bounded KDM in the documented scope."
+  how_much: "One completed distribution booking identified by its order and the specified title, composition, cinema site and contracted booking window. Record authorised screenings and target devices separately."
+  how_well: "Confirm title/version/language, booking territory and time, all package assets required by the composition, and compatible KDM with correct device identity, composition and validity window. Verify exhibitor acknowledgement or equivalent evidenced receipt and readiness for that window. If the key window is in the future, verify its effective coverage and the receiving device record. Do not infer a public screening."
+  how_long_or_cycle: "Firm booking receipt to the later of effective authorization and accepted usable handover, including actual distributor remediation and replacements within the fulfilment gate. Capture distributor-side retention incurred through that gate. Define any separate after-handover service explicitly."
+  reference_flow_link: "accepted_film_booking"
+system_boundary:
+  rules:
+    - rule_id: booking_and_authority
+      applies_to: "distributor office and package"
+      rule: "Include checking bookability and capacity under distributor authority, preparing booking instructions and validating the existing composition and target metadata. Decline or segregate out-of-scope bookings. Pre-existing film, rights acquisitions, source mastering and publicity remain outside this incremental service."
+      source_ids:
+        - unsd-96140
+        - park-terms
+        - park-case
+    - rule_id: handoff_and_screening
+      applies_to: "content and key delivery"
+      rule: "Include use of existing package, staging and storage, provider network transfer, actual KDM requests, fixes, receipt/asset integrity and scope check, and any technical validation performed for distributor handover. Consumer showings, scheduling for projection, auditorium and downstream receiver storage/playback are cinema-operation activities. Use the rights and package handover record to establish the distributed service."
+      source_ids:
+        - park-terms
+        - uniquex-delivery
+        - dci-spec
+        - unsd-96140
+    - rule_id: site_provider_cut
+      applies_to: "equipment and service boundary"
+      rule: "Include attributable offices, secure delivery or key services and supporting equipment lifecycle when actually employed. Separate or replace inventoried power, storage and network components that a compatible bundled provider dataset already includes. Track scope-limited or estimated activity and actual electronic waste treatment."
+      source_ids:
+        - park-case
+        - itu-ict
+boundary_abstraction:
+  declared_starting_condition: "Distributor has authority to book the title and an existing encrypted DCP for the relevant composition."
+  starting_condition_role: "Identifies rights and custody at entry; producing the original film, mastering the package and acquiring upstream copyright are separate inputs outside the incremental operation."
+  product_classification_scope: "Licensed distributor-to-exhibitor digital delivery and secure timed access for one existing theatrical booking."
+  recursive_input_rule: "Record corrupt/late package transfers, replacement keys and receiver configuration changes against the original order; separately identify new contracted bookings."
+  upstream_dataset_requirement: "Link actual electricity, secure delivery/storage provider and covered endpoint and equipment stages with appropriate places, times, units and waste destination."
+  disclosure: "Describe the distribution handover endpoint, included preflight, rights and device scope, preparation excluded, secure network and retention boundaries, shared loads and failures."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fulfilled electronic theatrical film distribution booking"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Distributor and exhibitor site"
+    - "title and composition IDs"
+    - "territory and window with time zone"
+    - "authorised performances and target devices"
+    - "DCP and key receipt and readiness evidence"
+    - "provider and transport route and storage boundary"
+    - "retries and final closure"
+    - "electricity and asset coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: booking_quantity
+    applies_to: "completed distribution"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one matching and accepted booking once. Copies, KDM renewals, retransmissions or changed device within the same contract are activities. Split additional sites or independent windows only when distinct contracted entitlements and activity boundaries can be verified."
+  - id: transport_and_storage
+    applies_to: "volume and capacity over time"
+    required_property_ref:
+      name: "Data volume and capacity time"
+      uuid: ""
+    required_unit: "GB; GB·h"
+    rule: "Convert actual bytes to decimal GB by dividing by 1,000,000,000. Measure unique transmission at a declared boundary per path including retries. For a shared multicast/cache path use the real shared traffic once and observe last-mile traffic separately; allocated bytes cannot exceed the actual measured pool. Storage uses occupied GB multiplied by actual hours, with real replicas and cutoff identified."
+  - id: key_time_and_energy
+    applies_to: "activation and metered facilities"
+    required_property_ref:
+      name: "Time and energy"
+      uuid: ""
+    required_unit: "h; kWh"
+    rule: "Record licence and KDM timestamps with time zone and verify the device and composition match. Use actual task/site electricity in kWh, or matched W × h divided by 1,000. Booked screen hours or GB used for physical attribution only with a measured relation."
+process_map:
+  - id: book
+    name: "Exhibition booking and package assignment"
+    inclusion: "required"
+    inclusion_condition: "Confirm grant, version and site/window before dispatch."
+    role: "rights and material custody"
+    quantitative_reference: "per reference flow"
+  - id: dispatch
+    name: "Electronic package and timed key fulfilment"
+    inclusion: "required"
+    inclusion_condition: "Trace package and key independently and verify receiving readiness."
+    role: "distribution output"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Digital infrastructure and equipment treatment"
+    inclusion: "required"
+    inclusion_condition: "Include actual local and contracted stages with matched boundaries."
+    role: "enabling systems"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: book
+    label: "Exhibition booking and package assignment"
+    inputs:
+      product:
+        - row_id: existing_encrypted_dcp
+          role: "Existing encrypted digital cinema package in distributor custody"
+          name: "Existing encrypted digital cinema package in distributor custody"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the assigned title/composition and required assets of the existing package. Do not assign original production or mastering as a new input."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_booking_book
+              source_ids:
+                - park-case
+                - dci-spec
+            ranges: []
+        - row_id: booking_electricity
+          role: "Grid electricity for distributor booking and package validation"
+          name: "Grid electricity for distributor booking and package validation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter the operating workstation and related device activity for booking, metadata validation and preparing the dispatch. Match concurrent uses and periods."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power_book
+              source_ids:
+                - park-terms
+                - itu-ict
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: dispatch
+    label: "Electronic package and timed key fulfilment"
+    inputs:
+      product:
+        - row_id: electronic_package_delivery
+          role: "Purchased fixed-network digital cinema package delivery"
+          name: "Purchased fixed-network digital cinema package delivery"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Use actual electronic transfer within the named provider boundary including retries. Account for shared traffic, cached files and receiver legs once. If purchased as a composite service, disclose included components and avoid repeating them."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_data_dispatch
+              source_ids:
+                - park-terms
+                - uniquex-delivery
+                - itu-ict
+            ranges: []
+        - row_id: managed_timed_key_delivery
+          role: "Purchased managed cinema key fulfilment service"
+          name: "Purchased managed cinema key fulfilment service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "For separately purchased KDM delivery, count actual targeted service jobs including repeat or replacement issues. Match provider boundary. For in-house fulfilment measure site work instead, or include it once within a compatible bundled delivery inventory."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_booking_dispatch
+              source_ids:
+                - park-case
+                - uniquex-delivery
+                - dci-spec
+            ranges: []
+        - row_id: dispatch_electricity
+          role: "Grid electricity for local dispatch and distributor handover validation"
+          name: "Grid electricity for local dispatch and distributor handover validation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter actual preparation, host-side key operations, integrity or readiness check, and response work. Exclude electricity or equipment included in purchased services, and audience-side projection loads."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power_dispatch
+              source_ids:
+                - uniquex-delivery
+                - dci-spec
+                - itu-ict
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_film_booking
+          role: "Fulfilled electronic theatrical film distribution booking"
+          name: "Fulfilled electronic theatrical film distribution booking"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one independently accepted effective booking with usable matching DCP and KDM. Key deliveries, files, screenings, tickets sold and ticket buyers do not substitute for the number of completed distribution bookings."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_booking_dispatch
+              source_ids:
+                - unsd-96140
+                - park-terms
+                - dci-spec
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Digital infrastructure and equipment treatment"
+    inputs:
+      product:
+        - row_id: contracted_dcp_storage
+          role: "Purchased temporary staged DCP file storage"
+          name: "Purchased temporary staged DCP file storage"
+          flow_type: "product"
+          property_unit: "Capacity time / GB·h"
+          description: "Where separately purchased, use actual authorized working copies and occupancy time. Keep included transfer and receipt stages separate and exclude archive or playback after the gate."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_data_support
+              source_ids:
+                - park-case
+                - uniquex-delivery
+                - itu-ict
+            ranges: []
+        - row_id: site_support_electricity
+          role: "Grid electricity for separately metered distributor office lighting"
+          name: "Grid electricity for separately metered distributor office lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use only separately measured loads and an evidenced driver such as covered area-hours where causal. Add separate actual cooling or storage circuit loads if material, without overlap with the operations meter."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power_support
+              source_ids:
+                - itu-ict
+            ranges: []
+        - row_id: booking_workstation_share
+          role: "Installed distributor booking workstation share"
+          name: "Installed distributor booking workstation share"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Apply actual distinct device scope and whole-life attributed duty. Integrated chips, disks and attached devices already included in the input configuration are not separately counted."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-ict
+            ranges: []
+        - row_id: dispatch_storage_device_share
+          role: "Installed independent dispatch file storage appliance share"
+          name: "Installed independent dispatch file storage appliance share"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use only a distinct physically installed local appliance and an appropriate lifetime allocation driver such as evidenced occupied capacity time. Omit any supplier or workstation duplicate."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-ict
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_distribution_workstation
+          role: "Retired distributor workstation sent to electronic equipment treatment"
+          name: "Retired distributor workstation sent to electronic equipment treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where actual retirement is separately linked, weigh or document net device mass, receiving route and real treatment. Include a proportional lifetime share only if upstream inventory does not already cover it."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-ict
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: shared_infrastructure
+    applies_to: "pooled dispatch, title copies and offices"
+    rule: "Attribute separately metered activity first. Where several sites or bookings share a staged copy or a network segment, count the actual physical load once, allocate among all users with causal occupancy-time, actual incremental transfer or metered duty, and separate receiver legs. Reconcile local energy, fleet of devices and shared baseload across all users and the period. Fees, licence values, runtime or theatre attendance do not replace physical evidence."
+    source_ids:
+      - uniquex-delivery
+      - itu-ict
+  - rule_id: attempts_and_lifecycle
+    applies_to: "failed bookings, work in progress and capital"
+    rule: "Include retries, KDM replacements, unresolved or cancelled attempts attributable to the eligible route. Carry open work in a booking ledger and assign each accrued burden once at closure; only accepted fulfilled bookings enter the denominator. For each installed asset use attributable physical activity divided by whole-life activity for all uses including prior, current and supported remaining use. Apply matching upstream, repair and retirement scope and close lifetime shares to one at retirement. No separately sold copies or avoided physical shipment credit."
+    source_ids:
+      - park-terms
+      - itu-ict
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_booking_book
+      process_id: "book"
+      flow_role: "existing_encrypted_dcp"
+      record_type: "Booking and package assignment record"
+      raw_fields: "Order ID, approved Deal Memo, title/version and CPL, allowed territory and site, device identifiers, licensed window/time zone and package/PKL identity"
+      collection_method: "Match the assignment and preflight package metadata to the signed order and rights window. Retain the selected composition and intended receiving credentials for dispatch under the same order ID. Do not count a prepared booking as an accepted service."
+      unit: "item; time with zone"
+      frequency: "each order, assignment and authorized revision"
+      temporal_coverage: "firm order through release to dispatch"
+      site_scope: "distributor booking system and named receiving site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "contract authorization and version-linked preflight record"
+    - protocol_id: cp_booking_dispatch
+      process_id: "dispatch"
+      flow_role: "managed_timed_key_delivery; accepted_film_booking"
+      record_type: "Package, key issuance and readiness log"
+      raw_fields: "Order ID, assigned package and authorized device and window, received package hash/PKL result, key release/update times and actual compatibility, readiness acknowledgment, replacements, failures and acceptance/cancellation"
+      collection_method: "Compare actual dispatch, key recipient, dates and time zone to the approved booking record. Verify recipient readiness against the delivered package, eligible theatre device and valid key window. Assign retry and replacement burden to the same order and count its unique acceptance once. Keep key secrets out of dataset evidence."
+      unit: "item; time with zone"
+      frequency: "each dispatch, key change, receipt and closure"
+      temporal_coverage: "release to verified readiness, acceptance or cancellation"
+      site_scope: "dispatcher and actual authoritative receiving interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dispatch and validation logs, readiness acknowledgment and closure"
+    - protocol_id: cp_data_dispatch
+      process_id: "dispatch"
+      flow_role: "electronic_package_delivery"
+      record_type: "Dispatch link transfer log"
+      raw_fields: "Order and transfer IDs, path and boundary, direction, actual transmitted bytes, time and failed or resent segments; provider and already included transport"
+      collection_method: "Measure bytes at one authoritative boundary for each physical transfer, including real resent segments. Reconcile sender, carrier and receiver IDs, and remove duplicate provider or cache readings. Link retained copies to the support storage record without converting byte counts into capacity-hours."
+      unit: "GB"
+      frequency: "each real transfer and retry"
+      temporal_coverage: "declared fulfilment window"
+      site_scope: "dispatcher, actual contracted carrier and receiver interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched endpoint/provider evidence and disjoint path boundary"
+    - protocol_id: cp_data_support
+      process_id: "support"
+      flow_role: "contracted_dcp_storage"
+      record_type: "Staging capacity and provider register"
+      raw_fields: "Order and replica IDs, cached version, location, actual occupied GB and start/end times, storage tier and provider's bundled storage or transfer boundaries"
+      collection_method: "Integrate evidenced occupied capacity and duration of each real staged replica. Reconcile cache identity to dispatch records and exclude storage or energy already included in matched provider coverage. Retain local/provider distinction and avoid using transmitted bytes as a proxy for actual occupancy."
+      unit: "GB·h"
+      frequency: "each documented occupied interval and replica change"
+      temporal_coverage: "bound fulfilment and preparation occupancy only"
+      site_scope: "actual staging host or contracted storage facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "replica inventory and provider evidence of time, location and scope"
+    - protocol_id: cp_power_book
+      process_id: "book"
+      flow_role: "booking_electricity"
+      record_type: "Booking workstation meter log"
+      raw_fields: "Order ID, site, device/circuit and parent meter IDs, time intervals, measured kWh or W and hours, booking/idle state and coincident nonbooking loads"
+      collection_method: "Assign measured booking and package-selection power and attributable standby by actual intervals. Link to the source meter and interval for shared reconciliation with dispatch, facility support and other uses. Count each measured load only once."
+      unit: "kWh; W; h"
+      frequency: "each measured booking or standby interval"
+      temporal_coverage: "booking and package selection"
+      site_scope: "actual booking workstation or branch"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched booking log and synchronized calibrated power trace"
+    - protocol_id: cp_power_dispatch
+      process_id: "dispatch"
+      flow_role: "dispatch_electricity"
+      record_type: "Dispatch and verification meter log"
+      raw_fields: "Order and delivery IDs, device/circuit and parent meter, time intervals, metered kWh or measured power and time for preparation, transfer, KDM validation, retry and standby; carrier boundary"
+      collection_method: "Assign only actual local dispatch and verification loads. Use the common meter and interval keys to close dispatch and all other allocations to the parent. Exclude carrier energy embedded in a supplier exchange and reject derivation from byte count or exhibition time."
+      unit: "kWh; W; h"
+      frequency: "each measured dispatch, retry or standby interval"
+      temporal_coverage: "actual dispatch through verified fulfilment"
+      site_scope: "operator-controlled dispatch and verification equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched event/meter logs, calibration and supplier scope"
+    - protocol_id: cp_power_support
+      process_id: "support"
+      flow_role: "site_support_electricity"
+      record_type: "Shared in-gate facility meter and allocation log"
+      raw_fields: "Parent and child meter IDs and readings, coincident time, actual shared use driver, included supplier services, traceable booking/dispatch loads, idle, other users and residual"
+      collection_method: "Reconcile the parent reading to disjoint booking, dispatch, attributable common facility, and other or unexplained shares in the same interval. Allocate only measured compatible auxiliary use, documenting the driver and supplier exclusions. Do not add child readings to a parent already included."
+      unit: "kWh; W; h"
+      frequency: "each matched shared-load interval"
+      temporal_coverage: "same report window and fulfilment cohort"
+      site_scope: "verified in-gate local/shared facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "reconciled meter map, calibration and allocation evidence"
+    - protocol_id: cp_assets
+      process_id: "support"
+      flow_role: "equipment and treatment"
+      record_type: "asset registry and receiver proof"
+      raw_fields: "installed device/version, prior/current/remainder activity, boundaries and interdependencies, replacements, net mass and receiving route"
+      collection_method: "Match supplier inventory and actual installed device. Determine causal usage or occupancy, complete scope and cumulative shares, and verify actual electronic treatment or supported lifecycle data."
+      unit: "item; h; GB·h; kg"
+      frequency: "install, active duty, repairs and retirement"
+      temporal_coverage: "entire life and nonoverlapping reporting cohorts"
+      site_scope: "operator's local and independently modelled actual devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "configuration, manufacturer boundary, life and receiver evidence."
+  calculation_rules:
+    - id: normalize_fulfilment
+      applies_to: "all measured foreground"
+      rule: "Divide total directly assigned or physically allocated activity of the closed eligible cohort by its positive count of unique accepted bookings. Combine the same order's repeated copies and key jobs into its burden; bring opening in-progress burden once into closure."
+      inputs:
+        - cp_booking_book
+        - cp_booking_dispatch
+        - "matched activity ledgers"
+      output: "exchange per reference flow"
+      source_ids:
+        - park-terms
+        - itu-ict
+    - id: bytes_time_and_power
+      applies_to: "carrier, staging and local meter"
+      rule: "Convert byte counts to decimal GB, use actual storage-times-GB intervals for occupied GB·h and sum only distinct path loads. Integrate measured W over hours and divide by 1,000, or sum directly metered nonoverlapping kWh. Allocate each shared parent boundary and account for bundled inclusion."
+      inputs:
+        - cp_data_dispatch
+        - cp_data_support
+        - cp_power_book
+        - cp_power_dispatch
+        - cp_power_support
+      output: "GB and GB·h and kWh in distinct exchanges"
+      source_ids:
+        - uniquex-delivery
+        - itu-ict
+    - id: lifetime_attribution
+      applies_to: "equipment and electronic waste"
+      rule: "Multiply matching asset life-cycle inventory or documented retirement mass by attributed phase/cohort driver divided by its whole-life driver; normalize using the booking count. Close cumulative shares and exclude duplicate independently included stages."
+      inputs:
+        - cp_assets
+        - cp_power_book
+        - cp_power_dispatch
+        - cp_power_support
+        - cp_data_dispatch
+        - cp_data_support
+      output: "asset item share or disposal mass per reference flow"
+      source_ids:
+        - itu-ict
+  data_quality_requirements:
+    - id: usable_and_authorized
+      applies_to: "delivered service"
+      requirement: "Require effective matching theatrical rights, actual receiving acceptance and evidence of package, device and validity compatibility. Missing KDM or path defect signifies incomplete fulfilment."
+      evidence: "Deal Memo, composition and manifest verification, matched authorisation and acceptance."
+    - id: complete_operational_scope
+      applies_to: "activity attribution and lifecycle"
+      requirement: "Reconcile actual device, carrier, occupancy, staff-workstation or support metering, cancelled work and all lifetime uses. Attribute measured losses and retries once."
+      evidence: "meter and use logs, actual network and retention scope, asset histories and retirement proof."
+validation_rules:
+  - rule_id: validate_service_gate
+    applies_to: "eligibility and uniqueness"
+    rule: "Reject non-theatrical/physical routes, original-rights acquisition alone, mismatched title/device/window, inactive grant, evidence of mere upload without usable receipt or acceptance, and inflating output by keys, audiences or performances."
+    source_ids:
+      - unsd-96140
+      - park-terms
+      - dci-spec
+  - rule_id: validate_resource_balance
+    applies_to: "quantities and comparator"
+    rule: "Require finite positive accepted-booking denominator, matched geography and metering, total pool closure, supported paths, attributable failures and asset shares. Compare like territory/site/window and equivalent digital handling. Opaque provider coverage is an evidence gap."
+    source_ids:
+      - uniquex-delivery
+      - itu-ict
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Model one licensed electronic distribution booking of a supplied existing theatrical title."
+  allowed_use: "Verified distributor-to-exhibitor DCP/KDM fulfilment at one exhibition location and agreement window."
+  excluded_use: "Licensed original-rights assets, audience projection, physical media, streaming platforms and generic per-screen or per-GB emission factors."
+  required_metadata: "Rights and package scope, device window, records of comparable delivery/readiness, metered resources and contracted ICT and asset boundaries."
+  required_quality_disclosure: "Coverage and estimates for retry, storage, metering, shared paths and device life."
+  update_trigger: "Change of rights, electronic carrier or encryption/activation route, delivery scope, comparison basis or site/provider data."
+data_sources:
+  - id: "unsd-96140"
+    type: "official_guidance"
+    reference: "UN Statistics Division, Central Product Classification 3.0 Explanatory Notes, 30 June 2025, PDF pp. 524–525, 96140 and 96150. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Distribution between distributor and exhibitor, permission to exhibit, explicit original-rights exclusion (73320), and separate cinema projection (96150)."
+  - id: "park-terms"
+    type: "dataset"
+    reference: "Park Circus, Outbound Licence Terms, Deal Memo, §1 Rights and §4 Materials: Digital File Delivery, accessed 10 December 2026. https://parkcircus.com/terms_and_conditions"
+    used_for: "Commercial booking terms and electronic DCP fulfilment option. Terms describe rights and physical alternative without establishing a particular historical digital route or use."
+  - id: "park-case"
+    type: "dataset"
+    reference: "Park Circus, Digital Cinema deal with Arts Alliance, page dated 12 June 2012, accessed 10 December 2026. https://parkcircus.com/latest/P1314-Digital%20Cinema%20deal%20with%20Arts%20Alliance"
+    used_for: "Signed agreement separating mastering from distribution and key management, and reported Casablanca distribution on a UK cinema network. Individual site, transport mode, receipt and activities are not disclosed."
+  - id: "uniquex-delivery"
+    type: "handbook"
+    reference: "Unique X, MovieTransit Content Services, electronic delivery, delivery monitoring and KDM fulfilment, accessed 10 December 2026. https://uniquex.com/solutions/movie-transit/"
+    used_for: "Operating supplier route with distributor/exhibitor endpoints, transfer and tracking, managed DCP/KDM and physical fallback. No resource or service-time default is adopted."
+  - id: "dci-spec"
+    type: "standard"
+    reference: "Digital Cinema Initiatives, Digital Cinema System Specification v1.4.2, §§5.5.2–5.5.3 and 9.3.2 and 9.4.3.5. https://dcss.dcimovies.com/0c0cff34d231b516cb89ae3fad352d5cf37a9515/dcss.pdf"
+    used_for: "DCP and packing-list integrity and device/time-constrained key and composition. Confirm the actual version used and limit the citation to technical mechanisms."
+  - id: "itu-ict"
+    type: "standard"
+    reference: "ITU-T Recommendation L.1410, November 2024, §§7.1.5, 7.2.3.5 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Actual ICT and associated equipment activity, geographic and provider boundaries, causal allocation and lifecycle. No universal quantities."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:4cd8dffe4550b819b5df4a864d368824709d73e8e94e9fa84a16987b88a56b16"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7062"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7062
+          line: 57
+          column: 1
+        end:
+          offset: 9680
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Distributor has authority to book the title and an existing encrypted DCP for the relevant composition. |\n| starting_condition_role | Identifies rights and custody at entry; producing the original film, mastering the package and acquiring upstream copyright are separate inputs outside the incremental operation. |\n| product_classification_scope | Licensed distributor-to-exhibitor digital delivery and secure timed access for one existing theatrical booking. |\n| recursive_input_rule | Record corrupt/late package transfers, replacement keys and receiver configuration changes against the original order; separately identify new contracted bookings. |\n| upstream_dataset_requirement | Link actual electricity, secure delivery/storage provider and covered endpoint and equipment stages with appropriate places, times, units and waste destination. |\n| disclosure | Describe the distribution handover endpoint, included preflight, rights and device scope, preparation excluded, secure network and retention boundaries, shared loads and failures. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `booking_and_authority` | distributor office and package | Include checking bookability and capacity under distributor authority, preparing booking instructions and validating the existing composition and target metadata. Decline or segregate out-of-scope bookings. Pre-existing film, rights acquisitions, source mastering and publicity remain outside this incremental service. | `unsd-96140`; `park-terms`; `park-case` |\n| `handoff_and_screening` | content and key delivery | Include use of existing package, staging and storage, provider network transfer, actual KDM requests, fixes, receipt/asset integrity and scope check, and any technical validation performed for distributor handover. Consumer showings, scheduling for projection, auditorium and downstream receiver storage/playback are cinema-operation activities. Use the rights and package handover record to establish the distributed service. | `park-terms`; `uniquex-delivery`; `dci-spec`; `unsd-96140` |\n| `site_provider_cut` | equipment and service boundary | Include attributable offices, secure delivery or key services and supporting equipment lifecycle when actually employed. Separate or replace inventoried power, storage and network components that a compatible bundled provider dataset already includes. Track scope-limited or estimated activity and actual electronic waste treatment. | `park-case`; `itu-ict` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 66
+          text: "# Licensed electronic theatrical distribution of one film booking"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7062
+              line: 57
+              column: 1
+            end:
+              offset: 7083
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19133"
+      family: "allocation"
+      span:
+        start:
+          offset: 19133
+          line: 281
+          column: 1
+        end:
+          offset: 20486
+          line: 288
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `shared_infrastructure` | pooled dispatch, title copies and offices | Attribute separately metered activity first. Where several sites or bookings share a staged copy or a network segment, count the actual physical load once, allocate among all users with causal occupancy-time, actual incremental transfer or metered duty, and separate receiver legs. Reconcile local energy, fleet of devices and shared baseload across all users and the period. Fees, licence values, runtime or theatre attendance do not replace physical evidence. | `uniquex-delivery`; `itu-ict` |\n| `attempts_and_lifecycle` | failed bookings, work in progress and capital | Include retries, KDM replacements, unresolved or cancelled attempts attributable to the eligible route. Carry open work in a booking ledger and assign each accrued burden once at closure; only accepted fulfilled bookings enter the denominator. For each installed asset use attributable physical activity divided by whole-life activity for all uses including prior, current and supported remaining use. Apply matching upstream, repair and retirement scope and close lifetime shares to one at retirement. No separately sold copies or avoided physical shipment credit. | `park-terms`; `itu-ict` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 66
+          text: "# Licensed electronic theatrical distribution of one film booking"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19133
+              line: 281
+              column: 1
+            end:
+              offset: 19173
+              line: 281
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29502"
+      family: "validation"
+      span:
+        start:
+          offset: 29502
+          line: 318
+          column: 1
+        end:
+          offset: 30309
+          line: 325
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_gate` | eligibility and uniqueness | Reject non-theatrical/physical routes, original-rights acquisition alone, mismatched title/device/window, inactive grant, evidence of mere upload without usable receipt or acceptance, and inflating output by keys, audiences or performances. | `unsd-96140`; `park-terms`; `dci-spec` |\n| `validate_resource_balance` | quantities and comparator | Require finite positive accepted-booking denominator, matched geography and metering, total pool closure, supported paths, attributable failures and asset shares. Compare like territory/site/window and equivalent digital handling. Opaque provider coverage is an evidence gap. | `uniquex-delivery`; `itu-ict` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 234
+              line: 8
+              column: 1
+            end:
+              offset: 299
+              line: 8
+              column: 66
+          text: "# Licensed electronic theatrical distribution of one film booking"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29502
+              line: 318
+              column: 1
+            end:
+              offset: 29524
+              line: 318
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "booking_and_authority"
+      identity_kind: "explicit"
+      unit_id: "normative_7062"
+      source_span:
+        start:
+          offset: 8293
+          line: 72
+          column: 1
+        end:
+          offset: 8716
+          line: 72
+          column: 424
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "handoff_and_screening"
+      identity_kind: "explicit"
+      unit_id: "normative_7062"
+      source_span:
+        start:
+          offset: 8717
+          line: 73
+          column: 1
+        end:
+          offset: 9261
+          line: 73
+          column: 545
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "site_provider_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7062"
+      source_span:
+        start:
+          offset: 9262
+          line: 74
+          column: 1
+        end:
+          offset: 9678
+          line: 74
+          column: 417
+    - pointer: "/allocation_rules/0"
+      rule_id: "shared_infrastructure"
+      identity_kind: "explicit"
+      unit_id: "normative_19133"
+      source_span:
+        start:
+          offset: 19246
+          line: 285
+          column: 1
+        end:
+          offset: 19813
+          line: 285
+          column: 568
+    - pointer: "/allocation_rules/1"
+      rule_id: "attempts_and_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_19133"
+      source_span:
+        start:
+          offset: 19814
+          line: 286
+          column: 1
+        end:
+          offset: 20484
+          line: 286
+          column: 671
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_29502"
+      source_span:
+        start:
+          offset: 29597
+          line: 322
+          column: 1
+        end:
+          offset: 29937
+          line: 322
+          column: 341
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_resource_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_29502"
+      source_span:
+        start:
+          offset: 29938
+          line: 323
+          column: 1
+        end:
+          offset: 30307
+          line: 323
+          column: 370
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7062"
+      source_span:
+        start:
+          offset: 7062
+          line: 57
+          column: 1
+        end:
+          offset: 7083
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7062"
+      source_span:
+        start:
+          offset: 7111
+          line: 61
+          column: 1
+        end:
+          offset: 8220
+          line: 68
+          column: 197
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19133"
+      source_span:
+        start:
+          offset: 19133
+          line: 281
+          column: 1
+        end:
+          offset: 19173
+          line: 281
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29502"
+      source_span:
+        start:
+          offset: 29502
+          line: 318
+          column: 1
+        end:
+          offset: 29524
+          line: 318
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:4cd8dffe4550b819b5df4a864d368824709d73e8e94e9fa84a16987b88a56b16"
+  generated_content_sha256: "sha256:57f72a04f4045f314940cd339dd21f5e835f8d94458bde11edeca64476de4088"

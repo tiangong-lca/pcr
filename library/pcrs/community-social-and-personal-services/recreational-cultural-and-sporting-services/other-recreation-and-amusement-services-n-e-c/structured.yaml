@@ -1,10 +1,1291 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96990"
-  title: "Other recreation and amusement services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.other-recreation-and-amusement-services-n-e-c"
+  classification_refs: "CPC 3.0 96990 Other recreation and amusement services n.e.c., narrower candidate scope"
+  covered_products: "Managed public recreation access to one designated oceanfront bathing-beach segment during a qualified open, staffed service window"
+  excluded_products: "Only boardwalk/shopping, independent parking and transport, nature reserve and conservation, amusement park, sports facility access or lessons, unstaffed and unmanaged beach access"
+  representative_product: "One actual qualified visitor access on one identified date within the declared local service window"
+  production_route: "Prepare designated zone, manage actual entry and public use, provide documented operating amenities and guard duty, collect and transfer residuals"
+  market_state: "Verified eligible access to the usable operated segment, with admission and service conditions recorded"
+functional_unit:
+  what: "Provide actual eligible admission to the designated and managed usable oceanfront beach zone and its declared staffed recreational access conditions"
+  how_much: "One delivered visit by one qualified admitted person per declared local visit-day window in that segment"
+  how_well: "Require actual physical access, usable declared service segment and operation within the guard and access conditions. Verify direction, eligibility, segment and duplicates. Paid and free eligible visitors are counted on the same physical basis."
+  how_long_or_cycle: "An individual visit runs from first qualifying actual entry through departure within the declared local visit-day window. Same-window re-entry is part of that visit. Readiness, scoped guard duties, daily cleanup and residual handoff align to the matched operating period with traceable interim stocks."
+  reference_flow_link: "qualified_beach_visit"
+system_boundary:
+  rules:
+    - rule_id: boundary_staffed_access
+      applies_to: "open_and_admit, qualified_beach_visit, maintain_guarded_zone"
+      rule: "Identify actual staffed period for the declared usable managed zone and evidence real access. Distinguish valid credentials from use and actual free entry. An operator-wide suspension of ordinary bathing access or no guard service lies outside the declared staffed route. Restricted subareas qualify only if an independently usable equivalent segment and matched conditions are declared."
+      source_ids:
+        - unsd-cpc-recreation-beach
+        - seaside-designated-beach
+        - seaside-beach-access
+    - rule_id: boundary_operator_readiness
+      applies_to: "open_and_admit, maintain_guarded_zone"
+      rule: "Include actual pre-opening preparation and ordinary attributable post-use resetting even outside public entry hours. Separate standalone repairs, erosion or habitat works, independent lifeguard contracts for other zones, parking and adjacent services. Measure common support only once at actual operational boundaries."
+      source_ids:
+        - seaside-designated-beach
+        - seaside-public-works
+        - pef-physical-allocation
+    - rule_id: boundary_shared_amenities
+      applies_to: "serve_beach_amenities, amenity_grid, amenity_mains_water, amenity_sewer_wastewater"
+      rule: "Use actual operator-supplied and documented attributable stations, toilets, showers or powered beach-access facilities when present. Distinguish the designated service from boardwalk guest, stores and other users. Divide pools by actual benefit or disjoint meters, retaining unassigned scope."
+      source_ids:
+        - seaside-public-works
+        - seaside-designated-beach
+        - pef-physical-allocation
+    - rule_id: boundary_residual_and_sanitation
+      applies_to: "collect_and_transfer, groomer_diesel, outsourced_manual_litter_service, mixed_beach_waste, contracted_waste_transport"
+      rule: "Track actual service-specific litter collection and ordinary readying, identified waste streams and the physical trading and receiving boundary. Split boardwalk and townwide sanitation, natural coastal material and independent engineering/incident work. A separately supplied hand-collection service and downstream waste transfer/treatment are distinct activities. Remove overlap in packages and direct resources."
+      source_ids:
+        - seaside-beach-operations
+        - seaside-public-works
+        - pef-physical-allocation
+boundary_abstraction:
+  declared_starting_condition: "Existing managed coastal recreational segment with mapped gates, access routes, actual planned service windows and defined operations authority"
+  starting_condition_role: "Beach and public facilities support the delivered service. Their attributable preparation, daily operating burden and verified lifecycle portion are included under the declared scope."
+  product_classification_scope: "Public managed recreational visit to one designated staffed oceanfront bathing-beach segment"
+  recursive_input_rule: "Link actual management, lifeguard, access and amenity supplies, cleaning and actual disposal or recovery at the responsible custody and provider boundary once."
+  upstream_dataset_requirement: "Match local utility source and region, actual service and provision, asset life, fuel/feedstock, waste transfer or treatment and source-based limitations."
+  disclosure: "Declare operating and staffing windows, restrictions, mapped segments and surrounding shared users, visit verification evidence and quality, assets and utility scope, waste fate and unresolved activities."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Delivered managed public oceanfront beach visit"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Operator and mapped beach segment"
+    - "recorded local visit-day window"
+    - "direction and deduplication method"
+    - "actual paid and free access coverage"
+    - "guard and water access conditions"
+    - "weather and closure status"
+    - "opening and readiness periods"
+    - "shared asset and amenity boundaries"
+    - "water waste and recipient conditions"
+    - "visit-count and inventory uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_actual_beach_visits
+    applies_to: "qualified_beach_visit"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Reconcile each eligible person with a local visit-day and operated segment, using actual attendance evidence after deduplication. Recorded guard, open/closed and restricted use conditions qualify the count."
+  - id: track_utility_branches
+    applies_to: "gate_grid, guard_radio_grid, amenity_grid, amenity_mains_water, amenity_sewer_wastewater"
+    required_property_ref:
+      name: "Energy or volume as listed"
+      uuid: ""
+    required_unit: "kWh or m3 as listed"
+    rule: "Use same-period nonoverlapping measures, including actual potable water and sewer or verified alternate outlet. Use served fixtures and actual operation to distinguish beach access, boardwalk and municipal services."
+  - id: track_assets_and_badges
+    applies_to: "access_kiosk_asset, guard_radio_asset, beach_bin_asset, paper_access_wristband"
+    required_property_ref:
+      name: "Number of items or mass as listed"
+      uuid: ""
+    required_unit: "item or kg as listed"
+    rule: "Distinguish actual durable asset duty shares from issued expendable tags. Record actual stock, material and quality and outcomes without equating supplies issued to visits."
+  - id: track_cleaning_activity
+    applies_to: "groomer_diesel, outsourced_manual_litter_service"
+    required_property_ref:
+      name: "Volume or area as listed"
+      uuid: ""
+    required_unit: "L or m2 as listed"
+    rule: "Use actual fuel and task duty or a verified linked service on an accepted cleaned-area basis. Keep separately purchased and own-operation coverage disjoint."
+  - id: track_material_stock_and_residuals
+    applies_to: "amenity_cleaner, bin_liner, mixed_beach_waste, separated_pet_beach_waste, contracted_waste_transport"
+    required_property_ref:
+      name: "Mass or freight transport performance as listed"
+      uuid: ""
+    required_unit: "kg or tkm as listed"
+    rule: "Reconcile actual supplied, held, moved and treated quantities on the documented wet/tare and recipient basis. Count transport separately only on the matched supplier boundary."
+process_map:
+  - id: open_and_admit
+    name: "Open, admit and verify actual managed beach visits"
+    inclusion: "required"
+    inclusion_condition: "Operate the declared staffed visit window and record actual eligible and distinct physical access. Include actual site readiness and access management."
+    role: "reference public access and visitor management"
+    quantitative_reference: "per reference flow"
+  - id: maintain_guarded_zone
+    name: "Operate protected recreation support and maintain the actual beach"
+    inclusion: "required"
+    inclusion_condition: "Record actual guard/recreation support and assigned pre-opening, ordinary cleaning or restoration duty. Subdivide contractor and municipal operations."
+    role: "staffed operating conditions and maintenance"
+    quantitative_reference: "per reference flow"
+  - id: serve_beach_amenities
+    name: "Supply identifiable beach visitor amenities"
+    inclusion: "conditional"
+    inclusion_condition: "Include actually serving amenities with verified coverage of other shared and dedicated users. Match utility and sanitation boundaries."
+    role: "amenities and utility attribution"
+    quantitative_reference: "per reference flow"
+  - id: collect_and_transfer
+    name: "Collect, separate and transfer ordinary beach residuals"
+    inclusion: "required"
+    inclusion_condition: "Track actual designated ordinary residuals and receiving routes or carry documented stock forward. Separate other city operation and later treatment."
+    role: "waste and material routing"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: open_and_admit
+    label: "Open, admit and verify actual managed beach visits"
+    inputs:
+      product:
+        - row_id: gate_grid
+          role: "Delivered grid electricity for managed beach access equipment"
+          name: "Delivered grid electricity for managed beach access equipment"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter actual gate lighting, scanning or cashier equipment if used, including relevant powered preparation. Subdivide neighboring boardwalk activities and attached public lighting. Exclude already included bundled service power."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_gate_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gate_power
+              source_ids:
+                - seaside-beach-access
+            ranges: []
+        - row_id: paper_access_wristband
+          role: "Paper wristband issued for managed beach access"
+          name: "Paper wristband issued for managed beach access"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when actual purchasing and issue material identify a paper wristband. Record actual issued net stock and rejects. Keep longer validity and free eligibility independent of physical issue or visitor count. Other material tags require the actual corresponding exchange."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_bands."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bands
+              source_ids:
+                - seaside-beach-access
+            ranges: []
+        - row_id: access_kiosk_asset
+          role: "Portable admission kiosk used for managed beach access"
+          name: "Portable admission kiosk used for managed beach access"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Assign the actual identified kiosk on a supported lifetime duty basis including used readiness. Do not assume capital item type, duration, configuration, component masses or coverage from the access policy."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_kiosk."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_kiosk
+              source_ids:
+                - seaside-beach-access
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: qualified_beach_visit
+          role: "Delivered managed public oceanfront beach visit"
+          name: "Delivered managed public oceanfront beach visit"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One verified eligible person accessing the declared usable managed beach in a defined local date/window. Reconciliation includes real free admissions and same-window duplicate correction. Confirm actual guarded operation and scope condition."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_visits
+              source_ids:
+                - unsd-cpc-recreation-beach
+                - seaside-beach-access
+                - seaside-designated-beach
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: maintain_guarded_zone
+    label: "Operate protected recreation support and maintain the actual beach"
+    inputs:
+      product:
+        - row_id: guard_radio_grid
+          role: "Delivered grid electricity for lifeguard radio charging"
+          name: "Delivered grid electricity for lifeguard radio charging"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual disjoint radio charger energy when independently recorded. Include measured charging supporting the declared service across occupied and idle periods and isolate shared site power. Record mode/other vehicle or renewable charging if applicable and material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_radio_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_radio_power
+              source_ids:
+                - seaside-designated-beach
+            ranges: []
+        - row_id: guard_radio_asset
+          role: "Portable lifeguard radio used in the managed beach zone"
+          name: "Portable lifeguard radio used in the managed beach zone"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use identified radios, batteries and original equipment boundary with measured comparable active support or validated availability over life. Record actual reuse and retirement outside already supplied assembly or contracts."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_radio_asset."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_radio_asset
+              source_ids:
+                - seaside-designated-beach
+                - pef-physical-allocation
+            ranges: []
+        - row_id: groomer_diesel
+          role: "Diesel supplied for documented beach grooming activity"
+          name: "Diesel supplied for documented beach grooming activity"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use for actual diesel-fuelled equipment and attributable work only. Retain fuel receipts and task-specific engine duty, distinct vehicular mobilisation and actual other uses. Add actual applicable on-site combustion exchanges consistently with upstream diesel coverage. Other fuels or electricity use actual separate flows."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_groomer."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_groomer
+              source_ids:
+                - seaside-public-works
+            ranges: []
+        - row_id: outsourced_manual_litter_service
+          role: "Contracted manual surface litter collection on the designated beach"
+          name: "Contracted manual surface litter collection on the designated beach"
+          flow_type: "product"
+          property_unit: "Area / m2"
+          description: "Use when an independently contracted service actually supplies accepted eligible cleaned area. Link matched scope ending at actual custody handoff. Exclude contractor's labour-related supplies and fuel already included. Identify downstream treatment responsibility separately."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_manual_clean."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_manual_clean
+              source_ids:
+                - seaside-beach-operations
+                - seaside-public-works
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: serve_beach_amenities
+    label: "Supply identifiable beach visitor amenities"
+    inputs:
+      product:
+        - row_id: amenity_grid
+          role: "Delivered grid electricity for beach visitor amenity provision"
+          name: "Delivered grid electricity for beach visitor amenity provision"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual provided fixtures or service rooms only. Meter lighting, mechanical plant or actual electrically heated water when used within this branch. Other utility carriers are separate. No extra allowance if the same fixtures appear in gate or boardwalk accounts."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_amenity_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_amenity_power
+              source_ids:
+                - seaside-public-works
+                - pef-physical-allocation
+            ranges: []
+        - row_id: amenity_mains_water
+          role: "Mains water supplied to beach visitor amenity fixtures"
+          name: "Mains water supplied to beach visitor amenity fixtures"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Measure net delivered potable supply serving actual beach showers, washrooms or cleaning where present. Separate non-potable sources, irrigation, retention and other users. Beach seawater is not assumed as supplied utility."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - seaside-public-works
+                - pef-physical-allocation
+            ranges: []
+        - row_id: amenity_cleaner
+          role: "Multi-surface cleaning detergent supplied for beach visitor amenities"
+          name: "Multi-surface cleaning detergent supplied for beach visitor amenities"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only actual packaged detergent stock and application scope with verified net product mass. Record active formulation/dilution where needed and count dilution water once. Verify distinct surface or cleaning provider activity."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_detergent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_detergent
+              source_ids:
+                - seaside-public-works
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: amenity_sewer_wastewater
+          role: "Wastewater from visitor beach amenities transferred to sanitary sewer"
+          name: "Wastewater from visitor beach amenities transferred to sanitary sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Only actual wastewater transferred to the documented sewer/operator. Separate measured non-sewer drainage, evapotranspiration, reused water or tank stock and add distinctly identified true direct releases only if confirmed and material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_sewer."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_sewer
+              source_ids:
+                - seaside-public-works
+                - pef-physical-allocation
+            ranges: []
+      elementary:
+        []
+  - id: collect_and_transfer
+    label: "Collect, separate and transfer ordinary beach residuals"
+    inputs:
+      product:
+        - row_id: beach_bin_asset
+          role: "Durable litter receptacle serving the public beach"
+          name: "Durable litter receptacle serving the public beach"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Apply actual identifiable container and use/life share for the beach. Record shared collection zones, actual replacements and treatment or reuse. Keep separate liner material and treatment boundaries distinct."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_bin."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bin
+              source_ids:
+                - seaside-beach-operations
+                - pef-physical-allocation
+            ranges: []
+        - row_id: bin_liner
+          role: "Polyethylene liner used in beach litter collection"
+          name: "Polyethylene liner used in beach litter collection"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only identified liner composition and net actually consumed stock and tare. Distinguish one-off disposal from reusable container operations. Do not duplicate contractor-supplied liners."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_liner."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liner
+              source_ids:
+                - seaside-beach-operations
+            ranges: []
+        - row_id: contracted_waste_transport
+          role: "Contracted truck freight transport for attributable beach waste"
+          name: "Contracted truck freight transport for attributable beach waste"
+          flow_type: "product"
+          property_unit: "Freight transport performance / tkm"
+          description: "Use when the physically linked external transport is separate from already supplied waste collection or treatment and supplier unit matches tonne-km. Record actual beach payload and travel including scoped return where applied. If weighed payload and distance are unavailable, leave the activity unresolved or adopt a verified compatible basis."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_waste_transport."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_transport
+              source_ids:
+                - seaside-public-works
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: mixed_beach_waste
+          role: "Mixed municipal solid waste collected from the managed beach"
+          name: "Mixed municipal solid waste collected from the managed beach"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use net measured mixed beach-origin collection under declared wet/dry basis and evidenced actual recipient. Segregate boardwalk or townwide portions and document entrained water, sand or natural debris. Assign collection responsibility without inferring waste origin or virgin material supply."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mixed_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mixed_waste
+              source_ids:
+                - seaside-beach-operations
+                - seaside-public-works
+            ranges: []
+        - row_id: separated_pet_beach_waste
+          role: "Separately collected PET bottle waste from the public beach"
+          name: "Separately collected PET bottle waste from the public beach"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only to actual verified PET bottle stream and separated receipt. Keep caps, unsegregated material and other waste classes distinct if actually separated. If recombined into the mixed stream at handoff, model one physical outbound stream."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_pet_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pet_waste
+              source_ids:
+                - seaside-beach-operations
+                - seaside-public-works
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_operator_and_neighbors
+    applies_to: "open_and_admit, maintain_guarded_zone, serve_beach_amenities, collect_and_transfer"
+    rule: "Directly assign actual beach-access work before splitting common tasks. Subdivide by affected segment, receiver, compound/vehicle task, fixture and contract. Keep non-beach operating units and ticketed or independent products separate from actual beach access. Document what the operator holds and what service was actually purchased."
+    source_ids:
+      - seaside-public-works
+      - seaside-designated-beach
+      - pef-physical-allocation
+  - rule_id: allocate_power_water_amenities
+    applies_to: "gate_grid, guard_radio_grid, amenity_grid, amenity_mains_water, amenity_sewer_wastewater"
+    rule: "Use disjoint metered draw or service-zone use first. Allocate common remainder with physically validated demand under a homogeneous fixture and time/mode. Examples include actual metered fixture volume, lamp-zone duty or documented climate/occupancy driver with established causal relation. Include boardwalk and other beneficiaries in the full compatible positive denominator. Leave unsupported remainders unresolved."
+    source_ids:
+      - seaside-public-works
+      - pef-physical-allocation
+  - rule_id: allocate_cleaning_and_materials
+    applies_to: "groomer_diesel, outsourced_manual_litter_service, amenity_cleaner, bin_liner, mixed_beach_waste, separated_pet_beach_waste, contracted_waste_transport"
+    rule: "Physically partition fleet energy and materials from the rest of the municipality by verified task, work/collection zone, payload or measured duty as applicable. Separate purchased accepted handwork, power-driven site work and independent sanitation. Only the physically received actual waste stream and one linked treatment pathway belong under the declared handoff. Record incidental natural material when separated."
+    source_ids:
+      - seaside-beach-operations
+      - seaside-public-works
+      - pef-physical-allocation
+  - rule_id: allocate_durable_items
+    applies_to: "access_kiosk_asset, guard_radio_asset, beach_bin_asset"
+    rule: "Assign durable items on actual eligible duty divided by positive whole-life use on an equivalent supported basis, with usual required readiness where measured. Match all-function use and avoid lifetime or component double-counting. Use actual operational life and demonstrated retirements rather than one year's visits or declared maximum service."
+    source_ids:
+      - seaside-designated-beach
+      - seaside-public-works
+      - pef-physical-allocation
+  - rule_id: align_day_and_failed_access
+    applies_to: "open_and_admit, maintain_guarded_zone, qualified_beach_visit, collect_and_transfer"
+    rule: "Include actual linked preparation and common open-period service for the quantified visitor cohort, including normal cleaning and rejected entry or failed work. Keep dedicated suspended periods with zero service separate unless the work demonstrably served a subsequent covered period. Retain incomplete or delayed handoffs without assigning unconfirmed new waste exchanges."
+    source_ids:
+      - seaside-designated-beach
+      - seaside-beach-access
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_gate_power
+      process_id: "open_and_admit"
+      flow_role: "Delivered grid electricity for managed beach access equipment"
+      record_type: "Entrance/booth circuit records"
+      raw_fields: "Meter and circuits, actual day/window, device scope, recorded kWh, connected non-beach loads"
+      collection_method: "Use disjoint gate activity and necessary readiness. Use compatible device/load-time records only if matched to the observed total when splitting shared circuits."
+      unit: "kWh"
+      frequency: "Per operated window or meter period"
+      temporal_coverage: "Preparation and open service to routine reset"
+      site_scope: "Beach-side equipment or scoped access facilities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated meter and disjoint power scope"
+    - protocol_id: cp_bands
+      process_id: "open_and_admit"
+      flow_role: "Paper wristband issued for managed beach access"
+      record_type: "Issue and stock record"
+      raw_fields: "Actual material and issue/return/reject count, tare or net dry weight and seasonal validity role"
+      collection_method: "Reconcile shifted stock, distinct material and actual consumed quantity. Do not estimate visits from records of issue or charging."
+      unit: "kg"
+      frequency: "Per issue or reconciliation period"
+      temporal_coverage: "Actual support across matched admission windows"
+      site_scope: "Designated admission stock, including portable terminal holders"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Check supplier material, matched count/weight and inventory"
+    - protocol_id: cp_kiosk
+      process_id: "open_and_admit"
+      flow_role: "Portable admission kiosk used for managed beach access"
+      record_type: "Asset and service-window record"
+      raw_fields: "Identified kiosk, asset boundary, placement, life evidence, served hours/period and other users"
+      collection_method: "Link actual device readiness and operating use to physically matching full life duty. Verify same support structure and actual replacement by actual asset ID."
+      unit: "item"
+      frequency: "By season or related reported duty"
+      temporal_coverage: "Actual management period and full comparably measured asset life"
+      site_scope: "Actual supplied kiosk or comparable documented active station"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset records, purpose allocation and life/retirement evidence"
+    - protocol_id: cp_visits
+      process_id: "open_and_admit"
+      flow_role: "Delivered managed public oceanfront beach visit"
+      record_type: "Directional entry and scoped service record"
+      raw_fields: "Segment, date/window, closures, guard condition, credential/free cohort, identity-safe first/return direction and safeguards"
+      collection_method: "Reconcile all active gates and actual observed people, including paid, free, re-entry and staff. Test error across entrance directions, days and event conditions against independent site or approved trace. Use aggregate evidence without publishing personal identifiers."
+      unit: "item"
+      frequency: "By occupied window and close of each counted operating period"
+      temporal_coverage: "Actual staffed usable windows in matched eligible visits"
+      site_scope: "Mapped touchpoints and operated beach zone"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Coverage of free/paid and corrected re-entry and reversed directions, with staff and closures verified"
+    - protocol_id: cp_radio_power
+      process_id: "maintain_guarded_zone"
+      flow_role: "Delivered grid electricity for lifeguard radio charging"
+      record_type: "Actual guard device electricity log"
+      raw_fields: "Chargers, measured kWh, radio charging window, non-beach shares and connected device list"
+      collection_method: "Meter actual authorized charging support and distinguish from common access/station electricity. Use documented operational portions and carrier."
+      unit: "kWh"
+      frequency: "By charger meter interval and service shift"
+      temporal_coverage: "Eligible season or active routine support"
+      site_scope: "Disjoint guard service charger bank and linked duties"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration and real operation sources with no duplicate facility power"
+    - protocol_id: cp_radio_asset
+      process_id: "maintain_guarded_zone"
+      flow_role: "Portable lifeguard radio used in the managed beach zone"
+      record_type: "Portable radio duty and life log"
+      raw_fields: "Asset and battery/charger supply coverage, duty hours or comparable days and all users, dates and condition"
+      collection_method: "Document use and actual matched equipment technical life. Account standby with evidence and treat separately supplied battery replacement or actual retirement exactly once."
+      unit: "item"
+      frequency: "Per use block or replacement action"
+      temporal_coverage: "Real seasonal and shared duty throughout useful life"
+      site_scope: "Operated portable guard equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset ID, life and component or worn/unworn scope evidence"
+    - protocol_id: cp_groomer
+      process_id: "maintain_guarded_zone"
+      flow_role: "Diesel supplied for documented beach grooming activity"
+      record_type: "Fuel and beach tasks fleet ledger"
+      raw_fields: "Fuel issued/burned, equipment ID, beach work geometry, mode, fuel use and other fleet operation"
+      collection_method: "Use fuel at verified work duty and route. Reconcile refills and physical stock and separately record own-site combustion on matched activity basis. Check shared equipment and mass/volume conversion when needed."
+      unit: "L"
+      frequency: "Per task/shift with fuel and fleet reconciliation"
+      temporal_coverage: "Served beach maintenance window and actual deadhead support"
+      site_scope: "Assigned vehicle fuel and service task"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched duties, fuel slip/stock and district or citywide split"
+    - protocol_id: cp_manual_clean
+      process_id: "maintain_guarded_zone"
+      flow_role: "Contracted manual surface litter collection on the designated beach"
+      record_type: "Contracted accepted worked area record"
+      raw_fields: "Actual sector geometry and coverage, acceptance, pickup and custody boundaries, supplied contractor activity and recipients"
+      collection_method: "Use only accepted distinct footprint where purchased, scope matches task and material handoff. Deduct unworked and overlapping segments, observe recorded stock effects."
+      unit: "m2"
+      frequency: "Per contracted service event and signed handoff"
+      temporal_coverage: "Actually worked mapped time and defined support"
+      site_scope: "Designated portion independent of boardwalk/sanitation tasks"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Accepted geometry and actual supply scope with no re-counted downstream transport or inputs"
+    - protocol_id: cp_amenity_power
+      process_id: "serve_beach_amenities"
+      flow_role: "Delivered grid electricity for beach visitor amenity provision"
+      record_type: "Amenity submeter and shared room ledger"
+      raw_fields: "Meter class, disjoint kWh, served fixtures/areas, duration using beach/boardwalk, energy provision scope"
+      collection_method: "Measure actual fixtures by branch. Subdivide other rooms/users. Document physically valid site load/time driver and short openings or extensive proportional uncertainty."
+      unit: "kWh"
+      frequency: "Per operating session and meter interval"
+      temporal_coverage: "Actual operation and required ready or clean use"
+      site_scope: "Dedicated and shared attraction amenities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and complete shared users, carrier type and supply scope"
+    - protocol_id: cp_water
+      process_id: "serve_beach_amenities"
+      flow_role: "Mains water supplied to beach visitor amenity fixtures"
+      record_type: "Potable source and net use log"
+      raw_fields: "Supply type, meter, m3 and time served, fixture allocation and internal capture or storage"
+      collection_method: "Use measured actual net supply and separately actual external supplements. Split fixture zones and qualify distinct uses with measure or verified volume basis."
+      unit: "m3"
+      frequency: "By metered supply interval"
+      temporal_coverage: "Opened facility duty and related cleaning through close"
+      site_scope: "Real beach amenity utility source region"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter/source and withdrawal/residual reconciliation"
+    - protocol_id: cp_detergent
+      process_id: "serve_beach_amenities"
+      flow_role: "Multi-surface cleaning detergent supplied for beach visitor amenities"
+      record_type: "Product stock and application log"
+      raw_fields: "Confirmed composition, purchase and net issued mass, mixing scope and cleaning zone"
+      collection_method: "Reconcile actual container and product mass and used stock over window. Retain arrived or returned material and supplier overlap. Count dilution water separately once."
+      unit: "kg"
+      frequency: "Each issue or batch"
+      temporal_coverage: "Beach facilities and real attributed hygiene tasks"
+      site_scope: "Actual operator or documented third-party duty"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified formulation, mass basis and designated facility use"
+    - protocol_id: cp_sewer
+      process_id: "serve_beach_amenities"
+      flow_role: "Wastewater from visitor beach amenities transferred to sanitary sewer"
+      record_type: "Wastewater volume and recipient log"
+      raw_fields: "Outlet map, drains volume, retention/reuse, destination and effluent basis"
+      collection_method: "Check actual outlet, material flow route plus linked treatment. Reconcile independently with water balance without automatically setting sewer amount equal to supply."
+      unit: "m3"
+      frequency: "Per outlet measurement or receiving period"
+      temporal_coverage: "Within matched water-use/delayed transfer"
+      site_scope: "Actual sewer receiving interface and separated drainage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Receiving municipality or treatment evidence and actual outlet amount"
+    - protocol_id: cp_bin
+      process_id: "collect_and_transfer"
+      flow_role: "Durable litter receptacle serving the public beach"
+      record_type: "Receptacle asset ledger with service-user scopes"
+      raw_fields: "Actual unit ID/material, deployment dates, maintenance/replacement, scope and life"
+      collection_method: "Record actual container and supported use life. Subdivide shared paths or use logged serviced locations and interval. Check vendor repair and final fate boundaries."
+      unit: "item"
+      frequency: "Per season/device replacement or movement"
+      temporal_coverage: "Affected beaches and entire comparable operating life"
+      site_scope: "Actual beach-side waste receptacle"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual deployment and measured counts/share and life scope"
+    - protocol_id: cp_liner
+      process_id: "collect_and_transfer"
+      flow_role: "Polyethylene liner used in beach litter collection"
+      record_type: "Stock issue and pickup log"
+      raw_fields: "Verified material, issued mass/count, unit tare, unused/returned stock and allocated collection scope"
+      collection_method: "Use net actual issue after checking remaining and split mixed purpose collections. Document if material remained in outgoing waste mass and if included in purchased services."
+      unit: "kg"
+      frequency: "Each restocking or collection interval"
+      temporal_coverage: "Declared operated beach and supported collection"
+      site_scope: "Accessible beach bins and attributable manual effort"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock balance, material and no dual accounting of same bag"
+    - protocol_id: cp_mixed_waste
+      process_id: "collect_and_transfer"
+      flow_role: "Mixed municipal solid waste collected from the managed beach"
+      record_type: "Weigh and transfer record by receiving stream"
+      raw_fields: "Zone of collection, gross and tare, actual wetness and foreign matter, stock, recipient and fate"
+      collection_method: "Reconcile mixed but attributable container or site rows. Separate boardwalk and independently supported municipal activity. Reject assumed disposal or composition without evidence."
+      unit: "kg"
+      frequency: "Per collected stream or actual receiving event"
+      temporal_coverage: "From served window through known transfer or next stock period"
+      site_scope: "Mapped collection responsibility and verified receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Witnessed or documented receiving weights and catch identity uncertainty"
+    - protocol_id: cp_pet_waste
+      process_id: "collect_and_transfer"
+      flow_role: "Separately collected PET bottle waste from the public beach"
+      record_type: "Segregated PET material and acceptance record"
+      raw_fields: "Verified polymer/device type, weighed net mass, stock mix, actual distinct receiving stream"
+      collection_method: "Reconcile separation, receipt and eventual actual processing plans. Use mixed stream instead if combination later established before the transfer boundary."
+      unit: "kg"
+      frequency: "Per separate material transfer"
+      temporal_coverage: "Initial use and operated collection up to separate receipt"
+      site_scope: "Actual designated beach collection and receiver scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified material identity and documented collection and recovery process"
+    - protocol_id: cp_waste_transport
+      process_id: "collect_and_transfer"
+      flow_role: "Contracted truck freight transport for attributable beach waste"
+      record_type: "Freight duty and material custody record"
+      raw_fields: "Provider unit, route, actual tonnes by leg, empty return convention and same/different treatment scope"
+      collection_method: "Multiply verified carried eligible mass by matched driven distance when provider uses same tkm basis. Document pooled loads and route. No separate vehicle fuel already included."
+      unit: "tkm"
+      frequency: "Per verified transport leg and closeout"
+      temporal_coverage: "Receipt at beach to actual treatment, with holding if any"
+      site_scope: "Verified logistics service outside bundled disposal"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh ticket, route and external treatment and duplication check"
+  calculation_rules:
+    - id: compute_eligible_visits
+      applies_to: "qualified_beach_visit"
+      rule: "N is the distinct eligible person-segment-date visit-day count in the reconciled staffed operating cohort. For a census retain deduplicated validated counts. If estimates are required, use a documented sampling design with observed qualifying entries, actual all-gate temporal/credential coverage and direction, rejection and same-window re-entry corrections. Report the estimated denominator and uncertainty without equating sold passes to visits. Require N greater than zero and hold the result if coverage cannot support it."
+      inputs:
+        - "Directed entry/exit tally or verified visit channel"
+        - "staff and closure schedule"
+        - "eligibility and capacity"
+        - "re-entry and sampling validation"
+      output: "Positive actual visitor-day count or qualified estimate for a matched boundary"
+      source_ids:
+        - unsd-cpc-recreation-beach
+        - seaside-beach-access
+        - seaside-designated-beach
+    - id: normalize_eligible_visits
+      applies_to: "all inventory rows"
+      rule: "Divide each closed-period directly attributable and resolved shared exchange by N. Include operating/readiness and reset quantities attributable to the same service period. Separate unsupported, excluded and pending activity. If no valid visits occurred, report actual activity without a per-visit result. Transfer documented actual work to another cohort only when it demonstrably supports that cohort and has no duplicated resource assignment."
+      inputs:
+        - "Visitor denominator"
+        - "measured direct and allocated quantities"
+        - "scope coverage and closure"
+      output: "Actual material exchange amounts per managed visit"
+      source_ids:
+        - pef-physical-allocation
+    - id: reconcile_energy_water
+      applies_to: "gate_grid, guard_radio_grid, amenity_grid, amenity_mains_water, amenity_sewer_wastewater"
+      rule: "Subtract independent and directly attributed amounts from measured totals on compatible windows. Multiply the common physical remainder by eligible demand divided by positive total physically applicable demand. Reconcile actual water supply plus opening stock with actual sewage, direct drainage, reuse destination, other measured losses and closing stock. Internal reuse moves between stages and does not provide a new supply. Do not force unmeasured balances into a discharge category."
+      inputs:
+        - "Electricity and water quantities"
+        - "facility scope and eligible share covering all users"
+        - "actual sewer/other receiving evidence"
+      output: "Net uniquely attributable resource and actual residual quantities"
+      source_ids:
+        - seaside-public-works
+        - pef-physical-allocation
+    - id: reconcile_litter_and_logistics
+      applies_to: "groomer_diesel, outsourced_manual_litter_service, paper_access_wristband, amenity_cleaner, bin_liner, mixed_beach_waste, separated_pet_beach_waste, contracted_waste_transport"
+      rule: "Reconcile actual supplies, use and transfers against stocks. Beach waste received or collected plus opening stock equals net delivered transfer plus closing stock and documented separation changes on consistent moisture basis, with imbalance reported. Track only tared actual receiving and transport quantities. Separate offsite handling, PET from mixed streams at actual interface, and distinguish incidental entrained natural materials/sand. Use fuel directly tied to actual beach work and account once for in-scope own equipment combustion. For separate freight on compatible basis, sum actual measured beach tonnes times distance per covered leg with supported empty-return treatment."
+      inputs:
+        - Weights
+        - "actual work and timing"
+        - "observed task fuel"
+        - "actual bay or receptacle separation and measured route"
+        - "received custody plus stored balance"
+      output: "Actual attributed materials and residues with duplicate-free disposal and transport quantity"
+      source_ids:
+        - seaside-beach-operations
+        - seaside-public-works
+        - pef-physical-allocation
+    - id: calculate_durable_item_share
+      applies_to: "access_kiosk_asset, guard_radio_asset, beach_bin_asset"
+      rule: "For each actually installed or provided asset multiply its unit inventory by the actual eligible same-basis duty divided by a supported positive total lifetime duty covering all uses. Use only verified functioning duty or physically supported availability for the equivalent capacity. Preserve owned versus separately supplied models and retirement/reuse pathways."
+      inputs:
+        - "Asset ID and configuration"
+        - "service duty or equivalent life measure"
+        - "repairs and actual final route"
+      output: "Attributable asset item share prior to N normalization"
+      source_ids:
+        - seaside-designated-beach
+        - seaside-public-works
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: quality_access
+      applies_to: "actual visit-day denominator"
+      requirement: "Require actual zone check, operative guard/open conditions, dates and mapped entry coverage, with heterogeneous gate documentation tested against observed eligibility, re-entry and free admissions. Keep individual entry records in authorized local sources."
+      evidence: "Directional and closure records, verified presence, count controls and audits, observational uncertainty"
+    - id: quality_operator_and_services
+      applies_to: "operator and beneficiary duties"
+      requirement: "Identify who provides beachfront, boardwalk, amenity, fleet and waste roles. Document any mismatched duty windows, independent paid providers and exact overlap. Verify service restrictions and seasonal comparisons."
+      evidence: "Work responsibilities, contracts, actual usage and site-duty plan, guard and weather/service changes"
+    - id: quality_material_and_recipient
+      applies_to: "utility inputs, waste and infrastructure"
+      requirement: "Track actual electrical and fuel scope, supplied water, cleaner and tag materials, actual waste stocks and custody and device life. Clarify mixed wet waste, uncertain origins, recycling and flow identities. Supported zeros differ from missing balances."
+      evidence: "Site and supplier measurements, treatment documentation, actual material stocks and calibration"
+    - id: quality_representativeness
+      applies_to: "result conditions"
+      requirement: "Report operating interval, closed/suspended scope, work provided before and after visiting, actual included activities, measured shared users and sensitivity to alternate coverage/count assumptions."
+      evidence: "Logs, weather record, path map, guarded operation and distributed volume, incompatible strata note"
+validation_rules:
+  - rule_id: verify_visit_gate
+    applies_to: "open_and_admit, maintain_guarded_zone, qualified_beach_visit"
+    rule: "Verify participant actually received access to the nominated usable zone during a qualifying staffed operation. Keep paid and verified free arrivals, eliminate repeated returns and staff or transit, and require actual operating evidence for restrictions. Credentials, aggregate sales, uncorrected access devices and boardwalk-wide counts do not establish N."
+    source_ids:
+      - seaside-beach-access
+      - seaside-designated-beach
+      - unsd-cpc-recreation-beach
+  - rule_id: verify_disjoint_activities
+    applies_to: "open_and_admit, maintain_guarded_zone, serve_beach_amenities, collect_and_transfer"
+    rule: "Verify same-period resource coverage and all served parties despite mixed municipal responsibilities. Check operator/procurement/life overlaps and any linked manual cleaning, fuel and fleet work. Keep ordinary opening support and separate works or public services distinct."
+    source_ids:
+      - seaside-public-works
+      - seaside-beach-operations
+      - pef-physical-allocation
+  - rule_id: verify_received_destinations
+    applies_to: "amenity_sewer_wastewater, mixed_beach_waste, separated_pet_beach_waste, contracted_waste_transport"
+    rule: "Verify actual receiving facilities and measured disjoint transfers, reconcile water and retained stocks, route or classify each real mixed or separated stream once. Avoid duplicate transport or treatment at municipal/supplier interfaces, unsupported discharge and automatic avoided waste or recycling credits."
+    source_ids:
+      - seaside-beach-operations
+      - seaside-public-works
+      - pef-physical-allocation
+  - rule_id: verify_comparable_operations
+    applies_to: "results"
+    rule: "Require compatible declared mapped zone, seasonal and guarded operation, reference window and denominator quality, surface/site conditions and operating scope including restrictions and service separation. Disclose physical fixture and other-user differences and actual exclusions."
+    source_ids:
+      - seaside-designated-beach
+      - seaside-beach-access
+      - seaside-public-works
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Operating-party foreground managed public visits to a designated staffed oceanfront bathing beach"
+  downstream_use: "Isolate actual managed public beach access in a study or compare compatible qualifying visits under declared conditions"
+  allowed_use: "Qualified managed open staffed coastal recreation with a validated reference count and demonstrably separated measured operating loads"
+  excluded_use: "Whole resort or municipality, admission product alone, sports/amusement/retail, nature reserve, education or bare coastal service"
+  required_metadata: "Boundary map, actual guard/open evidence, measured count/duplicates/free coverage, physical operating and maintenance loads and actual waste/liquid routing"
+  required_quality_disclosure: "Unmeasured visit strata or provider scope, measurement gaps, closures and re-opening loads, site conditions, supported assets or waste uncertainty"
+  update_trigger: "Changed service site/guard status, access form, fixture, maintenance or provider responsibility, waste service, closure regime or better controlled data"
+data_sources:
+  - id: "unsd-cpc-recreation-beach"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 530 (96990), pp. 527–529 (96422, 96520, 96910). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Includes recreation park and beach services and distinct natural reserve, sport facility and amusement operations."
+  - id: "seaside-beach-access"
+    type: "literature"
+    reference: "Borough of Seaside Heights, Beach Fees/Rules, Staff, Beach Fees and concession/free admission. https://www.seaside-heightsnj.org/247/Beach-Fees-Rules"
+    used_for: "Operator admits paid and qualifying free visitors under varied terms. No physical count, badge material, energy or measured visitation rate inferred."
+  - id: "seaside-beach-operations"
+    type: "literature"
+    reference: "Borough of Seaside Heights, Beach Operations, Steps to Maintain Beach Cleanliness. https://www.seaside-heightsnj.org/248/Beach-Operations"
+    used_for: "Operated beach receptacles and attendant responsibilities. No inferred waste collection equipment, quantities, measured composition or receiving destinations."
+  - id: "seaside-public-works"
+    type: "literature"
+    reference: "Borough of Seaside Heights, Public Works, Duties and unit groups. https://seaside-heightsnj.org/178/Public-Works"
+    used_for: "Beachfront maintenance, boardwalk, building, sanitation/recycling and other municipal duties distinguished. No quotas or actual plant conditions presumed."
+  - id: "seaside-designated-beach"
+    type: "literature"
+    reference: "Borough of Seaside Heights, Know Your Beach, beach extent and lifeguard/protected swimming conditions. https://www.seaside-heightsnj.org/250/Know-Your-Beach"
+    used_for: "Actually operated designated stretch, seasonal lifeguard service and conditional protected areas. Use day-level evidence for actual availability."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279 corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivide first, attribute remaining shared resources using relevant observed physical relationships."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c50810db61bbffd0b3056be106e5083e0334873e8e63feb10d5034815ee7f8ca"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8240"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8240
+          line: 61
+          column: 1
+        end:
+          offset: 11668
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing managed coastal recreational segment with mapped gates, access routes, actual planned service windows and defined operations authority |\n| starting_condition_role | Beach and public facilities support the delivered service. Their attributable preparation, daily operating burden and verified lifecycle portion are included under the declared scope. |\n| product_classification_scope | Public managed recreational visit to one designated staffed oceanfront bathing-beach segment |\n| recursive_input_rule | Link actual management, lifeguard, access and amenity supplies, cleaning and actual disposal or recovery at the responsible custody and provider boundary once. |\n| upstream_dataset_requirement | Match local utility source and region, actual service and provision, asset life, fuel/feedstock, waste transfer or treatment and source-based limitations. |\n| disclosure | Declare operating and staffing windows, restrictions, mapped segments and surrounding shared users, visit verification evidence and quality, assets and utility scope, waste fate and unresolved activities. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_staffed_access | open_and_admit, qualified_beach_visit, maintain_guarded_zone | Identify actual staffed period for the declared usable managed zone and evidence real access. Distinguish valid credentials from use and actual free entry. An operator-wide suspension of ordinary bathing access or no guard service lies outside the declared staffed route. Restricted subareas qualify only if an independently usable equivalent segment and matched conditions are declared. | unsd-cpc-recreation-beach, seaside-designated-beach, seaside-beach-access |\n| boundary_operator_readiness | open_and_admit, maintain_guarded_zone | Include actual pre-opening preparation and ordinary attributable post-use resetting even outside public entry hours. Separate standalone repairs, erosion or habitat works, independent lifeguard contracts for other zones, parking and adjacent services. Measure common support only once at actual operational boundaries. | seaside-designated-beach, seaside-public-works, pef-physical-allocation |\n| boundary_shared_amenities | serve_beach_amenities, amenity_grid, amenity_mains_water, amenity_sewer_wastewater | Use actual operator-supplied and documented attributable stations, toilets, showers or powered beach-access facilities when present. Distinguish the designated service from boardwalk guest, stores and other users. Divide pools by actual benefit or disjoint meters, retaining unassigned scope. | seaside-public-works, seaside-designated-beach, pef-physical-allocation |\n| boundary_residual_and_sanitation | collect_and_transfer, groomer_diesel, outsourced_manual_litter_service, mixed_beach_waste, contracted_waste_transport | Track actual service-specific litter collection and ordinary readying, identified waste streams and the physical trading and receiving boundary. Split boardwalk and townwide sanitation, natural coastal material and independent engineering/incident work. A separately supplied hand-collection service and downstream waste transfer/treatment are distinct activities. Remove overlap in packages and direct resources. | seaside-beach-operations, seaside-public-works, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 247
+              line: 8
+              column: 40
+          text: "# Managed public oceanfront beach visit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8240
+              line: 61
+              column: 1
+            end:
+              offset: 8261
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30102"
+      family: "allocation"
+      span:
+        start:
+          offset: 30102
+          line: 455
+          column: 1
+        end:
+          offset: 33693
+          line: 465
+          column: 1
+      markdown: "## 7. Allocation and Multifunctionality\n\n| rule_id | Applies to | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- |\n| subdivide_operator_and_neighbors | open_and_admit, maintain_guarded_zone, serve_beach_amenities, collect_and_transfer | Directly assign actual beach-access work before splitting common tasks. Subdivide by affected segment, receiver, compound/vehicle task, fixture and contract. Keep non-beach operating units and ticketed or independent products separate from actual beach access. Document what the operator holds and what service was actually purchased. | Actual municipal unit functions plus named meters, contract, operating log and scope reconciliation | seaside-public-works, seaside-designated-beach, pef-physical-allocation |\n| allocate_power_water_amenities | gate_grid, guard_radio_grid, amenity_grid, amenity_mains_water, amenity_sewer_wastewater | Use disjoint metered draw or service-zone use first. Allocate common remainder with physically validated demand under a homogeneous fixture and time/mode. Examples include actual metered fixture volume, lamp-zone duty or documented climate/occupancy driver with established causal relation. Include boardwalk and other beneficiaries in the full compatible positive denominator. Leave unsupported remainders unresolved. | Verified disjoint physical totals, matched fixtures or service zones, actual user groups, measured loads and resource balance | seaside-public-works, pef-physical-allocation |\n| allocate_cleaning_and_materials | groomer_diesel, outsourced_manual_litter_service, amenity_cleaner, bin_liner, mixed_beach_waste, separated_pet_beach_waste, contracted_waste_transport | Physically partition fleet energy and materials from the rest of the municipality by verified task, work/collection zone, payload or measured duty as applicable. Separate purchased accepted handwork, power-driven site work and independent sanitation. Only the physically received actual waste stream and one linked treatment pathway belong under the declared handoff. Record incidental natural material when separated. | Fleet tasks/receipts, service-area acceptance and boundary, verified waste source zone, actual mass/transport/receiving records | seaside-beach-operations, seaside-public-works, pef-physical-allocation |\n| allocate_durable_items | access_kiosk_asset, guard_radio_asset, beach_bin_asset | Assign durable items on actual eligible duty divided by positive whole-life use on an equivalent supported basis, with usual required readiness where measured. Match all-function use and avoid lifetime or component double-counting. Use actual operational life and demonstrated retirements rather than one year's visits or declared maximum service. | Asset register, evidence of verified life and actual supported duties, coverage of retirement and maintenance | seaside-designated-beach, seaside-public-works, pef-physical-allocation |\n| align_day_and_failed_access | open_and_admit, maintain_guarded_zone, qualified_beach_visit, collect_and_transfer | Include actual linked preparation and common open-period service for the quantified visitor cohort, including normal cleaning and rejected entry or failed work. Keep dedicated suspended periods with zero service separate unless the work demonstrably served a subsequent covered period. Retain incomplete or delayed handoffs without assigning unconfirmed new waste exchanges. | Actual admissions, guard and closure logs, readiness/time linkage and residual/held stock evidence | seaside-designated-beach, seaside-beach-access, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 247
+              line: 8
+              column: 40
+          text: "# Managed public oceanfront beach visit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30102
+              line: 455
+              column: 1
+            end:
+              offset: 30141
+              line: 455
+              column: 40
+          text: "## 7. Allocation and Multifunctionality"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_51812"
+      family: "validation"
+      span:
+        start:
+          offset: 51812
+          line: 510
+          column: 1
+        end:
+          offset: 53838
+          line: 519
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_visit_gate | open_and_admit, maintain_guarded_zone, qualified_beach_visit | Verify participant actually received access to the nominated usable zone during a qualifying staffed operation. Keep paid and verified free arrivals, eliminate repeated returns and staff or transit, and require actual operating evidence for restrictions. Credentials, aggregate sales, uncorrected access devices and boardwalk-wide counts do not establish N. | seaside-beach-access, seaside-designated-beach, unsd-cpc-recreation-beach |\n| verify_disjoint_activities | open_and_admit, maintain_guarded_zone, serve_beach_amenities, collect_and_transfer | Verify same-period resource coverage and all served parties despite mixed municipal responsibilities. Check operator/procurement/life overlaps and any linked manual cleaning, fuel and fleet work. Keep ordinary opening support and separate works or public services distinct. | seaside-public-works, seaside-beach-operations, pef-physical-allocation |\n| verify_received_destinations | amenity_sewer_wastewater, mixed_beach_waste, separated_pet_beach_waste, contracted_waste_transport | Verify actual receiving facilities and measured disjoint transfers, reconcile water and retained stocks, route or classify each real mixed or separated stream once. Avoid duplicate transport or treatment at municipal/supplier interfaces, unsupported discharge and automatic avoided waste or recycling credits. | seaside-beach-operations, seaside-public-works, pef-physical-allocation |\n| verify_comparable_operations | results | Require compatible declared mapped zone, seasonal and guarded operation, reference window and denominator quality, surface/site conditions and operating scope including restrictions and service separation. Disclose physical fixture and other-user differences and actual exclusions. | seaside-designated-beach, seaside-beach-access, seaside-public-works, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 208
+              line: 8
+              column: 1
+            end:
+              offset: 247
+              line: 8
+              column: 40
+          text: "# Managed public oceanfront beach visit"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 51812
+              line: 510
+              column: 1
+            end:
+              offset: 51834
+              line: 510
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_staffed_access"
+      identity_kind: "explicit"
+      unit_id: "normative_8240"
+      source_span:
+        start:
+          offset: 9512
+          line: 76
+          column: 1
+        end:
+          offset: 10068
+          line: 76
+          column: 557
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_operator_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_8240"
+      source_span:
+        start:
+          offset: 10069
+          line: 77
+          column: 1
+        end:
+          offset: 10535
+          line: 77
+          column: 467
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_shared_amenities"
+      identity_kind: "explicit"
+      unit_id: "normative_8240"
+      source_span:
+        start:
+          offset: 10536
+          line: 78
+          column: 1
+        end:
+          offset: 11019
+          line: 78
+          column: 484
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_residual_and_sanitation"
+      identity_kind: "explicit"
+      unit_id: "normative_8240"
+      source_span:
+        start:
+          offset: 11020
+          line: 79
+          column: 1
+        end:
+          offset: 11666
+          line: 79
+          column: 647
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_operator_and_neighbors"
+      identity_kind: "explicit"
+      unit_id: "normative_30102"
+      source_span:
+        start:
+          offset: 30231
+          line: 459
+          column: 1
+        end:
+          offset: 30865
+          line: 459
+          column: 635
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_power_water_amenities"
+      identity_kind: "explicit"
+      unit_id: "normative_30102"
+      source_span:
+        start:
+          offset: 30866
+          line: 460
+          column: 1
+        end:
+          offset: 31588
+          line: 460
+          column: 723
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_cleaning_and_materials"
+      identity_kind: "explicit"
+      unit_id: "normative_30102"
+      source_span:
+        start:
+          offset: 31589
+          line: 461
+          column: 1
+        end:
+          offset: 32402
+          line: 461
+          column: 814
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_durable_items"
+      identity_kind: "explicit"
+      unit_id: "normative_30102"
+      source_span:
+        start:
+          offset: 32403
+          line: 462
+          column: 1
+        end:
+          offset: 33022
+          line: 462
+          column: 620
+    - pointer: "/allocation_rules/4"
+      rule_id: "align_day_and_failed_access"
+      identity_kind: "explicit"
+      unit_id: "normative_30102"
+      source_span:
+        start:
+          offset: 33023
+          line: 463
+          column: 1
+        end:
+          offset: 33691
+          line: 463
+          column: 669
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_visit_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_51812"
+      source_span:
+        start:
+          offset: 51907
+          line: 514
+          column: 1
+        end:
+          offset: 52427
+          line: 514
+          column: 521
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_disjoint_activities"
+      identity_kind: "explicit"
+      unit_id: "normative_51812"
+      source_span:
+        start:
+          offset: 52428
+          line: 515
+          column: 1
+        end:
+          offset: 52893
+          line: 515
+          column: 466
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_received_destinations"
+      identity_kind: "explicit"
+      unit_id: "normative_51812"
+      source_span:
+        start:
+          offset: 52894
+          line: 516
+          column: 1
+        end:
+          offset: 53413
+          line: 516
+          column: 520
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_comparable_operations"
+      identity_kind: "explicit"
+      unit_id: "normative_51812"
+      source_span:
+        start:
+          offset: 53414
+          line: 517
+          column: 1
+        end:
+          offset: 53836
+          line: 517
+          column: 423
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8240"
+      source_span:
+        start:
+          offset: 8240
+          line: 61
+          column: 1
+        end:
+          offset: 8261
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8240"
+      source_span:
+        start:
+          offset: 8289
+          line: 65
+          column: 1
+        end:
+          offset: 9439
+          line: 72
+          column: 222
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30102"
+      source_span:
+        start:
+          offset: 30102
+          line: 455
+          column: 1
+        end:
+          offset: 30141
+          line: 455
+          column: 40
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_51812"
+      source_span:
+        start:
+          offset: 51812
+          line: 510
+          column: 1
+        end:
+          offset: 51834
+          line: 510
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c50810db61bbffd0b3056be106e5083e0334873e8e63feb10d5034815ee7f8ca"
+  generated_content_sha256: "sha256:041a07880e10b6141a496f9f7ddc35cd717a2c8b7cb4e22dbceabd354f7b4261"

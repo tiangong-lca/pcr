@@ -1102,18 +1102,12 @@ test("resolvePcrIdentity returns redirect locators before and after physical sca
   }
 });
 
-test("CPC 99000 physical pilot keeps coverage and old-id routing after directory removal", () => {
-  assert.equal(existsSync(path.join(repoRoot, pilot99000RelativePcrPath)), false);
-
+test("restored CPC 99000 resolves by its original identity and narrower mapping", () => {
+  assert.ok(existsSync(path.join(repoRoot, pilot99000RelativePcrPath, "manifest.yaml")));
   const identity = resolvePcrIdentity({ root: repoRoot, pcrId: pilot99000PcrId });
-  assert.equal(identity.resolution_status, "legacy_id_redirect");
-  assert.ok(identity.redirect);
-  assert.deepEqual(identity.redirect.target, {
-    kind: "classification_coverage",
-    classification_system: "cpc",
-    classification_version: "3.0",
-    code: "99000",
-  });
+  assert.equal(identity.resolution_status, "canonical");
+  assert.equal(identity.redirect, null);
+  assert.equal(identity.pcr?.path, pilot99000RelativePcrPath);
 
   const classification = resolveClassification({
     root: repoRoot,
@@ -1121,9 +1115,11 @@ test("CPC 99000 physical pilot keeps coverage and old-id routing after directory
     version: "3.0",
     code: "99000",
   });
-  assert.equal(classification.resolution_status, "unmapped");
-  assert.equal(classification.mapping, null);
-  assert.equal(classification.pcr, null);
+  assert.equal(classification.resolution_status, "mapped");
+  assert.equal(classification.mapping?.pcr_id, pilot99000PcrId);
+  assert.equal(classification.mapping?.mapping_type, "narrower");
+  assert.equal(classification.pcr?.path, pilot99000RelativePcrPath);
+  assert.equal(classification.pcr?.readiness.structured_projection_available, true);
 
   const all = listPcrs({ root: repoRoot, scope: "all", refresh: true });
   const methodologyCount = all.filter(
@@ -1135,7 +1131,7 @@ test("CPC 99000 physical pilot keeps coverage and old-id routing after directory
   assert.ok(methodologyCount > 0);
   assert.ok(legacyScaffoldCount > 0);
   assert.equal(methodologyCount + legacyScaffoldCount, all.length);
-  assert.equal(all.some((entry) => entry.id === pilot99000PcrId), false);
+  assert.equal(all.filter((entry) => entry.id === pilot99000PcrId && entry.record_kind === "methodology").length, 1);
 });
 
 test("classification coverage exposes bounded summary/list and additive resolve states", () => {

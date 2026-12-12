@@ -1,10 +1,1006 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96930"
-  title: "Coin-operated amusement machine services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.coin-operated-amusement-machine-services"
+  classification_refs: "CPC 3.0 96930, narrower. Separately coin-paid completed player-game on a non-redemption physical pinball cabinet."
+  covered_products: "Actual cabinet-based paid game and verified associated operation, coin-origin credit handling, availability, setup, maintenance and common support."
+  excluded_products: "Free or service game as reference output, bundled park or arcade admission, machine-space rental, redemption, electronic or mechanical gambling, other game types, device sale and independently sold repair."
+  representative_product: "One normally completed coin-paid player-game on an operating solid-state non-redemption physical pinball machine in a freely admitted venue."
+  production_route: "Present serviceable cabinet and posted charge → accept coin and post eligible paid credit → deduct credit to a player slot → complete the ordinary game with a normal end state → reconcile outcomes and credit ledger."
+  market_state: "The cabinet operator actually delivers the game and an eligible paid player completes it."
+functional_unit:
+  what: "One player's completed, separately coin-paid standard physical pinball game on a non-redemption cabinet."
+  how_much: "One item per matched paid player slot that finishes normally. Count eligible slots separately when multiple players share cabinet time. Coins, credits issued or unused, additional balls, free or service credits and failed paid starts do not create units."
+  how_well: "Verify cabinet configuration, coin-origin payment actually applied, mechanical game and scoring available, actual qualified finish, and no prize redemption. An observed normal rules-compliant end can follow loss of a ball or a nonfault penalty under the installed rules. Separately classify power loss, sustained malfunction, abandonment, reset, or abnormal termination."
+  how_long_or_cycle: "From application of the player's credit and start through the player's recorded normal end. Trace power and affected operations to actual elapsed cabinet states. Measure shared multiplayer elapsed time once. Record credible start, outcome and completion time for each observed slot."
+  reference_flow_link: "completed_paid_pinball_game"
+system_boundary:
+  rules:
+    - rule_id: individual_game_gate
+      applies_to: "completed_paid_pinball_game"
+      rule: "Require normal paid operation of a non-redemption physical pinball cabinet with independent coin payment. Separate admission packages, independently rented space, monetary gambling and exchangeable prize provision. Retain unused credit, rejected or returned payment, unqualified outcome and linked retry records. Keep single-game extra balls and a free replay distinct."
+      source_ids:
+        - unsd-96930
+        - pinball-hall
+        - pinball-free
+        - stern-operation
+        - stern-audit
+    - rule_id: disjoint_actual_support
+      applies_to: "pinball_cabinet_electricity; pinball_shared_premises_electricity; coin_collection_van_trip"
+      rule: "Include actual socket loads and evidenced purchased or operated support. Identify attributable staff handling, maintenance and testing, meter parent relationships and only directly recorded physical coin collection or movement. Cash values and the retrieved metal coins are financial reconciliation entries. Count any actually attributable procurement or service impacts by physical records."
+      source_ids:
+        - pinball-games
+        - pinball-history
+        - stern-audit
+        - stern-upkeep
+    - rule_id: equipment_and_material_gates
+      applies_to: "pinball_cabinet_life_share; replacement_steel_pinball; replacement_pinball_rubber_ring; pinball_playfield_plastic_polish; replacement_pinball_coil_stop; replacement_pinball_control_board; replacement_pinball_playfield_lamp; discarded_pinball_steel; discarded_pinball_rubber; discarded_pinball_control_board"
+      rule: "Recognize refurbished and retained components. Keep installed components, a later replacement, documented reuse and waste treatment distinct. Enter an evidenced outsourced repair dataset for precisely its scope or use the disjoint actual exchanges. Additional material observed removals and releases need individual identity, quantities and real receiver or environmental compartment."
+      source_ids:
+        - pinball-games
+        - stern-parts
+        - stern-upkeep
+boundary_abstraction:
+  declared_starting_condition: "The operator has installed and prepared an individually coin-operated non-redemption pinball cabinet in a venue admitting visitors independently of game purchase."
+  starting_condition_role: "Cabinet readiness and prices permit an offer. The physical delivery starts with paid credit applied to the player slot and ends with its verified completed game or a separately recorded noncompletion. Include attributable preparations and maintenance."
+  product_classification_scope: "Individually coin-paid separately offered physical pinball with no redeemable reward. Exclude the venue visit and sale or rental of the machine itself."
+  recursive_input_rule: "Trace kWh, genuine premises share, repair and actual collection, reusable installed equipment, verified consumables, treatment and retained or reconditioned parts. Match each physical exchange and provider boundary once."
+  upstream_dataset_requirement: "Use compatible electricity conditions, equipment coverage and timing, actual part and polish identities, supplied or operated transport boundaries and accepted treatment."
+  disclosure: "Identify cabinet and actual settings, purchase and credit records, state and completion ledger, physical measurement and full observation coverage, eligibility and shared sources, asset life and actual waste fate."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed coin-paid physical pinball game for one player"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Venue and individual cabinet"
+    - "installed software and credit rules"
+    - "separate coin payment and non-redemption"
+    - "credited player and finish criteria"
+    - "paid free and service origin and unused stock"
+    - "period reset and retry treatment"
+    - "gameplay modes and actual elapsed time"
+    - "socket meter and shared-load scope"
+    - "cabinet history and component disposition."
+reference_flows:
+  []
+measurement_rules:
+  - id: normal_paid_player_game
+    applies_to: "completed_paid_pinball_game"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count one identifiable paid player slot only upon its evidenced normal end. Track tender, equivalent paid credits, their application and outcome as different series. Do not substitute the audit total, actual coins, paid credit purchases, free-credit awards, starts or balls."
+  - id: measured_machine_and_premises_energy
+    applies_to: "pinball_cabinet_electricity; pinball_shared_premises_electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Keep plug load and allocated site load disjoint. Use calibrated meter intervals or measured real W multiplied by actual state hours. Do not multiply cabinet duration for individual multiplayer slots. Rated power or mean game time alone is insufficient to determine energy."
+  - id: physical_care_and_actual_movement
+    applies_to: "coin_collection_van_trip; pinball_cabinet_life_share; replacement_steel_pinball; replacement_pinball_rubber_ring; pinball_playfield_plastic_polish; replacement_pinball_coil_stop; replacement_pinball_control_board; replacement_pinball_playfield_lamp; discarded_pinball_steel; discarded_pinball_rubber; discarded_pinball_control_board"
+    required_property_ref:
+      name: "Distance, item shares and mass"
+      uuid: ""
+    required_unit: "vehicle-km; item; kg"
+    rule: "Use actual vehicle kilometres for eligible transport, compatible fractional item shares for equipment, and mass on verified parts or product basis. Distinguish repair, put into use, retained stock and material sent to treatment."
+process_map:
+  - id: play
+    name: "Paid player-game and cabinet electricity"
+    inclusion: "required"
+    inclusion_condition: "Verify coin-origin paid application, actual outcome and the machine's physical use by all operating states."
+    role: "reference service"
+    quantitative_reference: "per reference flow"
+  - id: support
+    name: "Coin handling and eligible shared premises support"
+    inclusion: "conditional"
+    inclusion_condition: "Track coin and credit reconciliation in all cases. Physical travel and common facility exchanges require actual attribution and source bounds."
+    role: "shared and dedicated support"
+    quantitative_reference: "per reference flow"
+  - id: care
+    name: "Installed pinball cabinet, maintenance and waste"
+    inclusion: "required"
+    inclusion_condition: "Track installed and retained parts, actual routine or outsourced work, component use and physical destinations."
+    role: "equipment and physical care"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: play
+    label: "Paid player-game and cabinet electricity"
+    inputs:
+      product:
+        - row_id: pinball_cabinet_electricity
+          role: "Electricity for the physical pinball cabinet"
+          name: "Electricity for the physical pinball cabinet"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual cabinet inlet or socket kWh. Identify active play, powered attract standby, failed start, restart, diagnostic or service use, and shutdown. Keep display, sound, lamps, control and playfield loads inside a single meter boundary unless intentionally subdivided across disjoint measurements."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_power
+              source_ids:
+                - stern-operation
+                - stern-upkeep
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_paid_pinball_game
+          role: "Completed coin-paid physical pinball game for one player"
+          name: "Completed coin-paid physical pinball game for one player"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One for each identified coin-paid player-game normally completed, joined to applied eligible credit and the normal finish. Multiplayer sessions may contribute a separate unit for each individual qualified slot. Extra balls and the paid start are parts or evidence of a game, and do not add a unit."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_game
+              source_ids:
+                - unsd-96930
+                - pinball-hall
+                - stern-operation
+                - stern-audit
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support
+    label: "Coin handling and eligible shared premises support"
+    inputs:
+      product:
+        - row_id: pinball_shared_premises_electricity
+          role: "Electricity for shared pinball premises services"
+          name: "Electricity for shared pinball premises services"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use only documented attributable shared lighting, ventilation or electric climate control. Assign disjoint metering after separating cabinet plug loads and allocate across physical users. Ancillary bar, food, merchandise, other games and unpowered exhibits retain their own eligible shares."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_shared
+              source_ids:
+                - pinball-free
+                - pinball-games
+                - pins-quarters
+            ranges: []
+        - row_id: coin_collection_van_trip
+          role: "Operator van service for actual coin collection"
+          name: "Operator van service for actual coin collection"
+          flow_type: "product"
+          property_unit: "Distance / vehicle-km"
+          description: "Include only documented van legs attributable to this machine's actual coin handling, including assigned positioning or return, where this vehicle service is appropriate. Capture real occupied uses, route length and vehicle basis. If a purchased collection dataset already covers its transport, use the matched coverage once. Manual coin removal alone implies no trip."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_coins_support
+              source_ids:
+                - pinball-history
+                - stern-audit
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: care
+    label: "Installed pinball cabinet, maintenance and waste"
+    inputs:
+      product:
+        - row_id: pinball_cabinet_life_share
+          role: "Installed commercial physical pinball cabinet"
+          name: "Installed commercial physical pinball cabinet"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the identified, installed or refurbished cabinet composition and verified useful duty. Reconcile original electromechanical and electronic parts, actual prior operation and new additions. Distinguish component maintenance and real retirement from the initial unit inventory."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - pinball-games
+                - stern-operation
+                - stern-upkeep
+            ranges: []
+        - row_id: replacement_steel_pinball
+          role: "Replacement steel pinball"
+          name: "Replacement steel pinball"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Verify actual installed replacement, material and counted quantity. Weigh matching balls or use verified unit mass times received and used quantity. Use actual replacement history and attributable useful interval, keeping stocked, reused and discarded balls separate."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - stern-upkeep
+            ranges: []
+        - row_id: replacement_pinball_rubber_ring
+          role: "Replacement pinball playfield rubber ring"
+          name: "Replacement pinball playfield rubber ring"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Identify installed ring model and material. Weigh replacements or use verified part mass and the install count. Track measured reuse, or treat routine changes in the comparable operation pool."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - stern-upkeep
+            ranges: []
+        - row_id: pinball_playfield_plastic_polish
+          role: "Plastic polish used for pinball playfield care"
+          name: "Plastic polish used for pinball playfield care"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual polish and modeled formulation and quantity used by job, by measured dispensing or reconciled container mass. Limit to applicable materials and actual care. The maker's example product does not establish the facility purchase or its dosage."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_care
+              source_ids:
+                - stern-upkeep
+            ranges: []
+        - row_id: replacement_pinball_coil_stop
+          role: "Replacement pinball flipper coil stop"
+          name: "Replacement pinball flipper coil stop"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use a physically identified installed coil stop and relevant part specification for actual repair. Match replaced parts, observed duty and included parts boundaries so they enter once."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - stern-upkeep
+            ranges: []
+        - row_id: replacement_pinball_control_board
+          role: "Replacement electronic pinball CPU and sound board"
+          name: "Replacement electronic pinball CPU and sound board"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record only a verified independent purchase and installed board on the solid-state cabinet, with actual board type, previous use and refurbishment effects. Avoid repeating boards embedded in the selected machine or a procured repair including parts."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - pinball-games
+                - stern-parts
+            ranges: []
+        - row_id: replacement_pinball_playfield_lamp
+          role: "Replacement pinball playfield lamp"
+          name: "Replacement pinball playfield lamp"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record true replacement lamp technology and installed quantity. Audit status or displayed brightness is not an estimate of lamp exchanges. Separate the actual handling of removed units and track continuity of use if retained."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - stern-upkeep
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_pinball_steel
+          role: "Discarded steel pinballs"
+          name: "Discarded steel pinballs"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure withdrawn balls actually discarded and use the traced scale, recycler or treatment receipt. Removed balls kept for reuse or supplier return remain separate inventory movement."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - stern-upkeep
+            ranges: []
+        - row_id: discarded_pinball_rubber
+          role: "Discarded pinball playfield rubber rings"
+          name: "Discarded pinball playfield rubber rings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use actual removed and discarded rubber ring mass and observed treatment. Rubber rings and general mixed waste intake are different quantities. Reconcile repair-job and receiver evidence."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - stern-upkeep
+            ranges: []
+        - row_id: discarded_pinball_control_board
+          role: "Discarded pinball CPU and sound board"
+          name: "Discarded pinball CPU and sound board"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh actual discarded board or use its verified mass and retirement record. Confirm electronics treatment, and distinguish reuse, shipment for repair and transfer for disposal."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - pinball-games
+                - stern-parts
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: individual_outcome_and_retry_allocation
+    applies_to: "completed_paid_pinball_game; pinball_cabinet_electricity"
+    rule: "Assign measured session loads where possible. If paid and free players share a cabinet session, use observed individual active turn time or another justified usage basis within that session without duplicating elapsed cabinet energy. An interrupted or unfulfilled paid attempt contributes actual burden and no output. Transfer a directly linked burden to a completed replacement once and deduct it from any originating pool, including across periods. When a replacement preserves the original paid claim and entitlement without a full refund, count its normal completion once against that claim. A separately awarded replay, free promotion or service credit has its own provenance and does not raise the paid denominator."
+    source_ids:
+      - stern-operation
+      - stern-audit
+      - pinball-hall
+  - rule_id: machine_and_shared_support_allocation
+    applies_to: "pinball_cabinet_electricity; pinball_shared_premises_electricity; coin_collection_van_trip"
+    rule: "Assign physically dedicated burdens to the supported use. Allocate remaining standby, common diagnostics and routine support across all actual uses served by the machine, including genuine free play, with a comparable observed driver such as active use time. Use the relevant driver for shared premises, including users of every served cabinet or other function, and eligible actual trip use for shared service vehicles. Trace private or demonstration uses separately. Keep paid-related failed attempts and routine paid-service readiness with the compatible paid cohort where supported. Do not allocate from coin face value, gross sales or redemption value."
+    source_ids:
+      - stern-audit
+      - stern-upkeep
+      - pinball-games
+      - pinball-history
+  - rule_id: asset_life_and_care_allocation
+    applies_to: "pinball_cabinet_life_share; replacement_steel_pinball; replacement_pinball_rubber_ring; pinball_playfield_plastic_polish; replacement_pinball_coil_stop; replacement_pinball_control_board; replacement_pinball_playfield_lamp; discarded_pinball_steel; discarded_pinball_rubber; discarded_pinball_control_board"
+    rule: "Use the installed cabinet’s and major replacement’s recorded past and expected remaining duty across uses on a common basis. Apply its attributable share for the reporting interval. Assign routine polish and repair to the actual supporting work period or job. Do not count inventory still stored or repeat previously used retained pieces as new purchases. Separate waste only if its treatment is outside already selected asset or repair coverage."
+    source_ids:
+      - pinball-games
+      - stern-parts
+      - stern-upkeep
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_game
+      process_id: "play"
+      flow_role: "attributable ordinary paid completed player-game"
+      record_type: "operator-observed game events, cabinet audit, configuration and incident log"
+      raw_fields: "cabinet ID, installed software, session and anonymous player slot, credit-linked start, actual played and bonus balls, finish or fault condition, rhythm and time, abnormal stop, duplicate restart, make-good claim, refund and eligibility indicator"
+      collection_method: "Observe or securely link from payment and credit use to the normally completed player slot. Document legitimate programmed penalty, interrupted ball or game, free or service use and linked replacement. Validate sample design where individual joined data are only sampled."
+      unit: "item; min; h"
+      frequency: "per cabinet and session or representative validated sampling by settings and state"
+      temporal_coverage: "same operation period, including carried credit and completion disposition"
+      site_scope: "assessed physical cabinet and normalized game cohort"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched payment status, actual operations, individual finish and separate diagnostics"
+    - protocol_id: cp_power
+      process_id: "play"
+      flow_role: "socket electricity by cabinet state"
+      record_type: "plug or submeter interval and clocked observation, repair job records"
+      raw_fields: "kWh or measured real W, elapsed time, simultaneous slots, start, active loaded, attract standby, credited wait, failure, service/testing and shutdown, meter boundaries"
+      collection_method: "Use calibrated socket/inlet measurement. Observe states and clock reconcile against cabinet history. Use actual real W and state duration where suitable. Reconcile interval subloads to the parent supply and report unsupported measured differences."
+      unit: "kWh; W; h"
+      frequency: "each dedicated interval or representative sample by actual power state"
+      temporal_coverage: "same or materially compatible operation period including powered availability and support"
+      site_scope: "physical cabinet socket, dedicated test scopes and documented contained devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meters, time match and state/repair evidence"
+    - protocol_id: cp_coins_play
+      process_id: "play"
+      flow_role: "Cabinet credits and cash changes by session, reconciled to the game counter without inferring completion from payment"
+      record_type: "Cabinet cash and credit reconciliation"
+      raw_fields: "Cabinet and session IDs, opening/closing credit, coins inserted, resets, discounts or refunds, game counter cross-check"
+      collection_method: "Join cash and credit changes to the observed session, recording settlement without presuming payment equals completed play. Only cp_game establishes the eligible completion count."
+      unit: "item; record"
+      frequency: "At each observed session or cash settlement interval, and whenever pricing, credit settings or counter configuration changes or resets"
+      temporal_coverage: "From opening credit and cash balances through posting, starts, resets, reversals or replacement credits to the closing balances, carrying unused credits into their linked observation periods"
+      site_scope: "The assessed physical cabinet's coin acceptor, installed credit settings and audit counters, linked to session observations and the responsible operator's settlement point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated opening and closing audit snapshots with counter definitions and effective configurations, coin tallies and settlement receipts, and separate reconciliation of coins by denomination and of issued, used, reversed, reset and carried credits by class. Match to observed player-slot outcomes in cp_game, and document the basis of any sampled observations."
+    - protocol_id: cp_coins_support
+      process_id: "support"
+      flow_role: "coin_collection_van_trip"
+      record_type: "Physical cash-collection transport ledger"
+      raw_fields: "Cabinet/cash-batch and trip IDs, completed collection points, actual van route, distance, use by other cabinets and induced empty legs"
+      collection_method: "Record cash-collection trips actually driven and reconcile them to settlement IDs. Allocate each physical leg once across cabinets and other uses; ledgered cash or electronic settlement alone does not create mileage."
+      unit: "vehicle-km"
+      frequency: "At each actual cash pickup and driven vehicle leg, including shared stops, attributable empty legs and return"
+      temporal_coverage: "From dispatch for an eligible collection run through pickup and cash handoff to the end of the actual route, matched to the cabinet settlement batches even if collection follows the observation period"
+      site_scope: "Actual cabinet cash pickup and other stops on the route, cash handler or provider handoff point and verified vehicle route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated pickup and custody receipts linked to cabinet settlement IDs, verified vehicle type and trip, odometer or provider distance evidence, and a shared-route reconciliation to all cabinets and other uses including attributable empty mileage. Count each leg once and substantiate physical movement independently of the cash ledger."
+    - protocol_id: cp_shared
+      process_id: "support"
+      flow_role: "common electricity allocated to the physical cabinet"
+      record_type: "building submeter or provider evidence and activity observation"
+      raw_fields: "utility, related circuits and cabinet electricity, common purpose, actual occupancy-time or serviced area-time or comparable use, other games and building uses, uncertainties"
+      collection_method: "Extract only the documented attributable premises electricity. Remove cabinet plug-metered shares and other dedicated loads before allocation. Keep all beneficiaries in the denominator. Separate lighting and electric climate service if they require different driver coverage."
+      unit: "kWh; person-h; m²·h"
+      frequency: "each meter interval or representative service period"
+      temporal_coverage: "aligned or documented representative conditions of the study cabinet"
+      site_scope: "actual common service zone and all users"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "site or provider records, verified meter scope and physical driver, remainder balance"
+    - protocol_id: cp_assets
+      process_id: "care"
+      flow_role: "equipment, wear-part replacement and treatment"
+      record_type: "asset inventory, parts purchase, repair and receiving log"
+      raw_fields: "maker, ID, observed model and installed parts, refurbishments and prior use, compatible duty, new and reused stock, installation, treatment or repair destination, actual quantity, part mass and date"
+      collection_method: "Match parts and actual work orders and distinguish stocked, installed, reused and discarded parts. Verify duty for same assets and compatible whole-life scenario. Use measured mass or verified part multiplication for removed material."
+      unit: "item; kg; h; cycles"
+      frequency: "each repair, parts change or retirement and reporting interval"
+      temporal_coverage: "actual asset life including past use and current work"
+      site_scope: "cabinet and verified repair shop or waste recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "as-built and repair records, actual disposition and checked remaining duty"
+    - protocol_id: cp_care
+      process_id: "care"
+      flow_role: "actual playfield polish and attributable materials or residues"
+      record_type: "maintenance job, supplier and stock ledger, measurement"
+      raw_fields: "date, named product and formulation, opening and closing consumption stock, receipts, amounts used per task, unused returns, retained quantity and actually collected waste or releases"
+      collection_method: "Match product used with weigh-out, verified before-and-after stock, or compatible measured volume and density. Reconcile actual job and unused stock. Report separate material identity and route for observed major residues or emissions."
+      unit: "kg; h"
+      frequency: "each applicable maintenance intervention"
+      temporal_coverage: "task start, performance and clean-up with current-period and transferred stock"
+      site_scope: "assessed machine and verified care site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "dated job, measured quantities, supplier product and any actual receiving record"
+  calculation_rules:
+    - id: reconcile_and_normalize_paid_outcomes
+      applies_to: "completed_paid_pinball_game and all attributed exchange rows"
+      rule: "Set N to the total matched paid player slots normally completed in the compatible cohort. If observation is sampled, expand by documented stratum and disclose coverage and uncertainty. Retain distinct confirmed normal paid, free, service, incomplete and unknown results, with credit provenance and valid make-good links. Keep fully reversed sales outside the paid completion count, even if the game physically finished. Unknown provenance or an ambiguous ending cannot be counted as paid completion without corroboration. Divide each attributed exchange by N when N is positive. Retain a zero-output burden pool when none completes."
+      inputs:
+        - cp_game
+        - cp_coins_play
+        - cp_coins_support
+        - "matched paid observations and work transfer"
+      output: "one paid player-game and actual eligible exchange quantities per completed paid player-game"
+      source_ids:
+        - pinball-hall
+        - stern-operation
+        - stern-audit
+    - id: balance_coins_and_credit_classes
+      applies_to: "completed_paid_pinball_game; coin_collection_van_trip"
+      rule: "Reconcile actual accepted coins by denomination times face value separately from paid credit posting under the effective pricing settings. For each supported credit class and consistent balance basis reconcile opening balance plus issued or restored credits against started-credit withdrawals, unused cancellations or refunds, actual expiry or reset losses, and closing balance. Match charged starts to outcomes. A cash refund after a credit was used changes the payment outcome of that player-game and does not withdraw the same credit a second time. For the cited manual, Earnings 01 reports paid credits, Standard 13 logs free credits when used, and Standard 14 is their derived sum. These counters test consistency of distinct ledgers and cannot determine paid completions. Derive actual van vehicle-km only from the documented eligible travel legs."
+      inputs:
+        - cp_game
+        - cp_coins_play
+        - cp_coins_support
+        - "cabinet audit definitions"
+        - "coin register and authorized transport"
+      output: "cash reconciliation, used credit by class, played outcomes, and any separately evidenced vehicle-km per completed paid player-game"
+      source_ids:
+        - stern-operation
+        - stern-audit
+        - pinball-history
+    - id: sum_state_load_and_apportion
+      applies_to: "pinball_cabinet_electricity; pinball_shared_premises_electricity"
+      rule: "Sum disjoint measured kWh by actual state or sum measured real W times corresponding hours divided by 1,000. When allocating common use, multiply eligible residual kWh by the measured driver for this use divided by that driver's total across all supported uses. Attribute cabinet-shared and premises-shared stages separately. The measured parent amount must reconcile with direct quantities, allocated portions and any explicit unassigned remainder. Divide disjoint attributable kWh by N."
+      inputs:
+        - cp_power
+        - cp_shared
+        - cp_game
+        - "state timing and site-beneficiary observations"
+      output: "attributed kWh per completed paid player-game and supported parent meter balance"
+      source_ids:
+        - stern-operation
+        - stern-audit
+        - stern-upkeep
+        - pinball-games
+    - id: allocate_equipment_and_verify_repair
+      applies_to: "pinball_cabinet_life_share; replacement_steel_pinball; replacement_pinball_rubber_ring; pinball_playfield_plastic_polish; replacement_pinball_coil_stop; replacement_pinball_control_board; replacement_pinball_playfield_lamp; discarded_pinball_steel; discarded_pinball_rubber; discarded_pinball_control_board"
+      rule: "Multiply physically identified capital item or replaceable assembly quantities by the assigned period duty divided by total comparable evidenced lifetime duty across uses. Match separately modeled end-of-life treatment to the appropriate same physical scope and duty basis. Reconcile repair stock and unused returns, actual applied polish, reused parts and observed discards into separate measures. Do not estimate discard from new parts bought. Assign period-specific care and quantities, preserving stock carryover without duplicate impact, before dividing by N."
+      inputs:
+        - cp_assets
+        - cp_care
+        - cp_game
+        - "cabinet and replacement duty and receivers"
+      output: "asset item shares, care inputs and actual isolated waste by compatible unit per completed paid player-game"
+      source_ids:
+        - pinball-games
+        - stern-parts
+        - stern-upkeep
+  data_quality_requirements:
+    - id: paid_status_and_completion_trace
+      applies_to: "completed_paid_pinball_game"
+      requirement: "Show installed settings, coin-origin credit actually spent, normal individual completion, documented treatment of reversals, and separation of party, free and technician activity. Account for periods with unknown credit source, faulty acceptance or interrupted gameplay."
+      evidence: "Cabinet software and operator settings, inventory and credit reconciliation, joined observations or validated samples, repair and remedies ledger"
+    - id: complete_physical_scope
+      applies_to: "cabinet, premises and maintenance exchanges"
+      requirement: "Document calibrated electricity and compatible time coverage, complete shared-service driver pool, real replacements and recording of prior life and all receivers. Disclose model changes, uncertain hours and missing behavioral or material coverage."
+      evidence: "Meter and activity mapping, installation and equipment log, actual maintenance and disposition receipts"
+validation_rules:
+  - rule_id: validate_paid_outcome_gates
+    applies_to: "completed_paid_pinball_game"
+    rule: "Reject bundled admission, nonphysical electronic game, any redeemable prize, service or free play as eligible output, and mechanical audit totals as a completed-paid denominator. Require credit application and normal outcome at player-slot level, and compensate a qualifying replacement once only."
+    source_ids:
+      - unsd-96930
+      - pinball-hall
+      - pinball-free
+      - stern-operation
+      - stern-audit
+  - rule_id: validate_load_scope_and_physical_coins
+    applies_to: "pinball_cabinet_electricity; pinball_shared_premises_electricity; coin_collection_van_trip"
+    rule: "Reject repeated cabinet meter scope, extrapolation from rating or one hour used for each concurrent player, unassigned material effects without disclosure, gross money as an activity driver, or assumed collection mileage. Require verified vehicle mode and actual boundary where modeled."
+    source_ids:
+      - stern-operation
+      - stern-audit
+      - stern-upkeep
+      - pinball-history
+  - rule_id: validate_asset_and_materials
+    applies_to: "all care exchanges"
+    rule: "Require actual compatible equipment basis, replacement or disposal and supplier scope, valid allocation denominator, and documented treatment for separately inventoried wastes. Reject unobserved parts and maintenance schedules adopted solely from generic guidance or unsupported treatment assumptions."
+    source_ids:
+      - pinball-games
+      - stern-parts
+      - stern-upkeep
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Attributional assessment for one completed separately coin-paid player-game on a non-redemption physical pinball cabinet."
+  allowed_use: "Compare compatible solid-state cabinets, payment and gameplay modes, completion quality, physical facility boundaries and effective equipment and repair life."
+  excluded_use: "Gambling, prize redemption, arcade admission packages, independently rented machine space, nonphysical games, and pinball machine or parts manufacture as the reference product."
+  required_metadata: "Site, actual cabinet and installed software, coin and credit settings, period, actual paid completion and machine modes, sampling and meters, premises share, maintenance and disposal."
+  required_quality_disclosure: "Remaining or lost credits, abort and restart handling, free and test activities, zero-output intervals, site load split, asset and repair allocation uncertainties and material recovery."
+  update_trigger: "Change of payment or entitlement, software and audit semantics, completion or reward scope, cabinet or power settings, actual premises support or repair/treatment."
+data_sources:
+  - id: "unsd-96930"
+    type: "official_guidance"
+    reference: "UNSD, CPC 3.0 Explanatory Notes, p. 530, 96930. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Includes coin-operated pinball games. Excludes space rental, bundled arcade or park access, and gambling by electronic or mechanical machines."
+  - id: "pinball-hall"
+    type: "extension_guidance"
+    reference: "Las Vegas Pinball Hall of Fame, facility overview and admission to physically playable games. https://www.pinballmuseum.org/"
+    used_for: "Actual pay-by-game public offer and absence of redemption. Historic quoted prices are not used as the assessed settings."
+  - id: "pinball-free"
+    type: "extension_guidance"
+    reference: "Pinball Hall of Fame, Directions and Entrance Cost, Entrance Cost and Pinball Games Available for Play. https://pinballmuseum.org/direct.php"
+    used_for: "No separate venue admission charge. The cabinet-specific payment and actual outcome require direct evidence."
+  - id: "pinball-games"
+    type: "dataset"
+    reference: "Pinball Hall of Fame, Las Vegas Pinball Hall of Fame Game List, exact Lord of the Rings 2003 Stern entry. https://www.pinballmuseum.org/games/games.php"
+    used_for: "Actual playable solid-state example, model and maker. No cabinet serial, firmware or utilization."
+  - id: "pins-quarters"
+    type: "extension_guidance"
+    reference: "Pins Mechanical Co. Charlotte, FAQ, How do I pay for the games? https://www.pinsbar.com/locations/charlotte/charlotte-faqs"
+    used_for: "Separate pay-at-machine pinball corroboration, distinct from other activities. No case-specific quantities."
+  - id: "stern-operation"
+    type: "handbook"
+    reference: "Stern Pinball, Lord of the Rings game manual, physical p. 19, printed p. 5, Section 2 Chapter 1, Game Operation & Features. https://www.sternpinball.com/wp-content/uploads/2018/11/Lord-of-the-Rings-Manual.pdf"
+    used_for: "Coins, credit debit, players, normal and abnormal endings, replay versus extra ball, and Attract Mode. Validate actual firmware. No fixed defaults are adopted."
+  - id: "stern-audit"
+    type: "handbook"
+    reference: "Stern Pinball, same manual, physical pp. 46–49, printed pp. 32–35, Earnings and Standard Audits. https://www.sternpinball.com/wp-content/uploads/2018/11/Lord-of-the-Rings-Manual.pdf"
+    used_for: "Earnings 01, raw coin and money audits, Standard 13 and 14, service, score and timing. Use matching software and explicit actual credit-to-completion linkage."
+  - id: "stern-parts"
+    type: "handbook"
+    reference: "Stern Pinball, same manual, physical p. 74, printed p. 60, Backbox Assembly items 3–5. https://www.sternpinball.com/wp-content/uploads/2018/11/Lord-of-the-Rings-Manual.pdf"
+    used_for: "Defines separate board types including CPU/sound board. Requires actual configuration and change/disposition evidence."
+  - id: "stern-upkeep"
+    type: "handbook"
+    reference: "Stern Pinball, Service Bulletin 119, 8 November 2000, physical p. 1, Preventative and Predictive Maintenance. https://www.sternpinball.com/wp-content/uploads/2018/10/sb119.pdf"
+    used_for: "Actual care, polish, coin and diagnostic tests, rubber rings, balls, lamp and flipper wear parts. Instructions do not establish current actual replacements, quantities or compatible intervals."
+  - id: "pinball-history"
+    type: "extension_guidance"
+    reference: "Pinball Hall of Fame, History, Michigan arcades paragraph and 1982 account. https://pinballmuseum.org/history.php"
+    used_for: "Earlier operator physical coin handling and deposit. No implication of Las Vegas transport, vehicle or quantity."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:118cdfdd78db4c1837b8610f710df005472cb293a0f4c6c7733f4bfc24efd36e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7499"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7499
+          line: 57
+          column: 1
+        end:
+          offset: 10907
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The operator has installed and prepared an individually coin-operated non-redemption pinball cabinet in a venue admitting visitors independently of game purchase. |\n| starting_condition_role | Cabinet readiness and prices permit an offer. The physical delivery starts with paid credit applied to the player slot and ends with its verified completed game or a separately recorded noncompletion. Include attributable preparations and maintenance. |\n| product_classification_scope | Individually coin-paid separately offered physical pinball with no redeemable reward. Exclude the venue visit and sale or rental of the machine itself. |\n| recursive_input_rule | Trace kWh, genuine premises share, repair and actual collection, reusable installed equipment, verified consumables, treatment and retained or reconditioned parts. Match each physical exchange and provider boundary once. |\n| upstream_dataset_requirement | Use compatible electricity conditions, equipment coverage and timing, actual part and polish identities, supplied or operated transport boundaries and accepted treatment. |\n| disclosure | Identify cabinet and actual settings, purchase and credit records, state and completion ledger, physical measurement and full observation coverage, eligibility and shared sources, asset life and actual waste fate. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `individual_game_gate` | `completed_paid_pinball_game` | Require normal paid operation of a non-redemption physical pinball cabinet with independent coin payment. Separate admission packages, independently rented space, monetary gambling and exchangeable prize provision. Retain unused credit, rejected or returned payment, unqualified outcome and linked retry records. Keep single-game extra balls and a free replay distinct. | `unsd-96930`; `pinball-hall`; `pinball-free`; `stern-operation`; `stern-audit` |\n| `disjoint_actual_support` | `pinball_cabinet_electricity`; `pinball_shared_premises_electricity`; `coin_collection_van_trip` | Include actual socket loads and evidenced purchased or operated support. Identify attributable staff handling, maintenance and testing, meter parent relationships and only directly recorded physical coin collection or movement. Cash values and the retrieved metal coins are financial reconciliation entries. Count any actually attributable procurement or service impacts by physical records. | `pinball-games`; `pinball-history`; `stern-audit`; `stern-upkeep` |\n| `equipment_and_material_gates` | `pinball_cabinet_life_share`; `replacement_steel_pinball`; `replacement_pinball_rubber_ring`; `pinball_playfield_plastic_polish`; `replacement_pinball_coil_stop`; `replacement_pinball_control_board`; `replacement_pinball_playfield_lamp`; `discarded_pinball_steel`; `discarded_pinball_rubber`; `discarded_pinball_control_board` | Recognize refurbished and retained components. Keep installed components, a later replacement, documented reuse and waste treatment distinct. Enter an evidenced outsourced repair dataset for precisely its scope or use the disjoint actual exchanges. Additional material observed removals and releases need individual identity, quantities and real receiver or environmental compartment. | `pinball-games`; `stern-parts`; `stern-upkeep` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 49
+          text: "# Coin-paid non-redemption physical pinball game"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7499
+              line: 57
+              column: 1
+            end:
+              offset: 7520
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22711"
+      family: "allocation"
+      span:
+        start:
+          offset: 22711
+          line: 324
+          column: 1
+        end:
+          offset: 25444
+          line: 332
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `individual_outcome_and_retry_allocation` | `completed_paid_pinball_game`; `pinball_cabinet_electricity` | Assign measured session loads where possible. If paid and free players share a cabinet session, use observed individual active turn time or another justified usage basis within that session without duplicating elapsed cabinet energy. An interrupted or unfulfilled paid attempt contributes actual burden and no output. Transfer a directly linked burden to a completed replacement once and deduct it from any originating pool, including across periods. When a replacement preserves the original paid claim and entitlement without a full refund, count its normal completion once against that claim. A separately awarded replay, free promotion or service credit has its own provenance and does not raise the paid denominator. | `stern-operation`; `stern-audit`; `pinball-hall` |\n| `machine_and_shared_support_allocation` | `pinball_cabinet_electricity`; `pinball_shared_premises_electricity`; `coin_collection_van_trip` | Assign physically dedicated burdens to the supported use. Allocate remaining standby, common diagnostics and routine support across all actual uses served by the machine, including genuine free play, with a comparable observed driver such as active use time. Use the relevant driver for shared premises, including users of every served cabinet or other function, and eligible actual trip use for shared service vehicles. Trace private or demonstration uses separately. Keep paid-related failed attempts and routine paid-service readiness with the compatible paid cohort where supported. Do not allocate from coin face value, gross sales or redemption value. | `stern-audit`; `stern-upkeep`; `pinball-games`; `pinball-history` |\n| `asset_life_and_care_allocation` | `pinball_cabinet_life_share`; `replacement_steel_pinball`; `replacement_pinball_rubber_ring`; `pinball_playfield_plastic_polish`; `replacement_pinball_coil_stop`; `replacement_pinball_control_board`; `replacement_pinball_playfield_lamp`; `discarded_pinball_steel`; `discarded_pinball_rubber`; `discarded_pinball_control_board` | Use the installed cabinet’s and major replacement’s recorded past and expected remaining duty across uses on a common basis. Apply its attributable share for the reporting interval. Assign routine polish and repair to the actual supporting work period or job. Do not count inventory still stored or repeat previously used retained pieces as new purchases. Separate waste only if its treatment is outside already selected asset or repair coverage. | `pinball-games`; `stern-parts`; `stern-upkeep` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 49
+          text: "# Coin-paid non-redemption physical pinball game"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22711
+              line: 324
+              column: 1
+            end:
+              offset: 22751
+              line: 324
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_38364"
+      family: "validation"
+      span:
+        start:
+          offset: 38364
+          line: 362
+          column: 1
+        end:
+          offset: 39819
+          line: 370
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_paid_outcome_gates` | `completed_paid_pinball_game` | Reject bundled admission, nonphysical electronic game, any redeemable prize, service or free play as eligible output, and mechanical audit totals as a completed-paid denominator. Require credit application and normal outcome at player-slot level, and compensate a qualifying replacement once only. | `unsd-96930`; `pinball-hall`; `pinball-free`; `stern-operation`; `stern-audit` |\n| `validate_load_scope_and_physical_coins` | `pinball_cabinet_electricity`; `pinball_shared_premises_electricity`; `coin_collection_van_trip` | Reject repeated cabinet meter scope, extrapolation from rating or one hour used for each concurrent player, unassigned material effects without disclosure, gross money as an activity driver, or assumed collection mileage. Require verified vehicle mode and actual boundary where modeled. | `stern-operation`; `stern-audit`; `stern-upkeep`; `pinball-history` |\n| `validate_asset_and_materials` | all care exchanges | Require actual compatible equipment basis, replacement or disposal and supplier scope, valid allocation denominator, and documented treatment for separately inventoried wastes. Reject unobserved parts and maintenance schedules adopted solely from generic guidance or unsupported treatment assumptions. | `pinball-games`; `stern-parts`; `stern-upkeep` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 203
+              line: 8
+              column: 1
+            end:
+              offset: 251
+              line: 8
+              column: 49
+          text: "# Coin-paid non-redemption physical pinball game"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 38364
+              line: 362
+              column: 1
+            end:
+              offset: 38386
+              line: 362
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "individual_game_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7499"
+      source_span:
+        start:
+          offset: 9003
+          line: 72
+          column: 1
+        end:
+          offset: 9514
+          line: 72
+          column: 512
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "disjoint_actual_support"
+      identity_kind: "explicit"
+      unit_id: "normative_7499"
+      source_span:
+        start:
+          offset: 9515
+          line: 73
+          column: 1
+        end:
+          offset: 10105
+          line: 73
+          column: 591
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "equipment_and_material_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_7499"
+      source_span:
+        start:
+          offset: 10106
+          line: 74
+          column: 1
+        end:
+          offset: 10905
+          line: 74
+          column: 800
+    - pointer: "/allocation_rules/0"
+      rule_id: "individual_outcome_and_retry_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_22711"
+      source_span:
+        start:
+          offset: 22824
+          line: 328
+          column: 1
+        end:
+          offset: 23707
+          line: 328
+          column: 884
+    - pointer: "/allocation_rules/1"
+      rule_id: "machine_and_shared_support_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_22711"
+      source_span:
+        start:
+          offset: 23708
+          line: 329
+          column: 1
+        end:
+          offset: 24578
+          line: 329
+          column: 871
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_life_and_care_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_22711"
+      source_span:
+        start:
+          offset: 24579
+          line: 330
+          column: 1
+        end:
+          offset: 25442
+          line: 330
+          column: 864
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_paid_outcome_gates"
+      identity_kind: "explicit"
+      unit_id: "normative_38364"
+      source_span:
+        start:
+          offset: 38459
+          line: 366
+          column: 1
+        end:
+          offset: 38905
+          line: 366
+          column: 447
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_load_scope_and_physical_coins"
+      identity_kind: "explicit"
+      unit_id: "normative_38364"
+      source_span:
+        start:
+          offset: 38906
+          line: 367
+          column: 1
+        end:
+          offset: 39408
+          line: 367
+          column: 503
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_asset_and_materials"
+      identity_kind: "explicit"
+      unit_id: "normative_38364"
+      source_span:
+        start:
+          offset: 39409
+          line: 368
+          column: 1
+        end:
+          offset: 39817
+          line: 368
+          column: 409
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7499"
+      source_span:
+        start:
+          offset: 7499
+          line: 57
+          column: 1
+        end:
+          offset: 7520
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7499"
+      source_span:
+        start:
+          offset: 7548
+          line: 61
+          column: 1
+        end:
+          offset: 8930
+          line: 68
+          column: 231
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22711"
+      source_span:
+        start:
+          offset: 22711
+          line: 324
+          column: 1
+        end:
+          offset: 22751
+          line: 324
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_38364"
+      source_span:
+        start:
+          offset: 38364
+          line: 362
+          column: 1
+        end:
+          offset: 38386
+          line: 362
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:118cdfdd78db4c1837b8610f710df005472cb293a0f4c6c7733f4bfc24efd36e"
+  generated_content_sha256: "sha256:08afd3541220f4bdd658ff0eef2004a7c47f747d466d7fde1a9312905d7d6ac4"

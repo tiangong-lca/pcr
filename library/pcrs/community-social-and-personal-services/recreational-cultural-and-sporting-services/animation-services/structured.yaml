@@ -1,10 +1,1573 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96135"
-  title: "Animation services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.animation-services"
+  classification_refs: "CPC 3.0 96135, narrower"
+  covered_products: "One commissioned practical puppet or object stop-motion shot captured by discrete digital exposures and delivered and accepted"
+  excluded_products: "Live-action puppeteering, undirected time-lapse, purely digital animation, separately commissioned post effects, full audiovisual production packages, own-account originals and distribution"
+  representative_product: "Accepted physical stop-motion animation shot from a practical miniature scene or tabletop set"
+  production_route: "Shot brief, practical models and stage, camera and lighting setup, successive physical poses, digital still capture, sequence assembly and technical/client checks"
+  market_state: "Contracted physical animation shot completed and accepted"
+functional_unit:
+  what: "One commissioned stop-motion animation shot, from physical pose changes and discrete digital exposures, delivered in the agreed image sequence or video representation"
+  how_much: "One accepted shot service scoped by a unique contract and shot ID. Record agreed shot seconds, delivered frames and actual exposures separately."
+  how_well: "Conform to approved action and timing, framing, picture format and technical tolerances. Check final exposure and focus consistency, timing, continuity, missing or unintended repeat frames, and actual receipt of the accepted version."
+  how_long_or_cycle: "From first shot-specific preparation or physical supply transport, whichever starts first. Capture, media and review support extend through verified first successful delivery and authorized acceptance. Account separately for required physical strike and materials disposition."
+  reference_flow_link: "accepted_stop_motion_shot"
+system_boundary:
+  rules:
+    - rule_id: b_plan
+      applies_to: "foreground_system_boundary"
+      rule: "Include a shot-specific storyboard or motion blocking, modelling for physical fabrication, fabrication or adaptation, assembly and repairs, actual supplier manufacturing and transport, setup and storage between required takes. A borrowed or existing item is accounted for as used under its verified state; do not add manufacture of the entire client project."
+      source_ids:
+        - unsd-cpc3-stop-motion
+        - menard-corona
+        - brayleino-thatchers
+        - ec-pef-allocation-2021
+    - rule_id: b_stage
+      applies_to: "foreground_system_boundary"
+      rule: "Include practical set and puppets, camera/lens/support, lights and controls, rig positioning, image preview or assist, cameras and tethering, heat or cooling and room-support attributable to preparation, manipulation, rehearsals, actual exposures, reset and repeat. Trace test, work-light, exposure, standby and powered-down intervals independently. Record actual parts replacement and work on withdrawn takes."
+      source_ids:
+        - aardman-puppet-craft
+        - aardman-prop-replacements
+        - dragonframe-capture
+        - doe-metering-2010
+        - dragonframe-reshoot
+    - rule_id: b_deliver
+      applies_to: "foreground_system_boundary"
+      rule: "Include importing and sequencing captured frames, intended timing holds, technical QC, test and preview renders, authorized corrective work, file staging, retries, first successful transfer and required client review through both verified receipt and actual acceptance. Exclude subsequent programme editing, digital effects on the accepted shot, distribution and retention beyond both events. Preview approval needs traceable linkage to the technically conforming final file."
+      source_ids:
+        - dragonframe-capture
+        - novytska-revisions
+        - ec-pef-allocation-2021
+    - rule_id: b_strike
+      applies_to: "foreground_system_boundary"
+      rule: "Include removal of shot-specific sets, return of loaned gear where part of the activity, waste collection and actual treatment, and the reuse handover. Book these attributable operations once even where physical strike follows the digital handoff. Record eventual treatment of retained shared assets only as their lifespan share. Additional archiving, storage or making later variants is outside this service."
+      source_ids:
+        - aardman-prop-replacements
+        - ec-pef-allocation-2021
+    - rule_id: b_supply
+      applies_to: "foreground_system_boundary"
+      rule: "Track artisan, stage, equipment lessor, carrier, capture provider, media host and recipient scopes. Use a matched bundled service and supplement confirmed omissions, or reconstruct the full purchased boundary using disjoint attributable exchanges. Include in-scope retakes even if unbilled. A separately commissioned new shot or changed brief with distinct accepted output is accounted for separately."
+      source_ids:
+        - menard-corona
+        - novytska-revisions
+        - ec-pef-allocation-2021
+boundary_abstraction:
+  declared_starting_condition: "Executed or traceable shot commission, identifiable approved brief/animatic, client assets and prepared reference materials if supplied"
+  starting_condition_role: "Inherit externally supplied story and prior IP. Include the first shot-specific preparatory activity, buying/fabrication, or inbound shipment. Treat pre-existing owned or borrowed physical stock according to actual condition, maintenance and supported lifetime attribution."
+  product_classification_scope: "CPC 3.0 96135 limited to separately identifiable client-commissioned physical stop-motion shot"
+  recursive_input_rule: "Link actual stage energy and utilities, asset manufacture/retirement, puppet/scene supplies and transport, top-level commissioned subprocesses, outgoing waste treatment and data services under compatible geography and coverage. Match purchased boundaries before adding foreground components."
+  upstream_dataset_requirement: "Match actual material composition and waste route, supply stage of bought items, model and useful life, grid location and time, transport mode and distance, and data service tier and region. Mark unresolved facts, quantities and identities."
+  disclosure: "Declare actual set and stage layout, timing/format and asset condition, dry runs and failures, meters, through-gate staging, material balance, bill of materials, actor boundaries and associated physical closure."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted commissioned physical stop-motion animation shot service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "commission and unique shot identity"
+    - "physical animation object and set route"
+    - "action timing and approved framing"
+    - "delivered frame count and cadence and screen seconds"
+    - "pose holds and exposure passes and actual capture attempts"
+    - "agreed raster and colour or image format and delivery representation"
+    - "shot version and verified first receipt and sign-off"
+    - "sites and production window and physical closure"
+reference_flows:
+  []
+measurement_rules:
+  - id: m_count
+    applies_to: "Accepted stop-motion shot service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one service per unique commissioned and accepted shot. Verify the actual complete delivered sequence against the accepted version."
+  - id: m_timing
+    applies_to: "Capture log, frame manifest and delivered time"
+    required_property_ref:
+      name: "Number and time"
+      uuid: ""
+    required_unit: "frame; s; h"
+    rule: "Retain separate actual camera exposures, accepted unique source images, delivered frames and resource-clock hours. For constant playback cadence, delivered seconds equal delivered frames divided by the exact agreed frames per second. For other timing, use timestamps. No frame count determines facility hours by itself."
+  - id: m_material
+    applies_to: "Puppet, set, consumables and waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh issued inputs, material returns and route-specific waste or use verified stock mass and count. Resolve assembled materials per identifiable stock, species and use where measurable. Use actual material identity, never a standard mass per shot or puppet."
+  - id: m_power
+    applies_to: "Measured electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Integrate measured energy or multiply matching measured power by time for each nonoverlapping state. If needed use 1 kWh = 3.6 MJ (nist-si-energy). An exposure time or fixture specification is insufficient to calculate set energy."
+  - id: m_asset
+    applies_to: "Long-lived equipment or reusable fabricated component"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Attribute an evidenced share of a specific physical asset. Convert to mass only where required by the dataset and supported by measured or documented model mass."
+  - id: m_logistics
+    applies_to: "Freight by carrier and leg"
+    required_property_ref:
+      name: "Mass-distance"
+      uuid: ""
+    required_unit: "t·km"
+    rule: "Use documented packed tonnes and actual loaded route distance. Allocate shared legs on attributable consignment mass where physically appropriate and use mode-specific inputs."
+  - id: m_digital
+    applies_to: "Purchased data service"
+    required_property_ref:
+      name: "Information or information-time"
+      uuid: ""
+    required_unit: "GB or GB·h, respectively"
+    rule: "Declare 1 GB = 10^9 bytes. Keep actual bytes transferred separate from the duration and capacity of staging and from onsite electricity."
+process_map:
+  - id: prepare_practical_set
+    name: "Plan and prepare practical model and set"
+    inclusion: "required"
+    inclusion_condition: "Specification, dedicated modelling/fabrication, sourcing, repairs and rig preparation as actually used"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: animate_and_capture
+    name: "Animate physical objects and capture the frames"
+    inclusion: "required"
+    inclusion_condition: "Setup, animation, tests, selected and discarded takes and attributed stage occupancy"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: verify_and_deliver
+    name: "Assemble frames, verify and deliver"
+    inclusion: "required"
+    inclusion_condition: "Preview and technical checks, corrections, deliverable package and verified acceptance and handoff"
+    role: "foreground_production"
+    quantitative_reference: "accepted_stop_motion_shot"
+  - id: strike_and_account
+    name: "Strike the practical set and account for materials"
+    inclusion: "required"
+    inclusion_condition: "Physical accounting for stock, reusable items and disposal; foreground transport or treatment only when caused"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare_practical_set
+    label: "Plan and prepare practical model and set"
+    inputs:
+      product:
+        - row_id: shop_electricity
+          role: "Model workshop electricity"
+          name: "Purchased grid electricity for practical model and set preparation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual shot-specific model planning, cutters, casting or curing equipment, bench lights and direct set assembly or repair uses. Include required settings, tests and rework, excluding components already covered by purchases."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_shop_electricity
+              source_ids:
+                - menard-corona
+                - aardman-puppet-craft
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: silicone_base
+          role: "Silicone casting base"
+          name: "Uncured silicone elastomer casting base for a puppet skin"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record measured issue less recoverable unconsumed returns of the base part used in scope. Trace initial, defective and replacement parts. If a finished purchased puppet supply inventory includes these inputs, use the purchased scope once."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_silicone_base
+              source_ids:
+                - aardman-puppet-craft
+                - aardman-prop-replacements
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: silicone_curing_part
+          role: "Silicone curing component"
+          name: "Separate curing component for the chosen puppet casting silicone system"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this discrete exchange when the actual curing component is inventoried separately. Match its formulation to supplier documentation and record actual dosing. Where a purchased casting-system dataset bundles components, link the whole documented supply chain once."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_silicone_curing_part
+              source_ids:
+                - aardman-puppet-craft
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: scenery_plywood
+          role: "Plywood for miniature scenery"
+          name: "Plywood sheet for practical stop-motion scenery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Model this flow only for verified plywood. Document issued panels, recovered usable stock and offcuts. Attribute reusable constructed scenery over documented beneficial life without linking full material manufacture again for each shot. Separately model actual alternative materials."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_scenery_plywood
+              source_ids:
+                - menard-corona
+                - brayleino-thatchers
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: puppet_armature
+          role: "Reusable puppet armature"
+          name: "Articulated reusable metal armature for a stop-motion puppet"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include separately inventoried armature use and repair over all benefiting work. If already included in a supplied puppet dataset, do not link its manufacture separately. Record replacement skins or hands separately from the reusable armature."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_puppet_armature
+              source_ids:
+                - aardman-puppet-craft
+                - aardman-prop-replacements
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: incoming_scene_freight
+          role: "Purchased model and scenery road freight"
+          name: "Purchased road freight for practical stop-motion scenery"
+          flow_type: "product"
+          property_unit: "Mass-distance / t·km"
+          description: "Include purchased road carriage for attributable puppet, prop and set deliveries. Separate distinct modes or own-fleet fuel as applicable. Check whether freight is already included in the bought set or supplied model scope."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_incoming_scene_freight
+              source_ids:
+                - menard-corona
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: animate_and_capture
+    label: "Animate physical objects and capture the frames"
+    inputs:
+      product:
+        - row_id: stage_lighting_electricity
+          role: "Stage light electricity"
+          name: "Purchased grid electricity for practical stop-motion lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Log exposure light and animator work light by device and state. Measure attributable hold, standby, warm-up and relight intervals including discarded takes and replacements. Neither dimmer percentage nor shutter duration sets the actual lamp energy."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_stage_lighting_electricity
+              source_ids:
+                - aardman-puppet-craft
+                - dragonframe-capture
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: capture_rig_electricity
+          role: "Camera and capture equipment electricity"
+          name: "Purchased grid electricity for frame capture and camera motion control"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include camera power or attributable charging, tether workstation, preview display and actual motorized controls. Separate capture, look check, resetting and repeated positioning, including aborted takes and booked standby."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_capture_rig_electricity
+              source_ids:
+                - dragonframe-capture
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: stage_utility_electricity
+          role: "Stage utility electricity"
+          name: "Purchased grid electricity used by an occupied stop-motion stage"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Allocate measured electrical heating, ventilation and common support using actual stage occupation, including installed sets held between takes. Subtract overlapping device-meter energy only for matched circuits and intervals. Add supplied heat, gas and attributable refrigerant leakage as individual actual exchanges when applicable."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_stage_utility_electricity
+              source_ids:
+                - dragonframe-capture
+                - doe-metering-2010
+                - ec-pef-allocation-2021
+                - nist-si-energy
+            ranges: []
+        - row_id: digital_still_camera
+          role: "Digital still capture camera"
+          name: "Digital still image camera used for stop-motion frame capture"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the actual serial asset and all-purpose life share based on actual use and reservation. Include preview use and actual in-scope retake intervals. Identify separately supplied lenses and mechanical/support components where material."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_digital_still_camera
+              source_ids:
+                - dragonframe-capture
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: led_fixture
+          role: "LED studio capture luminaire"
+          name: "LED lighting fixture used for stop-motion capture"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use this asset exchange if the selected fixture is verified as LED. Declare actual model and covered lamp type and operating/reserved time. A different actual fixture technology takes a distinct named exchange."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_led_fixture
+              source_ids:
+                - dragonframe-capture
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: motor_camera_rig
+          role: "Motorized camera motion rig"
+          name: "Motorized camera positioning rig for stop-motion capture"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Where used, attribute the actual rig's tests, moves, reset and repeat for the required frames. Include a controller within the linked rig only if the dataset covers it. Distinguish this asset from the camera and passive support."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_motor_camera_rig
+              source_ids:
+                - dragonframe-capture
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: verify_and_deliver
+    label: "Assemble frames, verify and deliver"
+    inputs:
+      product:
+        - row_id: assembly_electricity
+          role: "Frame assembly and final QC electricity"
+          name: "Purchased grid electricity for stop-motion shot assembly and delivery checks"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include actual file read/write, frame assembly, preview export, final render, QC and required first receiving endpoint checks through receipt and acceptance. Remove intervals already measured at capture or included in bought processing."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assembly_electricity
+              source_ids:
+                - dragonframe-capture
+                - novytska-revisions
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: assembly_workstation
+          role: "Shot assembly workstation"
+          name: "Workstation computer used for stop-motion image assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include the actual workstation across all enabled uses. Where the same asset handles capture, checks and assembly, keep one asset register and attribute one inclusive life share while separately collecting operating electricity."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_assembly_workstation
+              source_ids:
+                - dragonframe-capture
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: shot_network
+          role: "Purchased shot file transmission"
+          name: "Purchased transmission of commissioned stop-motion shot data"
+          flow_type: "product"
+          property_unit: "Information / GB"
+          description: "When modelled separately, include actual transfer of assets, required preview, the outgoing shot and corrections including failed attempts. Verify hosting and local endpoint coverage before separately linking supplier inventory."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_shot_network
+              source_ids:
+                - dragonframe-capture
+                - novytska-revisions
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: temporary_shot_hosting
+          role: "Purchased temporary shot hosting"
+          name: "Purchased temporary staging storage of stop-motion shot files"
+          flow_type: "product"
+          property_unit: "Information-time / GB·h"
+          description: "When present, include purchased storage for working states and final delivery copies through both first actual receipt and acceptance. Verify supplier tier, replication basis and hardware and energy coverage. Exclude subsequent retention beyond both events."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_temporary_shot_hosting
+              source_ids:
+                - dragonframe-capture
+                - novytska-revisions
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_stop_motion_shot
+          role: "Accepted commissioned stop-motion shot"
+          name: "Accepted commissioned physical stop-motion animation shot service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count one documented physically captured shot service linking approved timing and technical quality to the actual received conforming file and authorized acceptance. Tests, alternate media copies and replacement frames do not add service items."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_accepted_stop_motion_shot
+              source_ids:
+                - unsd-cpc3-stop-motion
+                - menard-corona
+                - dragonframe-capture
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: strike_and_account
+    label: "Strike the practical set and account for materials"
+    inputs:
+      product:
+        - row_id: strike_electricity
+          role: "Stage strike electricity"
+          name: "Purchased grid electricity for practical stop-motion set disassembly"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure powered strike required by the shot, including dismantling, sorting and return to stock. If the stage allocation or rental service already includes it, retain the activity there only once. Record actual time even when after digital handoff."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_strike_electricity
+              source_ids:
+                - doe-metering-2010
+                - ec-pef-allocation-2021
+                - nist-si-energy
+            ranges: []
+        - row_id: return_scene_freight
+          role: "Purchased return road freight"
+          name: "Purchased return road freight of reusable practical animation scenery"
+          flow_type: "product"
+          property_unit: "Mass-distance / t·km"
+          description: "Count attributable documented freight for returning practical assets. Reconcile any return already included in supply or rental. Moves for later work are attributed to their beneficiaries."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_return_scene_freight
+              source_ids:
+                - menard-corona
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_cured_silicone
+          role: "Discarded cured puppet silicone"
+          name: "Cured silicone elastomer waste from stop-motion puppet parts"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record segregated waste mass from rejected skins or discarded silicone parts and trace actual treatment. Distinguish retained spares, uncured mixture, contaminated residue and repaired parts kept in use."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_cured_silicone
+              source_ids:
+                - aardman-puppet-craft
+                - aardman-prop-replacements
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: waste_plywood_offcuts
+          role: "Discarded plywood offcuts"
+          name: "Waste plywood offcuts from practical set construction"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record this waste only where plywood was separated and discarded. Identify finish and actual disposal. Reusable boards returned to stock do not create a waste exchange now. Include only the attributable later treatment of retained set assets."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste_plywood_offcuts
+              source_ids:
+                - menard-corona
+                - ec-pef-allocation-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_split
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign shot-specific puppet work, operator or device times, freight, reshoots and repair directly by actual records. Keep separately commissioned digital effects, editorial and other shots outside the assigned shot. When a redelivery is a correction of the same output, retain it with that original shot even if billed differently."
+    source_ids:
+      - menard-corona
+      - brayleino-thatchers
+      - novytska-revisions
+      - ec-pef-allocation-2021
+  - rule_id: a_shared
+    applies_to: "foreground_burden_allocation"
+    rule: "Split actual work and meters first. Choose a proportional causal driver for the unresolved pool such as each finished component's measured material and processing use, net occupied stage area-hours or logged fixture/state use. Include other jobs, concurrent uses and actual reservation when they benefit from the same pool. Use panel/room and device overlap only to compute measured residual, and assign the remainder and disclosed unallocated usage consistently."
+    source_ids:
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+      - aardman-puppet-craft
+  - rule_id: a_life
+    applies_to: "foreground_burden_allocation"
+    rule: "Track specific asset manufacture, repair, replacement and treatment edges. Allocate manufacture and refurbishment over the evidenced actual full beneficial life of that asset/part using same-unit occupancy, use or repair wear for all beneficiaries, including uses outside stop motion. For an open life retain a remaining-use estimate and uncertainty; at retirements reconcile total actual use and require each included lifetime burden's shares to sum to one across all jobs and periods. Do not link full supply or treatment for both constituent material and an aggregate asset that already includes it."
+    source_ids:
+      - aardman-puppet-craft
+      - aardman-prop-replacements
+      - ec-pef-allocation-2021
+  - rule_id: a_inventory
+    applies_to: "foreground_burden_allocation"
+    rule: "Distinguish unused returns, retained usable sets and parts, disassembly waste, processing losses, and external reuse or ready-for-treatment waste. Reuse changes the material balance and beneficial use ledger. It does not create a second manufacture burden for the same physical material or a substitution credit without a separately specified method and evidence."
+    source_ids:
+      - menard-corona
+      - aardman-prop-replacements
+      - ec-pef-allocation-2021
+  - rule_id: a_failed
+    applies_to: "foreground_burden_allocation"
+    rule: "Retain preparation, rejected tests, failed shoots, parts failures, retakes and corrections in each shot ledger, irrespective of payment or preview acceptance. Carry all open work by unique activity and shot ID exactly once through opening and closing work in progress. Assign finally failed related shots to the homogeneous closed cohort numerator with no accepted items. Close physical obligations in the same cohort as the accepted shot; reverse and reconcile earlier closure if a shot is reopened."
+    source_ids:
+      - aardman-prop-replacements
+      - dragonframe-capture
+      - novytska-revisions
+      - ec-pef-allocation-2021
+      - dragonframe-reshoot
+  - rule_id: a_provider
+    applies_to: "foreground_burden_allocation"
+    rule: "Use a verified included provider inventory and add only physical exchanges confirmed to be uncovered. Alternatively reconstruct the full activity from mutually exclusive scoped components. For final packaging, transmission and required work at recipients, state electricity, network, temporary hosting, hardware and treatment coverage per provider and site. Unknown material coverage is a disclosed gap, not zero."
+    source_ids:
+      - menard-corona
+      - novytska-revisions
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_shop_electricity
+      process_id: "prepare_practical_set"
+      flow_role: "shop_electricity"
+      record_type: "Meter or tested state"
+      raw_fields: "Time, location, device/circuit, kWh or measured kW and hours, subcontractor scope"
+      collection_method: "Link fabrication work orders to actual bench or plug meter readings."
+      unit: "kWh"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_silicone_base
+      process_id: "prepare_practical_set"
+      flow_role: "silicone_base"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Supplier material/lot, issued and returned mass, fabrication batch and shot, mould waste"
+      collection_method: "Join component-specific weighing and stock records to the casting or repair batch."
+      unit: "kg"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_silicone_curing_part
+      process_id: "prepare_practical_set"
+      flow_role: "silicone_curing_part"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Product part/SDS and batch, actual weighed dose and returns, kit coverage"
+      collection_method: "Weigh actual issued material and returned unused stock and reconcile the purchased kit scope."
+      unit: "kg"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_scenery_plywood
+      process_id: "prepare_practical_set"
+      flow_role: "scenery_plywood"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Panel specifications, masses issued and returned, retained scenery asset IDs and waste fate"
+      collection_method: "Weigh actual sheet/offcut masses or use verified material count and matched unit mass."
+      unit: "kg"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_puppet_armature
+      process_id: "prepare_practical_set"
+      flow_role: "puppet_armature"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Spec and reusable asset ID, use across jobs, maintenance, all-use life and kit boundary"
+      collection_method: "Trace checkout/reuse events against matched equipment inventory and maintenance evidence."
+      unit: "item"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Job window and complete asset life"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_incoming_scene_freight
+      process_id: "prepare_practical_set"
+      flow_role: "incoming_scene_freight"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Packed mass, vehicle and loaded route length, beneficiary shares and carrier coverage"
+      collection_method: "Use actual carrier docket and shipment scope for each leg."
+      unit: "t·km"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_stage_lighting_electricity
+      process_id: "animate_and_capture"
+      flow_role: "stage_lighting_electricity"
+      record_type: "Meter or tested state"
+      raw_fields: "Luminaire and meter IDs, intervals and states, kWh or state kW, failed and repeated times"
+      collection_method: "Measure actual fixture or circuit energy and correlate exposure and work-light states."
+      unit: "kWh"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_capture_rig_electricity
+      process_id: "animate_and_capture"
+      flow_role: "capture_rig_electricity"
+      record_type: "Meter or tested state"
+      raw_fields: "Camera/rig/PC asset IDs, state intervals, actual meter values, capture and take log"
+      collection_method: "Join device-state records to meters and actual take and rehearsal IDs."
+      unit: "kWh"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_stage_utility_electricity
+      process_id: "animate_and_capture"
+      flow_role: "stage_utility_electricity"
+      record_type: "Meter or tested state"
+      raw_fields: "Area and occupied/held hours, HVAC state, parent and device metering, other beneficiaries"
+      collection_method: "Reconcile the relevant residual with measured zone loads or evidenced area-hours."
+      unit: "kWh"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_digital_still_camera
+      process_id: "animate_and_capture"
+      flow_role: "digital_still_camera"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Device identity/model, separate lens or controller scope, use, all-life physical allocation driver"
+      collection_method: "Reconcile serial and clock logs with purchase/rental scope and actual beneficial life."
+      unit: "item"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Job window and complete asset life"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_led_fixture
+      process_id: "animate_and_capture"
+      flow_role: "led_fixture"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Fixture model and ID, actual operation and reservation, all-use life, rental contents"
+      collection_method: "Use the actual equipment list, checkout and all-users asset ledger."
+      unit: "item"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Job window and complete asset life"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_motor_camera_rig
+      process_id: "animate_and_capture"
+      flow_role: "motor_camera_rig"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Rig ID, booking and motor use, full life driver, physical coverage"
+      collection_method: "Read actual motion-control log and inclusive asset inventory to allocate device life."
+      unit: "item"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Job window and complete asset life"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_assembly_electricity
+      process_id: "verify_and_deliver"
+      flow_role: "assembly_electricity"
+      record_type: "Meter or tested state"
+      raw_fields: "Site and meter/host, file and job IDs, measured kWh or measured state times, re-export and acceptance scope"
+      collection_method: "Join operator, endpoint and task logs with electricity. Avoid duplicated device states."
+      unit: "kWh"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_assembly_workstation
+      process_id: "verify_and_deliver"
+      flow_role: "assembly_workstation"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Model and serial, integrated hardware boundary and measured job use, full beneficial life"
+      collection_method: "Use the actual asset ledger and clock records. Partition concurrent jobs by measured use."
+      unit: "item"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Job window and complete asset life"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_shot_network
+      process_id: "verify_and_deliver"
+      flow_role: "shot_network"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Actual bytes by direction, route, version, retry and supplied technology, included endpoints"
+      collection_method: "Read observed route counters and supplier logs, reconciling covered boundaries."
+      unit: "GB"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_temporary_shot_hosting
+      process_id: "verify_and_deliver"
+      flow_role: "temporary_shot_hosting"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Storage supplier and region, allocated or occupied bytes, actual duration, copies and coverage"
+      collection_method: "Verify host usage and coverage from object and billing records through both events."
+      unit: "GB·h"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_accepted_stop_motion_shot
+      process_id: "verify_and_deliver"
+      flow_role: "accepted_stop_motion_shot"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Commission and shot ID, take/frame-to-final mapping, final hash or equivalent, receipt and sign-off times"
+      collection_method: "Join approved frame manifest and decoded checks with verified receipt and approval."
+      unit: "item"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Actual job intervals through both delivery and acceptance"
+      site_scope: "Actual lab, workshop, stage or receiving endpoint"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_strike_electricity
+      process_id: "strike_and_account"
+      flow_role: "strike_electricity"
+      record_type: "Meter or tested state"
+      raw_fields: "Strike date, state power/time, circuit and rental boundaries"
+      collection_method: "Match teardown and sorting activity to measured circuits or verified bundled scope."
+      unit: "kWh"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Physical closeout linked back to the job"
+      site_scope: "Actual workshop, stage, carrier or approved waste recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_return_scene_freight
+      process_id: "strike_and_account"
+      flow_role: "return_scene_freight"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Packed tonnes, loaded route, carrier, return obligation and coverage"
+      collection_method: "Use shipment records and distinguish already included roundtrip services."
+      unit: "t·km"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Physical closeout linked back to the job"
+      site_scope: "Actual workshop, stage, carrier or approved waste recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_waste_cured_silicone
+      process_id: "strike_and_account"
+      flow_role: "waste_cured_silicone"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Actual waste mass, condition, batch or asset origin and treatment route"
+      collection_method: "Weigh each segregated batch and match its collection and treatment documents."
+      unit: "kg"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Physical closeout linked back to the job"
+      site_scope: "Actual workshop, stage, carrier or approved waste recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_waste_plywood_offcuts
+      process_id: "strike_and_account"
+      flow_role: "waste_plywood_offcuts"
+      record_type: "Scope-linked operational record"
+      raw_fields: "Actual net mass by board/finish, stock ID, reuse or treatment route/receipt"
+      collection_method: "Match offcut weight and stock classification to treatment documents."
+      unit: "kg"
+      frequency: "Each job or distinct material or equipment event"
+      temporal_coverage: "Physical closeout linked back to the job"
+      site_scope: "Actual workshop, stage, carrier or approved waste recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Traceable lot or activity, measurement and overlap reconciliation"
+    - protocol_id: cp_shot_capture_identity
+      process_id: "animate_and_capture"
+      flow_role: "capture and sequence evidence"
+      record_type: "Frame and take log"
+      raw_fields: "Shot/take and version, pose index, planned and actual exposure passes, used/unselected frame IDs, elapsed movement/reshoot/hold intervals, output frame map"
+      collection_method: "Join exposure logs and shift times to shot intent and check the accepted mapping for intentional holds and replacement frames."
+      unit: "frame; exposure; h"
+      frequency: "Each exposure, restage and rejected take"
+      temporal_coverage: "From setup through final accepted version"
+      site_scope: "Actual stage and capture system"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Take sheet, frame manifest and QC sign-off"
+  calculation_rules:
+    - id: c_throughput
+      applies_to: "Closed cohort, output count and activity denominator"
+      rule: "Join unique activity and shot IDs. N is the number of distinct commissioned shots with verified first successful handoff and final authorization. For coherent periodic reporting, include only the same closed cohort's burdens and accepted items. Carry opening plus new activity less closing work in progress, and reconcile reversal on reopened output. Include finalized failures and booked strike when all corresponding activities can be closed. Divide attributed totals once by N only if positive. With no acceptance, disclose burden and zero count separately."
+      inputs:
+        - "Order and shot ledger"
+        - "activities/opening/closing work"
+        - "receipt and acceptance"
+        - "strike and disposals"
+      output: "Accepted items and normalized exchange totals"
+      source_ids:
+        - unsd-cpc3-stop-motion
+        - novytska-revisions
+        - ec-pef-allocation-2021
+    - id: c_stock
+      applies_to: "Same identified physical material and cohort"
+      rule: "Reconcile measured stock issued plus added material to unused returns, material incorporated or retained, weighed waste and documented losses on the same mass/condition basis. Where multiple substances form a cured component, reconcile combined batch mass with recipe and process records. Trace unexplained variance rather than assigning it to a selected emission. Keep discarded process mass separate from the allocation of asset manufacture and end-of-life."
+      inputs:
+        - "Scale and witnessed lot"
+        - "issued and returned batches"
+        - "conditioned stock"
+        - "transfer/reuse and treatment evidence"
+      output: "Measured per-material mass reconciliation and identified exchanges per item"
+      source_ids:
+        - aardman-puppet-craft
+        - aardman-prop-replacements
+        - ec-pef-allocation-2021
+    - id: c_energy
+      applies_to: "All electricity stages"
+      rule: "For each disjoint stage and site sum meter kWh or measured state kW multiplied by nonoverlapping actual hours. Retain idle and hold for the reserved production where causal. Subtract submeter kWh only within matched parent boundaries and same time. Allocate measured residuals by evidenced physical use across all beneficiaries; close for the same cohort and divide by N."
+      inputs:
+        - "Tagged circuits and devices"
+        - "state power"
+        - "nonoverlap hours"
+        - "all-user pool and attributed share"
+      output: "Allocated kWh per accepted service"
+      source_ids:
+        - dragonframe-capture
+        - doe-metering-2010
+        - nist-si-energy
+        - ec-pef-allocation-2021
+    - id: c_asset
+      applies_to: "One identifiable physical asset"
+      rule: "Multiply one item by job driver divided by that asset's evidenced all-purpose lifetime value of the same driver. Sum the relevant cohort shares and divide by N. Link each component only over its recorded lifespan and included scope. Convert using actual matching model mass only if required. Apply the same relevant allocated share to separate verified disposal mass where not already covered."
+      inputs:
+        - Asset
+        - model
+        - "occupation/use/wear"
+        - "contemporaneous full-life evidence"
+        - "past and remaining use"
+        - "EoL coverage"
+      output: "Fractional item or actual converted mass per service"
+      source_ids:
+        - ec-pef-allocation-2021
+    - id: c_freight
+      applies_to: "Specific movement and mode"
+      rule: "Multiply documented gross tonnes attributable to this order by actual loaded kilometres for each matched leg and sum by compatible freight exchange. Distribute shared legs by actual physical consignments including other jobs. Do not relink the same transport already in a matching supplier inventory."
+      inputs:
+        - "Route/leg and mode"
+        - "packing and shipment masses"
+        - "matched supplier boundaries"
+      output: "Mode-specific t·km per accepted service after dividing by N"
+      source_ids:
+        - menard-corona
+        - ec-pef-allocation-2021
+    - id: c_data
+      applies_to: "Purchased transfer and staging"
+      rule: "Use evidenced actual GB crossing a specified provider route including required previews and retries, and separately sum supported replica GB multiplied by service-window hours. Normalize each by N. Integrate metered onsite device/storage use with distinct external activities using supplier scopes. Use no general volume-to-power conversion."
+      inputs:
+        - "Endpoint and route records"
+        - "byte counters"
+        - occupancy
+        - "period/copies and provider scope"
+      output: "Separate GB and GB·h per accepted item"
+      source_ids:
+        - dragonframe-capture
+        - novytska-revisions
+        - ec-pef-allocation-2021
+  data_quality_requirements:
+    - id: dq_commission
+      applies_to: "Shot applicability and comparison"
+      requirement: "Retain external commission and named shot, approved action and technical spec. Separate film-level contracts and the accepted stage/version of this shot. Specify which motion comes from physical poses and whether downstream effects are outside this item. Compare shot duration, stage scale and allocated scopes explicitly."
+      evidence: "Dated brief or contract, shot list, source capture log and final version map"
+    - id: dq_take
+      applies_to: "Frame timing, continuity and acceptance"
+      requirement: "Inspect full delivered frame sequence, file specification and actual decoding. Check conscious frame holds, poses, timing, framing, focus, flicker/exposure consistency and any unapproved missing or duplicated frame. Trace final file identity/hashes and client receipt plus actual approval. Document successful but unused frames and repeated attempts."
+      evidence: "Capture and reshoot logs, decoded frame manifest, QC signoff and traceable recipient confirmation"
+    - id: dq_resource
+      applies_to: "Site-specific effort and representativeness"
+      requirement: "Report shop and stage geography, shooting setup, stage area/time and actual separately metered work/exposure/control states. Document any shared supplier, local data stack and equipment asset estimates. Sensitivity-test stage hold, lighting usage, failed/unacceptable takes, reuse and expected asset lifetime where significant. Disclose uncertainty and assumptions."
+      evidence: "Bench and circuit metering, reservations, assets and use logs, sensitivity records"
+    - id: dq_stock
+      applies_to: "Material, reusable goods and actual waste"
+      requirement: "Verify measured material receipt, returns and inventory change separately from amortized product burden. Trace treatment by actual material and route with transparent gaps for unknown type or fate. A modelled generic silicone or plywood exchange requires actual material verification."
+      evidence: "Bill of materials, scale and custody records, reused or waste label, collection and provider evidence"
+validation_rules:
+  - rule_id: v_identity
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require one unique authorized shot from physically captured discrete exposures, aligned with the dated external commission and approved shot specification. Output manifest and verified first receipt plus actual acceptance are all required. Unapproved stage footage, preview-only approval and unapproved replacement deliveries do not create an accepted item."
+    source_ids:
+      - unsd-cpc3-stop-motion
+      - menard-corona
+      - novytska-revisions
+  - rule_id: v_clock
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile pose, frame and retake logs with work-state hours, stage bookings and installed-set holds. Check matched circuits and time before subtracting child readings. A negative residual or mismatched allocation denominator requires correction or unresolved status, with no fictional hourly or per-frame factor."
+    source_ids:
+      - dragonframe-capture
+      - doe-metering-2010
+      - nist-si-energy
+      - ec-pef-allocation-2021
+      - dragonframe-reshoot
+  - rule_id: v_actors
+    applies_to: "foreground_dataset_conformance"
+    rule: "Check who owns each material, operation, trip and disposal boundary. Verify actual quantities and no overlap with provider, rental, life-cycle energy, stock manufacture or treatment. Require batch and mass reconciliation and close each tracked reuse history with one cumulative life share."
+    source_ids:
+      - aardman-puppet-craft
+      - aardman-prop-replacements
+      - ec-pef-allocation-2021
+  - rule_id: v_close
+    applies_to: "foreground_dataset_conformance"
+    rule: "Cut off active media support at the later of verified first successful receipt and authorized acceptance. Recognize required attributable strike or return once with the same item even if it follows digital delivery. Verify opening and closing work-in-progress and the paid or unbilled failure/redo ledger. Allocate only the closed cohort numerator to its accepted shot count."
+    source_ids:
+      - dragonframe-capture
+      - novytska-revisions
+      - ec-pef-allocation-2021
+  - rule_id: v_evidence
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require applicable documented method and matching physical instance. Case project durations, campaign budgets, hand replacement counts and footage throughput are not transferable defaults. Verify each unresolved binding explicitly and avoid copying model-specific loads or material types without their actual site evidence."
+    source_ids:
+      - menard-corona
+      - brayleino-thatchers
+      - aardman-puppet-craft
+      - aardman-prop-replacements
+      - dragonframe-capture
+      - ec-pef-allocation-2021
+published_dataset_profile:
+  dataset_role: "Candidate unit process or suitable aggregate for one commissioned stop-motion shot"
+  downstream_use: "Physical animation shot input for an applicable production or editorial study"
+  allowed_use: "Comparable shot with client approval, matched physical and technical route, same boundary and actual evidence"
+  excluded_use: "Own-account production, projects lacking separate shot evidence, standalone effects, full film assembly or distribution and generic time-lapse"
+  required_metadata: "Reference qualifiers, stage and workshop, capture timing, physical material and reuse tracking, actual device and subcontract coverage, successful delivery and acceptance"
+  required_quality_disclosure: "Frame/retry reconciliation, closure of strike and treatment, under-coverage, whole-life uses, allocation drivers and unresolved flow UUIDs"
+  update_trigger: "Change in commissioned output, physical capture technique or supply route, format and handoff, stage setup or metering and materials"
+data_sources:
+  - id: "unsd-cpc3-stop-motion"
+    type: "official_guidance"
+    reference: "[UNSD CPC Version 3.0 Explanatory Notes, PDF p. 523, 96134–96136](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Animation techniques include claymation, distinguished from neighboring visual effects and captioning. No shot or quantitative factors."
+  - id: "menard-corona"
+    type: "literature"
+    reference: "[Nicolas Ménard, Corona's History, opening production account and credits](https://www.nicolasmenard.com/projects/corona-history)"
+    used_for: "Director identifies a Corona Mexico and Observatory commission, practical fabrication after digital blueprints and studio shoot. Campaign-level account, no individual shot acceptance or transferable amounts."
+  - id: "brayleino-thatchers"
+    type: "literature"
+    reference: "[Bray Leino, Bray Leino and Aardman create Pint Sized Perfection, campaign and agency/client statements](https://www.brayleino.co.uk/news/bray-leino-and-aardman-create-pint-sized-perfection/)"
+    used_for: "The brand agency documents external campaign delivery, miniature scene and model making. No input species, shot receipt or industry factor inferred."
+  - id: "aardman-puppet-craft"
+    type: "literature"
+    reference: "[Aardman, Behind the Craft: Thatchers Cider, 26 May 2023, animation techniques and development](https://www.aardman.com/latest-news/2023/may/behind-the-craft-thatchers-cider-pint-sized-perfection/)"
+    used_for: "Producer distinguishes physical armatures, silicone casting, capture lighting and post-capture CG faces. Whole commercial combines methods; no per-shot quantities or materials beyond those identified."
+  - id: "aardman-prop-replacements"
+    type: "literature"
+    reference: "[Aardman and Thatchers Cider collaborate on new campaign, 21 May 2024, on-set props and puppet hand replacement](https://www.aardman.com/latest-news/2024/may/aardman-and-thatchers-cider-collaborate-on-new-campaign/)"
+    used_for: "Producer identifies physical replacement work and part failure. Campaign figures, particular materials and throughput do not set inventory defaults."
+  - id: "dragonframe-capture"
+    type: "extension_guidance"
+    reference: "[Dragonframe Software Features, Animation, Cinematography, DMX Lighting, Motion Control and Export](https://www.dragonframe.com/dragonframe-software/)"
+    used_for: "Technical workflow separates preview, camera exposure, work and capture lights and frame assembly/export. Capabilities do not identify equipment or actual use in cited campaigns."
+  - id: "dragonframe-reshoot"
+    type: "handbook"
+    reference: "[Using Dragonframe, PDF pp. 162–163 (printed 146–147), Reshooting Frames from the Timeline](https://www.dragonframe.com/download/Using%20Dragonframe%202025.pdf)"
+    used_for: "Separate replacement exposures and frames from retained delivered positions. Tool workflow only, no case rate or actual consumption."
+  - id: "novytska-revisions"
+    type: "literature"
+    reference: "[Kate Novytska, Client FAQ, revisions or changes and supplying props](https://www.katenovytska.com/client-faq)"
+    used_for: "Commercial example distinguishing reshoots correcting a provider error from a new separate paid job. No uniform contracting or rates inferred."
+  - id: "ec-pef-allocation-2021"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, corrected Annex I §§3.2.1, 4.4.4 and 4.5, PDF pp. 32, 59 and 87](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "Adapted functional reference, relevant capital and physical attribution. No animation factors."
+  - id: "doe-metering-2010"
+    type: "official_guidance"
+    reference: "[US DOE FEMP Operations & Maintenance Best Practices Guide 3.0, Chapter 8 §§8.4.5, 8.5.1 and 8.8](https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf)"
+    used_for: "Planning and hierarchy of meters, not an equipment power or studio layout source."
+  - id: "nist-si-energy"
+    type: "standard"
+    reference: "[NIST SP 811 Appendix B.9, Energy, kilowatt hour to megajoule](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)"
+    used_for: "Unit conversion, 1 kWh = 3.6 MJ."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:7ad80b98837a972fffab179fb28fe47c2bd7def95d5de56d52f6a5e70ed453bf"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7709"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7709
+          line: 63
+          column: 1
+        end:
+          offset: 11975
+          line: 84
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Executed or traceable shot commission, identifiable approved brief/animatic, client assets and prepared reference materials if supplied |\n| starting_condition_role | Inherit externally supplied story and prior IP. Include the first shot-specific preparatory activity, buying/fabrication, or inbound shipment. Treat pre-existing owned or borrowed physical stock according to actual condition, maintenance and supported lifetime attribution. |\n| product_classification_scope | CPC 3.0 96135 limited to separately identifiable client-commissioned physical stop-motion shot |\n| recursive_input_rule | Link actual stage energy and utilities, asset manufacture/retirement, puppet/scene supplies and transport, top-level commissioned subprocesses, outgoing waste treatment and data services under compatible geography and coverage. Match purchased boundaries before adding foreground components. |\n| upstream_dataset_requirement | Match actual material composition and waste route, supply stage of bought items, model and useful life, grid location and time, transport mode and distance, and data service tier and region. Mark unresolved facts, quantities and identities. |\n| disclosure | Declare actual set and stage layout, timing/format and asset condition, dry runs and failures, meters, through-gate staging, material balance, bill of materials, actor boundaries and associated physical closure. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_plan | Shot brief and assets | Include a shot-specific storyboard or motion blocking, modelling for physical fabrication, fabrication or adaptation, assembly and repairs, actual supplier manufacturing and transport, setup and storage between required takes. A borrowed or existing item is accounted for as used under its verified state; do not add manufacture of the entire client project. | unsd-cpc3-stop-motion; menard-corona; brayleino-thatchers; ec-pef-allocation-2021 |\n| b_stage | Set construction, animation and capture | Include practical set and puppets, camera/lens/support, lights and controls, rig positioning, image preview or assist, cameras and tethering, heat or cooling and room-support attributable to preparation, manipulation, rehearsals, actual exposures, reset and repeat. Trace test, work-light, exposure, standby and powered-down intervals independently. Record actual parts replacement and work on withdrawn takes. | aardman-puppet-craft; aardman-prop-replacements; dragonframe-capture; doe-metering-2010; dragonframe-reshoot |\n| b_deliver | Final shot and client review | Include importing and sequencing captured frames, intended timing holds, technical QC, test and preview renders, authorized corrective work, file staging, retries, first successful transfer and required client review through both verified receipt and actual acceptance. Exclude subsequent programme editing, digital effects on the accepted shot, distribution and retention beyond both events. Preview approval needs traceable linkage to the technically conforming final file. | dragonframe-capture; novytska-revisions; ec-pef-allocation-2021 |\n| b_strike | Practical breakdown and material fate | Include removal of shot-specific sets, return of loaned gear where part of the activity, waste collection and actual treatment, and the reuse handover. Book these attributable operations once even where physical strike follows the digital handoff. Record eventual treatment of retained shared assets only as their lifespan share. Additional archiving, storage or making later variants is outside this service. | aardman-prop-replacements; ec-pef-allocation-2021 |\n| b_supply | Multi-actor supply and contracted changes | Track artisan, stage, equipment lessor, carrier, capture provider, media host and recipient scopes. Use a matched bundled service and supplement confirmed omissions, or reconstruct the full purchased boundary using disjoint attributable exchanges. Include in-scope retakes even if unbilled. A separately commissioned new shot or changed brief with distinct accepted output is accounted for separately. | menard-corona; novytska-revisions; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 181
+              line: 8
+              column: 1
+            end:
+              offset: 238
+              line: 8
+              column: 58
+          text: "# Commissioned physical stop-motion animation of one shot"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7709
+              line: 63
+              column: 1
+            end:
+              offset: 7730
+              line: 63
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_30361"
+      family: "allocation"
+      span:
+        start:
+          offset: 30361
+          line: 443
+          column: 1
+        end:
+          offset: 34027
+          line: 454
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_split | Exclusive order and separable activities | Assign shot-specific puppet work, operator or device times, freight, reshoots and repair directly by actual records. Keep separately commissioned digital effects, editorial and other shots outside the assigned shot. When a redelivery is a correction of the same output, retain it with that original shot even if billed differently. | menard-corona; brayleino-thatchers; novytska-revisions; ec-pef-allocation-2021 |\n| a_shared | Shared fabrication batch, table, stage or utilities | Split actual work and meters first. Choose a proportional causal driver for the unresolved pool such as each finished component's measured material and processing use, net occupied stage area-hours or logged fixture/state use. Include other jobs, concurrent uses and actual reservation when they benefit from the same pool. Use panel/room and device overlap only to compute measured residual, and assign the remainder and disclosed unallocated usage consistently. | doe-metering-2010; ec-pef-allocation-2021; aardman-puppet-craft |\n| a_life | Shared equipment, long-lived puppets and scenery | Track specific asset manufacture, repair, replacement and treatment edges. Allocate manufacture and refurbishment over the evidenced actual full beneficial life of that asset/part using same-unit occupancy, use or repair wear for all beneficiaries, including uses outside stop motion. For an open life retain a remaining-use estimate and uncertainty; at retirements reconcile total actual use and require each included lifetime burden's shares to sum to one across all jobs and periods. Do not link full supply or treatment for both constituent material and an aggregate asset that already includes it. | aardman-puppet-craft; aardman-prop-replacements; ec-pef-allocation-2021 |\n| a_inventory | Material issue, waste, return and repair | Distinguish unused returns, retained usable sets and parts, disassembly waste, processing losses, and external reuse or ready-for-treatment waste. Reuse changes the material balance and beneficial use ledger. It does not create a second manufacture burden for the same physical material or a substitution credit without a separately specified method and evidence. | menard-corona; aardman-prop-replacements; ec-pef-allocation-2021 |\n| a_failed | Failed take, order and work carried between periods | Retain preparation, rejected tests, failed shoots, parts failures, retakes and corrections in each shot ledger, irrespective of payment or preview acceptance. Carry all open work by unique activity and shot ID exactly once through opening and closing work in progress. Assign finally failed related shots to the homogeneous closed cohort numerator with no accepted items. Close physical obligations in the same cohort as the accepted shot; reverse and reconcile earlier closure if a shot is reopened. | aardman-prop-replacements; dragonframe-capture; novytska-revisions; ec-pef-allocation-2021; dragonframe-reshoot |\n| a_provider | Service purchases and separate waste or data provision | Use a verified included provider inventory and add only physical exchanges confirmed to be uncovered. Alternatively reconstruct the full activity from mutually exclusive scoped components. For final packaging, transmission and required work at recipients, state electricity, network, temporary hosting, hardware and treatment coverage per provider and site. Unknown material coverage is a disclosed gap, not zero. | menard-corona; novytska-revisions; doe-metering-2010; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 181
+              line: 8
+              column: 1
+            end:
+              offset: 238
+              line: 8
+              column: 58
+          text: "# Commissioned physical stop-motion animation of one shot"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 30361
+              line: 443
+              column: 1
+            end:
+              offset: 30401
+              line: 443
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_52168"
+      family: "validation"
+      span:
+        start:
+          offset: 52168
+          line: 503
+          column: 1
+        end:
+          offset: 54686
+          line: 513
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | An accepted service item is claimed | Require one unique authorized shot from physically captured discrete exposures, aligned with the dated external commission and approved shot specification. Output manifest and verified first receipt plus actual acceptance are all required. Unapproved stage footage, preview-only approval and unapproved replacement deliveries do not create an accepted item. | unsd-cpc3-stop-motion; menard-corona; novytska-revisions |\n| v_clock | Set, camera, lamps and utility resource hours | Reconcile pose, frame and retake logs with work-state hours, stage bookings and installed-set holds. Check matched circuits and time before subtracting child readings. A negative residual or mismatched allocation denominator requires correction or unresolved status, with no fictional hourly or per-frame factor. | dragonframe-capture; doe-metering-2010; nist-si-energy; ec-pef-allocation-2021; dragonframe-reshoot |\n| v_actors | Purchased, borrowed or allocated activities or components | Check who owns each material, operation, trip and disposal boundary. Verify actual quantities and no overlap with provider, rental, life-cycle energy, stock manufacture or treatment. Require batch and mass reconciliation and close each tracked reuse history with one cumulative life share. | aardman-puppet-craft; aardman-prop-replacements; ec-pef-allocation-2021 |\n| v_close | Reporting crosses delivery, acceptance or physical strike | Cut off active media support at the later of verified first successful receipt and authorized acceptance. Recognize required attributable strike or return once with the same item even if it follows digital delivery. Verify opening and closing work-in-progress and the paid or unbilled failure/redo ledger. Allocate only the closed cohort numerator to its accepted shot count. | dragonframe-capture; novytska-revisions; ec-pef-allocation-2021 |\n| v_evidence | A benchmark or material/asset factor is used | Require applicable documented method and matching physical instance. Case project durations, campaign budgets, hand replacement counts and footage throughput are not transferable defaults. Verify each unresolved binding explicitly and avoid copying model-specific loads or material types without their actual site evidence. | menard-corona; brayleino-thatchers; aardman-puppet-craft; aardman-prop-replacements; dragonframe-capture; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 181
+              line: 8
+              column: 1
+            end:
+              offset: 238
+              line: 8
+              column: 58
+          text: "# Commissioned physical stop-motion animation of one shot"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 52168
+              line: 503
+              column: 1
+            end:
+              offset: 52190
+              line: 503
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_plan"
+      identity_kind: "explicit"
+      unit_id: "normative_7709"
+      source_span:
+        start:
+          offset: 9289
+          line: 78
+          column: 1
+        end:
+          offset: 9768
+          line: 78
+          column: 480
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_stage"
+      identity_kind: "explicit"
+      unit_id: "normative_7709"
+      source_span:
+        start:
+          offset: 9769
+          line: 79
+          column: 1
+        end:
+          offset: 10346
+          line: 79
+          column: 578
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_deliver"
+      identity_kind: "explicit"
+      unit_id: "normative_7709"
+      source_span:
+        start:
+          offset: 10347
+          line: 80
+          column: 1
+        end:
+          offset: 10935
+          line: 80
+          column: 589
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_strike"
+      identity_kind: "explicit"
+      unit_id: "normative_7709"
+      source_span:
+        start:
+          offset: 10936
+          line: 81
+          column: 1
+        end:
+          offset: 11452
+          line: 81
+          column: 517
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_supply"
+      identity_kind: "explicit"
+      unit_id: "normative_7709"
+      source_span:
+        start:
+          offset: 11453
+          line: 82
+          column: 1
+        end:
+          offset: 11973
+          line: 82
+          column: 521
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_split"
+      identity_kind: "explicit"
+      unit_id: "normative_30361"
+      source_span:
+        start:
+          offset: 30473
+          line: 447
+          column: 1
+        end:
+          offset: 30942
+          line: 447
+          column: 470
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_30361"
+      source_span:
+        start:
+          offset: 30943
+          line: 448
+          column: 1
+        end:
+          offset: 31541
+          line: 448
+          column: 599
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_life"
+      identity_kind: "explicit"
+      unit_id: "normative_30361"
+      source_span:
+        start:
+          offset: 31542
+          line: 449
+          column: 1
+        end:
+          offset: 32282
+          line: 449
+          column: 741
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_30361"
+      source_span:
+        start:
+          offset: 32283
+          line: 450
+          column: 1
+        end:
+          offset: 32774
+          line: 450
+          column: 492
+    - pointer: "/allocation_rules/4"
+      rule_id: "a_failed"
+      identity_kind: "explicit"
+      unit_id: "normative_30361"
+      source_span:
+        start:
+          offset: 32775
+          line: 451
+          column: 1
+        end:
+          offset: 33458
+          line: 451
+          column: 684
+    - pointer: "/allocation_rules/5"
+      rule_id: "a_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_30361"
+      source_span:
+        start:
+          offset: 33459
+          line: 452
+          column: 1
+        end:
+          offset: 34025
+          line: 452
+          column: 567
+    - pointer: "/validation_rules/0"
+      rule_id: "v_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_52168"
+      source_span:
+        start:
+          offset: 52262
+          line: 507
+          column: 1
+        end:
+          offset: 52733
+          line: 507
+          column: 472
+    - pointer: "/validation_rules/1"
+      rule_id: "v_clock"
+      identity_kind: "explicit"
+      unit_id: "normative_52168"
+      source_span:
+        start:
+          offset: 52734
+          line: 508
+          column: 1
+        end:
+          offset: 53210
+          line: 508
+          column: 477
+    - pointer: "/validation_rules/2"
+      rule_id: "v_actors"
+      identity_kind: "explicit"
+      unit_id: "normative_52168"
+      source_span:
+        start:
+          offset: 53211
+          line: 509
+          column: 1
+        end:
+          offset: 53649
+          line: 509
+          column: 439
+    - pointer: "/validation_rules/3"
+      rule_id: "v_close"
+      identity_kind: "explicit"
+      unit_id: "normative_52168"
+      source_span:
+        start:
+          offset: 53650
+          line: 510
+          column: 1
+        end:
+          offset: 54165
+          line: 510
+          column: 516
+    - pointer: "/validation_rules/4"
+      rule_id: "v_evidence"
+      identity_kind: "explicit"
+      unit_id: "normative_52168"
+      source_span:
+        start:
+          offset: 54166
+          line: 511
+          column: 1
+        end:
+          offset: 54684
+          line: 511
+          column: 519
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7709"
+      source_span:
+        start:
+          offset: 7709
+          line: 63
+          column: 1
+        end:
+          offset: 7730
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7709"
+      source_span:
+        start:
+          offset: 7758
+          line: 67
+          column: 1
+        end:
+          offset: 9217
+          line: 74
+          column: 229
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_30361"
+      source_span:
+        start:
+          offset: 30361
+          line: 443
+          column: 1
+        end:
+          offset: 30401
+          line: 443
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_52168"
+      source_span:
+        start:
+          offset: 52168
+          line: 503
+          column: 1
+        end:
+          offset: 52190
+          line: 503
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:7ad80b98837a972fffab179fb28fe47c2bd7def95d5de56d52f6a5e70ed453bf"
+  generated_content_sha256: "sha256:6173b14112e9dd2547f6f3d37c530c073fec80296d189e93e20206fdded76703"

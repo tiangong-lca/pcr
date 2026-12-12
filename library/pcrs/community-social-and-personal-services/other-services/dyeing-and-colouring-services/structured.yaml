@@ -1,10 +1,1333 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97150"
-  title: "Dyeing and colouring services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.dyeing-and-colouring-services"
+  classification_refs: "CPC 3.0 97150, narrower. The frozen subclass includes non-production dyeing and colouring of apparel and other textile articles."
+  covered_products: "Standalone whole-garment re-dyeing of previously worn cotton-shell apparel by aqueous reactive batch immersion with sodium chloride and sodium carbonate."
+  excluded_products: "Manufacturing dyeing, yarn or cloth finishing, non-cotton shells, other dye or colour-removal routes, other textile articles, leather and fur, hair colouring, separately sold cleaning, pressing or repair."
+  representative_product: "Completed restoration of an eligible faded cotton shirt to an agreed darker shade or shade range using a documented fibre-reactive bath and wash-off route."
+  production_route: "Verify receipt and condition → compatible cleaning or wet-out → batch immersion and fixation → drain, rinse and wash-off → dry and check appearance and usefulness → return. Trace spent liquids and collected residues to treatment."
+  market_state: "Completed, accepted and dry re-dyed garment physically returned to its owner or documented nominee at the declared handover point."
+functional_unit:
+  what: "Re-dye and return eligible customer-owned cotton-shell garments at the declared operator handover point."
+  how_much: "Service for 1 kg of accepted and handed-back apparel, measured as net dry intake mass before any service wetting or treatment."
+  how_well: "Compare the dry article against the agreed shade target or outcome range using the recorded lighting and assessment convention. Check expected seams and trims, visible unevenness, stains, and service-related damage, shrinkage or distortion against order criteria and intake condition. Record any permitted exceptions. Where the order requires measurable colour difference or fastness, apply the agreed method and acceptance limits with an actual record."
+  how_long_or_cycle: "Complete the linked order from receipt and inspection to drying, quality release and actual handover. Include all attempts, attributable holding and preparation. Tie cross-period jobs to the final closed outcome."
+  reference_flow_link: "accepted_redye_service"
+system_boundary:
+  rules:
+    - rule_id: custody_and_scope
+      applies_to: "receipt through actual handover"
+      rule: "Include causal intake inspection, preparation, sorting, staging, service packaging and any provider-controlled transfer between its intake, dyeing and declared handover locations. Declare the point and avoid mixing on-site and delivery offers. Customer travel before receipt and after handover is outside. Return the same garment. Account for rejected or damaged items still held or separately returned and trace any documented authorized disposition. Exclude downstream garment use and avoided garment manufacture from this inventory."
+      source_ids:
+        - unsd-cpc3-dyeing
+        - mittan-redye
+        - ilcd-allocation
+    - rule_id: reactive_and_wash_off
+      applies_to: "bath, fixation, rinse, finishing"
+      rule: "Separately capture preparation contact water, initial and added bath liquor, chemical dissolution and dosing, agitation and heating, actual dwell and fixation conditions, draining and wet carryover, rinse stages, warm surfactant wash-off, extraction, drying and vessel cleaning. Distinguish dissolved and hydrolysed dye from colour retained on garments. Keep verified internal liquid reuse and direct waste transfers on distinct ledgers."
+      source_ids:
+        - jacquard-immersion
+        - jrc-textiles
+    - rule_id: aqueous_and_residue_fate
+      applies_to: "water, concentrated leftovers and solids"
+      rule: "Trace drained bath, wash-off, rinses and cleaning water to an identified treatment receiver. Log separately managed concentrates, lint, filter media and treatment sludge only where generated. If streams mix before transfer, retain substream observations and report the single combined exchange at that interface. Model actual transport, treatment, discharge and residue destination once. Where equalization, pH adjustment, biological treatment, coagulation, adsorption or oxidation is used, record the evidenced sequence, individually identified treatment inputs and solids or liquid exits. No dye removal or chloride removal follows solely from routing to biological treatment. Document incidents with quantity and actual compartment. Routine untreated discharge lacks an eligible treatment route."
+      source_ids:
+        - jrc-textiles
+    - rule_id: support_and_retirement
+      applies_to: "shared utilities, packing and assets"
+      rule: "Include the actual vessel, extractor, drying equipment and any dedicated collection or treatment equipment from supply and installation through recorded maintenance, replacement and retirement. Attribute real overheads such as heating, drying fans and lights where material. Separate actual water, energy, facility and packaging flows by identity. Include each material additional product, waste or emission with a measured basis or documented estimation method."
+      source_ids:
+        - jrc-textiles
+        - ilcd-allocation
+boundary_abstraction:
+  declared_starting_condition: "Used customer-owned cotton-shell garments received, identified and weighed before service preparation."
+  starting_condition_role: "The garment remains in customer ownership and establishes custody and the reference basis. Original garment production and past use remain outside the service inventory."
+  product_classification_scope: "Paid re-dye of existing finished cotton-shell clothing, outside apparel manufacturing."
+  recursive_input_rule: "Repeated wet-out, re-dye, wash-off, drying and assessment for the same order remain in the route. Trace any eligible contracted dye shop by measured activity and custody records."
+  upstream_dataset_requirement: "Link actual dye formulation and each auxiliary, water, energy, packaging, actual transport included in the service, asset supply and service water and residue treatments to compatible datasets."
+  disclosure: "Report route eligibility, quality agreed and achieved, handover point, preparation/heat/dry conditions, ready and open stock, all attempts, treatment boundaries, allocation and uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed reactive re-dyeing service for worn cotton garments"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Site and reporting period"
+    - "order and item identifiers"
+    - "prior wear and fibre and trim compatibility"
+    - "dry intake mass and tare convention"
+    - "starting shade and accepted outcome"
+    - "batch recipe and chemistry"
+    - "bath check and rinse sequence"
+    - "drying and energy route"
+    - "failed and repeat outcome"
+    - "actual handover and open-order cutoffs"
+    - "wastewater and solid-residue destination"
+    - "attributable asset lifetime activity."
+reference_flows:
+  []
+measurement_rules:
+  - id: service_mass
+    applies_to: "completed service"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh each dry unbagged garment before treatment, or subtract measured carrier tare. Record a consistent dryness or conditioning convention, calibrated scale and any repeat weighing. Keep permanent trims in the declared basis consistently. Never use wet delivery mass, nominal machine capacity or final weight in place of the intake value."
+  - id: bath_and_dose
+    applies_to: "water, recipe and liquid residues"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh each as-dosed named product and each bulk liquor, or convert metered volume using actual matched density. Record formulation, grade, physical form, relevant concentration and dissolving-water quantity. Express bath ratio as measured kg of liquor per kg of dry loaded garments, including the documented point in the process used for the ratio. Record pH, temperature and time at corresponding phases."
+  - id: water_load_basis
+    applies_to: "aqueous waste and final treated effluent"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Match collected volumes to representative composition and periods. Report COD as oxygen equivalent, salts and measured substances on their named basis, and colour, pH and conductivity with the actual test and unit. Use colour, pH and conductivity as observations; retain separate evidence for a species concentration."
+  - id: energy_basis
+    applies_to: "electricity, process-water heating and drying"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Convert measured electricity at exactly 3.6 MJ/kWh. Where a separately metered heating utility is supplied, use its recorded net delivery, tracking supply/return states and matching thermal and water accounting. For on-site heating, inventory the actual energy source and count the delivered heat only as an internal activity. Include any actual fuel/device-specific direct emissions as separate named flows."
+process_map:
+  - id: prepare
+    name: "Intake, shade assessment and preparation"
+    inclusion: "required"
+    inclusion_condition: "Check each garment and document actual prewash or wet-out when used."
+    role: "intake and foreground preparation"
+    quantitative_reference: "per reference flow"
+  - id: dye
+    name: "Reactive batch immersion and fixation"
+    inclusion: "required"
+    inclusion_condition: "Record the actual dye formulation, electrolyte, alkali, bath sequence and use by garment and attempt."
+    role: "foreground colour application"
+    quantitative_reference: "per reference flow"
+  - id: washoff
+    name: "Rinsing, wash-off and extraction"
+    inclusion: "required"
+    inclusion_condition: "Record separate fills, the real heat and wash chemistry, and actual clothing and liquor carryover."
+    role: "removal of loose dye"
+    quantitative_reference: "per reference flow"
+  - id: release
+    name: "Drying, acceptance and custody release"
+    inclusion: "required"
+    inclusion_condition: "Track the drying route, agreed and achieved condition, and handover or nonconforming disposition."
+    role: "reference service output"
+    quantitative_reference: "per reference flow"
+  - id: manage
+    name: "Treatment and route support"
+    inclusion: "required"
+    inclusion_condition: "Trace each aqueous and solid exit, incidental releases, shared utility and actual asset supply."
+    role: "environmental fate and capital"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare
+    label: "Intake, shade assessment and preparation"
+    inputs:
+      product:
+        - row_id: received_cotton_garment
+          role: "Received worn cotton-shell garment in customer custody"
+          name: "Received worn cotton-shell garment in customer custody"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Trace uniquely identified article intake on the recorded dry-mass basis including unsuccessful work. Link to the customer and condition record without assigning upstream manufacture."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_orders."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - mittan-redye
+                - unsd-cpc3-dyeing
+            ranges: []
+        - row_id: prep_water
+          role: "Supplied water for garment preparation"
+          name: "Supplied water for garment preparation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Meter actual wet-out and prewash water, including any preparation filling before the dye bath. Separate fresh supply from verified internal reuse."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+            ranges: []
+        - row_id: prewash_detergent
+          role: "Metered garment prewash detergent formulation"
+          name: "Metered garment prewash detergent formulation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the actual supplier product if used in preparation. Identify the trade grade, SDS and as-dosed mass. Use one row per actual formulation in this role."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_chemistry."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_chemistry
+              source_ids:
+                - jacquard-immersion
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: prewash_liquid
+          role: "Spent garment-preparation water"
+          name: "Spent garment-preparation water"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure drained prewash water excluding attached carryover into the dye bath. Record its connection to the separate or combined receiving stream."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+      elementary:
+        []
+  - id: dye
+    label: "Reactive batch immersion and fixation"
+    inputs:
+      product:
+        - row_id: reactive_dye_formulation
+          role: "Commercial fibre-reactive dye formulation dosed to the batch"
+          name: "Commercial fibre-reactive dye formulation dosed to the batch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Create one row per identified supplier product or assayed single chemical. Retain each known colour-index identity, active share and agent grade where disclosed. For a proprietary mixture use the documented formulation supply basis and disclose undisclosed shares; never label the whole product as one active dye."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_chemistry."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_chemistry
+              source_ids:
+                - mittan-redye
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+        - row_id: sodium_chloride
+          role: "Sodium chloride electrolyte dosed to the dye bath"
+          name: "Sodium chloride electrolyte dosed to the dye bath"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure separately added sodium chloride by grade and purity. For salt included in a supplier dye formulation keep it as an attribute unless the model uses a disaggregated formulation inventory in place of the product supply."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_chemistry."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_chemistry
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+        - row_id: sodium_carbonate
+          role: "Sodium carbonate fixation alkali dosed to the dye bath"
+          name: "Sodium carbonate fixation alkali dosed to the dye bath"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure dosing by actual product mass. Record hydration state or solution grade and concentration and convert to anhydrous active mass only for a stated chemistry balance. Retain staged dosing and pH evidence."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_chemistry."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_chemistry
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+        - row_id: bath_water
+          role: "Supplied water for dye liquor and chemical dissolution"
+          name: "Supplied water for dye liquor and chemical dissolution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record direct bath fill, separate dissolution water and actual top-up once, with fill time and temperature. Do not count an internal transfer from preparation as supply."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: spent_dyebath
+          role: "Drained spent reactive dye liquor"
+          name: "Drained spent reactive dye liquor"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure after final in-vessel bath and before mixing into rinse waste. Subtract only verified internal reuse, and record retained wet carryover to rinse separately. Trace the bulk waste route and characterize colour, conductivity and matched analyte loads."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+        - row_id: leftover_dye_stock_solution
+          role: "Unapplied reactive dye stock solution sent to treatment"
+          name: "Unapplied reactive dye stock solution sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "For a segregated concentrated remainder record wet mass, dye identity or formulation, retained inventory and final receiver. If deliberately included in a counted mixed treatment stream keep substream records and count one external transfer."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residues."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - jrc-textiles
+            ranges: []
+      elementary:
+        []
+  - id: washoff
+    label: "Rinsing, wash-off and extraction"
+    inputs:
+      product:
+        - row_id: rinse_water
+          role: "Supplied water for rinsing and dye wash-off"
+          name: "Supplied water for rinsing and dye wash-off"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure each rinse and soap bath fill or verified combined meter allocation. Identify actual temperatures, any retained liquor or reused wash water and any separate extraction cycle."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+        - row_id: washoff_surfactant
+          role: "Metered surfactant formulation for washing off loose dye"
+          name: "Metered surfactant formulation for washing off loose dye"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record actual formulated product and its as-dosed amount during wash-off. Establish with batch sheets whether the chemical was used. For a different actual additive create a separate material row and verify process applicability."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_chemistry."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_chemistry
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: washoff_liquid
+          role: "Spent warm surfactant wash-off liquor"
+          name: "Spent warm surfactant wash-off liquor"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure the outgoing bulk soap-bath liquor and identify any separate routing. Wet fabric hold-up proceeds to following rinses; record representative dissolved residual dye and COD observations where material."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+        - row_id: rinse_wastewater
+          role: "Spent rinse and dewatering effluent"
+          name: "Spent rinse and dewatering effluent"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record each rinsing or extracted liquid stream, combine only after physical mixing or documented treatment-compatibility. Exclude any separately measured wash-off liquor from this row."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+      elementary:
+        []
+  - id: release
+    label: "Drying, acceptance and custody release"
+    inputs:
+      product:
+        - row_id: drying_electricity
+          role: "Electricity used for dewatering and drying equipment"
+          name: "Electricity used for dewatering and drying equipment"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Submeter actual dewatering and drying drives or allocated duty, including fans and site-controlled electric dryer heat. Allocate extracted-water handling under wash-off and electricity for that equipment once, even for combined equipment. For passive drying record the mode and measured allocation of any real support loads."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utilities."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - jacquard-immersion
+                - ilcd-allocation
+            ranges: []
+        - row_id: paper_packaging
+          role: "Paper packaging supplied for garment handover"
+          name: "Paper packaging supplied for garment handover"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used weigh the actual paper wrapping or bag and assign manufacture by evidence. Separately identify each other material, and attribute the lifecycle of any reusable hanger or carrier over measured uses."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residues."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - mittan-redye
+                - ilcd-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_redye_service
+          role: "Completed reactive re-dyeing service for worn cotton garments"
+          name: "Completed reactive re-dyeing service for worn cotton garments"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reference exchange. Count only unique accepted garments physically handed over, using their dry intake mass. A completed repeat contributes the article once. Record custody of every rejected or unclaimed article separately."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - mittan-redye
+                - unsd-cpc3-dyeing
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: manage
+    label: "Treatment and route support"
+    inputs:
+      product:
+        - row_id: process_electricity
+          role: "Electricity for bath, rinse and shared service loads"
+          name: "Electricity for bath, rinse and shared service loads"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Count measured heaters, pumps, mixers, treatment and standby attributable to this service. Exclude separately metered drying and dewatering electricity already counted. Add separately identified fuel or purchased-heat flows if actually used, with corresponding supply-water or onsite fuel/combustion boundary."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_utilities."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+                - ilcd-allocation
+            ranges: []
+        - row_id: equipment_cleaning_water
+          role: "Supplied water for equipment cleaning"
+          name: "Supplied water for equipment cleaning"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual water supplied for cleaning the dye vessel or associated equipment, excluding any same water already measured by a prewash or rinse meter."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+        - row_id: batch_dye_vessel_asset
+          role: "Installed batch dye vessel asset share"
+          name: "Installed batch dye vessel asset share"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Allocate installed supplier inventory or net dry vessel mass. Treat independently collected extractor, heater and dryer or racks as distinct assets; integrated constituents enter only once. Verify each causal lifetime driver."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - ilcd-allocation
+                - jrc-textiles
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: equipment_cleaning_wastewater
+          role: "Dye equipment cleaning wastewater"
+          name: "Dye equipment cleaning wastewater"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Log spent cleanout including start-up and shade changes. Track retained residues and receiver. If it is measured in combined site discharge use this observation for reconciliation rather than as a second external exchange."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jacquard-immersion
+                - jrc-textiles
+            ranges: []
+        - row_id: combined_trade_effluent
+          role: "Combined dye-service wastewater sent to external treatment"
+          name: "Combined dye-service wastewater sent to external treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when the dye shop actually transfers a combined trade effluent via the documented sewer or transfer route. Use the bulk quantity once at this interface. If incoming branches remain segregated or are treated in-house, represent their actual boundaries instead of this combined external row."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jrc-textiles
+            ranges: []
+        - row_id: collected_dye_lint
+          role: "Dye-service lint collected before discharge"
+          name: "Dye-service lint collected before discharge"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where screened lint is collected separately weigh net waste and record water fraction and recipient. No parallel discharge mass of the same collected solids."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residues."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - jrc-textiles
+            ranges: []
+        - row_id: spent_dye_filter_media
+          role: "Spent filter medium from dye-liquor or wastewater treatment"
+          name: "Spent filter medium from dye-liquor or wastewater treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Where actually used and replaced, identify one actual medium per row, weigh discarded media including adhered liquor on a declared basis, and link to the receiver."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residues."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - jrc-textiles
+            ranges: []
+        - row_id: onsite_treatment_sludge
+          role: "Dewatered sludge from on-site dye-service wastewater treatment"
+          name: "Dewatered sludge from on-site dye-service wastewater treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for in-boundary treatment only when sludge is generated. Record wet quantity, solids and named relevant analytes separately and trace stabilization, hauling and destination. Do not duplicate sludge from a linked external treatment process."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_residues."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_residues
+              source_ids:
+                - jrc-textiles
+            ranges: []
+      elementary:
+        - row_id: treated_effluent_chloride
+          role: "Chloride released in final effluent to named receiving water"
+          name: "Chloride released in final effluent to named receiving water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only at a verified treatment-to-environment interface within the modelled treatment boundary, with measured or demonstrated appropriate mass load and receiving compartment. Sewer transfer and purchased salt do not establish this load."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jrc-textiles
+            ranges: []
+        - row_id: treated_effluent_cod
+          role: "Chemical oxygen demand released in final effluent to named receiving water"
+          name: "Chemical oxygen demand released in final effluent to named receiving water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use oxygen-equivalent mass at the actual treatment outlet if the downstream model has a matching COD flow. Record sampling basis and assess possible overlap with individually modelled organic species for each applied impact method. Colour and COD are not parent-dye concentration."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jrc-textiles
+            ranges: []
+        - row_id: treated_effluent_parent_dye
+          role: "Identified parent reactive dye in final effluent to named receiving water"
+          name: "Identified parent reactive dye in final effluent to named receiving water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Instantiate separately per identified parent-dye species with a compatible flow and measured or validated prediction of actual final-outlet species load. A purchase identity or measured colour alone cannot establish the species or mass in the outlet."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jrc-textiles
+            ranges: []
+        - row_id: treated_effluent_hydrolysate
+          role: "Identified reactive dye hydrolysis product in final effluent to named receiving water"
+          name: "Identified reactive dye hydrolysis product in final effluent to named receiving water"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "If applicable instantiate one row per identified hydrolysis product tied to actual final-outlet measurement or validated fate evidence. Report uncharacterized relevant fractions as gaps and never rename them as the unchanged input dye."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_liquids."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liquids
+              source_ids:
+                - jrc-textiles
+            ranges: []
+allocation_rules:
+  - rule_id: shared_bath_and_site
+    applies_to: "multi-order batches and shared resources"
+    rule: "Subdivide by actual formulation additions, water fills, meters and work events. Within one homogeneous cotton load of the same treatment conditions, apportion remaining inseparable bath activity by measured dry mass loaded on that attempt. For materially different shades, compatible garments with different absorption, or partly separate phases, use separately measured processes or demonstrate a physical member-specific driver. For shared water use, heat, equipment, environmental controls, and support, first account for distinct meters and then use actual phases and load, volume, measured duty, or causal ventilation or occupied-area time. Include all facility services in shared totals even when outside this PCR. Reconcile to measured totals and disclose uncertainty. Rates and retail value cannot substitute for physical causation."
+    source_ids:
+      - jacquard-immersion
+      - ilcd-allocation
+  - rule_id: rework_reuse_and_handover
+    applies_to: "rework, failed attempts and internal reuse"
+    rule: "Link each trial, affected order, wet reprocessing step, drying and waste quantity to its cause. Attribute unresolved, aborted or permanently rejected attempted jobs to the eligible service cohort before normalization. Track pending garments and related activity consistently across cutoff, then respect their final status. Once handed over, a uniquely accepted garment contributes its dry intake mass once. Reconcile reused liquid to its parent, destination and later purge. Keep the same active dye, water or residues from being counted once as new inputs and again as returns; assign replenishment and reuse handling where caused. Internal use, retained garment value and avoided replacement produce no market coproduct or credit."
+    source_ids:
+      - mittan-redye
+      - jrc-textiles
+      - ilcd-allocation
+  - rule_id: asset_lifetime_share
+    applies_to: "vessels, extractors, drying plant, collection or treatment plant"
+    rule: "For each asset allocate its installation, maintenance and end-of-life system to the applicable share of complete service-life activity. Match actual vessel duty or documented batch-volume hours, extractor or drying activity, and measured treatment throughput or duty if causally applicable. Include all uses, downtime and nonproduction phases where causally allocable, recorded past use and an evidenced forecast of remaining activity. Use one boundary and compatible lifetime denominator per asset, with nonoverlapping periods and maintenance events. Reconcile cumulative period and user shares to one at retirement. Record uncertainty and update estimates. Use actual installed mass or equipment-specific supply data."
+    source_ids:
+      - ilcd-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_orders
+      process_id: "release"
+      flow_role: "received articles, attempts, acceptance and handover"
+      record_type: "intake weighing and order/quality record"
+      raw_fields: "item ID, ownership/custody, fibre and trim, prior treatment and conditions, shade goal, scale and tare, dry intake, batch links, time and reason for repeated or failed attempts, finishing, outcome, handover"
+      collection_method: "Record each dry intake and link every attempted stage. At inspection record agreed versus achieved shade, integrity and fit checks, accepted exceptions and any required test. Close custody with actual returned, unsuccessful or uncollected status. Aggregate the unique dry intake kg of accepted returned items."
+      unit: "kg, item, date and time"
+      frequency: "every item, attempt and actual disposition"
+      temporal_coverage: "matched cohort or reporting-period closed outcomes plus open-order reconciliation"
+      site_scope: "all actual sites in the declared service route"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibration, garment description, condition and shade assessment record, handover log, invoices or equivalent custody trail."
+    - protocol_id: cp_chemistry
+      process_id: "dye"
+      flow_role: "discrete dye and auxiliary inputs"
+      record_type: "scale or calibrated doser, supplier product and batch record"
+      raw_fields: "product ID, colour index or ingredient identity where available, lot, supplier safety or technical sheet, preparation concentration, salt grade, alkali form, bath target, dosing, phase, additions and balance stocks"
+      collection_method: "Weigh inputs as dispensed. Verify coupled dilution, actual solvent water separately, active basis where disclosed, pH and temperatures at meaningful measured times, and addition sequence. Keep shifts across product and shade classes separate. Attribute quantities to same-cohort accepted intake kg including failures."
+      unit: "kg, L, °C, min, pH"
+      frequency: "each input, batch, and applicable hold/stock reconciliation"
+      temporal_coverage: "reporting cohort across preparation, dye and wash-off"
+      site_scope: "exact product stock and batch equipment including support mixing"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "calibrated instrument, signed batch sheet, supplier lot/identity or assay, uncertainty for private formulation."
+    - protocol_id: cp_liquids
+      process_id: "washoff"
+      flow_role: "phase water, bath liquor, internal carryover and treatment transfers/final outlet"
+      record_type: "metering, calibrated weighing or density conversion, matched samples"
+      raw_fields: "stage and time, gross and tare or flow/volume, liquid density and temperature, quality measure and method, reused bath IDs, held mass, discharges, receiver, sample concentration and basis"
+      collection_method: "Measure supply water and actual successive phase flows and liquid carried on the garment or remaining in equipment. Use wet-minus-dry measurements with solids changes accounted or a validated estimate. Match flow-weighted liquid sampling to actual discharges covering bath dumps and wash-off spikes. Confirm collection pathway, treatment and final receiver for modelled outlets."
+      unit: "kg, L, kg/L, mg/L, °C, colour, conductivity, pH"
+      frequency: "each phase or outlet interval with representative sampling"
+      temporal_coverage: "reconciled batch/site and receiving-treatment periods"
+      site_scope: "all relevant meters, vessel drains, transfer/treatment interfaces"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "paired flow and samples, analyses, destination proofs, detection limits, closures and uncertainty."
+    - protocol_id: cp_utilities
+      process_id: "manage"
+      flow_role: "electricity, delivered or generated heat, fuel and associated environmental sources"
+      record_type: "submeter, duty log and bills/utility or emissions record"
+      raw_fields: "meter, interval, bath/rinse/dry phase, electricity, fuel or thermal delivery, water temperatures, supply and return basis, actual drying and standby, shared-use group, species and outlet"
+      collection_method: "Collect compatible metered utility energy or calculate from matched measured flows and duty. Use the actual thermal generation boundary and attribute shared consumption with measured activities. Where a direct combustion or other material release exists substantiate species-specific mass or applicable device- and fuel-specific measurement/factor with its uncertainty."
+      unit: "MJ, kWh, kg, °C, min, matched emissions basis"
+      frequency: "matched phases and billing reconciliation"
+      temporal_coverage: "operating periods plus relevant standby and start-up"
+      site_scope: "actual batch equipment, water heating, dryer, treatment and shared loads"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "installed configuration and meter identification, matched logs and total bills, source evidence and uncertainty."
+    - protocol_id: cp_residues
+      process_id: "manage"
+      flow_role: "residual stock solutions, lint, filter media, sludge, packing, transport and incidental loss"
+      record_type: "scale, treatment manifest, incident, utility and logistics record"
+      raw_fields: "product or residue ID, wet gross and tare, solids share, material identity, destination or compartment, transport mode and mass/distance, quantity held and transfer date"
+      collection_method: "Reconcile retained material to actual shipments, packing issue and return, and incidental loss by actual material and receiving compartment. Test dye or solids content where needed. Match treatment assets or datasets and transport."
+      unit: "kg, L, km, kg·km"
+      frequency: "each generated lot or shipment and material use; each incident"
+      temporal_coverage: "matched cohort and closing stock intervals"
+      site_scope: "collection areas, dispatch and actual handling/receiver"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "scale calibration, field/dispatch record, receiving and treatment proof, test and uncertainty."
+    - protocol_id: cp_assets
+      process_id: "manage"
+      flow_role: "complete asset share"
+      record_type: "installation, maintenance and measured service history"
+      raw_fields: "installed model and serial, dry mass or bill of materials, dates, life-use counters, users/routes, maintenance and renewal, remaining projected activity"
+      collection_method: "Track directly linked physical duty by asset and all users, document assignment of idle or nonproduction events, establish matching past and remaining use. Exclude embedded assets counted in the installed machine and track separate replacement events."
+      unit: "kg, h, L, other documented activity basis"
+      frequency: "commissioning, work counters, period close, replacement and retirement"
+      temporal_coverage: "entire use and nonoverlapping subsets"
+      site_scope: "actual installed vessels, other distinct equipment and appropriate site infrastructure"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "supplier or measured installed inventory, commissioning and maintenance records, full-life activity and reconciliation."
+  calculation_rules:
+    - id: normalize_redye
+      applies_to: "reference service and attributable exchanges"
+      rule: "Divide each attributable exchange by summed net dry intake kg of the unique accepted handed-back articles in the same closure cohort. Include work for repeated and permanently failed attempts in that cohort burden. Where modelling a period cut use stable opening and closing open-order ledger and one transfer of its accumulated activity to the final outcome. Zero completed output precludes a finite normalized dataset."
+      inputs:
+        - cp_orders
+        - "attributable exchange and open-order balances"
+      output: "exchange per 1 kg accepted reference service"
+      source_ids:
+        - mittan-redye
+        - ilcd-allocation
+    - id: batch_liquor_closure
+      applies_to: "bath, rinse, wash-off and any reuse"
+      rule: "Across each phase sum initial held liquor, measured external fills and solution water, and wet carryover or reuse delivered from other phases. Reconcile to discarded or transferred liquor, final equipment and garment hold-up, any measured evaporation, and the signed remaining water difference. Keep a consistent water or whole-liquor basis and record dissolved or suspended mass additions/removals when using a whole-liquor basis. Internal transfers cancel at the service boundary."
+      inputs:
+        - cp_liquids
+        - cp_chemistry
+        - cp_orders
+      output: "phase-specific expenditure, transfer and closing quantities with residual and uncertainty"
+      source_ids:
+        - jacquard-immersion
+        - jrc-textiles
+    - id: named_water_load
+      applies_to: "treatment inlet transfers and final discharge"
+      rule: "Multiply measured phase/outlet volume in L by its matching measured concentration in mg/L and divide by 1,000,000 to obtain kg on the stated analyte basis; sum only nonoverlapping measurement intervals. Bound non-detects using method limits and disclose sampling gaps. Compare measured chloride loads with known inputs and actual retained/other routes after background correction where appropriate. For dye, separate measured parent and hydrolysis products, the evidence of fixation on cotton, remaining unfixed carryout, liquid and solids pathways, and uncharacterized fractions. Use a conserved equivalent only with verified compositions, reaction basis and uncertainties. Keep colour, pH and conductivity as monitoring evidence."
+      inputs:
+        - cp_liquids
+        - cp_chemistry
+        - cp_residues
+      output: "recorded bulk transfer and named analyte loads by interface and receiving compartment"
+      source_ids:
+        - jrc-textiles
+        - jacquard-immersion
+    - id: asset_mass_or_inventory
+      applies_to: "capital exchanges"
+      rule: "Multiply the period activity caused by the eligible cohort over the asset's whole-life activity by the installed asset mass or compatible full lifecycle inventory, then apply the reference denominator. Reconcile cumulative attribution across users and periods on the same configuration. For a separately documented replacement use its installation and retirement boundaries once."
+      inputs:
+        - cp_assets
+        - cp_orders
+        - cp_utilities
+        - cp_liquids
+      output: "attributable equipment mass or compatible equipment inventory"
+      source_ids:
+        - ilcd-allocation
+  data_quality_requirements:
+    - id: traceable_garment_and_route
+      applies_to: "reference, compatibility and release"
+      requirement: "Bind the actual fibre and trim check, original colour and care/condition to the commercial redye order, real bath recipe, dated accepted result and custody closure. Retain a record of all failed and repeat jobs. Where a method is contracted or measured retain its specimen, protocol and limit."
+      evidence: "supplier fibre information or verification, intake record, batch link, shade/condition release record and handover."
+    - id: identifiable_liquid_fate
+      applies_to: "chemistry and environmental coverage"
+      requirement: "Quantify concentrations on the same basis as the measured wet transfer. Verify actual receiving treatment and independently check any final environmental loads. Identify effect of formulation uncertainty, unknown species or transformation, sampling frequency and nondetects. Describe real disposition of residual dye mixture and solids."
+      evidence: "matched composition, phase and outlet logs, receiving proof and analytical methods, uncertainty and sensitivity."
+    - id: causal_attribution
+      applies_to: "pooled activity and lifetime"
+      requirement: "Bind to physical drivers and close across other uses, cumulative capital shares and periods. Maintain activity and inventory closure within stated metering bounds and explain substantive discrepancies."
+      evidence: "phase meters, site reconciliations, documented duty, logs and equipment lifetime records."
+validation_rules:
+  - rule_id: validate_redye_route
+    applies_to: "service applicability"
+    rule: "Reject manufacturing, unverified shell material, stripping or lighter-shade routes, untraceable formula or treatment, and technically incompatible processes. A generic product or operator listing cannot substitute for the actual recipe and facility evidence."
+    source_ids:
+      - unsd-cpc3-dyeing
+      - mittan-redye
+      - jacquard-immersion
+  - rule_id: validate_output
+    applies_to: "service quantity and acceptance"
+    rule: "Reject nonpositive, nonfinite or unverified accepted dry intake mass; duplicate released item IDs; absent actual handover or documented quality; a count or nameplate replacement for mass; and accounting that drops attributable failures or duplicates attempts. Separate unclaimed and unfinished garments."
+    source_ids:
+      - mittan-redye
+      - ilcd-allocation
+  - rule_id: validate_exchange_closure
+    applies_to: "site resources, bath and waste"
+    rule: "Reject incompatible mass/volume conversion, unclosed liquids or stock with material unexplained discrepancy, dye active quantities derived from undifferentiated formulation mass or colour, wash-off double counts, unsupported decolourization or pollutant removal, and mixed and unmixed transfers counted over the same physical handoff. Material uncharacterized releases make the associated coverage incomplete."
+    source_ids:
+      - jacquard-immersion
+      - jrc-textiles
+  - rule_id: validate_shared_and_comparison
+    applies_to: "capital and comparable use"
+    rule: "Reject inconsistent lifetime boundaries, unsupported physical weights, missing non-route uses and duplicated assets or shared support. Restrict comparisons to compatible article and original/shade outcomes, assessment conditions, coverage of repeated work and acceptance, heating, handover, waste treatment boundary and geography. No garment-life-extension or replacement offset enters the reference inventory."
+    source_ids:
+      - mittan-redye
+      - jrc-textiles
+      - ilcd-allocation
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Model an evidenced commercial cotton garment re-dye service stated by route, scope, facility, accepted quality and treatment data."
+  allowed_use: "Process and product-system modelling for a matched post-use garment route with consistent measurement and actual custody and waste boundaries."
+  excluded_use: "Unmatched production dyeing, unsourced process defaults, future wear outcomes or replacement credits, clean-only services, and universal quality or product claims."
+  required_metadata: "All required reference qualifiers with documented order and recipe, actual treatment and analyte evidence, allocation and physical asset activity, region, site and period."
+  required_quality_disclosure: "Declare substantive omissions or estimates, site-representative sampling, unresolved speciation, qualification of end-state measures, evidence cutoffs, and uncertainty."
+  update_trigger: "Change in fibre or order criteria, bath chemistry or material identity, heating, wash-off, drying, treatment receiver, measured outlet, handover or equipment scope."
+data_sources:
+  - id: "unsd-cpc3-dyeing"
+    type: "official_guidance"
+    reference: "UN Statistics Division, Central Product Classification 3.0 Explanatory Notes, 30 June 2025, pp. 476 and 531–532. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "97150 covers non-production dyeing of apparel/textile articles and refers yarn/cloth dyeing to 88213; neighboring cleaning, pressing, leather/fur manufacture and hair colouring have distinct boundaries."
+  - id: "mittan-redye"
+    type: "dataset"
+    reference: "MITTAN, Repair / Redye, Reactive dye and About re-dyeing, accessed 3 December 2026. https://mittan.asia/en/repair/"
+    used_for: "Separately priced reactive re-dyeing of previously worn MITTAN apparel, darker colours and dyer-controlled final shade, compatibility and mottling limits, possibly chargeable repeat work. Specific bath chemistry, equipment and waste destinations are not disclosed."
+  - id: "jacquard-immersion"
+    type: "handbook"
+    reference: "Jacquard Products, Procion MX Instructions, 6 August 2015, Immersion Dyeing Cellulose Fibers and Rinsing, pp. 2–3. https://store.jacquardproducts.com/cdn/shop/files/Procion_MX_Instructions.pdf?v=9714877878293284225"
+    used_for: "Primary route example for cellulose immersion, preparation, salt, soda ash fixation, graded-temperature rinsing and surfactant wash-off. Manufacturer-specific example settings are not foreground defaults or MITTAN operating measurements."
+  - id: "jrc-textiles"
+    type: "official_guidance"
+    reference: "European Commission JRC, Best Available Techniques Reference Document for the Textiles Industry, 2023, §§2.7.3.1, 2.7.8.1–2.7.8.2, 4.1.7.3–4.1.7.4 and 8.2.8, DOI 10.2760/355887. https://publications.jrc.ec.europa.eu/repository/handle/JRC131874"
+    used_for: "Batch cellulose dye, salt and alkali roles, fixation vs hydrolysis, removal of unfixed dye, wastewater analytes, variable dye fate and treatment/residue pathways. The document addresses industrial plants; use for process mechanisms only."
+  - id: "ilcd-allocation"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook, General Guide for Life Cycle Assessment, detailed guidance, March 2010, §§7.9.2–7.9.3, printed pp. 255–257 and 263–268. https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf#page=275"
+    used_for: "Supports subdivision and physical allocation for attributional modelling. Actual route driver and service-life closure require foreground records."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:d9ad27edc223898661b496299dc901bcba22af5fd16edd27baa802fa178e846b"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7514"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7514
+          line: 58
+          column: 1
+        end:
+          offset: 11424
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Used customer-owned cotton-shell garments received, identified and weighed before service preparation. |\n| starting_condition_role | The garment remains in customer ownership and establishes custody and the reference basis. Original garment production and past use remain outside the service inventory. |\n| product_classification_scope | Paid re-dye of existing finished cotton-shell clothing, outside apparel manufacturing. |\n| recursive_input_rule | Repeated wet-out, re-dye, wash-off, drying and assessment for the same order remain in the route. Trace any eligible contracted dye shop by measured activity and custody records. |\n| upstream_dataset_requirement | Link actual dye formulation and each auxiliary, water, energy, packaging, actual transport included in the service, asset supply and service water and residue treatments to compatible datasets. |\n| disclosure | Report route eligibility, quality agreed and achieved, handover point, preparation/heat/dry conditions, ready and open stock, all attempts, treatment boundaries, allocation and uncertainty. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `custody_and_scope` | receipt through actual handover | Include causal intake inspection, preparation, sorting, staging, service packaging and any provider-controlled transfer between its intake, dyeing and declared handover locations. Declare the point and avoid mixing on-site and delivery offers. Customer travel before receipt and after handover is outside. Return the same garment. Account for rejected or damaged items still held or separately returned and trace any documented authorized disposition. Exclude downstream garment use and avoided garment manufacture from this inventory. | `unsd-cpc3-dyeing`; `mittan-redye`; `ilcd-allocation` |\n| `reactive_and_wash_off` | bath, fixation, rinse, finishing | Separately capture preparation contact water, initial and added bath liquor, chemical dissolution and dosing, agitation and heating, actual dwell and fixation conditions, draining and wet carryover, rinse stages, warm surfactant wash-off, extraction, drying and vessel cleaning. Distinguish dissolved and hydrolysed dye from colour retained on garments. Keep verified internal liquid reuse and direct waste transfers on distinct ledgers. | `jacquard-immersion`; `jrc-textiles` |\n| `aqueous_and_residue_fate` | water, concentrated leftovers and solids | Trace drained bath, wash-off, rinses and cleaning water to an identified treatment receiver. Log separately managed concentrates, lint, filter media and treatment sludge only where generated. If streams mix before transfer, retain substream observations and report the single combined exchange at that interface. Model actual transport, treatment, discharge and residue destination once. Where equalization, pH adjustment, biological treatment, coagulation, adsorption or oxidation is used, record the evidenced sequence, individually identified treatment inputs and solids or liquid exits. No dye removal or chloride removal follows solely from routing to biological treatment. Document incidents with quantity and actual compartment. Routine untreated discharge lacks an eligible treatment route. | `jrc-textiles` |\n| `support_and_retirement` | shared utilities, packing and assets | Include the actual vessel, extractor, drying equipment and any dedicated collection or treatment equipment from supply and installation through recorded maintenance, replacement and retirement. Attribute real overheads such as heating, drying fans and lights where material. Separate actual water, energy, facility and packaging flows by identity. Include each material additional product, waste or emission with a measured basis or documented estimation method. | `jrc-textiles`; `ilcd-allocation` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 163
+              line: 8
+              column: 1
+            end:
+              offset: 207
+              line: 8
+              column: 45
+          text: "# Reactive re-dyeing of worn cotton garments"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7514
+              line: 58
+              column: 1
+            end:
+              offset: 7535
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39359"
+      family: "allocation"
+      span:
+        start:
+          offset: 39359
+          line: 655
+          column: 1
+        end:
+          offset: 42128
+          line: 663
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `shared_bath_and_site` | multi-order batches and shared resources | Subdivide by actual formulation additions, water fills, meters and work events. Within one homogeneous cotton load of the same treatment conditions, apportion remaining inseparable bath activity by measured dry mass loaded on that attempt. For materially different shades, compatible garments with different absorption, or partly separate phases, use separately measured processes or demonstrate a physical member-specific driver. For shared water use, heat, equipment, environmental controls, and support, first account for distinct meters and then use actual phases and load, volume, measured duty, or causal ventilation or occupied-area time. Include all facility services in shared totals even when outside this PCR. Reconcile to measured totals and disclose uncertainty. Rates and retail value cannot substitute for physical causation. | `jacquard-immersion`; `ilcd-allocation` |\n| `rework_reuse_and_handover` | rework, failed attempts and internal reuse | Link each trial, affected order, wet reprocessing step, drying and waste quantity to its cause. Attribute unresolved, aborted or permanently rejected attempted jobs to the eligible service cohort before normalization. Track pending garments and related activity consistently across cutoff, then respect their final status. Once handed over, a uniquely accepted garment contributes its dry intake mass once. Reconcile reused liquid to its parent, destination and later purge. Keep the same active dye, water or residues from being counted once as new inputs and again as returns; assign replenishment and reuse handling where caused. Internal use, retained garment value and avoided replacement produce no market coproduct or credit. | `mittan-redye`; `jrc-textiles`; `ilcd-allocation` |\n| `asset_lifetime_share` | vessels, extractors, drying plant, collection or treatment plant | For each asset allocate its installation, maintenance and end-of-life system to the applicable share of complete service-life activity. Match actual vessel duty or documented batch-volume hours, extractor or drying activity, and measured treatment throughput or duty if causally applicable. Include all uses, downtime and nonproduction phases where causally allocable, recorded past use and an evidenced forecast of remaining activity. Use one boundary and compatible lifetime denominator per asset, with nonoverlapping periods and maintenance events. Reconcile cumulative period and user shares to one at retirement. Record uncertainty and update estimates. Use actual installed mass or equipment-specific supply data. | `ilcd-allocation` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 163
+              line: 8
+              column: 1
+            end:
+              offset: 207
+              line: 8
+              column: 45
+          text: "# Reactive re-dyeing of worn cotton garments"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39359
+              line: 655
+              column: 1
+            end:
+              offset: 39399
+              line: 655
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_53017"
+      family: "validation"
+      span:
+        start:
+          offset: 53017
+          line: 693
+          column: 1
+        end:
+          offset: 54929
+          line: 702
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_redye_route` | service applicability | Reject manufacturing, unverified shell material, stripping or lighter-shade routes, untraceable formula or treatment, and technically incompatible processes. A generic product or operator listing cannot substitute for the actual recipe and facility evidence. | `unsd-cpc3-dyeing`; `mittan-redye`; `jacquard-immersion` |\n| `validate_output` | service quantity and acceptance | Reject nonpositive, nonfinite or unverified accepted dry intake mass; duplicate released item IDs; absent actual handover or documented quality; a count or nameplate replacement for mass; and accounting that drops attributable failures or duplicates attempts. Separate unclaimed and unfinished garments. | `mittan-redye`; `ilcd-allocation` |\n| `validate_exchange_closure` | site resources, bath and waste | Reject incompatible mass/volume conversion, unclosed liquids or stock with material unexplained discrepancy, dye active quantities derived from undifferentiated formulation mass or colour, wash-off double counts, unsupported decolourization or pollutant removal, and mixed and unmixed transfers counted over the same physical handoff. Material uncharacterized releases make the associated coverage incomplete. | `jacquard-immersion`; `jrc-textiles` |\n| `validate_shared_and_comparison` | capital and comparable use | Reject inconsistent lifetime boundaries, unsupported physical weights, missing non-route uses and duplicated assets or shared support. Restrict comparisons to compatible article and original/shade outcomes, assessment conditions, coverage of repeated work and acceptance, heating, handover, waste treatment boundary and geography. No garment-life-extension or replacement offset enters the reference inventory. | `mittan-redye`; `jrc-textiles`; `ilcd-allocation` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 163
+              line: 8
+              column: 1
+            end:
+              offset: 207
+              line: 8
+              column: 45
+          text: "# Reactive re-dyeing of worn cotton garments"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 53017
+              line: 693
+              column: 1
+            end:
+              offset: 53039
+              line: 693
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "custody_and_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_7514"
+      source_span:
+        start:
+          offset: 8768
+          line: 73
+          column: 1
+        end:
+          offset: 9419
+          line: 73
+          column: 652
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "reactive_and_wash_off"
+      identity_kind: "explicit"
+      unit_id: "normative_7514"
+      source_span:
+        start:
+          offset: 9420
+          line: 74
+          column: 1
+        end:
+          offset: 9961
+          line: 74
+          column: 542
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "aqueous_and_residue_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_7514"
+      source_span:
+        start:
+          offset: 9962
+          line: 75
+          column: 1
+        end:
+          offset: 10853
+          line: 75
+          column: 892
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "support_and_retirement"
+      identity_kind: "explicit"
+      unit_id: "normative_7514"
+      source_span:
+        start:
+          offset: 10854
+          line: 76
+          column: 1
+        end:
+          offset: 11422
+          line: 76
+          column: 569
+    - pointer: "/allocation_rules/0"
+      rule_id: "shared_bath_and_site"
+      identity_kind: "explicit"
+      unit_id: "normative_39359"
+      source_span:
+        start:
+          offset: 39472
+          line: 659
+          column: 1
+        end:
+          offset: 40426
+          line: 659
+          column: 955
+    - pointer: "/allocation_rules/1"
+      rule_id: "rework_reuse_and_handover"
+      identity_kind: "explicit"
+      unit_id: "normative_39359"
+      source_span:
+        start:
+          offset: 40427
+          line: 660
+          column: 1
+        end:
+          offset: 41290
+          line: 660
+          column: 864
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_lifetime_share"
+      identity_kind: "explicit"
+      unit_id: "normative_39359"
+      source_span:
+        start:
+          offset: 41291
+          line: 661
+          column: 1
+        end:
+          offset: 42126
+          line: 661
+          column: 836
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_redye_route"
+      identity_kind: "explicit"
+      unit_id: "normative_53017"
+      source_span:
+        start:
+          offset: 53112
+          line: 697
+          column: 1
+        end:
+          offset: 53482
+          line: 697
+          column: 371
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_53017"
+      source_span:
+        start:
+          offset: 53483
+          line: 698
+          column: 1
+        end:
+          offset: 53880
+          line: 698
+          column: 398
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_exchange_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_53017"
+      source_span:
+        start:
+          offset: 53881
+          line: 699
+          column: 1
+        end:
+          offset: 54396
+          line: 699
+          column: 516
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_shared_and_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_53017"
+      source_span:
+        start:
+          offset: 54397
+          line: 700
+          column: 1
+        end:
+          offset: 54927
+          line: 700
+          column: 531
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7514"
+      source_span:
+        start:
+          offset: 7514
+          line: 58
+          column: 1
+        end:
+          offset: 7535
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7514"
+      source_span:
+        start:
+          offset: 7563
+          line: 62
+          column: 1
+        end:
+          offset: 8695
+          line: 69
+          column: 207
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39359"
+      source_span:
+        start:
+          offset: 39359
+          line: 655
+          column: 1
+        end:
+          offset: 39399
+          line: 655
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_53017"
+      source_span:
+        start:
+          offset: 53017
+          line: 693
+          column: 1
+        end:
+          offset: 53039
+          line: 693
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:d9ad27edc223898661b496299dc901bcba22af5fd16edd27baa802fa178e846b"
+  generated_content_sha256: "sha256:d5101944d3c35c10db0118e4edfe2781e5675b6d0a7cd8e2eef7ebb17d6eae02"

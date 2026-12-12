@@ -347,7 +347,7 @@ test("resolve returns retired classification leaves as known unmapped coverage",
   const result = json(runCli([
     "resolve",
     "--classification",
-    "cpc:3.0:99000",
+    "cpc:3.0:92200",
     "--format",
     "json",
   ]));

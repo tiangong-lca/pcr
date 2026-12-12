@@ -1,10 +1,1070 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96520"
-  title: "Sports and recreational sports facility operation services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.sports-and-recreational-sports-facility-operation-services"
+  classification_refs: "CPC 3.0 96520 Sports and recreational sports facility operation services (narrower)."
+  covered_products: "Actual public drop-in lane swimming access in an operating indoor heated recirculating pool."
+  excluded_products: "Property management, sports event organization, club/team training, instruction, aquatic play, spa use or other facilities without actual public lap swimming."
+  representative_product: "Public self-directed swimming in a marked lap lane with monitored water conditions at a municipal indoor pool."
+  production_route: "Maintain and prepare basin and facility, allocate open lane space, admit and observe actual swimmers, reconcile operation and closure."
+  market_state: "Actual completed individual visit, paid or free including verified redemption of eligible multi-entry passes."
+functional_unit:
+  what: "One person actually uses an assigned public drop-in swim lane in one indoor heated pool during one completed visit."
+  how_much: "One completed actual qualifying swimmer visit. Swum lengths, lane-hours, visitor-hours and issued or scanned passes are recorded separately."
+  how_well: "Actual lane availability, pool operator release and measured service conditions including water temperature and condition class correspond to declared ordinary public lane swimming. Record the facility's criteria and excursions or closures. No default laps, temperature, time or chemical parameter is prescribed by this PCR."
+  how_long_or_cycle: "From the qualifying participant's admission to the declared lap-swim visit to closing of its actual use. Include pre-opening, changing/shower and closing activities attributable to the matching service period, with measured standby and readiness linked to the cohort they support."
+  reference_flow_link: "completed_public_lap_visit"
+system_boundary:
+  rules:
+    - rule_id: b_wet_plant
+      applies_to: "Basin operation and environmental readiness"
+      rule: "Include the attributable pumping and water treatment circulation, disinfectant, make-up water, heat and any shared dehumidification or ventilation that sustains the eligible basin. Include holding heat, routine standby, water-quality control and closing/reset work during the matching cohort even when no swimmer is in the water. Record actual on/off and cover states and physically compatible end-of-life treatment."
+      source_ids:
+        - sport-england-pool-services
+        - doe-pool-efficiency
+        - seattle-municipal-recovery
+    - rule_id: b_visit_support
+      applies_to: "Reception, supervision and ancillary services"
+      rule: "Include actual designated pool reception and monitoring, lighting, attributable changing and shower or sanitation use, cleaning and applicable plant or structure life share for public lap use. Only the physically supported portion of common building, public lobby and utility resources belongs here, including where supplied by a different facility operator."
+      source_ids:
+        - portland-lap-schedule
+        - portland-heated-config
+        - ec-pef-pool-allocation
+    - rule_id: b_other_uses
+      applies_to: "Other pools and operating services at the site"
+      rule: "Separate the actual plant and water branches of spa, play and teaching basins, indoor sports spaces, club and event use and spectators. They are distinct beneficiaries of any common water circuit, building heating or ventilation or changing assets. Outside transport and personally owned swimming equipment are excluded. Any onsite treatment, remote washwater treatment and recovery is covered only once."
+      source_ids:
+        - sport-england-pool-services
+        - portland-pool-refurbishment
+        - ec-pef-pool-allocation
+boundary_abstraction:
+  declared_starting_condition: "One declared heated indoor pool and its recirculation system with operator-controlled conditions, assigned public lane space, posted opening window and corresponding observation and physical supply coverage."
+  starting_condition_role: "Basin, building and service readiness prerequisites for qualified paid or free public access."
+  product_classification_scope: "Actual public drop-in lane-swimming facility operation and access within CPC 96520."
+  recursive_input_rule: "Link external energy, water, treatment products, applicable building/plant lifetime burden and downstream disposal once by actual route and beneficiary share."
+  upstream_dataset_requirement: "Match actual utility carrier, local supply technology and time, plant equipment, exact aqueous chemical specifications and treatment. Confirm electricity, purchased heat and recovery coverage before linking."
+  disclosure: "Disclose actual lane users, pool condition with times, basin and ancillary spaces, service and meter/heat topology, shared baseload and marginal use and omissions/uncertainty."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed public drop-in lap-swimming visit in an indoor heated pool"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Facility and basin ID"
+    - "indoor heated recirculating basin and actual water temperature and status"
+    - "declared public lane layout and concurrent uses"
+    - "actual admission and wet use and deduplication method"
+    - "actual open hours with swim time and closures"
+    - "heat source and plant or air and utility boundary"
+    - "period and treatment and allocation coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: m_wet_visits
+    applies_to: "Qualifying public swimmer visits"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count each completed actual wet visit once. Keep scheduled slots, facility entrances, attendance in other activities and actual swimmer-hours separate."
+  - id: m_heat
+    applies_to: "Electrical supply, useful heat and fuels"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh or MJ by carrier"
+    rule: "Record grid purchase, fuel on its verified energy basis and purchased heat as distinct inputs. Measure useful heat at the receiving branch and distinguish internally recovered heat. Convert 1 kWh = 3.6 MJ only when changing units."
+  - id: m_water
+    applies_to: "Fresh make-up, circulation and discharges"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "m³"
+    rule: "Meter purchased water and physically distinguish recirculation, backwash, splashes returned to the tank, leakage and atmospheric evaporation, and recoveries. Recirculation is an internal activity, measured once for energy and treatment, not fresh water withdrawal."
+  - id: m_mass_assets
+    applies_to: "Chemicals, media, reusable assets and waste"
+    required_property_ref:
+      name: "Mass or number of items by exchange"
+      uuid: ""
+    required_unit: "kg or attributable item-equivalent"
+    rule: "Document actual purchased material and assay where relevant. Weigh discharges when linked inventory requires net mass and account for installed full asset counts via all-user life. Do not equate product solution mass with active chemical mass."
+process_map:
+  - id: condition_public_pool
+    name: "Condition and maintain water and pool hall"
+    inclusion: "required"
+    inclusion_condition: "Attributable basin, water, thermal and ventilation readiness, including timed standby and replenishment."
+    role: "foreground_production"
+    quantitative_reference: "Attributed exchanges per eligible completed swim."
+  - id: deliver_public_lap_access
+    name: "Admit actual swimmers and operate supporting spaces"
+    inclusion: "required"
+    inclusion_condition: "Identify public designated lanes and directly attributable attendant/ancillary facilities and actual visits."
+    role: "foreground_production"
+    quantitative_reference: "completed_public_lap_visit"
+process_inventory:
+  - id: condition_public_pool
+    label: "Condition and maintain water and pool hall"
+    inputs:
+      product:
+        - row_id: pool_plant_grid_electricity
+          role: "Grid electricity for basin plant and pool-hall air"
+          name: "Purchased grid electricity for indoor pool plant"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use measured kWh for the attributed circulating pumps, filtering or dosing, cover drive, onsite heat pumps and pool-hall air-handling/dehumidification branches. Resolve shared components first and record open, covered and standby modes. Do not count pool heat or air-side recovery as another purchased input."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pool_plant_grid_electricity
+              source_ids:
+                - sport-england-pool-services
+                - seattle-municipal-recovery
+                - doe-pool-metering
+            ranges: []
+        - row_id: pool_boiler_gas
+          role: "Natural gas burned for pool system"
+          name: "Natural gas delivered to indoor pool boiler"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use when an onsite boiler actually burns metered gas to provide heated pool-system service. Convert to the documented lower heating value basis and allocate actual incoming fuel against heat delivered at receiving branches, including the documented shares of room or other pool duties. Account for boiler losses and direct emissions once."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pool_boiler_gas
+              source_ids:
+                - seattle-municipal-recovery
+                - sport-england-pool-services
+                - ec-pef-pool-allocation
+            ranges: []
+        - row_id: pool_makeup_water
+          role: "Potable make-up water for eligible basin"
+          name: "Purchased potable make-up water for indoor pool basin"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Capture actual fresh fills and make-up to the eligible basin, attributed to operating, stock and loss terms. Separate automatic recirculation and internal reuse. Treat alternative water sources distinctly if they are actually used."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pool_makeup_water
+              source_ids:
+                - sport-england-pool-services
+                - doe-pool-efficiency
+                - doe-pool-metering
+            ranges: []
+        - row_id: sodium_hypochlorite_solution
+          role: "Purchased sodium hypochlorite solution"
+          name: "Aqueous sodium hypochlorite solution for pool treatment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record metered, or stock-reconciled, net actual commercial solution used only when the operator verifies this product. Retain supplier concentration and mass-basis data. If reporting active mass, explicitly convert and use compatible inventory; do not count both solution and active content as inputs. A salt/chlorine generator requires its own measured electricity and physical input identities."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_sodium_hypochlorite_solution
+              source_ids:
+                - sport-england-pool-services
+                - ec-pef-pool-allocation
+            ranges: []
+        - row_id: pool_sand_filter
+          role: "Installed swimming-pool sand filter asset"
+          name: "Reusable pressure sand filtration vessel for indoor pool"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the equipment record only when the actual plant includes this tank type. Attribute the vessel and included parts by verified full-life service and allocate any shared work by circuits. Cover any replaceable media separately only when absent in the linked full-life inventory. Do not infer the replacement technology from a historical change notice."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pool_sand_filter
+              source_ids:
+                - portland-pool-refurbishment
+                - sport-england-pool-services
+                - ec-pef-pool-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: pool_backwash_effluent
+          role: "Discharged filtration backwash"
+          name: "Indoor pool water-treatment backwash effluent"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Use measured net discharged backwash from the applicable system. Record service interval, measured mass or volume and characteristics required by the actual treatment supplier. Do not count internally reused washwater or returned flows as discharged. Keep other pool drains or showers separate when they are different supported exchanges."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pool_backwash_effluent
+              source_ids:
+                - sport-england-pool-services
+                - ec-pef-pool-allocation
+            ranges: []
+        - row_id: spent_pool_filter_sand
+          role: "Spent sand filtration media"
+          name: "Discarded swimming-pool filtration sand"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only verified replacement of exhausted sand and its actual handling. Determine the mass basis used by the receiving dataset and document moisture if required. Do not count treatment twice if included in a matched filter life-cycle or maintenance dataset."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_spent_pool_filter_sand
+              source_ids:
+                - sport-england-pool-services
+                - portland-pool-refurbishment
+                - ec-pef-pool-allocation
+            ranges: []
+      elementary:
+        - row_id: pool_boiler_fossil_co2
+          role: "Fossil CO₂ from fuel used in an onsite pool boiler"
+          name: "Carbon dioxide, fossil, emission to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include only verified attributable direct fossil combustion emissions, using applicable measured or derived fuel carbon evidence. Use the same verified support split as the fuel. If a linked combustion inventory contains the same release, use it once and retain this row as an observation without adding a duplicate exchange."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pool_boiler_fossil_co2
+              source_ids:
+                - seattle-municipal-recovery
+                - ec-pef-pool-allocation
+            ranges: []
+        - row_id: evaporated_pool_vapor
+          role: "Net pool water vapor leaving to air"
+          name: "Water vapor released to ambient air from heated pool"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "As a physical water balance, record measured or validated evaporation and distinguish actual net vapor released from captured condensate and liquid drains. If the chosen inventory represents atmospheric water, apply only the verified outflow once. Never treat evaporation as the entire unexplained make-up difference without testing leaks, staff use and stock levels."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_evaporated_pool_vapor
+              source_ids:
+                - doe-pool-efficiency
+                - seattle-municipal-recovery
+                - sport-england-pool-services
+            ranges: []
+  - id: deliver_public_lap_access
+    label: "Admit actual swimmers and operate supporting spaces"
+    inputs:
+      product:
+        - row_id: lap_support_electricity
+          role: "Electricity for attributable admission and ancillary space"
+          name: "Purchased grid electricity for indoor pool access and changing facilities"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use attributable access lighting, operations and changing-room loads on branches not yet represented in the basin plant inventory. Include shares of shared spectator or lobby facility demand only as evidenced. Separate district heat or fuel where used and track delivered heat by consumer as an internal record."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lap_support_electricity
+              source_ids:
+                - sport-england-pool-services
+                - portland-heated-config
+                - doe-pool-metering
+            ranges: []
+        - row_id: changing_mains_water
+          role: "Potable water in public swim changing facilities"
+          name: "Municipal potable water supplied to pool changing facilities"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Measure and attribute shower, restroom and assigned cleaning supply once. Keep this measure disjoint from tank make-up and divide shared fixtures using measured duty or use when applicable. Equivalent hot water receives its own heat through the actual plant records."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_changing_mains_water
+              source_ids:
+                - sport-england-pool-services
+                - portland-heated-config
+                - doe-pool-metering
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_public_lap_visit
+          role: "Completed actual public lap swim"
+          name: "Completed public drop-in lap-swimming visit in an indoor heated pool"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Report one for a person actually swimming in an open designated lap lane during one visit. Verify operator access, actual swim and completion; repeated scans or lanes do not add an item."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completed_public_lap_visit
+              source_ids:
+                - unsd-pool-operation
+                - portland-lap-schedule
+                - portland-heated-config
+            ranges: []
+      waste:
+        - row_id: changing_sanitary_effluent
+          role: "Changing-room sanitary wastewater"
+          name: "Domestic-style wastewater from public pool changing facilities"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Use actual drain or balanced eligible changing space sewer volume, excluding evaporation, recovery or spills directed to another route. Keep treatment separate from backwash unless joining a verified combined boundary while retaining component balances."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_changing_sanitary_effluent
+              source_ids:
+                - sport-england-pool-services
+                - doe-pool-metering
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_tank_controls
+    applies_to: "Distinct basins, tanks and building circuits"
+    rule: "Assign directly measured potable fills, filtration cycles and treatments to their actual basin/service. Keep separately piped whirlpools, teaching or play basins, closed competition or clubs and building uses out of public lane inputs. At shared plants first isolate disjoint branch loads and then allocate only the reconciled residual to supported beneficiaries. Keep first-hand coverage of facility and outsourced assets, and use a supplier model plus verified omissions or a complete disjoint reconstruction of the service."
+    source_ids:
+      - portland-lap-schedule
+      - portland-pool-refurbishment
+      - sport-england-pool-services
+      - ec-pef-pool-allocation
+  - rule_id: a_shared_baseline
+    applies_to: "Idle and concurrent use and support loads"
+    rule: "Use tank-specific heat and flow or airflow measurements to isolate standby and occupied duties. In a shared tank, operating readiness serving simultaneous uses can be assigned by actually reserved water area-time or usable lane capacity-time with a documented physical relationship. Where differently heated tanks or room loads share a system, use measured delivered heat, ventilation flow and performance or verified matched plant weights. Allocate use-driven increment such as shower water or bather-related replenishment by observed actual behavior and a validated physical driver such as bathers or swimmer-hours by user class. Keep closed and plant start-up intervals in the measured readiness cohort, with each service and non-lap use maintaining its documented contribution. Do not use ticket counts for all mixed loads."
+    source_ids:
+      - sport-england-pool-services
+      - portland-lap-schedule
+      - doe-pool-metering
+      - ec-pef-pool-allocation
+  - rule_id: a_cohort
+    applies_to: "Reporting windows, brief closures and lost admissions"
+    rule: "Log actual prep and reset, closure readiness, failed operations and repairs by basin and mode. Record zero eligible swims for no-use visits or blocked sessions. Include attributable routine work in the same comparable service cohort when served. Carry unfinished work by job to the cohort or asset life receiving it once. Separate unrelated exceptional restoration, unserved activities or other facility reassignments. If no completed eligible visits occur, report activity and unavailable normalization. Do not use a paid reservation or wrong season as its denominator."
+    source_ids:
+      - portland-lap-schedule
+      - seattle-municipal-recovery
+      - ec-pef-pool-allocation
+  - rule_id: a_life
+    applies_to: "Building, basin and plant life-cycle portions"
+    rule: "Record physical supports by asset, ownership, use, actual service life to date and supported remaining life. Assign matched meaningful service units such as allocated vessel capacity or use hours, surface- or conditioned area-time and actual circulation or air-handling capacity, depending on the asset's causal function. Include all beneficiaries across time, allocate maintenance/refurbishment and treatment once and disclose future residual share and sensitivity. At confirmed retirement all assigned life shares across beneficiaries and periods sum to 1. A replacement project or facility cost is not an operating factor."
+    source_ids:
+      - portland-pool-refurbishment
+      - sport-england-pool-services
+      - ec-pef-pool-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_pool_plant_grid_electricity
+      process_id: "condition_public_pool"
+      flow_role: "pool_plant_grid_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Meter/submeter kWh, actual basin and HVAC service scope, machine state/power and recovery source, covered and operating intervals"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_pool_boiler_gas
+      process_id: "condition_public_pool"
+      flow_role: "pool_boiler_gas"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Gas meter/read and energy basis, boiler run, delivered heat branches, efficiency scope and any other beneficiaries"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "MJ"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_pool_makeup_water
+      process_id: "condition_public_pool"
+      flow_role: "pool_makeup_water"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Fill/make-up connection, initial/closing water level, actual fill m³ and periods, known leaks, overlap and reuse"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "m³"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_sodium_hypochlorite_solution
+      process_id: "condition_public_pool"
+      flow_role: "sodium_hypochlorite_solution"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Chemical role/batch, as-supplied assay and density if needed, feed meter or opening/closing amounts and receipts, assigned basin"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_pool_sand_filter
+      process_id: "condition_public_pool"
+      flow_role: "pool_sand_filter"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Asset identifier and design, circuits and service period, actual materials and included media, elapsed service and remaining life by beneficiary"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_pool_backwash_effluent
+      process_id: "condition_public_pool"
+      flow_role: "pool_backwash_effluent"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Backwash job/time, measured volume and tank line, chemical condition, receiving route, recaptured fraction and treatment coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "m³"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_spent_pool_filter_sand
+      process_id: "condition_public_pool"
+      flow_role: "spent_pool_filter_sand"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Filter change order, actual media and damp/dry measured mass, collection and destination, linked treatment coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_pool_boiler_fossil_co2
+      process_id: "condition_public_pool"
+      flow_role: "pool_boiler_fossil_co2"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Actual fuel reporting and heat split, direct emission/fuel carbon basis and confirmation of emissions in linked inventory"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_evaporated_pool_vapor
+      process_id: "condition_public_pool"
+      flow_role: "evaporated_pool_vapor"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Humidity/airflow or validated basin mass balance, cover condition and water level, condensation recovered/removed and leakage detection"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lap_support_electricity
+      process_id: "deliver_public_lap_access"
+      flow_role: "lap_support_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Front and back branch IDs, intervals and kWh, ancillary or joint load scope and physical allocation, assurance of no shared duplication"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_changing_mains_water
+      process_id: "deliver_public_lap_access"
+      flow_role: "changing_mains_water"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Municipal supply meter, changing fixture or branch usage and limits, organization of pool-shower shared support, actual cohort"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "m³"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_completed_public_lap_visit
+      process_id: "deliver_public_lap_access"
+      flow_role: "completed_public_lap_visit"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Visit and lane time/id, actual observed swim entry/completion, public use category rather than club/lesson, deduplication and closures"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_changing_sanitary_effluent
+      process_id: "deliver_public_lap_access"
+      flow_role: "changing_sanitary_effluent"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Drain or measured supply balance, sanitary routing, service periods and actual downstream treatment"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "m³"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+  calculation_rules:
+    - id: c_actual_visit
+      applies_to: "Actual public lane swim count"
+      rule: "N is the sum of distinct completed actual public lap visits across mutually exclusive venue/basin and operating session strata. Reconcile entry or redemption, actual public lane use and visit completion through protected session-level records or a representative joint sample of actual venue entrants and observed swimming. Deduplicate repeat scans and lane changes. For sample estimation, use verified actual eligible session entrants and mutually exclusive observation weights for who actually swam and completed, including free users. Do not multiply independently assumed shares or infer dry-to-wet participation from pass counts. When N > 0 divide each attributed exchange from the same service cohort by N."
+      inputs:
+        - "Documented eligibility and physical use"
+        - "anonymous visit/pass observations"
+        - "sport calendar/facility conditions and reporting horizon"
+      output: "item of actual qualifying public lap swimming per defined site/period, and N for normalization"
+      source_ids:
+        - unsd-pool-operation
+        - portland-lap-schedule
+        - portland-heated-config
+    - id: c_energy_split
+      applies_to: "Electricity, fuel and branch heat"
+      rule: "Use separately measured delivered branch heat where available. A calibrated water-side heat meter may integrate fluid mass rate × specific heat × inlet–outlet temperature difference over the actual operating time for each delivered branch. Use applicable fluid properties and a consistent flow direction. For each actual external energy carrier, reconcile its measured input with the receiving branches it serves. Allocate conversion and distribution losses once to those branches by their metered heat delivery or a calibrated physical model. Keep each heating source and its auxiliaries separately traceable to its beneficiaries. Net out internal recovery only in gross-versus-net heat accounting, never again from already measured grid, fuel or purchased heat. Add actual heat-pump power, auxiliary HVAC and cover drive only when outside a mapped meter. Sum disjoint site intervals, separate all external carriers and normalize using N."
+      inputs:
+        - Meters
+        - "timestamps and branch coverage"
+        - "actual temperatures and fluid flow"
+        - "validated operating modes and evap/condensation and recovered heat"
+        - "separately measured carrier supply"
+      output: "kWh or MJ of external energy by carrier per eligible visit, with separate direct emissions as applicable"
+      source_ids:
+        - sport-england-pool-services
+        - doe-pool-metering
+        - seattle-municipal-recovery
+        - nist-pool-energy
+    - id: c_water_balance
+      applies_to: "Basin and facility water balance"
+      rule: "At each basin reconcile opening water plus metered inflows with closing water plus mutually exclusive liquid releases, gross evaporation and other losses. Include a confirmed return of washwater or condensate only if it crosses the basin accounting boundary. Then reconcile the whole facility with external inflows and net exports. A returned splash or other internal reuse does not count as new purchased water. Track backwash separately by discharge and recovered fraction. In a facility-wide water balance count liquid discharges and net vapor exiting the boundary, keeping evaporation and condensation terms consistent. Verify loss estimates from interval moisture/airflow or calibrated water balance with leak, water level and maintenance records. Allocate separately actual showers, toilets and cleaning by supported duty. Divide each distinct flow by N."
+      inputs:
+        - "Opening and closing water levels"
+        - "make-up and actual discharges"
+        - "backwash and reuse/recovery"
+        - "valid evaporation measure"
+        - "observed fixture uses and treatment route"
+      output: "m³ or measured converted mass by separate supply, evaporation or discharge per eligible visit"
+      source_ids:
+        - sport-england-pool-services
+        - doe-pool-efficiency
+        - doe-pool-metering
+    - id: c_media_life
+      applies_to: "Actual chemicals, wasted media and capital coverage"
+      rule: "Reconcile chemical opening stock plus receipts with verified dosing, transfers, ending stock and losses. Convert measured volume to product mass using the supplied or measured density. When matching an active-ingredient basis, multiply by the actual verified mass fraction once and disclose what the linked solution dataset includes. Match measured spent media and treatment to the actual route. For assets multiply each supported all-user life share by its verified physical inventory using the actual configuration, then sum distinct exchanges and divide by N. Remove overlaps in separately linked supplier services, retrofit, maintenance, and waste inventories."
+      inputs:
+        - "Chemical stock/assay and actual density"
+        - "measured dosing"
+        - "applicable disposal and service invoices"
+        - "actual asset class and lifetime inputs"
+      output: "kg of each actual mass exchange, or item-equivalent per visit"
+      source_ids:
+        - sport-england-pool-services
+        - portland-pool-refurbishment
+        - ec-pef-pool-allocation
+  data_quality_requirements:
+    - id: dq_wet_event
+      applies_to: "Use, facility and swimmer evidence"
+      requirement: "Confirm who receives the public lap service by verified session/attendance records or validated joint samples. Exclude only-entry, spectators, lessons, club and warm pool categories from N. Record mixed-use overlap, actual openings and water conditions, zero-output periods, sensor/sampling coverage and uncertainty."
+      evidence: "Operator schedule and actual log, access and observed lane records, water status and attendance by eligible or other uses"
+    - id: dq_plant
+      applies_to: "Thermal and water coverage"
+      requirement: "Record actual temperatures, circulation modes and plant/runtime, water status, actual heating and recovery paths and verifiable source-meter boundaries. Keep both water and useful heat balances across overlapping activities. Do not substitute literature settings, percentages or site retrofit savings for measured values."
+      evidence: "Hydraulic and meter diagram, thermal and ventilation logs, tank conditions, external supplies and overlap audit"
+    - id: dq_stock
+      applies_to: "Plant lifetime, stock and treatment"
+      requirement: "Use reporting periods that include representative actual site operation and closed-period duties. Keep actual solution/chemical substitution and counts separate, confirm removed media and treatment destination and assets' supported lifetime. Report sensitivity when recovery, assets or shared resources rely on an estimate."
+      evidence: "Supply ledger/assay, operator job and treatment records, plant and building use ledger, baseline report and uncertainty flags"
+validation_rules:
+  - rule_id: v_lap_visit
+    applies_to: "Use of N in the declared unit"
+    rule: "Check the qualifying session, actual public lane entry and completion of swimming, without counting no-shows, dry entrants or separately provided activities. Avoid repeated swimmer counting across lanes or gates. Include actual allocated failed or empty routine support in the matching cohort, preserving N = 0 periods."
+    source_ids:
+      - portland-lap-schedule
+      - unsd-pool-operation
+  - rule_id: v_heat_water
+    applies_to: "Balanced carrier, heat and water reporting"
+    rule: "Reconcile disjoint meter and supplier boundaries by actual basin and time, energy carriers, heat delivered and internally recovered, and use distinct backwash, drains and makeup. Reject an unexplained negative residual, double recovery credit or unverified classification of a balance gap as evaporation."
+    source_ids:
+      - doe-pool-metering
+      - sport-england-pool-services
+      - doe-pool-efficiency
+  - rule_id: v_comparability
+    applies_to: "Inventory and applicable comparison"
+    rule: "Test consistency of same eligible service period and denominator, heated pool geometry/use, wet plant/air profiles, full asset lifetimes and known shared recipients. Report no comparative claim while key measured bounds or compatible flow/coverage are unresolved."
+    source_ids:
+      - ec-pef-pool-allocation
+      - portland-heated-config
+      - portland-pool-refurbishment
+published_dataset_profile:
+  dataset_role: "Candidate unit process covering an actual public indoor lap-swimming visit."
+  downstream_use: "Use in a compatible aquatic facility study with actual indoor heated basin and lap-use reference."
+  required_metadata: "Site and operator, actual basin and wet visit qualifiers, treatment and branch heat, opening windows/closures, actual meter coverage and shares, asset bases."
+  required_quality_disclosure: "Disclose local measured values versus modeled allocations, water and heat coverage, admission/wet-use matching, treatment limits and uncertainty/identity gaps."
+  allowed_use: "Public drop-in use of comparable physically heated pool lane access with the relevant baseload and visitor-support boundary."
+  excluded_use: "Spectator services alone, club training, facility-only entry, public bath/spa or event operation inventory."
+  update_trigger: "Change in actual swimming access, pool thermal/water route, heat recovery, other basin use, facility sharing or substantial renovation."
+data_sources:
+  - id: "unsd-pool-operation"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, PDF p. 528](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "96520 includes indoor sports facilities including pool operation and access."
+  - id: "portland-lap-schedule"
+    type: "official_guidance"
+    reference: "[Portland Parks & Recreation, Matt Dishman Indoor Pool, schedule and operating notes](https://www.portland.gov/parks/matt-dishman-indoor-pool)"
+    used_for: "Operator offering of drop-in lap swims and separate activities, shared or limited lanes and pass entitlement. Actual participants are not published by activity and visit."
+  - id: "portland-heated-config"
+    type: "official_guidance"
+    reference: "[Portland Parks & Recreation Summer 2025 Activities Guide, PDF p. 122, Matt Dishman features](https://www.portland.gov/parks/documents/ppr-summer-2025-activities-guide/download)"
+    used_for: "Actual designated heated indoor lap basin and separately identified whirlpool and changing support. No numerical design features used as defaults."
+  - id: "portland-pool-refurbishment"
+    type: "literature"
+    reference: "[Portland Parks & Recreation, Matt Dishman Pool renovation complete and reopening, October 2016](https://www.portland.gov/parks/news/2016/10/19/renovations-complete-second-parks-replacement-bond-project-matt-dishman-pool)"
+    used_for: "Executed filter and shell work distinctions between the swimming pool and spa. No new filter media claim, period allocation or transferable operating estimate."
+  - id: "sport-england-pool-services"
+    type: "extension_guidance"
+    reference: "[Sport England, Swimming Pools Design Guidance Note, 2011 rev. 003, §5, PDF pp. 58–64](https://sportengland-production-files.s3.eu-west-2.amazonaws.com/s3fs-public/swimming-pools-design-2011-rev3.pdf)"
+    used_for: "System coverage for water heating, pumps, filtration, backwash, dose and ventilation required in the model where present. No performance, utility or setpoint design coefficients adopted."
+  - id: "seattle-municipal-recovery"
+    type: "literature"
+    reference: "[City of Seattle, Energy-saving upgrades to indoor and outdoor public pools, September 2025, pool covers and ventilation systems](https://parkways.seattle.gov/2025/09/18/city-of-seattle-makes-a-splash-with-energy-saving-upgrades-to-indoor-and-outdoor-public-pools/)"
+    used_for: "Actual cover and ventilation operating modes, and separately reported heat recovery design/commissioning stages. No results transferred to the specific modeled basin."
+  - id: "doe-pool-efficiency"
+    type: "official_guidance"
+    reference: "[U.S. DOE Better Buildings, Pool Efficiency, PDF p. 1, Technical Solutions](https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/Pool%20efficiency__0.pdf)"
+    used_for: "Directly links evaporation to the basin heat and air dehumidification load at an indoor pool. Numerical savings and temperature ranges are not used."
+  - id: "ec-pef-pool-allocation"
+    type: "official_guidance"
+    reference: "[EC Recommendation (EU) 2021/2279, corrected Annex I §§3.2.1, 4.4.4 and 4.5, PDF pp. 32, 59 and 87](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "Adapted functional basis, material equipment and physical shared-load allocation hierarchy."
+  - id: "doe-pool-metering"
+    type: "official_guidance"
+    reference: "[U.S. DOE FEMP O&M Best Practices Guide, Chapter 8, §§8.3–8.4 and 8.8](https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf)"
+    used_for: "Site meter and submeter hierarchy, keeping allocated physical supplies and overlaps traceable."
+  - id: "nist-pool-energy"
+    type: "official_guidance"
+    reference: "[NIST SP 811, Appendix B.9, Energy](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)"
+    used_for: "Conversion of kWh to MJ."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:493e4e1737b1ead1eb80dcd49c2394346ef8d37459d763374887d5e9e8fa1205"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6288"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6288
+          line: 58
+          column: 1
+        end:
+          offset: 9166
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One declared heated indoor pool and its recirculation system with operator-controlled conditions, assigned public lane space, posted opening window and corresponding observation and physical supply coverage. |\n| starting_condition_role | Basin, building and service readiness prerequisites for qualified paid or free public access. |\n| product_classification_scope | Actual public drop-in lane-swimming facility operation and access within CPC 96520. |\n| recursive_input_rule | Link external energy, water, treatment products, applicable building/plant lifetime burden and downstream disposal once by actual route and beneficiary share. |\n| upstream_dataset_requirement | Match actual utility carrier, local supply technology and time, plant equipment, exact aqueous chemical specifications and treatment. Confirm electricity, purchased heat and recovery coverage before linking. |\n| disclosure | Disclose actual lane users, pool condition with times, basin and ancillary spaces, service and meter/heat topology, shared baseload and marginal use and omissions/uncertainty. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_wet_plant | Basin operation and environmental readiness | Include the attributable pumping and water treatment circulation, disinfectant, make-up water, heat and any shared dehumidification or ventilation that sustains the eligible basin. Include holding heat, routine standby, water-quality control and closing/reset work during the matching cohort even when no swimmer is in the water. Record actual on/off and cover states and physically compatible end-of-life treatment. | sport-england-pool-services; doe-pool-efficiency; seattle-municipal-recovery |\n| b_visit_support | Reception, supervision and ancillary services | Include actual designated pool reception and monitoring, lighting, attributable changing and shower or sanitation use, cleaning and applicable plant or structure life share for public lap use. Only the physically supported portion of common building, public lobby and utility resources belongs here, including where supplied by a different facility operator. | portland-lap-schedule; portland-heated-config; ec-pef-pool-allocation |\n| b_other_uses | Other pools and operating services at the site | Separate the actual plant and water branches of spa, play and teaching basins, indoor sports spaces, club and event use and spectators. They are distinct beneficiaries of any common water circuit, building heating or ventilation or changing assets. Outside transport and personally owned swimming equipment are excluded. Any onsite treatment, remote washwater treatment and recovery is covered only once. | sport-england-pool-services; portland-pool-refurbishment; ec-pef-pool-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 55
+          text: "# Public drop-in lap swimming in an indoor heated pool"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6288
+              line: 58
+              column: 1
+            end:
+              offset: 6309
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22165"
+      family: "allocation"
+      span:
+        start:
+          offset: 22165
+          line: 307
+          column: 1
+        end:
+          offset: 25461
+          line: 316
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_tank_controls | Distinct basins, tanks and building circuits | Assign directly measured potable fills, filtration cycles and treatments to their actual basin/service. Keep separately piped whirlpools, teaching or play basins, closed competition or clubs and building uses out of public lane inputs. At shared plants first isolate disjoint branch loads and then allocate only the reconciled residual to supported beneficiaries. Keep first-hand coverage of facility and outsourced assets, and use a supplier model plus verified omissions or a complete disjoint reconstruction of the service. | portland-lap-schedule; portland-pool-refurbishment; sport-england-pool-services; ec-pef-pool-allocation |\n| a_shared_baseline | Idle and concurrent use and support loads | Use tank-specific heat and flow or airflow measurements to isolate standby and occupied duties. In a shared tank, operating readiness serving simultaneous uses can be assigned by actually reserved water area-time or usable lane capacity-time with a documented physical relationship. Where differently heated tanks or room loads share a system, use measured delivered heat, ventilation flow and performance or verified matched plant weights. Allocate use-driven increment such as shower water or bather-related replenishment by observed actual behavior and a validated physical driver such as bathers or swimmer-hours by user class. Keep closed and plant start-up intervals in the measured readiness cohort, with each service and non-lap use maintaining its documented contribution. Do not use ticket counts for all mixed loads. | sport-england-pool-services; portland-lap-schedule; doe-pool-metering; ec-pef-pool-allocation |\n| a_cohort | Reporting windows, brief closures and lost admissions | Log actual prep and reset, closure readiness, failed operations and repairs by basin and mode. Record zero eligible swims for no-use visits or blocked sessions. Include attributable routine work in the same comparable service cohort when served. Carry unfinished work by job to the cohort or asset life receiving it once. Separate unrelated exceptional restoration, unserved activities or other facility reassignments. If no completed eligible visits occur, report activity and unavailable normalization. Do not use a paid reservation or wrong season as its denominator. | portland-lap-schedule; seattle-municipal-recovery; ec-pef-pool-allocation |\n| a_life | Building, basin and plant life-cycle portions | Record physical supports by asset, ownership, use, actual service life to date and supported remaining life. Assign matched meaningful service units such as allocated vessel capacity or use hours, surface- or conditioned area-time and actual circulation or air-handling capacity, depending on the asset's causal function. Include all beneficiaries across time, allocate maintenance/refurbishment and treatment once and disclose future residual share and sensitivity. At confirmed retirement all assigned life shares across beneficiaries and periods sum to 1. A replacement project or facility cost is not an operating factor. | portland-pool-refurbishment; sport-england-pool-services; ec-pef-pool-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 55
+          text: "# Public drop-in lap swimming in an indoor heated pool"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22165
+              line: 307
+              column: 1
+            end:
+              offset: 22205
+              line: 307
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39754"
+      family: "validation"
+      span:
+        start:
+          offset: 39754
+          line: 353
+          column: 1
+        end:
+          offset: 41106
+          line: 361
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_lap_visit | Use of N in the declared unit | Check the qualifying session, actual public lane entry and completion of swimming, without counting no-shows, dry entrants or separately provided activities. Avoid repeated swimmer counting across lanes or gates. Include actual allocated failed or empty routine support in the matching cohort, preserving N = 0 periods. | portland-lap-schedule; unsd-pool-operation |\n| v_heat_water | Balanced carrier, heat and water reporting | Reconcile disjoint meter and supplier boundaries by actual basin and time, energy carriers, heat delivered and internally recovered, and use distinct backwash, drains and makeup. Reject an unexplained negative residual, double recovery credit or unverified classification of a balance gap as evaporation. | doe-pool-metering; sport-england-pool-services; doe-pool-efficiency |\n| v_comparability | Inventory and applicable comparison | Test consistency of same eligible service period and denominator, heated pool geometry/use, wet plant/air profiles, full asset lifetimes and known shared recipients. Report no comparative claim while key measured bounds or compatible flow/coverage are unresolved. | ec-pef-pool-allocation; portland-heated-config; portland-pool-refurbishment |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 275
+              line: 8
+              column: 55
+          text: "# Public drop-in lap swimming in an indoor heated pool"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39754
+              line: 353
+              column: 1
+            end:
+              offset: 39776
+              line: 353
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_wet_plant"
+      identity_kind: "explicit"
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 7548
+          line: 73
+          column: 1
+        end:
+          offset: 8107
+          line: 73
+          column: 560
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_visit_support"
+      identity_kind: "explicit"
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 8108
+          line: 74
+          column: 1
+        end:
+          offset: 8608
+          line: 74
+          column: 501
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_other_uses"
+      identity_kind: "explicit"
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 8609
+          line: 75
+          column: 1
+        end:
+          offset: 9164
+          line: 75
+          column: 556
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_tank_controls"
+      identity_kind: "explicit"
+      unit_id: "normative_22165"
+      source_span:
+        start:
+          offset: 22278
+          line: 311
+          column: 1
+        end:
+          offset: 22979
+          line: 311
+          column: 702
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared_baseline"
+      identity_kind: "explicit"
+      unit_id: "normative_22165"
+      source_span:
+        start:
+          offset: 22980
+          line: 312
+          column: 1
+        end:
+          offset: 23971
+          line: 312
+          column: 992
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_22165"
+      source_span:
+        start:
+          offset: 23972
+          line: 313
+          column: 1
+        end:
+          offset: 24689
+          line: 313
+          column: 718
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_life"
+      identity_kind: "explicit"
+      unit_id: "normative_22165"
+      source_span:
+        start:
+          offset: 24690
+          line: 314
+          column: 1
+        end:
+          offset: 25459
+          line: 314
+          column: 770
+    - pointer: "/validation_rules/0"
+      rule_id: "v_lap_visit"
+      identity_kind: "explicit"
+      unit_id: "normative_39754"
+      source_span:
+        start:
+          offset: 39849
+          line: 357
+          column: 1
+        end:
+          offset: 40263
+          line: 357
+          column: 415
+    - pointer: "/validation_rules/1"
+      rule_id: "v_heat_water"
+      identity_kind: "explicit"
+      unit_id: "normative_39754"
+      source_span:
+        start:
+          offset: 40264
+          line: 358
+          column: 1
+        end:
+          offset: 40702
+          line: 358
+          column: 439
+    - pointer: "/validation_rules/2"
+      rule_id: "v_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_39754"
+      source_span:
+        start:
+          offset: 40703
+          line: 359
+          column: 1
+        end:
+          offset: 41104
+          line: 359
+          column: 402
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 6288
+          line: 58
+          column: 1
+        end:
+          offset: 6309
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6288"
+      source_span:
+        start:
+          offset: 6337
+          line: 62
+          column: 1
+        end:
+          offset: 7475
+          line: 69
+          column: 193
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22165"
+      source_span:
+        start:
+          offset: 22165
+          line: 307
+          column: 1
+        end:
+          offset: 22205
+          line: 307
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39754"
+      source_span:
+        start:
+          offset: 39754
+          line: 353
+          column: 1
+        end:
+          offset: 39776
+          line: 353
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:493e4e1737b1ead1eb80dcd49c2394346ef8d37459d763374887d5e9e8fa1205"
+  generated_content_sha256: "sha256:d43e74dfa734fe54ecf79ea6b69fa5dc1a6f15347ac10c23b3fa6753304c0b32"

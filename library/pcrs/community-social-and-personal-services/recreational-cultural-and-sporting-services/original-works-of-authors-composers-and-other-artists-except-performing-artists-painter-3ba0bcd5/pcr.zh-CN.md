@@ -9,8 +9,6 @@ sync_with: pcr.en-US.md
 
 ## 1. 范围与适用性
 
-保留原 PCR ID 并复用现有方法原地升级。已接受限定范围的 CPC 映射；科学审批、翻译审阅和发布分别按各自状态记录。 分类审阅与接受记录：docs/adr/2026-11-27-review-149-existing-methods-original-ids.md。
-
 本 PCR 覆盖完成的自行创作图书手稿、原始乐谱及其他符合类别的艺术原作，不含表演艺术家、画家及雕塑家。原作是拟供销售、创作时无既定合同或已知买方的已识别表达，不是后续复制品、录音母版或一般写作服务小时。实际作品可用数字或实体媒介固定，不强制媒介或体裁。来源：`un-cpc-creative-originals`。
 
 受委托创作服务、表演产出、绘画雕塑、独立分类的电影电视广播及录音原件、软件数据设计品牌研究勘探原件和单纯许可交易不属于参考类别。分类未明确列举的艺术作品需具备创作者及产出适用证据，“艺术”名称本身不证明适用。修订原作需披露基线及数据集覆盖完整创作还是仅增量修订。来源：`un-cpc-creative-originals`；`usco-composition`。
@@ -20,7 +18,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.original-works-of-authors-composers-and-other-artists-except-performing-artists-painter-3ba0bcd5 |
-| classification_refs | CPC 3.0 96330; exact; 限定范围映射已接受; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md |
+| classification_refs | CPC 3.0 96330; exact |
 | covered_products | 自行创作的图书手稿、原始乐谱及其他符合类别的非表演艺术原作，具备完整且可识别的表达 |
 | excluded_products | 受委托写作或作曲服务；表演者产出；绘画与雕塑；录音母版；电影、电视或广播节目母版；复制品及下载；软件、数据、设计、品牌、研发与勘探原件 |
 | representative_product | 一个声明体裁和版本的完整自行创作原作；手稿或乐谱为实例，不是所有艺术的平均作品 |
@@ -543,7 +541,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| 来源 id | 类型 | 参考 | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | `un-cpc-creative-originals` | official_guidance | 联合国统计司，CPC 3.0，96330 子类解释注释：纳入条目、自行创作说明及排除条目。https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/96330 | 自行创作原作边界，不提供能量、材料或寿命因子 |
 | `usco-composition` | official_guidance | 美国版权局，Musical Compositions and Sound Recordings，正文段落。https://www.copyright.gov/register/pa-sr.html | 作曲与录音为不同作品，仅作术语证据，不构成法律批准 |

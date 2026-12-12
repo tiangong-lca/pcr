@@ -1,10 +1,1417 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97140"
-  title: "Pressing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.pressing-services"
+  classification_refs: "CPC 3.0 97140, narrower. The frozen notes include pressing of apparel and other textile articles."
+  covered_products: "Standalone attended steam-contact pressing of steam-compatible clean dry woven trousers on a heated vacuum table, including its actual service handover."
+  excluded_products: "Bundled cleaning finishes, laundering or solvent cleaning, spotting, upholstery, specialty or unsuitable garments, dry-only ironing and other garment finishing technologies."
+  representative_product: "One customer's eligible woven trousers pressed to the recorded appearance, crease and condition and handed back once."
+  production_route: "Separate press-only order and garment inspection → arrangement and steam/contact pressing → vacuum moisture removal and cooling → inspect or repeat → hold and hand over."
+  market_state: "Independently agreed end condition reached and accepted trousers handed back to the customer or named collection agent. Garments still held are work in progress."
+functional_unit:
+  what: "Restore the agreed surface appearance and shape of one eligible pair of trousers through standalone steam pressing."
+  how_much: "One pair of trousers is one garment and one service item. Count the pair as a whole regardless of legs, panels, passes, crease count, garment mass or invoice lines."
+  how_well: "At cooling and the actual release inspect waist, legs and hems against the agreed smoothing and crease pattern and recorded intake condition. Verify dryness by the recorded endpoint test and check for new gloss, marks, colour change, tramlines, distortion, print-through or damage. Include defect rework and record accepted intake defects and any residual limits. No cleaning or spot-removal performance is implied."
+  how_long_or_cycle: "One traceable garment order from physical receipt through documented handover. The record includes press setup, heated contact and vacuum time, repeat or rejected attempts and actual custodial holding period. Separate downstream transit beyond the declared handover."
+  reference_flow_link: "accepted_press_service"
+system_boundary:
+  rules:
+    - rule_id: standalone_service_cut
+      applies_to: "all eligible orders"
+      rule: "Trace the independent service line, initial clean condition and unique garment through the real site. Do not distribute cleaning burdens into the press-only order. Required press prep, handling, cooling, hanging and temporary custody up to actual handover stay inside. Site support and failed/repeated work belong to the relevant order cohort. Customer transport and separately modelled downstream transport fall outside this cut."
+      source_ids:
+        - unsd-cpc3-pressing
+        - ajit-press-only
+        - whitecollar-press-only
+    - rule_id: steam_supply_boundary
+      applies_to: "electric generation and imported steam"
+      rule: "Verify supply, actual hot/cold loops and drains. For internal electric generation account for measured grid electricity, makeup, actual auxiliary feeds, and the attributable discharge. Track internal steam and condensate at the equipment cut and cancel the matched transfers in the whole service. For purchased steam record the metered mass, thermodynamic state, supplier and proven return, then use one compatible upstream steam representation with that boundary. Record separate onsite device power and additional site water where present. Avoid adding underlying supplier fuel or water a second time. Unresolved origin, site heat not in the declared electric/purchased route and unsupported assumed condensate return are outside a complete result."
+      source_ids:
+        - electrolux-fit2
+        - doe-condensate
+        - iapws-if97
+    - rule_id: water_and_air_fate
+      applies_to: "boiler, iron, vacuum and cooling"
+      rule: "Reconcile boiler makeup, purchased steam, internal steam use, condensate reuse/return, fresh sprays, actual blowdown, changed stock, apparel moisture and evaporation with measured branches. Separate any actual held or discharged condensate from hypothetical return. Account for moist air where attributable water is evidenced; keep room airflow separate from emitted mass. Link sewer or collection treatment for drain water, boiler impurities or consumed chemicals with actual routing. A vacuum fan's airflow alone is not water evaporation."
+      source_ids:
+        - electrolux-fit2
+        - doe-condensate
+    - rule_id: finish_and_asset_cut
+      applies_to: "garment processing and enabling assets"
+      rule: "Include actual soleplate heat, vacuum, any verified air actuator, cover/press cloth and consumed material, handling fixtures, lighting, ventilation and documented maintenance. Include attributable equipment and premises manufacture, installation, repair, replacement and retirement. Preserve repeat checking and failure burdens. Count each actual issued/replaced material atomically and add separate identified material and receiving-compartment exchanges if missing from the cards. Supplies and retirements inside an existing equipment inventory must not be counted a second time."
+      source_ids:
+        - niosh-pressing
+        - electrolux-fit2
+        - ginetex-care
+        - ilcd-allocation
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned ordinary woven trousers already clean, dry and cleared for the declared steam/contact process, checked at physical receipt."
+  starting_condition_role: "Binds garment custody and care, crease request, baseline defects and item count. Upstream textile manufacture and prior cleaning remain outside the pressing service."
+  product_classification_scope: "Separately supplied steam-contact garment pressing with thermal and vacuum conditioning and actual handover, independent of any cleaning process."
+  recursive_input_rule: "Additional passes and correction attempts on the same trousers stay within the order. A job routed to a separate external finisher must be distinguished; this route requires the core pressing activity and primary utility data at the declared site."
+  upstream_dataset_requirement: "Link actual electricity, purchased steam when used, external water makeup, material and treatment suppliers, relevant packaged or returned carriers, equipment manufacture and actual disposal. Identify external heat technology and heat/condensate cut."
+  disclosure: "Site, period, garment and boundary evidence, steam topology and enthalpy convention, water fate, equipment and vacuum, custody and retry records, coverage, allocation and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed standalone steam pressing of one pair of woven trousers"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Separate press-only order and unique garment ID"
+    - "site and reporting period"
+    - "article construction and fibre class"
+    - "clean dry receipt and care permission"
+    - "specified crease and visible appearance"
+    - "rejected intake and pre-existing defects"
+    - "actual iron/vacuum configuration and steam source"
+    - "selected garment-compatible treatment and measured duty"
+    - "success and repeat history"
+    - "dryness and integrity acceptance"
+    - "actual custody end and handover"
+    - "utility boundary and lifetime attribution."
+reference_flows:
+  []
+measurement_rules:
+  - id: one_garment_basis
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each unique eligible pair at accepted physical handover once. Track components and service attempts by identity, with rollover of pending items. Neither the number of iron contacts nor a quoted bundle establishes the reference."
+  - id: steam_energy_basis
+    applies_to: "steam and condensate measurement"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Record mass and state at the actual supply and return boundaries. Convert gauge to absolute pressure for property calculations, differentiate liquid, saturated dry, wet and superheated states, and use steam quality when needed. Obtain specific enthalpies on the same reference convention using IAPWS-IF97 or an equivalent documented table; retain original values. Unit conversion is not a substitute for steam state evidence."
+  - id: electricity_and_water_basis
+    applies_to: "utility meters and liquid transfers"
+    required_property_ref:
+      name: "Energy and mass"
+      uuid: ""
+    required_unit: "MJ and kg"
+    rule: "Convert metered electricity exactly at 3.6 MJ per kWh. Retain actual water, drain and condensate volume or mass and measure or justify density at the applicable condition for conversion. Measure steam generation electricity separately when metered, or jointly with the iron and table under one bounded feed and divide only when there is demonstrated physical attribution."
+  - id: finish_state_basis
+    applies_to: "garment condition"
+    required_property_ref:
+      name: "Item condition and phase state"
+      uuid: ""
+    required_unit: "item"
+    rule: "Log before/after garment condition in compatible illumination and viewing position. Agree crease placement and feasible dryness criterion for the fibre and construction. If the criterion uses mass or moisture, retain a comparable conditioned measurement and method, including cooling and elapsed time. Heat, steam, and contact records alone cannot substantiate a successful finish."
+process_map:
+  - id: receive
+    name: "Standalone order intake and condition check"
+    inclusion: "required"
+    inclusion_condition: "Verify garment identity, clean dry state, press-specific suitability and requested crease."
+    role: "foreground preparation"
+    quantitative_reference: "per reference flow"
+  - id: steam
+    name: "Steam supply and condensate boundary"
+    inclusion: "required"
+    inclusion_condition: "Use metered internal electric generation or verified purchased supply with documented water and return."
+    role: "foreground utilities"
+    quantitative_reference: "per reference flow"
+  - id: press
+    name: "Steam-contact pressing, vacuum and cooling"
+    inclusion: "required"
+    inclusion_condition: "Garment-compatible steam iron plus heated vacuum table; count actual repeat operations."
+    role: "foreground garment treatment"
+    quantitative_reference: "per reference flow"
+  - id: handover
+    name: "Finish inspection, held custody and handover"
+    inclusion: "required"
+    inclusion_condition: "Link actual passed condition and physical handover; record failure and carryover."
+    role: "reference service output"
+    quantitative_reference: "per reference flow"
+  - id: assets
+    name: "Site support and equipment lifetime"
+    inclusion: "required"
+    inclusion_condition: "Physically attribute utilities, enabling assets and maintenance for declared operation."
+    role: "foreground capital and support"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: receive
+    label: "Standalone order intake and condition check"
+    inputs:
+      product:
+        - row_id: customer_trousers
+          role: "Customer-owned clean dry woven trousers"
+          name: "Customer-owned clean dry woven trousers"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count and identify incoming trousers and record condition, ownership, tags, agreed crease and any intake rejects. No clothing manufacture is assigned to this service."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_items."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_items
+              source_ids:
+                - unsd-cpc3-pressing
+                - whitecollar-press-only
+            ranges: []
+        - row_id: paper_job_tag
+          role: "Paper garment identification tag"
+          name: "Paper garment identification tag"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh the paper tag actually used or obtain supplier net mass. Allocate reusable tags by actual use where relevant; other substrates and fasteners are separate."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_materials."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - niosh-pressing
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: cleared_trousers_out
+          role: "Woven trousers cleared for steam pressing"
+          name: "Woven trousers cleared for steam pressing"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer only garments cleared for the applicable steam/contact treatment, with the separate press-only job identifier and intake condition intact."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_items."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_items
+              source_ids:
+                - ginetex-care
+                - whitecollar-press-only
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: steam
+    label: "Steam supply and condensate boundary"
+    inputs:
+      product:
+        - row_id: boiler_power
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use metered electricity for actual standalone or integral electric steam generation when separately measured. If base feed is jointly metered with station power, represent it once in the combined station-power row and retain meter scope."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - electrolux-fit2
+            ranges: []
+        - row_id: boiler_makeup
+          role: "Water supplied to the steam generator"
+          name: "Water supplied to the steam generator"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count actual external makeup at its supply boundary and declare water source and conditioning. Recovered condensate feeding the same generator is a transfer, not additional extraction."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - electrolux-fit2
+                - doe-condensate
+            ranges: []
+        - row_id: softener_salt
+          role: "Sodium chloride for water softener regeneration"
+          name: "Sodium chloride for water softener regeneration"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only for an actual onsite ion-exchange regenerator with identified salt use. Attribute recorded chemical and effluent; do not assume water pretreatment from installed steam equipment."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_materials."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - doe-condensate
+            ranges: []
+        - row_id: imported_steam
+          role: "Purchased process steam delivered to the press route"
+          name: "Purchased process steam delivered to the press route"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure gross steam supplied at the declared incoming boundary. Record return, state and net enthalpy for matching supplier data. If a provider dataset is quoted per net MJ, convert this same exchange for that link without adding a second heat input."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - electrolux-fit2
+                - doe-condensate
+                - iapws-if97
+            ranges: []
+        - row_id: steam_reused_condensate
+          role: "Steam-system condensate"
+          name: "Steam-system condensate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure liquid from the station returned to the steam subsystem before forwarding to the boiler, adding to storage or returning externally. Match press_condensate_out only at the declared internal cut."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - doe-condensate
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: station_steam_out
+          role: "Steam delivered internally to the press station"
+          name: "Steam delivered internally to the press station"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record metered or reconciled steam transmitted to the station. State, losses and allocation distinguish it from gross purchased steam or generation load."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - electrolux-fit2
+                - iapws-if97
+            ranges: []
+        - row_id: supplier_condensate
+          role: "Steam-system condensate returned to the external supplier"
+          name: "Steam-system condensate returned to the external supplier"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Only when physically exported back to the supplier. Record matching state and mass as an actual return and use supplier treatment of that return without a duplicate avoided-water or heat credit."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - doe-condensate
+                - iapws-if97
+            ranges: []
+      waste:
+        - row_id: plant_blowdown
+          role: "Electric boiler blowdown water"
+          name: "Electric boiler blowdown water"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure direct blowdown or boiler drainage by route and identify the actual endpoint. Keep disconnected condensate drain separate."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - electrolux-fit2
+                - doe-condensate
+            ranges: []
+        - row_id: discarded_condensate
+          role: "Nonreturned ironing-system condensate to treatment"
+          name: "Nonreturned ironing-system condensate to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record condensate that was physically collected and goes to drain/treatment rather than the supplier or generator, with actual discharge and treatment boundary."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - doe-condensate
+            ranges: []
+        - row_id: softener_effluent
+          role: "Spent sodium chloride regenerant solution"
+          name: "Spent sodium chloride regenerant solution"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When an actual softener is regenerated and this stream occurs, capture measured collected/brine wastewater and route; include actual concentration diagnostics if needed."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - doe-condensate
+            ranges: []
+      elementary:
+        []
+  - id: press
+    label: "Steam-contact pressing, vacuum and cooling"
+    inputs:
+      product:
+        - row_id: cleared_trousers_in
+          role: "Woven trousers cleared for steam pressing"
+          name: "Woven trousers cleared for steam pressing"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Link physical items to cleared_trousers_out and maintain custody at all processing attempts. Do not treat repeats as additional received garments."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_items."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_items
+              source_ids:
+                - ginetex-care
+                - niosh-pressing
+            ranges: []
+        - row_id: station_steam_in
+          role: "Steam delivered internally to the press station"
+          name: "Steam delivered internally to the press station"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match station_steam_out at recorded meter and pressure/state boundary; trace point-of-contact injection separately from condensate-forming exchange."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - electrolux-fit2
+                - iapws-if97
+            ranges: []
+        - row_id: station_electricity
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter actual soleplate heater, table heater, vacuum fan, control and standby. Include the boiler on this row only when on the same unresolved common feed and omit duplicate submeter claim. Site compressor power stays separate if independently measured."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - electrolux-fit2
+            ranges: []
+        - row_id: purchased_compressed_air
+          role: "Externally supplied compressed air"
+          name: "Externally supplied compressed air"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Only for verified actuators using purchased air, measured or billed at declared pressure, temperature and volume basis. With on-site generation model the compressor inputs and keep the air internal."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - electrolux-fit2
+            ranges: []
+        - row_id: spray_water
+          role: "Supplied tap water"
+          name: "Supplied tap water"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh or meter actual water used separately for local moistening or conditioning a press cloth. Garment must be clean and dry at intake. Equipment steam makeup is recorded separately."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ginetex-care
+            ranges: []
+        - row_id: cotton_press_cloth
+          role: "Cotton pressing cloth"
+          name: "Cotton pressing cloth"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "If the process uses a cotton cloth to protect the garment, attribute actual material over its recognised uses and incorporate verified cleaning/retirement. Other cloth identity requires its own row."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_materials."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - ginetex-care
+                - niosh-pressing
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: pressed_trousers_out
+          role: "Steam-pressed woven trousers"
+          name: "Steam-pressed woven trousers"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Transfer by unique garment ID after the actual attempts and physical cooling. Inspection and return confirmation occur in handover."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_items."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_items
+              source_ids:
+                - niosh-pressing
+                - electrolux-fit2
+            ranges: []
+        - row_id: press_condensate_out
+          role: "Steam-system condensate"
+          name: "Steam-system condensate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure the liquid collected at the station and transferred to the steam subsystem. Match steam_reused_condensate while tracking any distinct direct local drain separately."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - electrolux-fit2
+                - doe-condensate
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: press_water_vapour
+          role: "Water vapour to air"
+          name: "Water vapour to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use independently reconciled net water removal at the equipment boundary or measured net moisture flux on the actual exhaust. Do not substitute exhaust volume, use room background as added vapour, or count condensate and retained garment water in this flow."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - electrolux-fit2
+                - doe-condensate
+            ranges: []
+  - id: handover
+    label: "Finish inspection, held custody and handover"
+    inputs:
+      product:
+        - row_id: pressed_trousers_in
+          role: "Steam-pressed woven trousers"
+          name: "Steam-pressed woven trousers"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Match pressed_trousers_out. Verify cooled, dry, undamaged inspection outcome with custody state before adding the garment to actual handover."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_items."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_items
+              source_ids:
+                - niosh-pressing
+            ranges: []
+        - row_id: polyethylene_protective_sleeve
+          role: "Low-density polyethylene garment cover"
+          name: "Low-density polyethylene garment cover"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only actually supplied covers with verified polymer identity and net weight. Separate other polymers or secondary materials and document reusable issue/return."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_materials."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - niosh-pressing
+            ranges: []
+        - row_id: trouser_hanger
+          role: "Steel wire garment hanger"
+          name: "Steel wire garment hanger"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actual hanger mass issued or attributable to observed custody use; for recovery and reuse reconcile lost, returned and retired items across actual cycles."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_materials."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - niosh-pressing
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_press_service
+          role: "Completed standalone steam pressing of one pair of woven trousers"
+          name: "Completed standalone steam pressing of one pair of woven trousers"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Reference amount 1 item: one accepted pair already physically handed back, with documented final appearance, crease and dryness."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_items
+              source_ids:
+                - unsd-cpc3-pressing
+                - ajit-press-only
+                - whitecollar-press-only
+            ranges: []
+      waste:
+        - row_id: discarded_paper_tag
+          role: "Discarded paper garment identification tag"
+          name: "Discarded paper garment identification tag"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If discarded at the shop, account for weighed or substantiated per-unit paper residue and actual treatment; avoid counting tags leaving with the recipient as shop waste."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_materials."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_materials
+              source_ids:
+                - niosh-pressing
+            ranges: []
+      elementary:
+        []
+  - id: assets
+    label: "Site support and equipment lifetime"
+    inputs:
+      product:
+        - row_id: site_support_power
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter physically attributable lighting, shop ventilation, order equipment and any actual shared electrical plant after excluding separately measured process loads."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ilcd-allocation
+            ranges: []
+        - row_id: air_compressor_power
+          role: "Delivered grid electricity"
+          name: "Delivered grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Where compressed air is generated on site, attribute measured compressor electricity and actual supply losses on matching airflow and duty, once. Do not also record purchased air for the same supply."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - electrolux-fit2
+            ranges: []
+        - row_id: vacuum_table_asset
+          role: "Heated vacuum ironing table"
+          name: "Heated vacuum ironing table"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use installed configured mass and reconciled lifetime activity share. Include supplied integrated generator, iron or vacuum assembly within this asset where part of its upstream inventory."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - electrolux-fit2
+                - ilcd-allocation
+            ranges: []
+        - row_id: steam_iron_asset
+          role: "Professional steam iron"
+          name: "Professional steam iron"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include a separately purchased or replacement iron only if the measured configuration or supplier asset coverage distinguishes it. Attribute actual lifetime pressing duty."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - electrolux-fit2
+                - ilcd-allocation
+            ranges: []
+        - row_id: external_electric_steam_gen_asset
+          role: "Stand-alone electric steam generator"
+          name: "Stand-alone electric steam generator"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual separately installed facility asset, allocated by lifetime steam duty, where steam is generated on site. Exclude from this row if built into the table or modelled in purchased steam supply."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - electrolux-fit2
+                - ilcd-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: attribute_at_point_of_use
+    applies_to: "shop and process co-use"
+    rule: "Subdivide by ticket, item, steam branch and access to equipment submetering. Assign steam supply, drain and loss where metered. For residual shared heat use net energy or consistently metered duty; for vacuum, plate heat and compressor use measured power/duty or airflow where physically applicable; for holding and shop energy use observed time, demand or occupied area when causal. Include cleaning, other garment types and standby or documented loss in the denominator where they share the pool. Show how all shares sum to the same metered quantities. Ticket price, total sale count and nominal device capacity are not causal allocation evidence."
+    source_ids:
+      - ilcd-allocation
+      - electrolux-fit2
+      - doe-condensate
+  - rule_id: one_service_and_no_credit
+    applies_to: "garment custody, repeats and coproducts"
+    rule: "The garment is returned to the owner and does not earn a new-textile co-product credit. Each press-only jacket or trouser order outside the accepted cohort retains its own resource trace. A failed adjustment, trial, re-press or aborted attempt consumes inputs; assign them to the service cohort causing them, even when it produces no accepted item. Internal condensate reduces measured makeup; no parallel avoided-water or heat credit. External return is an identified supplier interface and must be consistent with the selected upstream supply system."
+    source_ids:
+      - ilcd-allocation
+      - doe-condensate
+  - rule_id: whole_life_asset_share
+    applies_to: "table, iron, generator and supporting assets"
+    rule: "Attribute each asset using its period-cohort driver divided by whole-life total driver of the same boundary and units. Examples are energized table or iron hours with evidenced relation to wear, delivered steam or generation duty for the generator, air volume for a separate compressor, and occupancy time or area for appropriate site components. Include use for outside garments, bundled cleaning and actual shared nonproduction, and distinguish directly attributed maintenance. Reconcile manufacturing/installation, repairs or component changes and retirement. Carry opening cumulative, current and documented remaining activity without overlap; sum all time and route shares to 1 at retirement and correct earlier estimates as actuals develop. Unsupported life estimates, lifetime denominator or nested inventory prevent a complete capital result."
+    source_ids:
+      - ilcd-allocation
+      - electrolux-fit2
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_items
+      process_id: "handover"
+      flow_role: "intake, attempts, condition and released service"
+      record_type: "custody ticket, process and inspection log"
+      raw_fields: "unique ticket and garment key, standalone service, owner/agent class, woven construction and care/steam permission, intake state and defects, requested crease, actual passes, selection and result, inspection, repeat and reject, release time and custodian"
+      collection_method: "Verify garment identity at each station, custody records and physical return, and reconcile opening and held items across periods. Inspect final appearance and dry condition against intake and agreed protocol; retain repeat or failure records. Count each unique accepted and physically released pair once; normalize all attributed exchanges using the accepted cohort."
+      unit: "item, min and optional kg for observations"
+      frequency: "each garment and actual event"
+      temporal_coverage: "same operating interval and reconciled work-in-progress across cutoffs"
+      site_scope: "declared site, accepted press-only article cohort and handover"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched order, care label or verified garment specification, inspection condition and signed or digital handover evidence."
+    - protocol_id: cp_water
+      process_id: "steam"
+      flow_role: "supply, condensate, water, discharge and vapour"
+      record_type: "flow, P/T and state log, supplier and drain record"
+      raw_fields: "meter IDs, physical boundary, origin and topology, steam mass, absolute pressure, temperature, dryness/quality if needed, condensate return mass and state, fresh makeup and spray, actual condensate route, boiler blowdown, stock change, substrate moisture and measured net exhaust humidity/air volume where used"
+      collection_method: "Measure or reconcile at close-aligned boundaries, document property-table versions and range. Trace distinct waste exits and actual supplier return, ambient makeup and stock. Measure moisture change and evaporation directly or with a bounded reconciled balance to avoid assuming all unreturned steam is atmospheric. Allocate physically and divide matched totals by accepted items."
+      unit: "kg, MJ, m³, °C and kPa"
+      frequency: "each metered interval, return event and site stock closure; representative moisture test"
+      temporal_coverage: "common operating interval, including start, standby and repeats"
+      site_scope: "each supply/return branch plus garment and air boundaries at site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Valid flow instruments, stable cut and states, evidence of condensate destination, non-overlap and balance with uncertainty."
+    - protocol_id: cp_power
+      process_id: "press"
+      flow_role: "electricity, standby and optional air service"
+      record_type: "electrical submeter, pressure/time and supply records"
+      raw_fields: "meter/branch IDs, duty and device state, operating/idle time, actual measured kWh, compressed air volume/state if relevant, supplier provenance, shared shop bills"
+      collection_method: "Map station, generator, heating plate, exhaust and compressor. Meter directly or trace evidence-tested division of the same inlet meter, then reconcile the whole. Keep purchased air distinct from onsite generation. Assign same-interval burdens per accepted item count."
+      unit: "kWh, MJ, min, m³, temperature and pressure"
+      frequency: "logged event/interval, report bills"
+      temporal_coverage: "same-period completion and matched operation"
+      site_scope: "each machine, physically attributable service pool and facility boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration, main/feed reconciliation and disclosed allocation drivers and uncertainty."
+    - protocol_id: cp_materials
+      process_id: "receive"
+      flow_role: "press cloths and table covers, tags, chemicals and waste"
+      record_type: "receipt, weigh record and use/disposal log"
+      raw_fields: "verified material, gross plus tare, supplier and units, actual issues/reuse or cumulative uses, waste and actual transfer route, water treatment chemical and dose where applicable"
+      collection_method: "Weigh or verify supplier net quantity. Reconcile purchases/inventory, customer issue, re-use, retirement and supplier scope. Treat each actual material and its corresponding residue separately. Allocate individually per accepted item."
+      unit: "kg, counts and use cycles"
+      frequency: "receipt, issued event, maintenance and removal"
+      temporal_coverage: "operating period and full life where reused"
+      site_scope: "each garment station, facility support and actual treatment recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Paired issue/return quantity, material identity, actual chemical and waste documentation."
+    - protocol_id: cp_assets
+      process_id: "assets"
+      flow_role: "physical equipment service life"
+      record_type: "asset ledger, duty counters, supplier configuration data"
+      raw_fields: "serial and configured mass, integrated parts, setup and retirement dates, repairs, matching lifetime and current drivers, opening cumulative and supported remaining loads, excluded uses and end-of-life route"
+      collection_method: "Record whole configuration and separate replacement/interface boundaries. Use observed duty plus actual inventory and justified residual life for identical drivers. Reconcile full lifetime shares before allocating quantities and normalizing."
+      unit: "kg and physical activity unit"
+      frequency: "commissioning, each event, period close and retirement"
+      temporal_coverage: "whole life; each reporting period nonoverlapping"
+      site_scope: "declared site and each press/shared asset"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Installed configuration, documented allocation fraction and source, cumulative plus previously forecast reconciliation and scope consistency."
+  calculation_rules:
+    - id: accepted_item_normalization
+      applies_to: "all inventory rows"
+      rule: "Divide each matched route quantity by the count of unique accepted, physically returned trousers in the same site and service cohort. Reconcile hanging, unidentified, held, repeat and failed orders; transfer prior-period burdens for completed held items at the same cutoff. Treat representative cohort expansion as acceptable only with actual counts, coverage and uncertainty."
+      inputs:
+        - cp_items
+        - "matched activity and quantity records"
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - ajit-press-only
+        - whitecollar-press-only
+    - id: supply_return_enthalpy
+      applies_to: "imported steam, allocated internal heat"
+      rule: "Calculate delivered stream enthalpy transfer by summing steam feed mass times its specific enthalpy and subtracting matched physical return liquid mass times its specific enthalpy at the same supply-system boundary and enthalpy datum. Convert kJ to MJ by dividing by 1,000. Record other transfers, heat distribution and stock change separately if needed to characterize useful pressing demand. The result can convert the single metered steam exchange for a compatible net-energy supplier dataset or allocate measured onsite generation; it cannot add a heat input to the mass-based steam link or to the electricity used to generate it. A return deduction requires actual return data."
+      inputs:
+        - cp_water
+        - cp_power
+        - "source property method"
+      output: "Supply and return mass/state and consistent net enthalpy in MJ"
+      source_ids:
+        - doe-condensate
+        - iapws-if97
+    - id: water_paths_balance
+      applies_to: "equipment and site water"
+      rule: "In one compatible interval compare purchased steam and fresh makeup or sprays plus opening equipment/garment water stocks with measured exported return, separately collected drains and blowdown, directly measured or evidenced net vapour, moisture carried out and closing stocks. Account for water retained in each transfer once. At the station reconcile supplied steam to collected return, net atmospheric removal and retained or drained water. Internal recycling cancels in a whole-site balance. Carry the signed unresolved residual with uncertainty and investigate; do not automatically assign it to water vapour or sewer."
+      inputs:
+        - cp_water
+        - cp_items
+        - cp_materials
+      output: "Water and condensate quantities by actual source and exit"
+      source_ids:
+        - doe-condensate
+        - electrolux-fit2
+    - id: asset_lifetime_normalization
+      applies_to: "asset and repeated-use items"
+      rule: "Multiply each matching equipment/material mass or supplier inventory by the attributable period use divided by the whole-life use under the same physically evidenced driver. Attribute actual repairs and any losses directly where observed, preserving complete lifetime closure across all users before dividing by accepted output count."
+      inputs:
+        - cp_assets
+        - cp_materials
+        - cp_power
+        - cp_water
+      output: "Service-attributable asset quantity and reconciled lifetime record"
+      source_ids:
+        - ilcd-allocation
+  data_quality_requirements:
+    - id: ticket_condition_match
+      applies_to: "garment and reference output"
+      requirement: "Require one traceable intake and handover record per accepted garment with actual care, quality and custody evidence. Report actual rejection, reruns, damage and unresolved held items. Separate bundled cleaning, noncompatible garments, reported but unobserved collection and pre-existing defects."
+      evidence: "Ticket chain, inspection criteria and actual acceptance, and matched endpoint and period."
+    - id: steam_meter_match
+      applies_to: "heat and water"
+      requirement: "Document actual steam source and states, return and disposal paths and uncertainty. With common utility meters, substantiate apportioned duty with measured evidence. Mark unresolved meter boundaries or return, pressure basis, vapor mass or water fate as missing when material. Use supplier matching and reconciliation evidence."
+      evidence: "Meter and thermodynamic basis, installed diagrams and actual return/discharge, independently checked coverage and no repeated allocation."
+    - id: assets_match
+      applies_to: "capital and maintenance"
+      requirement: "Require total lifetime driver scope, counterpart actual equipment basis and normalized run/idle/standby policy. Check shared use, recorded repairs and issued or returned carriers. Disclose all estimations, missing quantities, data gaps and treatment destinations."
+      evidence: "Asset serial, commissioning and retirement or supported forecast, activity ledger and physical evidence for use and treatment."
+validation_rules:
+  - rule_id: verify_independent_scope
+    applies_to: "all data packages"
+    rule: "Reject absent separate standalone order, unverified clean dry intake, ineligible care instructions, undocumented technology, or mixing services associated with washing or dry cleaning. Exclude other garment categories or unsupported external routes."
+    source_ids:
+      - unsd-cpc3-pressing
+      - ajit-press-only
+      - whitecollar-press-only
+      - ginetex-care
+  - rule_id: verify_handback
+    applies_to: "reference count and service outcome"
+    rule: "Reject zero or nonfinite accepted count, duplicate garment outputs, unverified quality or physical handover, rejection treated as completed output, presence of untraced rework and allocation from unmatched reporting periods. Check ordered crease, surface, dryness, damage and custody. A completed press pass without final handover remains an incomplete order."
+    source_ids:
+      - whitecollar-press-only
+      - ginetex-care
+      - niosh-pressing
+  - rule_id: verify_steam_and_water
+    applies_to: "site utilities and environmental outputs"
+    rule: "Reject missing or incompatible mass/state boundary, duplicate source steam and net heat, duplicate generator power or upstream water, unsupported assumed condensate recovery or a plant return larger than its matched supply without a documented external crossing or stock explanation. Reject unexplained difference outside supported uncertainty, using measured stock and separate cleaning load attribution. Non-detect or unknown data must not become zero."
+    source_ids:
+      - electrolux-fit2
+      - doe-condensate
+      - iapws-if97
+  - rule_id: verify_asset_and_pool
+    applies_to: "allocated sites and equipment"
+    rule: "Reject mismatched lifetime driver or time windows, double deployment of embedded assets and repairs, unsupported negative or excess fractions, missing other recipients in an allocation denominator, and uncoupled accepted reference denominator. Confirm closure or identify an incomplete result."
+    source_ids:
+      - ilcd-allocation
+  - rule_id: verify_comparable_finish
+    applies_to: "dataset comparisons"
+    rule: "Compare only equivalent trouser construction, acceptable care and crease result, dryness, custody and packaging endpoint, and heat/water/asset coverage. A one-item count alone establishes neither same appearance nor comparable garment size."
+    source_ids:
+      - ginetex-care
+      - electrolux-fit2
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Supply evidenced standalone professional steam pressing per actually handed-back pair of eligible woven trousers."
+  allowed_use: "Foreground service modelling for matching garment construction, condition, press configuration, flow boundary and end state in the stated context."
+  excluded_use: "Bundled cleaning finishes, other textile products, quality certification, assumed restoration or longevity benefit, or comparison without compatible equipment, utilities, treatment and custody coverage."
+  required_metadata: "Site and period, source and types of steam supply and return, equipment, separately sold order and count, garment care, crease, observed condition and handover, retry limits, and actual allocation."
+  required_quality_disclosure: "Missing or estimated exchanges, unresolved paths and uncertainty, treatment and supplier representativeness, actual meters and linked order coverage and asset life basis."
+  update_trigger: "Change of garment type, agreed finish, custodian boundary, station, heat source or return system, observed repeat/damage, or changed asset or upstream supply conditions."
+data_sources:
+  - id: "unsd-cpc3-pressing"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, printed p. 531, 97120, 97130 and 97140. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=531"
+    used_for: "Classifies pressing of apparel/textiles separately from dry cleaning and other textile cleaning. The eligible item, service offer and equipment are a restricted subset."
+  - id: "ajit-press-only"
+    type: "dataset"
+    reference: "Ajit's Laundry, Price List, “Gentlemen” and “Ladies” trouser line items under Steam Press and Dry Clean, accessed 3 December 2026. https://ajitslaundry.com/prices/"
+    used_for: "Operator offers trouser steam pressing separately from dry cleaning. Prices, actual equipment and utility quantities do not define a representative inventory."
+  - id: "whitecollar-press-only"
+    type: "dataset"
+    reference: "White Collar Cleaners, Press-Only Price List, p. 1, slacks row and clean-item condition, accessed 3 December 2026. https://www.whitecollarcleaner.com/assets/docs/white-collar-press-only-price-list.pdf"
+    used_for: "Independent press-only offering for clean slacks. The PCR treats transit beyond its declared site handover separately. Actual equipment and press quality must be measured at the site."
+  - id: "electrolux-fit2"
+    type: "handbook"
+    reference: "Electrolux Professional, Vacuum Ironing Tables FIT2A / FIT2B, 438913101EN, pp. 1–2, features, connections and configuration. https://tools.electroluxprofessional.com/Mirror/Doc/ELS/PDS/PS_438913101EN_FIT2A_FIT2B_EN.pdf?version=1751162229"
+    used_for: "Primary technical description of heated vacuum surface, steam iron, alternative integral boiler or steam/condensate connection, drain and configuration-specific compressed air. Ratings and design features are not observed use."
+  - id: "ginetex-care"
+    type: "official_guidance"
+    reference: "GINETEX, Care symbols, “Ironing care instructions and symbols,” accessed 3 December 2026. https://www.ginetex.net/GB/labelling/care-symbols.asp"
+    used_for: "Care-label-based temperature, steam restriction, pressure sensitivity and protective cloth. Use actual garment care instructions; no universal temperatures, times or quality thresholds are adopted."
+  - id: "niosh-pressing"
+    type: "literature"
+    reference: "NIOSH, Control of health and safety hazards in commercial drycleaners, DHHS (NIOSH) 97-150, 1997, “Typical Drycleaning Process” (§ Pressing) and “Control of Ergonomic Risk Factors” (§ Pressing Operations and § Garment Bagging). https://archive.cdc.gov/www_cdc_gov/niosh/docs/97-150/default.html"
+    used_for: "Observed trouser and garment finishing workflows, hanging, steam contact, hand correction and handling. Physical operations only; the study is not proof of a standalone sale or representative use factors."
+  - id: "doe-condensate"
+    type: "official_guidance"
+    reference: "U.S. Department of Energy, Steam Tip Sheet #8, Return Condensate to the Boiler, DOE/GO-102012-3410, January 2012, pp. 1–2. https://www.energy.gov/sites/prod/files/2014/05/f16/steam8_boiler.pdf"
+    used_for: "Evidence for retaining separate steam, condensate, makeup and associated energy boundaries. The illustrative feedwater basis, temperatures and savings do not set defaults."
+  - id: "iapws-if97"
+    type: "standard"
+    reference: "IAPWS R7-97(2012), Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam, Table of Quantities and §§3–8. https://iapws.org/public/documents/UWTF-/IF97-Rev.pdf"
+    used_for: "Defines applicable regions and calculation basis for specific enthalpy of delivered steam and condensate. Steam state, quality and boundary come from the actual route."
+  - id: "ilcd-allocation"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook General Guide for Life Cycle Assessment, detailed guidance, March 2010, §§7.9.2–7.9.3, printed pp. 255–257, 263–268. https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf#page=275"
+    used_for: "Attributional subdivision before physical allocation. Site drivers and equipment lifetimes must be determined and reconciled from actual evidence."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:8d8b5688f25d262dfc332906174c12a25ca7a4a4bf56a4a07c0407c5300d77a0"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7360"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7360
+          line: 58
+          column: 1
+        end:
+          offset: 11617
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned ordinary woven trousers already clean, dry and cleared for the declared steam/contact process, checked at physical receipt. |\n| starting_condition_role | Binds garment custody and care, crease request, baseline defects and item count. Upstream textile manufacture and prior cleaning remain outside the pressing service. |\n| product_classification_scope | Separately supplied steam-contact garment pressing with thermal and vacuum conditioning and actual handover, independent of any cleaning process. |\n| recursive_input_rule | Additional passes and correction attempts on the same trousers stay within the order. A job routed to a separate external finisher must be distinguished; this route requires the core pressing activity and primary utility data at the declared site. |\n| upstream_dataset_requirement | Link actual electricity, purchased steam when used, external water makeup, material and treatment suppliers, relevant packaged or returned carriers, equipment manufacture and actual disposal. Identify external heat technology and heat/condensate cut. |\n| disclosure | Site, period, garment and boundary evidence, steam topology and enthalpy convention, water fate, equipment and vacuum, custody and retry records, coverage, allocation and exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `standalone_service_cut` | all eligible orders | Trace the independent service line, initial clean condition and unique garment through the real site. Do not distribute cleaning burdens into the press-only order. Required press prep, handling, cooling, hanging and temporary custody up to actual handover stay inside. Site support and failed/repeated work belong to the relevant order cohort. Customer transport and separately modelled downstream transport fall outside this cut. | `unsd-cpc3-pressing`; `ajit-press-only`; `whitecollar-press-only` |\n| `steam_supply_boundary` | electric generation and imported steam | Verify supply, actual hot/cold loops and drains. For internal electric generation account for measured grid electricity, makeup, actual auxiliary feeds, and the attributable discharge. Track internal steam and condensate at the equipment cut and cancel the matched transfers in the whole service. For purchased steam record the metered mass, thermodynamic state, supplier and proven return, then use one compatible upstream steam representation with that boundary. Record separate onsite device power and additional site water where present. Avoid adding underlying supplier fuel or water a second time. Unresolved origin, site heat not in the declared electric/purchased route and unsupported assumed condensate return are outside a complete result. | `electrolux-fit2`; `doe-condensate`; `iapws-if97` |\n| `water_and_air_fate` | boiler, iron, vacuum and cooling | Reconcile boiler makeup, purchased steam, internal steam use, condensate reuse/return, fresh sprays, actual blowdown, changed stock, apparel moisture and evaporation with measured branches. Separate any actual held or discharged condensate from hypothetical return. Account for moist air where attributable water is evidenced; keep room airflow separate from emitted mass. Link sewer or collection treatment for drain water, boiler impurities or consumed chemicals with actual routing. A vacuum fan's airflow alone is not water evaporation. | `electrolux-fit2`; `doe-condensate` |\n| `finish_and_asset_cut` | garment processing and enabling assets | Include actual soleplate heat, vacuum, any verified air actuator, cover/press cloth and consumed material, handling fixtures, lighting, ventilation and documented maintenance. Include attributable equipment and premises manufacture, installation, repair, replacement and retirement. Preserve repeat checking and failure burdens. Count each actual issued/replaced material atomically and add separate identified material and receiving-compartment exchanges if missing from the cards. Supplies and retirements inside an existing equipment inventory must not be counted a second time. | `niosh-pressing`; `electrolux-fit2`; `ginetex-care`; `ilcd-allocation` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 151
+              line: 8
+              column: 1
+            end:
+              offset: 196
+              line: 8
+              column: 46
+          text: "# Standalone steam pressing of woven trousers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7360
+              line: 58
+              column: 1
+            end:
+              offset: 7381
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_39155"
+      family: "allocation"
+      span:
+        start:
+          offset: 39155
+          line: 698
+          column: 1
+        end:
+          offset: 41671
+          line: 706
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `attribute_at_point_of_use` | shop and process co-use | Subdivide by ticket, item, steam branch and access to equipment submetering. Assign steam supply, drain and loss where metered. For residual shared heat use net energy or consistently metered duty; for vacuum, plate heat and compressor use measured power/duty or airflow where physically applicable; for holding and shop energy use observed time, demand or occupied area when causal. Include cleaning, other garment types and standby or documented loss in the denominator where they share the pool. Show how all shares sum to the same metered quantities. Ticket price, total sale count and nominal device capacity are not causal allocation evidence. | `ilcd-allocation`; `electrolux-fit2`; `doe-condensate` |\n| `one_service_and_no_credit` | garment custody, repeats and coproducts | The garment is returned to the owner and does not earn a new-textile co-product credit. Each press-only jacket or trouser order outside the accepted cohort retains its own resource trace. A failed adjustment, trial, re-press or aborted attempt consumes inputs; assign them to the service cohort causing them, even when it produces no accepted item. Internal condensate reduces measured makeup; no parallel avoided-water or heat credit. External return is an identified supplier interface and must be consistent with the selected upstream supply system. | `ilcd-allocation`; `doe-condensate` |\n| `whole_life_asset_share` | table, iron, generator and supporting assets | Attribute each asset using its period-cohort driver divided by whole-life total driver of the same boundary and units. Examples are energized table or iron hours with evidenced relation to wear, delivered steam or generation duty for the generator, air volume for a separate compressor, and occupancy time or area for appropriate site components. Include use for outside garments, bundled cleaning and actual shared nonproduction, and distinguish directly attributed maintenance. Reconcile manufacturing/installation, repairs or component changes and retirement. Carry opening cumulative, current and documented remaining activity without overlap; sum all time and route shares to 1 at retirement and correct earlier estimates as actuals develop. Unsupported life estimates, lifetime denominator or nested inventory prevent a complete capital result. | `ilcd-allocation`; `electrolux-fit2` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 151
+              line: 8
+              column: 1
+            end:
+              offset: 196
+              line: 8
+              column: 46
+          text: "# Standalone steam pressing of woven trousers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 39155
+              line: 698
+              column: 1
+            end:
+              offset: 39195
+              line: 698
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_51489"
+      family: "validation"
+      span:
+        start:
+          offset: 51489
+          line: 735
+          column: 1
+        end:
+          offset: 53744
+          line: 745
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_independent_scope` | all data packages | Reject absent separate standalone order, unverified clean dry intake, ineligible care instructions, undocumented technology, or mixing services associated with washing or dry cleaning. Exclude other garment categories or unsupported external routes. | `unsd-cpc3-pressing`; `ajit-press-only`; `whitecollar-press-only`; `ginetex-care` |\n| `verify_handback` | reference count and service outcome | Reject zero or nonfinite accepted count, duplicate garment outputs, unverified quality or physical handover, rejection treated as completed output, presence of untraced rework and allocation from unmatched reporting periods. Check ordered crease, surface, dryness, damage and custody. A completed press pass without final handover remains an incomplete order. | `whitecollar-press-only`; `ginetex-care`; `niosh-pressing` |\n| `verify_steam_and_water` | site utilities and environmental outputs | Reject missing or incompatible mass/state boundary, duplicate source steam and net heat, duplicate generator power or upstream water, unsupported assumed condensate recovery or a plant return larger than its matched supply without a documented external crossing or stock explanation. Reject unexplained difference outside supported uncertainty, using measured stock and separate cleaning load attribution. Non-detect or unknown data must not become zero. | `electrolux-fit2`; `doe-condensate`; `iapws-if97` |\n| `verify_asset_and_pool` | allocated sites and equipment | Reject mismatched lifetime driver or time windows, double deployment of embedded assets and repairs, unsupported negative or excess fractions, missing other recipients in an allocation denominator, and uncoupled accepted reference denominator. Confirm closure or identify an incomplete result. | `ilcd-allocation` |\n| `verify_comparable_finish` | dataset comparisons | Compare only equivalent trouser construction, acceptable care and crease result, dryness, custody and packaging endpoint, and heat/water/asset coverage. A one-item count alone establishes neither same appearance nor comparable garment size. | `ginetex-care`; `electrolux-fit2` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 151
+              line: 8
+              column: 1
+            end:
+              offset: 196
+              line: 8
+              column: 46
+          text: "# Standalone steam pressing of woven trousers"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 51489
+              line: 735
+              column: 1
+            end:
+              offset: 51511
+              line: 735
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "standalone_service_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7360"
+      source_span:
+        start:
+          offset: 8824
+          line: 73
+          column: 1
+        end:
+          offset: 9375
+          line: 73
+          column: 552
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "steam_supply_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_7360"
+      source_span:
+        start:
+          offset: 9376
+          line: 74
+          column: 1
+        end:
+          offset: 10249
+          line: 74
+          column: 874
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "water_and_air_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_7360"
+      source_span:
+        start:
+          offset: 10250
+          line: 75
+          column: 1
+        end:
+          offset: 10890
+          line: 75
+          column: 641
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "finish_and_asset_cut"
+      identity_kind: "explicit"
+      unit_id: "normative_7360"
+      source_span:
+        start:
+          offset: 10891
+          line: 76
+          column: 1
+        end:
+          offset: 11615
+          line: 76
+          column: 725
+    - pointer: "/allocation_rules/0"
+      rule_id: "attribute_at_point_of_use"
+      identity_kind: "explicit"
+      unit_id: "normative_39155"
+      source_span:
+        start:
+          offset: 39268
+          line: 702
+          column: 1
+        end:
+          offset: 40034
+          line: 702
+          column: 767
+    - pointer: "/allocation_rules/1"
+      rule_id: "one_service_and_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_39155"
+      source_span:
+        start:
+          offset: 40035
+          line: 703
+          column: 1
+        end:
+          offset: 40701
+          line: 703
+          column: 667
+    - pointer: "/allocation_rules/2"
+      rule_id: "whole_life_asset_share"
+      identity_kind: "explicit"
+      unit_id: "normative_39155"
+      source_span:
+        start:
+          offset: 40702
+          line: 704
+          column: 1
+        end:
+          offset: 41669
+          line: 704
+          column: 968
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_independent_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_51489"
+      source_span:
+        start:
+          offset: 51584
+          line: 739
+          column: 1
+        end:
+          offset: 51970
+          line: 739
+          column: 387
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_handback"
+      identity_kind: "explicit"
+      unit_id: "normative_51489"
+      source_span:
+        start:
+          offset: 51971
+          line: 740
+          column: 1
+        end:
+          offset: 52453
+          line: 740
+          column: 483
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_steam_and_water"
+      identity_kind: "explicit"
+      unit_id: "normative_51489"
+      source_span:
+        start:
+          offset: 52454
+          line: 741
+          column: 1
+        end:
+          offset: 53034
+          line: 741
+          column: 581
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_asset_and_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_51489"
+      source_span:
+        start:
+          offset: 53035
+          line: 742
+          column: 1
+        end:
+          offset: 53410
+          line: 742
+          column: 376
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparable_finish"
+      identity_kind: "explicit"
+      unit_id: "normative_51489"
+      source_span:
+        start:
+          offset: 53411
+          line: 743
+          column: 1
+        end:
+          offset: 53742
+          line: 743
+          column: 332
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7360"
+      source_span:
+        start:
+          offset: 7360
+          line: 58
+          column: 1
+        end:
+          offset: 7381
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7360"
+      source_span:
+        start:
+          offset: 7409
+          line: 62
+          column: 1
+        end:
+          offset: 8751
+          line: 69
+          column: 200
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_39155"
+      source_span:
+        start:
+          offset: 39155
+          line: 698
+          column: 1
+        end:
+          offset: 39195
+          line: 698
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_51489"
+      source_span:
+        start:
+          offset: 51489
+          line: 735
+          column: 1
+        end:
+          offset: 51511
+          line: 735
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:8d8b5688f25d262dfc332906174c12a25ca7a4a4bf56a4a07c0407c5300d77a0"
+  generated_content_sha256: "sha256:9aeb049f2997297fbaf087e9778ab87df2b3a68331355127a25c87bad895996f"

@@ -1,10 +1,1756 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97110"
-  title: "Coin-operated laundry services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.coin-operated-laundry-services"
+  classification_refs: "CPC 3.0 97110, narrower. The explanatory note covers textile cleaning by coin-operated self-service machines."
+  covered_products: "Customer-operated aqueous batch cleaning of dry-as-received household textiles in a coin- or token-activated commercial machine, as wash-only or with linked onsite vented drying."
+  excluded_products: "Staff-performed textile washing, dry cleaning, separate pressing, dryer-only service, commercial textile contracts, direct or onsite ground discharge, and routes with excluded textile loads, equipment or heat sources."
+  representative_product: "A completed coin-activated self-service wash of everyday household clothing, with a separately declared option for linked onsite tumble drying."
+  production_route: "Eligible load intake → customer selection and detergent dosing → aqueous wash, rinse and spin extraction → damp retrieval or linked vented tumble drying and retrieval. Collect wastewater and residuals across both routes."
+  market_state: "Completed on-site service at a named laundromat with the actual handover state. The customer retains ownership of the textiles."
+functional_unit:
+  what: "Clean the customer's household textiles through the declared self-service route."
+  how_much: "Laundry service for 1 kg of accepted household textiles on the measured net dry-as-received intake basis."
+  how_well: "Follow the documented textile-appropriate program, complete the wash, rinse and spin, and record successful retrieval and the declared end state. For onsite drying, meet the recorded dry criterion validated for the textile class. There is no inferred disinfection claim."
+  how_long_or_cycle: "One linked load history from weighing and loading to successful retrieval, including repeats, aborted cycles and added dryer time attributable to that route. Use the actual elapsed time and exposure conditions."
+  reference_flow_link: "completed_laundry_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_operating_route
+      applies_to: "washing, drying and premises"
+      rule: "Include actual onsite sorting or pre-treatment, detergent dispensing, wash and rinse fills, spin extraction, customer retrieval, linked optional drying, machine standby, attributable lights, ventilation and temperature control, payment equipment, cleaning and maintenance. Include consumed resources for unsuccessful and repeated attempts within each route cohort. Exclude customer travel, prior textile manufacture and later home drying, ironing or wear from the service boundary."
+      source_ids:
+        - orange-laundry-self-service
+        - epa-watersense-laundry
+        - dexter-vended-dryer
+    - rule_id: boundary_sewer
+      applies_to: "actual laundry drain to municipal treatment"
+      rule: "Follow washer discharge to the actual drain and receiving sewer. Include onsite traps or screens and pumped transfers where present, including screen solids. Record measured sewer-bound volume after onsite reuse or treatment, with bypasses and purges; link the actual plant technology and treatment/effluent/residue scope. Primary separation, biological treatment, disinfection, electricity and sludge handling vary. Treat the sewer-bound stream as waste for treatment, and represent actual releases to water only at the environmental outlet of the treatment chain. Include transport and fate of trap screenings and treatment sludge without duplicating what the plant dataset already contains."
+      source_ids:
+        - pwd-laundry-pretreatment
+        - pwd-treatment-train
+    - rule_id: boundary_reuse
+      applies_to: "documented same-site rinse recovery"
+      rule: "If the installed system recovers rinse water, meter recovered return, fresh make-up, overflow, purge, bypass and stock change, and include actual pumping, filter replacements and any treatment chemicals and generated waste. Declare the receiving wash or rinse stage and observed operating/maintenance condition. Recovered water remains an internal transfer. Require evidence of the actual filtration or chemical treatment train and sanitary sewer connection before applying this scope."
+      source_ids:
+        - epa-watersense-laundry
+        - rwqcb-laundromat-recovery
+    - rule_id: boundary_environment
+      applies_to: "detergents, sewer pollutants and dryer exhaust"
+      rule: "Record detergent inputs by actual formulation; for an ingredient-based upstream model split each documented substance, including carrier water where included in that recipe, and reconcile to the same dose. Track measured or justified estimates of COD, BOD, suspended solids, relevant surfactant species and other material substances as sewer-load descriptors with sampling point, analytical basis and destination. COD and BOD describe oxygen demand. Do not model them as named chemical emissions or derive direct discharge from the dose. For a vented dryer separate captured lint, air emissions below/above detection, and moisture. For gas equipment distinguish fuel supply from onsite exhaust; use device-appropriate measurements or compatible factor and keep one row per actual species."
+      source_ids:
+        - epa-safer-choice-ingredients
+        - pwd-treatment-train
+        - lant-dryer-microfibres
+        - epa-ap42-gas
+    - rule_id: boundary_asset_and_extensions
+      applies_to: "site, capital and unlisted exchanges"
+      rule: "Include the attributable manufacture, installation, repairs, replacements and retirement of the washer, dryer where present, water heater, treatment equipment and enabling shop systems. Add individual rows for actual substances, consumables, separately discarded packaging components, replacement parts, wastes, and environmental releases missing from the illustrated inventory. Distinguish imported product, internal transfer, treatment-bound waste and release to an identified environmental compartment. Disclose omissions and route-specific coverage."
+      source_ids:
+        - ilcd-allocation
+boundary_abstraction:
+  declared_starting_condition: "Customer-owned washable textiles in the declared dry-as-received condition, observed onsite before pre-treatment, weighing, loading or dosing."
+  starting_condition_role: "Establishes the net textile mass served and identifies the customer property that will be returned. Attribute no textile manufacture to the laundry service itself."
+  product_classification_scope: "Coin-activated self-service household wet washing and, when linked, onsite vented tumble drying."
+  recursive_input_rule: "Track repeated wash or dry attempts and recirculating rinse water as physical activities or transfers inside the traced service system. Import an upstream laundry service only for a separately commissioned, traceable step, which takes the load outside this self-service scope."
+  upstream_dataset_requirement: "Link geographically, technologically and temporally compatible electricity, fuel, water, detergent, auxiliaries, equipment manufacture, installation and replacement, sanitary sewer treatment and actual residual handling."
+  disclosure: "Textile intake and exit state, scope and meter boundaries, pollutant fate and treatment coverage, repeat and failure handling, equipment life attribution, supporting utilities, data gaps and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed coin-operated household laundry service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Site and reporting interval"
+    - "physical coin or token activation"
+    - "customer-operated process"
+    - "textile class"
+    - "soil class and dry-as-received condition"
+    - "measured net intake and collection coverage"
+    - "machine model and usable capacity"
+    - "actual load and program"
+    - "temperature and spin"
+    - "detergent formulation and dose"
+    - "wash-only or linked ventilated drying"
+    - "heat source and measured end state"
+    - "accepted and rejected load counts"
+    - "rewash and extra drying rate"
+    - "supplied water source"
+    - "reuse configuration"
+    - "sanitary sewer and receiving treatment plant"
+    - "operational and capital attribution coverage."
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_basis
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use a calibrated scale at intake. Subtract the weighed basket or bag tare and weigh the otherwise dry-as-received textiles before dosing or wetting. Document the site's dry-condition screening and ambient/conditioning convention, exclude visibly wet or pre-soaked loads, and declare any accepted soil or non-free moisture. Count the intake mass once per successfully completed load."
+  - id: wet_state
+    applies_to: "wash to dryer split and retrieval"
+    required_property_ref:
+      name: "Net textile load mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Weigh after spin and, for drying, before and after each linked dryer interval with the same tare convention. Record transfer delays, split/merge and any lint or missing textile items. Damp or post-dryer weight characterizes the exit state and moisture, while the intake dry-as-received mass is the reference. Compare routes only at equivalent service endpoints or explicitly append a separately modelled drying stage."
+  - id: water_meter_basis
+    applies_to: "potable supply, internal reuse and sewer"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "L"
+    rule: "Preserve each meter's quantity and units. For a water mass balance, convert measured volume using density consistent with temperature and stream composition with documented uncertainty, and retain metered values. Account for holding-tank stock change and moisture carried with textiles."
+  - id: energy_fuel_basis
+    applies_to: "energy rows and combustion"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Electricity in kWh converts at exactly 3.6 MJ per kWh. Convert measured gas volume using metered reference conditions and the supplier's period-specific lower heating value on the same basis, or convert a billed higher-heating-value quantity using a documented supplier factor. Record actual fuel activity separately for water heating and dryers."
+  - id: dose_basis
+    applies_to: "washing products and treatment auxiliaries"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Measure each product's mass used. Convert measured volume with relevant density for that formulation. Keep formulation mass and documented constituent mass separate and reconcile the same dose once."
+process_map:
+  - id: wash
+    name: "Dose, wash, rinse and spin"
+    inclusion: "required"
+    inclusion_condition: "All eligible loads, including attributed repeated and interrupted cycles; heat only if used."
+    role: "foreground unit process"
+    quantitative_reference: "per reference flow"
+  - id: dry
+    name: "Linked vented tumble drying"
+    inclusion: "conditional"
+    inclusion_condition: "Onsite tumble drying with measured links to the same washed textiles and verified electric or piped natural gas heat."
+    role: "foreground unit process"
+    quantitative_reference: "per reference flow"
+  - id: drain
+    name: "Laundry drain, pretreatment and water reuse"
+    inclusion: "required"
+    inclusion_condition: "Follow all wash effluent. Screen, recover or pump only when the verified installed route does so."
+    role: "foreground unit process"
+    quantitative_reference: "per reference flow"
+  - id: site
+    name: "Premises, equipment and service completion"
+    inclusion: "required"
+    inclusion_condition: "Actual active site and reporting period, completed route cohorts, enabling operations and lifetime attribution."
+    role: "foreground support and reference output"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: wash
+    label: "Dose, wash, rinse and spin"
+    inputs:
+      product:
+        - row_id: wash_textiles_in
+          role: "Dry-as-received customer laundry"
+          name: "Dry-as-received customer laundry"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Net intake mass of the identifiable customer textiles; a physical boundary record with no upstream textile manufacture charged."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_load."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_load
+              source_ids:
+                - unsd-cpc3-laundry
+                - orange-laundry-self-service
+            ranges: []
+        - row_id: wash_water
+          role: "Supplied potable tap water"
+          name: "Supplied potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Meter cold and hot-feed volume by washer program, including failed and repeated fills. Allocate any shared supply by measured delivery."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - epa-watersense-laundry
+            ranges: []
+        - row_id: wash_reuse_in
+          role: "Recovered laundry rinse water"
+          name: "Recovered laundry rinse water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Only with a verified operating reuse loop. Meter the amount entering the washing or rinsing stage and match drain_reuse_out."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drain
+              source_ids:
+                - epa-watersense-laundry
+                - rwqcb-laundromat-recovery
+            ranges: []
+        - row_id: wash_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Measure washer motors, controls, installed on-washer dosing and spin, and integrated electric water heating when present. Segregate central heater consumption."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - epa-watersense-laundry
+            ranges: []
+        - row_id: wash_heater_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "For a distinct electric water heater, meter recovery and standby electricity attributable to washing, independently of wash_electricity."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - epa-watersense-laundry
+            ranges: []
+        - row_id: wash_heater_gas
+          role: "Piped natural gas"
+          name: "Piped natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include metered combustion fuel only for a gas-fired wash-water heater, including attributable recovery and standby."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - epa-watersense-laundry
+                - epa-ap42-gas
+            ranges: []
+        - row_id: wash_detergent_liquid
+          role: "Liquid household laundry detergent"
+          name: "Liquid household laundry detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For each liquid SKU, record dispensed product mass and include customer-supplied doses. Use its matched upstream dataset or split documented ingredients, accounting for the dose once."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_dose."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dose
+              source_ids:
+                - orange-laundry-self-service
+                - epa-safer-choice-ingredients
+            ranges: []
+        - row_id: wash_detergent_powder
+          role: "Powdered household laundry detergent"
+          name: "Powdered household laundry detergent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "For each powder SKU actually dosed, measure dry formulated mass; include actual fill, dose losses and repeats."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_dose."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dose
+              source_ids:
+                - epa-watersense-laundry
+                - epa-safer-choice-ingredients
+            ranges: []
+        - row_id: wash_bleach
+          role: "Sodium hypochlorite laundry bleach solution"
+          name: "Sodium hypochlorite laundry bleach solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used, record supplied solution mass and supplier-documented active fraction separately. Add other bleach compounds as their own flows."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_dose."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dose
+              source_ids:
+                - rwqcb-laundromat-recovery
+                - epa-safer-choice-ingredients
+            ranges: []
+        - row_id: wash_conditioner
+          role: "Liquid laundry fabric conditioner"
+          name: "Liquid laundry fabric conditioner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When used, record mass of each conditioner formulation added in rinse; split doses by linked load."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_dose."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_dose
+              source_ids:
+                - epa-safer-choice-ingredients
+                - lant-dryer-microfibres
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: wash_damp_textiles
+          role: "Spin-extracted household laundry"
+          name: "Spin-extracted household laundry"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh after extraction. Trace either to damp retrieval or to dry_textiles_in; split by actual transfer masses when a load is divided."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_load."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_load
+              source_ids:
+                - epa-watersense-laundry
+            ranges: []
+      waste:
+        - row_id: wash_effluent
+          role: "Raw household-laundry wastewater"
+          name: "Raw household-laundry wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Measure washer drain prior to splitting, capture all rinse and spin discharges and link to drain_effluent_in. Do not classify as a direct release."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drain
+              source_ids:
+                - pwd-laundry-pretreatment
+                - rwqcb-laundromat-recovery
+            ranges: []
+      elementary:
+        - row_id: wash_gas_co2
+          role: "Fossil carbon dioxide to outdoor air"
+          name: "Fossil carbon dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired water heater, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: wash_gas_ch4
+          role: "Methane to outdoor air"
+          name: "Methane to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired water heater, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: wash_gas_n2o
+          role: "Nitrous oxide to outdoor air"
+          name: "Nitrous oxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired water heater, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: wash_gas_nox
+          role: "Nitrogen oxides as nitrogen dioxide equivalents to outdoor air"
+          name: "Nitrogen oxides as nitrogen dioxide equivalents to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired water heater, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: wash_gas_co
+          role: "Carbon monoxide to outdoor air"
+          name: "Carbon monoxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired water heater, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: wash_gas_so2
+          role: "Sulfur dioxide to outdoor air"
+          name: "Sulfur dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired water heater, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: wash_gas_pm25
+          role: "Fine combustion particulate matter below 2.5 micrometres to outdoor air"
+          name: "Fine combustion particulate matter below 2.5 micrometres to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired water heater, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+  - id: dry
+    label: "Linked vented tumble drying"
+    inputs:
+      product:
+        - row_id: dry_textiles_in
+          role: "Spin-extracted household laundry"
+          name: "Spin-extracted household laundry"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only the served textile mass transferred into the onsite dryer. Reconcile with wash_damp_textiles and document moisture change or split or merge."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_load."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_load
+              source_ids:
+                - dexter-vended-dryer
+            ranges: []
+        - row_id: dry_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Measure fans, drum, controls, actual heating electricity on electric units, and attributable idle power. Include extra drying intervals."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - dexter-vended-dryer
+                - alliance-vended-electric
+            ranges: []
+        - row_id: dry_gas
+          role: "Piped natural gas"
+          name: "Piped natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "For gas dryers, measure actual fuel used separately from electricity and central wash-water heating; allocate measured additional drying activity."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - dexter-vended-dryer
+                - epa-ap42-gas
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: dry_finished_textiles
+          role: "Tumble-dried household laundry"
+          name: "Tumble-dried household laundry"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Weigh before retrieval with the declared end-state check; tie to the dry route and carry the original intake basis to completion."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_load."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_load
+              source_ids:
+                - dexter-vended-dryer
+            ranges: []
+      waste:
+        - row_id: dry_lint
+          role: "Dryer-filter textile lint"
+          name: "Dryer-filter textile lint"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh captured lint separately from screen solids and identify filter cleanout period and actual residual destination."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - dexter-vended-dryer
+                - lant-dryer-microfibres
+            ranges: []
+      elementary:
+        - row_id: dry_water_air
+          role: "Water vapour to air"
+          name: "Water vapour to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For vented drying determine measured net textile moisture removed, with correction for lint, removed textiles and other mass change. Keep combustion water separate if quantified."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_load."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_load
+              source_ids:
+                - lant-dryer-microfibres
+            ranges: []
+        - row_id: dry_polyester_air
+          role: "Polyester microfibres to outdoor air"
+          name: "Polyester microfibres to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use matched exhaust measurements or a justified method for this polymer and actual equipment; record uncaptured exhaust, not collected lint or total fibre counts. Other quantified polymers require individual exchanges."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - lant-dryer-microfibres
+            ranges: []
+        - row_id: dry_gas_co2
+          role: "Fossil carbon dioxide to outdoor air"
+          name: "Fossil carbon dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired dryer, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: dry_gas_ch4
+          role: "Methane to outdoor air"
+          name: "Methane to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired dryer, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: dry_gas_n2o
+          role: "Nitrous oxide to outdoor air"
+          name: "Nitrous oxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired dryer, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: dry_gas_nox
+          role: "Nitrogen oxides as nitrogen dioxide equivalents to outdoor air"
+          name: "Nitrogen oxides as nitrogen dioxide equivalents to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired dryer, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: dry_gas_co
+          role: "Carbon monoxide to outdoor air"
+          name: "Carbon monoxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired dryer, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: dry_gas_so2
+          role: "Sulfur dioxide to outdoor air"
+          name: "Sulfur dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired dryer, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+        - row_id: dry_gas_pm25
+          role: "Fine combustion particulate matter below 2.5 micrometres to outdoor air"
+          name: "Fine combustion particulate matter below 2.5 micrometres to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For the gas-fired dryer, measure this named species or calculate with a device- and fuel-matched factor. Retain factor and detection coverage. Add further actual material species separately."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_air."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_air
+              source_ids:
+                - epa-ap42-gas
+            ranges: []
+  - id: drain
+    label: "Laundry drain, pretreatment and water reuse"
+    inputs:
+      product:
+        - row_id: drain_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter electricity to any collection pump, rinse reuse pump or on-site treatment installed for this route."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - epa-watersense-laundry
+                - rwqcb-laundromat-recovery
+            ranges: []
+      waste:
+        - row_id: drain_effluent_in
+          role: "Raw household-laundry wastewater"
+          name: "Raw household-laundry wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Match wash_effluent, including individual feeds and any directly tracked bypass before treatment."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drain
+              source_ids:
+                - pwd-laundry-pretreatment
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: drain_reuse_out
+          role: "Recovered laundry rinse water"
+          name: "Recovered laundry rinse water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Measure actually returned water after screening or treatment; match wash_reuse_in, net of buffer stock change and separately identified rejects."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drain
+              source_ids:
+                - epa-watersense-laundry
+                - rwqcb-laundromat-recovery
+            ranges: []
+      waste:
+        - row_id: drain_sewer
+          role: "Household-laundry wastewater to sanitary sewer"
+          name: "Household-laundry wastewater to sanitary sewer"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Meter sewer-bound stream at handoff after onsite reuse and treatment; include sewer-bound purge and bypass once. Link treatment dataset and concentration records."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drain
+              source_ids:
+                - pwd-laundry-pretreatment
+                - pwd-treatment-train
+            ranges: []
+        - row_id: drain_screenings
+          role: "Laundry wastewater screen solids"
+          name: "Laundry wastewater screen solids"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Weigh material removed by the drain screen or lint interceptor; record wet or dry solids basis and actual collection or treatment destination."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - pwd-laundry-pretreatment
+                - rwqcb-laundromat-recovery
+            ranges: []
+      elementary:
+        []
+  - id: site
+    label: "Premises, equipment and service completion"
+    inputs:
+      product:
+        - row_id: site_electricity
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Use measured service-attributable shop lighting, ventilation, payment equipment and similar dedicated or shared loads after subtracting separately metered process electricity."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_power
+              source_ids:
+                - ilcd-allocation
+            ranges: []
+        - row_id: site_clean_water
+          role: "Supplied potable tap water"
+          name: "Supplied potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Measure attributable machine and premises cleaning water separately from washing fills. Trace its discharge destination."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - ilcd-allocation
+            ranges: []
+        - row_id: washer_asset
+          role: "Commercial batch clothes washer"
+          name: "Commercial batch clothes washer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use equipment mass for the actual configured washer and the evidenced lifetime service share; include installation, maintenance and retirement once with their actual inventories."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - epa-watersense-laundry
+                - ilcd-allocation
+            ranges: []
+        - row_id: dryer_asset
+          role: "Vented commercial tumble dryer"
+          name: "Vented commercial tumble dryer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use matching equipment mass and evidenced dryer lifetime share for linked drying. Separate each machine and include maintenance and retirement once."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - dexter-vended-dryer
+                - alliance-vended-electric
+                - ilcd-allocation
+            ranges: []
+        - row_id: heater_asset
+          role: "Laundry water heater"
+          name: "Laundry water heater"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include distinct heater manufacture and lifetime share using delivered hot-water heat; integrated heater is part of the washer unless separately replaced."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - epa-watersense-laundry
+                - ilcd-allocation
+            ranges: []
+        - row_id: reuse_pump_asset
+          role: "Laundry rinse-water recovery pump"
+          name: "Laundry rinse-water recovery pump"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "When installed, allocate the pump from its actual configuration and metered lifetime water throughput; record any separate tanks or treatment modules individually."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - rwqcb-laundromat-recovery
+                - ilcd-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_laundry_service
+          role: "Completed coin-operated household laundry service"
+          name: "Completed coin-operated household laundry service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Reference amount 1 kg of successfully served net dry-as-received textile mass at intake for the declared route, verified at retrieval."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_load
+              source_ids:
+                - unsd-cpc3-laundry
+                - orange-laundry-self-service
+            ranges: []
+      waste:
+        - row_id: site_clean_effluent
+          role: "Equipment cleaning wastewater to sanitary sewer"
+          name: "Equipment cleaning wastewater to sanitary sewer"
+          flow_type: "waste"
+          property_unit: "Volume / L"
+          description: "Record actual cleaning wastewater attributable to operations if separately discharged and not already counted in drain_sewer. Identify receiving treatment."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_drain
+              source_ids:
+                - pwd-treatment-train
+            ranges: []
+        - row_id: detergent_hdpe_pack
+          role: "Discarded high-density polyethylene detergent bottle"
+          name: "Discarded high-density polyethylene detergent bottle"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If this packaging occurs, weigh or document declared tare and allocated consumption; use actual disposition. Add closures, other polymers and cartons separately as present."
+          amount:
+            expression: "Attributable quantity per 1 kg reference flow from cp_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_waste
+              source_ids:
+                - epa-safer-choice-ingredients
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: direct_route_attribution
+    applies_to: "resources and shared operating pools"
+    rule: "First assign metered use or observed events to their actual washer, dryer, recovery system and linked load cohort. Subdivide shared supply. For unavoidable residual pools, use an independently evidenced physical driver for each pool: actual energy or delivered hot-water heat for the heater, metered throughput or pollutant load when the documented treatment model is driven by that load, dryer-on time with verified load-dependent demand for shared drying and air extraction, or measured subsystem demand or serviced area and occupied time for shared general utilities. Show attribution across included routes, excluded services and known losses. Shares sum to the full in-scope pool, with no allocation based on payment receipts or machine capacity alone."
+    source_ids:
+      - ilcd-allocation
+      - epa-watersense-laundry
+  - rule_id: no_coproduct_credit
+    applies_to: "textile return, repeats, internal water and wastes"
+    rule: "The customer keeps the textile; completion is one service product. Rinse water returned onsite does not earn a displaced-water credit, as actual make-up is measured. No credit for trapped lint, sent wastewater or assumed useful residues. Retain burdens for partial, rejected or repeated operations and attribute them to the observed route and period. Count a rewashed then accepted load once; an abandoned load contributes no denominator. For split/merge, attribute the original dry-as-received portion once to each completed physical portion via traceable intake-component mass or matched weighed subloads."
+    source_ids:
+      - ilcd-allocation
+      - epa-watersense-laundry
+  - rule_id: lifetime_asset_share
+    applies_to: "equipment, building and enabling installations"
+    rule: "For each physical asset and identically measured lifetime driver, attribute the share equal to the driver for the eligible route and report period divided by the asset's total lifetime driver for all eligible and excluded uses. Use observed washer operating cycles or service hours for washer wear, dryer runtime for dryers, delivered heat for water heaters, measured processed volume for wastewater/reuse equipment, and evidenced time and area use for common infrastructure. Multiply the matching asset manufacturing and end-of-life inventory by that share. Record serial/configuration, installation, repair and replacement boundaries, causes of wear, cumulative driver, elapsed and remaining usage estimate and support. Reconcile observed-to-date, current and forecast remaining allocation without overlapping intervals or replacement double counts. Reconcile all route and time shares to 1 at retirement, updating forecast as data improve. Missing denominator or unconstrained final remainder makes the inventory incomplete."
+    source_ids:
+      - ilcd-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_load
+      process_id: "site"
+      flow_role: "intake, transfers, moisture and successful service"
+      record_type: "scale and cycle log"
+      raw_fields: "anonymous load token, linked washer and dryer IDs, coin/token event, textile/soil and condition, tare, intake gross, post-spin gross, drying start and end gross, completion, repeat/failure status, splits, temperature, program and minutes"
+      collection_method: "Weigh and trace same load or weighed components, validate actual completion and route endpoint with observation and machine logs; use a documented stratified observation expansion if full coverage is impracticable. Sum accepted unique net dry-as-received intake kg by route; divide matching attributable exchanges by those kg per reference flow."
+      unit: "kg and min"
+      frequency: "every monitored load/stage and event"
+      temporal_coverage: "common operating period across records"
+      site_scope: "each site and route/machine cohort"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Scale calibration, matched cycle counts, denominator coverage, load variability and uncertainty."
+    - protocol_id: cp_water
+      process_id: "wash"
+      flow_role: "potable supply and cleaning water"
+      record_type: "meter readings"
+      raw_fields: "feeder meter, reading interval, route and program, cold and heated branches, volume, supply location, temperature, leaks and cleaning draw"
+      collection_method: "Use branch submeters or logged fills calibrated against a meter, validate temporal/load coverage, reconcile to the utility meter. Sum attributable fresh water per reference flow with no addition of internal reuse."
+      unit: "L and °C"
+      frequency: "per metered cycle or representative program and interval"
+      temporal_coverage: "same as cp_load"
+      site_scope: "each source/machine and site clean supply"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter accuracy, branch/bill reconciliation and leak or stock evidence."
+    - protocol_id: cp_power
+      process_id: "site"
+      flow_role: "electricity and fuel by subprocess"
+      record_type: "submeter, supplier invoice and equipment log"
+      raw_fields: "meter ID/unit, equipment/branch and duty, interval, kWh, gas volume and reference conditions, period LHV, standby, other uses"
+      collection_method: "Capture time-resolved submeter or demonstrated duty/heat profile, check against whole-site bill, retain partition and conversions. Divide attributable energy converted to MJ by the accepted mass in the same route per reference flow."
+      unit: "kWh, m³ or MJ and min"
+      frequency: "per interval and bill, with machine trace"
+      temporal_coverage: "reporting interval and matching loads"
+      site_scope: "washers, heaters, dryers, drain and support circuits at site"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter verification, supplier heat basis, closure of residual costs in physical units and uncertainty."
+    - protocol_id: cp_dose
+      process_id: "wash"
+      flow_role: "formulated detergent and additives"
+      record_type: "dose, stock and supplier records"
+      raw_fields: "load, formulation and batch, mass dose, container tare, measured dose density if needed, active fraction, spills and product change"
+      collection_method: "Weigh each actual dose or calibrate pump; observe or otherwise validly estimate customer-applied amounts through representative stratified measurement; reconcile stocked inputs where applicable. Divide sum of formulation mass attributed to cohort, including repeats, by accepted kg per reference flow; ingredient modelling bounded by formulation balance."
+      unit: "kg, L and mass fraction"
+      frequency: "per monitored load and supplier change"
+      temporal_coverage: "common loads and reporting interval"
+      site_scope: "actual doser/operator/customers at washer"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Product label/ingredient sheet, density or supplier data, dose variation and missing customer share."
+    - protocol_id: cp_drain
+      process_id: "drain"
+      flow_role: "effluent, reuse and sewer loads"
+      record_type: "flow meter, sample and receiving record"
+      raw_fields: "schematic/meter IDs, raw discharge, return, purge, bypass, screen, stock, sewer meter, receiving plant, sample timing, flow, temperature, analyte, method, concentration, detection limit and plant dataset boundary"
+      collection_method: "Measure raw drain and all actual branches; sample a representative full cycle or flow-weighted interval at the sewer handoff after relevant pretreatment; verify sewer topology and receiving treatment link. Sum sewer-bound L and masses of individual analytes per reference flow; compare branch balances and cancel internal return."
+      unit: "L, kg and mg/L"
+      frequency: "per metered cycle/interval and representative load sample; update on reroute"
+      temporal_coverage: "same period, plus representative plant basis"
+      site_scope: "laundry drain, any reuse skid and actual sewer handoff"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Sampling point, detection limits, fixture routing, recovery operation and treatment capacity/actual downstream fate."
+    - protocol_id: cp_air
+      process_id: "dry"
+      flow_role: "textile-derived fibres and onsite combustion"
+      record_type: "exhaust observations, tests and documented factors"
+      raw_fields: "fuel/technique and appliance IDs, sampled airflow and interval, analyte, polymer or pollutant, filter, outlet, volume, concentration and uncertainty, factor version and denominator"
+      collection_method: "Sample exhaust or use verified representative device evidence. Align factor to actual metered fuel, burner, operating state, control and heating-value basis where direct sampling is unavailable. Sum attributable named environmental releases separately by species and normalize per reference flow."
+      unit: "kg, m³ and mass per fuel activity"
+      frequency: "per representative operating state and factor or equipment change"
+      temporal_coverage: "match load and utility intervals; represent cycling/idle"
+      site_scope: "each dryer and gas water heater exhaust"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Analytical recovery, support for detection handling, fuel and factor matching; separate factor uncertainty and avoid duplicate exhaust."
+    - protocol_id: cp_waste
+      process_id: "drain"
+      flow_role: "screened solids, lint and discarded products"
+      record_type: "weighing and haul record"
+      raw_fields: "stream identity, point, gross/tare and moisture basis, service date, collection quantity, treatment and transporter"
+      collection_method: "Weigh each cleanout or stream, reconcile to separately identified offsite acceptance and disposal records, with volume/mass conversion only if measured or documented. Sum each separately attributed residual and normalize per reference flow."
+      unit: "kg"
+      frequency: "each cleanout, disposal or packaging stock reconciliation"
+      temporal_coverage: "reporting interval and matching plant operations"
+      site_scope: "point and disposal chain for each stream"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Scale/tare validation, separate captured solids from air or aqueous releases and manifest match."
+    - protocol_id: cp_assets
+      process_id: "site"
+      flow_role: "equipment and premises life"
+      record_type: "asset and maintenance ledger"
+      raw_fields: "ID/configuration, mass/supplier inventory, install/disposal, repairs, replacement, cause-of-wear driver, observed and estimated remaining driver, all route cohorts"
+      collection_method: "Use equipment and plant records, paired machine meters and a supported lifetime forecast, retaining any actual installation and retirement records. Attribute reference-period inventory by complete reconciled lifetime share, then normalize service-attributable amounts per reference flow."
+      unit: "kg and physical driver units"
+      frequency: "at install, event and reporting-period closure"
+      temporal_coverage: "lifetime, with nonoverlapping intervals"
+      site_scope: "each asset or defensible homogeneous cohort"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Evidence of denominator, supplier asset model, shares, remaining uncertainty and reconciliation to retirement."
+  calculation_rules:
+    - id: service_normalization
+      applies_to: "all inventory rows"
+      rule: "Divide each cohort-attributed exchange total by the sum of accepted unique net dry-as-received textile kg for that cohort. Link repeated, aborted and failed attempts before normalization, including failed-only resources at their class level. For sampled load weights, expand by machine, load class, program and route using verified observed and total cohort counts before balancing; report coverage and uncertainty."
+      inputs:
+        - cp_load
+        - "exchange measurements for matching site/interval/route"
+      output: "Exchange per 1 kg reference flow in the actual exchange unit"
+      source_ids:
+        - epa-watersense-laundry
+    - id: water_reconciliation
+      applies_to: "wash, dry and drain water"
+      rule: "At the washer compare incoming fresh and returned water plus net water introduced with textile or supplies against wastewater volume converted to mass, retained or carried water and other evidenced water loss, on the same balance boundary. At the drain compare measured feed and treatment additions against returned volume, sewer discharge including sewer-bound purges and bypasses, water in captured wastes, evaporation and stock change. The dryer compares weighed inflow and outflow after correction for non-water mass transfers. Allocate unidentified imbalance as an unresolved gap and use meter/sample uncertainty to assess closure."
+      inputs:
+        - cp_water
+        - cp_load
+        - cp_dose
+        - cp_drain
+        - cp_waste
+      output: "Separate site water, net sewer and internal reconciliation"
+      source_ids:
+        - epa-watersense-laundry
+        - rwqcb-laundromat-recovery
+    - id: sewer_analyte_load
+      applies_to: "drain_sewer"
+      rule: "For each matched volume interval multiply flow-weighted concentration in mg/L by sewer-bound L and divide by 1,000,000 for kg. Keep measurements at the admission point, detection bounds and uncertainty, and compare compatible treatment inputs. Use actual plant treatment to assign residual output and disposal; dose and removal cannot imply direct untreated emissions."
+      inputs:
+        - cp_drain
+      output: "Per-analyte sewer load by interval and separately sourced treatment boundary"
+      source_ids:
+        - pwd-treatment-train
+    - id: gas_exhaust
+      applies_to: "named onsite combustion rows"
+      rule: "Sum independently verified emission measurements, or multiply the actual corresponding device's fuel activity by a compatible species factor in the same fuel/heating-value basis. Split heater and dryer activities. The aggregated gas supply dataset supplies upstream emissions only unless explicitly modelled to include this onsite combustion, in which case use one combustion representation."
+      inputs:
+        - cp_power
+        - cp_air
+      output: "Species mass by device and compartment"
+      source_ids:
+        - epa-ap42-gas
+    - id: asset_attribution
+      applies_to: "lifetime asset rows"
+      rule: "Multiply the equipment mass or its matching supplier inventory by the report cohort's evidenced driver divided by the complete lifetime driver. Keep maintenance and disposal quantities separate where omitted by the asset dataset."
+      inputs:
+        - cp_assets
+      output: "Allocated physical equipment and associated lifetime inventory"
+      source_ids:
+        - ilcd-allocation
+  data_quality_requirements:
+    - id: matched_load_chain
+      applies_to: "route output and resource inputs"
+      requirement: "Match period, site, route and observed textile mass basis. Record incomplete cycles, repeats, divided loads and different end states explicitly. Avoid conjectural acceptance, missing route identity and denominators inferred from rated capacity or sale count."
+      evidence: "cp_load chain with meter period and reconciliation."
+    - id: distinct_pollutant_paths
+      applies_to: "waste and environmental outputs"
+      requirement: "Map all exit routes and define separately measured/estimated streams. Record uncertainty and detection limit; investigate missing air or liquid pollutants without assigning zero from an unmeasured compartment."
+      evidence: "Sample and exhaust conditions, sewer operator dataset, solids destinations, absence evidence where relevant."
+    - id: matched_site_coverage
+      applies_to: "foreground and supplier links"
+      requirement: "Document water and power submeter completeness, observed detergent and load coverage, actual collection of wet mass, temperature/energy source, equipment mix, and full asset denominator. Bound proxies by route or declare the inventory incomplete."
+      evidence: "Calibration and evidence coverage, expected load strata and uncertainty, dataset documentation and asset ledger."
+validation_rules:
+  - rule_id: verify_applicability
+    applies_to: "all datasets"
+    rule: "Reject unsupported payment and control mode, scope-excluded loads, route outside the heat and sewer scope, or missing evidence of completion and retrieval state. For mixed sites reject combining attended with customer-operated activity or wash-only with linked-dry outcomes under one reference record."
+    source_ids:
+      - unsd-cpc3-laundry
+      - orange-laundry-self-service
+  - rule_id: verify_quantity
+    applies_to: "foreground quantities and calculation"
+    rule: "Reject a missing, nonfinite, nonpositive cohort denominator, unknown intake tare, post-wash mass substituted for intake, or unproven counts of accepted or repeated loads. Validate nonnegative exchange totals, explicit mass/volume bases, matched periods and plausible water, stock and end-state differences using measurement uncertainty. Resolve mismatch or flag incompleteness; stock changes may be signed."
+    source_ids:
+      - epa-watersense-laundry
+  - rule_id: verify_inputs_and_destinations
+    applies_to: "chemistry, energy, sewer and treatment"
+    rule: "Reject unknown or double-counted material doses, transfer mismatches, unlinked treatment, unjustified zero for applicable exchanges, duplicate utility/fuel or combustion and treating sewer discharge as direct release. Include transparent treatment boundaries and check actual routing. Measurement estimates without representative evidence remain incomplete."
+    source_ids:
+      - epa-safer-choice-ingredients
+      - pwd-laundry-pretreatment
+      - pwd-treatment-train
+      - epa-ap42-gas
+  - rule_id: verify_assets_and_closure
+    applies_to: "shared and lifetime allocations"
+    rule: "Reject inconsistent asset configuration or driver scopes, zero or unsupported lifetime denominator, negative or excess shares, overlap, absent excluded uses in the denominator and a duplicate asset/repair/retirement allocation. Demonstrate cumulative closure of operating pools and the lifetime asset ledger within documented measurement uncertainty."
+    source_ids:
+      - ilcd-allocation
+  - rule_id: verify_comparability
+    applies_to: "comparative use"
+    rule: "Compare only aligned intake condition, textile/soil grouping, quality and moisture endpoint, drying coverage, allocation, cut-offs and upstream and waste-treatment coverage. Declare any comparable extension and its evidence."
+    source_ids:
+      - epa-watersense-laundry
+      - lant-dryer-microfibres
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Supply an empirical, route-specific coin-operated laundry service per kg of accepted dry-as-received textiles for a declared region, site and period."
+  allowed_use: "Matching household textile loads at the same functional endpoint and comparable data coverage; link disclosed external processes where necessary."
+  excluded_use: "Generalization to all commercial laundries, sanitation or legal certification, card/app-only activation, solvent or specialist cleaning, unmatched dryer routes or municipal treatment scenarios, or a cradle-to-gate claim without compatible upstream datasets."
+  required_metadata: "Reference qualifiers, site and period, actual washer and dryer equipment/utility mix, load method and accepted mass, rewash and idle treatment, all physical attribution drivers, suppliers and sewer/disposal chain."
+  required_quality_disclosure: "Data completeness and missing flows, dose/detection-limit uncertainty, modelled sources and represents-what conditions, sample/stage coverage, balance/asset-share reconciliation, and cutoff/exclusions."
+  update_trigger: "Change of operating/payment mode, textiles or representative load/recipe, heat or dryer technology, treatment or water recovery, service endpoint, equipment turnover, or source data that affect the declared inventory."
+data_sources:
+  - id: "unsd-cpc3-laundry"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF and printed pp. 530–531, 97110, 97120, 97130 and 97140. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=530"
+    used_for: "Classifies customer-operated coin machine cleaning and distinguishes dry cleaning, other textile cleaning and pressing."
+  - id: "orange-laundry-self-service"
+    type: "dataset"
+    reference: "Orange Laundry Company, Self-Service Laundry in Orange, CA, “Self-Service Laundry Clean Your Clothes Fast” and “Frequently Asked Questions,” accessed 3 December 2026. https://www.orangelaundryco.com/self-service-laundromat-orange-ca"
+    used_for: "Actual self-service coin payment and customer handling of washer, detergent and drying. Site-specific observations."
+  - id: "epa-watersense-laundry"
+    type: "official_guidance"
+    reference: "U.S. EPA, WaterSense at Work §3.5 Laundry Equipment, May 2023, EPA 832-F-23-003, printed pp. 1, 3–5, 7–8, 11–12, 15. https://www.epa.gov/system/files/documents/2023-06/ws-commercial-watersense-at-work_Section_3.5_Laundry_Equipment.pdf"
+    used_for: "Equipment distinction, washing/rinse/extraction, submetering, dependence on actual loads, separate water-heating activity and eligible monitored reuse features."
+  - id: "pwd-laundry-pretreatment"
+    type: "official_guidance"
+    reference: "Philadelphia Water Department, Industrial Waste Pretreatment Guidelines, 21 October 2013, “Laundromat” and “Commercial Laundry,” PDF pp. 4–6. https://water.phila.gov/wp-content/uploads/files/industrial-wastes-pretreatment-guidelines.pdf#page=4"
+    used_for: "Example of a local sewer route with lint interceptor or trough screens and retained solids. No universal pretreatment requirement or removal rates."
+  - id: "pwd-treatment-train"
+    type: "official_guidance"
+    reference: "Philadelphia Water Department, Wastewater, “Separate Sewer System” and “Wastewater Treatment Process,” accessed 3 December 2026. https://water.phila.gov/wastewater/"
+    used_for: "Actual utility example of sewer collection followed by screening, settling, biological treatment, disinfection and solids handling. Document the receiving plant applicable to the site."
+  - id: "rwqcb-laundromat-recovery"
+    type: "official_guidance"
+    reference: "California Regional Water Quality Control Board, Colorado River Basin Region, Order R7-2019-0008, Attachment B, site schematic A–F and L–N, PDF p. 6. https://www.waterboards.ca.gov/coloradoriver/board_decisions/adopted_orders/orders/2019/0008laundry.pdf#page=6"
+    used_for: "The self-service laundromat's facility schematic shows washer discharge screening, pumping, a bypass and separate disposal routes. It depicts the laundry water recycling system (LWRS) for reference only and does not verify that the system was operating. The schematic's septic disposal and stated quantities fall outside this PCR."
+  - id: "epa-safer-choice-ingredients"
+    type: "official_guidance"
+    reference: "U.S. EPA, Safer Choice Standard and Criteria, “Criteria for Safer Chemical Ingredients,” accessed 3 December 2026. https://www.epa.gov/saferchoice/standard"
+    used_for: "Distinguishes formulation ingredients and their functions and environmental fate; informs identification without presuming formulation certification or pollutant factors."
+  - id: "dexter-vended-dryer"
+    type: "handbook"
+    reference: "Dexter Laundry, C-Series T-30, T-50, T-80 Vended Dryer Operator’s Manual, 8514-234-001 REV F, pp. 3, 16–19 and 31–32. https://www.dexter.com/upl/downloads/coin-products/documents/t-30-express-c-series-vended-single-dryer-operators-manual.pdf"
+    used_for: "Actual natural gas/LP commercial equipment documents coin operation, ventilation, lint collection and maintenance. Only the piped natural-gas branch falls within this PCR; no electricity, fuel or air release defaults from ratings."
+  - id: "lant-dryer-microfibres"
+    type: "literature"
+    reference: "Lant et al., PLOS ONE 17(4), e0265912, 2022, Materials and Methods and Results, comparison of washing/drying stages and filter conditions. https://doi.org/10.1371/journal.pone.0265912"
+    used_for: "Experimental evidence of fibres in washing effluent, dryer filter and exhaust. Controlled household textile/equipment cases identify pathways; their measurements do not provide commercial emission factors."
+  - id: "epa-ap42-gas"
+    type: "method_factor"
+    reference: "U.S. EPA AP-42, 5th ed., Vol. 1, §1.4 Natural Gas Combustion, October 2026, §§1.4.1–1.4.3 and Tables 1.4-1–1.4-3. https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf"
+    used_for: "Illustrates device-class and fuel-basis requirements for combustion species. No boiler factors transferred automatically to tumble dryers."
+  - id: "ilcd-allocation"
+    type: "official_guidance"
+    reference: "European Commission JRC, ILCD Handbook General Guide for Life Cycle Assessment, detailed guidance, March 2010, §7.9.2 and §7.9.3, printed pp. 255–257 and 263–268. https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf#page=275"
+    used_for: "Subdivision before allocation and relevant physical relationships. Site operating and asset-life drivers are PCR choices to verify from actual records."
+  - id: "alliance-vended-electric"
+    type: "handbook"
+    reference: "Alliance Laundry Systems, Speed Queen Vended Coin/Card-Operated Single Pocket Tumble Dryers, AC10-0627, ST050/ST075 specifications, PDF p. 1. https://docs.alliancelaundry.com/adv_pdf/ac10-0627.pdf#page=1"
+    used_for: "Manufacturer example of commercial vended drum dryers with a specified air outlet and distinct electric equipment configuration. Ratings are not measured energy per service; steam configurations fall outside this PCR."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:91cbbccea17a587cb180855a7992d35e38c86ea7ce9f8c846e082ca25beaaf50"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7327"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7327
+          line: 57
+          column: 1
+        end:
+          offset: 12425
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned washable textiles in the declared dry-as-received condition, observed onsite before pre-treatment, weighing, loading or dosing. |\n| starting_condition_role | Establishes the net textile mass served and identifies the customer property that will be returned. Attribute no textile manufacture to the laundry service itself. |\n| product_classification_scope | Coin-activated self-service household wet washing and, when linked, onsite vented tumble drying. |\n| recursive_input_rule | Track repeated wash or dry attempts and recirculating rinse water as physical activities or transfers inside the traced service system. Import an upstream laundry service only for a separately commissioned, traceable step, which takes the load outside this self-service scope. |\n| upstream_dataset_requirement | Link geographically, technologically and temporally compatible electricity, fuel, water, detergent, auxiliaries, equipment manufacture, installation and replacement, sanitary sewer treatment and actual residual handling. |\n| disclosure | Textile intake and exit state, scope and meter boundaries, pollutant fate and treatment coverage, repeat and failure handling, equipment life attribution, supporting utilities, data gaps and exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_operating_route` | washing, drying and premises | Include actual onsite sorting or pre-treatment, detergent dispensing, wash and rinse fills, spin extraction, customer retrieval, linked optional drying, machine standby, attributable lights, ventilation and temperature control, payment equipment, cleaning and maintenance. Include consumed resources for unsuccessful and repeated attempts within each route cohort. Exclude customer travel, prior textile manufacture and later home drying, ironing or wear from the service boundary. | `orange-laundry-self-service`; `epa-watersense-laundry`; `dexter-vended-dryer` |\n| `boundary_sewer` | actual laundry drain to municipal treatment | Follow washer discharge to the actual drain and receiving sewer. Include onsite traps or screens and pumped transfers where present, including screen solids. Record measured sewer-bound volume after onsite reuse or treatment, with bypasses and purges; link the actual plant technology and treatment/effluent/residue scope. Primary separation, biological treatment, disinfection, electricity and sludge handling vary. Treat the sewer-bound stream as waste for treatment, and represent actual releases to water only at the environmental outlet of the treatment chain. Include transport and fate of trap screenings and treatment sludge without duplicating what the plant dataset already contains. | `pwd-laundry-pretreatment`; `pwd-treatment-train` |\n| `boundary_reuse` | documented same-site rinse recovery | If the installed system recovers rinse water, meter recovered return, fresh make-up, overflow, purge, bypass and stock change, and include actual pumping, filter replacements and any treatment chemicals and generated waste. Declare the receiving wash or rinse stage and observed operating/maintenance condition. Recovered water remains an internal transfer. Require evidence of the actual filtration or chemical treatment train and sanitary sewer connection before applying this scope. | `epa-watersense-laundry`; `rwqcb-laundromat-recovery` |\n| `boundary_environment` | detergents, sewer pollutants and dryer exhaust | Record detergent inputs by actual formulation; for an ingredient-based upstream model split each documented substance, including carrier water where included in that recipe, and reconcile to the same dose. Track measured or justified estimates of COD, BOD, suspended solids, relevant surfactant species and other material substances as sewer-load descriptors with sampling point, analytical basis and destination. COD and BOD describe oxygen demand. Do not model them as named chemical emissions or derive direct discharge from the dose. For a vented dryer separate captured lint, air emissions below/above detection, and moisture. For gas equipment distinguish fuel supply from onsite exhaust; use device-appropriate measurements or compatible factor and keep one row per actual species. | `epa-safer-choice-ingredients`; `pwd-treatment-train`; `lant-dryer-microfibres`; `epa-ap42-gas` |\n| `boundary_asset_and_extensions` | site, capital and unlisted exchanges | Include the attributable manufacture, installation, repairs, replacements and retirement of the washer, dryer where present, water heater, treatment equipment and enabling shop systems. Add individual rows for actual substances, consumables, separately discarded packaging components, replacement parts, wastes, and environmental releases missing from the illustrated inventory. Distinguish imported product, internal transfer, treatment-bound waste and release to an identified environmental compartment. Disclose omissions and route-specific coverage. | `ilcd-allocation` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 223
+              line: 8
+              column: 60
+          text: "# Coin-operated self-service laundry for household textiles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7327
+              line: 57
+              column: 1
+            end:
+              offset: 7348
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_49120"
+      family: "allocation"
+      span:
+        start:
+          offset: 49120
+          line: 886
+          column: 1
+        end:
+          offset: 51971
+          line: 894
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_route_attribution` | resources and shared operating pools | First assign metered use or observed events to their actual washer, dryer, recovery system and linked load cohort. Subdivide shared supply. For unavoidable residual pools, use an independently evidenced physical driver for each pool: actual energy or delivered hot-water heat for the heater, metered throughput or pollutant load when the documented treatment model is driven by that load, dryer-on time with verified load-dependent demand for shared drying and air extraction, or measured subsystem demand or serviced area and occupied time for shared general utilities. Show attribution across included routes, excluded services and known losses. Shares sum to the full in-scope pool, with no allocation based on payment receipts or machine capacity alone. | `ilcd-allocation`; `epa-watersense-laundry` |\n| `no_coproduct_credit` | textile return, repeats, internal water and wastes | The customer keeps the textile; completion is one service product. Rinse water returned onsite does not earn a displaced-water credit, as actual make-up is measured. No credit for trapped lint, sent wastewater or assumed useful residues. Retain burdens for partial, rejected or repeated operations and attribute them to the observed route and period. Count a rewashed then accepted load once; an abandoned load contributes no denominator. For split/merge, attribute the original dry-as-received portion once to each completed physical portion via traceable intake-component mass or matched weighed subloads. | `ilcd-allocation`; `epa-watersense-laundry` |\n| `lifetime_asset_share` | equipment, building and enabling installations | For each physical asset and identically measured lifetime driver, attribute the share equal to the driver for the eligible route and report period divided by the asset's total lifetime driver for all eligible and excluded uses. Use observed washer operating cycles or service hours for washer wear, dryer runtime for dryers, delivered heat for water heaters, measured processed volume for wastewater/reuse equipment, and evidenced time and area use for common infrastructure. Multiply the matching asset manufacturing and end-of-life inventory by that share. Record serial/configuration, installation, repair and replacement boundaries, causes of wear, cumulative driver, elapsed and remaining usage estimate and support. Reconcile observed-to-date, current and forecast remaining allocation without overlapping intervals or replacement double counts. Reconcile all route and time shares to 1 at retirement, updating forecast as data improve. Missing denominator or unconstrained final remainder makes the inventory incomplete. | `ilcd-allocation` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 223
+              line: 8
+              column: 60
+          text: "# Coin-operated self-service laundry for household textiles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 49120
+              line: 886
+              column: 1
+            end:
+              offset: 49160
+              line: 886
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_63445"
+      family: "validation"
+      span:
+        start:
+          offset: 63445
+          line: 927
+          column: 1
+        end:
+          offset: 65740
+          line: 937
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_applicability` | all datasets | Reject unsupported payment and control mode, scope-excluded loads, route outside the heat and sewer scope, or missing evidence of completion and retrieval state. For mixed sites reject combining attended with customer-operated activity or wash-only with linked-dry outcomes under one reference record. | `unsd-cpc3-laundry`; `orange-laundry-self-service` |\n| `verify_quantity` | foreground quantities and calculation | Reject a missing, nonfinite, nonpositive cohort denominator, unknown intake tare, post-wash mass substituted for intake, or unproven counts of accepted or repeated loads. Validate nonnegative exchange totals, explicit mass/volume bases, matched periods and plausible water, stock and end-state differences using measurement uncertainty. Resolve mismatch or flag incompleteness; stock changes may be signed. | `epa-watersense-laundry` |\n| `verify_inputs_and_destinations` | chemistry, energy, sewer and treatment | Reject unknown or double-counted material doses, transfer mismatches, unlinked treatment, unjustified zero for applicable exchanges, duplicate utility/fuel or combustion and treating sewer discharge as direct release. Include transparent treatment boundaries and check actual routing. Measurement estimates without representative evidence remain incomplete. | `epa-safer-choice-ingredients`; `pwd-laundry-pretreatment`; `pwd-treatment-train`; `epa-ap42-gas` |\n| `verify_assets_and_closure` | shared and lifetime allocations | Reject inconsistent asset configuration or driver scopes, zero or unsupported lifetime denominator, negative or excess shares, overlap, absent excluded uses in the denominator and a duplicate asset/repair/retirement allocation. Demonstrate cumulative closure of operating pools and the lifetime asset ledger within documented measurement uncertainty. | `ilcd-allocation` |\n| `verify_comparability` | comparative use | Compare only aligned intake condition, textile/soil grouping, quality and moisture endpoint, drying coverage, allocation, cut-offs and upstream and waste-treatment coverage. Declare any comparable extension and its evidence. | `epa-watersense-laundry`; `lant-dryer-microfibres` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 164
+              line: 8
+              column: 1
+            end:
+              offset: 223
+              line: 8
+              column: 60
+          text: "# Coin-operated self-service laundry for household textiles"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 63445
+              line: 927
+              column: 1
+            end:
+              offset: 63467
+              line: 927
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_operating_route"
+      identity_kind: "explicit"
+      unit_id: "normative_7327"
+      source_span:
+        start:
+          offset: 8763
+          line: 72
+          column: 1
+        end:
+          offset: 9389
+          line: 72
+          column: 627
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_sewer"
+      identity_kind: "explicit"
+      unit_id: "normative_7327"
+      source_span:
+        start:
+          offset: 9390
+          line: 73
+          column: 1
+        end:
+          offset: 10204
+          line: 73
+          column: 815
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_7327"
+      source_span:
+        start:
+          offset: 10205
+          line: 74
+          column: 1
+        end:
+          offset: 10807
+          line: 74
+          column: 603
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_environment"
+      identity_kind: "explicit"
+      unit_id: "normative_7327"
+      source_span:
+        start:
+          offset: 10808
+          line: 75
+          column: 1
+        end:
+          offset: 11772
+          line: 75
+          column: 965
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_asset_and_extensions"
+      identity_kind: "explicit"
+      unit_id: "normative_7327"
+      source_span:
+        start:
+          offset: 11773
+          line: 76
+          column: 1
+        end:
+          offset: 12423
+          line: 76
+          column: 651
+    - pointer: "/allocation_rules/0"
+      rule_id: "direct_route_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_49120"
+      source_span:
+        start:
+          offset: 49233
+          line: 890
+          column: 1
+        end:
+          offset: 50108
+          line: 890
+          column: 876
+    - pointer: "/allocation_rules/1"
+      rule_id: "no_coproduct_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_49120"
+      source_span:
+        start:
+          offset: 50109
+          line: 891
+          column: 1
+        end:
+          offset: 50843
+          line: 891
+          column: 735
+    - pointer: "/allocation_rules/2"
+      rule_id: "lifetime_asset_share"
+      identity_kind: "explicit"
+      unit_id: "normative_49120"
+      source_span:
+        start:
+          offset: 50844
+          line: 892
+          column: 1
+        end:
+          offset: 51969
+          line: 892
+          column: 1126
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_applicability"
+      identity_kind: "explicit"
+      unit_id: "normative_63445"
+      source_span:
+        start:
+          offset: 63540
+          line: 931
+          column: 1
+        end:
+          offset: 63938
+          line: 931
+          column: 399
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_quantity"
+      identity_kind: "explicit"
+      unit_id: "normative_63445"
+      source_span:
+        start:
+          offset: 63939
+          line: 932
+          column: 1
+        end:
+          offset: 64436
+          line: 932
+          column: 498
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_inputs_and_destinations"
+      identity_kind: "explicit"
+      unit_id: "normative_63445"
+      source_span:
+        start:
+          offset: 64437
+          line: 933
+          column: 1
+        end:
+          offset: 64974
+          line: 933
+          column: 538
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_assets_and_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_63445"
+      source_span:
+        start:
+          offset: 64975
+          line: 934
+          column: 1
+        end:
+          offset: 65413
+          line: 934
+          column: 439
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_63445"
+      source_span:
+        start:
+          offset: 65414
+          line: 935
+          column: 1
+        end:
+          offset: 65738
+          line: 935
+          column: 325
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7327"
+      source_span:
+        start:
+          offset: 7327
+          line: 57
+          column: 1
+        end:
+          offset: 7348
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7327"
+      source_span:
+        start:
+          offset: 7376
+          line: 61
+          column: 1
+        end:
+          offset: 8690
+          line: 68
+          column: 220
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_49120"
+      source_span:
+        start:
+          offset: 49120
+          line: 886
+          column: 1
+        end:
+          offset: 49160
+          line: 886
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_63445"
+      source_span:
+        start:
+          offset: 63445
+          line: 927
+          column: 1
+        end:
+          offset: 63467
+          line: 927
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:91cbbccea17a587cb180855a7992d35e38c86ea7ce9f8c846e082ca25beaaf50"
+  generated_content_sha256: "sha256:bd3d907ed5fb807c0c34b497cabd9438c0466a6c630564351f24348b4accf557"

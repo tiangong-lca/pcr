@@ -1,10 +1,1042 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96111"
-  title: "Sound recording services, except live recording services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.sound-recording-services-except-live-recording-services"
+  classification_refs: "CPC 3.0 96111, recording service, narrower scope"
+  covered_products: "Engineer-operated studio music tracking services with accepted digital take handoff"
+  excluded_products: "Client-operated studio hire, live-event recording, live radio recording, stand-alone post-production, original assets as contracted outputs, replication, analogue and audiovisual routes"
+  representative_product: "One engineer-operated in-studio music tracking booking closed by first accepted digital take handoff"
+  production_route: "Prepare session → capture and check takes → verify and deliver agreed digital take files"
+  market_state: "Completed recording service, billed or otherwise contracted with the studio as operator"
+functional_unit:
+  what: "Provide an engineer-operated non-live studio music tracking service through digital handoff"
+  how_much: "One completed and accepted tracking booking with its agreed set of takes"
+  how_well: "Provider operates capture equipment and delivers the contractually specified readable files, channels and take set under recorded acceptance criteria"
+  how_long_or_cycle: "From booking-specific preparation through first successful handoff and client acceptance, including linked retakes and corrective delivery"
+  reference_flow_link: "accepted_tracking_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_tracking_cycle
+      applies_to: "foreground_system_boundary"
+      rule: "Include order-specific setup and sound checks, capture and monitoring, required playback and retakes, take-level edits and exports, live/control-room turnover, and first successful file handoff through acceptance. Include actual provider support, temporary backup and storage through both successful first delivery and acceptance, including any waiting period and remedial activity between them. Record both dates and close at the later event."
+      source_ids:
+        - six-fingers-recording-service
+        - academy-delivery-2025
+    - rule_id: boundary_studio_support
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable plug loads, lighting, ventilation and space conditioning, occupied and attributable standby periods, maintenance, fit-out and installed equipment shares. Screen actual water, fuels, supplies, cleaning, cooling-water service, refrigerant releases and waste. Allocate shared building systems only once. Where HVAC runs outside the recording clock, reconcile the entire meter period."
+      source_ids:
+        - doe-metering-2010
+        - ec-pef-allocation-2021
+    - rule_id: boundary_provider
+      applies_to: "foreground_system_boundary"
+      rule: "Connect operator-contracted travel and freight for people or recording resources, leased equipment and purchased handoff services that serve the booking. Separate client-arranged performer travel and instruments from the provider service, disclose them outside this boundary and avoid using their exclusion to omit travel or assets supplied under the studio contract. Reconcile supplier data by site and activity."
+      source_ids:
+        - ec-pef-allocation-2021
+    - rule_id: boundary_cutoff
+      applies_to: "foreground_system_boundary"
+      rule: "Separate independently sold original assets, distribution, repeated downloads on demand, listening, post-acceptance archive retention and downstream mix or master work. Disclose any distinct service packaged with tracking and subdivide between services before comparison."
+      source_ids:
+        - unsd-cpc3-studio-recording
+        - six-fingers-recording-service
+        - academy-delivery-2025
+boundary_abstraction:
+  declared_starting_condition: "Commissioned non-live tracking booking with declared performers, client-provided inputs and commissioned studio resources at the start of job-specific preparation"
+  starting_condition_role: "foreground_start"
+  product_classification_scope: "Digital studio tracking service delivered by the primary studio operator, ending with the first agreed accepted take-file handoff"
+  recursive_input_rule: "Use an independently documented subcontract inventory once for purchased same-scope work. Trace its service ID, boundary and overlap with site data before linking. Recurring rental asset use remains part of the booking resource account."
+  upstream_dataset_requirement: "Match physical supply, geography, technology, period and units for energy, equipment, fit-out, transport, utilities, supplies, bought services and waste treatment. Match both actual route and provider coverage for digital delivery."
+  disclosure: "Declare sites, covered booking cohort and time window, stages, suppliers, digital custody duration, electricity and room boundary, equipment lifetime assumptions, missing data and downstream exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed studio music tracking service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "booking and client acceptance IDs"
+    - "studio and region"
+    - "provider's operator responsibility"
+    - "intended music and setup class"
+    - "tracking room and control room"
+    - "occupied hours and tracking hours"
+    - "accepted take scope and recorded programme duration"
+    - "channel count"
+    - "native sample rate and bit depth"
+    - "exported file format and version"
+    - "preparation and retake scope"
+    - "delivery mode and custody cutoff"
+    - "same-booking subcontract scope"
+    - "electricity supply"
+reference_flows:
+  []
+measurement_rules:
+  - id: booking_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count distinct qualifying accepted booking IDs using cp_booking. Attach unsuccessful takes, revisions within the booking and repeated transfers to that booking's numerator. Count neither cancelled bookings nor file copies as completed outputs."
+  - id: electricity_energy
+    applies_to: "studio electricity meters"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "Retain the original interval readings and meter multiplier. Convert kWh to MJ by multiplying by 3.6 after attribution. Keep energy and peak power distinct."
+  - id: timed_load
+    applies_to: "shared-room, device and network attribution"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Derive elapsed time from timestamps on one reconciled clock. Separate blocked room time, active capture, device load states and actual storage time. An invoice or booked duration alone cannot establish a measured load."
+  - id: physical_identity
+    applies_to: "auxiliary exchanges"
+    required_property_ref:
+      name: "Exchange-specific property"
+      uuid: ""
+    required_unit: "Declared physical unit"
+    rule: "Use the site's actual carrier, device, refrigerant species, material, waste or purchase-service unit. Record measured conversion parameters. Never convert file volume, billable hours or revenue directly to energy."
+process_map:
+  - id: studio_prepare
+    name: "Prepare and reset studio"
+    inclusion: "required"
+    inclusion_condition: "Booking-specific setup, checks and room turnover"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: track_music
+    name: "Capture and monitor the takes"
+    inclusion: "required"
+    inclusion_condition: "Engineer operates capture equipment in the studio"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: handoff_takes
+    name: "Verify and hand off digital takes"
+    inclusion: "required"
+    inclusion_condition: "Contracted file set first delivered and accepted"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+  - id: support_studio
+    name: "Operate and maintain shared studio infrastructure"
+    inclusion: "required"
+    inclusion_condition: "Assign actual available-room support and reconcile boundary with stage meters"
+    role: "foreground_production"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: studio_prepare
+    label: "Prepare and reset studio"
+    inputs:
+      product:
+        - row_id: prepare_electricity
+          role: "Setup electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Read power for booking-specific workstation setup, line tests and reset during these intervals. Use the stage share from electricity_pool with cp_meter."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_meter
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: track_music
+    label: "Capture and monitor the takes"
+    inputs:
+      product:
+        - row_id: capture_electricity
+          role: "Capture electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter attributable microphone power supply, console, digital interface, monitoring and workstation load through checks, takes and retries. Apply electricity_pool using cp_meter."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_meter
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: condenser_microphone
+          role: "Condenser microphone share"
+          name: "Condenser microphone"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "If used, link the lifetime share for each model and serial from cp_asset and asset_share. Use the matching device inventory."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: digital_console
+          role: "Digital mixing console share"
+          name: "Digital mixing console"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "If used, allocate each console over its supported lifetime including other services. List a separate actual flow if a different console type is used. Use cp_asset and asset_share."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: recording_workstation
+          role: "Workstation hardware share"
+          name: "Digital audio workstation computer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate the one hardware share across preparation, capture and export intervals in cp_asset and asset_share. Keep the occupied-workstation record through handoff."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: handoff_takes
+    label: "Verify and hand off digital takes"
+    inputs:
+      product:
+        - row_id: handoff_electricity
+          role: "Verification and handoff electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter the attributable local workstation, onsite short-term storage and network device load during file preparation, verification and actual transfers. Use electricity_pool and cp_meter."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_meter
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: hosted_audio_storage
+          role: "Temporary hosted storage"
+          name: "Hosted digital audio-file storage service"
+          flow_type: "product"
+          property_unit: "Data capacity × time / GB·h"
+          description: "Conditional on external storage used before closure. Integrate allocated capacity over retention from cp_handoff. Link the supplier workload inventory under supplier_partition."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff
+              source_ids:
+                - academy-delivery-2025
+            ranges: []
+        - row_id: file_transfer
+          role: "Managed file transfer"
+          name: "Managed digital file transfer service"
+          flow_type: "product"
+          property_unit: "Data volume / GB"
+          description: "Conditional on a separate contracted or modelled network transfer. Record actual traffic and retries through closure in cp_handoff. When storage supply already includes this traffic, reconcile the link under supplier_partition."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_handoff
+              source_ids:
+                - academy-delivery-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_tracking_service
+          role: "Accepted tracking booking"
+          name: "Completed studio music tracking service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record the accepted service and corrective deliveries under cp_booking. Count each closed booking once under booking_normalization."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_booking
+              source_ids:
+                - six-fingers-recording-service
+                - academy-delivery-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: support_studio
+    label: "Operate and maintain shared studio infrastructure"
+    inputs:
+      product:
+        - row_id: support_electricity
+          role: "Building support electricity"
+          name: "Alternating current"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include attributable room ventilation, lighting, heat pump and standby loads recorded in cp_meter. Deduct load already assigned to the stage cards before allocating a parent meter."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_meter
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: natural_gas
+          role: "Site piped natural gas"
+          name: "Piped natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Conditional on combustion serving the studio. Use cp_site and measured or invoiced volume with documented local heating value and volume basis. Record actual combustion emissions as separate species and keep gas supply upstream."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: tap_water
+          role: "Potable tap water"
+          name: "Potable tap water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Conditional on actual studio water use. Record metered or physically allocated supply in cp_site. Use a distinct discharge flow if applicable."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: fiberglass_absorber
+          role: "Fiberglass acoustic panel share"
+          name: "Fiberglass acoustic absorber panel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional on installed fiberglass absorbers. Record installed mass and occupied floor areas in cp_asset. Apply asset_share against the supported service life. Identify other actual fit-out materials separately."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_asset
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: sanitary_wastewater
+          role: "Sanitary wastewater to sewer"
+          name: "Sanitary wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Conditional on a sewer discharge. Collect actual volume or a reconciled water balance through cp_site with actual treatment destination. Route treated or returned quantities separately."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - doe-metering-2010
+            ranges: []
+        - row_id: retired_workstation
+          role: "Retired workstation sent for treatment"
+          name: "Discarded digital audio workstation computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional on actual disposal. Use cp_asset retirement and cp_site treatment records. If asset inventory already contains realised retirement treatment, account for it once only under asset_share."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site
+              source_ids:
+                - ec-pef-allocation-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_direct
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide by booking, activity, separate submeter or timed device log before splitting a shared pool. Keep failed takes and remedial transfer on the originating booking. Show where cancelled or abandoned work went. Any common unsuccessful-job overhead must remain in a separately disclosed pool assigned to the beneficiary service class on a supported driver."
+    source_ids:
+      - ec-pef-allocation-2021
+  - rule_id: allocate_utility
+    applies_to: "foreground_burden_allocation"
+    rule: "Align parent and submeters by interval. Allocate the residual to actual beneficiaries using measured loads, or measured operating-state power × time. For shared ventilation and cooling use attributable delivered thermal demand or zone airflow-runtime on comparable settings, or conditioned area × conditioned time only after checking comparable intensity. Record idle and unassigned intervals and reconcile every share. Do not use an unweighted booking or room count for unequal loads."
+    source_ids:
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+  - rule_id: allocate_capital
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign matching life-cycle asset inventories using asset-specific supported lifetime productive usage. Use operating or occupied device-hours for electronics and comparable conditioned area-hours for shared built space or retrofit area-hours for fit-out. Include all users, stages and non-tracking uses. Retain actual maintenance, replacements and retirement treatment either inside the asset inventory or separately."
+    source_ids:
+      - ec-pef-allocation-2021
+  - rule_id: allocate_outputs
+    applies_to: "foreground_burden_allocation"
+    rule: "Takes, backups and revisions under the same accepted order are components of its one service. Subdivide separate products or services with dedicated activities first, then allocate the residual by a documented physical relationship. Where no defensible driver exists, report the unresolved split and keep any comparison pending. An asset model may link the tracking inventory or reconstruct the same activities, with one entry for each activity."
+    source_ids:
+      - unsd-cpc3-studio-recording
+      - academy-delivery-2025
+      - ec-pef-allocation-2021
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_booking
+      process_id: "handoff_takes"
+      flow_role: "service denominator"
+      record_type: "contract and completion records"
+      raw_fields: "booking and client IDs, room, operator, visits, occupied and tracking hours, spec, take and version list, delivery and acceptance timestamps, cancellation status"
+      collection_method: "Deduplicate booking IDs and join study-cohort visits, amendments, file manifest and acceptance/delivery proof. Follow every included booking from setup to closure, including periods outside the acceptance cohort dates."
+      unit: "item"
+      frequency: "each booking and change"
+      temporal_coverage: "defined acceptance cohort and full included booking cycles"
+      site_scope: "same studio and provider split as inventory"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "order, tracking log, acceptance and delivery record, treatment of non-completions"
+    - protocol_id: cp_meter
+      process_id: "support_studio"
+      flow_role: "electricity and room services"
+      record_type: "interval meter and operational records"
+      raw_fields: "timestamp and time zone, circuit and parent, calibration, multiplier, stage and room intervals, audited state power, thermal/airflow or area data, region and voltage"
+      collection_method: "Submeter production circuits first including auxiliary HVAC and lighting. Where an end-use meter is absent measure actual representative state power and log state runtimes. Reconcile the parent through closed billing periods and classify off-booking load."
+      unit: "kWh, kW, h"
+      frequency: "interval matched to activity; check against each billing period"
+      temporal_coverage: "full booking cycles and complete shared-meter windows"
+      site_scope: "capture room, control room, local IT and supplying building systems"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "meter map, reading export, calibration, state logs, bills and residual ledger"
+    - protocol_id: cp_site
+      process_id: "support_studio"
+      flow_role: "actual additional exchanges"
+      record_type: "meter, receipts, waste and service documents"
+      raw_fields: "actual material or species, amount and unit, asset or work order ID, interval, supplier and site, travel mode and distance, waste destination, intensity basis"
+      collection_method: "Identify all physical exchanges through room and equipment walkdown and facility, purchasing and movement records. Verify direct-releases and wastewater/treatment evidence. Use actual relevant transport activity for provider obligations."
+      unit: "exchange-specific unit"
+      frequency: "each transaction, leak or waste movement; utility each interval"
+      temporal_coverage: "complete booking cycle and shared allocation period"
+      site_scope: "studio, support system and contracted activity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "statements, inventory, movement records, weigh slips or utility balance"
+    - protocol_id: cp_asset
+      process_id: "track_music"
+      flow_role: "equipment and infrastructure lifetime use"
+      record_type: "asset register and service logs"
+      raw_fields: "asset ID and configuration, asset dataset scope, install and retirement dates, service-life evidence, stage-by-stage time or area-hours, other users, repair/retirement treatment"
+      collection_method: "Match each item or installed quantity to its life-cycle inventory. Derive total productive use over supported lifetime including all beneficiaries. Use service history and bounded forecasts for active assets and reconcile against retirement when known."
+      unit: "item, kg, h, m²·h"
+      frequency: "each usage change, replacement or retirement and each study update"
+      temporal_coverage: "full asset life estimate and actual booking use"
+      site_scope: "studio, workstation, shared room and contracted assets used"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "register, maintenance and disposal records, installed quantity evidence, lifetime reconciliation"
+    - protocol_id: cp_handoff
+      process_id: "handoff_takes"
+      flow_role: "file integrity, outsourced storage and traffic"
+      record_type: "transfer logs and supplier records"
+      raw_fields: "scope and version, format, rates, channels, checksum or equivalent integrity evidence, actual bytes transferred, storage start and end, retries, acceptance and supplier included stages"
+      collection_method: "Verify manifest and playback or equivalent recorded integrity test. Measure external storage capacity-time and actual transfer volume only for used modes, include corrective transfers and verify supplier allocation and double-counting boundaries."
+      unit: "GB, GB·h, h"
+      frequency: "each accepted transfer and retry, storage interval"
+      temporal_coverage: "first copy creation through service closure"
+      site_scope: "local devices and actual external providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier workload/inventory, timestamped transfer log, signed acceptance or verified acceptance evidence"
+  calculation_rules:
+    - id: booking_normalization
+      applies_to: "all inventory rows"
+      rule: "For the declared comparable booking cohort, let N be the number of unique accepted orders verified by cp_booking. Sum the directly attributed and allocated quantity of each exchange across the full service cycles and divide by N to obtain the amount per reference flow. N must be positive. For a one-booking model, N = 1. Include recorded burdens of linked failed takes and revisions before division. Track excluded jobs and any allocation of common unsuccessful-job burdens separately."
+      inputs:
+        - cp_booking
+        - "attributable exchange totals"
+      output: "amount per reference flow"
+      source_ids:
+        - ec-pef-allocation-2021
+    - id: electricity_pool
+      applies_to: "prepare_electricity, capture_electricity, handoff_electricity, support_electricity"
+      rule: "Compute each interval's unmetered remainder as parent consumption less disjoint directly assigned measured loads. For the remainder use ratio of the target's validated physical driver to the sum across all beneficiaries and residual categories. Calculate state energy as measured kW × state hours when needed. Sum attributed kWh by distinct stage and booking. Multiply by 3.6 MJ/kWh, then apply booking_normalization. Record the balance with metered, allocated and unresolved portions, resolving negative residuals before reporting a complete result."
+      inputs:
+        - cp_meter
+        - cp_booking
+        - "reconciled driver weights"
+      output: "MJ per reference flow by stage"
+      source_ids:
+        - doe-metering-2010
+        - ec-pef-allocation-2021
+        - nist-si-energy
+    - id: asset_share
+      applies_to: "condenser_microphone, digital_console, recording_workstation, fiberglass_absorber, retired_workstation"
+      rule: "For each asset, multiply its represented physical quantity by the supported use assigned to included bookings divided by total demonstrated or justified productive use across its life. Use the same driver units at both levels and account for all services. Keep already assigned, remaining and unresolved lifetime fractions in a ledger whose sum equals one, with each share between zero and one. Report lifetime sensitivity for active assets and apply booking_normalization to the included portion. Reconcile actual retirements with the matching asset inventory."
+      inputs:
+        - cp_asset
+        - cp_site
+        - cp_booking
+        - "asset inventory"
+      output: "asset-equivalent or retirement quantity per reference flow"
+      source_ids:
+        - ec-pef-allocation-2021
+    - id: supplier_partition
+      applies_to: "hosted_audio_storage, file_transfer"
+      rule: "Integrate measured allocated GB over elapsed retention hours. Sum separately metered transfer bytes under a declared decimal or binary unit convention. Link their workloads to matching provider inventories. Provider coverage must identify operating electricity, upstream capital and network or storage inclusions to reconcile overlap with the studio. Report missing intensity, activity or boundary as a gap."
+      inputs:
+        - cp_handoff
+        - "provider boundary and workload records"
+      output: "distinct GB·h and GB per reference flow and linked supplier inventory"
+      source_ids:
+        - academy-delivery-2025
+        - ec-pef-allocation-2021
+  data_quality_requirements:
+    - id: dq_booking
+      applies_to: "all bookings"
+      requirement: "Link source intervals, file versions and acceptance to order IDs. Reconcile the cohort with the acceptance-period register and disclosed cancelled, abandoned or out-of-scope assignments. Stratify by meaningfully different studio routes and setup classes."
+      evidence: "order ledger, engineer notes, delivery and acceptance records"
+    - id: dq_energy
+      applies_to: "studios and providers"
+      requirement: "Match meter interval, circuit, meter multiplier, operating state, region, voltage and supplier boundary. Check calibration, missing intervals and anomalous signs; reconcile against bills and keep material uncertainty visible."
+      evidence: "meter map, state measurement and bills, documented gap or credible uncertainty range"
+    - id: dq_lifetime
+      applies_to: "equipment and fit-out"
+      requirement: "Establish configuration, effective lifetime and use driver. Match actual supplier coverage and reconcile assigned, remaining and unresolved shares. Give a sensitivity case for any estimated lifetime."
+      evidence: "time logs, installed asset register, maintenance policy, supplier inventory, end-of-life proof"
+    - id: dq_handoff
+      applies_to: "hosted storage, transfers and local file handling"
+      requirement: "Retain accepted file scope, retries and custody cutoff. Validate actual provider boundary or record a gap. Quantify traffic and retention separately. Do not assume energy from traffic alone."
+      evidence: "file manifest, upload and acceptance log, provider records"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject client-operated rental, public event capture, live studio broadcast and independently marketed originals as this service. A live take in a nonpublic studio session requires the contracted non-live delivery scope."
+    source_ids:
+      - unsd-cpc3-studio-recording
+  - rule_id: validate_output
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject missing qualifying booking IDs, a zero denominator, duplicate counts and a reference amount substituted by hours, audio minutes or file copies. Require scoped delivery and acceptance proof, process conditions and qualifiers."
+    source_ids:
+      - six-fingers-recording-service
+      - academy-delivery-2025
+  - rule_id: validate_balance
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject negative unexplained residuals, double-counted meter or provider amounts, non-conserved lifetime shares, mismatched numerator windows and unsubstantiated conversion factors. Use one physical flow identity per row."
+    source_ids:
+      - doe-metering-2010
+      - ec-pef-allocation-2021
+  - rule_id: validate_missing
+    applies_to: "foreground_dataset_conformance"
+    rule: "Mark incomplete when a relevant meter window, physical driver, lifetime, supplier boundary, release or treatment quantity is unresolved. A documented absence can support exclusion; absence of records cannot support a zero."
+    source_ids:
+      - ec-pef-allocation-2021
+published_dataset_profile:
+  dataset_role: "Unit-process inventory for one completed engineer-operated studio music tracking service"
+  downstream_use: "Link one allocated tracking inventory to a commissioning or subsequent sound-recording production model"
+  allowed_use: "Compare equivalent tracking scopes with documented technical quality, session size, supporting stages and accepted handoff"
+  excluded_use: "Model the original recording as an asset, dry hire, live recording, standalone post-production or subsequent listening and distribution"
+  required_metadata: "Reference qualifiers, boundary and process map, accepted cohort and metering windows, separate supplier/lifetime choices, allocation and cut-off evidence"
+  required_quality_disclosure: "Disclosed treatment of failed jobs, idle allocation and estimates, matched exchange sources and material missing data"
+  update_trigger: "Changed studio electrical/conditioning configuration, major equipment or fit-out change, routing or storage-provider change, revised booking specification or new representative measurements"
+data_sources:
+  - id: "unsd-cpc3-studio-recording"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 521–522. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "96111 studio-service definition, exclusions, live broadcast and original recording distinctions"
+  - id: "six-fingers-recording-service"
+    type: "literature"
+    reference: "Six Fingers Studios, Sidney & Berne Davis Art Center, Recording, Use of Studio Space and Recording Packages. https://www.sbdac.com/services-six-fingers-studios/"
+    used_for: "Observed commercial inclusion of studio-provided recording engineer and audio capture equipment, with post-production and dry hire offered separately"
+  - id: "academy-delivery-2025"
+    type: "handbook"
+    reference: "The Recording Academy Producers & Engineers Wing, Delivery Recommendations for Recorded Music Projects (2025), printed pp. 4–8, PDF pp. 6–10. https://media.grammy.net/uploads/2026/05/PE_Guidebook_241016.pdf"
+    used_for: "Tracking handoff, agreed scope, file custody and digital transfer routes; format recommendations do not impose the booking specification"
+  - id: "doe-metering-2010"
+    type: "official_guidance"
+    reference: "U.S. DOE FEMP, Operations & Maintenance Best Practices Guide, Release 3.0 (2010), chapter 8, §§8.3–8.4 and 8.8. https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf"
+    used_for: "Meter system boundaries, electricity end-use meters, metered activity and planning principles"
+  - id: "ec-pef-allocation-2021"
+    type: "official_guidance"
+    reference: "Commission Recommendation (EU) 2021/2279, Annex I, §§3.2.1, 4.4.4 and 4.5 (corrected text). https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Reference description, relevance of capital goods and hierarchy of subdivision and physical causality; booking and lifetime equations are this PCR's implementation"
+  - id: "nist-si-energy"
+    type: "standard"
+    reference: "NIST Guide to the SI, Special Publication 811, B.9, Energy (includes Work). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+    used_for: "Exact kWh to MJ conversion"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:c4a3a69c2d372e02011a7b1ca557e558f40db1eb82c3815c02c2340aa2264661"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5836"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5836
+          line: 58
+          column: 1
+        end:
+          offset: 9155
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Commissioned non-live tracking booking with declared performers, client-provided inputs and commissioned studio resources at the start of job-specific preparation |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Digital studio tracking service delivered by the primary studio operator, ending with the first agreed accepted take-file handoff |\n| recursive_input_rule | Use an independently documented subcontract inventory once for purchased same-scope work. Trace its service ID, boundary and overlap with site data before linking. Recurring rental asset use remains part of the booking resource account. |\n| upstream_dataset_requirement | Match physical supply, geography, technology, period and units for energy, equipment, fit-out, transport, utilities, supplies, bought services and waste treatment. Match both actual route and provider coverage for digital delivery. |\n| disclosure | Declare sites, covered booking cohort and time window, stages, suppliers, digital custody duration, electricity and room boundary, equipment lifetime assumptions, missing data and downstream exclusions. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_tracking_cycle` | All eligible bookings | Include order-specific setup and sound checks, capture and monitoring, required playback and retakes, take-level edits and exports, live/control-room turnover, and first successful file handoff through acceptance. Include actual provider support, temporary backup and storage through both successful first delivery and acceptance, including any waiting period and remedial activity between them. Record both dates and close at the later event. | six-fingers-recording-service, academy-delivery-2025 |\n| `boundary_studio_support` | Studio resources serve the booking | Include attributable plug loads, lighting, ventilation and space conditioning, occupied and attributable standby periods, maintenance, fit-out and installed equipment shares. Screen actual water, fuels, supplies, cleaning, cooling-water service, refrigerant releases and waste. Allocate shared building systems only once. Where HVAC runs outside the recording clock, reconcile the entire meter period. | doe-metering-2010, ec-pef-allocation-2021 |\n| `boundary_provider` | Actual bought or contracted operation | Connect operator-contracted travel and freight for people or recording resources, leased equipment and purchased handoff services that serve the booking. Separate client-arranged performer travel and instruments from the provider service, disclose them outside this boundary and avoid using their exclusion to omit travel or assets supplied under the studio contract. Reconcile supplier data by site and activity. | ec-pef-allocation-2021 |\n| `boundary_cutoff` | After service closure or beyond tracking contract | Separate independently sold original assets, distribution, repeated downloads on demand, listening, post-acceptance archive retention and downstream mix or master work. Disclose any distinct service packaged with tracking and subdivide between services before comparison. | unsd-cpc3-studio-recording, six-fingers-recording-service, academy-delivery-2025 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 63
+          text: "# Engineer-operated studio sound recording and digital handoff"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5836
+              line: 58
+              column: 1
+            end:
+              offset: 5857
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21877"
+      family: "allocation"
+      span:
+        start:
+          offset: 21877
+          line: 348
+          column: 1
+        end:
+          offset: 24212
+          line: 357
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | A resource can be linked to one booking or stage | Subdivide by booking, activity, separate submeter or timed device log before splitting a shared pool. Keep failed takes and remedial transfer on the originating booking. Show where cancelled or abandoned work went. Any common unsuccessful-job overhead must remain in a separately disclosed pool assigned to the beneficiary service class on a supported driver. | ec-pef-allocation-2021 |\n| `allocate_utility` | A meter serves several stages, rooms or services | Align parent and submeters by interval. Allocate the residual to actual beneficiaries using measured loads, or measured operating-state power × time. For shared ventilation and cooling use attributable delivered thermal demand or zone airflow-runtime on comparable settings, or conditioned area × conditioned time only after checking comparable intensity. Record idle and unassigned intervals and reconcile every share. Do not use an unweighted booking or room count for unequal loads. | doe-metering-2010, ec-pef-allocation-2021 |\n| `allocate_capital` | The same asset supports multiple bookings or other uses | Assign matching life-cycle asset inventories using asset-specific supported lifetime productive usage. Use operating or occupied device-hours for electronics and comparable conditioned area-hours for shared built space or retrofit area-hours for fit-out. Include all users, stages and non-tracking uses. Retain actual maintenance, replacements and retirement treatment either inside the asset inventory or separately. | ec-pef-allocation-2021 |\n| `allocate_outputs` | One booking has multiple takes or shares resources with a separate market output | Takes, backups and revisions under the same accepted order are components of its one service. Subdivide separate products or services with dedicated activities first, then allocate the residual by a documented physical relationship. Where no defensible driver exists, report the unresolved split and keep any comparison pending. An asset model may link the tracking inventory or reconstruct the same activities, with one entry for each activity. | unsd-cpc3-studio-recording, academy-delivery-2025, ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 63
+          text: "# Engineer-operated studio sound recording and digital handoff"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21877
+              line: 348
+              column: 1
+            end:
+              offset: 21917
+              line: 348
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33150"
+      family: "validation"
+      span:
+        start:
+          offset: 33150
+          line: 387
+          column: 1
+        end:
+          offset: 34493
+          line: 396
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | Eligibility | Reject client-operated rental, public event capture, live studio broadcast and independently marketed originals as this service. A live take in a nonpublic studio session requires the contracted non-live delivery scope. | unsd-cpc3-studio-recording |\n| `validate_output` | Accepted service count | Reject missing qualifying booking IDs, a zero denominator, duplicate counts and a reference amount substituted by hours, audio minutes or file copies. Require scoped delivery and acceptance proof, process conditions and qualifiers. | six-fingers-recording-service, academy-delivery-2025 |\n| `validate_balance` | Measured or allocated exchanges | Reject negative unexplained residuals, double-counted meter or provider amounts, non-conserved lifetime shares, mismatched numerator windows and unsubstantiated conversion factors. Use one physical flow identity per row. | doe-metering-2010, ec-pef-allocation-2021 |\n| `validate_missing` | Complete-dataset assertion | Mark incomplete when a relevant meter window, physical driver, lifetime, supplier boundary, release or treatment quantity is unresolved. A documented absence can support exclusion; absence of records cannot support a zero. | ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 218
+              line: 8
+              column: 1
+            end:
+              offset: 280
+              line: 8
+              column: 63
+          text: "# Engineer-operated studio sound recording and digital handoff"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33150
+              line: 387
+              column: 1
+            end:
+              offset: 33172
+              line: 387
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_tracking_cycle"
+      identity_kind: "explicit"
+      unit_id: "normative_5836"
+      source_span:
+        start:
+          offset: 7148
+          line: 73
+          column: 1
+        end:
+          offset: 7702
+          line: 73
+          column: 555
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_studio_support"
+      identity_kind: "explicit"
+      unit_id: "normative_5836"
+      source_span:
+        start:
+          offset: 7703
+          line: 74
+          column: 1
+        end:
+          offset: 8217
+          line: 74
+          column: 515
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_5836"
+      source_span:
+        start:
+          offset: 8218
+          line: 75
+          column: 1
+        end:
+          offset: 8722
+          line: 75
+          column: 505
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_cutoff"
+      identity_kind: "explicit"
+      unit_id: "normative_5836"
+      source_span:
+        start:
+          offset: 8723
+          line: 76
+          column: 1
+        end:
+          offset: 9153
+          line: 76
+          column: 431
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_21877"
+      source_span:
+        start:
+          offset: 21989
+          line: 352
+          column: 1
+        end:
+          offset: 22448
+          line: 352
+          column: 460
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_utility"
+      identity_kind: "explicit"
+      unit_id: "normative_21877"
+      source_span:
+        start:
+          offset: 22449
+          line: 353
+          column: 1
+        end:
+          offset: 23054
+          line: 353
+          column: 606
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_capital"
+      identity_kind: "explicit"
+      unit_id: "normative_21877"
+      source_span:
+        start:
+          offset: 23055
+          line: 354
+          column: 1
+        end:
+          offset: 23580
+          line: 354
+          column: 526
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_21877"
+      source_span:
+        start:
+          offset: 23581
+          line: 355
+          column: 1
+        end:
+          offset: 24210
+          line: 355
+          column: 630
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_33150"
+      source_span:
+        start:
+          offset: 33244
+          line: 391
+          column: 1
+        end:
+          offset: 33529
+          line: 391
+          column: 286
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_output"
+      identity_kind: "explicit"
+      unit_id: "normative_33150"
+      source_span:
+        start:
+          offset: 33530
+          line: 392
+          column: 1
+        end:
+          offset: 33865
+          line: 392
+          column: 336
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_33150"
+      source_span:
+        start:
+          offset: 33866
+          line: 393
+          column: 1
+        end:
+          offset: 34189
+          line: 393
+          column: 324
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_missing"
+      identity_kind: "explicit"
+      unit_id: "normative_33150"
+      source_span:
+        start:
+          offset: 34190
+          line: 394
+          column: 1
+        end:
+          offset: 34491
+          line: 394
+          column: 302
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5836"
+      source_span:
+        start:
+          offset: 5836
+          line: 58
+          column: 1
+        end:
+          offset: 5857
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5836"
+      source_span:
+        start:
+          offset: 5885
+          line: 62
+          column: 1
+        end:
+          offset: 7076
+          line: 69
+          column: 220
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21877"
+      source_span:
+        start:
+          offset: 21877
+          line: 348
+          column: 1
+        end:
+          offset: 21917
+          line: 348
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33150"
+      source_span:
+        start:
+          offset: 33150
+          line: 387
+          column: 1
+        end:
+          offset: 33172
+          line: 387
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:c4a3a69c2d372e02011a7b1ca557e558f40db1eb82c3815c02c2340aa2264661"
+  generated_content_sha256: "sha256:27017e2a2204fef7c5cf44fecbe7cdfbc928ce75921231ad13942f5da5a9c8e9"

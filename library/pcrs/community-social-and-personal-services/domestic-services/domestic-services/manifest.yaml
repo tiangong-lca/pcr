@@ -1,37 +1,96 @@
 schema_version: 1
-id: pcr.community-social-and-personal-services.domestic-services.domestic-services
+id: "pcr.community-social-and-personal-services.domestic-services.domestic-services"
 title:
-  en-US: "Domestic services"
-  zh-CN: null
-status: scaffold
-pcr_kind: product_category_rule
-content_maturity: empty_scaffold
+  en-US: "Household-employed washing and line drying"
+  zh-CN: "家庭直接雇员提供的洗涤与晾晒服务"
+status: "candidate"
+pcr_kind: "product_category_rule"
+content_maturity: "authored_methodology"
 domains:
   - "community-social-and-personal-services"
 modules:
   core:
-    - pcr-minimum-content
-    - unit-of-analysis
-    - reference-flow
-    - inventory-flow-taxonomy
-    - system-boundary
-    - allocation
-    - data-quality
-    - validation-rules
+    - "pcr-minimum-content"
+    - "unit-of-analysis"
+    - "reference-flow"
+    - "inventory-flow-taxonomy"
+    - "system-boundary"
+    - "allocation"
+    - "data-quality"
+    - "validation-rules"
 target_entities:
-  - flow
-  - process
-  - lifecyclemodel
+  - "flow"
+  - "process"
+  - "lifecyclemodel"
 languages:
-  canonical: en-US
+  canonical: "en-US"
   available:
-    - en-US
-    - zh-CN
+    - "en-US"
+    - "zh-CN"
 translation_status:
-  zh-CN: scaffold_pending_translation
+  zh-CN: "aligned"
 classification_refs:
-  - system: CPC
+  - system: "CPC"
     version: "3.0"
     code: "98000"
     title: "Domestic services"
-    mapping_type: exact
+    mapping_type: "narrower"
+review_metadata:
+  scientific_review: "pending"
+  inventory_contract:
+    atomic_flows: "v1"
+    localized_flow_names: "tiangong_zh_v1"
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "intake_textiles"
+        reason: "Confirm a customer-owned used cotton textile custody identity and state; do not substitute newly manufactured textile."
+      - row_id: "wash_electricity"
+        reason: "Confirm actual voltage, supplying grid, applicable electricity property and unit for the site; no grid is assumed."
+      - row_id: "wash_mains_water"
+        reason: "Confirm actual municipal delivery process, delivered tap-water identity and volume property; raw abstraction is a different exchange."
+      - row_id: "wash_detergent"
+        reason: "Confirm the actual liquid formulation, product flow and packaged-system coverage for its supplier; an ingredient or generic cleaner is insufficient."
+      - row_id: "wash_effluent"
+        reason: "Confirm wastewater-to-sewer and treatment dataset match, including quantity property and sufficient load characterisation; not an elementary water emission."
+      - row_id: "captured_cotton_lint"
+        reason: "Confirm separately trapped cotton lint waste identity and actual treatment; uncaptured fibres carried by effluent are a distinct pathway."
+      - row_id: "accepted_laundry_service"
+        reason: "Confirm a laundry service flow with the scoped delivery and accepted dry textile mass reference; neither employee time nor cotton product mass denotes this service."
+      - row_id: "drying_vapour"
+        reason: "Confirm elementary water to the applicable outdoor air compartment and mass property; do not substitute either wastewater or extracted water."
+      - row_id: "laundry_car_trip"
+        reason: "Confirm provider coverage, fuel, occupancy basis and passenger-distance property for the actual trip."
+      - row_id: "washer_share"
+        reason: "Confirm actual front-loading electric household washing machine model/configuration, material and item property, and separate embodied and retirement coverage."
+      - row_id: "basket_share"
+        reason: "Confirm actual reusable rigid laundry basket model/configuration, material and item property, and separate embodied and retirement coverage."
+      - row_id: "line_share"
+        reason: "Confirm actual outdoor laundry clothesline model/configuration, material and item property, and separate embodied and retirement coverage."
+      - row_id: "peg_share"
+        reason: "Confirm actual reusable clothes peg model/configuration, material and item property, and separate embodied and retirement coverage."
+      - row_id: "retired_washer"
+        reason: "Confirm actual retired front-loading electric household washing machine waste identity, provider route and item-to-treatment-unit conversion when needed."
+      - row_id: "retired_basket"
+        reason: "Confirm actual retired reusable rigid laundry basket waste identity, provider route and item-to-treatment-unit conversion when needed."
+      - row_id: "retired_line"
+        reason: "Confirm actual retired outdoor laundry clothesline waste identity, provider route and item-to-treatment-unit conversion when needed."
+      - row_id: "retired_peg"
+        reason: "Confirm actual retired reusable clothes peg waste identity, provider route and item-to-treatment-unit conversion when needed."
+      - row_id: "waste_bottle"
+        reason: "Confirm HDPE body material and disposal route; mixed plastics and differently composed closures require distinct identity."
+      - row_id: "waste_textile"
+        reason: "Confirm cotton textile waste and actual treatment; customer reuse or returned damaged goods do not belong in this discarded flow."
+  evidence_limitations:
+    - "Domestic-employment evidence and field laundry measurements cover different populations; the declared intersection is a methodological scope."
+    - "Public sources support the route and measurement approach but supply no adopted activity, lifetime, acceptance or utility values."
+    - "Verify site-supplied upstream, sewer and allocation data before a complete life-cycle claim."
+  classification_decision:
+    status: accepted
+    decided_by: codex-cpc-96-99-controller
+    decided_at_utc: 2026-12-03T08:14:21.136Z
+    decision_ref: docs/reviews/cpc-96-99-20261203/98000.json
+    code: "98000"
+    mapping_type: narrower
+    scope: Household directly employs workers for in-home cold-mains-fed front-loader washing and passive outdoor line drying of ordinary washable cotton apparel and linens using the specified detergent and sewer route.
+    review_ref: docs/reviews/cpc-96-99-20261203/98000.json
+updated_at_utc: "2026-12-03T07:06:10.138Z"

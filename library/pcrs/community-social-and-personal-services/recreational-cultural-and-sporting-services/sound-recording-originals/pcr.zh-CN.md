@@ -9,8 +9,6 @@ status: candidate
 
 ## 1. 范围与适用性
 
-保留原 PCR ID 并复用现有方法原地升级。已接受限定范围的 CPC 映射；科学审批、翻译审阅和发布分别按各自状态记录。 分类审阅与接受记录：docs/adr/2026-11-27-review-149-existing-methods-original-ids.md。
-
 声音、语言和音乐的数字或模拟原始录音制作，从确定项目和既有输入开始，直至验收并初次交付身份明确的完整录音资产。涵盖录音室、外景、语言、音乐及环境声音录制，并纳入交付物实际要求的编辑、混音、合成或母带处理。须声明原件为原始录音、批准混音或母带，以及构成完整原件的组件集合，不能默认只是一份文件。不统一强制母带处理阶段或采样率。[来源：`un-cpc-sound-originals`]
 
 排除未录音的现场表演、单独脚本、不以原创资产为输出的纯录音劳动、实体媒体批量复制、后续下载和流播、广播传输、独立软件或数据资产，以及无制作活动的权利交易。为广播制作的录音也可能是广播原创：同一资产的制作清单只计一次，明确共享和组件边界。超出源录音的广播编辑组装属于新增工作；分类或整体知识产权出售不构成新的制作事件。[来源：`un-cpc-radio-originals`]
@@ -20,7 +18,7 @@ status: candidate
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.sound-recording-originals |
-| classification_refs | CPC 3.0 96113; exact; 限定范围映射已接受; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md |
+| classification_refs | CPC 3.0 96113; exact |
 | covered_products | 身份明确的数字或模拟声音、语言和音乐原始录音；所有实际采用的制作路线 |
 | excluded_products | 未录音脚本或现场活动；复制、下载及广播运行；纯服务劳动；纯权利转售 |
 | representative_product | 声明制作阶段、版本及组件集合的验收完整数字录音原件 |
@@ -54,7 +52,7 @@ status: candidate
 | --- | --- | --- | --- | --- |
 | `original_count` | reference product | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | 件 | 用 cp_acceptance 计数验收完整原件；内部录音次、副本和后续使用不增加产出。 |
 | `electricity_unit` | prep_electricity; capture_electricity; finish_electricity | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留已核验公开能量属性；实测 kWh × 3.6 转为 MJ，不改变参考分母。 |
-| `carrier_unit` | blank_tape; discarded_tape | 质量 | kg | 用 cp_carrier 单独采集实体带材；长度换算须有实际供应商线质量或可追溯称重，不由录音时长换算。 |
+| `carrier_unit` | blank_tape; discarded_tape | 质量 | kg | 用 cp_carrier_capture; cp_carrier_finish 单独采集实体带材；长度换算须有实际供应商线质量或可追溯称重，不由录音时长换算。 |
 | `service_unit` | recording_service; mastering_service; hosted_storage | 时间 | h | 计量所声明供应商活动并核对其清单；场次或容量时间本身不等于能量。 |
 
 ## 5. 系统边界
@@ -99,15 +97,15 @@ status: candidate
 
 计量准备、试录和项目支持的归属电量。此 UUID 仅适用于中国电网平均组合、到用户、低于1千伏的供电。其他供电须单独核验具体流并采用同一实测核算。
 
-- 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- 数量规则：每声明的参考流的归属实测交换量；cp_energy。
+- 数量规则：每声明的参考流的归属实测交换量；cp_energy_prepare; cp_energy_capture; cp_energy_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_energy`
+- 采集协议：`cp_energy_prepare`
 - 来源：
 
 ### 过程：采录或创作录制声音（`capture`）
@@ -120,15 +118,15 @@ status: candidate
 
 计量录制、监听、录音机充电及实际录音室通风和支持用电。适用同一中国低于1千伏条件；排除已由供应商清单覆盖的电量，避免重复。
 
-- 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- 数量规则：每声明的参考流的归属实测交换量；cp_energy。
+- 数量规则：每声明的参考流的归属实测交换量；cp_energy_prepare; cp_energy_capture; cp_energy_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_energy`
+- 采集协议：`cp_energy_capture`
 - 来源：
 
 ###### 未录制的模拟磁性音频带（`blank_tape`）
@@ -137,13 +135,13 @@ status: candidate
 
 - 选定流：未录制的模拟磁性音频带
 - 流属性/单位：质量 / kg
-- 数量规则：每声明的参考流的归属实测交换量；cp_carrier。
+- 数量规则：每声明的参考流的归属实测交换量；cp_carrier_capture; cp_carrier_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_carrier`
+- 采集协议：`cp_carrier_capture`
 - 来源：
 
 ###### 电容式传声器（`microphone_share`）
@@ -152,13 +150,13 @@ status: candidate
 
 - 选定流：电容式传声器
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` / 件
-- 数量规则：每声明的参考流的归属实测交换量；cp_equipment。
+- 数量规则：每声明的参考流的归属实测交换量；cp_equipment_capture; cp_equipment_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_equipment`
+- 采集协议：`cp_equipment_capture`
 - 来源：
 
 ###### 配置明确的音频录音机（`recorder_share`）
@@ -167,13 +165,13 @@ status: candidate
 
 - 选定流：配置明确的音频录音机
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` / 件
-- 数量规则：每声明的参考流的归属实测交换量；cp_equipment。
+- 数量规则：每声明的参考流的归属实测交换量；cp_equipment_capture; cp_equipment_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_equipment`
+- 采集协议：`cp_equipment_capture`
 - 来源：
 
 ###### 外景声音录制场次服务（`recording_service`）
@@ -182,13 +180,13 @@ status: candidate
 
 - 选定流：外景声音录制场次服务
 - 流属性/单位：时间 / h
-- 数量规则：每声明的参考流的归属实测交换量；cp_service。
+- 数量规则：每声明的参考流的归属实测交换量；cp_service_capture; cp_service_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_service`
+- 采集协议：`cp_service_capture`
 - 来源：
 
 ###### 身份明确的既有录音原件（`source_original`）
@@ -231,15 +229,15 @@ status: candidate
 
 计量编辑、混音、实际母带处理、核验、验收前备份及运营者侧交付用电。适用同一中国低于1千伏条件。记录实际处理时数及支持用电；不从录音时长或 GB 推算电量。
 
-- 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- 数量规则：每声明的参考流的归属实测交换量；cp_energy。
+- 数量规则：每声明的参考流的归属实测交换量；cp_energy_prepare; cp_energy_capture; cp_energy_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_energy`
+- 采集协议：`cp_energy_finish`
 - 来源：
 
 ###### 配置明确的音频制作计算机工作站（`workstation_share`）
@@ -248,13 +246,13 @@ status: candidate
 
 - 选定流：配置明确的音频制作计算机工作站
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` / 件
-- 数量规则：每声明的参考流的归属实测交换量；cp_equipment。
+- 数量规则：每声明的参考流的归属实测交换量；cp_equipment_capture; cp_equipment_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_equipment`
+- 采集协议：`cp_equipment_finish`
 - 来源：
 
 ###### 录音母带处理场次服务（`mastering_service`）
@@ -263,28 +261,28 @@ status: candidate
 
 - 选定流：录音母带处理场次服务
 - 流属性/单位：时间 / h
-- 数量规则：每声明的参考流的归属实测交换量；cp_service。
+- 数量规则：每声明的参考流的归属实测交换量；cp_service_capture; cp_service_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_service`
+- 采集协议：`cp_service_finish`
 - 来源：
 
 ###### 托管音频项目存储服务（`hosted_storage`）
 
-仅在验收及初次交付前外购项目存储时纳入。固定容量、地域、冗余和保留时间，按容量时间记录与供应商清单及其实际服务小时接口核对。验收后归档运行单列；GB 不等于 kWh。
+纳入可归属于该原件的外购项目存储，直至实际验收和首次约定交付均已完成，包括两者之间的时段。记录容量、地域、冗余和保留时间，并将容量时数与供应商清单及实际服务时数基准核对。两者均完成后的持续归档另行核算。文件量以 GB 计，无法据此确定以 kWh 计的能耗。
 
 - 选定流：托管音频项目存储服务
 - 流属性/单位：时间 / h
-- 数量规则：每声明的参考流的归属实测交换量；cp_service。
+- 数量规则：每声明的参考流的归属实测交换量；cp_service_capture; cp_service_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_service`
+- 采集协议：`cp_service_finish`
 - 来源：
 
 #### 输出
@@ -314,13 +312,13 @@ status: candidate
 
 - 选定流：废弃模拟磁性音频带
 - 流属性/单位：质量 / kg
-- 数量规则：每声明的参考流的归属实测交换量；cp_carrier。
+- 数量规则：每声明的参考流的归属实测交换量；cp_carrier_capture; cp_carrier_finish。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每声明的参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
-- 采集协议：`cp_carrier`
+- 采集协议：`cp_carrier_finish`
 - 来源：
 
 ## 7. 分配与共产品处理
@@ -337,11 +335,16 @@ status: candidate
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_acceptance | finish | accepted_original | 原件验收台账 | ID；版本；阶段；层级；时长；编码或模拟格式；验收结果；交付；权利 | 检查完整原件、组件、播放及实际约定技术和权利记录；核对副本及先前阶段ID | 件 | 每个验收原件 | 完整制作及重做到初次交付 | 全部运营者和供应商场址 | 每声明的参考流 | 原件校验和或模拟载体ID；签署验收；组件台账 |
-| cp_energy | prepare; capture; finish | electricity | 表计及作业记录 | 表计；时间戳；kWh；任务；场址；电压；功率曲线；待机及支持；供应商覆盖 | 分表计量作业或结合实测设备功率、占用日志核对区间表计；将实测 kWh 转为 MJ | MJ | 每个录音及处理交付区间 | 全部项目工作含失败录音及备份 | 全部纳入场址 | 每声明的参考流 | 经校准表计；作业日志；分配总量核对 |
-| cp_carrier | capture; finish | blank_tape; discarded_tape | 载体平衡 | 牌号；基膜及涂层；宽度；长度；领用、退回、保留和弃置kg；处置 | 实际称量带材或采用已核验牌号特定实测线质量；单独核对已交付载体与废物 | kg | 每次领用、退回及弃置 | 全部声明的模拟工作 | 运营者及相关供应商 | 每声明的参考流 | 校准称重；供应商规格；库存及处置台账 |
-| cp_equipment | capture; finish | microphone_share; recorder_share; workstation_share | 设备利用记录 | 资产ID；型号；配置；制造清单；实际任务时数；有依据寿命或累计服务活动；经论证预计寿命；期间份额；以往累计份额；分配份额；剩余份额；敏感性；后续核对；实际验收时间；实际首次约定交付完成时间；两端点之间可归属活动 | 将真实设备与制造清单及作业记录相连；核验寿命或服务活动分母及跨项目、跨期间持久台账。仅观察期间核算只分配已归属期间份额，核对累计份额不超过1。分母或份额未知须审查，不预设寿命 | 件 | 每项目及设备变更 | 覆盖实际验收及首次约定交付完成的全部项目活动，以两者较晚的实际记录端点截止，不假定重合 | 纳入场址的自有设备 | 每声明的参考流 | 持久资产台账；寿命及期间份额证据；累计份额守恒；敏感性；后续核对 |
-| cp_service | capture; finish | recording_service; mastering_service; hosted_storage | 供应商活动台账 | 供应商；场次或服务h；容量；地域；冗余；交付；电力、设备及出行覆盖；实际验收时间；实际首次约定交付完成时间；两端点之间可归属活动 | 获取场次或存储活动及供应商清单，核对容量时间及服务小时定义，避免自有与供应商重复 | h | 每供应商交付或区间 | 覆盖实际验收及首次约定交付完成的全部项目活动，以两者较晚的实际记录端点截止，不假定重合 | 声明供应商及场址 | 每声明的参考流 | 供应商环境清单；活动台账；范围核对 |
+| cp_acceptance | finish | accepted_original | 原件验收台账 | ID；版本；阶段；层级；时长；编码或模拟格式；验收结果和实际验收时间；首次约定交付实际完成时间及回执；权利 | 检查完整原件、组件、播放及实际约定技术和权利记录；核对副本及先前阶段ID | 件 | 每个验收原件 | 覆盖完整制作及重做，截止于同一版本的实际验收与首次约定交付完成中较晚者。 | 全部运营者和供应商场址 | 每声明的参考流 | 原件校验和或模拟载体ID；同一版本的签署验收及首次约定交付回执或等效交付记录；组件台账。 |
+| cp_energy_prepare | prepare | prep_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、筹备与录制布置所用设备的实测 kWh 或实测 W 及时长、待机及供应边界 | 对筹备与录制布置所用设备用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 逐个记录筹备或布置时段，包括待机用电。 | 从项目开始筹备到具备录制条件，覆盖试录、布置测试及重试。 | 纳入的策划及筹备场址，在布置设备的供电支路或设备输入端计量。 | 每声明的参考流 | 经校准的支路表读数或设备实测功率；时间对齐的筹备及占用日志；将归属电量与供电表读数核对。 |
+| cp_energy_capture | capture | capture_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、实际录制地点及录音和监听设备负荷，包括技术重试的实测 kWh 或实测 W 及时长、待机及供应边界 | 对实际录制地点及录音和监听设备负荷，包括技术重试用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 逐场记录录制及相关的各个实测运行时段。 | 从布置就绪后首次录制覆盖到可归属采录备份完成，即使备份发生在末次录制之后；纳入失败录音及待机，区分后期备份。 | 实际使用的录音棚和外录场地，在录音、监听及可归属支持支路或设备输入端计量。 | 每声明的参考流 | 经校准的表计读数或实测功率曲线，关联录音次、重试及备份日志；按总表和时段核对采录与后期的归属，每次备份负荷只计一次。 |
+| cp_energy_finish | finish | finish_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、原创制作方边界内的编辑、修复、母带制作和核验设备的实测 kWh 或实测 W 及时长、待机及供应边界 | 对原创制作方边界内的编辑、修复、母带制作和核验设备用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 逐个记录实际发生的编辑、母带制作、核验、备份或交付时段。 | 覆盖实际后期、全部重试和可归属的待机及备份，截止于记录的实际验收和首次约定交付完成中的较晚端点。 | 纳入场址内原创制作方的后期制作、核验、交付设备及可归属支持支路。 | 每声明的参考流 | 经校准的表计或设备功率记录；带时间戳的处理、备份及交付日志；将归属时段及总电量与总表读数和核实的供应商覆盖范围核对。 |
+| cp_carrier_capture | capture | blank_tape | 磁带领用及使用台账 | 库存及批号、空白磁带材质、领用及可用退回件数、分载体扣皮 kg、录音或混音写带阶段及场址、领用、使用和移交时间及保管记录 | 按同一库存编号核对实际录音或混音写带的空白带领用、使用和退回。每条领用磁带只记录一次可追溯实测件数和质量，包括仅为混音写带领用的磁带。关联跨阶段移交，将不可用库存编号交给后期作去向登记。 | item; kg | 逐次记录空白磁带的领用、可用磁带退回、跨阶段移交及处置移交。 | 覆盖声明的模拟录音或混音写带，从首次领用到最后使用、库存退回或移交，包括失败作业用带。 | 运营者及相关供应商实际领用、使用、退回或移交磁带的库存点、模拟录音场地及混音写带场地。 | 每声明的参考流 | 经校准的扣皮称重，或经供应商规格佐证、已核验的牌号特定实测线质量；核对领用、使用、退回和移交台账。 |
+| cp_carrier_finish | finish | discarded_tape | 载体废物及保管台账 | 库存及去向编号、报废或损失的扣皮 kg、材质、实际回收或退回件数、去向及处理边界 | 按库存编号将录音或混音写带产生的裁切废料及损失与 cp_carrier_capture 核对，并验证废物净量及实际处理。移交不形成第二笔带材输入。区分保留或交付带材、可用退回和废物。 | kg; item | 按库存编号逐次记录实际报废、回收、退回或向处理方交接。 | 覆盖声明的完整模拟作业的最终去向及库存核对，包括仅用于混音写带的磁带。 | 运营者及相关供应商的后期制作和废物收集点，直至接收处理点。 | 每声明的参考流 | 经校准的扣皮称重，或经供应商规格佐证且已核验的牌号特定实测线质量；将录音及混音写带的库存编号和移交与去向台账及接收或处理记录核对。 |
+| cp_equipment_capture | capture | microphone_share; recorder_share | 录音设备使用台账 | 麦克风及录音机持续编号、案次录制及待机时段、配置、部件及供应方边界、有据寿命驱动量 | 按同一资产台账的录制状态及全寿命活动归属麦克风和录音机使用，闭合已归属和剩余份额。以同一资产号关联后期继续使用，对供应方或部件负荷去重。 | item; h; cycle | 逐次记录项目部署及录音或空闲占用时段；设备或寿命依据变更时更新资产台账。 | 追踪项目可归属的传声器及录音机使用，包括重做以及适用时实际验收与首次约定交付之间的使用，截止于两个实际记录端点中较晚者；为有依据的寿命分母保留跨用户、跨期间活动。 | 纳入的录音棚及外录场地所用自有传声器及录音机；保留场址和持久资产编号以关联跨项目、跨阶段使用。 | 每声明的参考流 | 关联制造、配置及使用记录的持久资产台账；寿命分母及任何观察期间份额的依据；累计已分配及剩余份额核对、敏感性检验及后续复核调整。 |
+| cp_equipment_finish | finish | workstation_share | 后期工作站使用台账 | 持久工作站及部件编号、筹备、采录和后期实际使用及重试、预期或实际寿命总量、部件更换及供应边界 | 按同一资产和部件编号将各项目阶段可归属的工作站使用汇入此台账一次。与有依据的全寿命驱动量核对，闭合已分配及剩余份额。排除供应商清单已含设备的重复份额。 | item; h; cycle | 逐个记录各阶段工作站使用时段，并记录资产变更、维护或重新评估寿命。 | 覆盖筹备、采录及后期，截止于实际验收和首次约定交付完成中的较晚者，包括重试及两端点之间可归属的工作站使用；与有依据的工作站寿命内全部用户及期间核对。 | 纳入的实际筹备、录音及后期场址的自有工作站，跨场址和阶段沿用同一资产及部件编号。 | 每声明的参考流 | 关联制造清单的持久资产和分阶段作业记录，各阶段时段只核算一次；寿命及任何观察期间份额的依据；累计及剩余份额守恒、敏感性检验及后续核对。 |
+| cp_service_capture | capture | recording_service | 购买录制活动记录 | 项目和供应方编号、录制委托时段、实际操作录制及返工、设备能源和交通覆盖 | 按实际录制作业及独立上游清单核对供应方作业。使用经核实的委托录制边界，运营方设备和用电不得重计；另行关联原创验收。 | h; item | 逐次取得供应商录制场次、服务时段或返工作业的活动记录，并核对每次供应商交付。 | 追踪委托采录及重录，覆盖实际验收和首次约定交付之间仍可归属的录制供应商活动，截止于两者较晚的记录端点。 | 声明的录制供应商场址，包括实际录音棚或外录地点和供应商覆盖的运营边界。 | 每声明的参考流 | 供应商环境清单及带日期的场次、重录和交付记录；核实实际服务小时、设备、电力和出行覆盖范围，并与运营者范围核对。 |
+| cp_service_finish | finish | mastering_service; hosted_storage | 购买母带制作及托管台账 | 项目和供应方编号、母带作业及时段、返工、实际留存容量及时长、供应范围及交收时点 | 将有证据的母带制作和实际托管分别关联供应活动，按实际占用时间积分容量。核对捆绑用电和运输，按 cp_acceptance 关联可用状态，不增加验收件数。 | h; item; GB·h | 逐次取得母带制作或重试、实际占用的托管时段及供应商交接记录。 | 覆盖实际母带制作和托管，包括返工、备份及实际验收与首次约定交付之间的可归属服务，截止于较晚的记录端点。 | 声明的母带制作供应商设施及实际托管场址或有证据的托管地域，包括首次交付的服务边界。 | 每声明的参考流 | 供应商环境清单、母带制作作业及交付记录、容量时间及地域和冗余日志；核对服务小时、已含资源及记录的验收与交付端点。 |
 | cp_asset | capture | source_original | 来源资产出处 | 来源ID及版本；阶段；组件；权利；上游负荷；份额 | 核验原件出处、允许复用及制作清单；与版税单列明确归属份额 | 件 | 每来源组件 | 上游清单代表的实际来源制作 | 已识别来源制作方 | 每声明的参考流 | 上游数据集；权利记录；父资产与组件核对 |
 | cp_travel | capture | location_travel | 旅程记录 | 汽车路线；汽油；km；乘员；目的；供应商覆盖 | 读取真实旅程和项目占用份额，核对旅客距离并排除重复供应商运输 | person*km | 每次旅程 | 全部实际制作出行 | 制作地点 | 每声明的参考流 | 行程日志；路线及乘员记录 |
 
@@ -349,9 +352,9 @@ status: candidate
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `electricity_conversion` | prep_electricity; capture_electricity; finish_electricity | MJ = 归属实测 kWh × 3.6；保留原分母。 | cp_energy; 实测kWh | 每声明的参考流的MJ |  |
+| `electricity_conversion` | prep_electricity; capture_electricity; finish_electricity | MJ = 归属实测 kWh × 3.6；保留原分母。 | cp_energy_prepare; cp_energy_capture; cp_energy_finish; 实测kWh | 每声明的参考流的MJ |  |
 | `original_normalization` | all inventory rows | 同质且声明范围相同的原件，将每项归属总量除以实际验收数。不同资产先按项目归属，分别报告。参考输出恰为1件。 | cp_acceptance; 归属总量 | 每声明的参考流的交换量 |  |
-| `provider_reconciliation` | recording_service; mastering_service; hosted_storage | 按供应商清单核对实际声明活动；时长或容量本身不能确定能量。 | cp_service; 供应商清单 | 每声明的参考流的服务量 |  |
+| `provider_reconciliation` | recording_service; mastering_service; hosted_storage | 按供应商清单核对实际声明活动；时长或容量本身不能确定能量。 | cp_service_capture; cp_service_finish; 供应商清单 | 每声明的参考流的服务量 |  |
 
 ### 数据质量要求
 
@@ -359,7 +362,7 @@ status: candidate
 | --- | --- | --- | --- |
 | `quality_original` | accepted_original | 固定阶段、完整层级、版本及实际验收规范。音乐仅在已采用时适用交付建议；语言或环境声音原件采用其实际规范。 | cp_acceptance; academy-delivery-2025 |
 | `quality_format` | accepted_original | 记录原生及交付分辨率、格式、声道布局及元数据出处；转换文件不意味着新内容或更高来源分辨率。国会图书馆偏好属于保存指导，不是通用委托要求。 | cp_acceptance; loc-audio-formats |
-| `quality_activity` | all inventory rows | 核对完整操作、物料库存、支持、设备及供应商；披露缺失计量或上游清单及不确定性，不设为零。核验设备跨全部项目及期间累计份额、寿命或服务活动分母及后续更新；无依据分母或期间份额保留待审查。 | cp_energy; cp_carrier; cp_equipment; cp_service |
+| `quality_activity` | all inventory rows | 核对完整操作、物料库存、支持、设备及供应商；披露缺失计量或上游清单及不确定性，不设为零。核验设备跨全部项目及期间累计份额、寿命或服务活动分母及后续更新；无依据分母或期间份额保留待审查。 | cp_energy_prepare; cp_energy_capture; cp_energy_finish; cp_carrier_capture; cp_carrier_finish; cp_equipment_capture; cp_equipment_finish; cp_service_capture; cp_service_finish |
 | `quality_representative` | accepted_original | 声明类型、路线、时长、阶段、组件复用及代表总体。一个计数不能证明不同原件的可比性。 | cp_acceptance |
 
 ## 9. 校验规则
@@ -389,6 +392,6 @@ status: candidate
 | --- | --- | --- | --- |
 | un-cpc-sound-originals | official_guidance | 联合国统计司CPC 3.0次级96113解释。https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/96113 | 数字或模拟声音、语言和音乐原件范围；不提供环境因子 |
 | un-cpc-radio-originals | official_guidance | 联合国统计司CPC 3.0次级84611解释。https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/84611 | 录音与广播重叠；不因分类而重复制作 |
-| academy-delivery-2025 | handbook | Recording Academy P&E Wing，《Delivery Recommendations for Recorded Music Projects》，2025，印刷页4–8（PDF页6–10）。https://naras.a.bigcontent.io/v1/static/PE_Guidebook_241016 | 音乐原始轨、组件、阶段及模拟与数字交付区分；建议仅在采用时适用；不提供默认能耗或归档寿命 |
+| academy-delivery-2025 | handbook | Recording Academy P&E Wing，《Delivery Recommendations for Recorded Music Projects》，2025，印刷页4–8（PDF页6–10）。https://media.grammy.net/uploads/2026/05/PE_Guidebook_241016.pdf | 音乐原始轨、组件、阶段及模拟与数字交付区分；建议仅在采用时适用；不提供默认能耗或归档寿命 |
 | loc-audio-formats | official_guidance | 美国国会图书馆《Recommended Formats Statement》IV Audio Works，ii A/C，当前网页声明。https://www.loc.gov/preservation/resources/rfs/audio.html | 无介质依赖的原生及交付格式与元数据描述；仅保存偏好 |
 | `unsd-cpc3-white-2026` | official_guidance | UNSD CPC Version 3.0, October 2026 white-cover pre-edited version, code 96113, PDF pages 866. https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | 限定产品分类边界；不替代科学审批、实际研究或发布 |

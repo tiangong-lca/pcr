@@ -1,10 +1,1381 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97290"
-  title: "Other beauty treatment services n.e.c."
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.other-beauty-treatment-services-n-e-c"
+  classification_refs: "CPC 3.0 97290 Other beauty treatment services n.e.c., narrower candidate scope"
+  covered_products: "Professional salon cosmetic depilation of the declared bilateral lower-leg area with electrically warmed soft wax and separate strips"
+  excluded_products: "Single-leg or incomplete treatment, inseparable full-leg or other site bundles, peel-off hard wax and pre-coated cold strips, non-wax/laser routes, home use, medical treatment and product retail"
+  representative_product: "One completed treatment of both lower legs with warmed soft wax and separate strips, with the agreed area checked and result confirmed"
+  production_route: "Prepare the agreed service and equipment, condition and maintain wax, apply warmed soft wax and remove it with separate strips on both lower legs, finish, clean, reconcile materials and transfer residuals"
+  market_state: "Verified completed cosmetic service for the agreed eligible lower-leg area on both legs, recorded as delivered"
+functional_unit:
+  what: "Provide one confirmed completed depilation with warmed soft wax and separate strips on the declared bilateral knee-to-ankle lower-leg area"
+  how_much: "One completed bilateral lower-leg visit"
+  how_well: "Verify the agreed anatomical boundary and completed application of warmed soft wax and removal with separate strips on both lower legs, check the actual agreed area coverage and ordinary removal/finish result and confirm the provider's delivery with customer acknowledgement or equivalent verified completion. Any missed area within the agreed zone or early termination prevents completion."
+  how_long_or_cycle: "Start with attributable preparation and warming. Include actual treatment, closure of the agreed area, linked corrections, hygiene/reset and reconciliation of actual used materials and their handoff or stock at the study boundary. Use closed comparable operating intervals for allocations."
+  reference_flow_link: "completed_bilateral_lower_leg_wax"
+system_boundary:
+  rules:
+    - rule_id: boundary_scope_completion
+      applies_to: "prepare_supply, wax_bilateral_area, completed_bilateral_lower_leg_wax"
+      rule: "Only recognize actual completed agreed bilateral zone performed using warm soft wax and separate strips. Separate higher leg, feet, surface preparation for other services and supplier activity. Retain measured loads from failed, partial and linked corrective work without duplicated output."
+      source_ids:
+        - unsd-cpc-depilation
+        - melatone-lower-leg
+        - lycon-strip-protocol
+    - rule_id: boundary_preheat_and_duty
+      applies_to: "prepare_supply, warmer_grid, wax_warmer_asset, room_grid"
+      rule: "Include actual readiness and heating, holding, working and standby that physically serve the declared service. Split shared warming pot/chamber and rooms by direct meters, measured duty and all actually served uses. Keep wax from other treatments, utility scopes and equipment/service boundaries distinct."
+      source_ids:
+        - lycon-strip-protocol
+        - pef-physical-allocation
+    - rule_id: boundary_supply_and_client_residuals
+      applies_to: "wax_bilateral_area, soft_strip_wax, cotton_waxing_strip, prewax_cleanser, postwax_oil, used_wax_strips, discarded_unapplied_wax"
+      rule: "Use named supplier and lot for actual stock, classify separately fresh unused, applied and discarded strip components, pots or packaging and used substrate/residue. Include preparation and finish products only if actually supplied. Keep returned untreated stock, discarded unapplied wax and wax already on used strips distinct."
+      source_ids:
+        - melatone-lower-leg
+        - lycon-strip-protocol
+        - healthunit-wax-handling
+    - rule_id: boundary_hygiene_handoff
+      applies_to: "reset_and_clean, route_residuals, cleaning_wastewater, used_spatula_waste, contracted_linen_wash"
+      rule: "Include actual on-site workstation and reusable item cleaning, or verified external laundry, up to equivalent hygiene and residual custody. Link true collection and treatment once. No default reuse, receiving classification or laundering process is assumed."
+      source_ids:
+        - melatone-lower-leg
+        - healthunit-wax-handling
+        - pef-physical-allocation
+boundary_abstraction:
+  declared_starting_condition: "Defined salon with responsible provider, known route and equipment, agreed bilateral lower-leg zone, consumable/stock conditions and attached cleaning and waste responsibilities"
+  starting_condition_role: "Salon wax stock and equipment enable the service and carry their own verified inventory and lifecycle coverage."
+  product_classification_scope: "Non-medical salon depilation of both lower legs, within the declared knee-to-ankle area, with warmed soft wax and separate strips"
+  recursive_input_rule: "Link actual supplied wax, substrates, cosmetics and hygiene products plus physically attributable utility, item share, laundry, wastewater and waste treatment once under documented recipient/operator roles."
+  upstream_dataset_requirement: "Match actual formulated supplier product, packaging and unit, grid and metered tool duties, material grades, real cleaning scope, used residue composition and receiving route."
+  disclosure: "Record scoped treatment areas and finish proof, actual supplier and quantities, warm/hold/cleanup and attributed common duties, affected other activities, clean/used material paths and measurement gaps."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed salon depilation of both lower legs with warmed soft wax and separate strips"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Salon and service responsibility"
+    - "bilateral mapped lower-leg zone and agreed exceptions"
+    - "wax type and verified supplier batch"
+    - "actual warmer/power and stage windows"
+    - "strip and tool material and use policy"
+    - "applied/pre/post material scope"
+    - "quality and finish evidence"
+    - "cancellations and linked rework"
+    - "hygiene/linen and residual destinations"
+    - "coverage and comparability uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_bilateral_completion
+    applies_to: "completed_bilateral_lower_leg_wax"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count eligible completed bilateral service engagements, uniquely reconciled to the agreed area, actual stage and quality records."
+  - id: measure_heater_and_support
+    applies_to: "warmer_grid, room_grid, hygiene_grid"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Measure disjoint actual start-up, working, holding and end/cleanup electricity where applicable. Capture metered changes and actual asset/support boundaries. Appointment, setpoint, nameplate and clock time alone do not establish consumed energy."
+  - id: track_supplied_wax_and_disposables
+    applies_to: "soft_strip_wax, cotton_waxing_strip, wooden_spatula, couch_paper, prewax_cleanser, postwax_oil"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use actual product grade, supplier batch, container tare and net issues or measured unit weight. Keep dry input materials, retained fresh stock and used composite residues distinguishable."
+  - id: track_cleaning_and_water
+    applies_to: "hygiene_water, hygiene_detergent, cleaning_wastewater, contracted_linen_wash"
+    required_property_ref:
+      name: "Volume or mass as listed"
+      uuid: ""
+    required_unit: "m3 or kg as listed"
+    rule: "Track actual wash/cleaning tasks and source, dilution inputs, wastewater receiving route and towel trade basis. For contracted laundry use physically evidenced dry textile mass and actual provider boundary."
+  - id: track_lifespan_and_residuals
+    applies_to: "wax_warmer_asset, used_wax_strips, used_spatula_waste, discarded_unapplied_wax, retired_warmer_waste"
+    required_property_ref:
+      name: "Mass or number of items as listed"
+      uuid: ""
+    required_unit: "kg or item as listed"
+    rule: "Apply actual measured net and weighted waste or compatible item life duty. Record actual packaging and bundled waste provisions separately."
+process_map:
+  - id: prepare_supply
+    name: "Prepare the bilateral service and condition wax"
+    inclusion: "required"
+    inclusion_condition: "Define agreed knee-to-ankle scope, verify supplied stock and prepare actual heater and room duty. Record unused warm and shared periods."
+    role: "service readiness and physical supply"
+    quantitative_reference: "per reference flow"
+  - id: wax_bilateral_area
+    name: "Apply warmed soft wax and remove it with separate strips on both lower legs"
+    inclusion: "required"
+    inclusion_condition: "Document the agreed areas on both legs, actual mode/materials and achieved delivery. Record refusals, partial work and corrections without extra output."
+    role: "reference depilation service and direct material use"
+    quantitative_reference: "per reference flow"
+  - id: reset_and_clean
+    name: "Reset and clean the station and actual reusable materials"
+    inclusion: "required"
+    inclusion_condition: "Track actually performed cleaning and its water, electricity, cloth, product and wastewater boundaries. Separate bundled laundry and hygiene supply."
+    role: "hygiene and ready-again operation"
+    quantitative_reference: "per reference flow"
+  - id: route_residuals
+    name: "Reconcile residues and actual waste transfers"
+    inclusion: "required"
+    inclusion_condition: "Reconcile usable, discarded and held inventory and actual receiving streams. Keep waste sorting, device replacement and unknown routes explicit."
+    role: "material fate and custody"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: prepare_supply
+    label: "Prepare the bilateral service and condition wax"
+    inputs:
+      product:
+        - row_id: warmer_grid
+          role: "Delivered grid electricity for warming soft depilatory wax"
+          name: "Delivered grid electricity for warming soft depilatory wax"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual metered warm-up, holding, working and loaded or unloaded standby relevant to the defined service. Avoid multiplying nominal power or salon menu duration to imply measured use. Separate proved rooms/suppliers and other trays or treatments."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_warm_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_warm_power
+              source_ids:
+                - lycon-strip-protocol
+                - pef-physical-allocation
+            ranges: []
+        - row_id: room_grid
+          role: "Delivered grid electricity for attributable waxing room functions"
+          name: "Delivered grid electricity for attributable waxing room functions"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter actual disjoint lighting, supplied controlled environment and service support if used. Exclude warmer/hygiene branches already counted and allocate documented shared demand only among actual beneficiaries."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_room_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_room_power
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+        - row_id: wax_warmer_asset
+          role: "Electric thermostatically controlled salon wax warmer"
+          name: "Electric thermostatically controlled salon wax warmer"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use actual installed warmer type, accessory/inserts and evidenced service life where the identified equipment matches. Attribute all comparable lifetime duty. Do not identify the operator's equipment solely from a supplier instruction."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_warmer_asset."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_warmer_asset
+              source_ids:
+                - lycon-strip-protocol
+                - pef-physical-allocation
+            ranges: []
+        - row_id: soft_strip_wax
+          role: "Supplied formulated warm soft strip depilatory wax"
+          name: "Supplied formulated warm soft strip depilatory wax"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Match actual wax product, region and batch using supplier identity and formulation where available. Weigh opening and closing clean stock, actual replenishment and net use separately from container. Separate purchased package supply if absent from the linked product dataset. Ingredient proportions must come from actual supplier evidence."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_wax."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_wax
+              source_ids:
+                - lycon-strip-protocol
+                - lycon-strip-product-summary
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: wax_bilateral_area
+    label: "Apply warmed soft wax and remove it with separate strips on both lower legs"
+    inputs:
+      product:
+        - row_id: cotton_waxing_strip
+          role: "Disposable cotton muslin wax-removal strip"
+          name: "Disposable cotton muslin wax-removal strip"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only if cotton muslin provenance is confirmed. Measure dry substrate net issued, unused or discarded quantity and linked treatment stage. A strip used multiple times for one client is tracked as one issued substrate. Other woven, nonwoven or paper types each have a separate actual flow."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_strips."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_strips
+              source_ids:
+                - lycon-strip-protocol
+            ranges: []
+        - row_id: wooden_spatula
+          role: "Single-use wooden wax applicator supplied for salon treatment"
+          name: "Single-use wooden wax applicator supplied for salon treatment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual wooden disposable pieces and measured net issued mass. Track clean returns and any rejects or different tool types. For actual reusable metal tools separate cleaning and supported asset life, without a disposable count for them."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_spatula."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_spatula
+              source_ids:
+                - melatone-lower-leg
+                - healthunit-wax-handling
+            ranges: []
+        - row_id: couch_paper
+          role: "Disposable paper couch liner for the scoped waxing visit"
+          name: "Disposable paper couch liner for the scoped waxing visit"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only when actual paper liner was issued under documented hygiene scope. Weigh net fresh issue and remove leftover roll. Reusable textile covers require a separate physical product/cleaning row where material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_liner."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_liner
+              source_ids: []
+            ranges: []
+        - row_id: prewax_cleanser
+          role: "Water-based pre-wax skin cleanser supplied for bilateral waxing"
+          name: "Water-based pre-wax skin cleanser supplied for bilateral waxing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use net actual product mass when identified as the documented water-based preparation and actually used. Record package/formulation coverage and do not apply this row to a different skin preparation product."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_pre."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_pre
+              source_ids:
+                - lycon-strip-protocol
+            ranges: []
+        - row_id: postwax_oil
+          role: "Post-wax cosmetic finishing oil supplied for the treatment"
+          name: "Post-wax cosmetic finishing oil supplied for the treatment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only when actual cosmetic finishing oil was supplied within the service. Record net dispensed and unused/mixed residue route. Do not conflate other emulsions, aftercare retail products or unperformed steps with actual oil."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_post."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_post
+              source_ids:
+                - lycon-strip-protocol
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_bilateral_lower_leg_wax
+          role: "Completed salon depilation of both lower legs with warmed soft wax and separate strips"
+          name: "Completed salon depilation of both lower legs with warmed soft wax and separate strips"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Deliver both agreed lower legs with warm soft wax and separate strips and document completed coverage and finish. Count independently of the approved booking or fee. Partial or canceled work stays separate until actually completed and confirmed if resumed."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_completion
+              source_ids:
+                - unsd-cpc-depilation
+                - melatone-lower-leg
+                - lycon-strip-protocol
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: reset_and_clean
+    label: "Reset and clean the station and actual reusable materials"
+    inputs:
+      product:
+        - row_id: hygiene_grid
+          role: "Delivered grid electricity for disjoint salon hygiene and reset duty"
+          name: "Delivered grid electricity for disjoint salon hygiene and reset duty"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure actual disjoint power for necessary tool and room reset, small appliances or electric hot-water duty in scope. Prevent duplicate room, warmer or contracted laundry power. Meter heat and other carriers separately if supplied."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_hygiene_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hygiene_power
+              source_ids:
+                - melatone-lower-leg
+                - healthunit-wax-handling
+            ranges: []
+        - row_id: hygiene_water
+          role: "Mains water used for waxing station and tool hygiene"
+          name: "Mains water used for waxing station and tool hygiene"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use actual net mains water from appropriate cleaning, hand and tool uses at the foreground gate. Separate supplies already included in contracted laundry and housekeeping scope. Record actual reuse and storage without counting it as new water."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water
+              source_ids:
+                - melatone-lower-leg
+                - healthunit-wax-handling
+            ranges: []
+        - row_id: hygiene_detergent
+          role: "Detergent supplied for reusable waxing tool and station cleaning"
+          name: "Detergent supplied for reusable waxing tool and station cleaning"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use actual formulated cleaning detergent and net stock loss, with measured dilution where useful. Distinguish actual separately used disinfectant, solvent or cosmetic process products. Count dilution water once and document removal or treatment."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_detergent."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_detergent
+              source_ids:
+                - melatone-lower-leg
+                - healthunit-wax-handling
+            ranges: []
+        - row_id: contracted_linen_wash
+          role: "Contracted aqueous laundering of salon treatment linen on a dry mass basis"
+          name: "Contracted aqueous laundering of salon treatment linen on a dry mass basis"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when actual operator sends reusable treatment linen to a verified provider and dry mass records are compatible. Where on-site washing is modeled specify its own distinct water, product, energy, devices and output. Do not reuse the provider's included processing obligations."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_linen."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_linen
+              source_ids:
+                - healthunit-wax-handling
+                - pef-physical-allocation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: cleaning_wastewater
+          role: "Salon equipment and fixture washing wastewater transferred to sanitary sewer"
+          name: "Salon equipment and fixture washing wastewater transferred to sanitary sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use only for measured or reconciled actual sanitary sewer discharge. Separate non-sewer liquid stock, specifically collected wax/cleaning residues and actual constituents or other destination where confirmed. Sewer quantity is not automatically equal to supply."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_wastewater."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_wastewater
+              source_ids:
+                - healthunit-wax-handling
+                - pef-physical-allocation
+            ranges: []
+      elementary:
+        []
+  - id: route_residuals
+    label: "Reconcile residues and actual waste transfers"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: used_wax_strips
+          role: "Used waxing strips with attached wax and hair transferred as salon waste"
+          name: "Used waxing strips with attached wax and hair transferred as salon waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Measure actual net composite stream, recording collected lots, wetness, hair and wax inclusion and destination. Never add attached wax or strips as separate whole outgoing quantities already present. If actually received with other solids, use the true mixed stream once."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_strip_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_strip_waste
+              source_ids:
+                - lycon-strip-protocol
+                - healthunit-wax-handling
+            ranges: []
+        - row_id: used_spatula_waste
+          role: "Separately collected used wooden waxing applicators"
+          name: "Separately collected used wooden waxing applicators"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include when actual physical separate collection, net mass and verified receiving route match. Otherwise record the mixed outbound stream once. Attached wax is already part of the measured material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_spat_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_spat_waste
+              source_ids:
+                - healthunit-wax-handling
+            ranges: []
+        - row_id: discarded_unapplied_wax
+          role: "Separately collected discarded unapplied soft depilatory wax"
+          name: "Separately collected discarded unapplied soft depilatory wax"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only actual separately discarded pot or prep residue with assigned stock, tared quantity and receiving destination. Keep reusable untouched stock within inventory. Contacted wax or material already measured on strips is not this separate stream."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_wax_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_wax_waste
+              source_ids:
+                - healthunit-wax-handling
+            ranges: []
+        - row_id: retired_warmer_waste
+          role: "Salon electric wax warmer transferred to verified electronic waste treatment"
+          name: "Salon electric wax warmer transferred to verified electronic waste treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use if actual retired item and recipient are verified and treatment is outside linked equipment inventory. Allocate same life share when supported. Repair, resale and reuse have separate routes and no assumed material credit."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_warmer_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_warmer_waste
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_salon_services
+    applies_to: "prepare_supply, wax_bilateral_area, reset_and_clean, route_residuals"
+    rule: "Directly separate actual bilateral lower-leg resources from other leg zones, peel-off wax and unrelated salon services by batch, task, meter, room or separated stock. Include common and bundled support only on a verified physical boundary. Charge direct product or supplier coverage only once."
+    source_ids:
+      - melatone-lower-leg
+      - lycon-strip-protocol
+      - pef-physical-allocation
+  - rule_id: allocate_warmup_and_supported_duty
+    applies_to: "warmer_grid, room_grid, hygiene_grid, wax_warmer_asset"
+    rule: "Direct meter and dedicated work have priority. Partition common warm-up and holding by validated relevant thermal demand and actual batch duty, such as measured heated load and chamber time where comparable and supported by observed power draw. Split room and hygiene use by matched fixture/task duty with all users included. Keep real closed-hours readiness only for beneficiaries it supports. Avoid using visits or fee to approximate electricity without documented equivalent physical cause."
+    source_ids:
+      - lycon-strip-protocol
+      - pef-physical-allocation
+  - rule_id: allocate_product_and_cleaning
+    applies_to: "soft_strip_wax, cotton_waxing_strip, wooden_spatula, prewax_cleanser, postwax_oil, couch_paper, hygiene_water, hygiene_detergent, contracted_linen_wash, cleaning_wastewater"
+    rule: "Use actual issued and directly used materials first, with same-customer repeated use of a strip linked to one actual strip. Shared stock uses reconciled net issue, documented prep and cleaning batches or measured equivalent duty. Any separate laundry scope, residue mass and water treatment must use actual responsibility."
+    source_ids:
+      - melatone-lower-leg
+      - lycon-strip-protocol
+      - lycon-strip-product-summary
+      - healthunit-wax-handling
+      - pef-physical-allocation
+  - rule_id: allocate_aborted_and_changed_jobs
+    applies_to: "prepare_supply, wax_bilateral_area, completed_bilateral_lower_leg_wax, route_residuals"
+    rule: "Include actual directly linked repeat and rejected work and ordinary batch losses for the matched closed comparable service. Cancelled and open work has zero qualifying output until a delivered result meets the gate. Keep independent cancelled activity and other services traceable without allocating it wholesale to successful visits. Reused preparation may shift only when the physical linkage is verified."
+    source_ids:
+      - melatone-lower-leg
+      - pef-physical-allocation
+  - rule_id: allocate_warmer_lifetime_and_treatment
+    applies_to: "wax_warmer_asset, retired_warmer_waste"
+    rule: "Apply the actual eligible duty over supported comparable full-life duty for the asset and matched retirement where attributable. Reconcile replacement parts, reusable accessories, and verified actual refurbishing/disposal or supplier scope to the same asset coverage."
+    source_ids:
+      - lycon-strip-protocol
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_warm_power
+      process_id: "prepare_supply"
+      flow_role: "Delivered grid electricity for warming soft depilatory wax"
+      record_type: "Wax heater plug meter and cycle log"
+      raw_fields: "Warmer or chamber ID, meter scope, kWh readings, actual cold-start, loaded hold, active/idle, other treatments"
+      collection_method: "Measure heater from actual switch-on through shutdown. Subdivide disjoint branches first, then test mode and actual sustained duty attribution. Appointment duration or nameplate does not replace measurement."
+      unit: "kWh"
+      frequency: "Per measured mode or cycle"
+      temporal_coverage: "Prep, working time and actual attributable end/hold"
+      site_scope: "Dedicated device or declared comparable chamber/submeter"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified kWh, meter calibration, actual and all-user boundary"
+    - protocol_id: cp_room_power
+      process_id: "prepare_supply"
+      flow_role: "Delivered grid electricity for attributable waxing room functions"
+      record_type: "Room circuit scope log"
+      raw_fields: "Meter and connected fixtures/zone, total kWh period, actual tasks and service IDs"
+      collection_method: "Subdivide own and shared room operations by physically supported allocated duty. Remove warmer/cleaning branches and included independent supply."
+      unit: "kWh"
+      frequency: "Per operating period"
+      temporal_coverage: "Use and attributable readiness and reset"
+      site_scope: "Identified salon room and nearby shared boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter coverage, all-user scope and compatible rationale"
+    - protocol_id: cp_warmer_asset
+      process_id: "prepare_supply"
+      flow_role: "Electric thermostatically controlled salon wax warmer"
+      record_type: "Heater identification and lifecycle record"
+      raw_fields: "Item key and model, chamber accessories, accumulated use or service life and actual eligible intervals"
+      collection_method: "Trace actual unit and supported full lifetime duty, including non-wax or other wax routes. Allocate corresponding standby by actual support, and account for bundled parts once."
+      unit: "item"
+      frequency: "Per identifiable asset and period or documented replacement"
+      temporal_coverage: "Actual served work over verified service life"
+      site_scope: "Wax preparation equipment boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supply record, verified life or bounded proxy and repair/retire scope"
+    - protocol_id: cp_wax
+      process_id: "prepare_supply"
+      flow_role: "Supplied formulated warm soft strip depilatory wax"
+      record_type: "Batch weigh-out and supplier record"
+      raw_fields: "Product code, batch and supplier, actual packaging/tare, opening clean stock, refill, transfer, end stock and apportioning ID"
+      collection_method: "Weigh net actual wax and compatible containers, account inventory with physical preparation/application and separately sourced rejects. Use supplier form only for the actual supplied formulation."
+      unit: "kg"
+      frequency: "Per replenishment, issued batch or service change"
+      temporal_coverage: "Preparations, selected service and cleanup closeout"
+      site_scope: "Verified supplier lots and actual salon warmer/dispense route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched tare, product documentation and no fixture/packaging double count"
+    - protocol_id: cp_strips
+      process_id: "wax_bilateral_area"
+      flow_role: "Disposable cotton muslin wax-removal strip"
+      record_type: "Disposable substrate issue ledger"
+      raw_fields: "Fibre grade, issued strip count, dry tare/weight, remaining unused/returned, service and composite waste linkage"
+      collection_method: "Weigh or convert actual issue with independently verified dry unit weight. Distinguish new piece issue from repeated application during the same service."
+      unit: "kg"
+      frequency: "By job and dry supplied batch"
+      temporal_coverage: "Actual issue, use and comparable net stock"
+      site_scope: "Salon use of actual cotton muslin only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Product identity, stock flow and consistent dry tare"
+    - protocol_id: cp_spatula
+      process_id: "wax_bilateral_area"
+      flow_role: "Single-use wooden wax applicator supplied for salon treatment"
+      record_type: "Applicator issue and material record"
+      raw_fields: "Actual material, issued count with tare, retained and discarded units, disposable/reusable boundary"
+      collection_method: "Measure actual dry mass of issued wooden pieces and stock discrepancy. Keep reused system and attached wax measured only where it really appears."
+      unit: "kg"
+      frequency: "By service issue and collection record"
+      temporal_coverage: "Actual qualified and linked incomplete work"
+      site_scope: "Disposable clean stock and used route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Material/dry mass and field use checked"
+    - protocol_id: cp_liner
+      process_id: "wax_bilateral_area"
+      flow_role: "Disposable paper couch liner for the scoped waxing visit"
+      record_type: "Couch liner stock and issue record"
+      raw_fields: "Actual paper roll or sheets, issue/unused stock and actual gram basis, mixed disposal"
+      collection_method: "Weigh net dry consumed issue and remove remaining usable stock. Record if a reusable cover or purchased bundle replaces this row."
+      unit: "kg"
+      frequency: "Per supplied issue or day"
+      temporal_coverage: "Actual setup through reset for covered visits"
+      site_scope: "Actual client couch scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Stock, commodity and waste inclusion evidence"
+    - protocol_id: cp_pre
+      process_id: "wax_bilateral_area"
+      flow_role: "Water-based pre-wax skin cleanser supplied for bilateral waxing"
+      record_type: "Pre-wax preparation product record"
+      raw_fields: "Formulated SKU and supply source, container/dispense mass and unused returned material"
+      collection_method: "Use actual net consumed water-based cleanser, verified package coverage and independent materials. Exclude complimentary products intended for home sale/use."
+      unit: "kg"
+      frequency: "By treatment and product batch"
+      temporal_coverage: "Actual attributable preparation"
+      site_scope: "Verified product and mapped stage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source and net usage match"
+    - protocol_id: cp_post
+      process_id: "wax_bilateral_area"
+      flow_role: "Post-wax cosmetic finishing oil supplied for the treatment"
+      record_type: "Finishing oil supply and issue log"
+      raw_fields: "Product formulation/lot, actual net use, consumed/residual quantities and package role"
+      collection_method: "Weigh actual dispensed oil and reserve removed/returned stock as evidenced. Distinguish post-wax oil from wipes and other independent beauty services."
+      unit: "kg"
+      frequency: "By actual issue per treatment"
+      temporal_coverage: "Agreed-area finish and closing"
+      site_scope: "Actual supplied finishing oil"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier label, tare/stock and individual duty"
+    - protocol_id: cp_completion
+      process_id: "wax_bilateral_area"
+      flow_role: "Completed salon depilation of both lower legs with warmed soft wax and separate strips"
+      record_type: "Agreed area and actual completion record"
+      raw_fields: "Visit key, mapped left and right areas/exclusions, method, actual stage completion and approved result/correction"
+      collection_method: "Check both lower legs under the same engagement and record provider and user acceptance or equivalent confirmation. Reconcile canceled, incomplete and linked rework without duplicate output."
+      unit: "item"
+      frequency: "Per appointment and closure"
+      temporal_coverage: "Actual preparation to completed service and retained linked corrections"
+      site_scope: "Agreed bilateral knee-to-ankle lower leg boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Qualified area, scope and delivery matched without personal data disclosure"
+    - protocol_id: cp_hygiene_power
+      process_id: "reset_and_clean"
+      flow_role: "Delivered grid electricity for disjoint salon hygiene and reset duty"
+      record_type: "Reset and sanitation power log"
+      raw_fields: "Disjoint kWh/circuit, load modes, actual devices and use boundaries, other and supplier scopes"
+      collection_method: "Measure attributable available or active operation under physical scope, cross-check duplicated room/heater and laundry service use."
+      unit: "kWh"
+      frequency: "Per actual cleanup period and meter interval"
+      temporal_coverage: "Attributed station and tool hygiene through closure"
+      site_scope: "Direct locality and equipment responsibility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated reading and all supported shared/owned duties"
+    - protocol_id: cp_water
+      process_id: "reset_and_clean"
+      flow_role: "Mains water used for waxing station and tool hygiene"
+      record_type: "Water sources and outlet responsibility log"
+      raw_fields: "Source and measured net supply, stage fixture and activity, actual water stock and other flows"
+      collection_method: "Measure actual water used in hand/tool reset and cleaning as applicable. Separate facility and contracted service quantities and actual retained/recovered amounts."
+      unit: "m3"
+      frequency: "By meter or task-period check"
+      temporal_coverage: "Actual operator hygiene duty and preparations/resets"
+      site_scope: "Disjoint mains supply point and activity"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter and receiving scope, actual dilution/return checked"
+    - protocol_id: cp_detergent
+      process_id: "reset_and_clean"
+      flow_role: "Detergent supplied for reusable waxing tool and station cleaning"
+      record_type: "Hygiene product stock record"
+      raw_fields: "Product and grade/active type, dry or as-supplied stock, net used and dilution, supplier scope"
+      collection_method: "Reconcile actual issued detergent to use, segregating disinfectants/solvents and diluted water without overlap. Link true affected surfaces and residual disposal."
+      unit: "kg"
+      frequency: "Per issue and kit of consumables"
+      temporal_coverage: "Actual tool and station hygiene"
+      site_scope: "Verified hygiene product applied within the declared service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Known product, net basis and environmentally relevant receiving route"
+    - protocol_id: cp_linen
+      process_id: "reset_and_clean"
+      flow_role: "Contracted aqueous laundering of salon treatment linen on a dry mass basis"
+      record_type: "External laundry scope and weight ticket"
+      raw_fields: "Supplier contract, actual linen type, dry mass, location, signed handoff and included transport/processes"
+      collection_method: "Use actual accepted treatment linen dry-equivalent mass and declared wash boundary. Check separate internal onsite washes or other product streams."
+      unit: "kg"
+      frequency: "Per accepted laundry transfer or order"
+      temporal_coverage: "Matched waxing preparation and reset allocation period"
+      site_scope: "Actual linked external aqueous laundry service"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Receiving identity, supported dry basis and no additional identical laundry utilities"
+    - protocol_id: cp_wastewater
+      process_id: "reset_and_clean"
+      flow_role: "Salon equipment and fixture washing wastewater transferred to sanitary sewer"
+      record_type: "Actual wash-liquid and sewer receipt record"
+      raw_fields: "Liquid source and actual drain/destination identity, measured net m3 and stock/reuse, separate cleaning chemicals where relevant"
+      collection_method: "Reconcile observed discharge and stock/use, with actual measured receiving/wastewater treatment. Never use a universal supply ratio or drain all wax residuals by assumption."
+      unit: "m3"
+      frequency: "Per drain or actual reconciled interval"
+      temporal_coverage: "Comparable actual washing through collected transfer"
+      site_scope: "Declared wastewater outlet and actual recipient"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Reconciled measured or documented outlet and compatible treatment scope"
+    - protocol_id: cp_strip_waste
+      process_id: "route_residuals"
+      flow_role: "Used waxing strips with attached wax and hair transferred as salon waste"
+      record_type: "Composite strip waste and actual handoff record"
+      raw_fields: "Collected substrate, wax/hair combination and wetness, gross/tare/recipient, stock or rejection"
+      collection_method: "Weigh net composite waste and match actual collection stream and handling. Record separately components by stock balance without duplicating outbound waste."
+      unit: "kg"
+      frequency: "Per bag or weighed receiving batch"
+      temporal_coverage: "Covered actual service and residual transfer or retained stock"
+      site_scope: "Scoped salon and named waste custody boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Tare/wet basis, actual receiving evidence and disjoint streams"
+    - protocol_id: cp_spat_waste
+      process_id: "route_residuals"
+      flow_role: "Separately collected used wooden waxing applicators"
+      record_type: "Separated applicator mass and transfer record"
+      raw_fields: "Actual material, tared used mass and waste sorting, attached wax and receipt"
+      collection_method: "Record distinct stream only when actual receiving was separate. Reconcile within mixed waste otherwise and preserve measured composition evidence."
+      unit: "kg"
+      frequency: "By actual transfer with site stock"
+      temporal_coverage: "Actual scope through responsible receiving boundary"
+      site_scope: "Actual distinct used wooden waste stream if present"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual receiving and exclusive mass check"
+    - protocol_id: cp_wax_waste
+      process_id: "route_residuals"
+      flow_role: "Separately collected discarded unapplied soft depilatory wax"
+      record_type: "Discarded wax stock and actual outlet record"
+      raw_fields: "Product lot, tared unapplied collected quantity, reuse condition, process origin and receiving"
+      collection_method: "Separate verified feedstock stock from actual disposed amount. Exclude already measured attached wax and already transferred or settled quantities."
+      unit: "kg"
+      frequency: "By stock removal followed by actual custody"
+      temporal_coverage: "Preparation/warm-up to assigned residue and final outlet"
+      site_scope: "Actual unapplied wax residue stream, not hypothetical"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Inventory match, tared actual separate mass and verified recipient"
+    - protocol_id: cp_warmer_waste
+      process_id: "route_residuals"
+      flow_role: "Salon electric wax warmer transferred to verified electronic waste treatment"
+      record_type: "Retired device scope, weight and handler ticket"
+      raw_fields: "Asset identity, actual retired mass, handled parts, material stream and supported life share"
+      collection_method: "Verify actual disaggregated retirement link and scope, keep refurbishing or another life separate, match applicable equipment-use life share."
+      unit: "kg"
+      frequency: "At each actual equipment transfer"
+      temporal_coverage: "From actual retired unit to verified receiver"
+      site_scope: "Responsible recipient with documented scope"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Recipient and achieved duty linked without double count"
+  calculation_rules:
+    - id: count_valid_bilateral_visits
+      applies_to: "completed_bilateral_lower_leg_wax"
+      rule: "Let N equal the integer count of uniquely completed eligible bilateral engagements in the reconciled cohort. Require covered left and right areas and verified result/acceptance. One planned appointment cannot supply an output if required work remains incomplete. A completed correction to the same service adds only one entry. N must be positive."
+      inputs:
+        - "Mapped agreed areas"
+        - "delivery and repeat evidence"
+        - "actual closed-cohort record"
+      output: "N completed visits or no normalized result"
+      source_ids:
+        - unsd-cpc-depilation
+        - melatone-lower-leg
+        - lycon-strip-protocol
+    - id: normalize_closed_bilateral_service
+      applies_to: "all inventory rows"
+      rule: "Divide the total directly attributed and documented allocated quantity of each physical exchange by N. Include necessary readiness, ordinary matched failures and actual reset or end disposition work. Keep unresolved records and independent cancelled activity separately tracked. No per-visit result when N is zero or inadequate."
+      inputs:
+        - "Verified attributed amounts"
+        - "hygiene and failure attribution"
+        - "measured N and matched closed period"
+      output: "Actual quantity per completed bilateral service"
+      source_ids:
+        - pef-physical-allocation
+    - id: reconcile_device_phase_energy
+      applies_to: "warmer_grid, room_grid, hygiene_grid"
+      rule: "Subtract known direct loads and independently assigned loads from each matched physical measured total. Multiply common remainder by the eligible physical driver over the actual positive all-user total driver on a compatible unit. Preserve measured cold start, active intermittent heating, holding/idle and hygiene readings first. Do not equate clock time with full-power duty or use a generic site overhead."
+      inputs:
+        - "Actual circuit readings"
+        - "power and duration by operating mode"
+        - "verified shared and direct duty/driver histories"
+      output: "Reconciled physical kWh by disjoint phase and covered operation"
+      source_ids:
+        - lycon-strip-protocol
+        - pef-physical-allocation
+    - id: balance_wax_and_solid_residual
+      applies_to: "soft_strip_wax, cotton_waxing_strip, wooden_spatula, couch_paper, prewax_cleanser, postwax_oil, used_wax_strips, used_spatula_waste, discarded_unapplied_wax"
+      rule: "Reconcile opening stock plus actual addition with closing usable inventory, net applied or issued products, actual spill/reject and other transfers. Identify where applied wax was retained on strips or tools, collected separately for disposal after use, remained on substrate or has an unresolved fate. Report actual tared waste streams on declared dry/wet basis including attached wax and hair once. Measure unapplied discard separately only if it leaves as a separate stream. No mass may be assigned two destinations."
+      inputs:
+        - "Supplier lot and formulation"
+        - "material issuance/returns"
+        - "tare and measured masses"
+        - "occurrence and actual receiving/held stock"
+      output: "Net fresh use plus distinct verified disjoint waste and uncertainty"
+      source_ids:
+        - lycon-strip-product-summary
+        - lycon-strip-protocol
+        - healthunit-wax-handling
+        - pef-physical-allocation
+    - id: reconcile_wash_work
+      applies_to: "hygiene_water, hygiene_detergent, contracted_linen_wash, cleaning_wastewater"
+      rule: "Match actual source and stock of water and detergents, hygiene duty and full purchased laundry physical scope. Reconcile net supply, retained/reused amount and measured wastewater and other actual outlets, leaving any unresolved residual identified. Use actual dry mass of independently sent and received textiles on the provider's basis. Link the actual receiving treatment once."
+      inputs:
+        - "Cleaning activity"
+        - "supplies and outlet"
+        - "returned cloth and supplied laundry coverage"
+        - custody
+      output: "Net hygiene amounts, distinct actual outsourced laundering and receiving streams"
+      source_ids:
+        - healthunit-wax-handling
+        - pef-physical-allocation
+    - id: calculate_asset_and_retirement_share
+      applies_to: "wax_warmer_asset, retired_warmer_waste"
+      rule: "Assign actual eligible comparable warmed/standby duty divided by the identified equipment's positive whole-life duty on the same basis. Multiply the one item and non-overlapping allocable actual retirement burden by this share, then divide by N. Inspect ownership and covered replacement parts, lifespan, retirement/reuse and supplier overlap."
+      inputs:
+        - "Full-life operating logs"
+        - "actual equipment bill and component list"
+        - "verified waste/treatment"
+        - "eligible duty and N"
+      output: "Normalized tangible asset share and documented actual disposal if separate"
+      source_ids:
+        - lycon-strip-protocol
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: quality_area_delivery
+      applies_to: "agreed area and fulfilled service"
+      requirement: "Trace both lower-leg areas and limitations, matched product and completed outcome. Retain qualifying visits, same-service corrections, canceled and partial work evidence. Stable non-identifying keys are sufficient for reporting."
+      evidence: "Salon scope and service logs, actual completion and review"
+    - id: quality_heating_and_use
+      applies_to: "measured equipment and share"
+      requirement: "Keep power/energy distinct, identify load states and affected trays, actual device and accepted allocation basis, timestamp and other treatments. Do not represent a dose, rate or quality criterion inferred from marketing."
+      evidence: "Verified meter and device records, shared scope and actual operating modes"
+    - id: quality_materials
+      applies_to: "supplied items and consumables"
+      requirement: "Record exact actual supplier/product batches, waste grade/input and mass basis, label formulation where accessible, component packaging boundaries and true issues/returns. Unknown product composition stays explicitly unresolved."
+      evidence: "Receipts and supplier disclosures, nominal stock versus tared measured data, composition or product records"
+    - id: quality_hygiene_and_fate
+      applies_to: "actual cleaning, waste or wastewater"
+      requirement: "Document actual procedure scope, held waste, net masses/volumes, material type, collection path, receiving responsibility and provider overlap. Keep confirmed zero and missing expressly distinct."
+      evidence: "Task records, measurement and receiving/custody evidence, outsourced cleaning boundary"
+validation_rules:
+  - rule_id: verify_scope_and_finish
+    applies_to: "prepare_supply, wax_bilateral_area, completed_bilateral_lower_leg_wax"
+    rule: "Verify selected bilateral lower-leg area, warm soft wax and distinct removable strips, completed work and actual delivery. Reject client self-service, independent medical and other body services, cancellations, one-leg or incomplete appointments. Invoice and booking logs alone do not establish delivery."
+    source_ids:
+      - unsd-cpc-depilation
+      - melatone-lower-leg
+      - lycon-strip-protocol
+  - rule_id: verify_readiness_and_meter
+    applies_to: "warmer_grid, room_grid, hygiene_grid, wax_warmer_asset"
+    rule: "Require actual heater preparation and holding periods, justified direct and common duty, full-user and positive lifecycle denominators. Reject nominal power, menu time or advertised performance as actual electrical quantity. Check matched fixtures and removed duplicate supplier components."
+    source_ids:
+      - lycon-strip-protocol
+      - pef-physical-allocation
+  - rule_id: verify_product_and_waste
+    applies_to: "soft_strip_wax, cotton_waxing_strip, wooden_spatula, used_wax_strips, used_spatula_waste, discarded_unapplied_wax, route_residuals"
+    rule: "Verify actual supplier identity and net stock and route. Confirm clean stock and used wax/strip/hair measurement boundaries, classified destinations and appropriately matched wet tare where present. Composite streams may not add separate whole strip, wax and spatula outputs that are already included. A supplier name, policy, and public examples do not prove actual local fate."
+    source_ids:
+      - lycon-strip-product-summary
+      - lycon-strip-protocol
+      - healthunit-wax-handling
+      - pef-physical-allocation
+  - rule_id: verify_cleanup_boundary
+    applies_to: "reset_and_clean, contracted_linen_wash, cleaning_wastewater, retired_warmer_waste"
+    rule: "Check hygiene/utility scope, disjoint actual wash and retirement responsible parties, their physical quantities and separate verified transfer. Require actual destination, held stock or unresolved disposition."
+    source_ids:
+      - melatone-lower-leg
+      - healthunit-wax-handling
+      - pef-physical-allocation
+  - rule_id: verify_comparable_use
+    applies_to: "results"
+    rule: "Compare only compatible treated areas, wax mode, criteria, cohorts, warm-up/holding, supplier product, conditions, cleaning and actual waste boundaries. Disclose service and coverage limits, physical full-life and common equipment use, and uncertainty."
+    source_ids:
+      - melatone-lower-leg
+      - lycon-strip-protocol
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Foreground professional cosmetic depilation of both lower legs with warmed soft wax and separate strips, including attributable preparation and cleanup"
+  downstream_use: "Use the explicitly traced treatment contribution for comparable salon services with verified actual materials, supply and closure"
+  allowed_use: "Verified, comparable completed bilateral lower-leg area, warmed soft wax and separate-strip route and physical resource boundaries"
+  excluded_use: "Medical, client home use, different depilation techniques, other body area or generic appointment, cosmetic performance or regrowth comparison"
+  required_metadata: "Declared bilateral zone, operator, wax and substrate identities, measured phases, associated tasks and reception, actual waste/outlet or missing information"
+  required_quality_disclosure: "Formulation and inventory scope, unsupported numbers, direct and shared energy, asset time, closure status and actual/unknown hygiene and material fate"
+  update_trigger: "Material service area, completion criterion, heater or wax/strips, hygiene and waste destination or better coverage changes"
+data_sources:
+  - id: "unsd-cpc-depilation"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 532 (97220, 97230 and 97290). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Explicit depilation and exclusion of medical treatment, distinguish neighbouring beauty and well-being scopes."
+  - id: "melatone-lower-leg"
+    type: "literature"
+    reference: "Melatone Salon, “Waxing in Battersea”, half legs, warm or hot wax and hygiene paragraphs. https://www.melatonesalon.co.uk/waxing/"
+    used_for: "Actual salon offer includes lower/upper half leg and use of warmed wax removed with separate strips on legs. No sold-service counts or actual heater/consumable amounts."
+  - id: "lycon-strip-protocol"
+    type: "handbook"
+    reference: "LYCON, “LYCON Waxing Protocol”, wax route and steps 1 and 4. https://lyconusa.com/hardversusstripwax-2/"
+    used_for: "Manufacturer distinguishes adjustable electric wax conditioning, separate strip substrate and hard peel-off. No fixed rates, settings, clinical or outcome claims."
+  - id: "lycon-strip-product-summary"
+    type: "handbook"
+    reference: "LYCON, “LYCON Hot & Strip Wax Product Summary”, PDF p. 1, first product row, LYCOtec White Strip Wax. https://lyconusa.com/wp-content/uploads/2020/08/HotStrip-Wax.pdf"
+    used_for: "Actual named product and disclosed ingredient examples. No percentage, full formulation, exact salon supply or service consumption inferred."
+  - id: "healthunit-wax-handling"
+    type: "official_guidance"
+    reference: "Middlesex-London Health Unit, “Waxing/Hair Removal”, PDF p. 1, Protect Your Clients. https://www.healthunit.com/wp-content/uploads/2025/10/waxing.pdf"
+    used_for: "Operator factsheet supporting differentiation of fresh/handled wax, consumables and work. It is not evidence of UK law, this salon's quantities or actual local receiving treatment."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279 corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Prefer subdivision and documented physical matching of shared preparation or fixed assets."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:045a5a2ac2db6c3b7156cac8424c1002ead966a9429d6e175e906dce471015b2"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8183"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8183
+          line: 61
+          column: 1
+        end:
+          offset: 11453
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Defined salon with responsible provider, known route and equipment, agreed bilateral lower-leg zone, consumable/stock conditions and attached cleaning and waste responsibilities |\n| starting_condition_role | Salon wax stock and equipment enable the service and carry their own verified inventory and lifecycle coverage. |\n| product_classification_scope | Non-medical salon depilation of both lower legs, within the declared knee-to-ankle area, with warmed soft wax and separate strips |\n| recursive_input_rule | Link actual supplied wax, substrates, cosmetics and hygiene products plus physically attributable utility, item share, laundry, wastewater and waste treatment once under documented recipient/operator roles. |\n| upstream_dataset_requirement | Match actual formulated supplier product, packaging and unit, grid and metered tool duties, material grades, real cleaning scope, used residue composition and receiving route. |\n| disclosure | Record scoped treatment areas and finish proof, actual supplier and quantities, warm/hold/cleanup and attributed common duties, affected other activities, clean/used material paths and measurement gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_scope_completion | prepare_supply, wax_bilateral_area, completed_bilateral_lower_leg_wax | Only recognize actual completed agreed bilateral zone performed using warm soft wax and separate strips. Separate higher leg, feet, surface preparation for other services and supplier activity. Retain measured loads from failed, partial and linked corrective work without duplicated output. | unsd-cpc-depilation, melatone-lower-leg, lycon-strip-protocol |\n| boundary_preheat_and_duty | prepare_supply, warmer_grid, wax_warmer_asset, room_grid | Include actual readiness and heating, holding, working and standby that physically serve the declared service. Split shared warming pot/chamber and rooms by direct meters, measured duty and all actually served uses. Keep wax from other treatments, utility scopes and equipment/service boundaries distinct. | lycon-strip-protocol, pef-physical-allocation |\n| boundary_supply_and_client_residuals | wax_bilateral_area, soft_strip_wax, cotton_waxing_strip, prewax_cleanser, postwax_oil, used_wax_strips, discarded_unapplied_wax | Use named supplier and lot for actual stock, classify separately fresh unused, applied and discarded strip components, pots or packaging and used substrate/residue. Include preparation and finish products only if actually supplied. Keep returned untreated stock, discarded unapplied wax and wax already on used strips distinct. | melatone-lower-leg, lycon-strip-protocol, healthunit-wax-handling |\n| boundary_hygiene_handoff | reset_and_clean, route_residuals, cleaning_wastewater, used_spatula_waste, contracted_linen_wash | Include actual on-site workstation and reusable item cleaning, or verified external laundry, up to equivalent hygiene and residual custody. Link true collection and treatment once. No default reuse, receiving classification or laundering process is assumed. | melatone-lower-leg, healthunit-wax-handling, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 171
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 79
+          text: "# Salon depilation of both lower legs with warmed soft wax and separate strips"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8183
+              line: 61
+              column: 1
+            end:
+              offset: 8204
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_31537"
+      family: "allocation"
+      span:
+        start:
+          offset: 31537
+          line: 486
+          column: 1
+        end:
+          offset: 34928
+          line: 496
+          column: 1
+      markdown: "## 7. Allocation and Multifunctionality\n\n| rule_id | Applies to | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- |\n| subdivide_salon_services | prepare_supply, wax_bilateral_area, reset_and_clean, route_residuals | Directly separate actual bilateral lower-leg resources from other leg zones, peel-off wax and unrelated salon services by batch, task, meter, room or separated stock. Include common and bundled support only on a verified physical boundary. Charge direct product or supplier coverage only once. | Actual service menus and tasks, assigned device/room supply, disjoint stock and provider scopes | melatone-lower-leg, lycon-strip-protocol, pef-physical-allocation |\n| allocate_warmup_and_supported_duty | warmer_grid, room_grid, hygiene_grid, wax_warmer_asset | Direct meter and dedicated work have priority. Partition common warm-up and holding by validated relevant thermal demand and actual batch duty, such as measured heated load and chamber time where comparable and supported by observed power draw. Split room and hygiene use by matched fixture/task duty with all users included. Keep real closed-hours readiness only for beneficiaries it supports. Avoid using visits or fee to approximate electricity without documented equivalent physical cause. | Warm-up, hold, operating and reset measurements, chamber duty logs, physical shared circuits and all-user comparability | lycon-strip-protocol, pef-physical-allocation |\n| allocate_product_and_cleaning | soft_strip_wax, cotton_waxing_strip, wooden_spatula, prewax_cleanser, postwax_oil, couch_paper, hygiene_water, hygiene_detergent, contracted_linen_wash, cleaning_wastewater | Use actual issued and directly used materials first, with same-customer repeated use of a strip linked to one actual strip. Shared stock uses reconciled net issue, documented prep and cleaning batches or measured equivalent duty. Any separate laundry scope, residue mass and water treatment must use actual responsibility. | Supplier receipts and actual product formulation, stock and towel issue/return, applied amounts and water/wash provider measures | melatone-lower-leg, lycon-strip-protocol, lycon-strip-product-summary, healthunit-wax-handling, pef-physical-allocation |\n| allocate_aborted_and_changed_jobs | prepare_supply, wax_bilateral_area, completed_bilateral_lower_leg_wax, route_residuals | Include actual directly linked repeat and rejected work and ordinary batch losses for the matched closed comparable service. Cancelled and open work has zero qualifying output until a delivered result meets the gate. Keep independent cancelled activity and other services traceable without allocating it wholesale to successful visits. Reused preparation may shift only when the physical linkage is verified. | Preparation and cancellation records, rework linkage, completion and physical stock evidence | melatone-lower-leg, pef-physical-allocation |\n| allocate_warmer_lifetime_and_treatment | wax_warmer_asset, retired_warmer_waste | Apply the actual eligible duty over supported comparable full-life duty for the asset and matched retirement where attributable. Reconcile replacement parts, reusable accessories, and verified actual refurbishing/disposal or supplier scope to the same asset coverage. | Technical life and wear logs, asset docs/parts and receiving scope | lycon-strip-protocol, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 171
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 79
+          text: "# Salon depilation of both lower legs with warmed soft wax and separate strips"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 31537
+              line: 486
+              column: 1
+            end:
+              offset: 31576
+              line: 486
+              column: 40
+          text: "## 7. Allocation and Multifunctionality"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_53644"
+      family: "validation"
+      span:
+        start:
+          offset: 53644
+          line: 544
+          column: 1
+        end:
+          offset: 56039
+          line: 554
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_scope_and_finish | prepare_supply, wax_bilateral_area, completed_bilateral_lower_leg_wax | Verify selected bilateral lower-leg area, warm soft wax and distinct removable strips, completed work and actual delivery. Reject client self-service, independent medical and other body services, cancellations, one-leg or incomplete appointments. Invoice and booking logs alone do not establish delivery. | unsd-cpc-depilation, melatone-lower-leg, lycon-strip-protocol |\n| verify_readiness_and_meter | warmer_grid, room_grid, hygiene_grid, wax_warmer_asset | Require actual heater preparation and holding periods, justified direct and common duty, full-user and positive lifecycle denominators. Reject nominal power, menu time or advertised performance as actual electrical quantity. Check matched fixtures and removed duplicate supplier components. | lycon-strip-protocol, pef-physical-allocation |\n| verify_product_and_waste | soft_strip_wax, cotton_waxing_strip, wooden_spatula, used_wax_strips, used_spatula_waste, discarded_unapplied_wax, route_residuals | Verify actual supplier identity and net stock and route. Confirm clean stock and used wax/strip/hair measurement boundaries, classified destinations and appropriately matched wet tare where present. Composite streams may not add separate whole strip, wax and spatula outputs that are already included. A supplier name, policy, and public examples do not prove actual local fate. | lycon-strip-product-summary, lycon-strip-protocol, healthunit-wax-handling, pef-physical-allocation |\n| verify_cleanup_boundary | reset_and_clean, contracted_linen_wash, cleaning_wastewater, retired_warmer_waste | Check hygiene/utility scope, disjoint actual wash and retirement responsible parties, their physical quantities and separate verified transfer. Require actual destination, held stock or unresolved disposition. | melatone-lower-leg, healthunit-wax-handling, pef-physical-allocation |\n| verify_comparable_use | results | Compare only compatible treated areas, wax mode, criteria, cohorts, warm-up/holding, supplier product, conditions, cleaning and actual waste boundaries. Disclose service and coverage limits, physical full-life and common equipment use, and uncertainty. | melatone-lower-leg, lycon-strip-protocol, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 171
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 79
+          text: "# Salon depilation of both lower legs with warmed soft wax and separate strips"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 53644
+              line: 544
+              column: 1
+            end:
+              offset: 53666
+              line: 544
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_scope_completion"
+      identity_kind: "explicit"
+      unit_id: "normative_8183"
+      source_span:
+        start:
+          offset: 9520
+          line: 76
+          column: 1
+        end:
+          offset: 9978
+          line: 76
+          column: 459
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_preheat_and_duty"
+      identity_kind: "explicit"
+      unit_id: "normative_8183"
+      source_span:
+        start:
+          offset: 9979
+          line: 77
+          column: 1
+        end:
+          offset: 10423
+          line: 77
+          column: 445
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_supply_and_client_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_8183"
+      source_span:
+        start:
+          offset: 10424
+          line: 78
+          column: 1
+        end:
+          offset: 10992
+          line: 78
+          column: 569
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_hygiene_handoff"
+      identity_kind: "explicit"
+      unit_id: "normative_8183"
+      source_span:
+        start:
+          offset: 10993
+          line: 79
+          column: 1
+        end:
+          offset: 11451
+          line: 79
+          column: 459
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_salon_services"
+      identity_kind: "explicit"
+      unit_id: "normative_31537"
+      source_span:
+        start:
+          offset: 31666
+          line: 490
+          column: 1
+        end:
+          offset: 32227
+          line: 490
+          column: 562
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_warmup_and_supported_duty"
+      identity_kind: "explicit"
+      unit_id: "normative_31537"
+      source_span:
+        start:
+          offset: 32228
+          line: 491
+          column: 1
+        end:
+          offset: 32989
+          line: 491
+          column: 762
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_product_and_cleaning"
+      identity_kind: "explicit"
+      unit_id: "normative_31537"
+      source_span:
+        start:
+          offset: 32990
+          line: 492
+          column: 1
+        end:
+          offset: 33776
+          line: 492
+          column: 787
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_aborted_and_changed_jobs"
+      identity_kind: "explicit"
+      unit_id: "normative_31537"
+      source_span:
+        start:
+          offset: 33777
+          line: 493
+          column: 1
+        end:
+          offset: 34455
+          line: 493
+          column: 679
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_warmer_lifetime_and_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_31537"
+      source_span:
+        start:
+          offset: 34456
+          line: 494
+          column: 1
+        end:
+          offset: 34926
+          line: 494
+          column: 471
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_scope_and_finish"
+      identity_kind: "explicit"
+      unit_id: "normative_53644"
+      source_span:
+        start:
+          offset: 53739
+          line: 548
+          column: 1
+        end:
+          offset: 54209
+          line: 548
+          column: 471
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_readiness_and_meter"
+      identity_kind: "explicit"
+      unit_id: "normative_53644"
+      source_span:
+        start:
+          offset: 54210
+          line: 549
+          column: 1
+        end:
+          offset: 54638
+          line: 549
+          column: 429
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_product_and_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_53644"
+      source_span:
+        start:
+          offset: 54639
+          line: 550
+          column: 1
+        end:
+          offset: 55283
+          line: 550
+          column: 645
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_cleanup_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_53644"
+      source_span:
+        start:
+          offset: 55284
+          line: 551
+          column: 1
+        end:
+          offset: 55678
+          line: 551
+          column: 395
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_comparable_use"
+      identity_kind: "explicit"
+      unit_id: "normative_53644"
+      source_span:
+        start:
+          offset: 55679
+          line: 552
+          column: 1
+        end:
+          offset: 56037
+          line: 552
+          column: 359
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8183"
+      source_span:
+        start:
+          offset: 8183
+          line: 61
+          column: 1
+        end:
+          offset: 8204
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8183"
+      source_span:
+        start:
+          offset: 8232
+          line: 65
+          column: 1
+        end:
+          offset: 9447
+          line: 72
+          column: 220
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_31537"
+      source_span:
+        start:
+          offset: 31537
+          line: 486
+          column: 1
+        end:
+          offset: 31576
+          line: 486
+          column: 40
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_53644"
+      source_span:
+        start:
+          offset: 53644
+          line: 544
+          column: 1
+        end:
+          offset: 53666
+          line: 544
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:045a5a2ac2db6c3b7156cac8424c1002ead966a9429d6e175e906dce471015b2"
+  generated_content_sha256: "sha256:8955af7c5d5fd837901ec981a1c1ad9ee067c4ba19eee16b76c19394abed4371"

@@ -1,10 +1,899 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96290"
-  title: "Other performing arts and live entertainment services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.other-performing-arts-and-live-entertainment-services"
+  classification_refs: "CPC 3.0 96290 Other performing arts and live entertainment services (narrower)."
+  covered_products: "Contracted live execution of one theatre performance's stage lighting, with assigned lighting preparation and closure."
+  excluded_products: "Standalone lighting design, equipment-only hire, venue service, other technical disciplines and event presentation as a whole."
+  representative_product: "A cue-list theatre performance with a digital lighting console and controllable stage luminaires."
+  production_route: "Confirm approved inputs, prepare, rig, focus and rehearse the assigned system, run the performance, strike/reset and hand off evidence of execution."
+  market_state: "Executed and accepted service after contractual restoration and actual handoff."
+functional_unit:
+  what: "Operation of the stage-lighting service for one identified live theatre performance, from the agreed approved technical handover to verified completion."
+  how_much: "One accepted performance-specific lighting operation service. Each performance in a run has its own execution record."
+  how_well: "Evidence shows use of the agreed cue list or authorized revision, delivery of agreed cues or accepted deviations during the completed performance, and completion of agreed return or reset and technical sign-off."
+  how_long_or_cycle: "Include assigned preparation and rehearsal intervals, lighting support for the actual show plus interval standby, and contracted strike/reset, with necessary corrective work until both actual handoff and documented acceptance. Closure requires all these conditions."
+  reference_flow_link: "operated_stage_lighting"
+system_boundary:
+  rules:
+    - rule_id: b_prepare
+      applies_to: "From authorized preparation"
+      rule: "Include job-specific pre-programming and equipment movement, rig preparation, patch and focus, device check and covered rehearsal. Take creative design and standing venue availability as supplied boundary conditions."
+      source_ids:
+        - lyceum-lighting-work
+        - adlib-stage-operations
+    - rule_id: b_live
+      applies_to: "Execution and technical closure"
+      rule: "Include operator-driven lighting, powered reserve and equipment kept available across intervals, actual technical retries and coordinated follow-spot operation when within scope, agreed strike and return/restoration. Include covered corrections until both verified actual handoff to the commissioner and documented acceptance. Count no cancelled or incomplete performance as output."
+      source_ids:
+        - massey-lighting-duties
+        - lyceum-lighting-work
+    - rule_id: b_split
+      applies_to: "House loads or technical bundles"
+      rule: "Include the demonstrably attributable share of house-supplied lighting equipment, power and additional actually affected facility power regardless of the payor. Keep general house lighting for building use, emergency lighting, ordinary HVAC, audio, media projection, independently provided stage calling, box office and audience travel out. Reject an indivisible combined data set for this reference flow."
+      source_ids:
+        - massey-lighting-duties
+        - adlib-stage-operations
+        - doe-metering-2010
+        - ec-pef-allocation-2021
+boundary_abstraction:
+  declared_starting_condition: "Identified show at one venue with supplied approved design, cue specifications and stage-caller contact. Assigned lighting crew, fixture control, facility and power custody are recorded before the operator begins commissioned preparation."
+  starting_condition_role: "Operational service input and qualification condition."
+  product_classification_scope: "Execution of assigned lighting within CPC 96290 and performance-specific technical closure."
+  recursive_input_rule: "Link geographically and technologically matching electricity, equipment, actual transport and treatment upstream or downstream once when they serve this contract."
+  upstream_dataset_requirement: "Document what house equipment and power or supplier services cover before rebuilding attributable assets, transport and kWh. Require distinguishing site and technology of matched datasets."
+  disclosure: "Identify each inclusion/exclusion, equipment type, energy geography and period, supplier cut, temporary storage or return, allocation basis and unresolved ranges."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted live theatre stage-lighting operation service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Contracted lighting scope and event identifier"
+    - venue
+    - "rig and power custody"
+    - "fixture and console configuration"
+    - "approved cue sheet and change authority"
+    - "rehearsal and actual performance intervals"
+    - "shared usage and geography"
+    - "handoff and acceptance with exclusions."
+reference_flows:
+  []
+measurement_rules:
+  - id: m_output
+    applies_to: "Accepted service"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count qualified accepted performances only. Cue counts, operator calls, audience and ticket counts remain qualifiers or observations."
+  - id: m_energy
+    applies_to: "Electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use unique metered intervals or calibrated actual device-state power times observed duration. Convert once at 1 kWh = 3.6 MJ if needed. A console level, lamp rating or cue count is insufficient as actual electrical demand."
+  - id: m_kit
+    applies_to: "Reusable lighting gear"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "attributable item-equivalent"
+    rule: "Keep a discrete physical asset count and allocate each unit's life-cycle inventory by its documented useful service. The prorated unit is distinct from count of accepted output."
+  - id: m_freight
+    applies_to: "Documented freight and discarded device"
+    required_property_ref:
+      name: "Transport work or mass by distinct exchange"
+      uuid: ""
+    required_unit: "t·km or kg by distinct exchange"
+    rule: "Use actual shipment mass and route distance, or measured net discard mass with transfer record, respectively. Preserve separate exchanges and treatment."
+process_map:
+  - id: prepare_lighting
+    name: "Prepare, check and rehearse"
+    inclusion: "required"
+    inclusion_condition: "Where assigned preparation is required, including virtual pre-programming if commissioned."
+    role: "foreground_production"
+    quantitative_reference: "Attributed activity per accepted performance."
+  - id: operate_and_reset
+    name: "Run performance and close"
+    inclusion: "required"
+    inclusion_condition: "Each closed job, with repeats, reset and corrections as actually required."
+    role: "foreground_production"
+    quantitative_reference: "operated_stage_lighting"
+process_inventory:
+  - id: prepare_lighting
+    label: "Prepare, check and rehearse"
+    inputs:
+      product:
+        - row_id: prep_grid_electricity
+          role: "Grid electricity during lighting preparation"
+          name: "Purchased grid electricity for lighting preparation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the attributable supply of each preparation facility, from pre-programming or rig check to the recorded transition from preparation to show operation, including any assigned rehearsal. Preserve separately measured device and facility coverage boundaries."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_prep_grid_electricity
+              source_ids:
+                - lyceum-lighting-work
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: lighting_freight
+          role: "Purchased diesel truck transport for lighting kit"
+          name: "Diesel truck freight transport service for lighting equipment"
+          flow_type: "product"
+          property_unit: "Transport work / t·km"
+          description: "Count only documented show-related dispatch or return apportioned to this rig and its lighting work. Keep dispatch and return records distinct with actual timing, and total the attributable legs once under this logistics exchange. Select a separately identified mode for any other leg."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lighting_freight
+              source_ids:
+                - adlib-stage-operations
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: operate_and_reset
+    label: "Run performance and close"
+    inputs:
+      product:
+        - row_id: show_grid_electricity
+          role: "Grid electricity during live operation and reset"
+          name: "Purchased grid electricity for live stage lighting operation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure the attributable show-phase operating, standby, covered maintenance and strike/reset load. Include operator station, supplied control and stage fixtures once, with attributed additional facility draw if independently evidenced."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_show_grid_electricity
+              source_ids:
+                - lyceum-lighting-work
+                - doe-metering-2010
+                - nist-si-energy
+            ranges: []
+        - row_id: lighting_console
+          role: "Digital stage-lighting console use"
+          name: "Digital stage-lighting control console"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Include console life-cycle share across preparation, rehearsal and operation, with a distinct compatible backup console unit if actually reserved. Split shared video service use from lighting. Model separately a backup computer if actually used."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_lighting_console
+              source_ids:
+                - lyceum-lighting-work
+                - adlib-stage-operations
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: moving_led_wash
+          role: "Moving-head LED wash luminaire use"
+          name: "Moving-head LED stage wash luminaire"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "As representative controllable wash fixtures, count separately the actual connected units and synchronize use or reserved time with patch maps and rehearsals. Attribute applicable equipment life-cycle shares instead of counting full replacement of each installed unit."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_moving_led_wash
+              source_ids:
+                - adlib-stage-operations
+                - lyceum-lighting-work
+                - ec-pef-allocation-2021
+            ranges: []
+        - row_id: fixed_led_batten
+          role: "Fixed LED batten luminaire use"
+          name: "Fixed LED stage batten luminaire"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "This separately listed fixture uses its actual supplier inventory or technology-matched assets with life-cycle share. Repeat the allocation for relevant different fixture technologies as separate atomic flows, retaining the actual fixture mass if the selected dataset has a mass basis."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_fixed_led_batten
+              source_ids:
+                - adlib-stage-operations
+                - lyceum-lighting-work
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: operated_stage_lighting
+          role: "Accepted theatre stage-lighting operation"
+          name: "Accepted live theatre stage-lighting operation service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Produce one after the completed live presentation, agreed reset/returns, and verified actual delivery of the technical handoff and client acceptance. Record each performance result individually."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_operated_stage_lighting
+              source_ids:
+                - massey-lighting-duties
+                - unsd-stage-lighting
+                - ec-pef-allocation-2021
+            ranges: []
+      waste:
+        - row_id: discarded_stage_led
+          role: "Discarded failed LED stage luminaire"
+          name: "Waste LED stage luminaire"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Return reusable or repairable kit to its asset ledger. Record an actual LED luminaire handed to waste treatment, with measured net mass and handling route. Attribute treatment once through either the asset life-cycle ledger or a documented incremental contract-specific residual treatment outside that ledger."
+          amount:
+            expression: "Attributed measured or calculated exchange amount per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_discarded_stage_led
+              source_ids:
+                - massey-lighting-duties
+                - ec-pef-allocation-2021
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: a_subdivide
+    applies_to: "Shift, site, or technical bundle"
+    rule: "Assign direct records to lighting by circuit, attributable equipment, crew activity and actual site/time. Use a matched bundle supplier inventory plus evidenced uncovered lighting components, or reconstruct the lighting with mutually exclusive and jointly complete physical components. Map each input, including any client-paid or venue-provided equipment, and count it once. Where neither route resolves lighting from other outputs, disclose the gap and do not claim a complete comparable service."
+    source_ids:
+      - ec-pef-allocation-2021
+      - adlib-stage-operations
+      - massey-lighting-duties
+  - rule_id: a_shared
+    applies_to: "Shared circuits, console or common preparation"
+    rule: "Use lighting-only measured demand first. Subtract disjoint measured child circuits before partitioning a shared meter residual among all concurrent beneficiaries with demonstrably relevant physical drivers. Allocate common preparation/reset across the documented benefiting performances by measured intensity and duration or attributable technical work. Use equal per-show division only when comparable cue scope, assigned rig and duty records substantiate equal benefit. Show reconciliation of all purchasers and other service shares at each partition."
+    source_ids:
+      - doe-metering-2010
+      - adlib-stage-operations
+      - ec-pef-allocation-2021
+  - rule_id: a_life
+    applies_to: "House, supplier and operator reusable assets"
+    rule: "Use an all-user life ledger per asset, including users outside theatre lighting. Choose the causally appropriate service measure, such as load-weighted operating hours or verified reservation/use intervals where allocation of unavailable capacity is significant. Capture manufacture, applicable maintenance and end of life consistently. Include known elapsed use plus documented remaining useful life. Disclose model/basis, unallocated future fraction and sensitivity to uncertain retirement. At verified retirement cumulative fractions over all users and periods sum to 1. Use no substitute price or entire capital purchase charge. Reconcile changes and prevent double allocation between a venue, rental service or operator."
+    source_ids:
+      - ec-pef-allocation-2021
+      - lyceum-lighting-work
+  - rule_id: a_wip
+    applies_to: "Retests, cancelled performances and incomplete contracts"
+    rule: "Keep repeated testing or repaired execution in the actual assigned job. Carry opening and closing work in progress by job and phase to the final accepted or failed cohort exactly once. A cancellation produces zero functional output and preserves actual lighting preparation, strike and corrective burdens. Record isolated failed work separately. For a comparable recurring closed cohort include unresolved failed-job burdens attributable to that cohort in its numerator with supported causality, using its accepted performances as denominator. Use no coefficient from seasons with unrelated work and publish no per-show result for N = 0."
+    source_ids:
+      - ec-pef-allocation-2021
+      - massey-lighting-duties
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_prep_grid_electricity
+      process_id: "prepare_lighting"
+      flow_role: "prep_grid_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Circuit and circuit coverage, meter interval kWh or matched actual W and time, venue and batch/site identity"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lighting_freight
+      process_id: "prepare_lighting"
+      flow_role: "lighting_freight"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Shipment ID, actual transport type and route km, measured manifested and all co-loaded masses, other confirmed coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "t·km"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_show_grid_electricity
+      process_id: "operate_and_reset"
+      flow_role: "show_grid_electricity"
+      record_type: "Interval meter or matched device state"
+      raw_fields: "Circuit/meter map, non-overlap interval kWh, measured fixture and console state draws, cue/state and standby windows"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kWh"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_lighting_console
+      process_id: "operate_and_reset"
+      flow_role: "lighting_console"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Asset ID/type, owner, used or reserved states, commercial lights/video use split, actual and remaining all-user life"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_moving_led_wash
+      process_id: "operate_and_reset"
+      flow_role: "moving_led_wash"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Fixture/model/owner, quantity, circuit, assigned lighting activity, all-user use life and included upstream parts"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_fixed_led_batten
+      process_id: "operate_and_reset"
+      flow_role: "fixed_led_batten"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Asset fixture type, model or owner, actual counts and mass if needed, allocated active/reserved intervals, cumulative use"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Job window and all-user life"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_operated_stage_lighting
+      process_id: "operate_and_reset"
+      flow_role: "operated_stage_lighting"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Performance ID/date, cue sign-off or accepted exceptions, restore/returns log, handoff receipt, written acceptance"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "item"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+    - protocol_id: cp_discarded_stage_led
+      process_id: "operate_and_reset"
+      flow_role: "discarded_stage_led"
+      record_type: "Traceable order or supplier record"
+      raw_fields: "Asset ID, actual discard authorization, weigh or matched measured mass, handover docket and treatment route, asset inventory coverage"
+      collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
+      unit: "kg"
+      frequency: "Each sustained interval, activity or asset event"
+      temporal_coverage: "Effective service boundary including covered closure"
+      site_scope: "Actual service site, operator or supplying facility"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timestamped and traceable evidence and no overlap"
+  calculation_rules:
+    - id: c_service
+      applies_to: "Cue operations and shared closure"
+      rule: "N = count of distinct performances with live lighting completed and accepted, actual agreed technical handoff received and relevant return/reset obligations met. For a defined closed cohort, sum each attributed physical exchange for accepted and supported failed activity, and divide each by the same N. Report zero and do not divide when N = 0. Use opening plus current activity minus closing work in progress and reconcile reversals when re-opened."
+      inputs:
+        - "Closed contract scope"
+        - "approved cue sheets and deviations"
+        - "actual times"
+        - "return/reset logs"
+        - "handoff evidence and signed acceptance"
+        - "WIP ledger"
+      output: "item and quantity of each exchange per item"
+      source_ids:
+        - massey-lighting-duties
+        - lyceum-lighting-work
+        - ec-pef-allocation-2021
+    - id: c_power
+      applies_to: "Lighting and support kWh"
+      rule: "Sum non-overlapping measured lighting kWh and the justified residual share. If an interval lacks meter data, integrate matched actual W × observed hours ÷ 1000 for lighting channel/fixture and console state groups, including backup or intermission standby when powered. Match energized phases, lamp intensity/power modes and control configuration. Keep preparation and show-through-close meter windows disjoint and reconcile parent and child meters before dividing by N. Use the site-specific grid supplies. Convert to MJ once if needed."
+      inputs:
+        - Site
+        - "circuit hierarchy and meter timestamps"
+        - "power profile at relevant cue load and durations"
+        - "affected measured facility load"
+        - "beneficiary driver"
+      output: "kWh per accepted service by grid location"
+      source_ids:
+        - doe-metering-2010
+        - nist-si-energy
+        - lyceum-lighting-work
+    - id: c_equipment
+      applies_to: "Reusables and actual discard"
+      rule: "For each asset, cohort usage share = supported attributable useful units ÷ documented whole-life useful units. Multiply by the matched life-cycle inventory for one physical asset, sum by distinct technology and divide by N. Apply measured unit mass only if matching a mass-based asset dataset. Reconcile actual returns, repairs and discarded devices. If the linked asset inventory already includes treatment, record the actual waste handover as evidence without counting the treatment again."
+      inputs:
+        - "Asset IDs"
+        - custody
+        - "all-user measured or logged useful use"
+        - "remaining service"
+        - "weighed mass when needed"
+        - "applicable waste route and inventory boundary"
+      output: "item-equivalent or masses by applicable exchange per service"
+      source_ids:
+        - ec-pef-allocation-2021
+        - massey-lighting-duties
+        - lyceum-lighting-work
+    - id: c_logistics
+      applies_to: "Freight and other commissioned transport"
+      rule: "Sum relevant actual payload mass in tonnes × leg km by actual mode for the consigned lighting share. Include verified return legs and ensure any allocated empty legs are covered once under the corresponding supplier inventory or separately with an appropriately matched vehicle operation dataset. Where mass misrepresents capacity use, require a documented supplier allocation and a matching activity unit. Attribute only transport not already present in linked equipment or supplier datasets, then divide by N."
+      inputs:
+        - "Leg manifests"
+        - "attributable shipment weights"
+        - distances
+        - "empty return and coverage records"
+      output: "t·km for freight per accepted service, or appropriate units for separately documented transport"
+      source_ids:
+        - adlib-stage-operations
+        - ec-pef-allocation-2021
+  data_quality_requirements:
+    - id: dq_operated
+      applies_to: "Service eligibility and acceptance"
+      requirement: "Record which entity calls cues, whose operator executes them and who supplies the rig/power. Retain actual cueing or show report and customer acceptance. Do not infer the individual show's operating output from a rate card or creative lighting designer credit."
+      evidence: "Contract lighting annex, crew assignment, cue and reset records, customer sign-off"
+    - id: dq_intervals
+      applies_to: "Meter and equipment boundary"
+      requirement: "Keep actual connection and patch plan, meter IDs and interval coverage, calibration or comparable measured state profiles, and venue vs supplier coverage roster. Rated device maximum is an engineering bound only and cue-time estimate requires actual state duration."
+      evidence: "Fixture list, power/cue logs, overlapping meter check, asset registry"
+    - id: dq_comparable
+      applies_to: "Use limitations"
+      requirement: "Keep different venues, rig intensity, delivered performance durations and quality separate until comparability is justified. No public source cited here provides transferable amount ranges or service acceptance for this selected route."
+      evidence: "Input provenance, standardized qualifying fields, comparative coverage and uncertainty record"
+validation_rules:
+  - rule_id: v_gate
+    applies_to: "Before counting a reference item"
+    rule: "Require a completed theatre performance, accepted lighting scope and documented actual handoff and contract return/reset. Exclude partial and cancelled work from the denominator but trace its physical burdens to the applicable final reconciliation."
+    source_ids:
+      - massey-lighting-duties
+      - unsd-stage-lighting
+  - rule_id: v_energy
+    applies_to: "Each interval and location"
+    rule: "Test that stage-lighting and general house power have disjoint components, parent/child totals reconcile and no supplier kWh is repeated. If subtraction yields a negative or unsupported residual, check boundaries, clocks and units before selecting a result."
+    source_ids:
+      - doe-metering-2010
+      - nist-si-energy
+  - rule_id: v_use
+    applies_to: "Kit custody, haulage and failures"
+    rule: "Check each counted asset and waste transfer once, equipment all-user life ledger closure, joint allocation mass/time balance and N. Preserve unmatched dataset coverage or unverified flows as explicit gaps for review."
+    source_ids:
+      - ec-pef-allocation-2021
+      - massey-lighting-duties
+      - adlib-stage-operations
+published_dataset_profile:
+  dataset_role: "Candidate unit process for commissioned operation of stage lighting."
+  downstream_use: "Candidate secondary dataset rule for an accepted theatre lighting operation delivered as purchaser input. Confirm compatibility and close identity gaps before qualified use."
+  declared_unit: "1 accepted complete lighting operation for one performance."
+  required_metadata: "Venue, contract and production, reference qualifiers, reporting period, electricity geography, inventory coverage and supplier/equipment/venue responsibility map."
+  required_quality_disclosure: "Acceptance evidence, site measurement vs calculation, included life cycle, boundary gaps and impacts of alternative reasonable allocations."
+  allowed_use: "Comparable operator-executed lighting with both cue control and technical close covered."
+  excluded_use: "Lighting design, fixture hire, venue operation, presentation of the whole show, and outputs whose lighting slice cannot be resolved."
+  update_trigger: "Change to rig technology, venue or grid, cue structure and duration, acceptance boundary, allocation or supplier coverage."
+data_sources:
+  - id: "unsd-stage-lighting"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Explanatory Notes, PDF p. 526](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "96290 includes operation of lighting equipment for performing arts."
+  - id: "massey-lighting-duties"
+    type: "extension_guidance"
+    reference: "[Massey Theatre, Professional Staff & Services, PDF pp. 1–2, Lighting operator and Stage Supervisor](https://www.masseytheatre.com/wp-content/uploads/2015/10/Professional_Staff-Services.pdf)"
+    used_for: "Contract role covers equipment setup, operation, strike, reset and damage reporting. Caller and lighting operator have distinct duties."
+  - id: "massey-technical-rates"
+    type: "extension_guidance"
+    reference: "[Eighth & Eight, Rental Rates & Staff Charges, PDF p. 4, Staff Charges](https://www.masseytheatre.com/wp-content/uploads/2025/04/MTS-Rental-Rates-2024-to-2026.pdf)"
+    used_for: "Contracting evidence for separately identifiable lighting personnel. Charge rates establish neither quantities nor energy."
+  - id: "lyceum-lighting-work"
+    type: "literature"
+    reference: "[Royal Lyceum, Behind Stage Door, setup and lighting-desk interview](https://lyceum.org.uk/news/behind-stage-door-meet-our-lighting-team)"
+    used_for: "Staff describe production lighting preparation, tests, cue-list execution and actual use of house and hired kit. An in-house production supports process mechanics."
+  - id: "adlib-stage-operations"
+    type: "literature"
+    reference: "[Adlib, John Barrowman UK Tour, Technical production overview and Glorious Lighting](https://www.adlib.co.uk/case-studies/john-barrowman-uk-tour)"
+    used_for: "Supplied technical service evidences rehearsal, live operation, backup and shared console use in a mixed tour. No standalone quantities or client acceptance reused."
+  - id: "ec-pef-allocation-2021"
+    type: "official_guidance"
+    reference: "[EC Recommendation (EU) 2021/2279, corrected Annex I §§3.2.1, 4.4.4 and 4.5, PDF pp. 32, 59 and 87](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230)"
+    used_for: "Functional unit, capital relevance and physically justified subdivision/allocation hierarchy adapted to lighting operation."
+  - id: "doe-metering-2010"
+    type: "official_guidance"
+    reference: "[U.S. DOE FEMP O&M Best Practices Guide, Ch. 8, §§8.3–8.4 and 8.8](https://www1.eere.energy.gov/femp/pdfs/OM_8.pdf)"
+    used_for: "Measurement and submeter hierarchy used to prevent double count, with actual technology and facility meter boundaries."
+  - id: "nist-si-energy"
+    type: "official_guidance"
+    reference: "[NIST SP 811, Appendix B.9, energy](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9)"
+    used_for: "kWh to MJ conversion."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5e3db34d9d31ca35dfead1c1ecabb41d8032c6d44bdd472b044fb0bed11cdbbc"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5605"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5605
+          line: 58
+          column: 1
+        end:
+          offset: 8172
+          line: 77
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified show at one venue with supplied approved design, cue specifications and stage-caller contact. Assigned lighting crew, fixture control, facility and power custody are recorded before the operator begins commissioned preparation. |\n| starting_condition_role | Operational service input and qualification condition. |\n| product_classification_scope | Execution of assigned lighting within CPC 96290 and performance-specific technical closure. |\n| recursive_input_rule | Link geographically and technologically matching electricity, equipment, actual transport and treatment upstream or downstream once when they serve this contract. |\n| upstream_dataset_requirement | Document what house equipment and power or supplier services cover before rebuilding attributable assets, transport and kWh. Require distinguishing site and technology of matched datasets. |\n| disclosure | Identify each inclusion/exclusion, equipment type, energy geography and period, supplier cut, temporary storage or return, allocation basis and unresolved ranges. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_prepare | From authorized preparation | Include job-specific pre-programming and equipment movement, rig preparation, patch and focus, device check and covered rehearsal. Take creative design and standing venue availability as supplied boundary conditions. | lyceum-lighting-work; adlib-stage-operations |\n| b_live | Execution and technical closure | Include operator-driven lighting, powered reserve and equipment kept available across intervals, actual technical retries and coordinated follow-spot operation when within scope, agreed strike and return/restoration. Include covered corrections until both verified actual handoff to the commissioner and documented acceptance. Count no cancelled or incomplete performance as output. | massey-lighting-duties; lyceum-lighting-work |\n| b_split | House loads or technical bundles | Include the demonstrably attributable share of house-supplied lighting equipment, power and additional actually affected facility power regardless of the payor. Keep general house lighting for building use, emergency lighting, ordinary HVAC, audio, media projection, independently provided stage calling, box office and audience travel out. Reject an indivisible combined data set for this reference flow. | massey-lighting-duties; adlib-stage-operations; doe-metering-2010; ec-pef-allocation-2021 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 73
+          text: "# Commissioned stage lighting operation for one live theatre performance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5605
+              line: 58
+              column: 1
+            end:
+              offset: 5626
+              line: 58
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_16004"
+      family: "allocation"
+      span:
+        start:
+          offset: 16004
+          line: 226
+          column: 1
+        end:
+          offset: 19020
+          line: 235
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | Shift, site, or technical bundle | Assign direct records to lighting by circuit, attributable equipment, crew activity and actual site/time. Use a matched bundle supplier inventory plus evidenced uncovered lighting components, or reconstruct the lighting with mutually exclusive and jointly complete physical components. Map each input, including any client-paid or venue-provided equipment, and count it once. Where neither route resolves lighting from other outputs, disclose the gap and do not claim a complete comparable service. | ec-pef-allocation-2021; adlib-stage-operations; massey-lighting-duties |\n| a_shared | Shared circuits, console or common preparation | Use lighting-only measured demand first. Subtract disjoint measured child circuits before partitioning a shared meter residual among all concurrent beneficiaries with demonstrably relevant physical drivers. Allocate common preparation/reset across the documented benefiting performances by measured intensity and duration or attributable technical work. Use equal per-show division only when comparable cue scope, assigned rig and duty records substantiate equal benefit. Show reconciliation of all purchasers and other service shares at each partition. | doe-metering-2010; adlib-stage-operations; ec-pef-allocation-2021 |\n| a_life | House, supplier and operator reusable assets | Use an all-user life ledger per asset, including users outside theatre lighting. Choose the causally appropriate service measure, such as load-weighted operating hours or verified reservation/use intervals where allocation of unavailable capacity is significant. Capture manufacture, applicable maintenance and end of life consistently. Include known elapsed use plus documented remaining useful life. Disclose model/basis, unallocated future fraction and sensitivity to uncertain retirement. At verified retirement cumulative fractions over all users and periods sum to 1. Use no substitute price or entire capital purchase charge. Reconcile changes and prevent double allocation between a venue, rental service or operator. | ec-pef-allocation-2021; lyceum-lighting-work |\n| a_wip | Retests, cancelled performances and incomplete contracts | Keep repeated testing or repaired execution in the actual assigned job. Carry opening and closing work in progress by job and phase to the final accepted or failed cohort exactly once. A cancellation produces zero functional output and preserves actual lighting preparation, strike and corrective burdens. Record isolated failed work separately. For a comparable recurring closed cohort include unresolved failed-job burdens attributable to that cohort in its numerator with supported causality, using its accepted performances as denominator. Use no coefficient from seasons with unrelated work and publish no per-show result for N = 0. | ec-pef-allocation-2021; massey-lighting-duties |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 73
+          text: "# Commissioned stage lighting operation for one live theatre performance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 16004
+              line: 226
+              column: 1
+            end:
+              offset: 16044
+              line: 226
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_28421"
+      family: "validation"
+      span:
+        start:
+          offset: 28421
+          line: 267
+          column: 1
+        end:
+          offset: 29536
+          line: 275
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | Before counting a reference item | Require a completed theatre performance, accepted lighting scope and documented actual handoff and contract return/reset. Exclude partial and cancelled work from the denominator but trace its physical burdens to the applicable final reconciliation. | massey-lighting-duties; unsd-stage-lighting |\n| v_energy | Each interval and location | Test that stage-lighting and general house power have disjoint components, parent/child totals reconcile and no supplier kWh is repeated. If subtraction yields a negative or unsupported residual, check boundaries, clocks and units before selecting a result. | doe-metering-2010; nist-si-energy |\n| v_use | Kit custody, haulage and failures | Check each counted asset and waste transfer once, equipment all-user life ledger closure, joint allocation mass/time balance and N. Preserve unmatched dataset coverage or unverified flows as explicit gaps for review. | ec-pef-allocation-2021; massey-lighting-duties; adlib-stage-operations |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 73
+          text: "# Commissioned stage lighting operation for one live theatre performance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 28421
+              line: 267
+              column: 1
+            end:
+              offset: 28443
+              line: 267
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_prepare"
+      identity_kind: "explicit"
+      unit_id: "normative_5605"
+      source_span:
+        start:
+          offset: 6837
+          line: 73
+          column: 1
+        end:
+          offset: 7146
+          line: 73
+          column: 310
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_live"
+      identity_kind: "explicit"
+      unit_id: "normative_5605"
+      source_span:
+        start:
+          offset: 7147
+          line: 74
+          column: 1
+        end:
+          offset: 7623
+          line: 74
+          column: 477
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_split"
+      identity_kind: "explicit"
+      unit_id: "normative_5605"
+      source_span:
+        start:
+          offset: 7624
+          line: 75
+          column: 1
+        end:
+          offset: 8170
+          line: 75
+          column: 547
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_subdivide"
+      identity_kind: "explicit"
+      unit_id: "normative_16004"
+      source_span:
+        start:
+          offset: 16117
+          line: 230
+          column: 1
+        end:
+          offset: 16741
+          line: 230
+          column: 625
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_16004"
+      source_span:
+        start:
+          offset: 16742
+          line: 231
+          column: 1
+        end:
+          offset: 17427
+          line: 231
+          column: 686
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_life"
+      identity_kind: "explicit"
+      unit_id: "normative_16004"
+      source_span:
+        start:
+          offset: 17428
+          line: 232
+          column: 1
+        end:
+          offset: 18260
+          line: 232
+          column: 833
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_wip"
+      identity_kind: "explicit"
+      unit_id: "normative_16004"
+      source_span:
+        start:
+          offset: 18261
+          line: 233
+          column: 1
+        end:
+          offset: 19018
+          line: 233
+          column: 758
+    - pointer: "/validation_rules/0"
+      rule_id: "v_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_28421"
+      source_span:
+        start:
+          offset: 28516
+          line: 271
+          column: 1
+        end:
+          offset: 28858
+          line: 271
+          column: 343
+    - pointer: "/validation_rules/1"
+      rule_id: "v_energy"
+      identity_kind: "explicit"
+      unit_id: "normative_28421"
+      source_span:
+        start:
+          offset: 28859
+          line: 272
+          column: 1
+        end:
+          offset: 29196
+          line: 272
+          column: 338
+    - pointer: "/validation_rules/2"
+      rule_id: "v_use"
+      identity_kind: "explicit"
+      unit_id: "normative_28421"
+      source_span:
+        start:
+          offset: 29197
+          line: 273
+          column: 1
+        end:
+          offset: 29534
+          line: 273
+          column: 338
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5605"
+      source_span:
+        start:
+          offset: 5605
+          line: 58
+          column: 1
+        end:
+          offset: 5626
+          line: 58
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5605"
+      source_span:
+        start:
+          offset: 5654
+          line: 62
+          column: 1
+        end:
+          offset: 6764
+          line: 69
+          column: 180
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_16004"
+      source_span:
+        start:
+          offset: 16004
+          line: 226
+          column: 1
+        end:
+          offset: 16044
+          line: 226
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_28421"
+      source_span:
+        start:
+          offset: 28421
+          line: 267
+          column: 1
+        end:
+          offset: 28443
+          line: 267
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5e3db34d9d31ca35dfead1c1ecabb41d8032c6d44bdd472b044fb0bed11cdbbc"
+  generated_content_sha256: "sha256:d6ac03243ba21f0e77e483390e85de7d668fc19b0098d3c08fc202a96ef542ed"

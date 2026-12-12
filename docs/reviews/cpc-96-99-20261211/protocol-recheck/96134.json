@@ -1,0 +1,214 @@
+{
+  "author_commit": "c3f30596be3d8e4cd5a275906f14c70e963de646",
+  "integration_commit": "a380e4e8c19d1e184ddb24d6e2e4edec598b1e7e",
+  "previous_review": "docs/reviews/cpc-96-99-20261211/follow-up/96134.json",
+  "machine": {
+    "schema_version": 1,
+    "kind": "pcr-machine-check",
+    "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/visual-effects-services",
+    "workspace": "current",
+    "files": {
+      "manifest.yaml": "d3f981c08b799a54457df7bfa416a86e60c3e6c39ce50180bb1a75cbc43f9224",
+      "pcr.en-US.md": "e0bde909090067a1d1324bc6ced434da836113c8fcc520c9fdacd68e657ceff1",
+      "pcr.zh-CN.md": "3b1e3585233b9446e7a35e2211b116ada4f2b4dd3731e53da6ee126977f7265a",
+      "structured.yaml": "35859b21e636235abad9f243a29adb70ff3f1bf739e38fba9078787bf6d9915d"
+    },
+    "options": {
+      "strict": true,
+      "verify_uuids": true,
+      "check_materials": true
+    },
+    "commit_sha": "c3f30596be3d8e4cd5a275906f14c70e963de646"
+  },
+  "independent_factual_review": {
+    "schema_version": 1,
+    "kind": "pcr-factual-review",
+    "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/visual-effects-services",
+    "workspace": "current",
+    "files": {
+      "manifest.yaml": "d3f981c08b799a54457df7bfa416a86e60c3e6c39ce50180bb1a75cbc43f9224",
+      "pcr.en-US.md": "e0bde909090067a1d1324bc6ced434da836113c8fcc520c9fdacd68e657ceff1",
+      "pcr.zh-CN.md": "3b1e3585233b9446e7a35e2211b116ada4f2b4dd3731e53da6ee126977f7265a",
+      "structured.yaml": "35859b21e636235abad9f243a29adb70ff3f1bf739e38fba9078787bf6d9915d"
+    },
+    "author_id": "/root/audio_protocols",
+    "reviewer_id": "/root/review_audio",
+    "conclusion": "pass",
+    "dimensions": [
+      {
+        "id": "F01",
+        "conclusion": "pass",
+        "finding": "保持一个已验收且收到的独立委托镜头为单位，镜头数量、帧覆盖与计算或电量的活动单位各自独立。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§3–4 count_completed, technical_extent; §8 matched_service_normalization, cp_shot_output",
+            "source_ref": "materials:a16923346a774a958262890c0ccc5e58a748142594ee2599bf9afca160f54155/write-node-resolution-and-format",
+            "locator": "Foundry Nuke User Guide, Output (Write) Nodes > Render dialog, 2026-12-10 saved original and retained lines 119–157",
+            "observation": "软件原件支持按写节点格式、分辨率和帧范围输出，计项目口径由 PCR 自定。包含端点的 1001–1120 为 120 帧；24 帧/s 时为 5 s。重跑其中 20 帧是 20 个另记工作事件，同一合格镜头仍为 1 件。共归属 9 kWh 的 3 个同质合格镜头为 3 kWh/件。"
+          }
+        ]
+      },
+      {
+        "id": "F02",
+        "conclusion": "pass",
+        "finding": "电量主体和子支路守恒，数字传输量与存储时段分开，实物固态盘及退役工作站各按净质量进入相应去向。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§6 retired_render_storage, retired_workstation; §8 cp_energy_support, cp_data, cp_assets, interval_energy, data_allocation",
+            "source_ref": "materials:b3c639da4c720ff7c9a38fec6547771ad0c4063da0062c42d97c7287f50ce590/end-user-and-networks",
+            "locator": "ITU-T L.1410 Nov. 2024 §7.3.3.9, PDF p.58, ICT services allocation",
+            "observation": "原文支持明确设备、网络和设施边界，算例为 PCR 规则测试。总表 10 kWh 被导入1、合成2、渲染质检3、共用辅助1、其他和损失3闭合；不能再加 10。传输 2×10^9 bytes 计 2 GB 一次，实际存 3 h 为 6 GB·h；存在真实重传可另记录一次实测重传。工作站 5 kg 若另行处置 SSD 0.2 kg，整机处置用 4.8 kg，同一库存和接收记录核对。"
+          }
+        ]
+      },
+      {
+        "id": "F03",
+        "conclusion": "pass",
+        "finding": "合成、渲染、输出与公共辅助按物理归属，寿命资产及取消、跨期作业按持久编号闭合。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §7 split_activity_and_power, rework_and_unfinished, asset_use_share; §8 lifetime_activity, cp_assets",
+            "source_ref": "materials:b3c639da4c720ff7c9a38fec6547771ad0c4063da0062c42d97c7287f50ce590/end-user-and-networks",
+            "locator": "ITU-T L.1410 Nov. 2024 §7.3.3.9, PDF pp.58–59; §7.1.5 PDF p.31",
+            "observation": "ITU 原文要求用寿命与实际使用/可证实的分配范围，未提供镜头用电量。归属 10 个同质小时/500 个寿命小时是资产的 0.02；和其他项目及剩余核对，带内置显卡、存储装置和供应商退役边界只计一次。取消和开期累积需要入账但未验收不计输出。"
+          }
+        ]
+      },
+      {
+        "id": "F04",
+        "conclusion": "pass",
+        "finding": "方法范围只涵盖在具已供应两层素材条件下的现场可控后期合成与本地渲染，重开作业追到同版接收与验收较晚点。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§1, 5 bounded_source_to_comp, approved_render_gate; §8 cp_shot_composite, cp_energy_composite, cp_shot_output",
+            "source_ref": "materials:3a8a2435d044c82cbc66011b81d0af350dd11102e78d7cca3de9c307715f759c/classification-523",
+            "locator": "UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF and printed p.523, 96134",
+            "observation": "原文 VFX 包括主摄影之后引入的视觉效果，并有较广的数字与光学服务。窄路线不包含原创 CG、独立抠像、多元素/深度、多用途机器外包渲染，以及出版。放行第1天、因反馈重开第2天、匹配版本验收第3天时，第2天实际合成和复渲分别计量并按工单与计量时段去重。"
+          }
+        ]
+      },
+      {
+        "id": "F05",
+        "conclusion": "pass",
+        "finding": "商业镜头履历、技术教学和软件说明支持各工序，个案和版本不被外推为合同覆盖、硬件配置或行业数值。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§1, 5 bounded_source_to_comp; §11 geremia-shot, lee-keying",
+            "source_ref": "materials:4706af50c3b8b59d575cb14cfa9d3e41551a92a30c1b474f6c81e3fe302dc4b3/no-time-to-die-shot-56",
+            "locator": "Andrea Geremia, Earlier breakdown, No Time To Die shot 56, Framestore, 2026-12-10 retained original, lines 869–878",
+            "observation": "镜头 56 记抠像、去溢色、绘景与实拍融合和窗帘伪影修复的实际工作；无接收合同、投入量与地理渲染证明。其案例不独立证明所建全路线。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md §§5, 11 lee-keying",
+            "source_ref": "materials:7749ed13bcd2c9a5c6904920d16088cdb6cb87975bb81661856b145f6b922ee7/shot-route-and-qc",
+            "locator": "Daniel J. Lee, Green Screen Keying, Objective through Finishing Touches, retained lines 1–33",
+            "observation": "原件的独立教学例支持前景提取、边缘与核心遮罩和选择性去溢色；有其它去瑕与重打光工作，按订单实际范围取舍，无能耗或通用值。"
+          }
+        ]
+      },
+      {
+        "id": "F06",
+        "conclusion": "pass",
+        "finding": "抠像、叠合和合规写帧有原版软件文档支持，各实物或数字服务选定流限定于其真实用途及供应边界。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§3, 5 bounded_source_to_comp and approved_render_gate; §6 artist_electricity, render_electricity, qc_handoff_electricity",
+            "source_ref": "materials:ce05ef3b5597923de164205ddbc03cafc24680521941b3821bc5e4838cbb6e38/screen-matte-edges",
+            "locator": "Foundry Nuke 17.0 Keylight reference, Screen Matte, retained lines 140–162",
+            "observation": "原件的屏幕遮罩、清理和前景修正控件支持实际 alpha 及边缘检查，不将软件默认值设作 PCR 要求。作业机也作本地渲染时只切分匹配时间或负荷，打开文件和质检功率与渲染、网络和门户能源对账。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md §§6, 8 cp_shot_ingest, cp_shot_output",
+            "source_ref": "materials:cfef56c3979630e47f3e8736297aeac3a268873bb0706af9d27ba748475f873d/node-and-file-path",
+            "locator": "Foundry Nuke 15.1v4 Getting Started > Key Concepts > Understanding the Workflow, retained lines 31–73",
+            "observation": "源原件显示 Read、节点合成与 Write 的可区分输入、输出链，底片托管记录不变成新拍摄。使用本地两层场景、合成服务、供应来源及退役处理的实际身份；未用清单类别或名称代替设备/供应身份核验。"
+          }
+        ]
+      },
+      {
+        "id": "F07",
+        "conclusion": "pass",
+        "finding": "逐条双语核对原未拆镜头、用电、数据与资产协议，返工、机台读数、样本节点及设备全寿命证据在分拆后连续。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.zh-CN.md §8 cp_shot_ingest, cp_shot_composite, cp_shot_output and four cp_energy_* compared to pcr.en-US.md",
+            "source_ref": "contract:96134-protocol-comparison",
+            "locator": "终稿双语 §8 对照原 cp_shot、cp_energy",
+            "observation": "两个源底板逐次签收与版本核对；逐次记录实际合成、弃作或放行后重开与重新渲染，直到同版本可用接收及书面验收较晚点或取消。渲染整段（含延伸帧），检查色彩、通道、格式和哈希，按匹配凭证才计 1。四个电力角色以校准、同步表计及实测作业状态覆盖相应时段，保留实际并发、待机、取消和重试；基准仅在同模式、经验证作业期下用于估算并有残余核对。"
+          },
+          {
+            "pcr_pointer": "pcr.zh-CN.md §8 cp_data, cp_assets compared to pcr.en-US.md",
+            "source_ref": "contract:96134-protocol-comparison",
+            "locator": "终稿双语 §8 对照原 cp_data、cp_assets",
+            "observation": "相同镜头、文件、端点和路径关联收发／暂存及供应商实际重试和副本；覆盖至关闭的实占量。设备同一持久编号、部件与物流接收凭证核对全寿命、用户、设施、维修和退役处理，未重置历史份额。"
+          }
+        ]
+      }
+    ]
+  },
+  "disposition": "pass",
+  "verification": {
+    "measurements": 93,
+    "skipped": 0,
+    "quantity_range_warnings": 11,
+    "two_syncs_identical": true,
+    "bilingual": true,
+    "controller_reran_strict_uuid_materials_and_review": true
+  },
+  "protocol_comparison": {
+    "original_commit": "2a819eebeddcb9b55cafc8cda8390978833ef147",
+    "previous_commit": "a1760b71fadc48c1569349aac8f5e43c686e3119",
+    "restored": [
+      {
+        "protocol_id": "cp_shot_ingest",
+        "process_id": "ingest",
+        "original_protocol": "cp_shot",
+        "en_line": 410,
+        "zh_line": 410
+      },
+      {
+        "protocol_id": "cp_shot_composite",
+        "process_id": "composite",
+        "original_protocol": "cp_shot",
+        "en_line": 411,
+        "zh_line": 411
+      },
+      {
+        "protocol_id": "cp_shot_output",
+        "process_id": "output",
+        "original_protocol": "cp_shot",
+        "en_line": 412,
+        "zh_line": 412
+      },
+      {
+        "protocol_id": "cp_energy_ingest",
+        "process_id": "ingest",
+        "original_protocol": "cp_energy",
+        "en_line": 413,
+        "zh_line": 413
+      },
+      {
+        "protocol_id": "cp_energy_composite",
+        "process_id": "composite",
+        "original_protocol": "cp_energy",
+        "en_line": 414,
+        "zh_line": 414
+      },
+      {
+        "protocol_id": "cp_energy_output",
+        "process_id": "output",
+        "original_protocol": "cp_energy",
+        "en_line": 415,
+        "zh_line": 415
+      },
+      {
+        "protocol_id": "cp_energy_support",
+        "process_id": "support",
+        "original_protocol": "cp_energy",
+        "en_line": 416,
+        "zh_line": 416
+      }
+    ],
+    "other_protocols_clarified": []
+  }
+}

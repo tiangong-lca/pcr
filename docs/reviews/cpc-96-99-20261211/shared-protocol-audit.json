@@ -1,0 +1,2825 @@
+{
+  "schema_version": 1,
+  "kind": "pcr-shared-collection-protocol-audit",
+  "baseline_commit": "2a819eebeddcb9b55cafc8cda8390978833ef147",
+  "reviewer_id": "/root/facts_author",
+  "scope_description": "在 53 篇 PCR 基线逐条核查结构化清单和采集协议。跨工序计数仅限协议申报工序在工序图中真实存在且该引用行位于另一工序。合成或无效申报工序由并行专项修复处理。保留决定只核对方法约束及所要求的物理/计量记录，不代表任一真实数据集已如此完成。",
+  "baseline_counts": {
+    "pcrs_scanned": 53,
+    "pcrs_with_real_owner_cross_references": 8,
+    "shared_protocols": 32,
+    "cross_process_references": 102,
+    "retained_protocols_after_semantic_audit": 31,
+    "protocols_requiring_split_at_baseline": 1
+  },
+  "audit_cases": [
+    {
+      "cpc": "96111",
+      "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/sound-recording-services-except-live-recording-services",
+      "baseline_hashes": {
+        "structured": "c67b4254a1cbe7842e58c89c47e44134681aae15c4931c7d1f4be910a1eea85a",
+        "en": "c4a3a69c2d372e02011a7b1ca557e558f40db1eb82c3815c02c2340aa2264661",
+        "zh": "fbbe6dc821165012c4ad452368f571a5cf491d03efe0352095d7febd36de8d97"
+      },
+      "protocols": [
+        {
+          "protocol_id": "cp_meter",
+          "declared_existing_process": "support_studio",
+          "referencing_processes": [
+            "handoff_takes",
+            "studio_prepare",
+            "support_studio",
+            "track_music"
+          ],
+          "inventory_references": [
+            {
+              "id": "prepare_electricity",
+              "process": "studio_prepare",
+              "protocol": "cp_meter",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "capture_electricity",
+              "process": "track_music",
+              "protocol": "cp_meter",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "handoff_electricity",
+              "process": "handoff_takes",
+              "protocol": "cp_meter",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "support_electricity",
+              "process": "support_studio",
+              "protocol": "cp_meter",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 3,
+          "calculation_rule_references": [
+            "electricity_pool"
+          ],
+          "record_type": "interval meter and operational records",
+          "collection_method": "Submeter production circuits first including auxiliary HVAC and lighting. Where an end-use meter is absent measure actual representative state power and log state runtimes. Reconcile the parent through closed billing periods and classify off-booking load.",
+          "disposition": "retain",
+          "physical_basis": "四个阶段公用电的同一场所表计层级与计费期间，工序分量对应同一 kWh 父总量。",
+          "deduplication_check": "以表号、端用回路和时段对账，父表先减去互斥直计子负荷，余量按实测功率×运行时数或可比受调面积时数分配，保存未闭合余量，再换算 MJ、除一次完成录音场次。"
+        },
+        {
+          "protocol_id": "cp_asset",
+          "declared_existing_process": "track_music",
+          "referencing_processes": [
+            "support_studio",
+            "track_music"
+          ],
+          "inventory_references": [
+            {
+              "id": "condenser_microphone",
+              "process": "track_music",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Condenser microphone",
+              "unit": "Number of items / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "digital_console",
+              "process": "track_music",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Digital mixing console",
+              "unit": "Number of items / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "recording_workstation",
+              "process": "track_music",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Digital audio workstation computer",
+              "unit": "Number of items / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "fiberglass_absorber",
+              "process": "support_studio",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Fiberglass acoustic absorber panel",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [
+            "asset_share"
+          ],
+          "record_type": "asset register and service logs",
+          "collection_method": "Match each item or installed quantity to its life-cycle inventory. Derive total productive use over supported lifetime including all beneficiaries. Use service history and bounded forecasts for active assets and reconcile against retirement when known.",
+          "disposition": "retain",
+          "physical_basis": "录音设备及隔音设施共用按资产身份和完整可用寿命追踪的方式；实物量仍分别以件和 kg 采集。",
+          "deduplication_check": "相同资产配置、同一物理寿命动因分子分母，已分配、剩余及未解份额和为一；保留替换、报废和场所分配记录，区分实际投入、份额和废质量，不将供应商已含部件抄列。"
+        }
+      ]
+    },
+    {
+      "cpc": "96121",
+      "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/motion-picture-videotape-and-television-programme-production-services",
+      "baseline_hashes": {
+        "structured": "793be670bbd5e9ec16cb74030b7b5ac6836b256932c3bd1e53a029cb32196f2a",
+        "en": "8738958c9b38e0cf385f43dfbfb6c6ae02a64521f4bfbce4ff51849e57b40280",
+        "zh": "b70fbae18f4e0a113b6d53ba62eb3321fb864c4af624131462fb726e2ab7597a"
+      },
+      "protocols": [
+        {
+          "protocol_id": "cp_energy",
+          "declared_existing_process": "film_location",
+          "referencing_processes": [
+            "deliver_video",
+            "film_location",
+            "finish_video",
+            "plan_video"
+          ],
+          "inventory_references": [
+            {
+              "id": "planning_power",
+              "process": "plan_video",
+              "protocol": "cp_energy",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "location_power",
+              "process": "film_location",
+              "protocol": "cp_energy",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "finishing_power",
+              "process": "finish_video",
+              "protocol": "cp_energy",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "delivery_power",
+              "process": "deliver_video",
+              "protocol": "cp_energy",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 3,
+          "calculation_rule_references": [
+            "partition_electricity"
+          ],
+          "record_type": "readings and meter hierarchy",
+          "collection_method": "Meter stage end uses where available. For unmetered devices record measured mode power and actual mode time. Reconcile grid, on-site generator and previously charged batteries with parent boundaries and source IDs.",
+          "disposition": "retain",
+          "physical_basis": "同一委托方案包含任务书、拍摄、后期与交付时段；电路、充电和自发电可独立计量或通过共同的表计树闭合。",
+          "deduplication_check": "用实际工序、表号、充电来源和时段识别非重叠活动，父表扣除直接子负荷后再分余量，内部充电和自发供电不再计作采购，最后归一到完整移交及正式验收中较晚事件确定的服务组。"
+        },
+        {
+          "protocol_id": "cp_asset",
+          "declared_existing_process": "film_location",
+          "referencing_processes": [
+            "film_location",
+            "finish_video"
+          ],
+          "inventory_references": [
+            {
+              "id": "camera_share",
+              "process": "film_location",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Digital cinema camera body",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "lens_share",
+              "process": "film_location",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Interchangeable cinema camera lens",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "led_fixture_share",
+              "process": "film_location",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "LED studio luminaire",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "production_laptop_share",
+              "process": "film_location",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Portable production computer",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "editing_workstation",
+              "process": "finish_video",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Video editing workstation computer",
+              "unit": "Count / item",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [
+            "asset_fraction"
+          ],
+          "record_type": "serial inventory, stage and lifetime logs",
+          "collection_method": "Join each camera, light, lens, computer or other asset to matching components. Track actual cross-stage usage and cumulative or forecast lifetime use across all tenants. Unverified assumptions must be identified and sensitized.",
+          "disposition": "retain",
+          "physical_basis": "可按同一序列号或同类车队配置归属实拍和后期资产的实物寿命使用；拍摄设备和后期工作站分别计。",
+          "deduplication_check": "先合并同一资产非重叠使用，核对多个阶段及其他客户的全寿命分母，已分配、余下及未解决份额和为一；维修或退役不同时计入含该环节的匹配资产清单和独立负荷。"
+        }
+      ]
+    },
+    {
+      "cpc": "96122",
+      "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/radio-programme-production-services",
+      "baseline_hashes": {
+        "structured": "d01e4c5592ac4206ef5128b3996a6f8d3b1d0cd80528093bec6d25e175e13d4f",
+        "en": "9161f2c8970f75111fecf2ac9e1c4aa2170b91c2246d1768e8940c172001b66f",
+        "zh": "994c681912247e23e307656018db115f16beb5727f91480df2afbf95227edcee"
+      },
+      "protocols": [
+        {
+          "protocol_id": "cp_power",
+          "declared_existing_process": "record_contributions",
+          "referencing_processes": [
+            "assemble_episode",
+            "develop_episode",
+            "handoff_episode",
+            "record_contributions"
+          ],
+          "inventory_references": [
+            {
+              "id": "research_electricity",
+              "process": "develop_episode",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "capture_electricity",
+              "process": "record_contributions",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "edit_electricity",
+              "process": "assemble_episode",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "handoff_electricity",
+              "process": "handoff_episode",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 3,
+          "calculation_rule_references": [
+            "attribute_power"
+          ],
+          "record_type": "interval energy and device-state ledgers",
+          "collection_method": "Measure studio/office/IT circuits and supporting services. Record field charger draw at its source. When submetering is infeasible use validated state power and time, then reconcile disjoint assignments and standby against parent meters.",
+          "disposition": "retain",
+          "physical_basis": "播客策划、采集、编辑及交付均用同一电表/设备工况规则，以各场地和时段区分。",
+          "deduplication_check": "工序时段对齐、分离子表和现场充电电源，按实测运行负荷分配扣除已直接归属后的父表余量，并核对待机与未归属负荷；用同一节目分母只归一一次。"
+        },
+        {
+          "protocol_id": "cp_asset",
+          "declared_existing_process": "record_contributions",
+          "referencing_processes": [
+            "assemble_episode",
+            "record_contributions"
+          ],
+          "inventory_references": [
+            {
+              "id": "field_microphone",
+              "process": "record_contributions",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Condenser microphone",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "portable_recorder",
+              "process": "record_contributions",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Portable digital audio recorder",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "studio_interface",
+              "process": "record_contributions",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "USB digital audio interface",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "audio_edit_workstation",
+              "process": "assemble_episode",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Digital audio workstation computer",
+              "unit": "Count / item",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [
+            "allocate_device_life"
+          ],
+          "record_type": "serial-level activity and retirement records",
+          "collection_method": "Link actual asset inventory, log allocation across all projects, and account for owned, hired or supplier-provided devices in one asset ledger. Reconcile retirement with asset or waste inventory.",
+          "disposition": "retain",
+          "physical_basis": "现场话筒、录音机、音频接口和后期工作站共用设备身份与实际使用寿命账。",
+          "deduplication_check": "按序列号或匹配配置分开建立同单位寿命动因和项目使用；同一资产归属、剩余和未解份额和为一，供应商设备和自有资产不重复。"
+        },
+        {
+          "protocol_id": "cp_supplier",
+          "declared_existing_process": "assemble_episode",
+          "referencing_processes": [
+            "assemble_episode",
+            "record_contributions"
+          ],
+          "inventory_references": [
+            {
+              "id": "outsourced_radio_capture",
+              "process": "record_contributions",
+              "protocol": "cp_supplier",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Contracted spoken-word studio recording session service",
+              "unit": "Service time / h",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "archive_audio_excerpt",
+              "process": "assemble_episode",
+              "protocol": "cp_supplier",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Licensed archival radio interview excerpt",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "commissioned_transcription",
+              "process": "assemble_episode",
+              "protocol": "cp_supplier",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Purchased audio transcription service",
+              "unit": "Service time / h",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [],
+          "record_type": "contract, source inventory and attribution record",
+          "collection_method": "Verify supply and original content provenance. Link either the compatible supplier inventory or its demonstrated activity inputs. Match time and boundary to producer-specific work and record documented unresolved component shares.",
+          "disposition": "retain",
+          "physical_basis": "采购的现场采集、外部档案片段及转录分别以其供应商工单或素材版本确认，同一归属账均需要确认技术范围和提供者。",
+          "deduplication_check": "按工单/片段 ID、实际小时或实物份额分别入账，工时和素材件数不直接相加；仅连接匹配的供应商清单或其活动，排除本方活动中已覆盖的设备和用能。"
+        },
+        {
+          "protocol_id": "cp_material",
+          "declared_existing_process": "develop_episode",
+          "referencing_processes": [
+            "assemble_episode",
+            "develop_episode"
+          ],
+          "inventory_references": [
+            {
+              "id": "research_print_paper",
+              "process": "develop_episode",
+              "protocol": "cp_material",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Uncoated office copy paper",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "discarded_scripts",
+              "process": "assemble_episode",
+              "protocol": "cp_material",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Office copy paper waste",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [],
+          "record_type": "stock and treatment records",
+          "collection_method": "Match actual ordered/issued paper and other materials to episode or physical driver. Weigh or use confirmed grade mass and reconcile actual site stock, suppliers and treatment.",
+          "disposition": "retain",
+          "physical_basis": "纸张采购与后期丢弃脚本可以在同一项目纸料发放、余量和废弃台账按批次闭合。",
+          "deduplication_check": "按纸级、项目、实际领用及处置时间匹配；扣期初期末存货和退回，记录未重叠的用于研究及废物交换，不将废物作为第二次新增投入。"
+        }
+      ]
+    },
+    {
+      "cpc": "96123",
+      "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/motion-picture-videotape-television-and-radio-programme-originals",
+      "baseline_hashes": {
+        "structured": "350e8bd004140aef2facb2df517e179b9d6ce2644fdf29f80605355056761e00",
+        "en": "37348d179c0f357dbdb67e64571d2282643878c2d306b09eddc257c3d3b629e6",
+        "zh": "35863ae901a61c1f875c1faeb41b435a605f57c793952cd938e990d3508be401"
+      },
+      "protocols": [
+        {
+          "protocol_id": "cp_energy",
+          "declared_existing_process": "acquire_documentary",
+          "referencing_processes": [
+            "acquire_documentary",
+            "develop_original",
+            "finish_original",
+            "secure_original"
+          ],
+          "inventory_references": [
+            {
+              "id": "development_power",
+              "process": "develop_original",
+              "protocol": "cp_energy",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "capture_power",
+              "process": "acquire_documentary",
+              "protocol": "cp_energy",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "finishing_power",
+              "process": "finish_original",
+              "protocol": "cp_energy",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "custody_power",
+              "process": "secure_original",
+              "protocol": "cp_energy",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Alternating current",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 3,
+          "calculation_rule_references": [
+            "stage_electricity"
+          ],
+          "record_type": "site, interval and device ledgers",
+          "collection_method": "Map office, shoot, remote unit, suite and initial storage/transfer electricity. Measure circuits and use measured state power multiplied by actual time when necessary. Reconcile grid, local batteries and generators, assigning primary supply once.",
+          "disposition": "retain",
+          "physical_basis": "前期、实拍、后期和初始托管均有按工序、场址、时段及电源划分的同类电量记录。",
+          "deduplication_check": "实计子负荷与共享余量按兼容表层闭合，分配使用活动和受调空间时间，标明直购电、发电、充电来源。自产电和后续电池放电不得当作新增采购。"
+        },
+        {
+          "protocol_id": "cp_site",
+          "declared_existing_process": "acquire_documentary",
+          "referencing_processes": [
+            "acquire_documentary",
+            "finish_original"
+          ],
+          "inventory_references": [
+            {
+              "id": "generator_diesel",
+              "process": "acquire_documentary",
+              "protocol": "cp_site",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Petroleum diesel",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "generator_fossil_co2",
+              "process": "acquire_documentary",
+              "protocol": "cp_site",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Fossil carbon dioxide to air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "retired_solid_state_drive",
+              "process": "finish_original",
+              "protocol": "cp_site",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Discarded external solid-state drive",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [
+            "stage_electricity",
+            "physical_asset_life"
+          ],
+          "record_type": "site material, operating and treatment records",
+          "collection_method": "Measure stock/use and record actual physical treatment or return. Reconcile fuel by equipment, documented carbon content or direct emission detection and allocation. Verify actual disposition of retired equipment in asset/treatment boundaries.",
+          "disposition": "split_required_at_baseline",
+          "physical_basis": "拍摄机组柴油与化石 CO₂ 共享实际设备、燃料与碳余额；后期固态盘退役质量只与该设备序列号、称量及废物转移凭证对应。共同 kg 单位不形成共同收集或分摊理由。",
+          "deduplication_check": "保留同一机组燃料实耗与经验证的设备碳因子/直接测量，给后期实测退役固态盘单设实际工序协议；资产寿命和废物处置通过退役事件 ID 关联合并范围，禁止将已含处置的清单和新链接叠加。"
+        },
+        {
+          "protocol_id": "cp_asset",
+          "declared_existing_process": "acquire_documentary",
+          "referencing_processes": [
+            "acquire_documentary",
+            "finish_original"
+          ],
+          "inventory_references": [
+            {
+              "id": "documentary_camera",
+              "process": "acquire_documentary",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Digital cinema camera body",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "field_sound_recorder",
+              "process": "acquire_documentary",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Portable digital audio recorder",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "remote_interview_display",
+              "process": "acquire_documentary",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Tablet computer",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "portable_led_share",
+              "process": "acquire_documentary",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "LED video luminaire",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "edit_workstation_share",
+              "process": "finish_original",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Digital video editing workstation computer",
+              "unit": "Count / item",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "finishing_solid_state_drive",
+              "process": "finish_original",
+              "protocol": "cp_asset",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "External solid-state drive",
+              "unit": "Count / item",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 2,
+          "calculation_rule_references": [
+            "physical_asset_life"
+          ],
+          "record_type": "serial and facility inventory",
+          "collection_method": "Match component inventories and retained items. Trace both remote sides and all local devices that serve the same title. Reconcile shared use across other titles and usable lifetimes, and test sensitive forecast assumptions.",
+          "disposition": "retain",
+          "physical_basis": "同一资产实物身份和基于项目使用的寿命台账能追踪各类采集和剪辑设备；专用介质的保有资产以独立身份记录。",
+          "deduplication_check": "用同一配置、全用户且同单位的寿命分母分配实际使用，已分配、剩余和未确认份额和为一；固态盘实际报废另以唯一事件联系处置记录，保留专用介质只记一次。"
+        },
+        {
+          "protocol_id": "cp_supplier",
+          "declared_existing_process": "finish_original",
+          "referencing_processes": [
+            "develop_original",
+            "finish_original"
+          ],
+          "inventory_references": [
+            {
+              "id": "source_diary_footage",
+              "process": "develop_original",
+              "protocol": "cp_supplier",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Existing identified digital video diary clip",
+              "unit": "Count / item",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "licensed_archive_clip",
+              "process": "finish_original",
+              "protocol": "cp_supplier",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Licensed archival moving-image excerpt",
+              "unit": "Count / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "contract_colour_grade",
+              "process": "finish_original",
+              "protocol": "cp_supplier",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Contract audiovisual colour grading service",
+              "unit": "Service time / h",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [
+            "physical_asset_life",
+            "travel_and_custody"
+          ],
+          "record_type": "work orders and source ledger",
+          "collection_method": "Verify which acquisition or finishing operations actually contributed. Match compatible service and source inventories. Assign independently evidenced shares without copying embedded fuel, people movement or equipment.",
+          "disposition": "retain",
+          "physical_basis": "独立来源日记画面、档案片及外部调色能用同一种来源资产/工作包身份与范围证据对账；内容份额和服务时间各自计量。",
+          "deduplication_check": "按演员或提供者、工作包/片段及范围反查采集或后期真实承担的活动，不重复关联供应方设备、行程、燃料和制作者已算负荷。"
+        }
+      ]
+    },
+    {
+      "cpc": "97110",
+      "pcr_path": "library/pcrs/community-social-and-personal-services/other-services/coin-operated-laundry-services",
+      "baseline_hashes": {
+        "structured": "0d9d5930db51aa2ae39268e218a73020163cd3f5db8fee767918f4a071c6c5fb",
+        "en": "91cbbccea17a587cb180855a7992d35e38c86ea7ce9f8c846e082ca25beaaf50",
+        "zh": "e24740623bbd49731d76eae7b0779518627e333dcf5474ddb39243d4e5831fcc"
+      },
+      "protocols": [
+        {
+          "protocol_id": "cp_load",
+          "declared_existing_process": "site",
+          "referencing_processes": [
+            "dry",
+            "site",
+            "wash"
+          ],
+          "inventory_references": [
+            {
+              "id": "wash_textiles_in",
+              "process": "wash",
+              "protocol": "cp_load",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Dry-as-received customer laundry",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_damp_textiles",
+              "process": "wash",
+              "protocol": "cp_load",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Spin-extracted household laundry",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dry_textiles_in",
+              "process": "dry",
+              "protocol": "cp_load",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Spin-extracted household laundry",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dry_finished_textiles",
+              "process": "dry",
+              "protocol": "cp_load",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Tumble-dried household laundry",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dry_water_air",
+              "process": "dry",
+              "protocol": "cp_load",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Water vapour to air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "completed_laundry_service",
+              "process": "site",
+              "protocol": "cp_load",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Completed coin-operated household laundry service",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 5,
+          "calculation_rule_references": [
+            "service_normalization",
+            "water_reconciliation"
+          ],
+          "record_type": "scale and cycle log",
+          "collection_method": "Weigh and trace same load or weighed components, validate actual completion and route endpoint with observation and machine logs; use a documented stratified observation expansion if full coverage is impracticable. Sum accepted unique net dry-as-received intake kg by route; divide matching attributable exchanges by those kg per reference flow.",
+          "disposition": "retain",
+          "physical_basis": "自助洗涤和干燥链使用同一匿名衣物负载标识及同一台秤基准，服务单位使用匹配完成路线的干态接收质量。",
+          "deduplication_check": "湿态洗涤出流和干燥入流用负载 ID 匹配而不增加质量分母；干衣出口及水汽仅用于经过非水质变修正的分段平衡。只对完成且唯一的干态接收质量归一一次。"
+        },
+        {
+          "protocol_id": "cp_water",
+          "declared_existing_process": "wash",
+          "referencing_processes": [
+            "site",
+            "wash"
+          ],
+          "inventory_references": [
+            {
+              "id": "wash_water",
+              "process": "wash",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied potable tap water",
+              "unit": "Volume / L",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "site_clean_water",
+              "process": "site",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied potable tap water",
+              "unit": "Volume / L",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [
+            "water_reconciliation"
+          ],
+          "record_type": "meter readings",
+          "collection_method": "Use branch submeters or logged fills calibrated against a meter, validate temporal/load coverage, reconcile to the utility meter. Sum attributable fresh water per reference flow with no addition of internal reuse.",
+          "disposition": "retain",
+          "physical_basis": "洗衣机新水支路及场所清洁新水支路可用共同进水总表和独立用途表闭合。",
+          "deduplication_check": "按相应场所、支路、时段和用途计入实际新进水，扣除已直接分派的支路后分剩余水；洗涤回用水不作为新增水源。"
+        },
+        {
+          "protocol_id": "cp_power",
+          "declared_existing_process": "site",
+          "referencing_processes": [
+            "drain",
+            "dry",
+            "site",
+            "wash"
+          ],
+          "inventory_references": [
+            {
+              "id": "wash_electricity",
+              "process": "wash",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_heater_electricity",
+              "process": "wash",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_heater_gas",
+              "process": "wash",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Piped natural gas",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dry_electricity",
+              "process": "dry",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dry_gas",
+              "process": "dry",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Piped natural gas",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "drain_electricity",
+              "process": "drain",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "site_electricity",
+              "process": "site",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 6,
+          "calculation_rule_references": [
+            "gas_exhaust"
+          ],
+          "record_type": "submeter, supplier invoice and equipment log",
+          "collection_method": "Capture time-resolved submeter or demonstrated duty/heat profile, check against whole-site bill, retain partition and conversions. Divide attributable energy converted to MJ by the accepted mass in the same route per reference flow.",
+          "disposition": "retain",
+          "physical_basis": "电力和燃气按设备、燃料、回路及运行期分开记录，统一对账到同一服务适用的场地计费或站点总量。",
+          "deduplication_check": "洗衣加热、干燥、污水和场地支撑按实际计量或验证活动因子区分；只在折算 MJ 后归一，下级表不重复，燃气上游与实地燃烧只选一套覆盖。"
+        },
+        {
+          "protocol_id": "cp_drain",
+          "declared_existing_process": "drain",
+          "referencing_processes": [
+            "drain",
+            "site",
+            "wash"
+          ],
+          "inventory_references": [
+            {
+              "id": "wash_reuse_in",
+              "process": "wash",
+              "protocol": "cp_drain",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Recovered laundry rinse water",
+              "unit": "Volume / L",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_effluent",
+              "process": "wash",
+              "protocol": "cp_drain",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Raw household-laundry wastewater",
+              "unit": "Volume / L",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "drain_effluent_in",
+              "process": "drain",
+              "protocol": "cp_drain",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "waste",
+              "name": "Raw household-laundry wastewater",
+              "unit": "Volume / L",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "drain_reuse_out",
+              "process": "drain",
+              "protocol": "cp_drain",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Recovered laundry rinse water",
+              "unit": "Volume / L",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "drain_sewer",
+              "process": "drain",
+              "protocol": "cp_drain",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Household-laundry wastewater to sanitary sewer",
+              "unit": "Volume / L",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "site_clean_effluent",
+              "process": "site",
+              "protocol": "cp_drain",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Equipment cleaning wastewater to sanitary sewer",
+              "unit": "Volume / L",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 3,
+          "calculation_rule_references": [
+            "water_reconciliation",
+            "sewer_analyte_load"
+          ],
+          "record_type": "flow meter, sample and receiving record",
+          "collection_method": "Measure raw drain and all actual branches; sample a representative full cycle or flow-weighted interval at the sewer handoff after relevant pretreatment; verify sewer topology and receiving treatment link. Sum sewer-bound L and masses of individual analytes per reference flow; compare branch balances and cancel internal return.",
+          "disposition": "retain",
+          "physical_basis": "洗衣机及排水环线共享实际管路图及时间匹配的支路流量、水样和接收记录，保持源出流、内回用和最终出水身份。",
+          "deduplication_check": "逐段平衡进水、回用、清洗排水、外排、蒸发及库存，站场总边界内回用取消。另用匹配接收点流量×浓度算实际物质负荷，进站、回用、排出不重复。"
+        },
+        {
+          "protocol_id": "cp_air",
+          "declared_existing_process": "dry",
+          "referencing_processes": [
+            "dry",
+            "wash"
+          ],
+          "inventory_references": [
+            {
+              "id": "wash_gas_co2",
+              "process": "wash",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Fossil carbon dioxide to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_gas_ch4",
+              "process": "wash",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Methane to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_gas_n2o",
+              "process": "wash",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Nitrous oxide to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_gas_nox",
+              "process": "wash",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Nitrogen oxides as nitrogen dioxide equivalents to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_gas_co",
+              "process": "wash",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Carbon monoxide to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_gas_so2",
+              "process": "wash",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Sulfur dioxide to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "wash_gas_pm25",
+              "process": "wash",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Fine combustion particulate matter below 2.5 micrometres to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dry_polyester_air",
+              "process": "dry",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Polyester microfibres to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "dry_gas_co2",
+              "process": "dry",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Fossil carbon dioxide to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "dry_gas_ch4",
+              "process": "dry",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Methane to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "dry_gas_n2o",
+              "process": "dry",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Nitrous oxide to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "dry_gas_nox",
+              "process": "dry",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Nitrogen oxides as nitrogen dioxide equivalents to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "dry_gas_co",
+              "process": "dry",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Carbon monoxide to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "dry_gas_so2",
+              "process": "dry",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Sulfur dioxide to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "dry_gas_pm25",
+              "process": "dry",
+              "protocol": "cp_air",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Fine combustion particulate matter below 2.5 micrometres to outdoor air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 7,
+          "calculation_rule_references": [
+            "gas_exhaust"
+          ],
+          "record_type": "exhaust observations, tests and documented factors",
+          "collection_method": "Sample exhaust or use verified representative device evidence. Align factor to actual metered fuel, burner, operating state, control and heating-value basis where direct sampling is unavailable. Sum attributable named environmental releases separately by species and normalize per reference flow.",
+          "disposition": "retain",
+          "physical_basis": "洗涤热源和干燥端的排气可共用同种“设备—排口—时段—物种”数据协议，纤维、燃烧物种和不同设备仍分别辨识及测定。",
+          "deduplication_check": "每路排口按样本时段匹配流量和物种，或以范围符合的实际对应设备燃料因子代替；燃烧因子不用于聚酯纤维，共用烟道实测和单设备估算不能重复。"
+        },
+        {
+          "protocol_id": "cp_waste",
+          "declared_existing_process": "drain",
+          "referencing_processes": [
+            "drain",
+            "dry",
+            "site"
+          ],
+          "inventory_references": [
+            {
+              "id": "dry_lint",
+              "process": "dry",
+              "protocol": "cp_waste",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Dryer-filter textile lint",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "drain_screenings",
+              "process": "drain",
+              "protocol": "cp_waste",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Laundry wastewater screen solids",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "detergent_hdpe_pack",
+              "process": "site",
+              "protocol": "cp_waste",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Discarded high-density polyethylene detergent bottle",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 2,
+          "calculation_rule_references": [
+            "water_reconciliation"
+          ],
+          "record_type": "weighing and haul record",
+          "collection_method": "Weigh each cleanout or stream, reconcile to separately identified offsite acceptance and disposal records, with volume/mass conversion only if measured or documented. Sum each separately attributed residual and normalize per reference flow.",
+          "disposition": "retain",
+          "physical_basis": "干燥棉绒、排水筛余和场所包装的实物荷载都可在各独立材质批次用称重及去向单据采集。",
+          "deduplication_check": "以物料批次、称重状态、处置单和转移日期按材质守恒，验算记录的产生量、留存量与实际转运，禁止把各流统一成通用废物或重复计同一运输/处理批。"
+        }
+      ]
+    },
+    {
+      "cpc": "97120",
+      "pcr_path": "library/pcrs/community-social-and-personal-services/other-services/dry-cleaning-services-including-fur-product-cleaning-services",
+      "baseline_hashes": {
+        "structured": "3522fc596b1d97bbbd48f5819c8243eeec0af1f1b9acccfd1f88b2ba264d6551",
+        "en": "2ecca693847ed285b0b4d67c91454444c3fbaaa58400823a539102efbcd859b3",
+        "zh": "461a442aea1153d7d0d16181a53e1b6b3dedb9f90281eca20c29808391e654fa"
+      },
+      "protocols": [
+        {
+          "protocol_id": "cp_orders",
+          "declared_existing_process": "finish",
+          "referencing_processes": [
+            "cycle",
+            "finish",
+            "receive"
+          ],
+          "inventory_references": [
+            {
+              "id": "incoming_apparel",
+              "process": "receive",
+              "protocol": "cp_orders",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Dry-as-received customer fabric apparel",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "sorted_apparel_out",
+              "process": "receive",
+              "protocol": "cp_orders",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Apparel cleared for PCE cleaning",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "sorted_apparel_in",
+              "process": "cycle",
+              "protocol": "cp_orders",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Apparel cleared for PCE cleaning",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dry_cleaned_apparel_out",
+              "process": "cycle",
+              "protocol": "cp_orders",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "PCE-cleaned apparel from the drum",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dry_cleaned_apparel_in",
+              "process": "finish",
+              "protocol": "cp_orders",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "PCE-cleaned apparel from the drum",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "accepted_apparel_service",
+              "process": "finish",
+              "protocol": "cp_orders",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Completed closed-loop perchloroethylene apparel dry-cleaning service",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 4,
+          "calculation_rule_references": [
+            "normalize_service",
+            "site_pce_balance",
+            "net_air_release",
+            "lifetime_attribution"
+          ],
+          "record_type": "calibrated mass, order and controlled sampling",
+          "collection_method": "Weigh and link actual garment or identifiable weighed subcohort. Assess accepted outcome from the order and condition inspection. Sample solvent carry-in and release when material using a validated method and strata that represent fibre and finish/hold state. Reconcile pending inventory and retain exposure/equipment diagnostics separately. Aggregate each matching garment's dry intake mass once and normalize attributable resources and product attributes to this total.",
+          "disposition": "retain",
+          "physical_basis": "接收、静态分拣、清洗和最终移交可以同一衣物标识、相容干态质量基准追踪；中间产品是同一件衣物。",
+          "deduplication_check": "对开口期、返工、批次切分和成功归还状态作单件追溯；内部移交成对匹配，分母是同组验收归还衣物的一次性净干接收 kg。"
+        },
+        {
+          "protocol_id": "cp_solvent",
+          "declared_existing_process": "reclaim",
+          "referencing_processes": [
+            "cycle",
+            "receive",
+            "reclaim"
+          ],
+          "inventory_references": [
+            {
+              "id": "spot_pce",
+              "process": "receive",
+              "protocol": "cp_solvent",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Tetrachloroethylene spot-cleaning solvent",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "recirculated_pce_in",
+              "process": "cycle",
+              "protocol": "cp_solvent",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Recovered tetrachloroethylene",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "pce_makeup_in",
+              "process": "cycle",
+              "protocol": "cp_solvent",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Dry-cleaning grade tetrachloroethylene",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "extracted_pce_out",
+              "process": "cycle",
+              "protocol": "cp_solvent",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Extracted PCE cleaning liquor",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "dryer_condensate_out",
+              "process": "cycle",
+              "protocol": "cp_solvent",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "PCE-bearing dryer-recovery condensate",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "extracted_pce_in",
+              "process": "reclaim",
+              "protocol": "cp_solvent",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Extracted PCE cleaning liquor",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "dryer_condensate_in",
+              "process": "reclaim",
+              "protocol": "cp_solvent",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "PCE-bearing dryer-recovery condensate",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "reclaim_pce_out",
+              "process": "reclaim",
+              "protocol": "cp_solvent",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Recovered tetrachloroethylene",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 5,
+          "calculation_rule_references": [
+            "site_pce_balance",
+            "pce_waste_contents",
+            "lifetime_attribution"
+          ],
+          "record_type": "supplier receipt, inventory and liquid-phase readings",
+          "collection_method": "Weigh liquid or combine calibrated metering/gauges with supplier density and actual phase composition. Use matching opening and closing physical boundaries for free liquid, media and retained solvent stocks. Reconcile fresh receipts against stock and actual treatment/cohort allocation, and cancel matched internal transfers. Normalize measured PCE on the scoped service denominator.",
+          "disposition": "retain",
+          "physical_basis": "点渍、主机循环、干燥冷凝和回收共享 PCE 批次库存及液相量测，实用等级、相态、纯度与温度均保证可核对。",
+          "deduplication_check": "实际新溶剂、罐内回流、热回收流分别匹配批次/设备和供应时点；全场余额只计外部收支，内循环相消，差额保持未解并不直接视作排放。"
+        },
+        {
+          "protocol_id": "cp_supplies",
+          "declared_existing_process": "receive",
+          "referencing_processes": [
+            "cycle",
+            "finish",
+            "receive",
+            "reclaim"
+          ],
+          "inventory_references": [
+            {
+              "id": "spot_water",
+              "process": "receive",
+              "protocol": "cp_supplies",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied tap water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "spot_aqueous_formulation",
+              "process": "receive",
+              "protocol": "cp_supplies",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Aqueous textile spot-remover formulation",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "cycle_charge_water",
+              "process": "cycle",
+              "protocol": "cp_supplies",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied tap water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "cycle_detergent",
+              "process": "cycle",
+              "protocol": "cp_supplies",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "PCE-compatible dry-cleaning detergent formulation",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "adsorber_carbon",
+              "process": "reclaim",
+              "protocol": "cp_supplies",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Activated carbon",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "filter_cartridge_input",
+              "process": "reclaim",
+              "protocol": "cp_supplies",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Dry-cleaning solvent filter cartridge",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "garment_bag",
+              "process": "finish",
+              "protocol": "cp_supplies",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Low-density polyethylene garment bag",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "handover_hanger",
+              "process": "finish",
+              "protocol": "cp_supplies",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Steel wire clothes hanger",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 6,
+          "calculation_rule_references": [
+            "site_pce_balance"
+          ],
+          "record_type": "supply record, dosage or material inspection",
+          "collection_method": "Measure or reconcile actual purchases and consumption against stock and distribution. Match applicable ingredient fractions to the actual batch and avoid counting the complete formulation plus each upstream constituent. Reconcile return and waste logs. Use only scoped route supplies and normalize on matching accepted mass.",
+          "disposition": "retain",
+          "physical_basis": "点渍配方、机内辅剂、回收耗材与交付包材可共用领用、净重和库存记录做同组归属，分别保持商品和成分身份。",
+          "deduplication_check": "归还、补货、湿量换算及滤材更换按 ID/批次对账。只在真实成分和净量已验证时取 PCE 量，不将补货和同批实耗或捕集滤材重复计。"
+        },
+        {
+          "protocol_id": "cp_utility",
+          "declared_existing_process": "support",
+          "referencing_processes": [
+            "cycle",
+            "finish",
+            "reclaim",
+            "support"
+          ],
+          "inventory_references": [
+            {
+              "id": "cycle_electricity",
+              "process": "cycle",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "cycle_steam",
+              "process": "cycle",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Purchased process steam",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "reclaim_power",
+              "process": "reclaim",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "reclaim_steam",
+              "process": "reclaim",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Purchased process steam",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "press_power",
+              "process": "finish",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "press_steam",
+              "process": "finish",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Purchased finishing steam",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "facility_power",
+              "process": "support",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "plant_makeup_water",
+              "process": "support",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied tap water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "steam_generator_power",
+              "process": "support",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "steam_generator_gas",
+              "process": "support",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Piped natural gas",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "cooling_blowdown",
+              "process": "support",
+              "protocol": "cp_utility",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Non-contact cooling water blowdown to sewer",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 6,
+          "calculation_rule_references": [
+            "net_air_release",
+            "lifetime_attribution"
+          ],
+          "record_type": "submeter, runtime, supplier statement",
+          "collection_method": "Map actual process, stage and recovery equipment to submeters or validated estimates. Reconcile purchased totals after allocating standby; measure actual utility consumption and discharge by route. Keep external steam separate from onsite generation. Normalize measured physical attribution on matching accepted mass.",
+          "disposition": "retain",
+          "physical_basis": "循环、回收、熨压与公用设施共用分表、运行和公用供应证据，蒸汽、水、电、燃气保有各自计量基准。",
+          "deduplication_check": "用支路、时段和独立待机归属核对购入总量；锅炉供汽只作为内部关系，外购蒸汽和自制蒸汽的现场燃气/电边界一致时不得重列，余量不隐去。"
+        },
+        {
+          "protocol_id": "cp_residue",
+          "declared_existing_process": "reclaim",
+          "referencing_processes": [
+            "receive",
+            "reclaim",
+            "support"
+          ],
+          "inventory_references": [
+            {
+              "id": "spot_pce_rinse",
+              "process": "receive",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "PCE-bearing spotting rinse liquid",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "pce_separator_water",
+              "process": "reclaim",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "PCE-bearing separator contact water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "pce_still_residue",
+              "process": "reclaim",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "PCE-bearing distillation still bottoms",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "pce_filter_cake",
+              "process": "reclaim",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "PCE-bearing solvent filter cake",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "pce_spent_filter",
+              "process": "reclaim",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Spent PCE-bearing filter cartridge",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "pce_spent_carbon",
+              "process": "reclaim",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Spent PCE-bearing activated carbon",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "pce_contaminated_lint",
+              "process": "reclaim",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "PCE-bearing garment lint",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "pce_spent_solvent",
+              "process": "reclaim",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Spent liquid tetrachloroethylene cleaning solvent",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "pce_to_soil",
+              "process": "support",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Tetrachloroethylene to soil",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "pce_to_groundwater",
+              "process": "support",
+              "protocol": "cp_residue",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Tetrachloroethylene to groundwater",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 3,
+          "calculation_rule_references": [
+            "site_pce_balance",
+            "pce_waste_contents"
+          ],
+          "record_type": "weighing and assay, receiver and incident record",
+          "collection_method": "Individually characterize collected wastes and treatment/transport destinations, reconcile accumulation to shipping without counting the same lot twice. Separate captured spills from environmental releases. Use matched PCE concentration and waste mass. Normalize attributable stream and species quantities on matching garment accepted mass.",
+          "disposition": "retain",
+          "physical_basis": "含 PCE 残留物和事故实际释放共同进入按去向及化学身份分项的 PCE 现场余额；固液留存、实际土壤/地下水路径用不同实证。",
+          "deduplication_check": "净湿质量×匹配含量或 L×mg/L 给出组分量，同批废物留存及外运不能相加；接收区室须有事件/路径实证，捕集废物或未闭合差额不代替排放，处理不重计。"
+        }
+      ]
+    },
+    {
+      "cpc": "97140",
+      "pcr_path": "library/pcrs/community-social-and-personal-services/other-services/pressing-services",
+      "baseline_hashes": {
+        "structured": "7da058542d4e310db8f4720da31ca52529a03df139a2e751639556eedd7d7ded",
+        "en": "8d8b5688f25d262dfc332906174c12a25ca7a4a4bf56a4a07c0407c5300d77a0",
+        "zh": "9a1ac52ba0722f4da3207697f949faa78e9918c71f268f28521b3f6ce33b55aa"
+      },
+      "protocols": [
+        {
+          "protocol_id": "cp_items",
+          "declared_existing_process": "handover",
+          "referencing_processes": [
+            "handover",
+            "press",
+            "receive"
+          ],
+          "inventory_references": [
+            {
+              "id": "customer_trousers",
+              "process": "receive",
+              "protocol": "cp_items",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Customer-owned clean dry woven trousers",
+              "unit": "Number of items / item",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "cleared_trousers_out",
+              "process": "receive",
+              "protocol": "cp_items",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Woven trousers cleared for steam pressing",
+              "unit": "Number of items / item",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "cleared_trousers_in",
+              "process": "press",
+              "protocol": "cp_items",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Woven trousers cleared for steam pressing",
+              "unit": "Number of items / item",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "pressed_trousers_out",
+              "process": "press",
+              "protocol": "cp_items",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Steam-pressed woven trousers",
+              "unit": "Number of items / item",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "pressed_trousers_in",
+              "process": "handover",
+              "protocol": "cp_items",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Steam-pressed woven trousers",
+              "unit": "Number of items / item",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "accepted_press_service",
+              "process": "handover",
+              "protocol": "cp_items",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Completed standalone steam pressing of one pair of woven trousers",
+              "unit": "Number of items / item",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 4,
+          "calculation_rule_references": [
+            "accepted_item_normalization",
+            "water_paths_balance"
+          ],
+          "record_type": "custody ticket, process and inspection log",
+          "collection_method": "Verify garment identity at each station, custody records and physical return, and reconcile opening and held items across periods. Inspect final appearance and dry condition against intake and agreed protocol; retain repeat or failure records. Count each unique accepted and physically released pair once; normalize all attributed exchanges using the accepted cohort.",
+          "disposition": "retain",
+          "physical_basis": "接收、熨压及交还共享衣物托管票据。各内部转移是同一条裤子，多次熨压是原订单事件。",
+          "deduplication_check": "订单、衣物、入出库存和实际验收归还一一关联；内部移交不形成新增产出，只对匹配最终交还裤件计一次，记录待交还和失败等例外。"
+        },
+        {
+          "protocol_id": "cp_water",
+          "declared_existing_process": "steam",
+          "referencing_processes": [
+            "press",
+            "steam"
+          ],
+          "inventory_references": [
+            {
+              "id": "boiler_makeup",
+              "process": "steam",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Water supplied to the steam generator",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "imported_steam",
+              "process": "steam",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Purchased process steam delivered to the press route",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "steam_reused_condensate",
+              "process": "steam",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Steam-system condensate",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "station_steam_out",
+              "process": "steam",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Steam delivered internally to the press station",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "supplier_condensate",
+              "process": "steam",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Steam-system condensate returned to the external supplier",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "plant_blowdown",
+              "process": "steam",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Electric boiler blowdown water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "discarded_condensate",
+              "process": "steam",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Nonreturned ironing-system condensate to treatment",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "softener_effluent",
+              "process": "steam",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Spent sodium chloride regenerant solution",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "station_steam_in",
+              "process": "press",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Steam delivered internally to the press station",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "spray_water",
+              "process": "press",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied tap water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "press_condensate_out",
+              "process": "press",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Steam-system condensate",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "press_water_vapour",
+              "process": "press",
+              "protocol": "cp_water",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Water vapour to air",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 4,
+          "calculation_rule_references": [
+            "supply_return_enthalpy",
+            "water_paths_balance",
+            "asset_lifetime_normalization"
+          ],
+          "record_type": "flow, P/T and state log, supplier and drain record",
+          "collection_method": "Measure or reconcile at close-aligned boundaries, document property-table versions and range. Trace distinct waste exits and actual supplier return, ambient makeup and stock. Measure moisture change and evaporation directly or with a bounded reconciled balance to avoid assuming all unreturned steam is atmospheric. Allocate physically and divide matched totals by accepted items.",
+          "disposition": "retain",
+          "physical_basis": "供汽、制汽补水、冷凝回流、熨压和实际排放分别测量且由相同供用蒸汽及水路连接。",
+          "deduplication_check": "同窗口配对锅炉出流与熨压入流、返回与排出，内回流抵消；未返汽不得自动算蒸发。以配对实际蒸汽及液态回流计算净焓用于替代/分配，不另加一个蒸汽热流。"
+        },
+        {
+          "protocol_id": "cp_power",
+          "declared_existing_process": "press",
+          "referencing_processes": [
+            "assets",
+            "press",
+            "steam"
+          ],
+          "inventory_references": [
+            {
+              "id": "boiler_power",
+              "process": "steam",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "station_electricity",
+              "process": "press",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "purchased_compressed_air",
+              "process": "press",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Externally supplied compressed air",
+              "unit": "Volume / m3",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "site_support_power",
+              "process": "assets",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "air_compressor_power",
+              "process": "assets",
+              "protocol": "cp_power",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Delivered grid electricity",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 3,
+          "calculation_rule_references": [
+            "supply_return_enthalpy",
+            "asset_lifetime_normalization"
+          ],
+          "record_type": "electrical submeter, pressure/time and supply records",
+          "collection_method": "Map station, generator, heating plate, exhaust and compressor. Meter directly or trace evidence-tested division of the same inlet meter, then reconcile the whole. Keep purchased air distinct from onsite generation. Assign same-interval burdens per accepted item count.",
+          "disposition": "retain",
+          "physical_basis": "锅炉、熨压站、压缩空气及场所支持共用计量层级，购买空气显式使用有证的实际体积和状态。",
+          "deduplication_check": "电力与空气体积不直接加总，按设备回路、压缩机供气状态和实际工位分配，采购空气与自有压缩机电分开。直接计入后只分一次回路剩余。"
+        },
+        {
+          "protocol_id": "cp_materials",
+          "declared_existing_process": "receive",
+          "referencing_processes": [
+            "handover",
+            "press",
+            "receive",
+            "steam"
+          ],
+          "inventory_references": [
+            {
+              "id": "paper_job_tag",
+              "process": "receive",
+              "protocol": "cp_materials",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Paper garment identification tag",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "softener_salt",
+              "process": "steam",
+              "protocol": "cp_materials",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Sodium chloride for water softener regeneration",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "cotton_press_cloth",
+              "process": "press",
+              "protocol": "cp_materials",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Cotton pressing cloth",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "polyethylene_protective_sleeve",
+              "process": "handover",
+              "protocol": "cp_materials",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Low-density polyethylene garment cover",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "trouser_hanger",
+              "process": "handover",
+              "protocol": "cp_materials",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Steel wire garment hanger",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "discarded_paper_tag",
+              "process": "handover",
+              "protocol": "cp_materials",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Discarded paper garment identification tag",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 5,
+          "calculation_rule_references": [
+            "water_paths_balance",
+            "asset_lifetime_normalization"
+          ],
+          "record_type": "receipt, weigh record and use/disposal log",
+          "collection_method": "Weigh or verify supplier net quantity. Reconcile purchases/inventory, customer issue, re-use, retirement and supplier scope. Treat each actual material and its corresponding residue separately. Allocate individually per accepted item.",
+          "disposition": "retain",
+          "physical_basis": "纸票、软化盐、压烫布、包装袋及衣架可用实物收货、净称重、耗用/周转及废物记录分项归属。",
+          "deduplication_check": "按用品身份、实需次数和供应者边界登记归还与退役。一次性纸票的投入与最终废物是同一批物料不同方向；复用工具分配份额且不叠加整件材料。"
+        }
+      ]
+    },
+    {
+      "cpc": "97150",
+      "pcr_path": "library/pcrs/community-social-and-personal-services/other-services/dyeing-and-colouring-services",
+      "baseline_hashes": {
+        "structured": "1d97d0674fe646510f7bfa50f8b707a3c82fc8fc16e05bf2e210d56ba0535aa5",
+        "en": "d9ad27edc223898661b496299dc901bcba22af5fd16edd27baa802fa178e846b",
+        "zh": "1d5f5f34a044d8e4e8b8ae7283c6242854d21a9e261a669cb3e48e39d5fa9cfd"
+      },
+      "protocols": [
+        {
+          "protocol_id": "cp_orders",
+          "declared_existing_process": "release",
+          "referencing_processes": [
+            "prepare",
+            "release"
+          ],
+          "inventory_references": [
+            {
+              "id": "received_cotton_garment",
+              "process": "prepare",
+              "protocol": "cp_orders",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Received worn cotton-shell garment in customer custody",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "accepted_redye_service",
+              "process": "release",
+              "protocol": "cp_orders",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "product",
+              "name": "Completed reactive re-dyeing service for worn cotton garments",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [
+            "normalize_redye",
+            "batch_liquor_closure",
+            "asset_mass_or_inventory"
+          ],
+          "record_type": "intake weighing and order/quality record",
+          "collection_method": "Record each dry intake and link every attempted stage. At inspection record agreed versus achieved shade, integrity and fit checks, accepted exceptions and any required test. Close custody with actual returned, unsuccessful or uncollected status. Aggregate the unique dry intake kg of accepted returned items.",
+          "disposition": "retain",
+          "physical_basis": "接收和交付共享耐久订单/衣物标识、干态净重及实际验收事件；经历的各阶段可逐批追踪。",
+          "deduplication_check": "唯一衣物凭证匹配接收与实际交还，返工和待办累计归其实际周期，失败组负荷依规则处置。同一干态接收 kg 只进入分母一次，零接受产出不归一。"
+        },
+        {
+          "protocol_id": "cp_chemistry",
+          "declared_existing_process": "dye",
+          "referencing_processes": [
+            "dye",
+            "prepare",
+            "washoff"
+          ],
+          "inventory_references": [
+            {
+              "id": "prewash_detergent",
+              "process": "prepare",
+              "protocol": "cp_chemistry",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Metered garment prewash detergent formulation",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "reactive_dye_formulation",
+              "process": "dye",
+              "protocol": "cp_chemistry",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Commercial fibre-reactive dye formulation dosed to the batch",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "sodium_chloride",
+              "process": "dye",
+              "protocol": "cp_chemistry",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Sodium chloride electrolyte dosed to the dye bath",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "sodium_carbonate",
+              "process": "dye",
+              "protocol": "cp_chemistry",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Sodium carbonate fixation alkali dosed to the dye bath",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "washoff_surfactant",
+              "process": "washoff",
+              "protocol": "cp_chemistry",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Metered surfactant formulation for washing off loose dye",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 2,
+          "calculation_rule_references": [
+            "batch_liquor_closure",
+            "named_water_load"
+          ],
+          "record_type": "scale or calibrated doser, supplier product and batch record",
+          "collection_method": "Weigh inputs as dispensed. Verify coupled dilution, actual solvent water separately, active basis where disclosed, pH and temperatures at meaningful measured times, and addition sequence. Keep shifts across product and shade classes separate. Attribute quantities to same-cohort accepted intake kg including failures.",
+          "disposition": "retain",
+          "physical_basis": "前洗、染色和皂洗是同一染整订单及批号内各自可定位的投料，实发质量、活性组成、稀释水和过程状态可分别对账。",
+          "deduplication_check": "按配方批号、投加步骤、实发量与回库盘点，分开商品和其中活性组成且不重复购入；回用物和实际直接新投料在同一运行范围内闭合。"
+        },
+        {
+          "protocol_id": "cp_liquids",
+          "declared_existing_process": "washoff",
+          "referencing_processes": [
+            "dye",
+            "manage",
+            "prepare",
+            "washoff"
+          ],
+          "inventory_references": [
+            {
+              "id": "prep_water",
+              "process": "prepare",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied water for garment preparation",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "prewash_liquid",
+              "process": "prepare",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Spent garment-preparation water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "bath_water",
+              "process": "dye",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied water for dye liquor and chemical dissolution",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "spent_dyebath",
+              "process": "dye",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Drained spent reactive dye liquor",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "rinse_water",
+              "process": "washoff",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied water for rinsing and dye wash-off",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "washoff_liquid",
+              "process": "washoff",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Spent warm surfactant wash-off liquor",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "rinse_wastewater",
+              "process": "washoff",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Spent rinse and dewatering effluent",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "equipment_cleaning_water",
+              "process": "manage",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Supplied water for equipment cleaning",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "equipment_cleaning_wastewater",
+              "process": "manage",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Dye equipment cleaning wastewater",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "combined_trade_effluent",
+              "process": "manage",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Combined dye-service wastewater sent to external treatment",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "treated_effluent_chloride",
+              "process": "manage",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Chloride released in final effluent to named receiving water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "treated_effluent_cod",
+              "process": "manage",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Chemical oxygen demand released in final effluent to named receiving water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "treated_effluent_parent_dye",
+              "process": "manage",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Identified parent reactive dye in final effluent to named receiving water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "treated_effluent_hydrolysate",
+              "process": "manage",
+              "protocol": "cp_liquids",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "elementary",
+              "name": "Identified reactive dye hydrolysis product in final effluent to named receiving water",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            }
+          ],
+          "cross_process_reference_count": 11,
+          "calculation_rule_references": [
+            "batch_liquor_closure",
+            "named_water_load",
+            "asset_mass_or_inventory"
+          ],
+          "record_type": "metering, calibrated weighing or density conversion, matched samples",
+          "collection_method": "Measure supply water and actual successive phase flows and liquid carried on the garment or remaining in equipment. Use wet-minus-dry measurements with solids changes accounted or a validated estimate. Match flow-weighted liquid sampling to actual discharges covering bath dumps and wash-off spikes. Confirm collection pathway, treatment and final receiver for modelled outlets.",
+          "disposition": "retain",
+          "physical_basis": "各湿处理及管理单元通过实际工艺管路及批次水量、测试时间和接收去向联系。",
+          "deduplication_check": "分相态和阶段核对入出、携带、真实复用和残液，内转移抵消。实测流量与同窗浓度只乘一次，COD 与单独染料物种独立，保存未闭合差额和检出限。"
+        },
+        {
+          "protocol_id": "cp_utilities",
+          "declared_existing_process": "manage",
+          "referencing_processes": [
+            "manage",
+            "release"
+          ],
+          "inventory_references": [
+            {
+              "id": "drying_electricity",
+              "process": "release",
+              "protocol": "cp_utilities",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Electricity used for dewatering and drying equipment",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "process_electricity",
+              "process": "manage",
+              "protocol": "cp_utilities",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Electricity for bath, rinse and shared service loads",
+              "unit": "Energy / MJ",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 1,
+          "calculation_rule_references": [
+            "asset_mass_or_inventory"
+          ],
+          "record_type": "submeter, duty log and bills/utility or emissions record",
+          "collection_method": "Collect compatible metered utility energy or calculate from matched measured flows and duty. Use the actual thermal generation boundary and attribute shared consumption with measured activities. Where a direct combustion or other material release exists substantiate species-specific mass or applicable device- and fuel-specific measurement/factor with its uncertainty.",
+          "disposition": "retain",
+          "physical_basis": "烘干和工艺管理电力共享现场表计或实测运行状态，但保持两段回路、占用时间及实际热发生边界。",
+          "deduplication_check": "同现场同窗口的设备负荷以实测支路优先，按因果物理活动分剩余负荷；同一回路不得归两次，燃烧或其他实际排放用相符设备及燃料系数，不用公用电替代。"
+        },
+        {
+          "protocol_id": "cp_residues",
+          "declared_existing_process": "manage",
+          "referencing_processes": [
+            "dye",
+            "manage",
+            "release"
+          ],
+          "inventory_references": [
+            {
+              "id": "leftover_dye_stock_solution",
+              "process": "dye",
+              "protocol": "cp_residues",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Unapplied reactive dye stock solution sent to treatment",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "paper_packaging",
+              "process": "release",
+              "protocol": "cp_residues",
+              "uuid": null,
+              "dir": "inputs",
+              "kind": "product",
+              "name": "Paper packaging supplied for garment handover",
+              "unit": "Mass / kg",
+              "matches_declared_owner": false
+            },
+            {
+              "id": "collected_dye_lint",
+              "process": "manage",
+              "protocol": "cp_residues",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Dye-service lint collected before discharge",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "spent_dye_filter_media",
+              "process": "manage",
+              "protocol": "cp_residues",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Spent filter medium from dye-liquor or wastewater treatment",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            },
+            {
+              "id": "onsite_treatment_sludge",
+              "process": "manage",
+              "protocol": "cp_residues",
+              "uuid": null,
+              "dir": "outputs",
+              "kind": "waste",
+              "name": "Dewatered sludge from on-site dye-service wastewater treatment",
+              "unit": "Mass / kg",
+              "matches_declared_owner": true
+            }
+          ],
+          "cross_process_reference_count": 2,
+          "calculation_rule_references": [
+            "named_water_load"
+          ],
+          "record_type": "scale, treatment manifest, incident, utility and logistics record",
+          "collection_method": "Reconcile retained material to actual shipments, packing issue and return, and incidental loss by actual material and receiving compartment. Test dye or solids content where needed. Match treatment assets or datasets and transport.",
+          "disposition": "retain",
+          "physical_basis": "不同阶段产生的余液、包装、棉绒、滤渣和污泥可以共用分物流实际称重和运输/处理记录，不需要同一种物质假设。",
+          "deduplication_check": "批次、毛重与皮重、含固量、暂存、移交和处理范围分别核对；已含运输或处理不重复，废物和实际受体排放作为不同记录，不用未闭合差额填充。"
+        }
+      ]
+    }
+  ],
+  "follow_up": {
+    "code": "96123",
+    "candidate_commit": "89db677186aeb88c669187cadc6a4ba429a1c5ad",
+    "files": {
+      "manifest.yaml": "ba95b580326d73a55e887ba64c308718f92f604f3b17f751c1786fe6ca04ff1b",
+      "pcr.en-US.md": "62df2199e5be4b4e4423b8f20fef9be1a623d914b736a1957a3bfbd49affa1e4",
+      "pcr.zh-CN.md": "b606da7edfb32fc819939e38aed648a44abc13c41644b41d6370bcd4cf1eed35",
+      "structured.yaml": "8e43a0a4d71e1fb9ea8f6ade80e7af649b63ed55f73a64dc89e4eb5d3a1350e9"
+    },
+    "resolution_status": "resolved_at_candidate",
+    "retained_protocol": "acquire_documentary/cp_site",
+    "split_protocol": "finish_original/cp_finishing_ssd_retirement",
+    "relocated_reference": "finish_original/retired_solid_state_drive",
+    "review_observation": "供油台账按同一机组及期间核对实耗、化石 CO₂ 及责任份额。后期固态盘按可追溯可比配置的净重或去皮实测质量，匹配去向、组件处理边界和资产 ID，按同一使用寿命份额与合格原作分母归一。计入或自设备清单扣除处理一次。中英文和再生成投影与严格三开核查均在上述同一四件指纹上。"
+  },
+  "revised_53_record_check": {
+    "scope": "按修订方案的 53 篇 PCR 当前投影复核引用清单，未涉及发布或数据集验收。",
+    "revised_inspection_sha256": "c52e64740a6dcbc515ee61407242ab224026ea7e789ef222340e9670820fdcbe",
+    "pcrs_scanned": 53,
+    "pcrs_with_valid_cross_references": 8,
+    "retained_shared_protocols": 31,
+    "retained_cross_process_references": 101,
+    "invalid_process_declarations": 0,
+    "new_cross_process_references": [],
+    "resolved_cross_process_reference": {
+      "cpc": "96123",
+      "process": "finish_original",
+      "row_id": "retired_solid_state_drive",
+      "old_protocol": "cp_site",
+      "new_protocol": "cp_finishing_ssd_retirement"
+    }
+  }
+}

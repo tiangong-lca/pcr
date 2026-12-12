@@ -1,10 +1,1580 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "97210"
-  title: "Hairdressing and barbers' services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.other-services.hairdressing-and-barbers-services"
+  classification_refs: "CPC 3.0 97210 Hairdressing and barbers' services, narrower candidate scope"
+  covered_products: "Separately purchased fixed-site dry electric clipper scalp haircut at one agreed guarded length for one seated client"
+  excluded_products: "Wash or styling bundles, fades, scissors-only or scissor-shaped cuts, shaves, beard work, colour, cosmetics, retail, self-service and mobile work"
+  representative_product: "Accepted whole-scalp single-length electric clipper haircut service"
+  production_route: "Order and guard agreement, dry guarded cutting, final review and handover, station cleaning, reusable tool and cape turnaround, residuals and their actual treatment"
+  market_state: "Completed service released to the client at the barber station"
+functional_unit:
+  what: "One completed dry single-length electric clipper haircut over the agreed scalp area of one seated client at a fixed barber station"
+  how_much: "One accepted and released haircut service"
+  how_well: "All agreed scalp zones receive the same nominal length using the recorded guard and blade setting. Check visible missed locks and uneven patches against the agreed finish and register the client's acceptance after any correction. Local wear, curl and technique may affect actual residual length. Apply any separately agreed length check as recorded."
+  how_long_or_cycle: "From attributable setup and intake through client acceptance and release, with required instrument, cape and station turnaround attributed to the session even when recorded after the client leaves"
+  reference_flow_link: "accepted_clipper_haircut"
+system_boundary:
+  rules:
+    - rule_id: boundary_route
+      applies_to: "clipper_cut"
+      rule: "Use a separately identifiable chargeable dry whole-scalp haircut. Confirm that client hair was neither washed nor wetted by the provider within this work order and that no other bundled treatment is counted."
+      source_ids:
+        - unsd-cpc-ver3-explanatory-notes
+        - bruhn-buzzer
+    - rule_id: boundary_delivery
+      applies_to: "clipper_cut, station_turnover"
+      rule: "Start when order preparation or specific setup begins. Log final client acceptance and release. Include prep, corrective passes and required station reset accounting through the later of acceptance, release and attributed hygiene close-out. The physical release may precede reset. Treat batch cape washing, asset end-of-life and waste handling as attributable supporting processes linked by records even when they occur off site or later."
+      source_ids:
+        - bruhn-buzzer
+        - ohio-equipment-sanitation
+        - ohio-neck-protection
+    - rule_id: boundary_hygiene
+      applies_to: "station_turnover, cape_laundry"
+      rule: "Follow local and device-specific turnaround requirements for removal of clippings, cleaning and disinfection of applicable components, cape segregation and return of suitable equipment. The Ohio rules illustrate actual local practice. The Wahl manual prohibits soaking for the cited device. Match the permitted practice to the actual equipment at the study site. Allocate sanitation even when the service itself is dry."
+      source_ids:
+        - ohio-equipment-sanitation
+        - ohio-neck-protection
+        - wahl-professional-clipper-manual
+    - rule_id: boundary_upstream_and_exclusions
+      applies_to: "study boundary"
+      rule: "Include the foreground service, upstream supplies and energy and their transport, attributable equipment and the transport/treatment of wastes. Customer hair growth, home grooming, client travel to the fixed site, and staff commuting fall outside the gate. Specify any general building infrastructure cut-off separately and justify materiality. Meter attributable operation of onsite lighting, ventilation and other services."
+      source_ids:
+        - pef-multifunctionality
+    - rule_id: boundary_incident
+      applies_to: "clipper_cut, station_turnover"
+      rule: "Record and segregate abnormal or contaminated waste under the actual site protocol. Include used resources from a failed attempt on an eligible order, but close any incident-related waste as its documented distinct route. Seek case review if a quantitatively relevant route lies beyond the ordinary clean-hair scope."
+      source_ids:
+        - ohio-equipment-sanitation
+boundary_abstraction:
+  declared_starting_condition: "One client orders and arrives with dry, cuttable scalp hair for a specific single-length cut. Provider-side order preparation, setup and attributable supplies are included when used."
+  starting_condition_role: "Client brings the scalp hair as an existing physical condition. Measure what becomes cut waste where collected."
+  product_classification_scope: "Separately purchased fixed-site dry guarded scalp cutting"
+  recursive_input_rule: "Link electricity, water, actual supplied products and their packaging, reusable assets, laundering and disposal to applicable supplier or foreground processes. For shared support, put the same physical import or treatment on only one path."
+  upstream_dataset_requirement: "Match the grid, utility region, delivered energy, item specifications, product formulation and packaging, actual asset model or justified substitute, and waste receiver route to the site and study interval."
+  disclosure: "Record site and cohort, guard/zone conditions, hygiene practice, asset lives, waste boundary and all missing upstream data, cut-offs and exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted whole-scalp single-length electric clipper haircut service"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Fixed site and study dates"
+    - "paid service and dry route"
+    - "scalp zones and starting hair length class"
+    - "clipper model"
+    - "nominal guard length in mm and blade setting"
+    - "corded or charging mode"
+    - "agreed finish and final acceptance"
+    - "client release"
+    - "recorded completion of associated turnaround"
+    - "cape hygiene route"
+    - "residual collection and treatment route"
+    - "foreground data coverage"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_accepted_cuts
+    applies_to: "accepted_clipper_haircut"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one only when the linked order shows dry scope, final client acceptance and release, and records connect the required turnaround to that order or its dated cohort. A corrective pass, booking or failed visit adds no output."
+  - id: measure_wall_energy
+    applies_to: "cut_grid_power, hygiene_grid_power, laundry_grid_power, shared_grid_power"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Use cumulative energy at the mains meter. For another energy unit use its explicit conversion once. A nameplate rating or battery capacity cannot stand in for actual wall energy."
+  - id: distinguish_material_bases
+    applies_to: "paper_neck_strip, hair_clippings, mixed_cutting_waste, spent_neck_strip, cape_laundry_service"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Use actual net delivered or collected mass on the declared moisture and condition basis. Use clean dry cape equivalent for the purchased laundry workload and note wetting/contamination separately. Convert paper counts using weighed batches of the actual stock where used."
+process_map:
+  - id: clipper_cut
+    name: "Dry clipper cutting and client acceptance"
+    inclusion: "required"
+    inclusion_condition: "Record order scope, actual clipper duty, guard setting, corrective passes, acceptance and release."
+    role: "reference service output"
+    quantitative_reference: "per reference flow"
+  - id: station_turnover
+    name: "Instrument hygiene, station reset and waste routing"
+    inclusion: "required"
+    inclusion_condition: "Attach reset and waste records to the service or a reconciled service cohort."
+    role: "hygiene and residual management"
+    quantitative_reference: "per reference flow"
+  - id: cape_laundry
+    name: "Reusable cape laundering"
+    inclusion: "conditional"
+    inclusion_condition: "Include the actual share of on-site washable textile care or the verified equivalent delivered by a laundry."
+    role: "reusable textile service support"
+    quantitative_reference: "per reference flow"
+  - id: assets_support
+    name: "Reusable assets and shared operation"
+    inclusion: "required"
+    inclusion_condition: "Include gear, furniture, replacement parts and allocated share of facility operation actually needed."
+    role: "enabling equipment and utilities"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: clipper_cut
+    label: "Dry clipper cutting and client acceptance"
+    inputs:
+      product:
+        - row_id: cut_grid_power
+          role: "Delivered grid electricity for clipper operation and charging"
+          name: "Delivered grid electricity for clipper operation and charging"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use when supplied by the grid. Meter power at the wall through corded operation, charging and associated idle periods. Battery discharge is an internal transfer. Include powered oil circulation in this meter total or split it to turnover once."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cut_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cut_power
+              source_ids:
+                - wahl-professional-clipper-manual
+            ranges: []
+        - row_id: paper_neck_strip
+          role: "Single-use paper neck strip"
+          name: "Single-use paper neck strip"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only if used as the cape barrier. Weigh the actual clean strips used or convert the count by measured net mass of matching strips. Model actual shipping packaging separately once."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_strip_in."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_strip_in
+              source_ids:
+                - ohio-neck-protection
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_clipper_haircut
+          role: "Accepted whole-scalp single-length electric clipper haircut service"
+          name: "Accepted whole-scalp single-length electric clipper haircut service"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count final client acceptance and release once per eligible work order. Link the required tool, cape and station records. The output is the delivered haircut service."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_orders
+              source_ids:
+                - bruhn-buzzer
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: station_turnover
+    label: "Instrument hygiene, station reset and waste routing"
+    inputs:
+      product:
+        - row_id: hygiene_grid_power
+          role: "Delivered grid electricity for station turnover"
+          name: "Delivered grid electricity for station turnover"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include separately attributed electrically powered cleaning and reset only if used and outside cut, laundry and premises electricity meters. Include the use and attributable standby of actual cleaning equipment."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_hygiene_power."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hygiene_power
+              source_ids:
+                - ohio-equipment-sanitation
+            ranges: []
+        - row_id: blade_oil
+          role: "Commercial clipper blade lubricating oil"
+          name: "Commercial clipper blade lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the actual oil formulation approved for the device. Weigh issued oil minus unused returns over a measured interval, and account for oil carried off by wipes or retained in the device. Do not assume a drop mass or dose."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_oil."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_oil
+              source_ids:
+                - wahl-professional-clipper-manual
+            ranges: []
+        - row_id: clipper_disinfectant
+          role: "Ready-to-use aqueous clipper surface disinfectant"
+          name: "Ready-to-use aqueous clipper surface disinfectant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include this form only when actually used and approved per local and device requirements. Track applied formulation mass, excluding container mass. Represent any other formulation actually used in its own card and document composition and residual fate. Do not import a chemical use or dose from Ohio."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_disinfectant."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_disinfectant
+              source_ids:
+                - ohio-equipment-sanitation
+            ranges: []
+        - row_id: liquid_hand_soap
+          role: "Liquid soap for staff hand hygiene"
+          name: "Liquid soap for staff hand hygiene"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual issued liquid soap for the attributable hand cleaning cycle. Separate any other permitted hand hygiene formulations by product and track their physical fates."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_hand_soap."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hand_soap
+              source_ids: []
+            ranges: []
+        - row_id: hygiene_water
+          role: "Utility tap water for hygiene and cleaning"
+          name: "Utility tap water for hygiene and cleaning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include actual station and handwash water from the utility when used, along with water associated with cleaning permitted detachable tools. Record any separate heating energy. Exclude cape wash water from this meter share."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_clean_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean_water
+              source_ids:
+                - ohio-equipment-sanitation
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: hair_clippings
+          role: "Separately collected clean scalp hair clippings"
+          name: "Separately collected clean scalp hair clippings"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for hair held and weighed as its own stream at transfer. Record net as-collected mass, container tare, moisture basis, incident segregation and actual receiver. No avoided product credit for routine waste collection."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_hair."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hair
+              source_ids:
+                - ohio-equipment-sanitation
+            ranges: []
+        - row_id: spent_neck_strip
+          role: "Separately discarded used paper neck strip"
+          name: "Separately discarded used paper neck strip"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When separately transferred, measure net used-strip waste mass at its collection moisture. Record disposal route and any difference from issued dry mass. A strip transferred in the mixed bin is already in that mixed mass."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_strip_out."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_strip_out
+              source_ids:
+                - ohio-neck-protection
+            ranges: []
+        - row_id: mixed_cutting_waste
+          role: "Mixed dry barber station sweepings to treatment"
+          name: "Mixed dry barber station sweepings to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for the actual mixed bin material including any hair, strips, or wipes in that bin. Weigh the net mixed stream once. Record components and destination without adding each as another outbound exchange."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mixed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mixed
+              source_ids:
+                - ohio-equipment-sanitation
+            ranges: []
+        - row_id: hygiene_effluent
+          role: "Station hygiene wastewater to sewer"
+          name: "Station hygiene wastewater to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Include spent rinse and handwash water actually routed to sewer. Balance the measured volumes against retention, evaporation and separately transferred liquids. Do not assign disinfectant, oil or chemical residue to the sewer without evidence of that route."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_clean_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clean_drain
+              source_ids: []
+            ranges: []
+        - row_id: spent_chemical
+          role: "Separately collected spent clipper disinfectant solution"
+          name: "Separately collected spent clipper disinfectant solution"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "If offsite separate collection occurs, weigh the chemical waste and link the local transporter, waste classification and receiver. Treat any liquid actually routed elsewhere by its own route."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_spent_chemical."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_spent_chemical
+              source_ids:
+                - ohio-equipment-sanitation
+            ranges: []
+      elementary:
+        []
+  - id: cape_laundry
+    label: "Reusable cape laundering"
+    inputs:
+      product:
+        - row_id: cape_laundry_service
+          role: "Externally purchased reusable barber cape laundering service"
+          name: "Externally purchased reusable barber cape laundering service"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the mass of outsourced cape throughput per reference on a clean dry textile basis and link supplier transport and washing and drying data. Where service inventory includes these burdens, do not count the same cycles as in-house laundry."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_laundry_vendor."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_laundry_vendor
+              source_ids:
+                - ohio-neck-protection
+            ranges: []
+        - row_id: laundry_grid_power
+          role: "Delivered grid electricity for in-house cape laundry"
+          name: "Delivered grid electricity for in-house cape laundry"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "For on-site laundry, meter whole cycles including electric water heating and electric drying where used. Split any actual supplied non-electric heat by carrier. For air drying document the actual drying method and any metered mechanical airflow."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_laundry_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_laundry_energy
+              source_ids:
+                - ohio-neck-protection
+            ranges: []
+        - row_id: laundry_water
+          role: "Utility tap water for in-house cape washing"
+          name: "Utility tap water for in-house cape washing"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use water actually drawn over the cycle when the cape wash occurs on site. Allocate the entire cycle among its actual contents using their recorded dry masses when technically comparable."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_laundry_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_laundry_water
+              source_ids:
+                - ohio-neck-protection
+            ranges: []
+        - row_id: laundry_detergent
+          role: "Laundry detergent as purchased for cape washing"
+          name: "Laundry detergent as purchased for cape washing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual purchased formulation and dispensed mass for in-house cycles. Convert dispensed volume by a documented product-specific density. Model other formulations by separate product rows."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_laundry_dose."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_laundry_dose
+              source_ids:
+                - ohio-neck-protection
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: laundry_effluent
+          role: "In-house cape laundry wastewater to sewer"
+          name: "In-house cape laundry wastewater to sewer"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record actual washwater reaching the sewer, including wash and rinse stages. Reconcile retained moisture, drying loss and other outlets. Account for chemicals and solids by observed fate if material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_laundry_drain."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_laundry_drain
+              source_ids: []
+            ranges: []
+      elementary:
+        []
+  - id: assets_support
+    label: "Reusable assets and shared operation"
+    inputs:
+      product:
+        - row_id: clipper_asset
+          role: "Professional electric hair clipper as supplied"
+          name: "Professional electric hair clipper as supplied"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the documented fraction of a unit over actual attributable loaded time and compatible lifetime duty. Include factory bundled original accessories, blade and integrated battery in that unit as supplied. Document exclusions and count replacements separately."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_clipper_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clipper_life
+              source_ids:
+                - wahl-professional-clipper-manual
+                - pef-multifunctionality
+            ranges: []
+        - row_id: replacement_guard
+          role: "Replacement clipper guide comb"
+          name: "Replacement clipper guide comb"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "When procured outside the original kit, allocate each model by recorded uses to retirement or worn replacement. The guard for a job does not become a consumed piece per haircut."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_guard_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_guard_life
+              source_ids:
+                - pef-multifunctionality
+            ranges: []
+        - row_id: replacement_blade
+          role: "Replacement clipper blade set"
+          name: "Replacement clipper blade set"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "For separately purchased replacement blades, allocate actual blade operating time on the same loaded-duty basis as the documented blade life. Exclude the blade counted in the original kit from this replacement row."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_blade_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_blade_life
+              source_ids:
+                - wahl-professional-clipper-manual
+                - pef-multifunctionality
+            ranges: []
+        - row_id: cape_asset
+          role: "Reusable textile haircut cape"
+          name: "Reusable textile haircut cape"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate manufacture by attributable cape uses over evidenced service life on the same use basis. Disclose actual washes and their share separately. Count retirement if not included in the asset profile."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_cape_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_cape_life
+              source_ids:
+                - ohio-neck-protection
+                - pef-multifunctionality
+            ranges: []
+        - row_id: chair_asset
+          role: "Dry-cut barber chair"
+          name: "Dry-cut barber chair"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Allocate by occupied chair time and matched lifetime chair occupancy when used across services. Record separately any operating electricity if the actual chair consumes it."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_chair_life."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_chair_life
+              source_ids:
+                - pef-multifunctionality
+            ranges: []
+        - row_id: shared_grid_power
+          role: "Delivered grid electricity for shared barber premises"
+          name: "Delivered grid electricity for shared barber premises"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include linked site utility residual after reconciling cut, wash and reset submeters. Subdivide by circuit or zone first, then document the actual service-related physical driver for the remaining loads."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_site_energy."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_site_energy
+              source_ids:
+                - pef-multifunctionality
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: retired_clipper
+          role: "Retired professional electric hair clipper as an intact unit"
+          name: "Retired professional electric hair clipper as an intact unit"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when the retirement exchange is outside the supplied capital inventory. Document intact condition, integral battery state, net mass and actual receiver. Link treatment for the actual return or electrical equipment stream; assess separate replacement batteries only from qualified repair records."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_clipper_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_clipper_waste
+              source_ids:
+                - wahl-professional-clipper-manual
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocate_orders
+    applies_to: "eligible work orders and closed cohorts"
+    rule: "Assign measurements directly to an order when practical. Count one service only after the stated completion checks. A correction remains with its original work order. Assign resources from a failed or cancelled eligible order with actual prep or cutting to the same site, route and comparable cohort. Keep no-load cancellations in the activity register. Separate documented trials, training without a valid customer order and other service routes from this cohort."
+    source_ids:
+      - pef-multifunctionality
+  - rule_id: allocate_shared
+    applies_to: "shared utilities, devices and atmosphere control"
+    rule: "Subdivide circuits and zoned loads, then use the measured physical relation for any common remainder. For example, use occupied chair-minutes for comparable local task lighting or ventilated area-hours for a physically uniform shared air zone. Include attributable opening, reset and standby. Reconcile all assigned shares plus any disclosed unassigned balance to the meter or purchase total. A booking price or generic per-visit share cannot replace the physical driver."
+    source_ids:
+      - pef-multifunctionality
+  - rule_id: allocate_charge
+    applies_to: "corded and cordless clips"
+    rule: "Use measured wall draws, including losses and standby. Directly assign distinct sessions when possible. If several jobs share a charger cycle, allocate charge using measured device duty or a validated relationship between loaded time and battery draw for that device. For cross-period charging follow charge session IDs and the opening/closing battery state or select balanced rechargeable cohorts. Keep any unassignable amount explicit."
+    source_ids:
+      - wahl-professional-clipper-manual
+      - pef-multifunctionality
+  - rule_id: allocate_assets
+    applies_to: "clipper kit, replacement parts, chair and cape"
+    rule: "Apply service load divided by comparable lifetime load for each asset class. Pair actual loaded clipper/replaceable blade time, use count for a guard or cape, and occupied time for a chair to complete life records on the same bases. Use retirement/service histories or inspectable rated duty matched to use and disclose scenario uncertainty for incomplete cohorts. Verify that equivalent units summed over the full life reconcile to assets introduced, including replacements and separate battery where documented."
+    source_ids:
+      - wahl-professional-clipper-manual
+      - ohio-neck-protection
+      - pef-multifunctionality
+  - rule_id: allocate_cape
+    applies_to: "measured laundry loads and cape use"
+    rule: "Record which hygiene cycles occur and which sessions (or matching pools) they support. For mixed but technically comparable textile loads, allocate resources of each wash/dry batch by net dry textile mass and link each cape's share to its observed uses since its last cycle. If treatments or load characteristics differ, subdivide by program or measure a validated physical driver. If laundry is purchased, use one supplier branch per batch and track inclusive transport and treatment."
+    source_ids:
+      - ohio-neck-protection
+      - pef-multifunctionality
+  - rule_id: allocate_waste
+    applies_to: "sweepings, cleaning and asset retirement"
+    rule: "Trace net physical outputs to receivers and distinguish each fraction measured separately from actual mixed-bin transfer. Do not credit routine discarded hair or assume the receiving technology. A separately contracted hair recovery product or a marketed co-product requires different scope review and a partition that conserves total burdens. Record actual disposal routes even when treatment datasets remain unavailable."
+    source_ids:
+      - ohio-equipment-sanitation
+      - wahl-professional-clipper-manual
+      - pef-multifunctionality
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_cut_power
+      process_id: "clipper_cut"
+      flow_role: "Delivered grid electricity for clipper operation and charging"
+      record_type: "meter and equipment logs"
+      raw_fields: "Outlet/device and session IDs, energy start and end, cord mode, runtime, charge state before and after"
+      collection_method: "Log a calibrated mains submeter and bind intervals to tool/job records. Capture actual charge, standby and powered maintenance; reconcile shared charge periods."
+      unit: "kWh"
+      frequency: "Per session"
+      temporal_coverage: "Cover each clipper mode and charge crossover"
+      site_scope: "Clipper outlet or charging circuit"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter trace and job/reset link plus documented charge closure"
+    - protocol_id: cp_strip_in
+      process_id: "clipper_cut"
+      flow_role: "Single-use paper neck strip"
+      record_type: "material issuance and tared weighing"
+      raw_fields: "SKU, condition, issued, return, unit mass, paper composition, packaging"
+      collection_method: "Weigh actual clean stock and reconcile issues less unopened returns or use matched lot weights for counts."
+      unit: "kg"
+      frequency: "Per job or batch issue"
+      temporal_coverage: "Matching closed cohort and stock periods"
+      site_scope: "Dry cut chair station"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Issue reconciliation, lot and scale calibration"
+    - protocol_id: cp_orders
+      process_id: "clipper_cut"
+      flow_role: "Accepted whole-scalp single-length electric clipper haircut service"
+      record_type: "work order and acceptance"
+      raw_fields: "Order ID, dry route, initial length class, target length and setting, zones, attempts, pass or fail, release, reset link, timestamps"
+      collection_method: "Join anonymized intake, finish/acceptance, client release and reset sheets to one unique order. Segregate cancelled, failed and open orders."
+      unit: "item"
+      frequency: "Per order and close-out"
+      temporal_coverage: "Whole order through final close-out with carryover links"
+      site_scope: "Eligible barber station and comparable route cohort"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated acceptance, client release and reset record or cohort ID"
+    - protocol_id: cp_hygiene_power
+      process_id: "station_turnover"
+      flow_role: "Delivered grid electricity for station turnover"
+      record_type: "submeter and reset logs"
+      raw_fields: "Cleaning device, operating and standby interval, meter scope, matching cut/laundry meters"
+      collection_method: "Take separate mains meter readings or subdivide the scoped circuit with synchronous device measurements ensuring no overlap."
+      unit: "kWh"
+      frequency: "Per reset or meter window"
+      temporal_coverage: "Complete shop resets plus utility reconciliation period"
+      site_scope: "Reset device or circuit"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Submeter trace, reset register and non-overlap check"
+    - protocol_id: cp_oil
+      process_id: "station_turnover"
+      flow_role: "Commercial clipper blade lubricating oil"
+      record_type: "inventory and dose by weighing"
+      raw_fields: "Oil SKU and form, before and after mass, dose events, unused return, excess wipe"
+      collection_method: "Weigh dispensed or issued oil and reconcile net use for observed servicing interval. Record wipe removal and retained oil separately when material."
+      unit: "kg"
+      frequency: "Per recorded lubrication interval"
+      temporal_coverage: "Include batch maintenance and carries"
+      site_scope: "Clipper equipment serviced"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Formulation, weighed net consumption, service record"
+    - protocol_id: cp_disinfectant
+      process_id: "station_turnover"
+      flow_role: "Ready-to-use aqueous clipper surface disinfectant"
+      record_type: "formulation and net dispense record"
+      raw_fields: "Brand and label, active and concentration, kit applicability, actual dispensed mass, retained and transferred fractions"
+      collection_method: "Weigh actual net formulation used; convert metered volume with product-specific density when needed. Verify permitted method and actual residual disposition."
+      unit: "kg"
+      frequency: "Per hygiene batch or dose sampling period"
+      temporal_coverage: "Full decontamination cycles represented"
+      site_scope: "Scoped tools or contact surfaces"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Label, device compatibility and meter/scale check"
+    - protocol_id: cp_hand_soap
+      process_id: "station_turnover"
+      flow_role: "Liquid soap for staff hand hygiene"
+      record_type: "consumable issue and bottle weights"
+      raw_fields: "Product and lot, bottle weights, attributable hygiene cycles, restocks and returns"
+      collection_method: "Weigh matched before/after net contents or reconcile net stock used for the relevant handwash activity."
+      unit: "kg"
+      frequency: "Per shift or hygiene batch"
+      temporal_coverage: "Representative workload reconciled to actual use"
+      site_scope: "Hygiene point serving eligible site stations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bottle stock and observed attribution record"
+    - protocol_id: cp_clean_water
+      process_id: "station_turnover"
+      flow_role: "Utility tap water for hygiene and cleaning"
+      record_type: "utility draw metering"
+      raw_fields: "Supply source and meter, read interval, cleaning/handwash activities, separate laundry draw"
+      collection_method: "Direct meter or time each auditable supply event with measured tap rate at the actual settings. Reconcile use and hot-water input."
+      unit: "m3"
+      frequency: "Per activity or logged batch"
+      temporal_coverage: "Meter period matched to reset record"
+      site_scope: "Staff hygiene and station equipment point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter check, water source and drainage log"
+    - protocol_id: cp_hair
+      process_id: "station_turnover"
+      flow_role: "Separately collected clean scalp hair clippings"
+      record_type: "net waste mass and transfer record"
+      raw_fields: "Hair stream ID, moisture, tare, net mass, receiver and incidents"
+      collection_method: "Collect clean scalp hair separately and use a calibrated tared scale. Link net amount to a collection cohort and verified transfer."
+      unit: "kg"
+      frequency: "Per separate collection tote or pickup"
+      temporal_coverage: "Collection runs and opening/closing stock"
+      site_scope: "Chair, floor and blade hair in separate stream"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Photo or sort log and disposal receipt, if transfer occurred"
+    - protocol_id: cp_strip_out
+      process_id: "station_turnover"
+      flow_role: "Separately discarded used paper neck strip"
+      record_type: "net waste weight and receipt"
+      raw_fields: "Source strip lot, spent condition, tare, week and receiver"
+      collection_method: "Weigh separately discarded strips by tared batch. Investigate additions such as moisture and any strips transferred as mixed waste."
+      unit: "kg"
+      frequency: "Per separately tracked waste batch"
+      temporal_coverage: "Matched waste and issue periods"
+      site_scope: "Separate paper strip waste stream only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Bin ID, actual receipt and net scale record"
+    - protocol_id: cp_mixed
+      process_id: "station_turnover"
+      flow_role: "Mixed dry barber station sweepings to treatment"
+      record_type: "waste mass, composition and transfer"
+      raw_fields: "Container, mixed condition and composition, tare, receiver, destination"
+      collection_method: "Use actual net mass of one mixed stream. Match constituent sorting estimates with bin sample and keep them as reconciliation records."
+      unit: "kg"
+      frequency: "Per collection or processor load"
+      temporal_coverage: "Collection and inventory periods"
+      site_scope: "Eligible station mixed receptacle allocation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weigh ticket, routing manifest and no duplicated constituents"
+    - protocol_id: cp_clean_drain
+      process_id: "station_turnover"
+      flow_role: "Station hygiene wastewater to sewer"
+      record_type: "wastewater volume and destination"
+      raw_fields: "Inlet, drain and other outlet, retained volume, sewer link, separate waste"
+      collection_method: "Meter drain when available or reconcile flow measurements with documented losses, stocks and separate transfers. Confirm actual sewer route."
+      unit: "m3"
+      frequency: "Per wash/reset cycle or water window"
+      temporal_coverage: "Repeat for relevant cleaning variants"
+      site_scope: "Hygiene sewer outlet only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Balance, route confirmation and linked water window"
+    - protocol_id: cp_spent_chemical
+      process_id: "station_turnover"
+      flow_role: "Separately collected spent clipper disinfectant solution"
+      record_type: "hazard classification and transfer weight"
+      raw_fields: "Waste formulation, separation, tared mass, storage, transporter and receiver"
+      collection_method: "Weigh actual separate spent disinfectant received by the documented service; reconcile chemical stock and other dispositions."
+      unit: "kg"
+      frequency: "Per batch handoff"
+      temporal_coverage: "Waste storage and pickup between measured cohorts"
+      site_scope: "Separate liquid stream only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weight, waste classification and receipt"
+    - protocol_id: cp_laundry_vendor
+      process_id: "cape_laundry"
+      flow_role: "Externally purchased reusable barber cape laundering service"
+      record_type: "supplier throughput and purchase record"
+      raw_fields: "Batch ID, cape count and net dry mass, processes included, transport, coverage"
+      collection_method: "Link supplier delivery to return and salon uses. Confirm mass basis from dry measured cape mix and compare against supplier invoice scope."
+      unit: "kg"
+      frequency: "Per offsite batch"
+      temporal_coverage: "Corresponding return and cape use periods"
+      site_scope: "External laundry service plus verified transport boundaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Return log, matching invoice, supplier inventory and included processes"
+    - protocol_id: cp_laundry_energy
+      process_id: "cape_laundry"
+      flow_role: "Delivered grid electricity for in-house cape laundry"
+      record_type: "cycle meters and load logs"
+      raw_fields: "Wash/dry cycle, loads and dry mass, separate heating/drying energy, allocation"
+      collection_method: "Submeter appliances through complete cycle including actual heating, drying and attributable standby. Assign physically and avoid the site residual counting it again."
+      unit: "kWh"
+      frequency: "Per in-house cycle"
+      temporal_coverage: "Include representative programs and drying settings"
+      site_scope: "On-site wash and dry devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Cycle logs, meter, matched textile mass and energy boundary"
+    - protocol_id: cp_laundry_water
+      process_id: "cape_laundry"
+      flow_role: "Utility tap water for in-house cape washing"
+      record_type: "cycle water meter and laundry log"
+      raw_fields: "Batch and program, cycle water, dry textile load, recirculation and separate meters"
+      collection_method: "Measure net draw for actual on-site wash and rinse cycles and use the verified load allocation."
+      unit: "m3"
+      frequency: "Per in-house cycle"
+      temporal_coverage: "Actual sampled programs and full cycle"
+      site_scope: "On-site laundry supply inlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter, wash cycle and linked cape batch"
+    - protocol_id: cp_laundry_dose
+      process_id: "cape_laundry"
+      flow_role: "Laundry detergent as purchased for cape washing"
+      record_type: "detergent consumption record"
+      raw_fields: "Product and concentration, dispensed mass or volume, density and dry textile load"
+      collection_method: "Measure net dosing for actual batches, reconcile against stock and check product-specific volume conversions."
+      unit: "kg"
+      frequency: "Per in-house batch or verified dispenser interval"
+      temporal_coverage: "All documented wash modes represented"
+      site_scope: "Actual on-site washing programs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier label, density method and dose check"
+    - protocol_id: cp_laundry_drain
+      process_id: "cape_laundry"
+      flow_role: "In-house cape laundry wastewater to sewer"
+      record_type: "washwater and drainage log"
+      raw_fields: "Water draw, drain and outlet, dry load, retention and evaporation"
+      collection_method: "Measure sewer-bound drain water or use a documented water balance matched to the actual wash and drying cycles."
+      unit: "m3"
+      frequency: "Per in-house cycle or measured sample"
+      temporal_coverage: "Cover all main programs and disposal paths"
+      site_scope: "On-site laundry drains"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched water and discharge routing record"
+    - protocol_id: cp_clipper_life
+      process_id: "assets_support"
+      flow_role: "Professional electric hair clipper as supplied"
+      record_type: "asset and duty history"
+      raw_fields: "Serial, kit bill, purchase, loaded minutes, repairs, retirement, full-life minutes"
+      collection_method: "Match equipment hours to orders and use compatible maintenance and retirement cohorts to determine lifetime load."
+      unit: "item"
+      frequency: "Per use, service event and retirement"
+      temporal_coverage: "Actual use history and life estimate period"
+      site_scope: "Professional clipper kit serving eligible orders"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset inventory, repair and cycle counts, avoided component overlap"
+    - protocol_id: cp_guard_life
+      process_id: "assets_support"
+      flow_role: "Replacement clipper guide comb"
+      record_type: "accessory issue and use history"
+      raw_fields: "Guard model, stage of purchase, uses, wear replacement and retirement"
+      collection_method: "Use actual tracked deployments and lifetime uses for separately procured guard pieces outside the supplied unit."
+      unit: "item"
+      frequency: "Per use interval and replacement"
+      temporal_coverage: "Reconciled use count by model and operational life"
+      site_scope: "Replacement guards across relevant stations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Purchasing and asset maintenance records"
+    - protocol_id: cp_blade_life
+      process_id: "assets_support"
+      flow_role: "Replacement clipper blade set"
+      record_type: "replacement blade and operating history"
+      raw_fields: "Blade model, original kit status, installation date, loaded time, replacement and disposal"
+      collection_method: "Record actual loaded time after each separately purchased blade enters use. Match same duty basis to measured full life or transparent scenario."
+      unit: "item"
+      frequency: "Per install, use window and retirement"
+      temporal_coverage: "Life of installed blade and assigned jobs"
+      site_scope: "Actual replacement assemblies"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Purchase, installation report and retired blade records"
+    - protocol_id: cp_cape_life
+      process_id: "assets_support"
+      flow_role: "Reusable textile haircut cape"
+      record_type: "cape inventory and uses"
+      raw_fields: "Cape material and use events, cycles, losses, retirements, lifetime use count"
+      collection_method: "Track the cape pool entering and leaving service. Match logged service uses and measured retirements on consistent conditions."
+      unit: "item"
+      frequency: "Per use and renewal cycle"
+      temporal_coverage: "Complete cape batch or disclosed life estimate"
+      site_scope: "Reusable capes only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Tagged cape records and textile retirements"
+    - protocol_id: cp_chair_life
+      process_id: "assets_support"
+      flow_role: "Dry-cut barber chair"
+      record_type: "chair asset history and occupancy"
+      raw_fields: "Chair identification, occupancy across service types, repair, life and disposal"
+      collection_method: "Record occupied chair-minutes for actual services and a consistent lifetime occupancy definition for the same furniture class."
+      unit: "item"
+      frequency: "Per service and asset review"
+      temporal_coverage: "Representative operation plus service life records"
+      site_scope: "Actual service chairs in eligible premises"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Schedule validated by usage, service repair and disposal"
+    - protocol_id: cp_site_energy
+      process_id: "assets_support"
+      flow_role: "Delivered grid electricity for shared barber premises"
+      record_type: "utility and shared physical driver logs"
+      raw_fields: "Invoice/circuit, coincident room loads, occupancy/area/time, submeter overlap and other activities"
+      collection_method: "Reconcile whole-site imports to submetered loads, then measure a specific physical basis for the scoped shared residual."
+      unit: "kWh"
+      frequency: "Per bill period with supporting duty observation"
+      temporal_coverage: "Cover comparable shifts and seasonal facility load changes"
+      site_scope: "Shared facility and circuit area"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Invoices, calibrated submeter and reconciled productive shares"
+    - protocol_id: cp_clipper_waste
+      process_id: "assets_support"
+      flow_role: "Retired professional electric hair clipper as an intact unit"
+      record_type: "retirement and receiving certificate"
+      raw_fields: "Asset ID and net weight, attached battery condition and actual receiver"
+      collection_method: "Match net weighed intact retirement to the circuit asset and actual receiver. Isolate duplicates included upstream."
+      unit: "kg"
+      frequency: "Per retirement event"
+      temporal_coverage: "Include actual histories or linked retirement scenario only with evidence"
+      site_scope: "Equipment retirement outside supplied dataset boundary"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Take-back certificate, asset audit and treatment contract"
+  calculation_rules:
+    - id: accepted_order_count
+      applies_to: "accepted_clipper_haircut"
+      rule: "N is the number of unique closed, eligible orders with a verified accepted and released haircut in the cohort. A valid order is attributed to one cohort. A cohort with N at zero does not yield a normalized dataset."
+      inputs:
+        - "Linked work order"
+        - "accepted state"
+        - "release and tracked turnaround"
+      output: "N accepted service items"
+      source_ids:
+        - bruhn-buzzer
+    - id: exchange_per_service
+      applies_to: "all inventory rows"
+      rule: "For a non-reference exchange divide the total directly assigned amount plus properly allocated shares in the closed cohort by N. Include documented compatible failed attempts. Keep excluded, unallocated and carried-over quantities separate, and cross-check the measured totals before allocation."
+      inputs:
+        - "Attributable cohort exchange with unit and start/end records"
+        - N
+      output: "Quantity per reference flow"
+      source_ids:
+        - pef-multifunctionality
+    - id: shared_resource_fraction
+      applies_to: "cut_grid_power, hygiene_grid_power, laundry_grid_power, shared_grid_power"
+      rule: "After direct subdivision, multiply each physically shared source total by the eligible recorded driver divided by the driver over every recipient in the same measured period. Use this share once for normalization. Require a positive driver total."
+      inputs:
+        - "Measured residual and matched physical driver records"
+      output: "Eligible cohort energy and activity totals"
+      source_ids:
+        - pef-multifunctionality
+    - id: equipment_life_fraction
+      applies_to: "clipper_asset, replacement_guard, replacement_blade, cape_asset, chair_asset"
+      rule: "For each asset, divide recorded eligible duty by total lifetime duty on the same basis. Sum asset-equivalent portions across units and normalize over the closed cohort. Align end-of-life burdens to the asset lifetime treatment used and track whether already present upstream."
+      inputs:
+        - "Recorded duty and compatible lifetime duty"
+        - "asset bill"
+        - N
+      output: "Asset unit equivalents per reference flow"
+      source_ids:
+        - wahl-professional-clipper-manual
+        - pef-multifunctionality
+    - id: divide_laundry_batch
+      applies_to: "cape_laundry_service, laundry_grid_power, laundry_water, laundry_detergent, laundry_effluent"
+      rule: "Use the eligible dry textile mass divided by comparable total dry textile mass to split the quantities of that batch where appropriate. Attribute each cleaned cape's allocated load across its actual supported uses. Apply only one delivery branch to a given batch."
+      inputs:
+        - "Batch totals"
+        - "dry masses"
+        - "laundry provenance and linked cape uses"
+      output: "Eligible batch quantities for service normalization"
+      source_ids:
+        - ohio-neck-protection
+        - pef-multifunctionality
+    - id: route_mass_and_water
+      applies_to: "hair_clippings, spent_neck_strip, mixed_cutting_waste, hygiene_effluent, laundry_effluent, spent_chemical"
+      rule: "Verify opening stock plus recorded generation against closing stock, outbound transfer, documented retention and physical losses. Parameterize moisture basis and packaging tare. Material handled as mixed waste is included in just that measured transfer. Use the actual volume basis and record conversion density if a waste mass is available instead of volume."
+      inputs:
+        - "Net weights"
+        - "meter windows"
+        - "actual routes"
+        - "liquid retention and solids records"
+      output: "Verified amounts and treatment exchanges by route"
+      source_ids:
+        - ohio-equipment-sanitation
+        - ohio-neck-protection
+  data_quality_requirements:
+    - id: quality_scope
+      applies_to: "service cohort"
+      requirement: "Build a comparable set by dry route, initial hair length class when material, agreed guard and blade setting, covered zones and finish. Keep case-specific schedules and charges out of engineering data."
+      evidence: "Service schedule, work order and documented acceptance"
+    - id: quality_power
+      applies_to: "equipment and premises"
+      requirement: "Record grid region, delivered kWh, meter accuracy, supported duty cycles, charge crossovers and co-metering. Test both unmetered and shared-load sensitivity where relevant. Keep any residual unresolved until justified."
+      evidence: "Utility invoice, meter calibration and test of charge and circuit overlap"
+    - id: quality_waste
+      applies_to: "all residuals"
+      requirement: "Keep net flow identities and observed conditions distinct by destination. Conduct short tared collection trials if mixed-bin numbers are all that exist. Disclose uncollected hair, differential moisture and any actual chemical emission or treatment gap without declaring these zero."
+      evidence: "Weighing, component observations, shipping and wastewater records"
+    - id: quality_life
+      applies_to: "durable capital and recurring hygiene"
+      requirement: "Retain supplier scope and operational service/maintenance history. Verify original kit, replacements, repair and waste allocation. Keep actual laundry cycles distinguishable from asset manufacture."
+      evidence: "Asset history, material labels, cycle records, life evidence and retirements"
+    - id: quality_coverage
+      applies_to: "all inventory"
+      requirement: "Characterize each applicable driver and exchange as measured, linked, evidenced zero, outside present route or missing. A blank is missing. Where actual consumables, heat, air emissions, effluent, purchases, packaging or transport are material and absent from the representative cards, add one atomic exchange for each documented physical flow and report the data gap until linked."
+      evidence: "Measurement and procurement files, physical reconciliation and sensitivity check"
+validation_rules:
+  - rule_id: verify_output
+    applies_to: "accepted_clipper_haircut"
+    rule: "Reject a normalized result without at least one unique eligible haircut that was accepted and released and has attributable reset evidence. Reject wash bundles, multiple guarded cut lengths, facial hair work and duplicate outputs."
+    source_ids:
+      - unsd-cpc-ver3-explanatory-notes
+      - bruhn-buzzer
+  - rule_id: verify_cohort
+    applies_to: "clipper_cut, station_turnover, cape_laundry"
+    rule: "Reconcile openings and closings, failures, retries, completed service, cleaning and supplier batches. A pending acceptance or release yields no output yet. Establish one eventual cohort for each order and its loads."
+    source_ids:
+      - pef-multifunctionality
+  - rule_id: verify_utility
+    applies_to: "cut_grid_power, hygiene_grid_power, laundry_grid_power, shared_grid_power"
+    rule: "Require meter boundary, period, route and allocated shares. Confirm AC wall energy is counted once and battery discharge, site residual and laundry purchases do not duplicate energy."
+    source_ids:
+      - wahl-professional-clipper-manual
+      - pef-multifunctionality
+  - rule_id: verify_residuals
+    applies_to: "station_turnover, cape_laundry, assets_support"
+    rule: "Confirm actual separate and mixed transfer balances and legitimate sewer/treatment outlets. Match actual products and permitted cleaning, waste class and disposal routes. Flag direct releases where fate or quantity remains unresolved."
+    source_ids:
+      - ohio-equipment-sanitation
+      - ohio-neck-protection
+      - wahl-professional-clipper-manual
+  - rule_id: verify_lifetime
+    applies_to: "assets_support"
+    rule: "Require nonnegative service portions, appropriate positive lifetime denominators, traceable kit boundaries and model-specific life data or disclosed scenario basis. Reconcile plausible retirement and prevent duplicate capital or life-end treatment."
+    source_ids:
+      - wahl-professional-clipper-manual
+      - pef-multifunctionality
+  - rule_id: verify_precision
+    applies_to: "exchange records and scenarios"
+    rule: "Preserve uncertainty, missing cells and allocation remainder. Document comparisons only within equivalent service scope and coverage. Seek review where actual observations reveal significant unrepresented variants or losses."
+    source_ids:
+      - pef-multifunctionality
+published_dataset_profile:
+  dataset_role: "One foreground dry single-length electric clipper haircut service, with linked supporting processes"
+  downstream_use: "Model a documented fixed-site barber operation and compare equivalent cuts with matched quality and system boundaries"
+  allowed_use: "Matching dry paid all-over service with traceable acceptance, release, hygienic close-out and documented site and upstream processes"
+  excluded_use: "Generic hairdressing average, a full wash/styling bundle, a separate beard shave, clipper manufacturing, retail or confirmed compliance claim"
+  required_metadata: "Reference flow qualifiers, activity and site period, physical drivers and allocation, waste routing, unresolved identity or measurement gaps"
+  required_quality_disclosure: "Meter and scale coverage, failed and open orders, equipment scope and life, laundry and treatment match, cut-offs and uncertainty"
+  update_trigger: "Change in the accepted service conditions, equipment and charging, hygiene/cape method, actual receiving route, or units and shared-load basis"
+data_sources:
+  - id: "unsd-cpc-ver3-explanatory-notes"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 532, subclasses 97210 and 97220. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "CPC coverage of hair cuts, hair washing, styling, shaving, beard work and colouring and neighboring cosmetic services."
+  - id: "bruhn-buzzer"
+    type: "literature"
+    reference: "BRUHN Barbershop, Buzzer, “What is included”, “What happens in the chair” and FAQ about beard visits. https://www.bruhn.nl/en/services/buzzer"
+    used_for: "One paid whole-head clipper case and separate beard offering. Verify actual dry condition and measures in each study."
+  - id: "wahl-professional-clipper-manual"
+    type: "handbook"
+    reference: "Wahl Professional, Cord/Cordless Lithium-Ion Clipper, PDF p. 1, “Clipper Use”, “Charging the Battery”, “Blade Care and Oiling” and “Clipper Disposal and Recycling”. https://www.wahlpro.com/amfile/file/download/file/3381/product/4975/"
+    used_for: "A compatible professional model family documents alternative mains and battery operation, blade lubrication and handling of integrated battery/clipper at retirement. No default energy, life or use rates."
+  - id: "ohio-equipment-sanitation"
+    type: "standard"
+    reference: "Ohio Administrative Code Rule 4713-15-15, effective 30 May 2022, PDF p. 1, paragraphs (A), (D) and (E). https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4713/0/15/4713-15-15_20220530.pdf"
+    used_for: "Local example of device-specific cleaning and removal of debris before disinfection of applicable equipment, attachments and cleaning tools."
+  - id: "ohio-neck-protection"
+    type: "standard"
+    reference: "Ohio Administrative Code Rule 4713-15-05, effective 1 January 2026, PDF p. 1, operative paragraph. https://codes.ohio.gov/assets/laws/administrative-code/authenticated/4713/0/15/4713-15-05_20260101.pdf"
+    used_for: "Local example of draping, cape contact and laundering, and separate neck barriers. No laundry rate or prescription for other sites."
+  - id: "pef-multifunctionality"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279, corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivision and physical allocation hierarchy. Site-specific haircut, equipment and laundry drivers must be substantiated separately."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:40ab4d4eabe7c26ea5cdaadd81500df2d46a85756a6071103c612f6f81d2b90c"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6474"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6474
+          line: 59
+          column: 1
+        end:
+          offset: 10073
+          line: 80
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One client orders and arrives with dry, cuttable scalp hair for a specific single-length cut. Provider-side order preparation, setup and attributable supplies are included when used. |\n| starting_condition_role | Client brings the scalp hair as an existing physical condition. Measure what becomes cut waste where collected. |\n| product_classification_scope | Separately purchased fixed-site dry guarded scalp cutting |\n| recursive_input_rule | Link electricity, water, actual supplied products and their packaging, reusable assets, laundering and disposal to applicable supplier or foreground processes. For shared support, put the same physical import or treatment on only one path. |\n| upstream_dataset_requirement | Match the grid, utility region, delivered energy, item specifications, product formulation and packaging, actual asset model or justified substitute, and waste receiver route to the site and study interval. |\n| disclosure | Record site and cohort, guard/zone conditions, hygiene practice, asset lives, waste boundary and all missing upstream data, cut-offs and exclusions. |\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_route | clipper_cut | Use a separately identifiable chargeable dry whole-scalp haircut. Confirm that client hair was neither washed nor wetted by the provider within this work order and that no other bundled treatment is counted. | unsd-cpc-ver3-explanatory-notes, bruhn-buzzer |\n| boundary_delivery | clipper_cut, station_turnover | Start when order preparation or specific setup begins. Log final client acceptance and release. Include prep, corrective passes and required station reset accounting through the later of acceptance, release and attributed hygiene close-out. The physical release may precede reset. Treat batch cape washing, asset end-of-life and waste handling as attributable supporting processes linked by records even when they occur off site or later. | bruhn-buzzer, ohio-equipment-sanitation, ohio-neck-protection |\n| boundary_hygiene | station_turnover, cape_laundry | Follow local and device-specific turnaround requirements for removal of clippings, cleaning and disinfection of applicable components, cape segregation and return of suitable equipment. The Ohio rules illustrate actual local practice. The Wahl manual prohibits soaking for the cited device. Match the permitted practice to the actual equipment at the study site. Allocate sanitation even when the service itself is dry. | ohio-equipment-sanitation, ohio-neck-protection, wahl-professional-clipper-manual |\n| boundary_upstream_and_exclusions | study boundary | Include the foreground service, upstream supplies and energy and their transport, attributable equipment and the transport/treatment of wastes. Customer hair growth, home grooming, client travel to the fixed site, and staff commuting fall outside the gate. Specify any general building infrastructure cut-off separately and justify materiality. Meter attributable operation of onsite lighting, ventilation and other services. | pef-multifunctionality |\n| boundary_incident | clipper_cut, station_turnover | Record and segregate abnormal or contaminated waste under the actual site protocol. Include used resources from a failed attempt on an eligible order, but close any incident-related waste as its documented distinct route. Seek case review if a quantitatively relevant route lies beyond the ordinary clean-hair scope. | ohio-equipment-sanitation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 167
+              line: 8
+              column: 1
+            end:
+              offset: 219
+              line: 8
+              column: 53
+          text: "# Dry single-length electric clipper haircut service"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6474
+              line: 59
+              column: 1
+            end:
+              offset: 6495
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_33017"
+      family: "allocation"
+      span:
+        start:
+          offset: 33017
+          line: 569
+          column: 1
+        end:
+          offset: 36632
+          line: 580
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_orders | eligible work orders and closed cohorts | Assign measurements directly to an order when practical. Count one service only after the stated completion checks. A correction remains with its original work order. Assign resources from a failed or cancelled eligible order with actual prep or cutting to the same site, route and comparable cohort. Keep no-load cancellations in the activity register. Separate documented trials, training without a valid customer order and other service routes from this cohort. | pef-multifunctionality |\n| allocate_shared | shared utilities, devices and atmosphere control | Subdivide circuits and zoned loads, then use the measured physical relation for any common remainder. For example, use occupied chair-minutes for comparable local task lighting or ventilated area-hours for a physically uniform shared air zone. Include attributable opening, reset and standby. Reconcile all assigned shares plus any disclosed unassigned balance to the meter or purchase total. A booking price or generic per-visit share cannot replace the physical driver. | pef-multifunctionality |\n| allocate_charge | corded and cordless clips | Use measured wall draws, including losses and standby. Directly assign distinct sessions when possible. If several jobs share a charger cycle, allocate charge using measured device duty or a validated relationship between loaded time and battery draw for that device. For cross-period charging follow charge session IDs and the opening/closing battery state or select balanced rechargeable cohorts. Keep any unassignable amount explicit. | wahl-professional-clipper-manual, pef-multifunctionality |\n| allocate_assets | clipper kit, replacement parts, chair and cape | Apply service load divided by comparable lifetime load for each asset class. Pair actual loaded clipper/replaceable blade time, use count for a guard or cape, and occupied time for a chair to complete life records on the same bases. Use retirement/service histories or inspectable rated duty matched to use and disclose scenario uncertainty for incomplete cohorts. Verify that equivalent units summed over the full life reconcile to assets introduced, including replacements and separate battery where documented. | wahl-professional-clipper-manual, ohio-neck-protection, pef-multifunctionality |\n| allocate_cape | measured laundry loads and cape use | Record which hygiene cycles occur and which sessions (or matching pools) they support. For mixed but technically comparable textile loads, allocate resources of each wash/dry batch by net dry textile mass and link each cape's share to its observed uses since its last cycle. If treatments or load characteristics differ, subdivide by program or measure a validated physical driver. If laundry is purchased, use one supplier branch per batch and track inclusive transport and treatment. | ohio-neck-protection, pef-multifunctionality |\n| allocate_waste | sweepings, cleaning and asset retirement | Trace net physical outputs to receivers and distinguish each fraction measured separately from actual mixed-bin transfer. Do not credit routine discarded hair or assume the receiving technology. A separately contracted hair recovery product or a marketed co-product requires different scope review and a partition that conserves total burdens. Record actual disposal routes even when treatment datasets remain unavailable. | ohio-equipment-sanitation, wahl-professional-clipper-manual, pef-multifunctionality |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 167
+              line: 8
+              column: 1
+            end:
+              offset: 219
+              line: 8
+              column: 53
+          text: "# Dry single-length electric clipper haircut service"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 33017
+              line: 569
+              column: 1
+            end:
+              offset: 33057
+              line: 569
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_56023"
+      family: "validation"
+      span:
+        start:
+          offset: 56023
+          line: 635
+          column: 1
+        end:
+          offset: 58135
+          line: 646
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_output | accepted_clipper_haircut | Reject a normalized result without at least one unique eligible haircut that was accepted and released and has attributable reset evidence. Reject wash bundles, multiple guarded cut lengths, facial hair work and duplicate outputs. | unsd-cpc-ver3-explanatory-notes, bruhn-buzzer |\n| verify_cohort | clipper_cut, station_turnover, cape_laundry | Reconcile openings and closings, failures, retries, completed service, cleaning and supplier batches. A pending acceptance or release yields no output yet. Establish one eventual cohort for each order and its loads. | pef-multifunctionality |\n| verify_utility | cut_grid_power, hygiene_grid_power, laundry_grid_power, shared_grid_power | Require meter boundary, period, route and allocated shares. Confirm AC wall energy is counted once and battery discharge, site residual and laundry purchases do not duplicate energy. | wahl-professional-clipper-manual, pef-multifunctionality |\n| verify_residuals | station_turnover, cape_laundry, assets_support | Confirm actual separate and mixed transfer balances and legitimate sewer/treatment outlets. Match actual products and permitted cleaning, waste class and disposal routes. Flag direct releases where fate or quantity remains unresolved. | ohio-equipment-sanitation, ohio-neck-protection, wahl-professional-clipper-manual |\n| verify_lifetime | assets_support | Require nonnegative service portions, appropriate positive lifetime denominators, traceable kit boundaries and model-specific life data or disclosed scenario basis. Reconcile plausible retirement and prevent duplicate capital or life-end treatment. | wahl-professional-clipper-manual, pef-multifunctionality |\n| verify_precision | exchange records and scenarios | Preserve uncertainty, missing cells and allocation remainder. Document comparisons only within equivalent service scope and coverage. Seek review where actual observations reveal significant unrepresented variants or losses. | pef-multifunctionality |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 167
+              line: 8
+              column: 1
+            end:
+              offset: 219
+              line: 8
+              column: 53
+          text: "# Dry single-length electric clipper haircut service"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 56023
+              line: 635
+              column: 1
+            end:
+              offset: 56045
+              line: 635
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_route"
+      identity_kind: "explicit"
+      unit_id: "normative_6474"
+      source_span:
+        start:
+          offset: 7754
+          line: 74
+          column: 1
+        end:
+          offset: 8044
+          line: 74
+          column: 291
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_delivery"
+      identity_kind: "explicit"
+      unit_id: "normative_6474"
+      source_span:
+        start:
+          offset: 8045
+          line: 75
+          column: 1
+        end:
+          offset: 8603
+          line: 75
+          column: 559
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_hygiene"
+      identity_kind: "explicit"
+      unit_id: "normative_6474"
+      source_span:
+        start:
+          offset: 8604
+          line: 76
+          column: 1
+        end:
+          offset: 9163
+          line: 76
+          column: 560
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_upstream_and_exclusions"
+      identity_kind: "explicit"
+      unit_id: "normative_6474"
+      source_span:
+        start:
+          offset: 9164
+          line: 77
+          column: 1
+        end:
+          offset: 9670
+          line: 77
+          column: 507
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_incident"
+      identity_kind: "explicit"
+      unit_id: "normative_6474"
+      source_span:
+        start:
+          offset: 9671
+          line: 78
+          column: 1
+        end:
+          offset: 10071
+          line: 78
+          column: 401
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_orders"
+      identity_kind: "explicit"
+      unit_id: "normative_33017"
+      source_span:
+        start:
+          offset: 33130
+          line: 573
+          column: 1
+        end:
+          offset: 33683
+          line: 573
+          column: 554
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared"
+      identity_kind: "explicit"
+      unit_id: "normative_33017"
+      source_span:
+        start:
+          offset: 33684
+          line: 574
+          column: 1
+        end:
+          offset: 34253
+          line: 574
+          column: 570
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_charge"
+      identity_kind: "explicit"
+      unit_id: "normative_33017"
+      source_span:
+        start:
+          offset: 34254
+          line: 575
+          column: 1
+        end:
+          offset: 34800
+          line: 575
+          column: 547
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_33017"
+      source_span:
+        start:
+          offset: 34801
+          line: 576
+          column: 1
+        end:
+          offset: 35466
+          line: 576
+          column: 666
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_cape"
+      identity_kind: "explicit"
+      unit_id: "normative_33017"
+      source_span:
+        start:
+          offset: 35467
+          line: 577
+          column: 1
+        end:
+          offset: 36057
+          line: 577
+          column: 591
+    - pointer: "/allocation_rules/5"
+      rule_id: "allocate_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_33017"
+      source_span:
+        start:
+          offset: 36058
+          line: 578
+          column: 1
+        end:
+          offset: 36630
+          line: 578
+          column: 573
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_output"
+      identity_kind: "explicit"
+      unit_id: "normative_56023"
+      source_span:
+        start:
+          offset: 56118
+          line: 639
+          column: 1
+        end:
+          offset: 56443
+          line: 639
+          column: 326
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_56023"
+      source_span:
+        start:
+          offset: 56444
+          line: 640
+          column: 1
+        end:
+          offset: 56750
+          line: 640
+          column: 307
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_utility"
+      identity_kind: "explicit"
+      unit_id: "normative_56023"
+      source_span:
+        start:
+          offset: 56751
+          line: 641
+          column: 1
+        end:
+          offset: 57089
+          line: 641
+          column: 339
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_56023"
+      source_span:
+        start:
+          offset: 57090
+          line: 642
+          column: 1
+        end:
+          offset: 57480
+          line: 642
+          column: 391
+    - pointer: "/validation_rules/4"
+      rule_id: "verify_lifetime"
+      identity_kind: "explicit"
+      unit_id: "normative_56023"
+      source_span:
+        start:
+          offset: 57481
+          line: 643
+          column: 1
+        end:
+          offset: 57827
+          line: 643
+          column: 347
+    - pointer: "/validation_rules/5"
+      rule_id: "verify_precision"
+      identity_kind: "explicit"
+      unit_id: "normative_56023"
+      source_span:
+        start:
+          offset: 57828
+          line: 644
+          column: 1
+        end:
+          offset: 58133
+          line: 644
+          column: 306
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6474"
+      source_span:
+        start:
+          offset: 6474
+          line: 59
+          column: 1
+        end:
+          offset: 6495
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6474"
+      source_span:
+        start:
+          offset: 6523
+          line: 63
+          column: 1
+        end:
+          offset: 7681
+          line: 70
+          column: 166
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_33017"
+      source_span:
+        start:
+          offset: 33017
+          line: 569
+          column: 1
+        end:
+          offset: 33057
+          line: 569
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_56023"
+      source_span:
+        start:
+          offset: 56023
+          line: 635
+          column: 1
+        end:
+          offset: 56045
+          line: 635
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:40ab4d4eabe7c26ea5cdaadd81500df2d46a85756a6071103c612f6f81d2b90c"
+  generated_content_sha256: "sha256:b54ca05c6707f7e7aef92a7c07978e5edd23f548f71bfc227afdbb5a1602f07a"

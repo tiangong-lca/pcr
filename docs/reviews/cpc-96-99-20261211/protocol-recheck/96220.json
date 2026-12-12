@@ -1,0 +1,215 @@
+{
+  "author_commit": "32f6e73392b63acfe308e317d4d9e7915e81bf35",
+  "integration_commit": "6137da5e4bb7ac6dadd94639cb605ac975e87644",
+  "previous_review": "docs/reviews/cpc-96-99-20261211/follow-up/96220.json",
+  "machine": {
+    "schema_version": 1,
+    "kind": "pcr-machine-check",
+    "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/performing-arts-event-production-and-presentation-services",
+    "workspace": "current",
+    "files": {
+      "manifest.yaml": "f6fe76c7293f91ae0072f8ac19cbcbe51b20ef5bda23016583bb63fbd1ed81f6",
+      "pcr.en-US.md": "5dfcf3cfd436be1021a925fdae2e41ec7496ba5ec65a2c9091c45eea9c643a33",
+      "pcr.zh-CN.md": "d1c8067e75990ca69aa51a0043d46e70c1f93be46936fc1214d2410e53ab14be",
+      "structured.yaml": "752e2d4288f044f1adf5f3f4f8cd6958ab2e6a4480ac8edbe83fbd187f576de6"
+    },
+    "options": {
+      "strict": true,
+      "verify_uuids": true,
+      "check_materials": true
+    },
+    "commit_sha": "32f6e73392b63acfe308e317d4d9e7915e81bf35"
+  },
+  "independent_factual_review": {
+    "schema_version": 1,
+    "kind": "pcr-factual-review",
+    "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/performing-arts-event-production-and-presentation-services",
+    "workspace": "current",
+    "files": {
+      "manifest.yaml": "f6fe76c7293f91ae0072f8ac19cbcbe51b20ef5bda23016583bb63fbd1ed81f6",
+      "pcr.en-US.md": "5dfcf3cfd436be1021a925fdae2e41ec7496ba5ec65a2c9091c45eea9c643a33",
+      "pcr.zh-CN.md": "d1c8067e75990ca69aa51a0043d46e70c1f93be46936fc1214d2410e53ab14be",
+      "structured.yaml": "752e2d4288f044f1adf5f3f4f8cd6958ab2e6a4480ac8edbe83fbd187f576de6"
+    },
+    "author_id": "/root/events_protocols",
+    "reviewer_id": "/root/review_events",
+    "conclusion": "pass",
+    "dimensions": [
+      {
+        "id": "F01",
+        "conclusion": "pass",
+        "finding": "以同组唯一完成且获承接方确认的实际现场演出作为正分母；台时、旅客公里、车公里及住宿保留各自量纲。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#3-reference-flow / #8-foreground-data-collection-calculation-and-quality-rules (`normalize_accepted_shows`, `route_and_energy_reconcile`)",
+            "source_ref": "materials:0eaeb82044e2745b2d3db49ccd4dab7d2d98f489227b393358b40edaa73b64f8/presenter-event-and-fee",
+            "locator": "FICT 原 HTML 2026-03-19，观众、票数及费用字段，提取可见行 28–96",
+            "observation": "331 位观众和 110 张票对应一个节目记录，费用未分解为具体物理量。PCR 自定用实际起止及承接方签认限定完成场次。试算 600 W×2 h+300 W×1 h 得 1.5 kWh，加同组共用布台 0.5 kWh，若两场等效、另有一次无新增电耗的中止，结果每场 1 kWh。中止不增加场数。"
+          }
+        ]
+      },
+      {
+        "id": "F02",
+        "conclusion": "pass",
+        "finding": "实际退库、留装与已接收废物分别记录；母子表、车辆和供应商库存范围核对闭合。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#6-process-inventory-structure / #8-foreground-data-collection-calculation-and-quality-rules (`cp_assets_stage`, `cp_assets_strike`)",
+            "source_ref": "materials:3fff90a33e6e9221c57867e2f1cbf2418ab4a76a86f9f32fcde4829373511093/scenery-afterlife-12",
+            "locator": "Theatre Green Book v2 Sustainable Productions June 2024 印刷 p.12，Evaluation、Designing and Making for Disassembly",
+            "observation": "指南示范按重量盘点及可拆卸复用，不给演出废料量。按 PCR 的工单批次规则，若出库 10 kg、退库 2 kg、装后续用 7 kg、收据确认废弃 1 kg，则 10=2+7+1；废物实测仅 1 kg，已覆盖处理不另计。母量相同时保留各阶段实际互斥，车辆按实际路段、装载和返空去重。"
+          }
+        ]
+      },
+      {
+        "id": "F03",
+        "conclusion": "pass",
+        "finding": "共用巡演及场馆技术各按实物池分配；全寿命资产份额与当期耗材和实际处置分账。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#7-allocation-and-co-product-treatment / #8-foreground-data-collection-calculation-and-quality-rules (`whole_life_allocation`)",
+            "source_ref": "materials:3fff90a33e6e9221c57867e2f1cbf2418ab4a76a86f9f32fcde4829373511093/touring-freight-and-crew",
+            "locator": "Theatre Green Book v2 June 2024 印刷 p.18，Key Principles、Freight、Touring Technical Equipment",
+            "observation": "指南区分人行和货运并提到承接场馆既有设备，无分配系数。PCR 自定先直归、再按所有相关用户归属。实际 120 车公里含返空，若支持同组两等效完成场次，则各 60，实际共车人不再计为同车另一服务。灯具分配 5/100 h=0.05 台，其余用途 0.95，不是新增资产或实物产率。"
+          }
+        ]
+      },
+      {
+        "id": "F04",
+        "conclusion": "pass",
+        "finding": "以实际技术贡献纳入受托室内木偶剧，三阶段均已恢复有证据才归属的演出专属暖冷，区分供能和灯光音响，不纳入无关场馆基载。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#5-system-boundary / #8-foreground-data-collection-calculation-and-quality-rules (`cp_stage_power_stage`, `cp_stage_power_perform`, `cp_stage_power_strike`)",
+            "source_ref": "materials:7759456757517c79462055c48f55c1660ee5dafc4d7d3e787b9eae68934dc4ed/cpc-96220",
+            "locator": "UNSD CPC 3.0 2025-06-30 p.525，96210、96220、96230；比对双语原 `cp_stage_power` 与 V2 三协议",
+            "observation": "UNSD 区分木偶剧制作呈现、推广及场馆运营，不给暖冷判定规则。V2 布置、实演与撤场都要求实际记录或实测才追溯演出专属暖冷，在独立真实供给边界保留，撤场结算还核交叉工序及捆绑范围。如布置和实演共享有证暖冷总量，分期核对后只计一次，普通楼宇基载不入场次。"
+          }
+        ]
+      },
+      {
+        "id": "F05",
+        "conclusion": "pass",
+        "finding": "分开验证有记录的法语场次、工作坊、英语剧目技术附件及跨剧团的实践指南，成稿未转用计划值作实测数。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#1-scope-and-applicability / #11-data-sources",
+            "source_ref": "materials:f7a61bbb56bc4811f8971cec2b0452d936c61d4f599b0e0df2a12ad1ee7576c3/setup-and-host-staff-2",
+            "locator": "176 Steps Technical Rider Québec English publisher snapshot p.2 §§1–4",
+            "observation": "技术附件按加拿大内外和场地条件给计划布置和演出长度、人员、尺寸；不证明实际法语场次的时长、设备数量和能耗。新稿要求按实测设备、时段和功率核算，不采用附件数值。"
+          },
+          {
+            "pcr_pointer": "pcr.zh-CN.md#11-数据源",
+            "source_ref": "materials:0eaeb82044e2745b2d3db49ccd4dab7d2d98f489227b393358b40edaa73b64f8/separate-workshop",
+            "locator": "FICT 事后报告可见行 97–136，2026-03-18 工作坊及参加人数",
+            "observation": "工作坊在不同日期和场馆内的舞蹈教室，实到 13 人，不能纳入翌日现场演出产出。"
+          }
+        ]
+      },
+      {
+        "id": "F06",
+        "conclusion": "pass",
+        "finding": "台面材料、布景支承、灯光和扩声为条件性的实物清单，舞台技术资料为配置证据，实际流和电源须独立验证。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#6-process-inventory-structure (`replacement_vinyl_floor_covering`, `live_stage_sound_electricity`, `touring_aluminium_set_support_share`)",
+            "source_ref": "materials:f7a61bbb56bc4811f8971cec2b0452d936c61d4f599b0e0df2a12ad1ee7576c3/sound-and-tour-logistics-4",
+            "locator": "176 Steps Technical Rider 原始 PDF pp.3–4，§§5、7–11",
+            "observation": "p.3 列 vinyl 地面和含独立钢板的铝结构，p.4 细分场馆扩声与巡演方播放链、列场馆卸载和箱式车。新稿要求材料相符、结构部件不重复、功耗和运输按实际，不用附件断定聚合物、车动力或具体选流 UUID。实测调光和辅助/基础设备界面 V2 两语言均可追踪。"
+          }
+        ]
+      },
+      {
+        "id": "F07",
+        "conclusion": "pass",
+        "finding": "对照未拆双语四项协议和新版，准备尝试、技术阶段、供能、资产与退回签收各有实际记录，暖冷边界的修订两语言一致。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md#8-foreground-data-collection-calculation-and-quality-rules / pcr.zh-CN.md#8-前景数据采集计算与质量规则 (`cp_show_stage`, `cp_show_perform`, `cp_show_strike`, `cp_route`)",
+            "source_ref": "materials:f7a61bbb56bc4811f8971cec2b0452d936c61d4f599b0e0df2a12ad1ee7576c3/setup-and-host-staff-2",
+            "locator": "原 PDF p.2 §§1–3，逐字段比对冻结的双语 `cp_show` 与 `cp_route`",
+            "observation": "未拆 `cp_show` 的每次准备尝试、复跑、取消/中止、实际现场和撤场交接分别在装台事件、实演日志和撤场工单。日期、真实场馆和双方人员交接按阶段细化，承接方签认和可接受替代只归同一个演出。发车、实有回程及路线关账仍由未改 `cp_route` 对应。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md#8-foreground-data-collection-calculation-and-quality-rules / pcr.zh-CN.md#8-前景数据采集计算与质量规则 (`cp_stage_power_stage`, `cp_stage_power_perform`, `cp_stage_power_strike`, `cp_assets_stage`, `cp_assets_strike`)",
+            "source_ref": "materials:3fff90a33e6e9221c57867e2f1cbf2418ab4a76a86f9f32fcde4829373511093/scenery-afterlife-12",
+            "locator": "原 PDF p.12，逐字段比对冻结双语 `cp_stage_power`、`cp_assets`",
+            "observation": "各阶段切换、代表实测工况、与控制设备状态和供给/校准基准的对应齐全，独立供暖/制冷只在有据时归属。铺装领退按批次、实际维修及废地材按接收回执；设备按阶段及各真实使用者的历史、现在和有据剩余期限记录，移交和退役证据独立。两语言使用同等抽样、报废与收据约束。"
+          }
+        ]
+      }
+    ]
+  },
+  "disposition": "pass",
+  "verification": {
+    "measurements": 73,
+    "skipped": 0,
+    "quantity_range_warnings": 9,
+    "two_syncs_identical": true,
+    "bilingual": true,
+    "controller_reran_strict_uuid_materials_and_review": true
+  },
+  "protocol_comparison": {
+    "original_commit": "2a819eebeddcb9b55cafc8cda8390978833ef147",
+    "previous_commit": "a1760b71fadc48c1569349aac8f5e43c686e3119",
+    "restored": [
+      {
+        "protocol_id": "cp_show_stage",
+        "process_id": "stage",
+        "original_protocol": "cp_show",
+        "en_line": 348,
+        "zh_line": 348
+      },
+      {
+        "protocol_id": "cp_show_perform",
+        "process_id": "perform",
+        "original_protocol": "cp_show",
+        "en_line": 349,
+        "zh_line": 349
+      },
+      {
+        "protocol_id": "cp_show_strike",
+        "process_id": "strike",
+        "original_protocol": "cp_show",
+        "en_line": 350,
+        "zh_line": 350
+      },
+      {
+        "protocol_id": "cp_stage_power_stage",
+        "process_id": "stage",
+        "original_protocol": "cp_stage_power",
+        "en_line": 352,
+        "zh_line": 352
+      },
+      {
+        "protocol_id": "cp_stage_power_perform",
+        "process_id": "perform",
+        "original_protocol": "cp_stage_power",
+        "en_line": 353,
+        "zh_line": 353
+      },
+      {
+        "protocol_id": "cp_stage_power_strike",
+        "process_id": "strike",
+        "original_protocol": "cp_stage_power",
+        "en_line": 354,
+        "zh_line": 354
+      },
+      {
+        "protocol_id": "cp_assets_stage",
+        "process_id": "stage",
+        "original_protocol": "cp_assets",
+        "en_line": 355,
+        "zh_line": 355
+      },
+      {
+        "protocol_id": "cp_assets_strike",
+        "process_id": "strike",
+        "original_protocol": "cp_assets",
+        "en_line": 356,
+        "zh_line": 356
+      }
+    ],
+    "other_protocols_clarified": []
+  }
+}

@@ -1,10 +1,965 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96220"
-  title: "Performing arts event production and presentation services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.performing-arts-event-production-and-presentation-services"
+  classification_refs: "CPC 3.0 96220, narrower. Commissioned production and live presentation of one touring puppet-theatre show."
+  covered_products: "Staging and delivering one contracted live puppet-theatre performance in an indoor venue with touring company assets and evidenced host production contributions."
+  excluded_products: "Independent promotion, venue-only hire, individual performer engagements, publicity and audience operations, workshops and prerecorded performance."
+  representative_product: "One accepted public puppetry show, performed by the touring company with its own puppet/set assembly and agreed venue lighting/sound."
+  production_route: "Agree venue and touring plan → transport personnel and gear and assemble → focus lights and check audio/cues → present and confirm show → strike, return or hand off the kit and reconcile."
+  market_state: "Completed live presentation of the agreed production in front of the intended audience at the contracted host site, documented as fulfilled by the presenter."
+functional_unit:
+  what: "Production and live presentation of the booked existing puppet show at the specified indoor host venue."
+  how_much: "One completed and accepted performance linked to one performance ID, declared title/version, venue and performance start/end. A multi-show contract records distinct completed show IDs."
+  how_well: "Confirm the agreed production version, puppet/set operation, safe agreed stage and blackout setup, cue readiness in actual light/sound conditions, contracted duration and live audience delivery, and host confirmation of any approved deviation. Test only actual conditions and client requirements. Attendance and seats describe context."
+  how_long_or_cycle: "Include the linked tour dispatch, setup and required rehearsal, the completed performance, strike and the attributable transfer to another stop or back to the agreed base. Each actual leg is shared across its benefiting shows once."
+  reference_flow_link: "accepted_live_puppet_show"
+system_boundary:
+  rules:
+    - rule_id: tour_resource_boundary
+      applies_to: "depot and contracted route"
+      rule: "Include company crew and stage-kit movements, actual technical inspections or required overnight stays, and the attributable departure and subsequent legs or return. Record any shared or partly empty movements once. Audience travel, unrelated production movements and workshops are separated by actual route and purpose."
+      source_ids:
+        - mifo-performance
+        - tdo-rider
+        - greenbook-tour
+    - rule_id: physical_stage_and_host
+      applies_to: "venue interface and cues"
+      rule: "Keep a responsibility matrix for set and puppets, venue stage and technicians, lighting/control, amplification and actual technical utilities. Include pre-hang, focus, soundcheck and rehearsal, live cues and strike where they cause resource use. Include the venue's real technical contribution once, even when separately supplied or charged. Exclude front-of-house and unrelated house operation."
+      source_ids:
+        - tdo-rider
+        - mifo-performance
+        - unsd-96220
+    - rule_id: used_made_and_discarded
+      applies_to: "kits, venue apparatus and waste"
+      rule: "Include apportioned production assets, actual repairs, distinct replacements and documented provider or venue equipment. Verify reuse/return, retired components and actual disposal. Retained touring kits are carried forward, and only actual irreversible discards enter waste on a compatible boundary."
+      source_ids:
+        - tdo-rider
+        - greenbook-tour
+boundary_abstraction:
+  declared_starting_condition: "Contracted touring show, known cast and current touring set, accepted technical arrangements with an operating indoor venue and defined departure/return or tour legs."
+  starting_condition_role: "Identifies the performance ID, kit custody, company/host responsibilities and causal transport. Include the use share of physical equipment already made and separately identify any actual replacement work."
+  product_classification_scope: "Live presentation by the touring company with its contracted production inputs and host technical interface."
+  recursive_input_rule: "Include additional focus/rehearsal and technical recovery caused by the same show, aborted attempts and return and re-routing within the matched tour ledger. Separate independently booked final shows and workshops."
+  upstream_dataset_requirement: "Link actual venue utility, company freight, separated passenger services/lodging, equipment manufacture and restoration, consumed repair materials and actual discarded residues or equipment."
+  disclosure: "Declare who supplies, pays and physically operates each item, site and tour periods, loading and stage scope, active/standby state, asset inventory and contracted exclusions."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted touring puppet-theatre performance"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Company and host and venue"
+    - "title and performance ID and version"
+    - "actual successful show duration and audience context"
+    - "dated readiness and acceptance"
+    - "technical rider division and actual substitutes"
+    - "touring legs and riders and loads"
+    - "site stage meters and phases"
+    - "equipment life and treatment"
+    - "repeats and cancellations and period close."
+reference_flows:
+  []
+measurement_rules:
+  - id: completed_performance
+    applies_to: "accepted live production"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Count each documented completed live audience performance once. Rehearsals, aborted runs, ticket sales and workshop enrolments do not count. Record actual stage performance start/end and material pauses in minutes, independent of setup occupancy."
+  - id: road_and_lodging
+    applies_to: "company transport and accommodation"
+    required_property_ref:
+      name: "Transport activity and count"
+      uuid: ""
+    required_unit: "vehicle-km; passenger-km; guest-night"
+    rule: "Use odometer or verified operator leg distance and actual aboard crew or net cargo, vehicle/fuel and tour/other uses. Passenger-km applies to a separately modelled passenger trip with actual travellers and distance. Use actual contracted guest nights and the provider's matching guest versus room basis. Actual vehicle movement or energy/operation model replaces any duplicate passenger or freight service model on the same vehicle."
+  - id: stage_energy_and_masses
+    applies_to: "venue utility, repairs and retired sets"
+    required_property_ref:
+      name: "Energy and mass"
+      uuid: ""
+    required_unit: "kWh; kg"
+    rule: "Use metered utility by load and phase, or matched measured W × h divided by 1,000. Record supplier or net physical measurements for distinct items. Tare containers and exclude retained undamaged reusable equipment from waste mass. Rated lighting power and rider request counts do not establish energy or manufactured asset quantities."
+process_map:
+  - id: tour
+    name: "Touring freight and company travel"
+    inclusion: "required"
+    inclusion_condition: "Use the matching route plan and actual legs or hires to/from the stage site."
+    role: "logistics"
+    quantitative_reference: "per reference flow"
+  - id: stage
+    name: "Load-in, setup and technical rehearsal"
+    inclusion: "required"
+    inclusion_condition: "Verify actual kit, host contributions, stage access, focus and cues."
+    role: "technical preparation"
+    quantitative_reference: "per reference flow"
+  - id: perform
+    name: "Live puppet performance and presenter acceptance"
+    inclusion: "required"
+    inclusion_condition: "Capture actual cues, completed show and presenter confirmation; retain incomplete histories."
+    role: "reference production and presentation"
+    quantitative_reference: "per reference flow"
+  - id: strike
+    name: "Strike, equipment allocation and material disposition"
+    inclusion: "required"
+    inclusion_condition: "Trace load-out and custody return, assets and actual repairs or waste."
+    role: "support and end of operation"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: tour
+    label: "Touring freight and company travel"
+    inputs:
+      product:
+        - row_id: tour_box_truck_operation
+          role: "Box truck road transport for touring puppet equipment"
+          name: "Box truck road transport for touring puppet equipment"
+          flow_type: "product"
+          property_unit: "Vehicle distance / vehicle-km"
+          description: "Use actual vehicle distance, type, energy carrier, load and complete attributable route including linked returns or empty legs. The source's vehicle size does not identify actual powertrain, consumption or payload. Use a compatible vehicle-operation and fuel dataset, or separately model the same stages with supported foreground records. Count vehicle, fuel and applicable operations once."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_route
+              source_ids:
+                - tdo-rider
+                - greenbook-tour
+            ranges: []
+        - row_id: separate_crew_road_transport
+          role: "Separately operated road passenger transport for touring crew"
+          name: "Separately operated road passenger transport for touring crew"
+          flow_type: "product"
+          property_unit: "Passenger distance / passenger-km"
+          description: "Only when travel occurs on a separately identified vehicle or booked service. Use actual route distance and passengers. Different transport modes are recorded separately; if sharing the freight vehicle, its operation is counted only once."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_route
+              source_ids:
+                - mifo-performance
+                - greenbook-tour
+            ranges: []
+        - row_id: tour_crew_accommodation
+          role: "Hotel overnight accommodation for touring crew"
+          name: "Hotel overnight accommodation for touring crew"
+          flow_type: "product"
+          property_unit: "Occupancy count / guest-night"
+          description: "When hotel stays are actual and attributable, use accepted guest-night evidence and verify supplier unit and scope. The contract fee or mention of accommodation does not establish guest nights."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_route
+              source_ids:
+                - mifo-performance
+                - greenbook-tour
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: stage
+    label: "Load-in, setup and technical rehearsal"
+    inputs:
+      product:
+        - row_id: setup_stage_electricity
+          role: "Grid electricity for load-in, lighting focus and technical rehearsal"
+          name: "Grid electricity for load-in, lighting focus and technical rehearsal"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Measure show-specific stage and sound/lighting commissioning loads including attributable pre-hang and resets. Log circuits and clear cutoff between preparation and performance; additional preparation due to failure remains in the service burden."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage_power_stage
+              source_ids:
+                - tdo-rider
+            ranges: []
+        - row_id: replacement_vinyl_floor_covering
+          role: "Replacement vinyl stage floor covering supplied for the show"
+          name: "Replacement vinyl stage floor covering supplied for the show"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Measure actual delivered or applied replacement material of identified grade, separate new asset life from patch consumption, and exclude existing floorstock beyond the assigned share. Confirm product composition before matching any polymer dataset."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets_stage
+              source_ids:
+                - tdo-rider
+                - greenbook-tour
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: perform
+    label: "Live puppet performance and presenter acceptance"
+    inputs:
+      product:
+        - row_id: live_stage_lighting_electricity
+          role: "Grid electricity for live puppet-show stage lighting"
+          name: "Grid electricity for live puppet-show stage lighting"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter the actual show lighting circuit or evidenced share of an integrated stage meter. Includes identified show lighting and associated control that is otherwise uncounted. Apply cue and duration logs to distinguish standby and active operation."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage_power_perform
+              source_ids:
+                - tdo-rider
+            ranges: []
+        - row_id: live_stage_sound_electricity
+          role: "Grid electricity for live puppet-show sound playback and amplification"
+          name: "Grid electricity for live puppet-show sound playback and amplification"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record actual stage playback, amplification and clearly associated equipment electricity. Remove any overlap with the light circuit or combined show meter. Include theatre-supplied and touring circuits once."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage_power_perform
+              source_ids:
+                - tdo-rider
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_live_puppet_show
+          role: "Accepted touring puppet-theatre performance"
+          name: "Accepted touring puppet-theatre performance"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One live production completed and accepted by the host for the identified performance ID. The seating, audience attendance, rehearsals and duplicates are not completed shows."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "generic"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_show_perform
+              source_ids:
+                - unsd-96220
+                - mifo-performance
+                - tdo-rider
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: strike
+    label: "Strike, equipment allocation and material disposition"
+    inputs:
+      product:
+        - row_id: strike_stage_electricity
+          role: "Grid electricity for show strike and load-out"
+          name: "Grid electricity for show strike and load-out"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter lighting, hoist/control or other real electrical load used by the strike attributable to the service. Assign once across shows sharing the work and separate any larger facility use."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage_power_strike
+              source_ids:
+                - tdo-rider
+            ranges: []
+        - row_id: touring_puppet_asset_share
+          role: "Physical touring puppet asset share"
+          name: "Physical touring puppet asset share"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Inventory each distinct puppet configuration or verified cohort and its actual full use history. Allocate manufacturing, replacement and retirement on compatible case scope and causal performance or duty use. Do not presume literal puppet counts from the case's rider."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets_strike
+              source_ids:
+                - tdo-rider
+                - greenbook-tour
+            ranges: []
+        - row_id: touring_aluminium_set_support_share
+          role: "Touring aluminium scenery support assembly share"
+          name: "Touring aluminium scenery support assembly share"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use the actual comparable installed and travelling assembly and remaining life. Do not count steel reinforcement or other components separately if already in the assembly dataset."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets_strike
+              source_ids:
+                - tdo-rider
+                - greenbook-tour
+            ranges: []
+        - row_id: host_stage_light_share
+          role: "Host venue stage luminaire asset share"
+          name: "Host venue stage luminaire asset share"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Define actual luminaire type and stage use hours across all venue users. Split different observed devices; meter energy separately only if excluded by asset inventory."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets_strike
+              source_ids:
+                - tdo-rider
+                - greenbook-tour
+            ranges: []
+        - row_id: host_stage_sound_share
+          role: "Host venue stage loudspeaker asset share"
+          name: "Host venue stage loudspeaker asset share"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use independent actual speaker configuration. Subdivide stage devices where physically separate from speaker, and avoid reusing one device/type as a proxy for all equipment."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets_strike
+              source_ids:
+                - tdo-rider
+                - greenbook-tour
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: discarded_vinyl_stage_covering
+          role: "Discarded vinyl stage floor covering from touring repairs or retirement"
+          name: "Discarded vinyl stage floor covering from touring repairs or retirement"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only record actual discarded material, net of reusable portions and tare. Identify composition, verified receiver/treatment and whether already in a capital inventory. No claim of recycling from possibility alone."
+          amount:
+            expression: "Actual attributable quantity per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets_strike
+              source_ids:
+                - tdo-rider
+                - greenbook-tour
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: tour_and_venue_shares
+    applies_to: "tour legs and shared host resources"
+    rule: "Assign direct stage circuits, venue occupations and direct travel legs first. For shared legs, establish all benefiting stops and non-show users, use physically justified vehicle/payload or person activity when portions can be separated, and distribute indivisible tour operation once across the matched completed-show cohort. Keep cancellation-related mileage and adjust return/deadhead at the itinerary level. Allocate common pre-hang, set-up and strike once across the shows actually supported using measured physical activity, with equal allocation only for materially equivalent shows sharing that work. Separately hired venue inventory replaces its included components only on a documented boundary. A performance fee, ticket proceeds and passenger headcount alone cannot allocate fuel or stage energy."
+    source_ids:
+      - mifo-performance
+      - tdo-rider
+      - greenbook-tour
+  - rule_id: attempts_and_assets
+    applies_to: "cancelled, repeated and unfinished shows and durable equipment"
+    rule: "Record failed rehearsals, repeat setup and abandoned/replaced attempts. Assign cancelled work to the matching eligible route cohort through reconciled actual tour records but do not count it as a performance. Use opening/closing work-in-progress records and transfer accumulated burden once at closure. For each puppet, scenery unit or technical asset multiply a matched lifecycle inventory by attributable duty divided by whole-life duty across all uses. Keep prior use, current use and evidenced remaining use and sum shares to one at retirement. Preserve reuse/return and separate retirement from service operations, with no unsupported avoided-production or recycling credits."
+    source_ids:
+      - tdo-rider
+      - greenbook-tour
+      - mifo-performance
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_show_stage
+      process_id: "stage"
+      flow_role: "Actual setup window, stage plan and rider, preparation attempts, and provider handovers"
+      record_type: "Setup and technical responsibility log"
+      raw_fields: "Event and contract IDs, approved rider, setup times, actual technical checks, preparation attempts, host/producer roles and handover"
+      collection_method: "Verify actual setup and tests against agreed responsibilities. Join to performance by engagement ID while retaining all actual attempts without implying delivered shows."
+      unit: "min; record"
+      frequency: "At each load-in, setup attempt, technical test or repeat, and readiness handover."
+      temporal_coverage: "From arrival and access for load-in through cue rehearsal and actual readiness or aborted setup, including any carried-over preparation."
+      site_scope: "The host's load-in and stage areas, with the touring crew and venue technicians at their actual handover points."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated stage book, approved rider or documented change, division of technical duties, and actual crew checks and readiness sign-off where recorded."
+    - protocol_id: cp_show_perform
+      process_id: "perform"
+      flow_role: "accepted_live_puppet_show"
+      record_type: "Performance and accepted show record"
+      raw_fields: "Event ID, actual show window and audience access, venue and programme, interruption/attempts, client acknowledgement"
+      collection_method: "Compare actual delivered audience-facing performance to the commissioned programme, resolve material interruptions and count the eligible accepted event once. Link setup and strike by engagement ID."
+      unit: "item; min"
+      frequency: "For every scheduled show attempt, record actual delivery or interruption and any presenter acceptance."
+      temporal_coverage: "From the first actual live cue through the end of the show or stoppage, and through confirmation of completion, a rerun or unresolved status."
+      site_scope: "The named indoor host stage and audience-facing auditorium for the contracted programme."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual run sheet and cue/incident records tied to the performance ID, with signed or equivalent presenter acknowledgement and evidence of approved deviations."
+    - protocol_id: cp_show_strike
+      process_id: "strike"
+      flow_role: "Actual strike, technical hand-back and remaining exceptions under the same engagement"
+      record_type: "Strike and return-to-venue record"
+      raw_fields: "Event and site IDs, actual strike window, holdover and equipment return, technical hand-back and open exceptions"
+      collection_method: "Trace actual strike and residual responsibilities to the same event. Record hand-back where required while linking to the performance acceptance instead of counting another show."
+      unit: "min; record"
+      frequency: "Record each actual teardown, equipment return or technical hand-back, including any follow-up for a held item."
+      temporal_coverage: "From switch to strike after the show or after an aborted attempt through load-out, custody transfer and closure or carry-forward of unresolved exceptions."
+      site_scope: "The host stage, load-out point and actual handover between venue crew, touring company and any receiving party."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Strike and crew logs, equipment return or custody receipts, and linked hand-back or open-exception records matched to the same engagement and show outcome."
+    - protocol_id: cp_route
+      process_id: "tour"
+      flow_role: "touring freight, separately purchased passenger and overnight activity"
+      record_type: "trip and lodging record"
+      raw_fields: "dates, origin/destination, stops, routing, mode and fuel or transport contract, actual distance, crew, loaded net freight, purpose and shared/empty segments, guest vs room nights"
+      collection_method: "Map actual linked legs and evidence by contract/vehicle. Reconcile shared equipment and people movements to the same vehicle, including multipurpose stops and return. Confirm actual sold lodging basis."
+      unit: "vehicle-km; passenger-km; kg; guest-night"
+      frequency: "every segment or actual overnight stay"
+      temporal_coverage: "whole relevant tour, actual depot-origin and return to defined boundary"
+      site_scope: "provider, company, receiving venue and accommodations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "odometer, travel records, invoices or other activity evidence and itinerary matching."
+    - protocol_id: cp_stage_power_stage
+      process_id: "stage"
+      flow_role: "setup_stage_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for actual setup, technical tests and venue/company stage equipment, standby and supplier boundary"
+      collection_method: "Record actual electricity for actual setup, technical tests and venue/company stage equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. Distinguish the required baseline and supplementary technical equipment and log actual device and dimmer settings during setup tests. Verify any show-specific heating or cooling during setup only from measurements or other documented evidence, and keep it separate from stage equipment electricity."
+      unit: "kWh; W; h"
+      frequency: "At phase boundaries and each metered interval or representative measured operating state during setup and testing."
+      temporal_coverage: "From first attributable energization during load-in to readiness handover, including actual tests, repeat checks and standby."
+      site_scope: "Host technical supplies used during setup and the touring gear connected to them or separately metered. Identify any evidenced show-specific heating or cooling at its actual supply boundary."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration records, time-aligned technical checks and meter readings or measured state power with durations and sampling coverage. Reconcile allocated loads and other uses to the matching parent interval."
+    - protocol_id: cp_stage_power_perform
+      process_id: "perform"
+      flow_role: "live_stage_lighting_electricity; live_stage_sound_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for disjoint live performance lighting and sound circuits and cue times, standby and supplier boundary"
+      collection_method: "Record actual electricity for disjoint live performance lighting and sound circuits and cue times using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. Use actual dimmer and device settings and keep required baseline and supplementary technical loads distinct. Verify show-specific heating or cooling only from measurements or other documented evidence. Record it at its own supply boundary, outside lighting and sound kWh."
+      unit: "kWh; W; h"
+      frequency: "At the live-phase meter boundaries and each recorded interval or representative measured lighting or audio state."
+      temporal_coverage: "From the start of performance-phase readiness or preset loads through live cues, interruptions and attributable standby to the transition to strike."
+      site_scope: "Separate attributable lighting and audio circuits in the host stage and auditorium, with touring devices mapped to their actual supply. Identify any evidenced show-specific heating or cooling separately from those circuits."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated, timestamped readings or measured state loads, cue and dimmer/device logs, and parent/branch reconciliation over the same clock window, with bundled loads identified."
+    - protocol_id: cp_stage_power_strike
+      process_id: "strike"
+      flow_role: "strike_stage_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for actual strike, close-down and return checks, standby and supplier boundary"
+      collection_method: "Record actual electricity for actual strike, close-down and return checks using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. Log actual equipment and any dimmer settings through shutdown and distinguish required baseline equipment from additional equipment used in strike. If measurements or other documented evidence attribute heating or cooling to strike, record it separately at its own supply boundary."
+      unit: "kWh; W; h"
+      frequency: "At handover into strike, on measured strike intervals or relevant power-state changes, and at release of the supply."
+      temporal_coverage: "From post-show or abort handover through teardown, any attributable hold or return check and final power-down."
+      site_scope: "Host stage and load-out circuits and the connected touring gear used for dismantling, close-down and technical hand-back. Identify any evidenced show-specific heating or cooling still in use during strike at its own supply boundary."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibration record and timed meter or operating-state log aligned to teardown and release; reconcile any common supply with other phases and verify provider coverage. Check phase handovers and venue bundle coverage for any verified thermal load so it enters the inventory at most once."
+    - protocol_id: cp_assets_stage
+      process_id: "stage"
+      flow_role: "replacement_vinyl_floor_covering"
+      record_type: "Stage covering issue and replacement record"
+      raw_fields: "Job and material lot, installed vinyl and replaced portion, measured tared kg, supplier coverage, stock returns"
+      collection_method: "Weigh or reconcile actual replacement covering supplied for setup by stock lot. Link removed flooring by material and job to strike, and separate repair inputs from the long-life equipment supplier inventory."
+      unit: "kg"
+      frequency: "For every actual issue, partial replacement, repair or return of a covering lot during setup."
+      temporal_coverage: "From initial issue and installed quantity through actual replacement and stock return, with removed pieces followed by lot into strike."
+      site_scope: "The touring or host stock issuing the vinyl, the actual stage-floor installation and the point of return to stock."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Lot-matched issue and return records, tared scale reading or reconciled stock quantities, and a repair record distinguishing this material from the supplier's asset inventory."
+    - protocol_id: cp_assets_strike
+      process_id: "strike"
+      flow_role: "touring_puppet_asset_share; touring_aluminium_set_support_share; host_stage_light_share; host_stage_sound_share; discarded_vinyl_stage_covering"
+      record_type: "Shared equipment closeout and stage waste register"
+      raw_fields: "Event, persistent asset/part and provider IDs, actual in-use intervals by stage, all-user lifetime activity, remaining use, discarded covering tared kg and receiver"
+      collection_method: "Close partner and touring hardware shares against the same lifetime ledger, reuse and repair records. Weigh actual discarded flooring and match receiver and source lot to setup; avoid counting returned covering or already included treatment."
+      unit: "item; h; cycle; kg"
+      frequency: "Record each allocated use or repair and update at asset closeout, life-estimate change or retirement; record each actual covering return or discard."
+      temporal_coverage: "Match the current engagement across setup, performance and strike to actual prior, current and evidenced remaining use over the asset life, and follow removed vinyl to return or actual receipt."
+      site_scope: "Identified touring puppets and set supports, host lighting and audio equipment, and real stock or waste receiving points."
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Owner or supplier asset and lifecycle records, all-user duty and repair/reuse logs, disclosed remaining-life basis, and lot-matched tared waste weights and receiver receipts where discarded."
+  calculation_rules:
+    - id: normalize_accepted_shows
+      applies_to: "all attributable inventory"
+      rule: "Divide actual assigned activities by the positive count of unique, accepted, completed shows in the matched cohort. Include attributable failed/retried activity and residual pooled setup. Transfer opening accumulated activity once at the matching outcome; keep open shows out of output."
+      inputs:
+        - cp_show_stage
+        - cp_show_perform
+        - cp_show_strike
+        - "matched tour and technical activity"
+      output: "exchange per reference flow"
+      source_ids:
+        - mifo-performance
+        - tdo-rider
+        - greenbook-tour
+    - id: route_and_energy_reconcile
+      applies_to: "vehicle, independent passenger and stage use"
+      rule: "Sum actual distinct vehicle-path loads, with linked return and empty segments and no duplicate co-riders. Multiply actual separate passenger count by the applicable distance when that mode is used. For stage phases integrate measured W × hours divided by 1,000 or sum disjoint metered kWh. Sum assigned operation shares once against each actual parent pool."
+      inputs:
+        - cp_route
+        - cp_stage_power_stage
+        - cp_stage_power_perform
+        - cp_stage_power_strike
+        - "actual shared pools"
+      output: "vehicle-km, compatible passenger-km, and kWh by phase, together with provenance"
+      source_ids:
+        - tdo-rider
+        - greenbook-tour
+    - id: whole_life_allocation
+      applies_to: "durable assets and separate waste"
+      rule: "Multiply observed asset unit/inventory or retirement mass by assigned duty over matching whole-life duty. For venue lighting use actual corresponding stage duty; for puppets and sets include all uses that cause applicable wear, capacity or replacement. Reconcile users, periods and retirements before normalization."
+      inputs:
+        - cp_assets_stage
+        - cp_assets_strike
+        - cp_show_stage
+        - cp_show_perform
+        - cp_show_strike
+        - cp_stage_power_stage
+        - cp_stage_power_perform
+        - cp_stage_power_strike
+      output: "attributable asset items or material mass per reference flow"
+      source_ids:
+        - greenbook-tour
+  data_quality_requirements:
+    - id: verified_live_delivery
+      applies_to: "eligibility and denominator"
+      requirement: "Confirm commissioned existing production, company and host responsibilities, actual venue show start/end and completed outcome. Record any aborted events, customer-approved changes and acceptance."
+      evidence: "performance agreement, matching technical, run and completion records."
+    - id: operating_coverage
+      applies_to: "foreground and allocation"
+      requirement: "Match transport distance and mode, separately measured venue and company activities, equipment and actual material use and return or disposal. Record gaps and assumptions for open tours or ongoing asset life."
+      evidence: "meters, driver logs, actual venue list and stage responsibilities, equipment registers and treatment receipts."
+validation_rules:
+  - rule_id: validate_show_and_scope
+    applies_to: "production and venue gate"
+    rule: "Reject venue hire or promotion alone, single artist supply, workshop/recording, missing actual live performance and presenter acceptance, or treating tickets or rehearsal as the reference. Verify service with actual stage configuration and host contribution."
+    source_ids:
+      - unsd-96220
+      - mifo-performance
+      - tdo-rider
+  - rule_id: validate_ledger_and_comparison
+    applies_to: "resource proof and comparability"
+    rule: "Reject nonpositive completed-show count, unsupported use of rider quantities, duplicated host and bundled inputs, missing failure or route legs, mismatched transport units, and lifetime shares not reconcilable. Compare matched production title/scale, duration, travel distribution, facility and stage scope, technical duties and acceptance."
+    source_ids:
+      - tdo-rider
+      - greenbook-tour
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Model a commissioned indoor touring puppet-theatre performance with contracted production and host technical services."
+  allowed_use: "Attributional study of a validated completed show and demonstrated transport, stage, share and material boundaries."
+  excluded_use: "Audience footprint, promotion or venue operation, standalone artist pay, rehearsal-only, or general benchmark across performing arts."
+  required_metadata: "Actual run and acceptance, tour/location, company-host roster, technical stages, meters and asset assumptions."
+  required_quality_disclosure: "Shared trips and performances, unresolved facilities, failed work, partial utility and lifetime evidence, and real material reuse/treatment."
+  update_trigger: "Material change in production version, touring/tech route, hardware ownership or duty, site or data comparability."
+data_sources:
+  - id: "unsd-96220"
+    type: "official_guidance"
+    reference: "UN Statistics Division, Central Product Classification 3.0 Explanatory Notes, 30 June 2025, pp. 525–526, 96210, 96220, 96310 and 96320. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Puppet-show production and presentation, distinct promotion and organisation and performing-artist or design services."
+  - id: "mifo-performance"
+    type: "dataset"
+    reference: "Scènes francophones / Réseau Ontario, Théâtre de l’Œil – 176 pas – MIFO (2026-03-19), touring report fields for presentation, venue, audience, expense and separate workshop. https://scenesfrancophones.ca/node/75/spectacles/rapports/12751"
+    used_for: "Records actual named presenter, company, venue, audience and fee, and distinguishes the workshop. No meter, travel route, precise engineering or lifetime data."
+  - id: "tdo-rider"
+    type: "handbook"
+    reference: "Théâtre de l’Œil, 176 Steps Technical Rider (Quebec), pp. 1–4, venue/route; timing and staffing; set and lighting; sound, unloading and truck. https://www.theatredeloeil.qc.ca/wp-content/uploads/2023/08/Tech-Rider-176-Steps.pdf"
+    used_for: "Producer’s documented English production-family route and touring-versus-host responsibilities. Planned equipment ratings, room dimensions, durations and truck size are not the observed French performance or general defaults."
+  - id: "greenbook-tour"
+    type: "handbook"
+    reference: "Theatre Green Book v2, Sustainable Productions, June 2024, chapter 6, Show Management and chapter 11, printed pp. 11–12 and 17–18. https://theatregreenbook.com/wp-content/uploads/2024/03/TGB_v2_Productions.pdf"
+    used_for: "Operational guidance for physical sets, reuse, show management, distinct freight and people movements and receiving-venue stock. No prescribed environmental intensities or representative case measurements."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:5dfcf3cfd436be1021a925fdae2e41ec7496ba5ec65a2c9091c45eea9c643a33"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6767"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6767
+          line: 57
+          column: 1
+        end:
+          offset: 9497
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Contracted touring show, known cast and current touring set, accepted technical arrangements with an operating indoor venue and defined departure/return or tour legs. |\n| starting_condition_role | Identifies the performance ID, kit custody, company/host responsibilities and causal transport. Include the use share of physical equipment already made and separately identify any actual replacement work. |\n| product_classification_scope | Live presentation by the touring company with its contracted production inputs and host technical interface. |\n| recursive_input_rule | Include additional focus/rehearsal and technical recovery caused by the same show, aborted attempts and return and re-routing within the matched tour ledger. Separate independently booked final shows and workshops. |\n| upstream_dataset_requirement | Link actual venue utility, company freight, separated passenger services/lodging, equipment manufacture and restoration, consumed repair materials and actual discarded residues or equipment. |\n| disclosure | Declare who supplies, pays and physically operates each item, site and tour periods, loading and stage scope, active/standby state, asset inventory and contracted exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `tour_resource_boundary` | depot and contracted route | Include company crew and stage-kit movements, actual technical inspections or required overnight stays, and the attributable departure and subsequent legs or return. Record any shared or partly empty movements once. Audience travel, unrelated production movements and workshops are separated by actual route and purpose. | `mifo-performance`; `tdo-rider`; `greenbook-tour` |\n| `physical_stage_and_host` | venue interface and cues | Keep a responsibility matrix for set and puppets, venue stage and technicians, lighting/control, amplification and actual technical utilities. Include pre-hang, focus, soundcheck and rehearsal, live cues and strike where they cause resource use. Include the venue's real technical contribution once, even when separately supplied or charged. Exclude front-of-house and unrelated house operation. | `tdo-rider`; `mifo-performance`; `unsd-96220` |\n| `used_made_and_discarded` | kits, venue apparatus and waste | Include apportioned production assets, actual repairs, distinct replacements and documented provider or venue equipment. Verify reuse/return, retired components and actual disposal. Retained touring kits are carried forward, and only actual irreversible discards enter waste on a compatible boundary. | `tdo-rider`; `greenbook-tour` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 68
+          text: "# Touring puppet-theatre production and performance at a host venue"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6767
+              line: 57
+              column: 1
+            end:
+              offset: 6788
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_21796"
+      family: "allocation"
+      span:
+        start:
+          offset: 21796
+          line: 335
+          column: 1
+        end:
+          offset: 23665
+          line: 342
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `tour_and_venue_shares` | tour legs and shared host resources | Assign direct stage circuits, venue occupations and direct travel legs first. For shared legs, establish all benefiting stops and non-show users, use physically justified vehicle/payload or person activity when portions can be separated, and distribute indivisible tour operation once across the matched completed-show cohort. Keep cancellation-related mileage and adjust return/deadhead at the itinerary level. Allocate common pre-hang, set-up and strike once across the shows actually supported using measured physical activity, with equal allocation only for materially equivalent shows sharing that work. Separately hired venue inventory replaces its included components only on a documented boundary. A performance fee, ticket proceeds and passenger headcount alone cannot allocate fuel or stage energy. | `mifo-performance`; `tdo-rider`; `greenbook-tour` |\n| `attempts_and_assets` | cancelled, repeated and unfinished shows and durable equipment | Record failed rehearsals, repeat setup and abandoned/replaced attempts. Assign cancelled work to the matching eligible route cohort through reconciled actual tour records but do not count it as a performance. Use opening/closing work-in-progress records and transfer accumulated burden once at closure. For each puppet, scenery unit or technical asset multiply a matched lifecycle inventory by attributable duty divided by whole-life duty across all uses. Keep prior use, current use and evidenced remaining use and sum shares to one at retirement. Preserve reuse/return and separate retirement from service operations, with no unsupported avoided-production or recycling credits. | `tdo-rider`; `greenbook-tour`; `mifo-performance` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 68
+          text: "# Touring puppet-theatre production and performance at a host venue"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 21796
+              line: 335
+              column: 1
+            end:
+              offset: 21836
+              line: 335
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_37802"
+      family: "validation"
+      span:
+        start:
+          offset: 37802
+          line: 373
+          column: 1
+        end:
+          offset: 38712
+          line: 380
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_show_and_scope` | production and venue gate | Reject venue hire or promotion alone, single artist supply, workshop/recording, missing actual live performance and presenter acceptance, or treating tickets or rehearsal as the reference. Verify service with actual stage configuration and host contribution. | `unsd-96220`; `mifo-performance`; `tdo-rider` |\n| `validate_ledger_and_comparison` | resource proof and comparability | Reject nonpositive completed-show count, unsupported use of rider quantities, duplicated host and bundled inputs, missing failure or route legs, mismatched transport units, and lifetime shares not reconcilable. Compare matched production title/scale, duration, travel distribution, facility and stage scope, technical duties and acceptance. | `tdo-rider`; `greenbook-tour` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 221
+              line: 8
+              column: 1
+            end:
+              offset: 288
+              line: 8
+              column: 68
+          text: "# Touring puppet-theatre production and performance at a host venue"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 37802
+              line: 373
+              column: 1
+            end:
+              offset: 37824
+              line: 373
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "tour_resource_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6767"
+      source_span:
+        start:
+          offset: 8161
+          line: 72
+          column: 1
+        end:
+          offset: 8593
+          line: 72
+          column: 433
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "physical_stage_and_host"
+      identity_kind: "explicit"
+      unit_id: "normative_6767"
+      source_span:
+        start:
+          offset: 8594
+          line: 73
+          column: 1
+        end:
+          offset: 9096
+          line: 73
+          column: 503
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "used_made_and_discarded"
+      identity_kind: "explicit"
+      unit_id: "normative_6767"
+      source_span:
+        start:
+          offset: 9097
+          line: 74
+          column: 1
+        end:
+          offset: 9495
+          line: 74
+          column: 399
+    - pointer: "/allocation_rules/0"
+      rule_id: "tour_and_venue_shares"
+      identity_kind: "explicit"
+      unit_id: "normative_21796"
+      source_span:
+        start:
+          offset: 21909
+          line: 339
+          column: 1
+        end:
+          offset: 22837
+          line: 339
+          column: 929
+    - pointer: "/allocation_rules/1"
+      rule_id: "attempts_and_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_21796"
+      source_span:
+        start:
+          offset: 22838
+          line: 340
+          column: 1
+        end:
+          offset: 23663
+          line: 340
+          column: 826
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_show_and_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_37802"
+      source_span:
+        start:
+          offset: 37897
+          line: 377
+          column: 1
+        end:
+          offset: 38263
+          line: 377
+          column: 367
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_ledger_and_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_37802"
+      source_span:
+        start:
+          offset: 38264
+          line: 378
+          column: 1
+        end:
+          offset: 38710
+          line: 378
+          column: 447
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6767"
+      source_span:
+        start:
+          offset: 6767
+          line: 57
+          column: 1
+        end:
+          offset: 6788
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6767"
+      source_span:
+        start:
+          offset: 6816
+          line: 61
+          column: 1
+        end:
+          offset: 8088
+          line: 68
+          column: 192
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_21796"
+      source_span:
+        start:
+          offset: 21796
+          line: 335
+          column: 1
+        end:
+          offset: 21836
+          line: 335
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_37802"
+      source_span:
+        start:
+          offset: 37802
+          line: 373
+          column: 1
+        end:
+          offset: 37824
+          line: 373
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:5dfcf3cfd436be1021a925fdae2e41ec7496ba5ec65a2c9091c45eea9c643a33"
+  generated_content_sha256: "sha256:cfa0c7b5058c505e5a762735b707d042af5ddd89a2f628f2163e08338d41f9b3"

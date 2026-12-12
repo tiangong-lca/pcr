@@ -1,10 +1,1353 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "96610"
-  title: "Services of athletes"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.services-of-athletes"
+  classification_refs: "CPC 3.0 96610 Services of athletes, narrower candidate scope"
+  covered_products: "Individual own-account athlete fulfils an agreed paid competitive road marathon appearance for an identified buyer"
+  excluded_products: "Athlete employment or amateur race entry alone, prizes alone, independent coaching, promoting and operating the race, advertising and sponsorship delivery, training for its own sake, other race distances and recreational fitness"
+  representative_product: "One contracted marathon appearance verified as actually competitively delivered and accepted under its agreed sporting terms"
+  production_route: "Confirm contracting roles, perform covered preparation and transport, start the official race, meet the verified performance conditions, reconcile associated resources and deliver the accepted outcome"
+  market_state: "Actually started race with the buyer's approved fulfilment of the agreed appearance and equivalent proof of delivery"
+functional_unit:
+  what: "Provide one agreed competitive sporting appearance as an individual own-account athlete at the identified official road marathon"
+  how_much: "One actually fulfilled and accepted competitive appearance"
+  how_well: "Verify separately the own-account provider, contractual appearance fee obligation, actual start and official race status, and buyer-accepted performance under the agreed conditions. Require a finish or other sporting outcomes where the contract requires them."
+  how_long_or_cycle: "Start with activity specifically attributable to the engagement. Close after actual sporting fulfilment is accepted and its attributable return, equipment and residuals handling have finished. Include real linked preparations and cancellations where specified in the allocation. Monetary settlement is a distinct event."
+  reference_flow_link: "fulfilled_marathon_appearance"
+system_boundary:
+  rules:
+    - rule_id: boundary_operator
+      applies_to: "arrange_and_travel, fulfilled_marathon_appearance"
+      rule: "Establish own-account status from actual party to the service agreement and responsibility for delivery, business or service documentation and corroboration of the organizer/agent payment role. Exclude participation as a worker performing for an employer. Verify whether a club or agency acts as employer, buyer, agent or reimbursement administrator. A payment receipt, event credential or sponsorship alone cannot establish own-account status."
+      source_ids:
+        - unsd-cpc-own-account-athlete
+        - ottawa-elite-policy
+        - wa-road-race-regulations
+    - rule_id: boundary_financial_records
+      applies_to: "arrange_and_travel, reconcile_appearance"
+      rule: "Identify appearance fee terms independently of prizes, performance bonuses and reimbursed expenses. Verify the corresponding prior agreement and later disbursement or open payable if relevant. Exclude all financial transactions as physical exchanges. For in-kind supplies, account for actual resources at the point of provision."
+      source_ids:
+        - ottawa-elite-policy
+        - ottawa-elite-info
+        - wa-road-race-regulations
+    - rule_id: boundary_preparation
+      applies_to: "prepare_to_race, arrange_and_travel"
+      rule: "Begin with actual work tied to the contract. Subdivide event-specific workouts, inspections, travel and supplies from recurring fitness, personal detours and separately sold coaching or commercial work. Track coaching only where purchased specifically as an input to the declared athlete performance, with independent service conditions."
+      source_ids:
+        - ottawa-elite-info
+        - wa-road-race-regulations
+        - pef-physical-allocation
+    - rule_id: boundary_fulfilment
+      applies_to: "race_and_consume, reconcile_appearance, fulfilled_marathon_appearance"
+      rule: "Require actual competitive start and verified buyer-accepted sporting fulfilment. Include covered return and inventory/waste transfer through closure. Keep participant status, accepted performance and payments distinct. Exclude event organizer systems, downstream publicity, and fees for non-start or cancelled races from the output count."
+      source_ids:
+        - ottawa-2026-marathon
+        - ottawa-actual-leaderboard
+        - ottawa-result-definitions
+        - ottawa-elite-policy
+    - rule_id: boundary_shared_supplies
+      applies_to: "arrange_and_travel, prepare_to_race, race_and_consume"
+      rule: "Link actual transport, temporary accommodation and training service packages or disjoint components. Include the athlete's actual share of organizer-arranged lodging or supplies where physically delivered. Leave generalized event infrastructure and unrelated athlete services outside."
+      source_ids:
+        - ottawa-elite-policy
+        - wa-road-race-regulations
+        - pef-physical-allocation
+boundary_abstraction:
+  declared_starting_condition: "Identified independent athlete and buyer with written or otherwise verifiable competitive appearance conditions, race edition and contracted duties"
+  starting_condition_role: "A governed agreement establishes the scope of competitive service. It cannot by itself establish actual participation or delivered performance."
+  product_classification_scope: "An individual acting on their own account providing a contracted sporting appearance at a competitive road marathon"
+  recursive_input_rule: "Include actual directly attributable preparatory, equipment, nutritional and logistics activities and their supplier processes once, with verified share drivers. Keep athlete's activities distinct from race organization and separately commissioned advertising."
+  upstream_dataset_requirement: "Actual route, mode/class, occupancy, supplier hotel and training facility functions, metered electricity geography, item-level equipment cover and life, actual product contents/packaging and receiving waste routes"
+  disclosure: "Identify own-account and employment/agency evidence, signed terms, actual race and acceptance, financial role distinctions, athlete/organizer provision, cancellation and resource boundary, and missing measurement/identity."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fulfilled competitive road marathon appearance by an own-account athlete"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "Athlete provider status and buyer"
+    - "agreed appearance versus prizes and advertising"
+    - "identified race and competitive class"
+    - "actual start and final race status"
+    - "agreed finish/acceptance conditions"
+    - "preparation and closeout period"
+    - "actual routes/modes and lodging"
+    - "training and equipment life attribution"
+    - "failed/outstanding engagement activity"
+    - "provider and residual boundaries and uncertainty"
+reference_flows:
+  []
+measurement_rules:
+  - id: count_fulfilled_appearance
+    applies_to: "fulfilled_marathon_appearance"
+    required_property_ref:
+      name: "Number of items"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one accepted athlete, race edition and qualifying contracted appearance with verified start, accepted disposition and any specified finish condition. Reconcile non-starts, incomplete work and duplicate payment records."
+  - id: measure_passenger_activity
+    applies_to: "air_passenger_service, rail_passenger_service"
+    required_property_ref:
+      name: "Transport performance"
+      uuid: ""
+    required_unit: "pkm"
+    rule: "Use actual boarded traveled legs with declared air class or rail service and supported distance on the linked dataset definition. When a supplier instead bases its activity on vehicle movement, establish actual passenger attribution once and use the compatible unit and linkage."
+  - id: measure_vehicle_activity
+    applies_to: "car_transfer_service"
+    required_property_ref:
+      name: "Length"
+      uuid: ""
+    required_unit: "km"
+    rule: "Record measured or supported route distance per actual road vehicle leg under a compatible provider basis and occupancy or dedicated status. Separate different modes and exclude duplicate fuel where the transport service already includes it."
+  - id: verify_rooms_and_training
+    applies_to: "hotel_room_service, indoor_facility_service, treadmill_grid"
+    required_property_ref:
+      name: "Number of items, duration or energy as listed"
+      uuid: ""
+    required_unit: "item, h or kWh as listed"
+    rule: "State one hotel item as one supplied room-night before occupant attribution. Log actual facility duty in hours for the declared service. Meter disjoint electricity for actual treadmill operation including required support duty."
+  - id: distinguish_material_quantities
+    applies_to: "training_shoe_asset, competition_shoe_asset, competition_singlet_asset, supplied_energy_gel, exercise_mains_water, bottled_drinking_water, collected_gel_wrapper, retired_shoe_waste"
+    required_property_ref:
+      name: "Items, volume or mass as listed"
+      uuid: ""
+    required_unit: "item, L or kg as listed"
+    rule: "Keep one identified pair as one footwear item, do not infer lifespan from ownership duration without use evidence. Record net volume, received/unused/consumed product and actual residual quantities and destinations in the stated bases."
+process_map:
+  - id: arrange_and_travel
+    name: "Confirm contracting roles and meet-specific travel"
+    inclusion: "required"
+    inclusion_condition: "Verify commercial status separately from delivery and record actual travel, accommodation and administration caused by the agreed appearance."
+    role: "engagement preparation and logistics"
+    quantitative_reference: "per reference flow"
+  - id: prepare_to_race
+    name: "Conduct attributable competition preparation"
+    inclusion: "required"
+    inclusion_condition: "Keep actual training and readying work that serves the covered appearance and segregate personal/different commercial activity."
+    role: "race preparation"
+    quantitative_reference: "per reference flow"
+  - id: race_and_consume
+    name: "Deliver the contracted competitive performance"
+    inclusion: "required"
+    inclusion_condition: "Establish actual start, course/marathon category, disposition and accepted competitive fulfilment with attributable equipment and supplies."
+    role: "reference athlete service"
+    quantitative_reference: "per reference flow"
+  - id: reconcile_appearance
+    name: "Verify handoff and closeout material responsibility"
+    inclusion: "required"
+    inclusion_condition: "Reconcile approved appearance and residuals through return and resource closeout. Treat later accounting and unrelated products separately."
+    role: "accepted performance and actual waste routing record"
+    quantitative_reference: "per reference flow"
+process_inventory:
+  - id: arrange_and_travel
+    label: "Confirm contracting roles and meet-specific travel"
+    inputs:
+      product:
+        - row_id: admin_grid
+          role: "Delivered grid electricity for arranging the athlete's specific engagement"
+          name: "Delivered grid electricity for arranging the athlete's specific engagement"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Meter disjoint attributable organizer-facing document preparation and coordination if material. Remove general coaching, marketing and separately billed recording or hosting scope."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_admin."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_admin
+              source_ids: []
+            ranges: []
+        - row_id: air_passenger_service
+          role: "Scheduled commercial air passenger transport for the athlete"
+          name: "Scheduled commercial air passenger transport for the athlete"
+          flow_type: "product"
+          property_unit: "Passenger transport performance / pkm"
+          description: "Use when flight legs were actually flown. Match routes, class and provider unit. Keep actual covered outbound, return and rerouting. Separate any ticketed companion or cargo and unrelated travel according to the study boundary. Do not add a generic fuel factor to an already modelled transporter service."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_air."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_air
+              source_ids:
+                - ottawa-elite-policy
+                - wa-road-race-regulations
+            ranges: []
+        - row_id: rail_passenger_service
+          role: "Commercial rail passenger transport for the athlete"
+          name: "Commercial rail passenger transport for the athlete"
+          flow_type: "product"
+          property_unit: "Passenger transport performance / pkm"
+          description: "Use only actual boarded train legs with supported actual route and class/unit where relevant. A rail booking later substituted by air travel does not add rail activity."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_rail."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_rail
+              source_ids:
+                - ottawa-elite-policy
+            ranges: []
+        - row_id: car_transfer_service
+          role: "Hired road passenger car transfer for the athlete on a vehicle-kilometre basis"
+          name: "Hired road passenger car transfer for the athlete on a vehicle-kilometre basis"
+          flow_type: "product"
+          property_unit: "Length / km"
+          description: "Record actual transfer kilometres supported by provider records and eligible shared rider/vehicle duty with agreed distance basis. Where another transport basis applies use the matching single mode exchange. Do not allocate per passenger to a taxi vehicle share and then repeat the same passenger share under an already allocated passenger-kilometre dataset."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_car."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_car
+              source_ids:
+                - ottawa-elite-policy
+                - pef-physical-allocation
+            ranges: []
+        - row_id: hotel_room_service
+          role: "Hotel room accommodation serving the athlete"
+          name: "Hotel room accommodation serving the athlete"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One item is one hotel room-night before assignment to occupants. Attribute only actual covered used nights, including verified organizer provision. Allocate a shared room once among actual beneficiaries. Separate lodging laundry, breakfast and other services only where not included in the supplier's services already."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_hotel."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hotel
+              source_ids:
+                - ottawa-elite-policy
+                - ottawa-elite-info
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: prepare_to_race
+    label: "Conduct attributable competition preparation"
+    inputs:
+      product:
+        - row_id: indoor_facility_service
+          role: "Contracted indoor training facility access required for the appearance"
+          name: "Contracted indoor training facility access required for the appearance"
+          flow_type: "product"
+          property_unit: "Duration / h"
+          description: "Use only where training access has verified physical link to the race, actual occupied/support hours and supplied equipment scope. Facility service and separately measured or purchased equipment and utilities are disjoint."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_gym."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gym
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+        - row_id: treadmill_grid
+          role: "Delivered grid electricity for separately accounted treadmill preparation"
+          name: "Delivered grid electricity for separately accounted treadmill preparation"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use for actual separately measured electricity from treadmill active/idle duty if required for the studied appearance. Distinguish trainer power, charge if applicable and purchased facility bundles. Outdoor running is not converted to electricity."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_treadmill."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_treadmill
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+        - row_id: training_shoe_asset
+          role: "Pair of running shoes used for attributable training"
+          name: "Pair of running shoes used for attributable training"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Track actual running shoe pair and the supported training duty in documented running kilometres or a consistent compatible technical-use basis. For the same pair used in training and races, split disjoint session records under a single life denominator once. Do not invent product life, mileage or embodied amounts."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_training_shoes."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_training_shoes
+              source_ids:
+                - wa-road-race-regulations
+                - pef-physical-allocation
+            ranges: []
+        - row_id: exercise_mains_water
+          role: "Potable mains water supplied for attributable athlete preparation"
+          name: "Potable mains water supplied for attributable athlete preparation"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Measure actual support hydration and appliance-related draws specific to the covered workouts where attributable, separately from supplied packaged beverages and general lifestyle use. Retained water or effluent routes are distinct when material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_mains_water."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mains_water
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: race_and_consume
+    label: "Deliver the contracted competitive performance"
+    inputs:
+      product:
+        - row_id: competition_shoe_asset
+          role: "Pair of running shoes used in the contracted marathon appearance"
+          name: "Pair of running shoes used in the contracted marathon appearance"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use actual pair and event duty including distinct covered warm-up and race kilometres. Track same pair across all trade and nontrade use contributing to wear. Align manufacture, maintenance and retirement stages with any linked item dataset."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_competition_shoes."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_competition_shoes
+              source_ids:
+                - wa-road-race-regulations
+                - pef-physical-allocation
+            ranges: []
+        - row_id: competition_singlet_asset
+          role: "Reusable running singlet worn for the sporting appearance"
+          name: "Reusable running singlet worn for the sporting appearance"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Record actual apparel and the portion of documented technical wears or wash-assisted service life supporting the appearance. Separate agreed sponsorship display deliverables and include real laundering once where distinct and material."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_singlet."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_singlet
+              source_ids:
+                - wa-road-race-regulations
+                - pef-physical-allocation
+            ranges: []
+        - row_id: supplied_energy_gel
+          role: "Packaged carbohydrate gel supplied to the marathon athlete"
+          name: "Packaged carbohydrate gel supplied to the marathon athlete"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when actual gel is issued for the sporting appearance. Record net contents and actual package configuration, consumed, retained or discarded amounts and origin (athlete or organizer). Distinct supplied food products or supplements each need their own physical evidence."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_gel."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gel
+              source_ids:
+                - wa-road-race-regulations
+            ranges: []
+        - row_id: bottled_drinking_water
+          role: "Packaged still drinking water supplied for the sporting appearance"
+          name: "Packaged still drinking water supplied for the sporting appearance"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Verify actual offered and used volumes plus return/dedicated waste. Use a process for the actual container and drinking water supply scope. Where a water station draws from a communal tank allocate actual athlete share on a physical basis and use the correct alternative flow."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_bottle."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bottle
+              source_ids:
+                - wa-road-race-regulations
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: fulfilled_marathon_appearance
+          role: "Fulfilled competitive road marathon appearance by an own-account athlete"
+          name: "Fulfilled competitive road marathon appearance by an own-account athlete"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "One fulfilled competition appearance with actual start and accepted sporting scope. Confirm actual own-account performer and applicable race disposition and acceptance evidence. Buyer fees, roster, prizes or compensated cancellation alone are insufficient."
+          amount:
+            expression: "1 item"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_appearance
+              source_ids:
+                - unsd-cpc-own-account-athlete
+                - ottawa-elite-policy
+                - ottawa-2026-marathon
+                - ottawa-result-definitions
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: reconcile_appearance
+    label: "Verify handoff and closeout material responsibility"
+    inputs:
+      product:
+        - row_id: closeout_grid
+          role: "Delivered grid electricity for athlete appearance evidence and closeout"
+          name: "Delivered grid electricity for athlete appearance evidence and closeout"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use actual attributable work of obtaining independent race evidence and organizer acceptance, and covered records until closeout. Subdivide general accounting, fitness or post-race commercial communication, and do not count organizer timing power."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_closure."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_closure
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: collected_gel_wrapper
+          role: "Collected flexible gel packaging waste from attributable athlete consumption"
+          name: "Collected flexible gel packaging waste from attributable athlete consumption"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for actual documented separately collected wrapper mass and known handler. If it is placed in a joint event collection stream, record actual share and receiving route as its matching physical waste stream, once. Unverified littering is not a default."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_gel_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gel_waste
+              source_ids:
+                - wa-road-race-regulations
+                - pef-physical-allocation
+            ranges: []
+        - row_id: retired_shoe_waste
+          role: "Used running shoes transferred to a verified waste handler"
+          name: "Used running shoes transferred to a verified waste handler"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Track actual retirement and recipient. Allocate the applicable lifecycle share consistent with the pair's use and upstream link. Keep donation, functional reuse or resale distinct from handing over waste. Do not assume last race bears all disposal or credit for reuse."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_shoe_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_shoe_waste
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+        - row_id: collected_pet_bottle
+          role: "Separately collected spent PET water bottles attributable to the athlete"
+          name: "Separately collected spent PET water bottles attributable to the athlete"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include if the containers are identified as PET and sent to the actual separate stream. Match actual collected mass and receiving organization to packaging supply and avoid assuming recycling, collecting all bottles or counting caps of different material in this exchange."
+          amount:
+            expression: "Attributable quantity per reference flow from cp_bottle_waste."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bottle_waste
+              source_ids:
+                - pef-physical-allocation
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: subdivide_roles_and_purposes
+    applies_to: "arrange_and_travel, prepare_to_race, race_and_consume, reconcile_appearance"
+    rule: "Subdivide athlete performance, sponsorship deliverables, routine health/fitness and other races before sharing burdens. Assign exclusive documented tasks directly. Charge buyer-provided or reimbursed physical activity to the athlete service once if it actually served the studied engagement, regardless of who paid. Keep independent event organizer duties and unrelated travel out."
+    source_ids:
+      - ottawa-elite-info
+      - ottawa-elite-policy
+      - wa-road-race-regulations
+      - pef-physical-allocation
+  - rule_id: allocate_shared_travel
+    applies_to: "air_passenger_service, rail_passenger_service, car_transfer_service, hotel_room_service"
+    rule: "Divide mixed-purpose itineraries into actual legs and lodging dates first. Assign an additional leg or night only to the purpose that caused its use, and split any genuinely common leg or night from a positive total using a physical occupancy or use-based driver. Use carried distance per person only where the purchased dataset has that unit. Divide actual vehicle or hotel room activity over all actual beneficiaries only when the product boundary represents a vehicle or room. Keep verified empty legs, rental idle periods and additional travel with their actual cause and service coverage."
+    source_ids:
+      - ottawa-elite-policy
+      - pef-physical-allocation
+  - rule_id: allocate_preparation
+    applies_to: "indoor_facility_service, treadmill_grid, training_shoe_asset, exercise_mains_water"
+    rule: "Use logged dedicated work for the covered appearance first. For common physical preparation among identifiable future engagements use an observed relevant equivalent duty over the total eligible and other use under the same unit. Test whether the work actually serves those events. Disclose separate baseline ongoing personal training and unsupported race shares. A programme title, fee or finishing time alone does not establish responsibility."
+    source_ids:
+      - wa-road-race-regulations
+      - pef-physical-allocation
+  - rule_id: allocate_wear_and_support
+    applies_to: "competition_shoe_asset, competition_singlet_asset, supplied_energy_gel, bottled_drinking_water, retired_shoe_waste"
+    rule: "Track actual owned or supplied items and their use. Assign consumed items or wasted dedicated supplies to the qualifying use after stock reconciliation. For reused gear distinguish actual sports, training, advertising and other duties on one lifetime basis. Keep retirement share matched to item use and pickup/treatment coverage."
+    source_ids:
+      - wa-road-race-regulations
+      - pef-physical-allocation
+  - rule_id: allocate_failed_and_pending
+    applies_to: "arrange_and_travel, prepare_to_race, reconcile_appearance, fulfilled_marathon_appearance"
+    rule: "Record actual travel and other activity on a cancelled or changed engagement even if paid or reimbursed. Open or independent failed work stays separately identified. Attribute shared preparations, replacement work and cancelled segments to the accepted engagement only when actual physical linkage to the same delivered service is documented. A cohort with no verified deliveries remains without a per-appearance result."
+    source_ids:
+      - ottawa-elite-policy
+      - pef-physical-allocation
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_admin
+      process_id: "arrange_and_travel"
+      flow_role: "Delivered grid electricity for arranging the athlete's specific engagement"
+      record_type: "Own-account preparation electricity log"
+      raw_fields: "Activity code, meter/device id, setup/time interval, energy plus other room or shared work"
+      collection_method: "Meter actual engagement work. Partition common home/office desk on documented actual device/use. Keep digital provider boundaries outside direct meter."
+      unit: "kWh"
+      frequency: "Per attributable block"
+      temporal_coverage: "Actual engagement-specific prep and coordination"
+      site_scope: "Declaring athlete's relevant working locations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter/device log quality and time partition"
+    - protocol_id: cp_air
+      process_id: "arrange_and_travel"
+      flow_role: "Scheduled commercial air passenger transport for the athlete"
+      record_type: "Transport booking and boarding record"
+      raw_fields: "Airports and flown legs, passenger/cabin class, evidence of travelled distance and ticket scope"
+      collection_method: "Confirm actual boarded and replacements/return legs. Use provider distance definition, disclose modeled distance if records have no operated routing or actual distance."
+      unit: "pkm"
+      frequency: "Each actual flown leg"
+      temporal_coverage: "Outbound, actual reroutings and attributable return"
+      site_scope: "Each airport pairing and cabin where used"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual flight confirmation and relevant allocation/baggage coverage"
+    - protocol_id: cp_rail
+      process_id: "arrange_and_travel"
+      flow_role: "Commercial rail passenger transport for the athlete"
+      record_type: "Rail operator itinerary and travelled proof"
+      raw_fields: "Passenger key, stations, operator, ticket category and available route distance"
+      collection_method: "Use actual traveled routes, including any covered onward connection, reconciled to approved basis. Remove declined changes and private legs."
+      unit: "pkm"
+      frequency: "Each actually ridden leg"
+      temporal_coverage: "During engagement trip and agreed return"
+      site_scope: "Travelled rail track within the declared route"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Travel verification and consistent distance documentation"
+    - protocol_id: cp_car
+      process_id: "arrange_and_travel"
+      flow_role: "Hired road passenger car transfer for the athlete on a vehicle-kilometre basis"
+      record_type: "Road transport and occupancy log"
+      raw_fields: "Actual km per vehicle leg with travellers and responsibilities, supplier unit and receipt"
+      collection_method: "Link provider odometer, invoice route or compatible verified map route to actual rider list. Split only actual jointly used vehicle service portion and verify idle/wait or empty-return scope."
+      unit: "km"
+      frequency: "Per vehicle leg"
+      temporal_coverage: "Actual supplied engagement travel and return"
+      site_scope: "Access, local transport or other indicated road legs"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Service basis, capacity, occupancy and link without duplicate fuel"
+    - protocol_id: cp_hotel
+      process_id: "arrange_and_travel"
+      flow_role: "Hotel room accommodation serving the athlete"
+      record_type: "Accommodation and actual occupancy record"
+      raw_fields: "Property and room class, arrival/departure, nights used, private splits, actual occupants and bundled functions"
+      collection_method: "Reconcile room-night with actual occupancy and covered schedule. Separate shared room allocation, meals/laundry if not already included, and personal extensions."
+      unit: "item"
+      frequency: "Per occupied room-night"
+      temporal_coverage: "From eligible check-in to eligible check-out"
+      site_scope: "Identified property, room and related contract"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Venue confirmation, occupied-room reconciliation and supporting scope"
+    - protocol_id: cp_gym
+      process_id: "prepare_to_race"
+      flow_role: "Contracted indoor training facility access required for the appearance"
+      record_type: "Training provider access and duty log"
+      raw_fields: "Gym contract scope, actual times, provided facilities, shared sessions, responsibility and service identification"
+      collection_method: "Match attended and actually occupied hours to covered training plan. Log any necessary exclusive allocated readiness and nonoverlapping utilities. Do not infer usage from membership tariff."
+      unit: "h"
+      frequency: "Per actual occupied or provided duty block"
+      temporal_coverage: "Competition-related training, including covered warm-up"
+      site_scope: "Named provider facility and supplied functional use"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Confirmed actual attendance/availability and matching supplied scope"
+    - protocol_id: cp_treadmill
+      process_id: "prepare_to_race"
+      flow_role: "Delivered grid electricity for separately accounted treadmill preparation"
+      record_type: "Dedicated machine meter and activity record"
+      raw_fields: "Plug meter and running machine, session flags, device split, energy and actual use time"
+      collection_method: "Use actual energy records from prepared and active or standby where attributable. Remove any provider or club total already linked as the same activity."
+      unit: "kWh"
+      frequency: "Per training session/meter interval"
+      temporal_coverage: "Disjoint covered training activity"
+      site_scope: "Indoor device and connected auxiliary load"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated power measure and same-window usage"
+    - protocol_id: cp_training_shoes
+      process_id: "prepare_to_race"
+      flow_role: "Pair of running shoes used for attributable training"
+      record_type: "Shoe pair use and technical record"
+      raw_fields: "Pair key, type, changes, eligible and all-use distance or verified time, realistic supported life"
+      collection_method: "Match actual training segments to unique pair and calendar. Establish technical life from tracked mileage/condition or relevant equivalent records. Count any race use of same pair in disjoint set only."
+      unit: "item"
+      frequency: "Per session in which the shoes were worn with campaign life update"
+      temporal_coverage: "Engagement support with linked all-use life including nonstudied projects"
+      site_scope: "Athlete's actual shoes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified footwear log, condition and supported all-use denominator"
+    - protocol_id: cp_mains_water
+      process_id: "prepare_to_race"
+      flow_role: "Potable mains water supplied for attributable athlete preparation"
+      record_type: "Water issue or volume log"
+      raw_fields: "Supply type and eligible consumed or issued volume, shared inventory, equipment and destination"
+      collection_method: "Read actual filling or supply responsibility and undistributed/sharing losses for the attributed training. Separate bottled water or other recipients."
+      unit: "L"
+      frequency: "Per issue or session"
+      temporal_coverage: "Attributable actual preparation"
+      site_scope: "Appropriate supply source and tap/storage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified potable mains, volume basis and waste loss records"
+    - protocol_id: cp_competition_shoes
+      process_id: "race_and_consume"
+      flow_role: "Pair of running shoes used in the contracted marathon appearance"
+      record_type: "Race shoe pair wear record"
+      raw_fields: "Pair identity and asset life, actual in-bounds warm-up/race distance, other wear and condition"
+      collection_method: "Match race to actually used pair and validated duty. Cross-check training or practice entries cannot appear twice under the same shoe lifetime and eventual end-of-life."
+      unit: "item"
+      frequency: "Per race and actual warm-up session"
+      temporal_coverage: "Covered warm-up/racing and verified full life"
+      site_scope: "Verified exact pair/material specification"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Observed equipment, matched wear basis and asset retired only once"
+    - protocol_id: cp_singlet
+      process_id: "race_and_consume"
+      flow_role: "Reusable running singlet worn for the sporting appearance"
+      record_type: "Apparel wear, care and replacement record"
+      raw_fields: "Garment identity/material, wear serial/time, care procedure and useful life"
+      collection_method: "Capture actual athlete role, reject separately sold promotional use share, and use supportable wear/life record. Include actual care or replacement once under documented coverage."
+      unit: "item"
+      frequency: "Per use/wash, reviewed on replacement"
+      temporal_coverage: "Actual apparel use across all purposes"
+      site_scope: "Identified garment for sporting appearance"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Issue certificate, clean-use history and documented overlap"
+    - protocol_id: cp_gel
+      process_id: "race_and_consume"
+      flow_role: "Packaged carbohydrate gel supplied to the marathon athlete"
+      record_type: "Nutrition supply issue and use"
+      raw_fields: "Actual product/net content, packaging, issuer, issued/consumed/returned or discarded"
+      collection_method: "Reconcile actual physical issued gel net mass and same stock. Match package-component responsibility. Separate reusable food containers or food types."
+      unit: "kg"
+      frequency: "Per issued unit or net aggregate"
+      temporal_coverage: "Actual race support through cleanup/return"
+      site_scope: "Sporting service and relevant feed stations"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supply/personal issue receipts and handling mass balance"
+    - protocol_id: cp_bottle
+      process_id: "race_and_consume"
+      flow_role: "Packaged still drinking water supplied for the sporting appearance"
+      record_type: "Packaged water issue log"
+      raw_fields: "Water type, net quantity, supplier, event handoff, package and unconsumed quantity"
+      collection_method: "Measure actual water issued and net withdrawn volume by named product. Verify sink/separate packaging or common venue handling without attributing all communal supply."
+      unit: "L"
+      frequency: "Per actual issued batch"
+      temporal_coverage: "Race support through verified disposition"
+      site_scope: "Athlete-specific and eligible station supply"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Effective packaging/volume records and source/recipient evidence"
+    - protocol_id: cp_appearance
+      process_id: "race_and_consume"
+      flow_role: "Fulfilled competitive road marathon appearance by an own-account athlete"
+      record_type: "Independence, acceptance and race status evidence"
+      raw_fields: "Separate provider/buyer, contract and fee record, edition, start status and proof, official disposition, acceptance and closeout dates"
+      collection_method: "Match actual race start, official status and verified compliance/acceptance to the identified own-account athlete. Mark cancellation, failed obligations and incomplete records independently."
+      unit: "item"
+      frequency: "Per engagement, reconcile on closeout"
+      temporal_coverage: "From eligible preparation until result acceptance and physical closeout"
+      site_scope: "Athlete-provider account and buyer/organizer records"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Independent actual start/official record, role evidence, contract and sporting acceptance"
+    - protocol_id: cp_closure
+      process_id: "reconcile_appearance"
+      flow_role: "Delivered grid electricity for athlete appearance evidence and closeout"
+      record_type: "Result handoff and closing energy log"
+      raw_fields: "Actual device/meter, process times and approval, covered tasks and other desk jobs"
+      collection_method: "Capture metered contribution to matching race record and receipt or equivalent approval. Separate later financial processing and personal or advertisement work."
+      unit: "kWh"
+      frequency: "Each actual closing or attributable support block"
+      temporal_coverage: "Actual evidence provision through closure"
+      site_scope: "Athlete's designated desk and agreed handoff workflow"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual device ledger, acceptance timestamps and scope separation"
+    - protocol_id: cp_gel_waste
+      process_id: "reconcile_appearance"
+      flow_role: "Collected flexible gel packaging waste from attributable athlete consumption"
+      record_type: "Collection and route confirmation"
+      raw_fields: "Wrapper material and mass, venue or own return, sorting scope and actual recipient"
+      collection_method: "Weigh separately collected mass after tare and identify handler. Document mixed-stream alternative and avoid duplicate organizer treatment."
+      unit: "kg"
+      frequency: "Per verified disposal event"
+      temporal_coverage: "Actual service handoff and associated disposal"
+      site_scope: "Known course or recorded offsite collection"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual recipient transfer, identity and packaging reconciliation"
+    - protocol_id: cp_shoe_waste
+      process_id: "reconcile_appearance"
+      flow_role: "Used running shoes transferred to a verified waste handler"
+      record_type: "Asset retirement and treatment ticket"
+      raw_fields: "Pair retired date, actual mass, scheme/transfer class, handler and old asset lifecycle share"
+      collection_method: "Use actual verified disposal of pair and normalized same life share if modeled separately. Retained, donated or continued use remain stock/transfer."
+      unit: "kg"
+      frequency: "Per actual lifecycle retirement"
+      temporal_coverage: "Verified retirement used for supported life attribution"
+      site_scope: "Actual receiving facility for retired shoes"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Proof of receiving and no lifecycle duplication"
+    - protocol_id: cp_bottle_waste
+      process_id: "reconcile_appearance"
+      flow_role: "Separately collected spent PET water bottles attributable to the athlete"
+      record_type: "PET collection and weight"
+      raw_fields: "Actual verified PET bottles and tared mass, separated caps and final destination"
+      collection_method: "Track actual bottle collection and reject assumed full returns. Link actual certified handler once, process included bottle waste where supplier already covers it without duplicate treatment."
+      unit: "kg"
+      frequency: "Per actual collected transfer"
+      temporal_coverage: "Covered race use through cleanup and transfer"
+      site_scope: "Named collection stream of actual PET containers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual material identity, weighing and traceable recipient"
+  calculation_rules:
+    - id: calculate_delivered_count
+      applies_to: "fulfilled_marathon_appearance"
+      rule: "Let N be the count of distinct eligible athlete, edition and covered appearance keys with verified own-account role, actual competitive start and accepted fulfilment. Require N greater than zero. Payment count, placement or prize, paid cancellation and start without documented contractual fulfilment do not count."
+      inputs:
+        - "Identity and role evidence"
+        - "sporting fee terms"
+        - "source race records and recipient acceptance"
+      output: "Positive count of delivered appearances or no normalized result"
+      source_ids:
+        - unsd-cpc-own-account-athlete
+        - ottawa-elite-policy
+        - ottawa-2026-marathon
+        - ottawa-result-definitions
+    - id: normalize_closed_service
+      applies_to: "all inventory rows"
+      rule: "Divide each separately attributed quantity for a closed appearance or homogeneous closed cohort by N. Include actual directly applicable activities, physically verified shares and any already linked replacement activity. Unrelated cancelled or pending work does not provide delivered output and remains separately disclosed. Report attributable prospective uncertainties and actual discarded effort independently before comparison."
+      inputs:
+        - "All assigned and unmatched physical records"
+        - "closed period and N"
+      output: "One physical exchange amount per accepted appearance"
+      source_ids:
+        - pef-physical-allocation
+    - id: compute_modes_and_nights
+      applies_to: "air_passenger_service, rail_passenger_service, car_transfer_service, hotel_room_service"
+      rule: "For passenger transport, sum confirmed leg distance times the passenger activity attributable to the appearance on each leg, using the matching supplier unit. For vehicle-distance transfers multiply each compatible leg by the verified athlete share of the vehicle activity, then sum. Multiply each room-night by eligible occupancy duty divided by positive total actual room occupancy duty, then sum. Remove unused reservations, personal extensions and overlaps with linked provider energy or water."
+      inputs:
+        - "Boarding and trip records"
+        - "distance basis"
+        - "actual occupant or room use"
+        - "bundled coverage"
+      output: "Separate actual transport activities by mode and attributable room-nights"
+      source_ids:
+        - ottawa-elite-policy
+        - pef-physical-allocation
+    - id: reconcile_duty_pools
+      applies_to: "admin_grid, indoor_facility_service, treadmill_grid, closeout_grid"
+      rule: "Subtract disjoint directly assigned loads and excluded uses from same-period actual measured/supplied total. Multiply eligible common remainder by linked actual duty divided by a positive total across all beneficiaries measured on the same driver. Retain unallocated activity and missing records. Do not combine the linked supplied facility process and separately allocated component electricity for the same supplied service."
+      inputs:
+        - "Meter and duty intervals"
+        - "pool/zone"
+        - "operator inventory link and plant scope"
+        - "all user amounts"
+      output: "Reconciled separate foreground work, electricity and actual supplied scope"
+      source_ids:
+        - pef-physical-allocation
+    - id: share_actual_asset_life
+      applies_to: "training_shoe_asset, competition_shoe_asset, competition_singlet_asset, retired_shoe_waste"
+      rule: "Multiply actual asset count or separate proven lifetime retirement burden by sum of disjoint eligible use divided by the same asset's positive supported all-duty life. Use tracked kilometres for a compatible shoe life basis or independently supported technically equivalent duty. Use wears or another supported apparel duty. For one pair spanning racing and training reconcile both groups to one total life, include other user purposes and never charge full manufacture in both."
+      inputs:
+        - "Observed pair and garment use"
+        - "technical life/retirement evidence"
+        - "usage allocations and comparable units"
+      output: "Separate apportioned equipment units and actual downstream waste where unbundled"
+      source_ids:
+        - wa-road-race-regulations
+        - pef-physical-allocation
+    - id: reconcile_supplies_and_waste
+      applies_to: "exercise_mains_water, supplied_energy_gel, bottled_drinking_water, collected_gel_wrapper, collected_pet_bottle, retired_shoe_waste"
+      rule: "Balance opening stock plus actual issued supplies against consumed, returned or retained material and actual abandoned or collected quantity. Handle net contents and package identities at the right units. Add separate actual water and mixed residual/receiving treatment flows where material, avoiding duplicated event or supplier treatment. Use disposition receipts rather than assuming disposal rates."
+      inputs:
+        - "Actual issue"
+        - provenance
+        - "mass/volume"
+        - "waste/return inventory and destination evidence"
+      output: "Material balances and separately verified responsible streams before normalization"
+      source_ids:
+        - wa-road-race-regulations
+        - pef-physical-allocation
+  data_quality_requirements:
+    - id: quality_contract_and_employment
+      applies_to: "service provider and governing terms"
+      requirement: "Identify actual individual own-account delivery, buyer and any employer or representative. Verify distinct contract, paid or payable consideration and compensation modes. Record confidential evidence locally while avoiding unauthorized publishing of names, private records or negotiated sums."
+      evidence: "Service agreement and covered scope, evidence of roles and independently attributable remuneration records"
+    - id: quality_delivery
+      applies_to: "official start and accepted race fulfilment"
+      requirement: "Distinguish actual race start, official status, bundled athletic criteria, required technical meeting/obligations and independent evidence of accepted delivery. An official finish can evidence racing but cannot independently prove the terms."
+      evidence: "Organizer race reports/timing, corroborating record, acceptance or equivalent verifier and documented requirements"
+    - id: quality_resource_attribution
+      applies_to: "travel, lodging, training and wear"
+      requirement: "Preserve actual trips/modes and passenger, provider and room shares, documented timing and comparable activity base, independently served purposes, charging scope and asset-life assumptions/uncertainty."
+      evidence: "Boarding and occupancy logs, meter/supplier records, actual role and load drivers, equipment logs and notices"
+    - id: quality_supply_and_residual
+      applies_to: "supplied physical resources and waste"
+      requirement: "State quantity evidence, measured or justified proxy, confirmed zero, missing/substituted or out of scope. Verify received, used and discarded amounts and handlers. Track uncertain mix or product references explicitly."
+      evidence: "Material/weight, issuer and recipient records, issue and disposal timestamps, evidence gaps"
+validation_rules:
+  - rule_id: verify_independent_provider
+    applies_to: "arrange_and_travel, fulfilled_marathon_appearance"
+    rule: "Require both verified own-account service responsibility and a verified competitive appearance agreement, with buyer, employer/agent status, appearance obligation and eligibility kept explicit. Reject an inferred fee or own-account role based only on public prizes, results or sponsorship logos."
+    source_ids:
+      - unsd-cpc-own-account-athlete
+      - ottawa-elite-policy
+      - ottawa-elite-info
+      - wa-road-race-regulations
+  - rule_id: verify_actual_performance
+    applies_to: "race_and_consume, fulfilled_marathon_appearance"
+    rule: "Verify actual start and official status, the specific acceptance requirement and documented accepted sporting delivery. Reject DNS and compensated cancellation. For DNF, DQ or withdrawn status count only if the applicable fulfillment criteria, validated start/status and buyer acceptance support the covered performance. A required finish cannot be substituted with a start, invitation, prize or payment."
+    source_ids:
+      - ottawa-2026-marathon
+      - ottawa-actual-leaderboard
+      - ottawa-result-definitions
+      - ottawa-elite-policy
+  - rule_id: verify_trip_and_stock
+    applies_to: "arrange_and_travel, prepare_to_race, race_and_consume"
+    rule: "Trace actual route and required support, shared drivers and scope, compare supplier package and disaggregated process coverage, and evaluate equipment, nutrition, cash-versus-physical distinctions and actual waste transfers. Missing use, unknown quantities and unverified life remain unresolved."
+    source_ids:
+      - ottawa-elite-policy
+      - wa-road-race-regulations
+      - pef-physical-allocation
+  - rule_id: verify_closure_and_comparability
+    applies_to: "reconcile_appearance, closeout_grid"
+    rule: "Require both verified buyer acceptance and physically attributable return, asset and waste handoff for closure. Compare only compatible sporting commitments, race class and acceptance quality, logistics/training boundaries and scope and allocated equipment duty. Keep later standalone advertising, negotiations and financial activities separate."
+    source_ids:
+      - ottawa-elite-info
+      - ottawa-elite-policy
+      - pef-physical-allocation
+published_dataset_profile:
+  dataset_role: "Own-account contracted competitive road marathon appearance and attributable athlete-side physical activities"
+  downstream_use: "Model independently verified athlete performance as an input attributable to an identified hosted race or compare equivalent accepted competitive appearances"
+  allowed_use: "Verified independent performer, sporting contract and comparable athlete delivery with matching impact and resource boundaries"
+  excluded_use: "Prize-based opportunity footprint, organizer's full race, private training alone, athlete employment, coaching or sponsorship services"
+  required_metadata: "Role/contract and acceptance boundaries, race and actual start, sport scope, relevant routes, linked supplier coverage and life/stock/waste records"
+  required_quality_disclosure: "Declared DNS/DNF/DQ/possible cancellation, actual fulfilment and gaps, resource allocation and transport/lodging uncertainty, life estimates and reuse"
+  update_trigger: "Changed business/competitive role, acceptance and finish conditions, required route/coach/product and equipment or important primary records"
+data_sources:
+  - id: "unsd-cpc-own-account-athlete"
+    type: "official_guidance"
+    reference: "United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025, PDF p. 528 (96610 and 96511–96512). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Individual athlete acting on own account, distinct from organizing and promoting competitions."
+  - id: "ottawa-elite-policy"
+    type: "literature"
+    reference: "Run Ottawa, “Elite Athlete Policy & Guidelines”, booking/payment of travel, accommodations and payment of appearance money. https://www.runottawa.ca/torw/runners/pro-policies/"
+    used_for: "Real public policy with separate expense reimbursements/prizes and agreed appearance fees, DNS and race-cancellation terms, and actual potential shared hotel service."
+  - id: "ottawa-elite-info"
+    type: "literature"
+    reference: "Run Ottawa, “Elite Athlete Information: Tamarack Ottawa International Marathon”, 2027 edition, expectations and accommodations. https://www.runottawa.ca/elite-athlete-information-ottawa-marathon/"
+    used_for: "Athletic purpose and technical meeting separate from adjacent media/sponsor obligations and use of transport/lodging. No claim about a named competitor's 2026 agreement."
+  - id: "wa-road-race-regulations"
+    type: "standard"
+    reference: "World Athletics, Label Road Races Regulations, historical August 2022 edition, PDF p. 9 §§6.4–6.5 and p. 12 §§12.3–12.5. https://worldathletics.org/download/download?filename=f6ed5a55-d8b5-44d3-a6a9-1333a0390536.pdf&urlslug=C1.6+-+Label+Road+Race+Regulations"
+    used_for: "Written appearance contract separate from expense and prize disbursements, event equipment/technical checks and athlete refreshments. Historical, without per-athlete contract terms or numeric inventory."
+  - id: "ottawa-2026-marathon"
+    type: "literature"
+    reference: "Run Ottawa, official 24 May 2026 post-race account and “Results”. https://www.runottawa.ca/news-item/cheboi-and-aregawi-take-top-prize-in-the-2026-ottawa-international-marathon/"
+    used_for: "Actual competitive marathon took place. Separately named result and prize facts are not contract or actual appearance-fee evidence."
+  - id: "ottawa-result-definitions"
+    type: "literature"
+    reference: "Run Ottawa, “Results”, searchable results and start/finish definitions. https://www.runottawa.ca/torw/races/results/"
+    used_for: "Organizer explains distinct gun and chip times. Private or certified timing evidence needed for non-finishers not on public finish lists."
+  - id: "ottawa-actual-leaderboard"
+    type: "literature"
+    reference: "SportStats, organizer-linked 2026 marathon leaderboard, event 145831. https://sportstats.one/event/ottawa-race-weekend/leaderboard/145831"
+    used_for: "Confirms provenance of actual event race-results source. No fee, headcount or personal data extracted into the PCR."
+  - id: "pef-physical-allocation"
+    type: "method_factor"
+    reference: "European Commission Recommendation (EU) 2021/2279 corrected consolidated text, Annex I §4.5, PDF pp. 87–88. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
+    used_for: "Subdivide first, maintain evidence for positive physical sharing, and keep boundaries and supplied resources consistent."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:901ea1fab7498e462db5b45bac88aabd6b8f1e20e815bef8bd74004b64befc3f"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_8752"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 8752
+          line: 61
+          column: 1
+        end:
+          offset: 12716
+          line: 82
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified independent athlete and buyer with written or otherwise verifiable competitive appearance conditions, race edition and contracted duties |\n| starting_condition_role | A governed agreement establishes the scope of competitive service. It cannot by itself establish actual participation or delivered performance. |\n| product_classification_scope | An individual acting on their own account providing a contracted sporting appearance at a competitive road marathon |\n| recursive_input_rule | Include actual directly attributable preparatory, equipment, nutritional and logistics activities and their supplier processes once, with verified share drivers. Keep athlete's activities distinct from race organization and separately commissioned advertising. |\n| upstream_dataset_requirement | Actual route, mode/class, occupancy, supplier hotel and training facility functions, metered electricity geography, item-level equipment cover and life, actual product contents/packaging and receiving waste routes |\n| disclosure | Identify own-account and employment/agency evidence, signed terms, actual race and acceptance, financial role distinctions, athlete/organizer provision, cancellation and resource boundary, and missing measurement/identity. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_operator | arrange_and_travel, fulfilled_marathon_appearance | Establish own-account status from actual party to the service agreement and responsibility for delivery, business or service documentation and corroboration of the organizer/agent payment role. Exclude participation as a worker performing for an employer. Verify whether a club or agency acts as employer, buyer, agent or reimbursement administrator. A payment receipt, event credential or sponsorship alone cannot establish own-account status. | unsd-cpc-own-account-athlete, ottawa-elite-policy, wa-road-race-regulations |\n| boundary_financial_records | arrange_and_travel, reconcile_appearance | Identify appearance fee terms independently of prizes, performance bonuses and reimbursed expenses. Verify the corresponding prior agreement and later disbursement or open payable if relevant. Exclude all financial transactions as physical exchanges. For in-kind supplies, account for actual resources at the point of provision. | ottawa-elite-policy, ottawa-elite-info, wa-road-race-regulations |\n| boundary_preparation | prepare_to_race, arrange_and_travel | Begin with actual work tied to the contract. Subdivide event-specific workouts, inspections, travel and supplies from recurring fitness, personal detours and separately sold coaching or commercial work. Track coaching only where purchased specifically as an input to the declared athlete performance, with independent service conditions. | ottawa-elite-info, wa-road-race-regulations, pef-physical-allocation |\n| boundary_fulfilment | race_and_consume, reconcile_appearance, fulfilled_marathon_appearance | Require actual competitive start and verified buyer-accepted sporting fulfilment. Include covered return and inventory/waste transfer through closure. Keep participant status, accepted performance and payments distinct. Exclude event organizer systems, downstream publicity, and fees for non-start or cancelled races from the output count. | ottawa-2026-marathon, ottawa-actual-leaderboard, ottawa-result-definitions, ottawa-elite-policy |\n| boundary_shared_supplies | arrange_and_travel, prepare_to_race, race_and_consume | Link actual transport, temporary accommodation and training service packages or disjoint components. Include the athlete's actual share of organizer-arranged lodging or supplies where physically delivered. Leave generalized event infrastructure and unrelated athlete services outside. | ottawa-elite-policy, wa-road-race-regulations, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 183
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 67
+          text: "# Own-account athlete’s contracted competitive marathon appearance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 8752
+              line: 61
+              column: 1
+            end:
+              offset: 8773
+              line: 61
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_32232"
+      family: "allocation"
+      span:
+        start:
+          offset: 32232
+          line: 470
+          column: 1
+        end:
+          offset: 36067
+          line: 480
+          column: 1
+      markdown: "## 7. Allocation and Multifunctionality\n\n| rule_id | Applies to | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- |\n| subdivide_roles_and_purposes | arrange_and_travel, prepare_to_race, race_and_consume, reconcile_appearance | Subdivide athlete performance, sponsorship deliverables, routine health/fitness and other races before sharing burdens. Assign exclusive documented tasks directly. Charge buyer-provided or reimbursed physical activity to the athlete service once if it actually served the studied engagement, regardless of who paid. Keep independent event organizer duties and unrelated travel out. | Contract line items, equipment issues and benefit logs, actual planned and executed activities, observed trips and documented authority | ottawa-elite-info, ottawa-elite-policy, wa-road-race-regulations, pef-physical-allocation |\n| allocate_shared_travel | air_passenger_service, rail_passenger_service, car_transfer_service, hotel_room_service | Divide mixed-purpose itineraries into actual legs and lodging dates first. Assign an additional leg or night only to the purpose that caused its use, and split any genuinely common leg or night from a positive total using a physical occupancy or use-based driver. Use carried distance per person only where the purchased dataset has that unit. Divide actual vehicle or hotel room activity over all actual beneficiaries only when the product boundary represents a vehicle or room. Keep verified empty legs, rental idle periods and additional travel with their actual cause and service coverage. | Tickets and travelled evidence, routes/classes, all-occupant records/eligible use, contracts and scope, allocation reconciliation | ottawa-elite-policy, pef-physical-allocation |\n| allocate_preparation | indoor_facility_service, treadmill_grid, training_shoe_asset, exercise_mains_water | Use logged dedicated work for the covered appearance first. For common physical preparation among identifiable future engagements use an observed relevant equivalent duty over the total eligible and other use under the same unit. Test whether the work actually serves those events. Disclose separate baseline ongoing personal training and unsupported race shares. A programme title, fee or finishing time alone does not establish responsibility. | Training plan and actual session log, explicit event and objective, wardrobe/equipment/use records, supplies and estimated shares validated against totals | wa-road-race-regulations, pef-physical-allocation |\n| allocate_wear_and_support | competition_shoe_asset, competition_singlet_asset, supplied_energy_gel, bottled_drinking_water, retired_shoe_waste | Track actual owned or supplied items and their use. Assign consumed items or wasted dedicated supplies to the qualifying use after stock reconciliation. For reused gear distinguish actual sports, training, advertising and other duties on one lifetime basis. Keep retirement share matched to item use and pickup/treatment coverage. | Batch, issuer, actual condition and use logs, lifetime evidence and receiving routes | wa-road-race-regulations, pef-physical-allocation |\n| allocate_failed_and_pending | arrange_and_travel, prepare_to_race, reconcile_appearance, fulfilled_marathon_appearance | Record actual travel and other activity on a cancelled or changed engagement even if paid or reimbursed. Open or independent failed work stays separately identified. Attribute shared preparations, replacement work and cancelled segments to the accepted engagement only when actual physical linkage to the same delivered service is documented. A cohort with no verified deliveries remains without a per-appearance result. | Executed itinerary, actual supplies, cancellation and scope changes, acceptance and closed-cohort decision | ottawa-elite-policy, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 183
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 67
+          text: "# Own-account athlete’s contracted competitive marathon appearance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 32232
+              line: 470
+              column: 1
+            end:
+              offset: 32271
+              line: 470
+              column: 40
+          text: "## 7. Allocation and Multifunctionality"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_54662"
+      family: "validation"
+      span:
+        start:
+          offset: 54662
+          line: 527
+          column: 1
+        end:
+          offset: 56764
+          line: 536
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_independent_provider | arrange_and_travel, fulfilled_marathon_appearance | Require both verified own-account service responsibility and a verified competitive appearance agreement, with buyer, employer/agent status, appearance obligation and eligibility kept explicit. Reject an inferred fee or own-account role based only on public prizes, results or sponsorship logos. | unsd-cpc-own-account-athlete, ottawa-elite-policy, ottawa-elite-info, wa-road-race-regulations |\n| verify_actual_performance | race_and_consume, fulfilled_marathon_appearance | Verify actual start and official status, the specific acceptance requirement and documented accepted sporting delivery. Reject DNS and compensated cancellation. For DNF, DQ or withdrawn status count only if the applicable fulfillment criteria, validated start/status and buyer acceptance support the covered performance. A required finish cannot be substituted with a start, invitation, prize or payment. | ottawa-2026-marathon, ottawa-actual-leaderboard, ottawa-result-definitions, ottawa-elite-policy |\n| verify_trip_and_stock | arrange_and_travel, prepare_to_race, race_and_consume | Trace actual route and required support, shared drivers and scope, compare supplier package and disaggregated process coverage, and evaluate equipment, nutrition, cash-versus-physical distinctions and actual waste transfers. Missing use, unknown quantities and unverified life remain unresolved. | ottawa-elite-policy, wa-road-race-regulations, pef-physical-allocation |\n| verify_closure_and_comparability | reconcile_appearance, closeout_grid | Require both verified buyer acceptance and physically attributable return, asset and waste handoff for closure. Compare only compatible sporting commitments, race class and acceptance quality, logistics/training boundaries and scope and allocated equipment duty. Keep later standalone advertising, negotiations and financial activities separate. | ottawa-elite-info, ottawa-elite-policy, pef-physical-allocation |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 183
+              line: 8
+              column: 1
+            end:
+              offset: 249
+              line: 8
+              column: 67
+          text: "# Own-account athlete’s contracted competitive marathon appearance"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 54662
+              line: 527
+              column: 1
+            end:
+              offset: 54684
+              line: 527
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_operator"
+      identity_kind: "explicit"
+      unit_id: "normative_8752"
+      source_span:
+        start:
+          offset: 10189
+          line: 76
+          column: 1
+        end:
+          offset: 10787
+          line: 76
+          column: 599
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_financial_records"
+      identity_kind: "explicit"
+      unit_id: "normative_8752"
+      source_span:
+        start:
+          offset: 10788
+          line: 77
+          column: 1
+        end:
+          offset: 11259
+          line: 77
+          column: 472
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_preparation"
+      identity_kind: "explicit"
+      unit_id: "normative_8752"
+      source_span:
+        start:
+          offset: 11260
+          line: 78
+          column: 1
+        end:
+          offset: 11733
+          line: 78
+          column: 474
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_fulfilment"
+      identity_kind: "explicit"
+      unit_id: "normative_8752"
+      source_span:
+        start:
+          offset: 11734
+          line: 79
+          column: 1
+        end:
+          offset: 12269
+          line: 79
+          column: 536
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_shared_supplies"
+      identity_kind: "explicit"
+      unit_id: "normative_8752"
+      source_span:
+        start:
+          offset: 12270
+          line: 80
+          column: 1
+        end:
+          offset: 12714
+          line: 80
+          column: 445
+    - pointer: "/allocation_rules/0"
+      rule_id: "subdivide_roles_and_purposes"
+      identity_kind: "explicit"
+      unit_id: "normative_32232"
+      source_span:
+        start:
+          offset: 32361
+          line: 474
+          column: 1
+        end:
+          offset: 33085
+          line: 474
+          column: 725
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_shared_travel"
+      identity_kind: "explicit"
+      unit_id: "normative_32232"
+      source_span:
+        start:
+          offset: 33086
+          line: 475
+          column: 1
+        end:
+          offset: 33977
+          line: 475
+          column: 892
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_preparation"
+      identity_kind: "explicit"
+      unit_id: "normative_32232"
+      source_span:
+        start:
+          offset: 33978
+          line: 476
+          column: 1
+        end:
+          offset: 34744
+          line: 476
+          column: 767
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocate_wear_and_support"
+      identity_kind: "explicit"
+      unit_id: "normative_32232"
+      source_span:
+        start:
+          offset: 34745
+          line: 477
+          column: 1
+        end:
+          offset: 35363
+          line: 477
+          column: 619
+    - pointer: "/allocation_rules/4"
+      rule_id: "allocate_failed_and_pending"
+      identity_kind: "explicit"
+      unit_id: "normative_32232"
+      source_span:
+        start:
+          offset: 35364
+          line: 478
+          column: 1
+        end:
+          offset: 36065
+          line: 478
+          column: 702
+    - pointer: "/validation_rules/0"
+      rule_id: "verify_independent_provider"
+      identity_kind: "explicit"
+      unit_id: "normative_54662"
+      source_span:
+        start:
+          offset: 54757
+          line: 531
+          column: 1
+        end:
+          offset: 55235
+          line: 531
+          column: 479
+    - pointer: "/validation_rules/1"
+      rule_id: "verify_actual_performance"
+      identity_kind: "explicit"
+      unit_id: "normative_54662"
+      source_span:
+        start:
+          offset: 55236
+          line: 532
+          column: 1
+        end:
+          offset: 55820
+          line: 532
+          column: 585
+    - pointer: "/validation_rules/2"
+      rule_id: "verify_trip_and_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_54662"
+      source_span:
+        start:
+          offset: 55821
+          line: 533
+          column: 1
+        end:
+          offset: 56273
+          line: 533
+          column: 453
+    - pointer: "/validation_rules/3"
+      rule_id: "verify_closure_and_comparability"
+      identity_kind: "explicit"
+      unit_id: "normative_54662"
+      source_span:
+        start:
+          offset: 56274
+          line: 534
+          column: 1
+        end:
+          offset: 56762
+          line: 534
+          column: 489
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_8752"
+      source_span:
+        start:
+          offset: 8752
+          line: 61
+          column: 1
+        end:
+          offset: 8773
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8752"
+      source_span:
+        start:
+          offset: 8801
+          line: 65
+          column: 1
+        end:
+          offset: 10116
+          line: 72
+          column: 240
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_32232"
+      source_span:
+        start:
+          offset: 32232
+          line: 470
+          column: 1
+        end:
+          offset: 32271
+          line: 470
+          column: 40
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_54662"
+      source_span:
+        start:
+          offset: 54662
+          line: 527
+          column: 1
+        end:
+          offset: 54684
+          line: 527
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:901ea1fab7498e462db5b45bac88aabd6b8f1e20e815bef8bd74004b64befc3f"
+  generated_content_sha256: "sha256:2b2afcc55ee09dbfecd3f02f4acb38a248e66bf93d9677ef3656e4bba0f825fa"

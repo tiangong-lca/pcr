@@ -1,0 +1,217 @@
+{
+  "author_commit": "8726d440eda90148a5fb72fc4540c401a2cd0560",
+  "integration_commit": "ee8904ec02cbdac9d3cdda134cfea494ec53021f",
+  "previous_review": "docs/reviews/cpc-96-99-20261211/follow-up/96136.json",
+  "machine": {
+    "schema_version": 1,
+    "kind": "pcr-machine-check",
+    "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/captioning-titling-and-subtitling-services",
+    "workspace": "current",
+    "files": {
+      "manifest.yaml": "8648452c6f8f3f519ba073349a3dc0f07735d6a40bb0995d69328f232d13cfe2",
+      "pcr.en-US.md": "a0979398d2cdd80c5cea6562b5a32432cb37e28a9a906222be9b01a720a3ab71",
+      "pcr.zh-CN.md": "775f12f794d6adc00a8ea3157e10af4125fd882a84e4bc6a36fbbb1814a4af43",
+      "structured.yaml": "94b16bdb31e4bf6f2c52a22640f3e65dd9b5fa9557e863328691e4518fd3c983"
+    },
+    "options": {
+      "strict": true,
+      "verify_uuids": true,
+      "check_materials": true
+    },
+    "commit_sha": "8726d440eda90148a5fb72fc4540c401a2cd0560"
+  },
+  "independent_factual_review": {
+    "schema_version": 1,
+    "kind": "pcr-factual-review",
+    "pcr_path": "library/pcrs/community-social-and-personal-services/recreational-cultural-and-sporting-services/captioning-titling-and-subtitling-services",
+    "workspace": "current",
+    "files": {
+      "manifest.yaml": "8648452c6f8f3f519ba073349a3dc0f07735d6a40bb0995d69328f232d13cfe2",
+      "pcr.en-US.md": "a0979398d2cdd80c5cea6562b5a32432cb37e28a9a906222be9b01a720a3ab71",
+      "pcr.zh-CN.md": "775f12f794d6adc00a8ea3157e10af4125fd882a84e4bc6a36fbbb1814a4af43",
+      "structured.yaml": "94b16bdb31e4bf6f2c52a22640f3e65dd9b5fa9557e863328691e4518fd3c983"
+    },
+    "author_id": "/root/audio_protocols",
+    "reviewer_id": "/root/review_audio",
+    "conclusion": "pass",
+    "dimensions": [
+      {
+        "id": "F01",
+        "conclusion": "pass",
+        "finding": "每个唯一订单范围的同版节目英语可关闭字幕轨，在可用签收和验收后计 1 件；覆盖节目时长与加工时长各用独立单位。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§3–4 released_track_count, time_origin_and_duration; §8 normalize_track_service, time_and_activity_accounts",
+            "source_ref": "materials:57359c9bcd15a7478904a250d25ecc1fb1376637909dad4ac2d8ad49988ce193/start-end-and-settings",
+            "locator": "W3C WebVTT Candidate Recommendation Draft 20 May 2026 §4.1, retained lines 1320–1358",
+            "observation": "原文时间为提示的起止偏移且结束须晚于起点，允许字幕语义情景下的重叠。成稿自定节目范围和参考数；0–40 s 与 30–60 s 的约定段只合计覆盖 60 s=1 min；真实 ASR 重跑 20 s 可累入机器处理秒数，不增覆盖或件数。合格 2 项合计 10 kWh→5 kWh/件，拒收、重试、重拷无新增分母。"
+          }
+        ]
+      },
+      {
+        "id": "F02",
+        "conclusion": "pass",
+        "finding": "总分表负荷闭合，收发副本不会变成实物产出，实际路径流量、存储与带配置退役质量分别核对。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§4, 6 support; §8 cp_power_support, cp_data, cp_assets, energy_and_digital_operations",
+            "source_ref": "materials:cdcf36f4f7d07160f6ce09897a27e93bc72d400e0e636c87a13f484d67189084/providers-and-data-activities",
+            "locator": "ITU-T L.1410 November 2024 §7.3.3.9, PDF p.59, ICT services allocation",
+            "observation": "原文重视明晰 ICT 提供方和使用份额，数值为 PCR 验算。相符状态实测 80 W 持续 2 h，80×2/1000=0.16 kWh，若父表另含此负荷只计一次。一次 2 GB 传输，发送和接收记录核对为 2 GB；再发送一次同量实际重试则 4 GB。实存 2 GB×3 h=6 GB·h，不能由此推断 kWh 或设备 kg。设备退役只计有凭证的净实物及已证实处理；无虚拟字幕文件物质产率。"
+          }
+        ]
+      },
+      {
+        "id": "F03",
+        "conclusion": "pass",
+        "finding": "机器草稿与人工工作、当地电量及供应商覆盖按物理活动分配，制造与退役份额保持全寿命守恒。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §7 device_lifetime_allocation; §8 cp_draft, cp_assets, nonoverlap_lifetime",
+            "source_ref": "materials:cdcf36f4f7d07160f6ce09897a27e93bc72d400e0e636c87a13f484d67189084/providers-and-data-activities",
+            "locator": "ITU-T L.1410 November 2024 §7.3.3.9 PDF pp.58–59; §7.1.5 PDF p.31",
+            "observation": "原文区分 ICT 服务使用及网络、设备分配，不给本业务的强度。共用设备摊给本项目 10 h/有据 1000 h=0.01；过去 0.70、当期 0.01 和剩余 0.29 闭合，无整机重置。已在本地电力计量的识别不再当外购机器草稿；供应商已纳入的算力、网络、或设施不得重复作为项目增量。"
+          }
+        ]
+      },
+      {
+        "id": "F04",
+        "conclusion": "pass",
+        "finding": "窄范围只覆盖同语种预录英语、人工复核及指定播放器可切换的 WebVTT 交付，直至同版接收及验收两者完成或取消。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§1, 5 validated_delivery_cut; §8 cp_order_release, cp_power_release, cp_draft, cp_data",
+            "source_ref": "materials:cc06076280e3bdec7dc989244274ba133e6b13b1c77ae7348012f240ae2691b1/caption-and-neighbours-523",
+            "locator": "UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF p.523, subclass 96136",
+            "observation": "原文范围含开放与可关闭字幕、标题、翻译等；本稿不外推至开放、直播、翻译、发行或源影音制作。实际接收第1日、验收第3日时，第2日属于同一订单的播放质检、重导、重送、临时副本和已经实际发生的供应方重试按各角色入库存与能耗；发布归档等下游分开。"
+          }
+        ]
+      },
+      {
+        "id": "F05",
+        "conclusion": "pass",
+        "finding": "原件分别支持真实已发生服务、可采购范围、文件和质检要求，未把案例或公采合同解释为普遍费率、时限或准确量。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§1, 11 irs-caption, mde-contract, wisconsin-caption",
+            "source_ref": "materials:08cad303ea2a4d1b63efe45d6d5b3c563d77e5434f6150eafdd7617f7f78102c/offline-scope-and-file-33",
+            "locator": "Michigan Contract MA 210000001559, Schedule A §1.1(a)–(c) and §2.2, printed pp.30–31 / PDF pp.33–34",
+            "observation": "原件给出预录件上传、可能的 .scc 或 .vtt 文本及最终提交前批准，故实际批准和可用交付可能并非同时。该合同范围不是已发生订单，也无资源强度。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md §§1, 11 irs-caption",
+            "source_ref": "materials:544e1ad55ef94ef15bfb1dac278a5cb3a39e3ca90554c8a8cc36cf336604d782/awarded-recorded-training-case",
+            "locator": "3Play IRS case, 2026-12-10 saved original, Situation, Approach and Results, retained lines 129–140",
+            "observation": "案例确实购买用于预录训练视频的字幕并涉及转写和收件工作，不能证明所有交付使用某格式或某能耗。另读 UW negotiated-english-route 原文的 English 服务、说话人/声响和 .VTT 输出，稿件未将报价或单独对齐转为能耗或排放。"
+          }
+        ]
+      },
+      {
+        "id": "F06",
+        "conclusion": "pass",
+        "finding": "UTF-8 WebVTT 写法、播放器测试和人工无障碍复核量分别有技术及操作依据，机器、素材、托管和电力按实地范围匹配。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.en-US.md §§3, 8 cp_order_release, valid_file_and_receipt",
+            "source_ref": "materials:57359c9bcd15a7478904a250d25ecc1fb1376637909dad4ac2d8ad49988ce193/file-structure-and-encoding",
+            "locator": "W3C WebVTT Candidate Recommendation Draft 20 May 2026 §4.1, retained lines 1182–1218",
+            "observation": "已查看原文 UTF-8、WEBVTT 文件头、可选编码标志/头分隔和定时块；合规语法与实际字幕开关、内容准确和避免遮挡按目标播放器证据分开。DCMP Quality 和 Text 原件支持显著非语音和位置，同时明确部分播放器不支持定位；稿件采用实际技术规范及代表性位置测试。"
+          },
+          {
+            "pcr_pointer": "pcr.en-US.md §§5, 6, 8 cp_draft, cp_order_author, cp_power_author",
+            "source_ref": "materials:a93f8b733023f87f7b7e682e0f15d792207580a0a883adae218fa6b1cf19bbc4/machine-draft-and-human-review",
+            "locator": "3Play Caption Quality, 2026-12-10 website snapshot, retained lines 208–224",
+            "observation": "原文是本运营方 ASR 草稿、人工修整和末轮复核工序案例，未采用其准确度主张。采购机器草稿使用订单、分段和真实重次的服务清单，人工仍需验收；没有对电力或 ICT 服务借用不适用 UUID。"
+          }
+        ]
+      },
+      {
+        "id": "F07",
+        "conclusion": "pass",
+        "finding": "双语检查原未拆工单和电力及保留协议，源素材、用时、重试、送交和校准边界逐项落入各工序。",
+        "evidence": [
+          {
+            "pcr_pointer": "pcr.zh-CN.md §8 cp_order_intake, cp_order_author, cp_order_release, all cp_power_* compared to pcr.en-US.md",
+            "source_ref": "contract:96136-protocol-comparison",
+            "locator": "双语原 cp_order、cp_power 对照终稿 §8",
+            "observation": "两语均核对锁定素材的声道、时间起点和试听，逐个登记字幕草稿及返工，以全程回放加代表性位置、播放器开关、语法和同版哈希验证交付及验收。按实际场址、工单、总分表和相符计量时段归属接收、编制、交付和支持；校准踪迹和估算不确定，交付计量现包含重导、重验、重送及两端点间的工作。"
+          },
+          {
+            "pcr_pointer": "pcr.zh-CN.md §8 cp_draft, cp_data, cp_assets compared to pcr.en-US.md",
+            "source_ref": "contract:96136-protocol-comparison",
+            "locator": "双语原 cp_draft、cp_data、cp_assets 对照终稿 §8",
+            "observation": "两语以订单和供应方记录计真实外购重试并单列人工，关口均为同文件可用接收和有记录验收完成或取消；实际传输及占用按两个端点、一条路径一次。全寿命设备核对组件、全用户及已使用和有据剩余份额，检查退役去向和接收凭证。"
+          }
+        ]
+      }
+    ]
+  },
+  "disposition": "pass",
+  "verification": {
+    "measurements": 78,
+    "skipped": 0,
+    "quantity_range_warnings": 9,
+    "two_syncs_identical": true,
+    "bilingual": true,
+    "controller_reran_strict_uuid_materials_and_review": true
+  },
+  "protocol_comparison": {
+    "original_commit": "2a819eebeddcb9b55cafc8cda8390978833ef147",
+    "previous_commit": "a1760b71fadc48c1569349aac8f5e43c686e3119",
+    "restored": [
+      {
+        "protocol_id": "cp_order_intake",
+        "process_id": "intake",
+        "original_protocol": "cp_order",
+        "en_line": 365,
+        "zh_line": 365
+      },
+      {
+        "protocol_id": "cp_order_author",
+        "process_id": "author",
+        "original_protocol": "cp_order",
+        "en_line": 366,
+        "zh_line": 366
+      },
+      {
+        "protocol_id": "cp_order_release",
+        "process_id": "release",
+        "original_protocol": "cp_order",
+        "en_line": 367,
+        "zh_line": 367
+      },
+      {
+        "protocol_id": "cp_power_intake",
+        "process_id": "intake",
+        "original_protocol": "cp_power",
+        "en_line": 368,
+        "zh_line": 368
+      },
+      {
+        "protocol_id": "cp_power_author",
+        "process_id": "author",
+        "original_protocol": "cp_power",
+        "en_line": 369,
+        "zh_line": 369
+      },
+      {
+        "protocol_id": "cp_power_release",
+        "process_id": "release",
+        "original_protocol": "cp_power",
+        "en_line": 370,
+        "zh_line": 370
+      },
+      {
+        "protocol_id": "cp_power_support",
+        "process_id": "support",
+        "original_protocol": "cp_power",
+        "en_line": 371,
+        "zh_line": 371
+      }
+    ],
+    "other_protocols_clarified": [
+      "cp_data",
+      "cp_draft"
+    ]
+  }
+}
